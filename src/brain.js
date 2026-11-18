@@ -342,7 +342,7 @@ function learnStep(a, d, rate, rateV) {
   let ch = 0;
   // A bigger brain changes more connections at once, so each one changes less: the brain as a whole
   // learns as steadily as a small one instead of overwriting what already works.
-  const k = Math.min(1, a.S.nh / nh);
+  const k = SOC.sizeFlat ? 1 : Math.min(1, a.S.nh / nh); // --size-learning: no scaling (entry 111: the rule is ours, unsourced; both ends tested)
   // Each connection moves by u = s·rate·(AP·d·eP + AV·d·eV), kept within ±6. Written out loop by loop rather than through
   // a small helper called for every connection (it took about 30% of all computing): the same sums in the same order,
   // so worlds are identical to the last digit (checked, research log entry 43).
@@ -461,7 +461,7 @@ function replayOne(a, x, act, r, vn, rate) {
     nh = a.nh,
     V = forward(w, x, RH, RZ, nh),
     d = clamp(r + GAM * vn - V, -2, 2),
-    k = Math.min(1, a.S.nh / nh); // as in learnStep: a bigger brain changes each connection less
+    k = SOC.sizeFlat ? 1 : Math.min(1, a.S.nh / nh); // as in learnStep: a bigger brain changes each connection less (--size-learning: not)
   for (let j = 0; j < nh; j++) {
     let s = 0;
     for (let k = 0; k < NA; k++) s += w[O2 + k * H + j] * ((k === act ? 1 : 0) - RZ[k]);

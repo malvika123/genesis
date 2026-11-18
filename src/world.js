@@ -92,6 +92,7 @@ function buildWorld(cfg) {
     SOC.noVoiceCopy = hw || cfg.noVoiceCopy === true;
     SOC.honestHurt = hw || cfg.honestHurt === true;
     SOC.watchSuccess = hw || cfg.honestSuccess === true;
+    SOC.sizeFlat = cfg.sizeLearning === true; // entry 111: a bigger brain changes each connection as much as a small one (the rule S.nh/nh is ours, with no source)
     SOC.watchSteps = cfg.watchSteps === undefined ? 2 : Number(cfg.watchSteps);
     SOC.peerHi = cfg.peerHi === undefined ? 0.5 : Number(cfg.peerHi);
     SOC.peerLo = cfg.peerLo === undefined ? 0.19 : Number(cfg.peerLo);
