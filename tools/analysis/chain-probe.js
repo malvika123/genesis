@@ -23,6 +23,7 @@ const BRAINS = arg('brains', 10),
   SEED = arg('seed', 1),
   ONLY = (process.argv[process.argv.indexOf('--only') + 1] || '').split(',').filter(Boolean), // e.g. --only chain2,delay1
   NEUTRAL = process.argv.includes('--neutral'), // entry 108: the probe without the confound Opus found (inborn hand reflexes on the chain's input states): neutral wiring on those inputs, a random assignment of the five acts to the chain's steps, and the starting choice probability of each step reported
+  CONJ = process.argv.includes('--conj'), // entry 112: the conjunctive probe (the right act depends on a COMBINATION of two inputs: needs thinking units); runs INSTEAD of the chain and cue tasks
   FORCEM = process.argv.includes('--force-memory') ? arg('force-memory', 0) : null, // entry 111: force the number of memory-region units at 19 units: 0 = none (a lesion), 3 = the founders', 6 = three more
   BS = process.argv.includes('--bs') ? arg('bs', 0) : null; // brain size, the share of the 64-unit ceiling the brain has grown to (entry 107: the chain probe by size); default: as before
 
@@ -48,6 +49,7 @@ function newLearner(E, s) {
     // zero every inborn direct sense-to-choice weight on those inputs, in the probe only (the world's hominins keep their reflexes: they are realistic)
     for (const i of [E.IB + 11, E.IB + 19, E.IB + 20, E.IB + 21, E.IB + 22, E.IB + 23]) for (let k = 0; k < E.NA; k++) a.lw[k * E.NI + i] = 0;
   }
+  if (CONJ) for (let i = E.IB + 11; i <= E.IB + 26; i++) for (let k = 0; k < E.NA; k++) a.lw[k * E.NI + i] = 0; // neutral inputs for the conjunctive task: no inborn direct weight on any of them (probe only)
   if (FORCEM !== null) {
     const F = E.firstLayout(a.h.length), reg = Uint8Array.from(F.reg);
     let m = 0;
@@ -154,12 +156,46 @@ function delay(E, a, D) {
   return null;
 }
 
+// The conjunctive task (entry 112; Opus's design, 18 Nov). Every step is one trial: a cue a (one of P/2) and a context c (one of 2) are shown, each on its own neutral input, with the always-on input; the right act is TAKE or STRIKE by
+// T_a XOR c, where T_a alternates 0,1,0,1 over the cues (so for P >= 4 no weights from the single inputs to the act can solve it: a direct path is linear; P = 2 is solvable directly: the gate). The control (`control`)
+// gives every combination its own input (a lookup table, no combination needed). Reward 1 for the right act, next step. "Learned": at least 60% right over 2,000 steps (chance with 19 acts is about 10%).
+function conj(E, a, P, control) {
+  const L = [];
+  for (let i = E.IB + 12; i <= E.IB + 26; i++) L.push(i); // 15 neutral inputs
+  const n = P / 2, acts = [E.A_TAKE, E.A_STRIKE], x = new Float32Array(E.NI), win = [];
+  let r = 0, right = 0;
+  for (let t = 0; t < STEPS; t++) {
+    const cue = Math.floor(E.rnd() * n), c = E.rnd() < 0.5 ? 0 : 1, want = ((cue % 2) ^ c) & 1;
+    x.fill(0);
+    x[E.IB + 11] = 1;
+    if (control) x[L[cue * 2 + c]] = 1;
+    else { x[L[cue]] = 1; x[L[n + c]] = 1; }
+    const act = step(E, a, x, r);
+    r = act === acts[want] ? 1 : 0;
+    win.push(r); right += r;
+    if (win.length > 2000) right -= win.shift();
+    if (t >= 2000 && right >= 1200) return t + 1;
+  }
+  return null;
+}
 const YR = 17520,
   E0 = engine();
 const tmp = newLearner(E0, 0),
   squeezed = Math.round(tmp.S.mat); // a squeezed childhood in steps (the world's clock: TY steps a year)
 const show = (v) => (v === null ? 'not learned' : (v / YR).toFixed(2) + ' real yr (' + v + ' steps)');
 console.log(`# chain probe, ${BRAINS} brains${BS !== null ? ', brain size ' + BS + ' (' + Math.max(0, Math.round(64 * BS)) + ' units)' : ''}, budget ${STEPS} steps (${(STEPS / YR).toFixed(1)} real-length years of waking); the world's squeezed childhood = ${squeezed} steps`);
+if (CONJ) {
+  for (const P of [2, 4, 8, 12]) for (const control of [false, true]) {
+    const out = [];
+    for (let b = 0; b < BRAINS; b++) {
+      const E = engine();
+      out.push(conj(E, newLearner(E, b + 1), P, control));
+    }
+    const ok = out.filter((v) => v !== null).sort((u, v) => u - v);
+    console.log(`conj ${P} ${control ? 'control (one input per combination)' : 'combination (cue + context)'}: learned by ${ok.length}/${BRAINS}; median ${ok.length ? show(ok[ok.length >> 1]) : '-'}; each: ${out.map((v) => v ?? '-').join(' ')}`);
+  }
+  process.exit(0);
+}
 const startP = {};
 for (const N of [2, 3, 4, 5]) {
   if (ONLY.length && !ONLY.includes('chain' + N) && process.argv.includes('--only')) continue;
