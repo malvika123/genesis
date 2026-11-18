@@ -97,6 +97,7 @@ function buildWorld(cfg) {
     SOC.peerLo = cfg.peerLo === undefined ? 0.19 : Number(cfg.peerLo);
     SOC.copyThin = cfg.copyThin === undefined ? 0 : Number(cfg.copyThin);
   }
+  SOC.caveShelter = cfg.caveShelter !== false; // (entry 106) off: a cave is no cover and no shelter (no evidence of cave use at 2.5 Ma); default on until measured
   SOC.babyNoAttack = cfg.babiesAttack !== true; // a carried infant cannot attack (entry 100); on: the old rule, it could
   SOC.needEye = cfg.needWeightedEye === true; // on: the old rule (the eye sees food and water more strongly the more the body needs them); default since entry 97: the eye reports only how much is there (hunger and thirst reach the brain by their own inputs)
   SOC.momPull = cfg.motherPull !== false; // off: a mother goes to her child only when it cries (the old rule)

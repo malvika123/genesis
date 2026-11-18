@@ -1,0 +1,11 @@
+Entry 106: caves are no shelter for early hominins (--no-cave-shelter). Written 18 Nov 2026, before any run. The owner: "if caves weren't actually used by the hominins then that's what we go by, factual reality over anything".
+Evidence (docs/reviews/2026-11-18-caves-sources.md): no evidence that Australopithecus or early Homo used caves at 2.5 Ma (the South African cave sites are predator lairs where bones piled up; the earliest solid habitual use is about 1 Ma);
+only living chimpanzees at Fongoli cool off in caves in the hottest season.
+The change: a cave square no longer counts as strong cover (0.9, like a big tree), so it no longer pulls sleepers or shelter-seekers; it keeps its mild temperature (climate.js). Default on until measured, then flipped (factual reality first).
+Test: 24 real-Earth worlds x 100 days, --no-cave-shelter against the default, same seeds; the reality checks and tools/analysis/trace-eye.js.
+What I expect, and why: caves are about 0.5% of land squares and usually none lie near the band (3 worlds measured: 0-2% of sleeping steps in a cave), so almost nothing changes:
+1. Reality rows within their 95% intervals; deaths and the population within noise.
+2. Worlds with a cave within 3 squares of the band's start (about 1 in 3 or fewer) differ a little (less time in the cave); in the rest the worlds are identical in outcome only by chance (the random streams diverge once any creature's choice changes).
+3. Share of sleeping steps in a cave falls to about 0-2% of its current value of about 0-2%: i.e. to about zero.
+Decision rule: adopt as the default (flip to off) unless the world collapses; it is a factual-reality fix, no collapse expected. Not held if: any reality row leaves its interval or deaths shift by more than seed noise (then ask Opus: a cave pull was carrying something).
+Not built, candidates for their own entries: a mild predator pull to caves (leopards and hyenas den in caves: Brain; no rates), cool-off use by choice when hot (Fongoli: an inference from modern chimpanzees).

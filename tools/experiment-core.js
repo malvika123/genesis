@@ -114,6 +114,7 @@
     { key: 'peerHi', kind: 'num', def: 0.5, flag: 'peer-hi', label: 'Chance a step watching an elder forage at 3-6 years holds a watched bout (hypothesis 0.37-0.62)', min: 0, max: 1, cfg: true },
     { key: 'peerLo', kind: 'num', def: 0.19, flag: 'peer-lo', label: 'The same at other ages (hypothesis 0.12-0.25)', min: 0, max: 1, cfg: true },
     { key: 'copyThin', kind: 'num', def: 0, flag: 'copy-thin', label: 'Test control: drop this share of copy events (dose-matched old copying, entry 101)', min: 0, max: 1, cfg: true },
+    { key: 'caveShelter', kind: 'off', def: true, flag: 'no-cave-shelter', label: 'Caves count as strong cover and shelter (off: they do not, since there is no evidence early hominins used caves at 2.5 Ma; a cave keeps only its mild temperature)', cfg: true },
     { key: 'babiesAttack', kind: 'on', def: false, flag: 'babies-attack', label: 'The old rule: a carried infant can attack an animal in reach (and be hurt by it); off since entry 100', cfg: true },
     { key: 'needWeightedEye', kind: 'on', def: false, flag: 'need-weighted-eye', label: 'The old eye: it sees food and water more strongly the more the body needs them (default off since entry 97: the eye reports only how much is there; hunger and thirst reach the brain by their own inputs)', cfg: true },
     { key: 'motherPull', kind: 'off', def: true, flag: 'no-mother-pull', label: 'A mother is drawn to keep her nursing child near, as strongly as her inherited care (off: only to its cry)', cfg: true },

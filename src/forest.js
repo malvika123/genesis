@@ -98,4 +98,6 @@ function fruitMonth(north) {
 // or windbreak does; a few lying about do nothing. (Only the possibility is given: nothing tells anyone to
 // build one. More branches than ever fall naturally in one place — four — have to be carried there.)
 const brush = (i) => (typeof stick === 'undefined' || !stick || !SOC.shelter ? 0 : Math.max(0, Math.min(0.8, (stick[i] - 4) / 8)));
-const cover = (i) => (water[i] ? 0 : Math.max(cave[i] ? Math.max(tree[i], 0.9) : tree[i], brush(i)));
+// (entry 106, the owner: factual reality over anything) there is no evidence that early hominins used caves at 2.5 Ma (the South African cave sites are predator lairs; habitual use from about 1 Ma): with
+// --no-cave-shelter a cave is no shelter, no cover and no pull; it keeps only its mild temperature (climate.js), a cooling effect of the kind Fongoli chimpanzees use in the hot dry season (Pruetz 2007)
+const cover = (i) => (water[i] ? 0 : Math.max(cave[i] && SOC.caveShelter ? Math.max(tree[i], 0.9) : tree[i], brush(i)));
