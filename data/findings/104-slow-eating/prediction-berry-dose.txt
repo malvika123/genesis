@@ -1,0 +1,14 @@
+Entry 104, part 2: the red-berry poison dose. Written 18 Nov 2026, before any run of it (Opus's review of part 1: the poison deaths were a bug that slow eating exposed).
+Part 1 (slow eating alone): adults' eating share 4.5% -> 30.4% (held); 3 of 24 worlds emptied (stop rule not met); but deaths from "its wounds" 5.6 -> 11.8 per 1,000 hominin-life-years, 15 of 17 traced adult cases being
+"it got sick from red berries": the poison harmed a flat 22 hp at every eating step, whatever the amount eaten, so a meal that now takes several steps becomes several full doses (healing is +0.05 hp a step).
+The change (--berry-dose, off by default; run on top of --slow-eating): harm = 22 hp and 0.8 pain scaled by the amount eaten (b / 0.3, the old full helping). Total harm per amount eaten is the same as the old rule's: no new number, no tuning.
+Test: 24 real-Earth worlds x 100 days, --slow-eating --berry-dose against --slow-eating alone and the default (parts already run, same seeds); tools/analysis/trace-eye.js and reality-check.js.
+What I expect, and why:
+1. Deaths from "its wounds" fall back to the default's level or below: about 5.6 per 1,000 hominin-life-years or under (the default's own wound deaths are mostly other causes); red-berry wound deaths (traced in seeds 1-4) near zero.
+2. Eating share of awake steps stays about 30%; the poison is now a small tax on eating a bad food, not a death sentence.
+3. Population change, now -2.7% a year with slow eating, improves toward the default's -1.0% by about 1 point; births, hunger deaths (+19% with slow eating) and predator deaths (-22%) change little.
+4. Hyenas near hominins stay up (about +80%): the rise is a separate mechanism (more time at food patches and carcasses); I expect the rise to sit mostly in steps when the hominin is eating.
+Registered tests to report: adults' feeding time over the run (30-50% of the active day); meat intake per adult per day (under about 50 g); both from the trace.
+Decision rule: slow eating + berry dose become the default together if the world still does not collapse (more than 12 of 24 worlds emptied) and wound deaths are no longer elevated. Not held if: wound deaths stay above the default's by more than 30%
+(then there is another cause: ask Opus again); or the eating share falls under 20%.
+Hunting for the other half of the question, not for this entry: whether red-berry avoidance should be learned in one try after one illness (conditioned taste aversion: Domjan et al. 1982; Laska & Metzker 1998); the sim learns 15% per poisoning; a separate hypothesis, its own entry.

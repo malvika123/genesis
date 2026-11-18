@@ -105,9 +105,10 @@ for (const seed of seeds) {
       for (const h of hunters) {
         if (Math.abs(E.dxw(h.x - a.x)) <= 1 && Math.abs(h.y - a.y) <= 1 && !seen.has(h.S.n)) {
           seen.add(h.S.n);
-          const r = R.near[h.S.n] || (R.near[h.S.n] = { all: 0, hungry: 0 });
+          const r = R.near[h.S.n] || (R.near[h.S.n] = { all: 0, hungry: 0, eating: 0 });
           r.all++;
           if (h.e < 40) r.hungry++;
+          if (a.act === 9) r.eating = (r.eating || 0) + 1; // the hominin was eating while this hunter was near (entry 104)
         }
       }
       const q = last.get(a.id) || {};
@@ -123,6 +124,7 @@ for (const seed of seeds) {
     }
     if (!people.length) break;
   }
+  R.meatKgPeople = E.state().eatKg.Person || 0; // kg of meat eaten by people over the run (entry 104: the registered test of under about 50 g a day per adult)
   fs.writeFileSync(path.join(out, 'world-' + seed + '.json'), JSON.stringify(R));
   console.log('world', seed, 'done: person-steps', R.steps, 'deaths', R.deaths.length);
 }

@@ -1,0 +1,51 @@
+worlds 24 24 ; person-steps 4505672 → 4016099
+
+== baby: person-steps 381852 → 339262
+asleep % 29.1 → 29.6 | hungry % 0.1 → 0.4 | thirsty % 0.0 → 0.0 | in water % 8.7 → 5.8
+squares moved per 100 awake steps 4.9 → 3.2
+act % of steps awake: E 8.9→9.8 | SE 4.5→4.9 | S 10.7→11.5 | SW 5.9→6.5 | W 11.9→11.8 | NW 5.0→4.8 | N 11.2→10.8 | NE 5.0→4.9 | stay 3.7→2.8 | eat 2.8→9.0 | drink 2.3→1.8 | sleep 41.1→42.1 | mate 2.8→1.1 | attack 4.4→3.7 | give 3.4→2.6 | take 4.4→3.1 | drop 4.3→3.0 | strike 7.1→5.8 | climb 1.8→2.1
+
+== child: person-steps 1262557 → 1154615
+asleep % 29.4 → 29.4 | hungry % 0.7 → 1.4 | thirsty % 0.0 → 0.0 | in water % 7.6 → 6.7
+squares moved per 100 awake steps 5.2 → 4.0
+act % of steps awake: E 11.2→9.3 | SE 4.1→4.0 | S 13.3→10.4 | SW 4.8→4.7 | W 11.2→9.2 | NW 4.0→3.8 | N 13.2→9.8 | NE 4.8→4.4 | stay 2.4→1.6 | eat 5.6→28.5 | drink 1.9→1.3 | sleep 41.7→41.6 | mate 7.3→2.2 | attack 1.0→0.8 | give 1.8→1.2 | take 2.7→1.7 | drop 2.7→1.6 | strike 6.5→4.3 | climb 1.3→1.2
+
+== adult: person-steps 2861263 → 2522222
+asleep % 29.4 → 29.4 | hungry % 1.4 → 2.2 | thirsty % 0.0 → 0.0 | in water % 8.5 → 7.0
+squares moved per 100 awake steps 6.9 → 4.7
+act % of steps awake: E 11.2→8.9 | SE 4.1→3.8 | S 12.8→9.2 | SW 5.3→4.6 | W 10.8→8.2 | NW 4.4→3.9 | N 12.6→8.9 | NE 5.2→4.3 | stay 2.7→1.8 | eat 4.5→30.4 | drink 1.8→1.2 | sleep 41.7→41.6 | mate 10.8→6.6 | attack 0.4→0.4 | give 1.9→1.2 | take 2.4→1.4 | drop 2.5→1.4 | strike 5.3→2.8 | climb 1.2→0.9
+
+== steps with a hunter in the same or a neighbouring square, per 1,000 person-steps (all ages); and with a hungry hunter (energy under 40)
+Hyena 8.2 → 14.9 | hungry hunter 0.2 → 0.3
+Leopard 11.1 → 8.0 | hungry hunter 0.4 → 0.3
+Sabre-tooth 6.8 → 4.5 | hungry hunter 0.8 → 0.3
+
+== deaths by class and cause (count)
+adult: drowned 1 → 1
+adult: giving birth 8 → 7
+adult: hunger 111 → 116
+adult: illness 18 → 17
+adult: its wounds 42 → 103
+adult: killed by a predator (Hyena) 67 → 85
+adult: killed by a predator (Leopard (wounds)) 1 → 2
+adult: killed by a predator (Leopard) 132 → 52
+adult: killed by a predator (Sabre-tooth (wounds)) 1 → 1
+adult: killed by a predator (Sabre-tooth) 74 → 48
+adult: old age 191 → 194
+baby: drowned 4 → 0
+baby: hunger 1 → 6
+baby: illness 24 → 19
+baby: its wounds 3 → 6
+baby: killed by a predator (Hyena) 2 → 3
+baby: killed by a predator (Leopard) 12 → 0
+baby: killed by a predator (Sabre-tooth) 10 → 2
+child: drowned 7 → 0
+child: hunger 31 → 28
+child: illness 30 → 33
+child: its wounds 43 → 55
+child: killed by a predator (Hyena) 38 → 48
+child: killed by a predator (Leopard (wounds)) 1 → 0
+child: killed by a predator (Leopard) 53 → 26
+child: killed by a predator (Sabre-tooth (wounds)) 1 → 0
+child: killed by a predator (Sabre-tooth) 32 → 27
+babies: 56 baby deaths, mother already dead in 28 → 36 baby deaths, mother already dead in 19
