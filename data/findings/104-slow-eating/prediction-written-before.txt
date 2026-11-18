@@ -1,0 +1,15 @@
+Entry 104: slow eating — a hominin can eat only as fast as real apes take in food. Written 18 Nov 2026, before the change is built or run.
+The problem (measured 18 Nov, seed 9, real Earth, 10 days): adults eat in 2% of awake steps (entry 101: eat or strike 5-6%), and the median eating step adds 12.8 energy units, about 3,100 kcal, nearly two days' need in 15 minutes.
+Wild chimpanzees take in about 8.8 kcal a minute of feeding and feed about 300 minutes a day (Kanyawara; Uwimbabazi et al. 2016), 36-42% of the active day. Sources: docs/reviews/2026-11-18-feeding-rates-sources.md.
+The change (--slow-eating; off by default until measured): for hominins, each 15-minute eating step takes at most the food a real ape could eat in 15 minutes: fruit 12.2 kcal/min; leaves and other plants 7.8; roots 8.8
+(assumption, 6.0-12.2); nuts, cooked food and red berries 12.2 (assumption: the fruit rate); meat at most 25% of a day's need per step (assumption, 10-25%). The amount taken is limited, not the food's energy: nothing is wasted.
+Test: 24 real-Earth worlds x 100 days, slow eating against the default, same seeds; tools/analysis/trace-eye.js (share of awake steps eating, hunger) and the reality checks.
+What I expect, and why:
+1. The share of adults' awake steps spent eating rises from about 2-6% to 20-40% (a day's need now takes hours), toward the real 36-42%. I do not expect it to land exactly: the brains learned with big meals and must learn to keep eating.
+2. Hunger deaths rise (more steps needed to feed; a hungry hominin far from food cannot catch up in one step), by between 20% and 150% a life-year; the population falls; possibly more worlds empty.
+3. Fewer steps left for travel, striking and taking: striking and taking fall.
+4. Time near hunters changes little per step, but hominins stay longer at food patches.
+5. Births fall if mothers cannot feed fast enough (nursing costs).
+Decision rule written now: slow eating is the realism rule (ape intake rates). It becomes the default unless the world collapses (people extinct in more than 12 of 24 worlds); then something real is missing (for example the richer food of
+open country, meat, or the fallback foods), and I stop and look for it with the owner and Fable instead of adjusting the rates.
+Not held if: the eating share stays under 10% of awake steps (the cap is not binding) or goes over 60%.

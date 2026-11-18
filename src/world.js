@@ -97,6 +97,7 @@ function buildWorld(cfg) {
     SOC.peerLo = cfg.peerLo === undefined ? 0.19 : Number(cfg.peerLo);
     SOC.copyThin = cfg.copyThin === undefined ? 0 : Number(cfg.copyThin);
   }
+  SOC.slowEat = cfg.slowEating === true; // (entry 104) eating only as fast as wild apes take in food; off: the old rule (a day's food in one step)
   SOC.babyNoAttack = cfg.babiesAttack !== true; // a carried infant cannot attack (entry 100); on: the old rule, it could
   SOC.needEye = cfg.needWeightedEye === true; // on: the old rule (the eye sees food and water more strongly the more the body needs them); default since entry 97: the eye reports only how much is there (hunger and thirst reach the brain by their own inputs)
   SOC.momPull = cfg.motherPull !== false; // off: a mother goes to her child only when it cries (the old rule)

@@ -954,7 +954,7 @@ function sim() {
       }
       if ((a.sp === 0 || a.S.omni) && COOK[i] > 0.05) {
         // food cooked by fire: soft, easy to chew, and it gives more energy than raw
-        const b = Math.min(COOK[i], 0.3);
+        const b = Math.min(COOK[i], 0.3, eatCap(a, SOC.rateFruit) / (120 * MEAL(a)));
         COOK[i] -= b;
         a.e = Math.min(100, a.e + b * 120 * MEAL(a));
         if (hu > 0.5) a.ev[2] = 'it ate food cooked by fire after going hungry on day ' + dn;
@@ -964,7 +964,7 @@ function sim() {
           log(a.name + ' ate food cooked by a fire.');
         }
       } else if (poison[i] && f > 0.05) {
-        const b = Math.min(f, 0.3);
+        const b = Math.min(f, 0.3, eatCap(a, SOC.rateFruit) / (10 * MEAL(a)));
         food[i] -= b;
         a.e = Math.min(100, a.e + b * 10 * MEAL(a));
         a.hp -= 22;
@@ -990,7 +990,7 @@ function sim() {
           // the old rule (a flake in the hand while eating cuts)
           cutAct = kgMode && SOC.cutAct,
           cutHere = cutAct ? Math.min(m.cut || 0, m.meat * m.kgU) : 0,
-          b = kgMode
+          b0 = kgMode
             ? cutAct
               ? cutHere > 0.01
                 ? Math.min(cutHere, SOC.biteFlakeKg) / m.kgU
@@ -998,6 +998,7 @@ function sim() {
               : Math.min(m.meat, (a.hand === 3 ? SOC.biteFlakeKg : SOC.biteBareKg) / m.kgU)
             : Math.min(m.meat, a.sp === 0 ? (a.hand === 3 ? SOC.cutFlake : SOC.cutBare) : 0.3),
           rot = rotten(m);
+        const b = kgMode ? Math.min(b0, meatCapB(a, m)) : b0; // (entry 104) at most SOC.meatStep of a day's need a step
         if (cutHere > 0.01) m.cut = cutHere - b * m.kgU;
         m.meat -= b;
         if (a.sp === 0 && m.kgU) eatKg.Person = (eatKg.Person || 0) + b * m.kgU; // the record (the ledger; changes nothing)
@@ -1027,7 +1028,7 @@ function sim() {
         }
       } else if ((a.sp === 0 || a.S.omni) && fruit[i] > 0.05) {
         // fruit from the trees: more filling than leaves and roots
-        const b = Math.min(fruit[i], 0.4);
+        const b = Math.min(fruit[i], 0.4, eatCap(a, SOC.rateFruit) / (70 * MEAL(a)));
         fruit[i] -= b;
         a.e = Math.min(100, a.e + b * 70 * MEAL(a));
         if (hu > 0.5) a.ev[2] = 'it ate fruit after going hungry on day ' + dn;
@@ -1044,7 +1045,7 @@ function sim() {
           pd = dugHere ? 1 : SOC.digAct ? SOC.digBare : a.hand === 2 ? SOC.digStick : a.hand === 3 ? SOC.digFlake : a.hand === 1 ? SOC.digStone : SOC.digBare;
         if (!dugHere) a.e -= 0.15;
         if (rnd() < pd) {
-          const b = Math.min(dugHere ? DUG[i] : ROOT[i], 0.3);
+          const b = Math.min(dugHere ? DUG[i] : ROOT[i], 0.3, eatCap(a, SOC.rateRoot) / (SOC.rootVal * MEAL(a)));
           if (dugHere) DUG[i] -= b;
           else ROOT[i] -= b;
           a.e = Math.min(100, a.e + b * SOC.rootVal * MEAL(a)); // roots and tubers (SOC.rootVal: an assumption, tested lower)
@@ -1065,7 +1066,7 @@ function sim() {
         // spend about a fifth of their feeding time on leaves and lean on them when fruit is scarce. They give
         // less a minute than ripe fruit (S.leaf of it: Kibale chimpanzees, Uwimbabazi et al. 2016); a band
         // of apes does not strip a forest of its leaves, so the trees are not thinned.
-        const b = 0.4;
+        const b = Math.min(0.4, eatCap(a, SOC.rateLeaf) / (70 * a.S.leaf * MEAL(a)));
         a.e = Math.min(100, a.e + b * 70 * a.S.leaf * MEAL(a));
         if (hu > 0.5) a.ev[2] = 'it ate leaves after going hungry on day ' + dn;
         did(a, 'leaves');
@@ -1075,7 +1076,7 @@ function sim() {
         }
       } else if (a.sp === 0 && f > 0.05) {
         // people cannot digest grass: chewing it gives almost nothing
-        const b = Math.min(f, 0.2);
+        const b = Math.min(f, 0.2, eatCap(a, SOC.rateLeaf) / (1 * MEAL(a)));
         a.e = Math.min(100, a.e + b * 1 * MEAL(a));
         food[i] -= b * 0.3;
       } else if (a.S.omni && f > 0.05) {
@@ -1316,7 +1317,7 @@ function sim() {
         // the old rule (--easy-nuts): every strike on a nut opens it
         a.stk = 'nut';
         a.stkOk = tick;
-        const b = Math.min(nut[i], 0.25);
+        const b = Math.min(nut[i], 0.25, eatCap(a, SOC.rateNut) / (110 * MEAL(a)));
         nut[i] -= b;
         a.e = Math.min(100, a.e + b * 110 * MEAL(a));
         a.nuts++;
@@ -1341,7 +1342,7 @@ function sim() {
         a.nsk = sk + SOC.nutG * (1 - sk);
         if (rnd() < p) {
           a.stkOk = tick;
-          const b = Math.min(nut[i], 0.25);
+          const b = Math.min(nut[i], 0.25, eatCap(a, SOC.rateNut) / (110 * MEAL(a)));
           nut[i] -= b;
           a.e = Math.min(100, a.e + b * 110 * MEAL(a));
           a.nuts++;
@@ -1774,6 +1775,12 @@ function gulp(a, kg) {
 // USDA; elk 111, moose 102, caribou 127), and a hominin needs 86 × weight^0.792 kcal a day (Leonard & Robertson 1997: about 1,270 at
 // 30 kg, 1,660 at 42 kg), so a kg is worth that share of the day's energy (the day's burn of the store, before brain and genes).
 const homKgE = (a) => (a.S.dE * BURN(a) * SOC.meatKcal) / (86 * bodyKg(a) ** 0.792);
+// (entry 104) slow eating: a hominin eats only as fast as wild apes take in food (kcal a minute: Uwimbabazi et al. 2016, Kanyawara; docs/reviews/2026-11-18-feeding-rates-sources.md).
+// kcalE: kcal in energy units (a day's need is S.dE units ≈ 86·kg^0.792 kcal, as homKgE); eatCap: the most energy one 15-minute step of eating a food can give; Infinity when off (the old rule).
+// The amount taken is limited, not the food's energy: nothing is wasted. --slow-eating
+const kcalE = (a, kcal) => (kcal * a.S.dE * BURN(a)) / (86 * bodyKg(a) ** 0.792),
+  eatCap = (a, rate) => (SOC.slowEat && a.sp === 0 ? kcalE(a, rate * 15) : Infinity),
+  meatCapB = (a, m) => (SOC.slowEat && a.sp === 0 ? (SOC.meatStep * a.S.dE * BURN(a)) / (m.kgU * homKgE(a)) : Infinity);
 const preyKg = (t) => (t.drawKg !== undefined ? t.drawKg : t.S.mass * (t.age < t.S.mat ? clamp(0.1 + (0.9 * t.age) / t.S.mat, 0.1, 1) : 1)); // drawKg: the animal met in a herd (A36)
 const marrowAt = (x, y) => BODIES.find((b) => b.x === x && b.y === y && b.marrow > 0.01) || null;
 function walkCost(a) {
@@ -1829,7 +1836,7 @@ const hunterSeen = (x) => {
   return false;
 };
 const leafy = (a, i) => a.sp === 0 && SOC.leaves && a.S.leaf > 0 && tree[i] > 0.3 && !water[i];
-const SOC = { fullBrakeOn: true, fullBrake: 12, atkP: 0.6, atkEasy: 0.9, fruitCal: true, fruitHang: 1 / 12, mutP: 0.2, mutStep: 0.3, wireMutP: 0.03, wireMutSd: 0.4, digAct: true, preyFlight: true, campFix: true, cutAct: true, cutKg: 0.75, fleshOnly: true, fleshShare: 0.5, rotBySize: true, marrowKg: true, marrowFrac: 0.0025, marrowKcal: 7860, stickHumid: true, brandByDry: true, fireNatural: true, rotByKg: true, homMeatKg: true, biteBareKg: 0.25, biteFlakeKg: 0.75, meatKcal: 1140, herdYoung: true, youngShare: 0.25, forestPrey: 1000, meatMemory: true, keepKill: true, homStrikeKg: true, huntPull: true, atkFixed: 0.25, gut: true, gutShare: 0.25, digestH: 24, mealSleep: 2, preyMap: false, preyLevel: 5000, buffShare: 0.5, preyRegrow: 0.3, preyZone: 1, preyRule: 'soft', bigK: 2, preyMaxX: 1, smallPrey: true, maxPreyKg: 15, marrow: true, marrowShare: 0.15, marrowVal: 110, digStick: 0.55, digFlake: 0.4, digStone: 0.3, digBare: 0.15, sedges: true, sedgeCap: 0.5, africanNuts: true, rootVal: 80, voiceGenes: true, fireMaking: true, founderElders: 0.12, brainCost: true, brainF: 0.1, carry: true, carryAge: 2, walkE: true, walkJ: 4, pal: 1.7, growBodies: true, massF: 30, massM: 42, swimLearn: true, swimDeep: 0.02, swimShallow: 0.004, swimWatch: false, homFish: false, huntP: 0.25, flakeP: 0.05, cutFlake: 0.35, cutBare: 0.12, hairy: true, hardNuts: true, nutP0: 0.02, nutCeil: 0.83, nutG: 1 - Math.pow(0.2, 1 / 500), copyNuts: true, fireWatch: false, copying: true, copyByResult: true, copySeq: true, copyClose: true, copyWorked: true, backReplay: true, calmValue: true, grassPull: false, disease: true, diseaseRate: 1 / 7, cycleChance: true, conceive: 0.2, nearPrey: true, preyRadius: 8, rescue: true, rescueRate: 1, rescueBelow: 4, newMating: true, maleWaitH: 1, vicarGene: true, peopleCap: false, apeCare: true, refeed: true, refeedAt: 20, momPull: true, needEye: false, babyNoAttack: true, watchWho: false, watchWhat: false, noPathCopy: false, noVoiceCopy: false, honestHurt: false, watchSuccess: false, watchSteps: 2, peerHi: 0.5, peerLo: 0.19, peerTool: 3, peerMom: 3, copyThin: 0, cycle: true, mood: true, oneMove: true, temper: true, pcare: true, hungerFirst: true, hungerK: 6, practice: false, flight: true, kleiber: true, grassEye: false, loss: true, resume: 74 / 365, lust: 2, leaves: true, vic: true, pick: true, sound: true, calls: true, modern: false, home: true, earth: false, care: true, shelter: true, shield: false, trees: true },
+const SOC = { fullBrakeOn: true, fullBrake: 12, atkP: 0.6, atkEasy: 0.9, fruitCal: true, fruitHang: 1 / 12, mutP: 0.2, mutStep: 0.3, wireMutP: 0.03, wireMutSd: 0.4, digAct: true, preyFlight: true, campFix: true, cutAct: true, cutKg: 0.75, fleshOnly: true, fleshShare: 0.5, rotBySize: true, marrowKg: true, marrowFrac: 0.0025, marrowKcal: 7860, stickHumid: true, brandByDry: true, fireNatural: true, rotByKg: true, homMeatKg: true, biteBareKg: 0.25, biteFlakeKg: 0.75, meatKcal: 1140, herdYoung: true, youngShare: 0.25, forestPrey: 1000, meatMemory: true, keepKill: true, homStrikeKg: true, huntPull: true, atkFixed: 0.25, gut: true, gutShare: 0.25, digestH: 24, mealSleep: 2, preyMap: false, preyLevel: 5000, buffShare: 0.5, preyRegrow: 0.3, preyZone: 1, preyRule: 'soft', bigK: 2, preyMaxX: 1, smallPrey: true, maxPreyKg: 15, marrow: true, marrowShare: 0.15, marrowVal: 110, digStick: 0.55, digFlake: 0.4, digStone: 0.3, digBare: 0.15, sedges: true, sedgeCap: 0.5, africanNuts: true, rootVal: 80, voiceGenes: true, fireMaking: true, founderElders: 0.12, brainCost: true, brainF: 0.1, carry: true, carryAge: 2, walkE: true, walkJ: 4, pal: 1.7, growBodies: true, massF: 30, massM: 42, swimLearn: true, swimDeep: 0.02, swimShallow: 0.004, swimWatch: false, homFish: false, huntP: 0.25, flakeP: 0.05, cutFlake: 0.35, cutBare: 0.12, hairy: true, hardNuts: true, nutP0: 0.02, nutCeil: 0.83, nutG: 1 - Math.pow(0.2, 1 / 500), copyNuts: true, fireWatch: false, copying: true, copyByResult: true, copySeq: true, copyClose: true, copyWorked: true, backReplay: true, calmValue: true, grassPull: false, disease: true, diseaseRate: 1 / 7, cycleChance: true, conceive: 0.2, nearPrey: true, preyRadius: 8, rescue: true, rescueRate: 1, rescueBelow: 4, newMating: true, maleWaitH: 1, vicarGene: true, peopleCap: false, apeCare: true, refeed: true, refeedAt: 20, momPull: true, needEye: false, babyNoAttack: true, slowEat: false, rateFruit: 12.2, rateLeaf: 7.8, rateRoot: 8.8, rateNut: 12.2, meatStep: 0.25, watchWho: false, watchWhat: false, noPathCopy: false, noVoiceCopy: false, honestHurt: false, watchSuccess: false, watchSteps: 2, peerHi: 0.5, peerLo: 0.19, peerTool: 3, peerMom: 3, copyThin: 0, cycle: true, mood: true, oneMove: true, temper: true, pcare: true, hungerFirst: true, hungerK: 6, practice: false, flight: true, kleiber: true, grassEye: false, loss: true, resume: 74 / 365, lust: 2, leaves: true, vic: true, pick: true, sound: true, calls: true, modern: false, home: true, earth: false, care: true, shelter: true, shield: false, trees: true },
   OUCH = [],
   PREPARED = { bitten: 1, killed: 1, prey: 0.9, fire: 1, fall: 1, drowned: 1, berries: 1, meat: 1, lightning: 0.6, wounds: 0.5 },
   OUCHW = {

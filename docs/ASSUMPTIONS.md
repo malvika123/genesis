@@ -286,6 +286,19 @@ Tennie, Call & Tomasello 2009; Hobaiter et al. 2014). Calls are not copied (`--n
 visible here, the case where chimpanzees emulated rather than copied sequences, Horner & Whiten 2005). "Successful" means seen to succeed (`--honest-success`), a Laplace estimate of the results seen — an assumption standing in
 for Kendal et al. 2015's "expert".
 
+## Slow eating (registered 18 Nov 2026, entry 104; sources `docs/reviews/2026-11-18-feeding-rates-sources.md`; used only with `--slow-eating`)
+
+The most food a hominin can take in during one 15-minute eating step, as kcal a minute (converted to energy units with a day's need of 86·kg^0.792 kcal). Each a **hypothesis**: refuted if adults' daily feeding time over a year falls outside
+30–50% of the active day (wild chimpanzees: about 300 minutes a day, 36–42%: Kanyawara, Uwimbabazi et al. 2016; Waibira 36–37%).
+
+| Number | Value (range) | Status |
+|---|---|---|
+| `SOC.rateFruit` | 12.2 kcal a minute (8.8 mean of all foods – 12.2) | **sourced**: ripe fruit 12.2 ± 8.7 kcal/min, Kanyawara wild female chimpanzees (Uwimbabazi et al. 2016, PeerJ Preprints 4:e1877; preprint, provisional) |
+| `SOC.rateLeaf` | 7.8 kcal a minute | **sourced**: young leaves 7.8 ± 7.9 kcal/min (same) |
+| `SOC.rateRoot` | 8.8 kcal a minute (6.0–12.2) | **assumption**: no ape rate for dug roots; the all-food mean, bounded by pith (6.0) and ripe fruit (12.2) (same source); Mikea children 656 net kcal/h ≈ 10.9 kcal/min with tools, an upper reference |
+| `SOC.rateNut` | 12.2 kcal a minute (8.8–12.2) | **assumption**: no verified kcal rate for nut-cracking (Günther & Boesch 1993 not read); the fruit rate; also used for cooked food and red berries |
+| `SOC.meatStep` | 0.25 of a day's need a step (0.10–0.25) | **assumption**: a share of a 3–10 kg carcass at most 10–25% of a day per step (raw meat about 1.3–1.5 kcal/g, not checked); chimpanzee meat intake 7–55 g/day on average (Gombe, Ngogo, secondary); refuted if yearly meat intake per adult exceeds about 50 g/day |
+
 ## To do
 
 - Audit the older parts of the model the same way (temperatures, energy use, foods, predators, sound…).
