@@ -158,7 +158,7 @@ function delay(E, a, D) {
 
 // The conjunctive task (entry 112; Opus's design, 18 Nov). Every step is one trial: a cue a (one of P/2) and a context c (one of 2) are shown, each on its own neutral input, with the always-on input; the right act is TAKE or STRIKE by
 // T_a XOR c, where T_a alternates 0,1,0,1 over the cues (so for P >= 4 no weights from the single inputs to the act can solve it: a direct path is linear; P = 2 is solvable directly: the gate). The control (`control`)
-// gives every combination its own input (a lookup table, no combination needed). Reward 1 for the right act, next step. "Learned": at least 60% right over 2,000 steps (chance with 19 acts is about 10%).
+// gives every combination its own input (a lookup table, no combination needed). Reward 1 for the right act, next step. "Learned": at least 75% right over 2,000 steps (a brain that always picks one of the two acts is right 50% of the time; chance with 19 acts is about 10%).
 function conj(E, a, P, control) {
   const L = [];
   for (let i = E.IB + 12; i <= E.IB + 26; i++) L.push(i); // 15 neutral inputs
@@ -174,7 +174,7 @@ function conj(E, a, P, control) {
     r = act === acts[want] ? 1 : 0;
     win.push(r); right += r;
     if (win.length > 2000) right -= win.shift();
-    if (t >= 2000 && right >= 1200) return t + 1;
+    if (t >= 2000 && right >= 1500) return t + 1;
   }
   return null;
 }
