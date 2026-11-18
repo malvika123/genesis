@@ -61,6 +61,26 @@ Read this first in a new session, then **`docs/MASTER-PLAN.md` (the one plan to 
 - Pitfalls: `hunt-measure.js` and `hominin-attacks.js` re-read the code for each world (never edit `src/` while they run); in zsh
   `set -- $a` does not split words; read a hunter's stomach before its attack.
 
+## 18 Nov: the brain question is the master plan's frame (read this first)
+
+The owner (18 Nov): the project should revolve around how hominins would have expanded their brains. Opus reviewed (adopt with changes) and the owner said "do as Opus suggested": `docs/MASTER-PLAN.md` section 1 now opens with the organising question; the stages are unchanged; step 0.11
+(measuring only: entry 105, the gene trace, and the chain probe at three brain sizes) is added; the brain stop rule moves to the end of stage 5; F7's mid-February stop rule is unchanged. Opus's order: finish slow eating (104) → entry 105 (queued: `~/scratchpad/run105.sh` waits for 104) → chain probe by
+brain size → honest watching → defence and several bands → the mother's share of a child's brain cost → founder arms. Not: cooking, language, group-size rewards, raising 64 units, changing the learning rule for this. See the backlog section "The brain question is now the master plan's frame".
+
+## 18 Nov, NEXT TASK (ready for Sonnet): run and write up entry 104, slow eating
+
+- Built on branch `slow-eating` (worktree `~/genesis-wt/slow-eating`, commit after `percept`): `--slow-eating` caps how much a hominin eats in one 15-minute step at wild-ape intake rates (sources
+  `docs/reviews/2026-11-18-feeding-rates-sources.md`; numbers registered in `docs/ASSUMPTIONS.md` "Slow eating"). Checked: registry test passes; IDENTICAL worlds with the switch off (seeds 1–2 × 20 days).
+  Also run the 100-day identical check on one seed: `SEEDS=1 DAYS=100 tools/identical-worlds.sh percept` (from the worktree).
+- Prediction (written first): `data/findings/104-slow-eating/prediction-written-before.txt` — read it; it has the decision rule (adopt as default unless people die out in more than 12 of 24 worlds; then STOP and ask Opus/Fable).
+- Runs (from the worktree, 4 processes, `nice -n 19`, one batch at a time, never edit `src/` while they run, never commit while `npm test` runs):
+  1. `node tools/analysis/trace-eye.js SEEDS 100 data/findings/104-slow-eating/trace-slow --slow-eating` for seeds 1–24 in four processes (1,2,3,4,5,6 / 7,…,12 / 13,…,18 / 19,…,24), and the same without the switch into
+     `trace-default`; then `node tools/analysis/trace-eye.js --compare data/findings/104-slow-eating/trace-default data/findings/104-slow-eating/trace-slow` → the eat share of awake steps (adults' "eat" act), hungry steps, deaths.
+  2. `node tools/analysis/reality-check.js SEEDS 100 data/findings/104-slow-eating/rc --slow-eating` (seeds 1–24, four processes), `--summary`; compare with entry 102 (the real-Earth default).
+- Write entry 104 in `docs/FINDINGS.md` (before "## Open questions"), held/not held per item; CHANGELOG; then merge `slow-eating` into `percept` (if adopted, flip the default as entry 97 did for the eye: `slowEat` default true,
+  the setting `kind: 'off'` with flag `fast-eating`, identical check that `--fast-eating` gives the old worlds), release routine (tests, page check, merge develop, push develop alone), regenerate `docs/PREDICTIONS.md`.
+- Then: honest watching again (entry 101 follow-ups), then defence per `docs/design/defence.md`.
+
 ## 18 Nov morning: where things stand (read this first)
 
 - **Released (develop `4bc39ef`):** entries 99–103. Honest watching is merged behind six switches, all off (`--honest-watching`); experiments run on the real Earth by default (`--made-up-planet` for the old planet).
@@ -75,7 +95,7 @@ Read this first in a new session, then **`docs/MASTER-PLAN.md` (the one plan to 
 ## 17 Nov, later: v0.11.0 and what changed (read this first)
 
 - **Experiments default to the real Earth since entry 102** (the owner's choice, 17 Nov); every table before it is a made-up planet (`--made-up-planet`). Entry 102 is the real-Earth baseline: 4 of 7 reality rows pass, population −1.0% a year.
-- **Entry 101 (honest watching) is in progress on the `honest-watching` branch** (worktree `~/genesis-wt/honest-watching`): arms A (old copying), B0 (too-low rate), C (no copying) done on the made-up planet; B1 (corrected) running; to re-run on the real Earth after merging. First look: copying, even the old mind-reading kind, barely changes skills.
+- **Entry 101 (honest watching) is merged and released** (the `honest-watching`, `eye-honest`, `ui-actions` and `ui-voice` worktrees were removed 18 Nov; the branches remain, all merged into `percept`). Only `~/genesis-wt/slow-eating` is live.
 
 - **The default eye is honest** (entry 97): food, water and prey are seen by how much is there, not how much the body needs it. `--need-weighted-eye` restores the old eye. **Every table before v0.11.0 used the old eye.**
   Baselines re-made in entry 98 (24 × 100 days, both eyes): the same 3 of 7 reality rows pass (3 of the 5 with sourced bands) (survival to 15, life expectancy, birth spacing); both eyes fail babies dying (too few), age at first birth (too high) and the

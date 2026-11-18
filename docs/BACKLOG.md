@@ -368,3 +368,27 @@ Adults in the sim eat or strike in only **5–6% of waking steps**; wild chimpan
 It shapes everything: time left for travel and danger, and how much there is for the young to watch (honest-watching bouts run at 0.06–0.13 an hour against the registered 0.3–1.5 because elders are rarely foraging).
 Next: source intake rates (grams per minute by food: fruit, leaves, roots, meat, nuts) and daily feeding hours; find why the sim's are fast; fix behind a switch with a prediction; this is the faithful-day table's first row (hours
 feeding, resting, travelling). Then test honest watching again.
+
+## Does a bigger brain open possibilities and pay? (the owner, 18 Nov 2026: "if they somehow started to expand their brains, they will have potential to be different than apes"; extends the second question)
+A bigger brain is necessary but not enough: its extra capacity must be usable and must pay for itself. Three measurements, in order, all measuring-only or one test switch, each with a prediction first:
+1. **Selection trace (entry 105, queued):** the slope of children borne on inherited brain size, against the neutral marker's drift. Small real effects can be missed with a few hundred adults: "no sign" is never "no effect".
+2. **A controlled founder comparison:** a test switch for founders' brain-size trait `bs` (today 0.27–0.36 of the 64-unit ceiling, about 17–23 units; arms about 0.45–0.55 and 0.6–0.7), everything else the same; measure survival, children raised, skills, repeats.
+   It answers "does a bigger brain pay here, and how much" in one run, without waiting for evolution.
+3. **The potential, directly:** `tools/analysis/chain-probe.js` (entry 87: chains of 2 learned, 3 by half, 4–5 none, a cue held 2–4 steps) with brains of different sizes. If extra units lift the chain length or memory, bigger brains really open what can be learned
+   (the "potential"); if not, size alone is not the limit and the missing thing is elsewhere (the learning rule, the world's rewards).
+Not: raising the 64-unit ceiling (that is the modern ceiling; the early–modern range fits inside it; beyond it there is no evidence, and runs slow).
+
+## The brain question is now the master plan's frame (the owner, 18 Nov 2026: "do as Opus suggested"; `docs/MASTER-PLAN.md` section 1 and step 0.11; review `docs/reviews/2026-11-18-opus-brain-question.md`)
+To do, in Opus's order, after slow eating (entry 104) and the gene trace (entry 105): (a) **the chain probe at brain sizes 0.3, 0.5, 0.7** (the probe may need a way to set the brain's size: check `tools/analysis/chain-probe.js`), prediction first: extra units will not lift chain length;
+(b) honest watching again once feeding time is fixed (milestone 2, the tradition question); (c) defence and several bands (without them no band lasts long enough for selection); (d) **the mother's share of a child's brain cost** — today a flat transfer of 0.03 whatever the infant's
+`bs` (`src/sim.js` ~111), which makes the life-history and cooperative-breeding ingredients test nothing; (e) only then the controlled founder arms (mixed bands, brain cost crossed on/off, a learning-frozen arm). Register the mutation rate (20% a birth, ±15% is far above real mutation: Houle) and
+run both ends before the relay. Sources to read before any number goes in code: Pontzer et al. 2016, Muthukrishna et al. 2018, Hrdy 2009, Hawkes 1998, Isler & van Schaik, Kuzawa et al. 2014, MacLean et al. 2014, Deaner et al. 2007, and endocranial volumes.
+
+
+## Caves (the owner, 18 Nov 2026: "factual reality over anything"; evidence `docs/reviews/2026-11-18-caves-sources.md`)
+At 2.5 Ma there is no evidence that hominins used caves (South African cave sites are predator lairs; first solid habitual use about 1 Ma). The sim gave caves strong cover (like a big tree, 0.9) and so a pull for sleepers and for shelter from rain and wind (`src/forest.js` `cover`).
+Caves are about 0.5% of land squares, usually none near the band (3 worlds, 30 days: 0–2% of sleeping steps in a cave). Built on branch `no-caves` behind `--no-cave-shelter` (default old until measured, then flipped: factual reality first): caves keep only the modest thermal effect (`src/climate.js`).
+**Not built:** a predator pull to caves (leopards and hyenas den in caves: Brain; but no rates), the cool-off use by choice when hot (an inference from Fongoli chimpanzees). Both are candidates with their own prediction.
+- **Swimming rates to check against evidence (the owner's question, 18 Nov):** skill starts at 0 and is learned by practice (+0.004 a step wading, +0.02 in deep water, children ×2; `SOC.swimShallow`, `SOC.swimDeep`): an adult wading reaches "can swim" after about 170 steps, roughly 3½ days of waking time. The rates are a registered assumption; the evidence is that apes avoid deep water and can drown and two captive apes raised by
+  people learned to swim (Bender & Bender 2013); no hominin evidence; whether a few days of wading is realistic is **not checked** (look for how fast young apes and children learn to swim). The page now shows the stroke only for those with skill 0.5 or more (18 Nov).
+- **A tool that ignores an unknown flag hides mistakes (found 18 Nov):** `fromArgs` in `tools/experiment-core.js` silently drops an unknown `--flag`, so a queued arm ran the default (entry 105: slow-100 was a duplicate of default-100). Make an unknown flag an error in `experiment.js`, `reality-check.js`, `trace-eye.js`, `watch-trace.js`, `gene-trace.js`, `long-run.js`; and have every summary print the switches it ran with.
