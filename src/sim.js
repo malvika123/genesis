@@ -517,7 +517,7 @@ function sim() {
     if (!a.found && a.age % DAY === a.id % DAY && a.age >= S.mat && a.age < S.mat * 1.6) a.pruned += prune(a);
     const V = forward(a.lw, x, a.h, a.z, a.nh, RF, a.zv, RFV);
     // the brain's state now becomes its short-term memory for the next step
-    for (let j = 0; j < NM; j++) a.hm[j] = a.h[j];
+    memEcho(a); // the brain's last state, through the memory slots (today: units 0-7; --memory-from-layout: from the inherited layout)
     const pl = young
       ? S.plast
       : a.age < S.mat * 2.2

@@ -23,19 +23,20 @@ const BRAINS = arg('brains', 10),
   SEED = arg('seed', 1),
   ONLY = (process.argv[process.argv.indexOf('--only') + 1] || '').split(',').filter(Boolean), // e.g. --only chain2,delay1
   NEUTRAL = process.argv.includes('--neutral'), // entry 108: the probe without the confound Opus found (inborn hand reflexes on the chain's input states): neutral wiring on those inputs, a random assignment of the five acts to the chain's steps, and the starting choice probability of each step reported
+  FORCEM = process.argv.includes('--force-memory') ? arg('force-memory', 0) : null, // entry 111: force the number of memory-region units at 19 units: 0 = none (a lesion), 3 = the founders', 6 = three more
   BS = process.argv.includes('--bs') ? arg('bs', 0) : null; // brain size, the share of the 64-unit ceiling the brain has grown to (entry 107: the chain probe by size); default: as before
 
 function engine() {
   return new Function(
     engineSource() +
-      '\nreturn { setSeed, reset, ag: () => ag, child, mk, forward, trace, fadeTraces, learnStep, notePath, backReplay, sample, grownUnits, rnd, GAM, IB, NA, NM, NI, TY, A_TAKE, A_STRIKE, A_EAT, A_GIVE, A_DROP, A_CLIMB, A_STAY, A_SLEEP };'
+      '\nreturn { firstLayout, memEcho, setSeed, reset, ag: () => ag, child, mk, forward, trace, fadeTraces, learnStep, notePath, backReplay, sample, grownUnits, rnd, GAM, IB, NA, NM, NI, TY, A_TAKE, A_STRIKE, A_EAT, A_GIVE, A_DROP, A_CLIMB, A_STAY, A_SLEEP };'
   )();
 }
 
 // a fresh child's brain, born of two founders of a real world, grown to the age of weaning's end (it learns as a youngster does)
 function newLearner(E, s) {
   E.setSeed(SEED * 1000 + s);
-  E.reset({ sizeLearning: process.argv.includes('--size-learning') }); // entry 111: no scaling of the learning step with brain size
+  E.reset({ sizeLearning: process.argv.includes('--size-learning'), memoryFromLayout: process.argv.includes('--memory-from-layout'), memoryLossOne: process.argv.includes('--memory-loss-one') }); // entry 111: no scaling of the learning step with brain size
   const f = E.ag().filter((a) => a.sp === 0 && a.age >= a.S.mat);
   const p = f.find((a) => a.sex === 0) || f[0],
     q = f.find((a) => a.sex === 1) || f[1];
@@ -46,6 +47,16 @@ function newLearner(E, s) {
     // the chain's states live on the hand senses IB+19..23 and the always-on input IB+11, which carry inborn weights (brain.js: TAKE -4 while holding, +1.6 on the stone and stick inputs, EAT -2.5 on IB+11):
     // zero every inborn direct sense-to-choice weight on those inputs, in the probe only (the world's hominins keep their reflexes: they are realistic)
     for (const i of [E.IB + 11, E.IB + 19, E.IB + 20, E.IB + 21, E.IB + 22, E.IB + 23]) for (let k = 0; k < E.NA; k++) a.lw[k * E.NI + i] = 0;
+  }
+  if (FORCEM !== null) {
+    const F = E.firstLayout(a.h.length), reg = Uint8Array.from(F.reg);
+    let m = 0;
+    for (let j = 0; j < a.nh; j++) if (F.reg[j] === 2) m++;
+    // convert memory units to general until FORCEM are left, or general units (from the top) to memory until FORCEM
+    for (let j = 0; j < a.nh && m > FORCEM; j++) if (reg[j] === 2) (reg[j] = 0), m--;
+    for (let j = a.nh - 1; j >= 0 && m < FORCEM; j--) if (reg[j] === 0) (reg[j] = 2), m++;
+    a.g = { ...a.g, lay: { reg, kind: F.kind, masks: F.masks } };
+    a.mS = undefined;
   }
   if (BS !== null) {
     // the brain by size (entry 107): the same child, with the inherited size trait set and its units grown to that size (a grown brain of that size, still plastic as a youngster)
@@ -60,7 +71,7 @@ function step(E, a, x, r) {
   for (let j = 0; j < E.NM; j++) x[E.IB + 27 + j] = a.hm[j];
   x.forEach((v, i) => (a.xi[i] = v));
   const V = E.forward(a.lw, a.xi, a.h, a.z, a.nh, null, a.zv, null);
-  for (let j = 0; j < E.NM; j++) a.hm[j] = a.h[j];
+  E.memEcho(a);
   const pl = a.S.plast * (a.g.lr ?? 1);
   if (a.has) {
     E.notePath(a, a.xl, a.act, r);

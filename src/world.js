@@ -92,6 +92,8 @@ function buildWorld(cfg) {
     SOC.noVoiceCopy = hw || cfg.noVoiceCopy === true;
     SOC.honestHurt = hw || cfg.honestHurt === true;
     SOC.watchSuccess = hw || cfg.honestSuccess === true;
+    SOC.memEcho = cfg.memoryFromLayout === true; // entry 111: short-term memory slots follow the inherited memory region (ours; off: units 0-7 always)
+    SOC.memLossOne = cfg.memoryLossOne === true; // the other end of the capacity-loss rule: one slot per memory unit lost
     SOC.sizeFlat = cfg.sizeLearning === true; // entry 111: a bigger brain changes each connection as much as a small one (the rule S.nh/nh is ours, with no source)
     SOC.watchSteps = cfg.watchSteps === undefined ? 2 : Number(cfg.watchSteps);
     SOC.peerHi = cfg.peerHi === undefined ? 0.5 : Number(cfg.peerHi);

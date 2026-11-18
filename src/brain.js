@@ -48,6 +48,43 @@ function firstLayout(H) {
 const DEFLAY = new Map();
 const layOf = (g, H) => g.lay || DEFLAY.get(H) || (DEFLAY.set(H, firstLayout(H)), DEFLAY.get(H));
 const wiredL = (lay, j, i) => lay.masks[lay.reg[j]][i] === 1;
+// Short-term memory: the brain's own last state fed back in, through NM = 8 slots. Today (switch off) always units 0-7. --memory-from-layout (entry 111, Opus's design 18 Nov): how many slots are fed
+// follows the inherited layout: m = grown units in memory regions, m0 = the founders' default at this size; fewer memory units, fewer slots (round(8 m / m0), or 8 + (m - m0) with --memory-loss-one: both ends
+// registered, ours, unsourced); extra memory units change WHICH units are echoed (they replace the highest-numbered non-memory slots), never how many: NI is fixed, so no brain exceeds today's capacity (8).
+// A founder (no layout) gets exactly today's echo. The mechanism is ours; the heritable structure behind it is supported (Fears et al. 2009; Hopkins et al. 2014).
+function memEcho(a) {
+  if (!SOC.memEcho) {
+    for (let j = 0; j < NM; j++) a.hm[j] = a.h[j];
+    return;
+  }
+  const nh = a.nh;
+  if (a.mS === undefined || a.mNh !== nh) {
+    const lay = layOf(a.g, a.h.length),
+      F = firstLayout(a.h.length);
+    let m = 0, m0 = 0;
+    for (let j = 0; j < nh; j++) {
+      if (lay.kind[lay.reg[j]] === 2) m++;
+      if (F.reg[j] === 2) m0++;
+    }
+    const src = [];
+    for (let j = 0; j < NM; j++) src.push(j);
+    if (m > m0) {
+      let need = m - m0;
+      const extra = [];
+      for (let j = nh - 1; j >= NM && extra.length < need; j--) if (lay.kind[lay.reg[j]] === 2) extra.push(j);
+      let s = NM - 1;
+      for (const j of extra) {
+        while (s >= 0 && lay.kind[lay.reg[src[s]]] === 2) s--;
+        if (s < 0) break;
+        src[s--] = j;
+      }
+    }
+    a.mC = m0 === 0 || m >= m0 ? NM : Math.max(0, SOC.memLossOne ? NM + (m - m0) : Math.round((NM * m) / m0));
+    a.mS = src;
+    a.mNh = nh;
+  }
+  for (let j = 0; j < NM; j++) a.hm[j] = j < a.mC ? a.h[a.mS[j]] : 0;
+}
 // which region a unit is in, by kind (0 general, 1 fear, 2 memory, 3 sound and words)
 const regionOf = (j, lay) => (lay ? lay.kind[lay.reg[j]] : j % 8 === 0 ? 1 : j % 8 === 1 ? 2 : j % 16 === 2 ? 3 : 0);
 const wired = (j, i, lay) => (lay ? wiredL(lay, j, i) : wiredL(firstLayout(Math.max(64, j + 1)), j, i));
