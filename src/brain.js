@@ -53,7 +53,7 @@ const wiredL = (lay, j, i) => lay.masks[lay.reg[j]][i] === 1;
 // registered, ours, unsourced); extra memory units change WHICH units are echoed (they replace the highest-numbered non-memory slots), never how many: NI is fixed, so no brain exceeds today's capacity (8).
 // A founder (no layout) gets exactly today's echo. The mechanism is ours; the heritable structure behind it is supported (Fears et al. 2009; Hopkins et al. 2014).
 function memEcho(a) {
-  if (!SOC.memEcho) {
+  if (!SOC.memEcho || a.sp !== 0) {
     for (let j = 0; j < NM; j++) a.hm[j] = a.h[j];
     return;
   }
