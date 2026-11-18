@@ -92,6 +92,8 @@ function buildWorld(cfg) {
     SOC.noVoiceCopy = hw || cfg.noVoiceCopy === true;
     SOC.honestHurt = hw || cfg.honestHurt === true;
     SOC.watchSuccess = hw || cfg.honestSuccess === true;
+    SOC.swimDeep = 0.02 * (cfg.swimRate === undefined ? 1 : Number(cfg.swimRate)); // entry 109: swim practice rate multiplier (assumption: 1 = today's, 0.1 = ten times slower)
+    SOC.swimShallow = 0.004 * (cfg.swimRate === undefined ? 1 : Number(cfg.swimRate));
     SOC.watchSteps = cfg.watchSteps === undefined ? 2 : Number(cfg.watchSteps);
     SOC.peerHi = cfg.peerHi === undefined ? 0.5 : Number(cfg.peerHi);
     SOC.peerLo = cfg.peerLo === undefined ? 0.19 : Number(cfg.peerLo);

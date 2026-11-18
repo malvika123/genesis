@@ -148,7 +148,7 @@ function sim() {
       if (before < 0.5 && a.swim >= 0.5) did(a, 'swim'); // entry 95: every repeat (measuring only)
       if (before < 0.5 && a.swim >= 0.5 && !firsts.swim) {
         firsts.swim = 1;
-        log(a.name + ' can swim now. Nobody taught them.');
+        log(a.name + ' learned to swim by practice.');
       }
       // a built-in rule, outside the brain, like the old fire-watching rule: those close by pick a little up. Off by default
       // (realism audit, 13 Nov 2026: learning by watching must go through the brains); --swim-watching restores it
