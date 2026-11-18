@@ -123,6 +123,7 @@ for (const seed of seeds) {
     }
     if (!people.length) break;
   }
+  { const al = E.state().ag.filter((a) => a.sp === 0); R.swimEnd = { people: al.length, can: al.filter((a) => (a.swim || 0) >= 0.5).length, adults: al.filter((a) => a.age >= a.S.mat).length, adultsCan: al.filter((a) => a.age >= a.S.mat && (a.swim || 0) >= 0.5).length, mean: al.length ? al.reduce((t, a) => t + (a.swim || 0), 0) / al.length : 0 }; } // entry 109: swim skill at the end of the run
   fs.writeFileSync(path.join(out, 'world-' + seed + '.json'), JSON.stringify(R));
   console.log('world', seed, 'done: person-steps', R.steps, 'deaths', R.deaths.length);
 }
