@@ -35,7 +35,7 @@ function engine() {
 // a fresh child's brain, born of two founders of a real world, grown to the age of weaning's end (it learns as a youngster does)
 function newLearner(E, s) {
   E.setSeed(SEED * 1000 + s);
-  E.reset({});
+  E.reset({ sizeLearning: process.argv.includes('--size-learning') }); // entry 111: no scaling of the learning step with brain size
   const f = E.ag().filter((a) => a.sp === 0 && a.age >= a.S.mat);
   const p = f.find((a) => a.sex === 0) || f[0],
     q = f.find((a) => a.sex === 1) || f[1];
