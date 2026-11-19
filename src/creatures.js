@@ -272,6 +272,7 @@ function spawnKind(sp, k, n, inst) {
       for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (homeland(idx(x, y), x, y, strict)) c.push([x, y]);
       return c;
     });
+    HOMESITES = sets;
     if (CAMPBAN) {
       // another band (--bands): a site at least the asked distance from every camp and hunter, from the strict homeland if it has one, else from the wider one; if neither has, the one farthest from them
       for (const c of sets) {

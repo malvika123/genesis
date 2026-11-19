@@ -85,6 +85,7 @@ const wx = (x) => (x >= 0 && x < W ? x : ((x % W) + W) % W),
 let MOISTY = null, // on the real Earth: each square's soil moisture averaged over the year before the world begins
   DRYLAND = 0.12; // below this the ground is desert
 let BANDAT = null; // where the first band made camp: [x, y]
+let HOMESITES = null; // the last homeland site sets computed by spawn (strict, wide): read by tools/analysis/camp-gaps.js only; nothing reads it
 let BANDSAT = []; // entry 114 (--bands N): the camps of the other bands, for placing hunters and newcomers away from every camp (empty with one band)
 let CAMPBAN = null; // while placing an extra band: [x, y, distance] places the new camp must keep away from (other camps, hunters)
 const campNear = (x, y, r) => BANDSAT.some((c) => wrapDist(x, y, c[0], c[1]) < r);
