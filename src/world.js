@@ -282,6 +282,8 @@ function buildWorld(cfg) {
     nf = clamp(cfg.fish ?? 24, 0, 60),
     inst = true;
   NID = 0;
+  BANDSAT = [];
+  CAMPBAN = null;
   spawn(0, n, inst);
   if (cfg.band !== false) makeBand();
   spawn(1, nh, inst);
@@ -309,6 +311,30 @@ function buildWorld(cfg) {
       }
     }
     if (cfg.band !== false) makeBand(added);
+    USE2 = false;
+  }
+  // Several bands (entry 114, --bands N; docs/design/bands.md): N - 1 more bands of the same size, each at its own camp at least bandDist squares from every other camp and 10 from every hunter, built from the separate
+  // random stream after everything else, so the first band, the animals and the land are exactly as with one band. Each founder is tagged with its band (a.band, for measuring only: behaviour never reads it).
+  const nbands = clamp(cfg.bands ?? 1, 1, 8);
+  if (nbands > 1) {
+    USE2 = true;
+    const first = BANDAT,
+      camps = first ? [first] : [],
+      D = cfg.bandDist ?? 12,
+      hunters = ag.filter((a) => a.sp === 2);
+    for (const a of ag) if (a.sp === 0) a.band = 0;
+    BANDSAT = [];
+    for (let b = 1; b < nbands; b++) {
+      CAMPBAN = camps.map((c) => [c[0], c[1], D]).concat(hunters.map((h) => [h.x, h.y, 10]));
+      const before = ag.length;
+      spawn(0, n, inst);
+      const added = ag.slice(before).filter((a) => a.sp === 0);
+      for (const a of added) a.band = b;
+      if (BANDAT) (camps.push(BANDAT), BANDSAT.push(BANDAT));
+      if (cfg.band !== false) makeBand(added);
+    }
+    CAMPBAN = null;
+    BANDAT = first;
     USE2 = false;
   }
   const tally = (sp) =>

@@ -226,7 +226,7 @@ function spawnKind(sp, k, n, inst) {
     if (sp === 0) return Math.abs(lat(y)) <= 0.45 && (t > 3000 || freshNear(x, y));
     // a hunting group starts at least a home range away from the band's camp (lion and wolf territories
     // span roughly 20–1,000 km²): they meet the band later, by roaming, not by being placed beside it
-    if (sp === 2 && SOC.home && BANDAT && t < 4000 && wrapDist(x, y, BANDAT[0], BANDAT[1]) < 10) return false;
+    if (sp === 2 && SOC.home && BANDAT && t < 4000 && (wrapDist(x, y, BANDAT[0], BANDAT[1]) < 10 || campNear(x, y, 10))) return false;
     // and where its prey lives: carnivores live where their prey is — their numbers follow prey biomass (Carbone &
     // Gittleman 2002); no leopard population lives hundreds of kilometres from any antelope. A hunter starts (and a
     // newcomer arrives) only with plant-eaters within 8 squares (an assumption: about the spread of a hunting group; tested at 8 and 4, `--prey-radius`).
@@ -267,11 +267,26 @@ function spawnKind(sp, k, n, inst) {
     // grassland and woodland side by side
     (!strict || (near(x, y, 2, (j) => !water[j] && tree[j] < 0.2) && near(x, y, 2, (j) => tree[j] > 0.35)));
   const homeSite = () => {
-    for (const strict of [true, false]) {
+    const sets = [true, false].map((strict) => {
       const c = [];
       for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (homeland(idx(x, y), x, y, strict)) c.push([x, y]);
-      if (c.length) return c[(rnd() * c.length) | 0];
+      return c;
+    });
+    if (CAMPBAN) {
+      // another band (--bands): a site at least the asked distance from every camp and hunter, from the strict homeland if it has one, else from the wider one; if neither has, the one farthest from them
+      for (const c of sets) {
+        const ok = c.filter(([x, y]) => !CAMPBAN.some((b) => wrapDist(x, y, b[0], b[1]) < b[2]));
+        if (ok.length) return ok[(rnd() * ok.length) | 0];
+      }
+      const c = sets[1].length ? sets[1] : sets[0];
+      let best = c[0], bd = -1e9;
+      for (const s of c) {
+        const d = Math.min(...CAMPBAN.map((b) => wrapDist(s[0], s[1], b[0], b[1]) - b[2]));
+        if (d > bd) (bd = d), (best = s);
+      }
+      return best || null;
     }
+    for (const c of sets) if (c.length) return c[(rnd() * c.length) | 0];
     return null;
   };
   let cx = -1,
@@ -317,7 +332,7 @@ function spawnKind(sp, k, n, inst) {
       ((sp === 3 ? !water[idx(x, y)] : !land(idx(x, y))) ||
         // every hunter of a group, not only where the group is centred, starts away from the band's camp (bug B28: a pair's second
         // animal could start beside the camp; --old-hunter-placement: the old rule)
-        (sp === 2 && SOC.campFix && SOC.home && BANDAT && t < 3000 && wrapDist(x, y, BANDAT[0], BANDAT[1]) < 10))
+        (sp === 2 && SOC.campFix && SOC.home && BANDAT && t < 3000 && (wrapDist(x, y, BANDAT[0], BANDAT[1]) < 10 || campNear(x, y, 10))))
     );
     // the first of every kind start as young adults: grown bodies, blank minds
     const c = mk(sp, x, y, j % 2, gene(sp, inst), 0, (KBIO[k].smat * (1 + rnd() * 0.3)) | 0, k);
