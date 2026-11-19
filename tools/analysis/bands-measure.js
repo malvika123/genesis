@@ -10,12 +10,12 @@ fs.mkdirSync(out, { recursive: true });
 for (const seed of seeds) {
   const E = new Function(engineSource() + '\nreturn { setSeed, reset, sim, DAY, TY, ag: () => ag, camps: () => [BANDAT, ...BANDSAT] };')();
   E.setSeed(seed); E.reset(S.cfg);
+  const obj = new Map(), byCause = {};
   const band = new Map(), alive = new Set(), born = {}, deaths = {}, series = [], moved = { females: 0, bornFemalesWithKids: 0 };
   const camps = E.camps().filter(Boolean);
   let hy = 0, t = 0;
   const tag = (a) => { if (band.has(a.id)) return; const b = a.band !== undefined ? a.band : a.mom && band.has(a.mom.id) ? band.get(a.mom.id) : 0; band.set(a.id, b); if (!a.found) born[b] = (born[b] || 0) + 1; };
   for (const a of E.ag()) if (a.sp === 0) { tag(a); alive.add(a.id); obj.set(a.id, a); }
-  const cause = new Map(), obj = new Map(), byCause = {};
   for (t = 1; t <= days * E.DAY; t++) {
     E.sim();
     const now = new Set();
