@@ -3,13 +3,14 @@
 // Usage: node tools/analysis/camp-gaps.js SEEDS      (SEEDS like 1-12)
 // Copyright (c) 2026 Malvika Sen. MIT License.
 const { engineSource } = require('../engine'), X = require('../experiment-core');
-const S = X.fromArgs({}), seeds = X.seedList(process.argv[2] || '1-12');
+const S = X.fromArgs({ 'band-sites-africa': true }); S.cfg.siteProbe = true;
+const seeds = X.seedList(process.argv[2] || '1-12');
 const rows = [];
 for (const seed of seeds) {
   const E = new Function(engineSource() + '\nreturn { setSeed, reset, ag: () => ag, sites: () => HOMESITES, W: () => W, BANDAT: () => BANDAT };')();
   E.setSeed(seed); E.reset(S.cfg);
   const wrap = E.W(), d = (a, b) => { let dx = Math.abs(a[0] - b[0]); if (dx > wrap / 2) dx = wrap - dx; return Math.hypot(dx, a[1] - b[1]); };
-  const [strict, wide] = E.sites(), hunters = E.ag().filter((a) => a.sp === 2).map((a) => [a.x, a.y]), first = E.BANDAT();
+  const [strict, wide, afr] = E.sites(), hunters = E.ag().filter((a) => a.sp === 2).map((a) => [a.x, a.y]), first = E.BANDAT();
   const pick = (sites, ban) => {
     const pool = sites.filter((s) => !ban || !hunters.some((h) => d(s, h) < 10));
     const camps = [first];
@@ -17,10 +18,10 @@ for (const seed of seeds) {
     let least = 1e9; for (let i = 0; i < camps.length; i++) for (let j = i + 1; j < camps.length; j++) least = Math.min(least, d(camps[i], camps[j]));
     return { n: pool.length, least: camps.length === 4 ? least : NaN };
   };
-  rows.push({ seed, strict: strict.length, wide: wide.length, a: pick(strict.length ? strict : wide, false), b: pick(strict.length ? strict : wide, true), aw: pick(wide, false), bw: pick(wide, true) });
+  rows.push({ seed, strict: strict.length, wide: wide.length, a: pick(strict.length ? strict : wide, false), b: pick(strict.length ? strict : wide, true), aw: pick(wide, false), bw: pick(wide, true), af: pick(afr || [], false), afw: pick(afr || [], true), nAfr: (afr || []).length });
 }
 const f = (x) => (isNaN(x) ? '-' : x.toFixed(1));
-console.log('seed | strict sites / wide sites | least gap of 4 camps: strict, no hunter rule | strict, with the hunter rule (10 squares) | wide, no rule | wide, with rule');
-for (const r of rows) console.log(`${r.seed} | ${r.strict} / ${r.wide} | ${f(r.a.least)} | ${f(r.b.least)} | ${f(r.aw.least)} | ${f(r.bw.least)}`);
+console.log('seed | strict sites / wide sites / africa sites | least gap of 4 camps: strict, no hunter rule | strict, with the hunter rule (10 squares) | wide, no rule | wide, with rule | AFRICA, no rule | AFRICA, with rule');
+for (const r of rows) console.log(`${r.seed} | ${r.strict} / ${r.wide} / ${r.nAfr} | ${f(r.a.least)} | ${f(r.b.least)} | ${f(r.aw.least)} | ${f(r.bw.least)} | ${f(r.af.least)} | ${f(r.afw.least)}`);
 const med = (k) => { const v = rows.map((r) => r[k].least).filter((x) => !isNaN(x)).sort((a, b) => a - b); return v.length ? v[v.length >> 1] : NaN; };
-console.log(`medians: strict no rule ${f(med('a'))}, strict with rule ${f(med('b'))}, wide no rule ${f(med('aw'))}, wide with rule ${f(med('bw'))}`);
+console.log(`medians: strict no rule ${f(med('a'))}, strict with rule ${f(med('b'))}, wide no rule ${f(med('aw'))}, wide with rule ${f(med('bw'))}, AFRICA no rule ${f(med('af'))}, AFRICA with rule ${f(med('afw'))}`);

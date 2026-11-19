@@ -92,6 +92,8 @@ function buildWorld(cfg) {
     SOC.noVoiceCopy = hw || cfg.noVoiceCopy === true;
     SOC.honestHurt = hw || cfg.honestHurt === true;
     SOC.watchSuccess = hw || cfg.honestSuccess === true;
+    SOC.bandSites = cfg.bandSitesAfrica === true ? 'africa' : 'homeland'; // entry 117: where the extra bands may camp
+    SOC.siteProbe = cfg.siteProbe === true; // measuring only (tools/analysis/camp-gaps.js)
     SOC.guildF = Math.max(1, Number(cfg.guildPerBand ?? 1)); // entry 116: the animals' caps, the hunters' newcomer floor and the starting animals scale with the bands (each band brings its own range); 1 = as today
     SOC.watchSteps = cfg.watchSteps === undefined ? 2 : Number(cfg.watchSteps);
     SOC.peerHi = cfg.peerHi === undefined ? 0.5 : Number(cfg.peerHi);

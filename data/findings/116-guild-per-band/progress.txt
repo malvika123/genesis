@@ -1,2 +1,5 @@
 20:32 A-1x25 done
 22:41 C4-4x25-F4 done
+00:15 B4-1x100-F4 done
+00:57 C2-4x25-F2 done
+00:57 all done

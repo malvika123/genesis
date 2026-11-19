@@ -272,6 +272,12 @@ function spawnKind(sp, k, n, inst) {
       for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (homeland(idx(x, y), x, y, strict)) c.push([x, y]);
       return c;
     });
+    // --band-sites africa (entry 117): for the extra bands, any suitable land in Africa (land, not high, in the tropics, fresh water near) instead of the narrow homeland; the first band is placed as always
+    if (SOC.bandSites === 'africa' && (CAMPBAN || SOC.siteProbe)) {
+      const c = [];
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (suits(idx(x, y), x, y, 0) && (!SOC.earth || (lonOf(x) > -18 && lonOf(x) < 52))) c.push([x, y]);
+      sets.push(c);
+    }
     HOMESITES = sets;
     if (CAMPBAN) {
       // another band (--bands): a site at least the asked distance from every camp and hunter, from the strict homeland if it has one, else from the wider one; if neither has, the one farthest from them
@@ -279,7 +285,7 @@ function spawnKind(sp, k, n, inst) {
         const ok = c.filter(([x, y]) => !CAMPBAN.some((b) => wrapDist(x, y, b[0], b[1]) < b[2]));
         if (ok.length) return ok[(rnd() * ok.length) | 0];
       }
-      const c = sets[1].length ? sets[1] : sets[0];
+      const c = sets[sets.length - 1].length ? sets[sets.length - 1] : sets[1].length ? sets[1] : sets[0];
       let best = c[0], bd = -1e9;
       for (const s of c) {
         const d = Math.min(...CAMPBAN.map((b) => wrapDist(s[0], s[1], b[0], b[1]) - b[2]));
