@@ -355,7 +355,7 @@ function rescue() {
   USE2 = true;
   try {
     for (let k = 0; k < KINDS.length; k++) {
-      if (KINDS[k].sp !== 2 || (n[k] || 0) >= SOC.rescueBelow) continue;
+      if (KINDS[k].sp !== 2 || (n[k] || 0) >= SOC.rescueBelow * SOC.guildF) continue;
       if (rnd() >= (SOC.rescueRate * DAY) / TY) continue;
       const before = ag.length;
       spawnKind(2, k, 1, true);

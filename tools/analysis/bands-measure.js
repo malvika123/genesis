@@ -20,7 +20,7 @@ for (const seed of seeds) {
     E.sim();
     const now = new Set();
     for (const a of E.ag()) if (a.sp === 0) { tag(a); now.add(a.id); obj.set(a.id, a); }
-    for (const id of alive) if (!now.has(id)) { const b = band.get(id); deaths[b] = (deaths[b] || 0) + 1; let c = (obj.get(id) && obj.get(id).cause) || 'unknown'; if (/killed by a predator/.test(c)) c = 'killed by a predator'; byCause[c] = (byCause[c] || 0) + 1; }
+    for (const id of alive) if (!now.has(id)) { const b = band.get(id); deaths[b] = (deaths[b] || 0) + 1; const a0 = obj.get(id); let c = a0 ? (a0.dead ? a0.cause : a0.hp <= 0 ? (a0.wasW ? 'drowned' : 'its wounds') : a0.w <= 0 ? 'thirst' : a0.e <= 0 ? 'hunger' : a0.age > a0.lf ? 'old age' : 'unknown') : 'unknown'; c = c || 'unknown'; if (/killed by a predator/.test(c)) c = 'killed by a predator'; /* the same rule as tools/analysis/trace-eye.js (sim.js): old age, hunger, thirst, wounds and drowning are named */ byCause[c] = (byCause[c] || 0) + 1; }
     alive.clear(); for (const id of now) alive.add(id);
     hy += now.size / E.TY;
     if (t % E.TY === 0) series.push(now.size);

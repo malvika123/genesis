@@ -92,6 +92,7 @@ function buildWorld(cfg) {
     SOC.noVoiceCopy = hw || cfg.noVoiceCopy === true;
     SOC.honestHurt = hw || cfg.honestHurt === true;
     SOC.watchSuccess = hw || cfg.honestSuccess === true;
+    SOC.guildF = Math.max(1, Number(cfg.guildPerBand ?? 1)); // entry 116: the animals' caps, the hunters' newcomer floor and the starting animals scale with the bands (each band brings its own range); 1 = as today
     SOC.watchSteps = cfg.watchSteps === undefined ? 2 : Number(cfg.watchSteps);
     SOC.peerHi = cfg.peerHi === undefined ? 0.5 : Number(cfg.peerHi);
     SOC.peerLo = cfg.peerLo === undefined ? 0.19 : Number(cfg.peerLo);
@@ -334,10 +335,12 @@ function buildWorld(cfg) {
       if (cfg.band !== false) makeBand(added);
     }
     // --hunters-per-band: the hunters scale with the bands (np more for each extra band, same kinds and rules), so the area is hunted as one band's area is (the owner agreed to run both)
-    if (cfg.huntersPerBand) {
+    if (SOC.guildF > 1) {
       CAMPBAN = null;
       BANDSAT = camps.slice(1);
-      spawn(2, np * (nbands - 1), inst);
+      const extraK = Math.round(SOC.guildF) - 1;
+      spawn(1, nh * extraK, inst);
+      spawn(2, np * extraK, inst);
     }
     CAMPBAN = null;
     BANDAT = first;
