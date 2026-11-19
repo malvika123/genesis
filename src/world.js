@@ -333,6 +333,12 @@ function buildWorld(cfg) {
       if (BANDAT) (camps.push(BANDAT), BANDSAT.push(BANDAT));
       if (cfg.band !== false) makeBand(added);
     }
+    // --hunters-per-band: the hunters scale with the bands (np more for each extra band, same kinds and rules), so the area is hunted as one band's area is (the owner agreed to run both)
+    if (cfg.huntersPerBand) {
+      CAMPBAN = null;
+      BANDSAT = camps.slice(1);
+      spawn(2, np * (nbands - 1), inst);
+    }
     CAMPBAN = null;
     BANDAT = first;
     USE2 = false;

@@ -99,6 +99,7 @@
     { key: 'lossResume', kind: 'off', def: true, flag: 'no-loss-resume', label: 'A mother who loses a nursing baby can conceive again soon (off: she waits the full nursing time)', cfg: true },
     { key: 'resumeDays', kind: 'num', def: 74, flag: 'resume-days', label: 'Days after losing a nursing baby until a mother can conceive (evidence: 45–94)', min: 0, max: 2000, cfg: true },
     { key: 'bands', kind: 'num', def: 1, flag: 'bands', label: 'Number of bands of the same size, each at its own camp (entry 114; the first band, the animals and the land are as with one band)', min: 1, max: 8, cfg: true },
+    { key: 'huntersPerBand', kind: 'on', def: false, flag: 'hunters-per-band', label: 'With several bands: more hunters, in proportion to the bands (every band meets hunters as one band does)', cfg: true },
     { key: 'bandDist', kind: 'num', def: 12, flag: 'band-dist', label: 'Least distance in squares between the camps of different bands (a registered assumption: about twice a band\'s range; tested at both ends)', min: 5, max: 80, cfg: true },
     { key: 'extraPeople', kind: 'num', def: 0, flag: 'extra-people', label: 'Extra founders who join the same world (for a fair comparison of community sizes)', min: 0, max: 175, cfg: true },
     { key: 'peopleCap', kind: 'on', def: false, flag: 'people-cap', label: 'The old fixed cap on the number of people stops mating (not biology)', cfg: true },

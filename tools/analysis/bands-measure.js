@@ -14,13 +14,13 @@ for (const seed of seeds) {
   const camps = E.camps().filter(Boolean);
   let hy = 0, t = 0;
   const tag = (a) => { if (band.has(a.id)) return; const b = a.band !== undefined ? a.band : a.mom && band.has(a.mom.id) ? band.get(a.mom.id) : 0; band.set(a.id, b); if (!a.found) born[b] = (born[b] || 0) + 1; };
-  for (const a of E.ag()) if (a.sp === 0) { tag(a); alive.add(a.id); }
-  const cause = new Map();
+  for (const a of E.ag()) if (a.sp === 0) { tag(a); alive.add(a.id); obj.set(a.id, a); }
+  const cause = new Map(), obj = new Map(), byCause = {};
   for (t = 1; t <= days * E.DAY; t++) {
     E.sim();
     const now = new Set();
-    for (const a of E.ag()) if (a.sp === 0) { tag(a); now.add(a.id); }
-    for (const id of alive) if (!now.has(id)) { const b = band.get(id); deaths[b] = (deaths[b] || 0) + 1; }
+    for (const a of E.ag()) if (a.sp === 0) { tag(a); now.add(a.id); obj.set(a.id, a); }
+    for (const id of alive) if (!now.has(id)) { const b = band.get(id); deaths[b] = (deaths[b] || 0) + 1; let c = (obj.get(id) && obj.get(id).cause) || 'unknown'; if (/killed by a predator/.test(c)) c = 'killed by a predator'; byCause[c] = (byCause[c] || 0) + 1; }
     alive.clear(); for (const id of now) alive.add(id);
     hy += now.size / E.TY;
     if (t % E.TY === 0) series.push(now.size);
@@ -30,6 +30,6 @@ for (const seed of seeds) {
   const nb = Math.max(1, +(flags.bands || 1)), bandsOut = [];
   for (let b = 0; b < nb; b++) bandsOut.push({ band: b, alive: final[b] || 0, born: born[b] || 0, deaths: deaths[b] || 0 });
   // dispersal: mothers of the living and the dead whose own birth band differs from the band of their child (kids tagged by mother, so measure it from alive females' current square against camps)
-  fs.writeFileSync(path.join(out, 'world-' + seed + '.json'), JSON.stringify({ seed, days, flags, end: Math.min(t, days * E.DAY), homininYears: hy, series, bands: bandsOut, camps }));
+  fs.writeFileSync(path.join(out, 'world-' + seed + '.json'), JSON.stringify({ seed, days, flags, end: Math.min(t, days * E.DAY), homininYears: hy, byCause, hunters: E.ag().filter((a) => a.sp === 2).length, series, bands: bandsOut, camps }));
   console.log('world', seed, 'done: bands alive', bandsOut.map((x) => x.alive).join('/'), 'end', (Math.min(t, days * E.DAY) / E.TY).toFixed(1), 'years');
 }
