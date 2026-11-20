@@ -1555,7 +1555,7 @@ function sim() {
         }
         // the record of each hunter's attack, for measuring only (tools/analysis/hunt-measure.js; null unless asked for; changes nothing)
         if (HUNTLOG && a.sp === 2)
-          HUNTLOG.push({ k: a.S.n, adult: a.age >= a.S.mat, prey: t.sp === 0 ? 'Hominin' : T.n, kg: t.sp === 0 ? bodyKg(t) : T.mass ? preyKg(t) : 0, asleep: !!t.asleep, young: t.age < T.mat * T.wn, eating: t.act === A_EAT, fear: t.fear || 0, hungry: e0, gut: gut0, sinceGulp: g0 === undefined ? null : (tick - g0) / 4, hit, wound: !hit && !!t.dead, tick });
+          HUNTLOG.push({ k: a.S.n, adult: a.age >= a.S.mat, prey: t.sp === 0 ? 'Hominin' : T.n, kg: t.sp === 0 ? bodyKg(t) : T.mass ? preyKg(t) : 0, asleep: !!t.asleep, young: t.age < T.mat * T.wn, eating: t.act === A_EAT, fear: t.fear || 0, hungry: e0, gut: gut0, sinceGulp: g0 === undefined ? null : (tick - g0) / 4, hit, wound: !hit && !!t.dead, tick, up: !!t.up, sameSq: a.x === t.x && a.y === t.y, helpers: t.sp === 0 ? helpersNear(t) : 0, vAct: t.act, vHp: t.hp, vAdult: t.age >= T.mat });
       }
     }
     if (a.sp === 0 && act === A_EAT && a.e > eAct) a.ateT = tick; // (honest watching) it visibly ate: no random numbers, nothing else reads it
@@ -1901,6 +1901,16 @@ function noteSeen(a, o, ok) {
 function seenOkay(a, o) {
   const r = a.seenRes && a.seenRes.get(o.id);
   return r ? (r[0] + 1) / (r[1] + 2) : 0.5;
+}
+// the awake adult hominins within one square of a victim, for the attack record only (HUNTLOG; entry 121: measuring); nothing reads it
+function helpersNear(t) {
+  let n = 0;
+  for (let yy = -1; yy <= 1; yy++)
+    for (let xx = -1; xx <= 1; xx++) {
+      const l = G[idx(t.x + xx, clamp(t.y + yy, 0, H - 1))];
+      if (l) for (const o of l) if (o !== t && o.sp === 0 && !o.dead && !o.asleep && o.age >= o.S.mat) n++;
+    }
+  return n;
 }
 function ouch(a, amt, kind, died = false) {
   if (a.sp !== 0) return;
