@@ -100,7 +100,36 @@ function fruitMonth(north) {
 // or windbreak does; a few lying about do nothing. (Only the possibility is given: nothing tells anyone to
 // build one. More branches than ever fall naturally in one place — four — have to be carried there.)
 const brush = (i) => (typeof stick === 'undefined' || !stick || !SOC.shelter ? 0 : Math.max(0, Math.min(0.8, (stick[i] - 4) / 8)));
-const cover = (i) => (water[i] ? 0 : Math.max(cave[i] ? Math.max(tree[i], 0.9) : tree[i], brush(i)));
+// More cover (23 Nov 2026, owner: "big rocks, big shrubs and tall grass where people can hide"; --more-cover; docs/design/more-cover.md): three more sources of hiding, on top of
+// trees, caves and piled branches. TALL GRASS: ungrazed grass (the food layer) above 0.3 hides up to SOC.grassCover (an assumption: no sourced height-to-cover curve; qualitative support: ambush cover
+// raises lion kill success, Hopcraft et al. 2005). SHRUB UNDERSTORY: a square with any woody cover (tree above 0.05) hides at least SOC.shrubCover (an assumption; Hadar had shrublands, but no cover value
+// is sourced). ROCKS: a square beside a boulder square (rock) hides SOC.rockCover (an assumption; kopjes are where lions hunt, Mosser et al. 2009, but no source says hominins hid there).
+// All three feed the same cover() the senses, shelter and safety already use, so they hide hunters and hunted alike. Off: the old cover.
+let ROCKNB = null; // 1 where a boulder square is one of the eight neighbours
+function initCover() {
+  ROCKNB = null;
+  if (!SOC.moreCover) return;
+  const n = W * H;
+  ROCKNB = new Uint8Array(n);
+  for (let i = 0; i < n; i++) {
+    if (!rock[i]) continue;
+    const x = i % W, y = (i / W) | 0;
+    for (let dy = -1; dy <= 1; dy++)
+      for (let dx = -1; dx <= 1; dx++) {
+        const yy = y + dy;
+        if (yy < 0 || yy >= H) continue;
+        ROCKNB[idx(wx(x + dx), yy)] = 1;
+      }
+  }
+}
+const moreCover = (i) => {
+  let c = 0;
+  if (food[i] > 0.3) c = SOC.grassCover * Math.min(1, (food[i] - 0.3) / 0.5);
+  if (tree[i] > 0.05 && SOC.shrubCover > c) c = SOC.shrubCover;
+  if (ROCKNB[i] && SOC.rockCover > c) c = SOC.rockCover;
+  return c;
+};
+const cover = (i) => (water[i] ? 0 : Math.max(cave[i] ? Math.max(tree[i], 0.9) : tree[i], brush(i), ROCKNB ? moreCover(i) : 0));
 
 // The realistic diet (23 Nov 2026; docs/design/realistic-diet.md, docs/design/colour-eye-and-curiosity.md): young leaves and termites as real, patchy, seasonal foods that can be eaten down.
 // YL: young leaves per square (0..1), a flush that follows the rains (target = tree cover x (0.15 + 0.85 x soil moisture): an assumption: young leaves come with new growth after rain) and
