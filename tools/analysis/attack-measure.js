@@ -14,6 +14,12 @@ if (process.argv[2] === '--summary') {
   rows('hunter in the victim\'s own square', (a) => (a.sameSq ? 'same square' : 'a neighbouring square'), ['same square', 'a neighbouring square']);
   rows('awake adult hominins within one square', (a) => (a.helpers === 0 ? 'none' : a.helpers <= 2 ? '1-2' : '3 or more'), ['none', '1-2', '3 or more']);
   rows('victim action (what it was doing)', (a) => 'act ' + a.vAct, [...new Set(A.map((a) => 'act ' + a.vAct))].sort());
+  const kills = A.filter((a) => a.hit || a.wound).length, ss = A.filter((a) => a.seized).length, bb = A.filter((a) => a.broke).length;
+  console.log(`\nkills (by the roll or later from wounds): ${kills} = ${f((1000 * kills) / hy)} per 1,000 hominin-years (${f((100 * kills) / hy / 1, 2)}% of hominins a year if 1 hominin-year each)`);
+  if (ss + bb) {
+    const awake = A.filter((a) => !a.asleep && !a.young), hits = awake.filter((a) => a.hit).length;
+    console.log(`hold: seizures ${ss}, broke free ${bb}, kills by a press among awake weaned victims ${hits}; kills per seizure ${f((100 * hits) / Math.max(1, ss))}%; of all seizures broke free ${f((100 * bb) / Math.max(1, ss))}%`);
+  }
   const hungry = A.map((a) => a.hungry).sort((x, y) => x - y); console.log(`\nhunter energy before the attack: median ${f(hungry[hungry.length >> 1])}, 10th ${f(hungry[Math.floor(hungry.length * 0.1)])}, 90th ${f(hungry[Math.floor(hungry.length * 0.9)])}`);
   process.exit(0);
 }
@@ -27,7 +33,7 @@ for (const seed of seeds) {
   E.setSeed(seed); E.reset(S.cfg); E.startLog();
   let hy = 0, t = 0;
   for (t = 1; t <= days * E.DAY; t++) { E.sim(); const n = E.ag().filter((a) => a.sp === 0).length; hy += n / E.TY; if (!n) break; }
-  const att = E.log().filter((r) => r.prey === 'Hominin').map((r) => ({ k: r.k, hit: !!r.hit, asleep: !!r.asleep, young: !!r.young, up: !!r.up, sameSq: !!r.sameSq, helpers: r.helpers, vAct: r.vAct, vAdult: !!r.vAdult, hungry: +(r.hungry ?? 0).toFixed(1) }));
+  const att = E.log().filter((r) => r.prey === 'Hominin').map((r) => ({ k: r.k, hit: !!r.hit, wound: !!r.wound, seized: !!r.seized, broke: !!r.broke, asleep: !!r.asleep, young: !!r.young, up: !!r.up, sameSq: !!r.sameSq, helpers: r.helpers, vAct: r.vAct, vAdult: !!r.vAdult, hungry: +(r.hungry ?? 0).toFixed(1) }));
   fs.writeFileSync(path.join(out, 'world-' + seed + '.json'), JSON.stringify({ seed, days, homininYears: hy, att }));
   console.log('world', seed, 'done: attacks', att.length, 'hominin-years', hy.toFixed(0));
 }

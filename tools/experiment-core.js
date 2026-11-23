@@ -110,6 +110,8 @@
     { key: 'noVoiceCopy', kind: 'on', def: false, flag: 'no-voice-copy', label: 'No copying of how others make calls, heard or seen (apes do not learn to make new calls)', cfg: true },
     { key: 'honestHurt', kind: 'on', def: false, flag: 'honest-hurt', label: "Seeing another hurt only in the same square by day; the felt pain teaches, not the victim's choice", cfg: true },
     { key: 'honestSuccess', kind: 'on', def: false, flag: 'honest-success', label: 'Prefer elders this watcher has seen succeed, not by their hidden health and energy', cfg: true },
+    { key: 'hold', kind: 'on', def: false, flag: 'hold', label: 'A hunter\'s contact on an awake hominin is a bite and a grip; the kill is settled a step later (attack escape, entry 122)', cfg: true },
+    { key: 'holdBreak', kind: 'num', def: 0.3, flag: 'hold-break', label: 'Chance that a victim trying to get away breaks free of the grip (an assumption: tested 0.1 and 0.5)', min: 0, max: 1, cfg: true },
     { key: 'watchSteps', kind: 'num', def: 2, flag: 'watch-steps', label: 'Steps together (15 min each) before watching can happen (hypothesis: 2, tested 1-4)', min: 1, max: 8, cfg: true },
     { key: 'peerHi', kind: 'num', def: 0.5, flag: 'peer-hi', label: 'Chance a step watching an elder forage at 3-6 years holds a watched bout (hypothesis 0.37-0.62)', min: 0, max: 1, cfg: true },
     { key: 'peerLo', kind: 'num', def: 0.19, flag: 'peer-lo', label: 'The same at other ages (hypothesis 0.12-0.25)', min: 0, max: 1, cfg: true },

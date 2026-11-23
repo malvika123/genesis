@@ -144,6 +144,8 @@ function buildWorld(cfg) {
   SOC.growBodies = cfg.fixedBodies !== true; // hominin bodies grow with age and differ by sex (off: one body for all, the old rule)
   SOC.massF = cfg.femaleMass ?? 30; // adult female weight, kg (McHenry 1992: 29-30; tested at the ends)
   SOC.massM = cfg.maleMass ?? 42; // adult male weight, kg (McHenry 1992: 41-45; dimorphism 1.2-1.55 tested)
+  SOC.hold = cfg.hold === true; // entry 122: a hunter's contact on an awake hominin is a bite and a grip, the kill settled a step later (the owner, 20 Nov: attack escape)
+  SOC.holdBreak = cfg.holdBreak ?? 0.3; // the chance a victim that tries to get away breaks free of the grip (an assumption, no source: tested 0.1 and 0.5)
   SOC.swimLearn = cfg.noHomininSwimming !== true; // swimming can be learned by wading and deep water (off: never)
   SOC.swimWatch = cfg.swimWatching === true; // built-in rule: those near a swimmer pick swimming up (off by default since the realism audit)
   SOC.homFish = cfg.homininFishing === true; // hominins catch fish (off by default: no fish in hominin diets before about 1.95 Ma)
