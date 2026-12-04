@@ -3328,6 +3328,18 @@ caps within a decade, and the band whittled down by one kind or another until no
 **Result against the prediction.** Held: the valley band's spread in squares is 2.6 times the globe's (above the 1.5 threshold). **Not held:** valley lightning at about 100 times the globe's per km²: it is **zero** (the valley has no thunderstorms: its rain is replayed from outside; a limit that matters later for fire). Borderline: mother–juvenile distance (median 0; 90th 4.5 squares, under 5; 99th 3.3 km).
 **Interpretation.** In metres the valley band is **chimpanzee-sized already**: a spread of about 3.5 km is about a savanna chimpanzee range (63–85 km²; radius about 5 km); parties average 2.0 (Ugalla 3.1); mothers and children stay together. The smoke run's "12 km spread" was mostly units. **The real mismatch is the day's walk:** 1.2 km against about 3.3 km at Fongoli (Pruetz & Bertolani 2009). **Strength.** Moderate: 4 worlds each, one measure of spread (not the chimpanzee's own). **Lesson.** Convert before worrying: the same spread in squares and in metres tells opposite stories.
 
+### 184. The pieces do not add up: a shorter learning reach plus the starvation override (plus a stronger food pull) still leaves 18-22 hunger deaths in 330 days — Dec 2026
+
+**Version.** Commit 2047799 (no code change). Standard bundle, 60 people, `--berry-aversion 30`, yearDays 365, 330 days, seeds 1 and 2. Arm X: GAM 0.95 + `--starve 8`. Arm Y: X + `--seek-gain 3`. Script and outputs in `data/findings/184-combo/`.
+
+**Results (hunger / predators / births / alive of 60).** X: seed 1: 19 / 8 / 4 / 37; seed 2: 18 / 13 (+1 childbirth) / 5 / 33. Y: seed 1: 22 / 12 / 5 / 31; seed 2: 18 / 15 / 5 / 32. For comparison, GAM 0.95 alone (entry 181): hunger 13 and 23, alive 39 and 30; control 0.97: hunger 18 and 27, alive 25 and 26.
+
+**Against the prediction.** Hunger 8-16: slightly low (got 18-22). Neither arm under 6: right. X not worse than 25: right. No clear difference between X and Y: right. Alive 35-45: half (37 and 33 for X, 31 and 32 for Y).
+
+**Interpretation.** Adding the starvation override and a stronger food pull to the shorter learning reach changes nothing measurable over a year. Each piece helps a little at 110 days (entries 180-182) and none of them holds over 330 days, while the food supply falls (entries 177, 179). So the learning habit and the pull are not the whole cause: either the supply of food a hungry person can actually turn into a meal falls too low, or the brain lacks something that real apes have (a seek-and-eat habit learned early in life from the mother, a fat reserve, travel as a group to known patches). Births stay at 4-5, so the band cannot yet replace itself.
+
+**Trust.** Moderate (four worlds, same result in all); the comparison between X and Y is weak (two seeds each).
+
 ### 183. A hungry body is not pushed to mate or give (inborn push 0); it keeps choosing them because the learned part favours them by 1.4-1.9 over walking — Nov 2026
 
 **Version.** Commit after fe7f453; diagnostic-only line in `src/sim.js` (`globalThis.__RFDBG` stores the inborn pushes of a step; no effect on worlds). Standard bundle, 60 people, `--berry-aversion 30`, yearDays 365, 110 days, seeds 1 and 2; the 1,822 and 3,464 steps of hungry (energy under 35), awake people with fruit or roots within 6 squares and nothing underfoot. Script and outputs: `data/findings/183-hungry-choices/` (the first run's outputs were lost with the scratch folder and the run was repeated).

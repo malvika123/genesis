@@ -1,0 +1,5 @@
+Entry 184 prediction (4 Dec 2026), written before the run.
+Seen: shorter learning reach (0.95) alone over 330 days: hunger 13 and 23, alive 39 and 30 (entry 181). The stronger pull alone (entry 182) and the starvation override alone (entry 173) each gave little at 110 days. Hungry people keep choosing mate and attack by learned habit (entry 183).
+Test: standard bundle, 60 people, berry-aversion 30, yearDays 365, 330 days, seeds 1 and 2. Arm X: GAM 0.95 + starve 8 (below 30% energy). Arm Y: GAM 0.95 + starve 8 + seek-gain 3.
+Expect: X: hunger deaths 8-16 per world, alive 35-45. Y: 8-16, alive 35-45 (no clear difference from X). Neither gets under 6 hunger deaths.
+Wrong if: either arm has hunger under 6 (the pieces add up), or X is worse than GAM 0.95 alone (hunger above 25).
