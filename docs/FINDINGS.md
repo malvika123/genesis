@@ -3328,6 +3328,18 @@ caps within a decade, and the band whittled down by one kind or another until no
 **Result against the prediction.** Held: the valley band's spread in squares is 2.6 times the globe's (above the 1.5 threshold). **Not held:** valley lightning at about 100 times the globe's per km²: it is **zero** (the valley has no thunderstorms: its rain is replayed from outside; a limit that matters later for fire). Borderline: mother–juvenile distance (median 0; 90th 4.5 squares, under 5; 99th 3.3 km).
 **Interpretation.** In metres the valley band is **chimpanzee-sized already**: a spread of about 3.5 km is about a savanna chimpanzee range (63–85 km²; radius about 5 km); parties average 2.0 (Ugalla 3.1); mothers and children stay together. The smoke run's "12 km spread" was mostly units. **The real mismatch is the day's walk:** 1.2 km against about 3.3 km at Fongoli (Pruetz & Bertolani 2009). **Strength.** Moderate: 4 worlds each, one measure of spread (not the chimpanzee's own). **Lesson.** Convert before worrying: the same spread in squares and in metres tells opposite stories.
 
+### 185. Hunger deaths come late, not early: almost none in the first 110 days, most between days 165 and 275 — so it is not a naive start — Dec 2026
+
+**Version.** Commit 84772a1 (no code change). Same worlds as entry 181 (GAM 0.95, `--berry-aversion 30`, standard bundle, 60 people, yearDays 365, 330 days, seeds 1 and 2), with the day of each death recorded. The totals (13 and 23) match entry 181 exactly. Script and outputs in `data/findings/185-when-starve/`.
+
+**Results (hunger deaths per 55-day block: days 0-55, 55-110, 110-165, 165-220, 220-275, 275-330).** Seed 1: 0, 1, 2, 5, 5, 0. Seed 2: 1, 1, 4, 6, 4, 7.
+
+**Against the prediction.** "No fall over the year": right (it rises). "6-14 hunger deaths in the first 110 days": WRONG (2 and 2). "Wrong if over 60% in the first 110 days": not met (15% and 9%).
+
+**Interpretation.** The founders do not starve while new to the place: the first 110 days are nearly free of hunger deaths, and the deaths pile up in the second half of the year, peaking at days 165-275, when the fruit has been eaten down (entries 177, 179). So the question "do the naive founders learn to forage" is not what separates the worlds; the problem is what happens when fruit runs out, and the roots (an unused stock, entry 177) and other foods are not turned into meals. Seed 1 has none in the last block and seed 2 has the most, so the timing is not one fixed season.
+
+**Trust.** Moderate (two worlds; the same pattern, late rise).
+
 ### 184. The pieces do not add up: a shorter learning reach plus the starvation override (plus a stronger food pull) still leaves 18-22 hunger deaths in 330 days — Dec 2026
 
 **Version.** Commit 2047799 (no code change). Standard bundle, 60 people, `--berry-aversion 30`, yearDays 365, 330 days, seeds 1 and 2. Arm X: GAM 0.95 + `--starve 8`. Arm Y: X + `--seek-gain 3`. Script and outputs in `data/findings/184-combo/`.

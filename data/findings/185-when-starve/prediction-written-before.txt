@@ -1,0 +1,5 @@
+Entry 185 prediction (4 Dec 2026), written before the run.
+Idea (from the research on young apes): founders are grown-ups with brains that have never foraged (nothing is gifted); real apes spend about 4-6 years learning to feed (Kyoto study of wild chimpanzees' first 10 years, 2021). If the founders learn to forage, hunger deaths should fall over the year; if the food supply falling matters most they should rise.
+Test: same worlds as entry 181 (GAM 0.95, berry-aversion 30, 330 days, seeds 1 and 2), now recording the day of each death. Hunger deaths counted by 55-day block.
+Expect: no fall: the last two blocks have at least as many hunger deaths as the first two (the supply falls faster than they learn); 6-14 of the hunger deaths happen in the first 110 days.
+Wrong if: the first two blocks hold over 60% of the hunger deaths and the last two under 15% (founders do learn; the year-one problem is the naive start).
