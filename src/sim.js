@@ -586,6 +586,7 @@ function sim() {
     a.nh = grownUnits(a);
     if (!a.found && a.age % DAY === a.id % DAY && a.age >= S.mat && a.age < S.mat * 1.6) a.pruned += prune(a);
     const V = forward(a.lw, x, a.h, a.z, a.nh, RF, a.zv, RFV);
+    if (globalThis.__RFDBG) a.rfd = Float32Array.from(RF); // diagnostics only (entry 183): the inborn pushes of this step
     // the brain's state now becomes its short-term memory for the next step
     for (let j = 0; j < NM; j++) a.hm[j] = a.h[j];
     const pl = young

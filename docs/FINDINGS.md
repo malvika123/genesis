@@ -3328,6 +3328,18 @@ caps within a decade, and the band whittled down by one kind or another until no
 **Result against the prediction.** Held: the valley band's spread in squares is 2.6 times the globe's (above the 1.5 threshold). **Not held:** valley lightning at about 100 times the globe's per km²: it is **zero** (the valley has no thunderstorms: its rain is replayed from outside; a limit that matters later for fire). Borderline: mother–juvenile distance (median 0; 90th 4.5 squares, under 5; 99th 3.3 km).
 **Interpretation.** In metres the valley band is **chimpanzee-sized already**: a spread of about 3.5 km is about a savanna chimpanzee range (63–85 km²; radius about 5 km); parties average 2.0 (Ugalla 3.1); mothers and children stay together. The smoke run's "12 km spread" was mostly units. **The real mismatch is the day's walk:** 1.2 km against about 3.3 km at Fongoli (Pruetz & Bertolani 2009). **Strength.** Moderate: 4 worlds each, one measure of spread (not the chimpanzee's own). **Lesson.** Convert before worrying: the same spread in squares and in metres tells opposite stories.
 
+### 183. A hungry body is not pushed to mate or give (inborn push 0); it keeps choosing them because the learned part favours them by 1.4-1.9 over walking — Nov 2026
+
+**Version.** Commit after fe7f453; diagnostic-only line in `src/sim.js` (`globalThis.__RFDBG` stores the inborn pushes of a step; no effect on worlds). Standard bundle, 60 people, `--berry-aversion 30`, yearDays 365, 110 days, seeds 1 and 2; the 1,822 and 3,464 steps of hungry (energy under 35), awake people with fruit or roots within 6 squares and nothing underfoot. Script and outputs: `data/findings/183-hungry-choices/` (the first run's outputs were lost with the scratch folder and the run was repeated).
+
+**Results (seed 1 / seed 2).** Inborn push (average): walking 0.30 / 0.24, eat 0.08 / 0.05, mate 0 / 0, give 0 / 0. Learned part, relative to "stay": walking -0.01 / -0.26; eat 0.83 / 2.86; mate 1.41 / 1.61; attack 1.52 / 1.40; give 0.25 / 0.99.
+
+**Against the prediction.** Inborn push for mate and give near 0: right. Walking push 0.2-0.4: right (0.24-0.30). Learned part of mate and give 1 or more above walking: right for mate (1.4-1.9), half right for give (0.3-1.3). "Wrong if" lines not met.
+
+**Interpretation.** Nothing inborn holds a hungry person at mating or attacking; it is what the brain has learned. Over the first months those choices were rewarded more often than walking toward a small amount of food, and the brain does not shift away from them when the body is starving. The inborn pull toward food (0.2-0.3) is far smaller than that learned gap (1.4-1.9). That fits entries 180 (a shorter learning reach cuts hunger deaths) and 182 (a stronger pull alone does not).
+
+**Trust.** Moderate (two worlds, thousands of steps, same direction in both).
+
 ### 182. Hungry people next to food do not walk to it, and a stronger inborn pull (3 and 6 times) barely changes that: the seen-food signal is small and learned habits outweigh it — Nov 2026
 
 **Version.** Commit after 50ae2d9; new off-by-default option `--seek-gain` (`SOC.seekGain`, the strength of the hungry pull toward seen food, default 1 = unchanged). Standard bundle, 60 people, `--berry-aversion 30`, yearDays 365, 110 days, seeds 1 and 2. Scripts and outputs in `data/findings/182-seek-reflex/`.

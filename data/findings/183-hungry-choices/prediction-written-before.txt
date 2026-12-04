@@ -1,0 +1,5 @@
+Entry 183 prediction (28 Nov 2026), written before the run.
+Question: when hungry (energy under 35), awake, nothing edible underfoot, food in view, what are the inborn pushes (RF) and what is the learned part of each choice?
+Measure: mean RF per action, and the learned part (log chance minus RF) relative to "stay", for walking (average of 8), eat, mate, give, stay. 110 days, seeds 1 and 2, default settings.
+Expect: the inborn push for mate and give is near 0 (nothing in the model pushes them while hungry), the inborn push to walk toward food about 0.2-0.4, and the learned part of mate and give is higher than walking's by 1 or more (learned habit, not inborn).
+Wrong if: the learned part of walking is within 0.5 of mate and give (then the habit is not the cause), or RF for mate is above 1 (an inborn push keeps them there).
