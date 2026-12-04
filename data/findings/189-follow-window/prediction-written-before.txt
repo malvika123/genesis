@@ -1,0 +1,5 @@
+Entry 189 prediction (5 Dec 2026), written before the run.
+Seen (entry 188): from day 110 the band spans the whole 200 x 240 window and cannot slide it; 78-83% of late steps are within 5 squares of an edge. The window only moves when the whole band fits inside it with every person 4 squares from the edge. An inborn pull toward others seen a little way off (--follow 10) holds the band together much longer (entry 161: 10-11 clusters at day 80 instead of 46).
+Test: GAM 0.95 + --follow 10 (+ the same standard bundle, berry-aversion 30, 330 days, seeds 1 and 2); the same edge and standing-still measures as entry 188.
+Expect: the band stays inside the window and the window moves with it: late edge share (within 5 squares) under 25%; standing still late under 15%; hunger deaths at least a third fewer than GAM 0.95 alone (13 and 23, mean 18), so 12 or fewer on average; predator deaths about the same or higher.
+Wrong if: late edge share is 50% or more (the band still spreads to the walls), or hunger deaths are not lower than 18 on average (then the wall is not the cause of the hunger), or standing still stays above 20%.

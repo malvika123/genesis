@@ -3328,6 +3328,18 @@ caps within a decade, and the band whittled down by one kind or another until no
 **Result against the prediction.** Held: the valley band's spread in squares is 2.6 times the globe's (above the 1.5 threshold). **Not held:** valley lightning at about 100 times the globe's per km²: it is **zero** (the valley has no thunderstorms: its rain is replayed from outside; a limit that matters later for fire). Borderline: mother–juvenile distance (median 0; 90th 4.5 squares, under 5; 99th 3.3 km).
 **Interpretation.** In metres the valley band is **chimpanzee-sized already**: a spread of about 3.5 km is about a savanna chimpanzee range (63–85 km²; radius about 5 km); parties average 2.0 (Ugalla 3.1); mothers and children stay together. The smoke run's "12 km spread" was mostly units. **The real mismatch is the day's walk:** 1.2 km against about 3.3 km at Fongoli (Pruetz & Bertolani 2009). **Strength.** Moderate: 4 worlds each, one measure of spread (not the chimpanzee's own). **Lesson.** Convert before worrying: the same spread in squares and in metres tells opposite stories.
 
+### 189. Keeping the band together cuts standing still from 28% to 3-6% and halves the wall problem, but hunger deaths go UP (24 and 31) — so neither the wall nor standing still is what starves them — Dec 2026
+
+**Version.** Commit after c0c3b30 (docs only). GAM 0.95 + `--follow 10`, standard bundle, 60 people, `--berry-aversion 30`, yearDays 365, 330 days, seeds 1 and 2. Same measures as entry 188. Script and outputs in `data/findings/189-follow-window/`.
+
+**Results (seed 1 / seed 2).** Hunger 24 / 31; predators 12 / 3; births 3 / 5; alive 27 / 31 of 60. Share of late awake steps within 5 squares of an edge: 40% / 46% (entry 188 without follow: 78-83%); early 0% / 2%. Standing still: early 0.5% / 0.4%, late 6.3% / 3.3% (without follow: 5% early, 28% late). At the edge late: 12% / 6% still; elsewhere under 1% except 6% at 40+ squares in seed 2.
+
+**Against the prediction.** Edge share under 25%: WRONG (40-46%); "wrong if 50% or more": not met. Standing still late under 15%: right (3-6%). Hunger at most 12 (a third fewer than 18): WRONG (24 and 31, mean 27.5, 50% more). Predator deaths about the same or higher: seed 1 right (12), seed 2 not (3). "Wrong if hunger not below 18": met.
+
+**Interpretation.** Holding the band together nearly removes the standing still and halves the number at the walls, so the owner's idea about the boundary was a real part of the picture. But more people starve (27.5 of 60 against 18 without the pull), even though they stand still far less. So standing still is not what starves them, and getting the band off the walls does not by itself help; a band that stays close eats the fruit and roots around it faster (as entries 162-163 found, now with the wall effect reduced). Entry 187's reading that "they stop walking, so they eat less" is not supported as a cause: people who walk more starve more. The reason intake falls over the year is still open; the supply near the band falls (entry 187) and the people have no way to move on to fresh ground while staying together in a window that does not follow them well.
+
+**Trust.** Moderate (two worlds; large, same-direction effect on hunger; the window rule is still partly in the way at 40-46%).
+
 ### 188. The band ends up pressed against the walls of the window from about day 110, and the window cannot follow it: 80% of late steps are within 5 squares of an edge — Dec 2026
 
 **Version.** Commit c0c3b30 (no code change). Same worlds as entries 181 and 185-187 (GAM 0.95, `--berry-aversion 30`, yearDays 365, 330 days, seeds 1 and 2). The owner asked: "have they reached the boundary and so they stop walking?" Scripts and outputs in `data/findings/188-stand-still/`.
