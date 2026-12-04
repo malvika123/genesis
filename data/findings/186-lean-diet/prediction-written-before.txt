@@ -1,0 +1,5 @@
+Entry 186 prediction (4 Dec 2026), written before the run.
+Seen: hunger deaths come between days 165 and 275 (entry 185), when the fruit is eaten down (entries 177, 179). Real chimpanzees fall back on leaves, pith, figs and sometimes bark in lean months (Kibale, Budongo; several sites differ).
+Test: same worlds as entry 181 (GAM 0.95, berry-aversion 30, 330 days, seeds 1 and 2) with --body-ledger; the kcal eaten by food class (fruit, leaf, root, nut, meat, marrow, insect) per 55-day block, per person-day.
+Expect: fruit is over 50% of the kcal in the first two blocks and under 25% in blocks 4 and 5 (days 165-275); in those blocks leaves, roots and insects together supply under 40% of the kcal (they do not fall back well) and the kcal per person-day is at least 25% lower than in the first two blocks.
+Wrong if: leaves, roots and insects together supply 60% or more of the kcal in blocks 4 and 5 (then they do switch, and the shortfall is the amount, not the choice), or the kcal per person-day does not fall.

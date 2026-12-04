@@ -3328,6 +3328,18 @@ caps within a decade, and the band whittled down by one kind or another until no
 **Result against the prediction.** Held: the valley band's spread in squares is 2.6 times the globe's (above the 1.5 threshold). **Not held:** valley lightning at about 100 times the globe's per km²: it is **zero** (the valley has no thunderstorms: its rain is replayed from outside; a limit that matters later for fire). Borderline: mother–juvenile distance (median 0; 90th 4.5 squares, under 5; 99th 3.3 km).
 **Interpretation.** In metres the valley band is **chimpanzee-sized already**: a spread of about 3.5 km is about a savanna chimpanzee range (63–85 km²; radius about 5 km); parties average 2.0 (Ugalla 3.1); mothers and children stay together. The smoke run's "12 km spread" was mostly units. **The real mismatch is the day's walk:** 1.2 km against about 3.3 km at Fongoli (Pruetz & Bertolani 2009). **Strength.** Moderate: 4 worlds each, one measure of spread (not the chimpanzee's own). **Lesson.** Convert before worrying: the same spread in squares and in metres tells opposite stories.
 
+### 186. They do fall back: roots become 52-66% of the calories and nuts 16-25% once the fruit is gone, but intake still slides from 2,070 to 1,450-1,500 kcal a day — Dec 2026
+
+**Version.** Commit ab24a71 (no code change). Same worlds as entries 181 and 185 (GAM 0.95, `--berry-aversion 30`, `--body-ledger`, yearDays 365, 330 days, seeds 1 and 2); kcal eaten by food class per 55-day block, per person-day (from the ledger's protein by class, divided back by the registered protein per kcal). Script and outputs in `data/findings/186-lean-diet/`.
+
+**Results (seed 1 / seed 2).** Kcal per person-day, blocks 1-6: 2,065, 1,832, 1,767, 1,667, 1,523, 1,453 / 2,080, 1,849, 1,729, 1,722, 1,625, 1,495. Share of calories, block 1: fruit 57% / 48%, roots 28% / 30%, leaves 8% / 14%, nuts 6-7%. Blocks 4-5 (days 165-275): roots 57-59% / 60-65%, nuts 22-25% / 20-22%, fruit 16-17% / 14-15%, leaves 1-2% / 0-2%, meat about 0-1%. Insects (termites): none eaten in any block.
+
+**Against the prediction.** Fruit over 50% in the first two blocks: half wrong (57% and 48% in block 1, but 14-16% already in block 2: the fruit is gone after about 55 days). Fruit under 25% in blocks 4-5: right. Leaves, roots and insects under 40% in blocks 4-5: WRONG (roots alone 57-65%). "Wrong if 60% or more": met. Kcal per person-day at least 25% lower than blocks 1-2: WRONG (12-22% lower; 27-30% lower than block 1 only by the last block).
+
+**Interpretation.** The people do switch: roots carry about three fifths of the calories from day 55 on, with nuts a fifth. What is lost is the amount: intake falls steadily from about 2,070 to 1,450-1,500 kcal a day, and people whose daily burn is about that start to starve (entry 185). The young leaves, a real fallback food at Kibale and Budongo, fall from 8-14% to near zero, and no termites are eaten at all. So the shortfall is not the choice of food but how much the foods they use can give. Not yet known: whether the roots near the band are being used up (supply per square falling) or whether people eat fewer and less in each sitting.
+
+**Trust.** Moderate (two worlds, the same shape); the kcal conversion rests on the registered protein-per-kcal numbers and is approximate.
+
 ### 185. Hunger deaths come late, not early: almost none in the first 110 days, most between days 165 and 275 — so it is not a naive start — Dec 2026
 
 **Version.** Commit 84772a1 (no code change). Same worlds as entry 181 (GAM 0.95, `--berry-aversion 30`, standard bundle, 60 people, yearDays 365, 330 days, seeds 1 and 2), with the day of each death recorded. The totals (13 and 23) match entry 181 exactly. Script and outputs in `data/findings/185-when-starve/`.
