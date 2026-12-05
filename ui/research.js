@@ -17,7 +17,7 @@
   try {
     [findings, changes, cff] = await Promise.all([get('docs/FINDINGS.md'), get('CHANGELOG.md'), get('CITATION.cff').catch(() => '')]);
   } catch (e) {
-    $('vlist').innerHTML = `<p class="err">Could not load the research log (${esc(e.message)}). It is also on <a href="${REPO}/blob/develop/docs/FINDINGS.md">GitHub</a>.</p>`;
+    $('book').innerHTML = `<p class="err">Could not load the research log (${esc(e.message)}). It is also on <a href="${REPO}/blob/develop/docs/FINDINGS.md">GitHub</a>.</p>`;
     return;
   }
 
@@ -37,26 +37,7 @@
     return k ? parts[k] : '';
   };
   // the question, and the opening paragraph
-  const q = intro.match(/^>.*$/m);
-  $('question').innerHTML = q ? render(q[0], LOG) : '';
-  const firstPara = intro
-    .replace(/^#.*$/m, '')
-    .split(/\n\s*\n/)
-    .map((s) => s.trim())
-    .filter((s) => s && !s.startsWith('>'));
-  $('intro').innerHTML = firstPara.map((p) => inline(p.replace(/\n/g, ' '), LOG)).join(' ');
 
-  // the summary table (and any lines after it)
-  $('summary').innerHTML = render(part('summary').replace(/^---\s*$/m, ''), LOG);
-  // badges in the summary's strength column
-  $('summary')
-    .querySelectorAll('td:last-child')
-    .forEach((td) => {
-      const k = strengthOf(td.textContent);
-      if (k) td.innerHTML = `<span class="badge b-${k}">${esc(td.textContent.trim())}</span>`;
-    });
-  $('method').innerHTML = render(part('how the tests'), LOG);
-  $('open').innerHTML = render(part('open questions'), LOG);
 
   // ---------- each entry ----------
   function strengthOf(t) {
@@ -116,110 +97,66 @@
       return { name: m ? m[1] : head, date: m && m[2] ? m[2] : '', items };
     });
 
-  // ---------- the page ----------
-  const nVer = new Set(entries.map((e) => e.version)).size;
-  $('stats').innerHTML =
-    `<div><b>${entries.length}</b><span class="mute">results</span></div>` +
-    `<div><b>${entries.filter((e) => ['strong', 'moderate'].includes(e.strength)).length}</b><span class="mute">moderate or strong</span></div>` +
-    `<div><b>${versions.length}</b><span class="mute">versions</span></div>` +
-    `<div><b>${esc(entries.length ? entries[entries.length - 1].date || '–' : '–')}</b><span class="mute">latest result</span></div>`;
-
-  // filter by strength
-  const KINDS = [
-    ['all', 'All results'],
-    ['strong', 'Strong'],
-    ['moderate', 'Moderate'],
-    ['weak-moderate', 'Weak–moderate'],
-    ['weak', 'Weak'],
-    ['none', 'No effect'],
-  ];
-  let filter = 'all';
-  $('filters').innerHTML = KINDS.filter(([k]) => k === 'all' || entries.some((e) => e.strength === k))
-    .map(([k, t]) => `<button class="btn" data-f="${k}" aria-pressed="${k === filter}">${t}</button>`)
-    .join('');
-  $('filters').addEventListener('click', (e) => {
-    const k = e.target.dataset.f;
-    if (!k) return;
-    filter = k;
-    $('filters').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.f === k));
-    drawVersions();
+  // ---------- the book ----------
+  const q = intro.match(/^>.*$/m);
+  const lead = intro.replace(/^#.*$/m, '').split(/\n\s*\n/).map((x) => x.trim()).filter((x) => x && !x.startsWith('>'));
+  const doi = (cff.match(/^doi:\s*(\S+)/m) || [])[1], ver = (cff.match(/^version:\s*(\S+)/m) || [])[1];
+  const order = versions.map((v) => v.name).reverse(); // oldest first
+  const byV = new Map(order.map((n) => [n, []]));
+  for (const e of [...entries].reverse()) (byV.get(e.version) || byV.get('Unreleased') || (byV.set(e.version, []), byV.get(e.version))).push(e);
+  const chapters = [...byV].filter(([, es]) => es.length);
+  const cname = (n) => (n === 'Unreleased' ? 'In development' : 'Version ' + n);
+  const vdate = (n) => (versions.find((v) => v.name === n) || {}).date || '';
+  const pages = []; // each page: {id, html}
+  const P = (id, html) => pages.push({ id, html });
+  const nPages = () => pages.length;
+  // first page: title, the question, the opening
+  P('title', `<div class="title"><h1>Genesis</h1><p class="sub">What keeps a world of learning creatures alive</p><p class="by">A research log by Malvika Sen<br>${entries.length} results in ${chapters.length} chapters${ver ? ' · version ' + esc(ver) : ''}</p></div>` +
+    (q ? render(q[0], LOG) : '') + lead.map((p) => '<p>' + inline(p.replace(/\n/g, ' '), LOG) + '</p>').join(''));
+  P('contents', '');
+  P('summary', '<h2>Must-haves so far</h2>' + render(part('summary').replace(/^---\s*$/m, ''), LOG));
+  const chapterPage = [];
+  chapters.forEach(([n, es], k) => {
+    chapterPage.push(pages.length);
+    es.forEach((e, j) => {
+      const links = e.commits.map((c) => `<a href="${REPO}/commit/${c}" target="_blank" rel="noopener">${c}</a>`);
+      P('finding-' + e.n, `<p class="chap">Chapter ${k + 1} · ${esc(cname(n))}${vdate(n) ? ' · ' + esc(vdate(n)) : ''}</p><h3><span class="n">${esc(e.n)}.</span>${inline(e.title, LOG)}</h3>` +
+        (e.date ? `<p class="dateline">${esc(e.date)}</p>` : '') + render(e.body, LOG) + (links.length ? `<p class="more">Code: ${links.join(', ')}</p>` : ''));
+    });
   });
+  const openAt = pages.length;
+  P('open', '<h2>Open questions</h2>' + render(part('open questions'), LOG));
+  P('method', '<h2>How the tests are run</h2>' + render(part('how the tests'), LOG));
+  P('cite', `<h2>How to cite</h2><p>Please cite Genesis and state the version or commit you used.</p><pre>Sen, M. (2026). Genesis: an autonomous world of learning creatures${ver ? ' (version ' + esc(ver) + ')' : ''} [Computer software].${doi ? ' https://doi.org/' + esc(doi) : ''}</pre><p class="more">The log is also one file: <a href="${REPO}/blob/develop/docs/FINDINGS.md" target="_blank" rel="noopener">docs/FINDINGS.md</a>. Raw data: <a href="${REPO}/tree/develop/data" target="_blank" rel="noopener">data/</a>.</p><p class="end">The end.</p>`);
+  const toc = [['Must-haves so far', 2], ...chapters.map(([n, es], k) => ['Chapter ' + (k + 1) + '. ' + cname(n) + ' (' + es.length + ' result' + (es.length === 1 ? '' : 's') + ')', chapterPage[k]]), ['Open questions', openAt], ['How the tests are run', openAt + 1], ['How to cite', openAt + 2]];
+  pages[1].html = '<h2>Contents</h2><ul class="toc">' + toc.map(([t, pg]) => `<li><a href="#p${pg + 1}" data-p="${pg}">${esc(t)}</a><span>p. ${pg + 1}</span></li>`).join('') + '</ul>';
 
-  const LABEL = { strong: 'Strong', moderate: 'Moderate', 'weak-moderate': 'Weak–moderate', weak: 'Weak', none: 'No effect' };
-  function card(e) {
-    const links = [];
-    // its data files and a Lab link, from the **Data.** paragraph
-    const data = e.para.data || '';
-    for (const mm of data.matchAll(/\[([^\]]+)\]\(([^)\s]+)\)/g)) {
-      const url = new URL(mm[2], LOG).href;
-      if (/lab\.html/.test(url)) links.push(`<a class="btn go" href="${esc(url)}">Re-run in the Lab</a>`);
-      else if (/\.(csv|jsonl|json|txt)$/.test(url)) links.push(`<a class="btn" href="${esc(url)}" download>⬇ ${esc(mm[1])} (${url.split('.').pop().toUpperCase()})</a>`);
-    }
-    const cmd = data.match(/`(node tools\/experiment\.js[^`]*)`/);
-    if (cmd) links.push(`<button class="btn" data-copy="${esc(cmd[1])}">Copy command</button>`);
-    for (const c of e.commits) links.push(`<a class="btn" href="${REPO}/commit/${c}" target="_blank" rel="noopener">Commit ${c}</a>`);
-    const result = e.para.result || e.para.interpretation || e.para.problem || '';
-    return `<article class="card" id="finding-${e.n}">
-      <div class="top"><span class="num">#${esc(e.n)}</span><h4>${inline(e.title, LOG)}</h4><span class="badge b-${e.strength}" title="Strength of the evidence: ${esc(e.strengthText)}">${LABEL[e.strength]}</span></div>
-      <div class="meta">${esc(e.date)}${e.para.test ? ' · ' + inline(e.para.test.split('. ')[0] + '.', LOG) : ''}</div>
-      <div class="result">${inline(result, LOG)}</div>
-      ${e.para.lesson ? `<p class="result"><strong>Lesson.</strong> ${inline(e.para.lesson, LOG)}</p>` : ''}
-      <details><summary>The full entry: what was added, the evidence from the real world, the test</summary><div class="full">${render(e.body, LOG)}</div></details>
-      <div class="actions">${links.join('')}</div>
-    </article>`;
+  let cur = 0;
+  const bar = '<nav class="pager"><button id="back">← Back</button><span id="pos"></span><button id="next">Next →</button></nav>';
+  $('book').innerHTML = '<div id="page"></div>' + bar;
+  function show(n, scroll = true) {
+    cur = Math.max(0, Math.min(nPages() - 1, n));
+    $('page').innerHTML = pages[cur].html;
+    $('pos').textContent = 'Page ' + (cur + 1) + ' of ' + nPages();
+    $('back').disabled = cur === 0;
+    $('next').disabled = cur === nPages() - 1;
+    history.replaceState(null, '', '#p' + (cur + 1));
+    if (scroll) window.scrollTo(0, 0);
   }
-
-  function drawVersions() {
-    const shown = entries.filter((e) => filter === 'all' || e.strength === filter);
-    $('vlist').innerHTML = versions
-      .map((v) => {
-        const mine = shown.filter((e) => e.version === v.name);
-        if (filter !== 'all' && !mine.length) return '';
-        const title = v.name === 'Unreleased' ? 'In development (live on the site, not yet a release)' : 'Version ' + esc(v.name);
-        const many = v.items.length;
-        return `<div class="version">
-          <div class="vhead"><h3>${title}</h3><span class="mute">${esc(v.date)}${v.name !== 'Unreleased' ? ` · <a href="${REPO}/releases/tag/v${esc(v.name)}" target="_blank" rel="noopener">release</a>` : ''}</span></div>
-          ${many ? `<details class="added"${v.name === 'Unreleased' ? '' : ''}><summary>What was added (${many} change${many === 1 ? '' : 's'})</summary><ul>${v.items.map((t) => '<li>' + inline(t, location.href) + '</li>').join('')}</ul></details>` : ''}
-          ${mine.length ? `<div class="cards">${mine.map(card).join('')}</div>` : `<p class="empty">No survival tests were logged for this version${v.name === '0.7.0' ? ' (the experiment runner itself was added in it)' : ''}.</p>`}
-        </div>`;
-      })
-      .join('');
-  }
-  drawVersions();
-
+  $('back').onclick = () => show(cur - 1);
+  $('next').onclick = () => show(cur + 1);
+  document.addEventListener('keydown', (e) => {
+    if (e.target.closest && e.target.closest('input,textarea')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') show(cur + 1);
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') show(cur - 1);
+  });
   document.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-copy]');
-    if (!t) return;
-    const text = t.dataset.copy;
-    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
-      .then(() => {
-        const was = t.textContent;
-        t.textContent = 'Copied';
-        setTimeout(() => (t.textContent = was), 1500);
-      })
-      .catch(() => prompt('Copy the command:', text));
+    const a = e.target.closest && e.target.closest('a[data-p]');
+    if (a) { e.preventDefault(); show(+a.dataset.p); }
   });
-
-  // ---------- citing ----------
-  const doi = (cff.match(/^doi:\s*(\S+)/m) || [])[1],
-    ver = (cff.match(/^version:\s*(\S+)/m) || [])[1];
-  $('citebtn').onclick = () => {
-    const c = $('cite');
-    c.hidden = !c.hidden;
-    if (!c.hidden && !c.innerHTML)
-      c.innerHTML =
-        `<p class="mute" style="margin-top:12px">Please cite Genesis, and state the version or commit you used (each result above names its commit).</p>` +
-        `<pre>Sen, M. (2026). Genesis: an autonomous world of learning creatures${ver ? ' (version ' + esc(ver) + ')' : ''} [Computer software].${doi ? ' https://doi.org/' + esc(doi) : ''}</pre>` +
-        `<div class="row">${doi ? `<a class="btn" href="https://doi.org/${esc(doi)}" target="_blank" rel="noopener">DOI ${esc(doi)}</a>` : ''}<a class="btn" href="CITATION.cff" download>CITATION.cff</a></div>`;
-  };
-
-  // jump to a finding named in the address (research.html#finding-8)
-  if (location.hash) {
-    const el = document.querySelector(location.hash);
-    if (el) {
-      const d = el.querySelector('details');
-      if (d) d.open = true;
-      el.scrollIntoView();
-    }
-  }
+  // start where the address says: #p12 (page) or #finding-191 (an entry)
+  const h = location.hash || '';
+  const byId = pages.findIndex((x) => '#' + x.id === h);
+  const pm = h.match(/^#p(\d+)$/);
+  show(byId >= 0 ? byId : pm ? +pm[1] - 1 : 0, false);
 })();
