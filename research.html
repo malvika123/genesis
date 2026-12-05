@@ -11,11 +11,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet" />
     <style>
-      :root { --bg:#f6f1e7; --ink:#2a2118; --mute:#6f6455; --line:#d9cfbc; --acc:#7a3b1d; --soft:#ece4d3; }
-      @media (prefers-color-scheme: dark) {
-        :root:not([data-theme='light']) { --bg:#1b1713; --ink:#e8dfcf; --mute:#a89c88; --line:#3a332a; --acc:#e0a070; --soft:#262019; }
-      }
-      :root[data-theme='dark'] { --bg:#1b1713; --ink:#e8dfcf; --mute:#a89c88; --line:#3a332a; --acc:#e0a070; --soft:#262019; }
+      :root { --bg:#ffffff; --ink:#111111; --mute:#555555; --line:#d8d8d8; --acc:#1a4f8a; --soft:#f1f1f1; }
+      :root[data-theme='dark'] { --bg:#121212; --ink:#e6e6e6; --mute:#a0a0a0; --line:#333333; --acc:#8ab4f8; --soft:#1e1e1e; }
       * { box-sizing: border-box; }
       body { margin:0; background:var(--bg); color:var(--ink); font-family:'Courier Prime','Courier New',Courier,monospace; font-size:1.02rem; line-height:1.75; }
       a { color:var(--acc); }
@@ -70,8 +67,17 @@
     </style>
   </head>
   <body>
-    <div class="top"><a href="./">← The world</a><a href="paper.html">Write-up: is a bigger band the key?</a><a href="lab.html">Lab</a><a href="https://github.com/malvika123/genesis" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="top"><a href="./">← The world</a><a href="paper.html">Write-up: is a bigger band the key?</a><a href="lab.html">Lab</a><a href="https://github.com/malvika123/genesis" target="_blank" rel="noopener">GitHub</a><button id="theme" style="margin-left:auto;font:inherit;background:transparent;color:inherit;border:1px solid var(--mute);padding:3px 12px;cursor:pointer" aria-label="Switch between white and dark background">Dark background</button></div>
     <main id="book"><p class="mute">Loading…</p></main>
+    <script>
+      (function () {
+        var r = document.documentElement, b = document.getElementById('theme'), t = 'light';
+        try { t = localStorage.getItem('genesis-theme') || 'light'; } catch (e) {}
+        function set(v) { t = v; r.setAttribute('data-theme', v); b.textContent = v === 'dark' ? 'White background' : 'Dark background'; try { localStorage.setItem('genesis-theme', v); } catch (e) {} }
+        b.onclick = function () { set(t === 'dark' ? 'light' : 'dark'); };
+        set(t);
+      })();
+    </script>
     <script src="ui/md.js"></script>
     <script src="ui/research.js"></script>
   </body>
