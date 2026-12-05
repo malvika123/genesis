@@ -15,7 +15,11 @@
     t = t.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, txt, href) => {
       let u = href.replace(/&amp;/g, '&');
       try {
-        u = new URL(u, base || location.href).href;
+        const U = new URL(u, base || location.href);
+        u = U.href;
+        // a folder link has no page on the site (it would 404): show the folder on GitHub instead
+        if (U.origin === location.origin && U.pathname.endsWith('/') && /\/(data|docs|tools|src|tests|ui)\//.test(U.pathname))
+          u = 'https://github.com/malvika123/genesis/tree/develop/' + U.pathname.replace(/^\/genesis\//, '').replace(/^\//, '');
       } catch {}
       const ext = /^https?:/.test(u) && !u.startsWith(location.origin);
       return `<a href="${esc(u)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${txt}</a>`;

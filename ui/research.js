@@ -53,7 +53,7 @@
       const nl = c.indexOf('\n'),
         head = c.slice(0, nl).trim(),
         body = c.slice(nl + 1).replace(/^---\s*$/m, '').trim(),
-        m = head.match(/^(\d+)\.\s*(.*?)(?:\s+—\s+(.*))?$/) || [null, '', head, ''];
+        m = head.match(/^(\d+(?:\s*[–-]\s*\d+)?)\.\s*(.*?)(?:\s+—\s+(.*))?$/) || [null, '', head, ''];
       // its labelled paragraphs: **Version.** **Data.** **Added.** **Result.** **Strength.** …
       const para = {};
       for (const p of body.split(/\n\s*\n/)) {
