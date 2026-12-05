@@ -250,6 +250,7 @@ function buildWorld(cfg) {
   SOC.follow = cfg.follow ?? 0; // entry 161: pull toward own kind seen a little way off, harder the farther (0 = none, the old rule; an assumption)
   SOC.digBare = cfg.digBare ?? 0.15; // chance a bare-handed dig for roots succeeds (an assumption, entry 175 tested 0.4)
   SOC.fidelity = cfg.fidelity ?? 0;
+  SOC.yearMean = cfg.yearMean ?? 1; // all plant foods grow by this multiple every year (1 = as before; a test of how much the supply limits survival)
   SOC.yearSwing = cfg.yearSwing ?? 0; // good and bad years: the spread (CV) of one yearly growth factor on all plant foods (0 = every year the same)
   YMY = -1; // forget the last year's factor on a new world // entry 190: strength of the pull back toward one's own centre of activity (0 = off; an assumption)
   SOC.hfTau = cfg.hfTau ?? 30; // days over which that centre follows where the person has been (an assumption)

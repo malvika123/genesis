@@ -235,6 +235,7 @@
     { key: 'digBare', kind: 'num', def: 0.15, flag: 'dig-bare', label: 'Chance a bare-handed try at digging roots succeeds (an assumption; 0.15 until tested)', min: 0.05, max: 1, cfg: true },
     { key: 'fidelity', kind: 'num', def: 0, flag: 'fidelity', label: 'Site fidelity: the strength of the pull back toward the centre of the places a person has been (0 = off)', min: 0, max: 10, cfg: true },
     { key: 'yearSwing', kind: 'num', def: 0, flag: 'year-swing', label: 'Good and bad years: the spread (CV) of one yearly growth factor on all plant foods (0 = every year the same)', min: 0, max: 1, cfg: true },
+    { key: 'yearMean', kind: 'num', def: 1, flag: 'year-mean', label: 'Plant food supply: each year, growth is multiplied by this (1 = as before)', min: 0.1, max: 5, cfg: true },
     { key: 'hfTau', kind: 'num', def: 30, flag: 'hf-tau', label: 'Days over which that centre of activity follows the person', min: 5, max: 365, cfg: true },
     { key: 'seekGain', kind: 'num', def: 1, flag: 'seek-gain', label: 'Strength of the inborn pull of a hungry body toward food it can see (1 = the old strength)', min: 0.5, max: 12, cfg: true },
     { key: 'starve', kind: 'num', def: 0, flag: 'starve', label: 'Strength of the starvation override: below 30% energy a person eats anything edible where it stands and does not mate, give food away or stand still (0 = off)', min: 0, max: 20, cfg: true },

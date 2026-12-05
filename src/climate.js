@@ -50,15 +50,16 @@ const growth = (y) => clamp((RT[y] - 2) / 13, 0, 1.15);
 // years, and nothing is drawn from the main random stream). Real years differ: fruit crops at Ngogo vary a great deal from year to year;
 // the Indian Ocean Dipole and ENSO drive East African rainfall between years.
 let YM = 1, YMY = -1;
-function yearFactor() {
+function yearFactor() { // (--year-mean M scales every year by M: a test of how much the plant supply limits them)
   const y = Math.floor(tick / TY);
   if (y === YMY) return;
   YMY = y;
   const cv = SOC.yearSwing || 0;
-  if (!cv) { YM = 1; return; }
+  const mean = SOC.yearMean ?? 1;
+  if (!cv) { YM = mean; return; }
   const u1 = Math.max(1e-9, hash2(y, 11, OVSEED + 101)), u2 = hash2(y, 13, OVSEED + 103);
   const z = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2), sd = Math.sqrt(Math.log(1 + cv * cv));
-  YM = Math.exp(sd * z - (sd * sd) / 2);
+  YM = mean * Math.exp(sd * z - (sd * sd) / 2);
 }
 const growthAt = (i) => clamp((cellT(i) - 2) / 13, 0, 1.15) * YM;
 // How cold a creature feels (0 = comfortable, 1 = freezing for its kind). Fish don't feel it.

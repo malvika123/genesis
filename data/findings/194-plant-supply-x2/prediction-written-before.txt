@@ -1,0 +1,5 @@
+Written 5 Dec before the run, after entry 193 (swing run: hunger deaths followed the year's factor, rank -0.62 over 8 worlds, but at about normal supply, factors 0.8-1.02, hunger stayed at 15-18).
+New switch --year-mean M multiplies every year's plant growth (fruit, roots, nuts, grass) by M. Run: validate.js seeds 1-8, 365 days, as entry 192 but year-mean 2 (no swing). Baseline = entry 192.
+Question: is the plant food supply too thin? A doubling of growth is a strong test, not a proposal.
+Expect: hunger deaths fall to 4-10 on average (baseline 18.4); alive 42-52 on average (baseline 34.75); predator deaths about the same (7-15); births 3-8.
+Wrong if: hunger deaths average 14 or more (then supply is not what limits them: finding and using food is), or alive averages under 38.
