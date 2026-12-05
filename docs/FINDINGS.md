@@ -3338,6 +3338,8 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Interpretation.** This is the largest effect of anything tried so far: 49-50 of 60 are alive after 330 days (about 83% of 60; the real chimpanzee target of 4-7% a year loss is 54-58 of 60, so close, with a year still to run), against 25-39 before. The missing piece was a home range. Without it the band drifts apart over the whole window, runs into the walls, and the people who are left alone starve or are killed; with a modest pull back to where each has been, the band stays within a few kilometres, the window can follow it, and hunger drops by about two thirds. The other levers (learning reach, starvation override, pull to food) were tested without it, so they need testing again on top of it. Not yet shown: that it holds at the standard learning reach (0.97), over other seeds, at other strengths and settings of hf-tau, and for more than a year.
 
+**UPDATE (entry 191, 5 Dec): the headline above is too strong.** New seeds 3 and 4 with the same setting (fidelity 3, GAM 0.95) gave hunger 18 and 21 and alive 34 and 34, not 8-11 and 49-50. The two first seeds were the good ones. The comparison with no pull was run only on seeds 1 and 2; controls on seeds 3 and 4 are in entry 191. Read this entry as 'a large effect on two seeds', not as a result.
+
 **Trust.** Moderate (two seeds at each strength, a large, consistent effect on four measures); the strength and the 20-square distance are assumptions.
 
 ### 189. Keeping the band together cuts standing still from 28% to 3-6% and halves the wall problem, but hunger deaths go UP (24 and 31) — so neither the wall nor standing still is what starves them — Dec 2026

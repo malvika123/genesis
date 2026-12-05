@@ -1,0 +1,5 @@
+Entry 191, second prediction (5 Dec 2026), written after seeing the first four results (a97: alive 43, 36; b95: alive 34, 34 on seeds 3, 4) and before the controls.
+Seen: with fidelity 3, GAM 0.95: seeds 1, 2 gave hunger 11, 8, alive 49, 50; seeds 3, 4 gave hunger 18, 21, alive 34, 34. The no-pull baseline for seeds 3 and 4 has not been run, so the gain on those seeds is unknown (entry 190's comparison used seeds 1 and 2 only).
+Test: no pull (GAM 0.95, fidelity 0) on seeds 3 and 4; and fidelity 3 with GAM 0.97 on seeds 3 and 4. 330 days, same bundle.
+Expect: no pull seeds 3, 4: hunger 15-28, alive 22-34 (the pull helps by at least 5 alive on average over the same seeds). Fidelity 3 with GAM 0.97 on seeds 3, 4: hunger 12-22, alive 30-42.
+Wrong if: no-pull alive on seeds 3 and 4 is 34 or more on average (then the pull's gain on these seeds is nothing and entry 190's headline was luck of seeds 1 and 2).
