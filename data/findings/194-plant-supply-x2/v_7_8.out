@@ -1,0 +1,8 @@
+{"seed":7,"days":365,"alive":41,"births":4,"dead":{"killed by a predator":9,"hunger":13,"thirst":1},"adultLoss":0.639,"areaKm2":452,"edgeShare":0.126}
+{"seed":8,"days":365,"alive":32,"births":2,"dead":{"hunger":14,"killed by a predator":16},"adultLoss":0.774,"areaKm2":571,"edgeShare":0.113}
+
+GATE (provisional bands; pass needs 18 of 24 worlds)
+A1 adult loss per year: 0 of 2 inside [0.02, 0.08]
+B1 band area (middle 80%) km2, worst mark: 0 of 2 inside [0, 100]
+B5 steps within 5 squares of an edge, late: 0 of 2 inside [0, 0.05]
+not measured here: A2 first-year loss, A3 survival to 15, A4 age at first birth and interbirth interval, A5 births per adult female, A6 illness, B2 daily travel, B3 travel share, C1-C4 diet and energy
