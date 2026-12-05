@@ -3328,6 +3328,26 @@ caps within a decade, and the band whittled down by one kind or another until no
 **Result against the prediction.** Held: the valley band's spread in squares is 2.6 times the globe's (above the 1.5 threshold). **Not held:** valley lightning at about 100 times the globe's per km²: it is **zero** (the valley has no thunderstorms: its rain is replayed from outside; a limit that matters later for fire). Borderline: mother–juvenile distance (median 0; 90th 4.5 squares, under 5; 99th 3.3 km).
 **Interpretation.** In metres the valley band is **chimpanzee-sized already**: a spread of about 3.5 km is about a savanna chimpanzee range (63–85 km²; radius about 5 km); parties average 2.0 (Ugalla 3.1); mothers and children stay together. The smoke run's "12 km spread" was mostly units. **The real mismatch is the day's walk:** 1.2 km against about 3.3 km at Fongoli (Pruetz & Bertolani 2009). **Strength.** Moderate: 4 worlds each, one measure of spread (not the chimpanzee's own). **Lesson.** Convert before worrying: the same spread in squares and in metres tells opposite stories.
 
+### 191. Checking the home-range pull on seeds 3 and 4: it reliably keeps the band off the walls (edge share 74-85% down to 12-13%) but its gain in survivors is small (about +4) and hunger deaths do not fall — Dec 2026
+
+**Version.** No new code. Same switch as entry 190 (`--fidelity 3`, `--hf-tau 30`), standard bundle, 60 people, yearDays 365, 330 days, **seeds 3 and 4**, four arms: no pull at GAM 0.95; pull 3 at GAM 0.95 (already in entry 190's update); no pull and pull 3 at the standard GAM 0.97 (the 0.97 no-pull arm was not run; the no-pull comparison is at 0.95). Script `data/findings/191-fidelity-checks/fid.js`; predictions in `prediction-written-before.txt` and `prediction-2-written-before.txt`.
+
+**Results (seed 3 / seed 4).**
+
+| Arm | Hunger deaths | Predator deaths | Alive of 60 | Births | Late steps within 5 squares of an edge |
+|---|---|---|---|---|---|
+| No pull, GAM 0.95 | 11 / 19 | 17 / 13 | 35 / 30 | 3 / 2 | 74% / 85% |
+| Pull 3, GAM 0.95 | 18 / 21 | - | 34 / 34 | 2 / 5 | 0% / 7% |
+| Pull 3, GAM 0.97 | 16 / 18 | 10 / 7 | 36 / 38 | 2 / 3 | 12% / 13% |
+
+**Against the predictions.** Written before the runs: no pull should give hunger 15-28 and alive 22-34 (wrong if alive averages 34 or more): alive 35 and 30 average 32.5, so it held, but hunger 11 on seed 3 was below the band. Pull 3 at GAM 0.97 should give hunger 12-22 and alive 30-42: right on both seeds (16, 18; 36, 38). The earlier first prediction for pull 3 at GAM 0.95 (hunger 6-14, alive 42-52) was **wrong**: 18, 21 and 34, 34.
+
+**Interpretation.** Three things hold across four seeds. (1) The pull keeps the band together and off the walls; that is the one effect that repeats (3-13% against 74-85% late). (2) Fewer people are killed by predators with the pull (7-10 against 13-17 without), which is where the extra survivors come from. (3) Hunger deaths are not reliably lower: 16-21 with the pull on seeds 3 and 4, 8-11 on seeds 1 and 2, and 11-19 without it. So entry 190's 49-50 alive was mostly the luck of two seeds; the repeatable gain is roughly 2-8 more survivors out of 60. Starvation is not fixed by a home range; the food supply itself, or how they use it, still needs work. Seeds also differ a lot by themselves (seed 1 and 2 without the pull were not run at 0.97 either), so any single-seed claim is unsafe.
+
+**What next.** The 24-world validation run (`tools/validate.js`) before any more headline numbers; fidelity strengths 0.5-6 and hf-tau 10-120 days; then the food supply per person.
+
+**Trust.** Low to moderate: two seeds per arm; the wall effect is large and consistent, the survivor gain is small and within seed noise.
+
 ### 190. A home range changes everything: a mild pull back toward one's own centre of activity (`--fidelity 3`) keeps the band together, off the walls, and cuts hunger deaths to 8-11 with 49-50 of 60 alive after 330 days — Dec 2026
 
 **Version.** New off-by-default switch `--fidelity K` (with `--hf-tau` days, default 30): each person keeps a centre of the places it has been (a running mean of its own positions) and an inborn pull of strength K x min(1, distance / 20 squares) draws it back toward it; no area is built in. Basis: wild apes keep to a known home range (chimpanzee communities about 10-40 km2, [Gombe 12 km2 in the 1970s](https://link.springer.com/article/10.1023/A:1005663212997)); [site fidelity](https://link.springer.com/doi/10.1007/s10764-009-9352-3) and memory of fruit trees over years (Janmaat et al. 2013). The pull's saturation distance (20 squares) and the 30 days are assumptions (docs/ASSUMPTIONS.md). Standard bundle, GAM 0.95, `--berry-aversion 30`, 60 people, yearDays 365, 330 days, seeds 1 and 2; K = 1 and 3. Script and outputs in `data/findings/190-fidelity/`.
