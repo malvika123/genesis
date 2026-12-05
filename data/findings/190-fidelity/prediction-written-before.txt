@@ -1,0 +1,6 @@
+Entry 190 prediction (5 Dec 2026), written before the run.
+Seen (entry 188): without any home pull the band spans the whole 200 x 240 window (x 0-199, y 0-239) from day 110, with 78-83% of late steps within 5 squares of an edge; real chimpanzee communities use about 10-40 km2 (a few km across, 10-25 squares of 250 m).
+New: --fidelity K (site fidelity: an inborn pull of strength K x min(1, distance/20 squares) toward the person's own centre of activity, the mean of where it has been over --hf-tau days, default 30). Off by default.
+Test: GAM 0.95, berry-aversion 30, standard bundle, 330 days, seeds 1 and 2; fidelity 1 and 3 (hf-tau 30). Compare the spread (x and y range between the 10th and 90th percentile of the band at days 110, 220, 330), the late edge share, standing still, hunger deaths, births.
+Expect: fidelity 3: the 10th-90th spread at day 220 is under 100 squares in x and in y (against about 200 and 240 now), the late edge share under 30%; fidelity 1: between. Hunger deaths about the same or slightly fewer than 13 and 23 (the band is not forced to spread for food); births 3-5.
+Wrong if: the spread at fidelity 3 is still 150 squares or more in x or y (the pull is too weak against the learned habits and hunger), or hunger deaths at fidelity 3 are above 25 in either world.
