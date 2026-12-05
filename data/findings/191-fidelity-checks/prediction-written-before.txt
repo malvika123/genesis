@@ -1,0 +1,5 @@
+Entry 191 prediction (5 Dec 2026), written before the run.
+Seen (entry 190): site fidelity 3 with GAM 0.95 gives hunger 11 and 8, alive 49 and 50, births 7 and 5 in 330 days (seeds 1, 2).
+Test: A) fidelity 3 with the standard learning reach (GAM 0.97), seeds 1 and 2; B) fidelity 3 with GAM 0.95, new seeds 3 and 4. Same bundle, 330 days.
+Expect: A) hunger 8-16, alive 40-50; the learning reach matters less than before. B) hunger 6-14, alive 42-52, births 3-8.
+Wrong if: A or B has alive under 35 or hunger above 18 in either world (then entry 190 was seed luck or depends on the shorter reach).
