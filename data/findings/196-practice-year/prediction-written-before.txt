@@ -1,0 +1,6 @@
+Written 6 Dec before the run (owner's idea, 6 Dec: give founders a life before; pilot with the practice mode that already exists).
+Pilot, not the full idea. validate.js seeds 1-4, 365 days after a practice of 365 days (--set practice-days=365: a protected year in an identical copy of the world; founders keep the brains they trained), otherwise as entry 192 (fidelity 3, berry-aversion 30, gam 0.97). Baseline = entry 192, seeds 1-4: alive 40, 33, 32, 36 (mean 35.25); hunger 18, 14, 21, 20 (mean 18.25).
+Question: does a year of experience before the real run reduce starvation at all? (The 12 Nov test, in the old world, said no for hunger and drownings doubled.)
+Expect: hunger deaths 10-16 on average (down 2-8); alive 38-46 on average; thirst or drowning deaths no more than 2 in total.
+Wrong if: hunger deaths average 17 or more (then a year of practice in this world does not help, and a longer or different practice would have to be argued from the evidence) or drownings/thirst deaths are 4 or more in total.
+Not tested here: the rest of the owner's idea (a real parent generation who die, their surviving children as founders; mixed ages). That needs a save/load of trained brains and 15-20 simulated years per training world (about 20-27 hours); the pilot decides whether it is worth building.

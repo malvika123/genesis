@@ -1,0 +1,4 @@
+Written 6 Dec before the run. who.js, seeds 1-4, 365 days, plant supply doubled (as entry 194), sampled every 4th step; groups: died of hunger, alive at the end, killed by a predator.
+Question: what is different about people who starve when there is twice the food?
+Expect: people who die of hunger spend a larger share of steps STANDING than those who survive (at least 5 points more, e.g. 30% against 22%), and a smaller share EATING (at least 3 points less); the plant food in their own square is not lower than for survivors (within 20% of the survivors' mean).
+Wrong if: starvers stand no more than survivors (within 3 points) AND the food in their own square is at least 30% lower (then they starve where food is scarce, and the problem is where they are, not what they do).
