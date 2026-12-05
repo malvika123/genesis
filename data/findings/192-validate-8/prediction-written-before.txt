@@ -1,0 +1,4 @@
+Written 5 Dec before the run. validate.js, seeds 1-8, 365 days, standard bundle + --set fidelity=3 --set berry-aversion=30 --set gam=0.97 (4 workers, nice).
+Expect: alive after 1 year 32-45 of 60 on average; adult loss per year ABOVE the 0.02-0.08 band in most worlds (likely 0.15-0.35); band area under 100 km2 in most worlds (home-range pull);
+edge share above the 0-5% band in at most 3 of 8 worlds. Gate passes: A1 in 0-2 of 8 worlds, B1 in 6-8, B5 in 5-8.
+Wrong if: A1 passes in 4 or more worlds (then the starvation problem is smaller than thought), or B1 fails in 4 or more.
