@@ -45,6 +45,11 @@ for (const seed of sd) {
   }
   const alive = E.state().ag.filter((a) => a.sp === 0 && !a.dead && !a.gone).length;
   const r = { seed, days: DAYS, alive, births, dead, adultLoss: adultDays > 0 ? +(adultDeaths / (adultDays / YD)).toFixed(3) : null, areaKm2: Math.round(worst), edgeShare: edgeAll ? +(edgeN / edgeAll).toFixed(3) : null };
+  if (S.cfg.yearSwing) { // the world's own yearly growth factors (same formula as src/climate.js yearFactor), for reading results against good and bad years
+    const hs = (x, y, z) => { let h = Math.imul(x | 0, 374761393) ^ Math.imul(y | 0, 668265263) ^ Math.imul(z | 0, 1013904223); h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
+    const ov = E.ov().OVSEED, cv = S.cfg.yearSwing, sd = Math.sqrt(Math.log(1 + cv * cv));
+    r.yearFactors = Array.from({ length: Math.max(1, Math.ceil(DAYS / YD)) }, (_, y) => { const u1 = Math.max(1e-9, hs(y, 11, ov + 101)), u2 = hs(y, 13, ov + 103); return +Math.exp(sd * Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2) - (sd * sd) / 2).toFixed(2); });
+  }
   rows.push(r); console.log(JSON.stringify(r));
 }
 console.log('\nGATE (provisional bands; pass needs 18 of 24 worlds)');

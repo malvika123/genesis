@@ -1,0 +1,5 @@
+Written 5 Dec before the run. Entry 193 (new switch --year-swing CV: one yearly growth factor, mean 1, on all plant foods, drawn from the world's own number).
+Run: validate.js seeds 1-8, 365 days, same settings as entry 192 (fidelity 3, berry-aversion 30, gam 0.97) plus year-swing 0.5. Entry 192 (swing 0) is the baseline: alive 40,33,32,36,29,40,34,34 (mean 34.75); hunger 18,14,21,20,24,18,17,15.
+Question: is the plant food supply what limits them? If yes, hunger deaths follow the year's factor (printed per world as yearFactors[0]).
+Expect: (1) worlds with factor above 1.15 have fewer hunger deaths than the baseline for the same seed (by at least 3 on average); worlds with factor below 0.85 have more (by at least 3 on average). (2) Spearman rank of hunger deaths against the factor is negative, at or below -0.5 across the 8 worlds. (3) Mean alive across 8 is within 30-40 (a mean-one swing does not raise the average much in one year).
+Wrong if: the rank correlation of hunger deaths with the factor is above -0.3 (then the plant supply is not what limits them, and the answer lies elsewhere: how they find and use food, or the rest of the diet).

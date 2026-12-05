@@ -249,7 +249,9 @@ function buildWorld(cfg) {
   SOC.company = cfg.company ?? 0; // entry 160: strength of the pull of a lonely person back to where it last saw its own kind (0 = none, the old rule; an assumption)
   SOC.follow = cfg.follow ?? 0; // entry 161: pull toward own kind seen a little way off, harder the farther (0 = none, the old rule; an assumption)
   SOC.digBare = cfg.digBare ?? 0.15; // chance a bare-handed dig for roots succeeds (an assumption, entry 175 tested 0.4)
-  SOC.fidelity = cfg.fidelity ?? 0; // entry 190: strength of the pull back toward one's own centre of activity (0 = off; an assumption)
+  SOC.fidelity = cfg.fidelity ?? 0;
+  SOC.yearSwing = cfg.yearSwing ?? 0; // good and bad years: the spread (CV) of one yearly growth factor on all plant foods (0 = every year the same)
+  YMY = -1; // forget the last year's factor on a new world // entry 190: strength of the pull back toward one's own centre of activity (0 = off; an assumption)
   SOC.hfTau = cfg.hfTau ?? 30; // days over which that centre follows where the person has been (an assumption)
   SOC.seekGain = cfg.seekGain ?? 1; // entry 182: strength of the hungry pull toward seen food (1 = the old strength; an assumption)
   SOC.starve = cfg.starve ?? 0; // entry 173: strength of the starvation override (0 = off, the old rule; an assumption)

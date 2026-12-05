@@ -19,7 +19,7 @@
 
 | # | Measure | Real record | Pass line | Our latest |
 |---|---|---|---|---|
-| B1 | Community territory | typically 10-40 km2; Gombe 12 km2 in 1975-78, 5.4 km2 in 1979-82 ([Herbinger et al. 2001 / Gombe record](https://link.springer.com/article/10.1023/A:1005663212997), not read in full) | the middle 80% of the band's positions fit in 100 km2 (1,600 squares) at every 55-day mark | day 220 about 10 x 9 km = 90 km2 with fidelity 3; 3,000 km2 (the whole window) without |
+| B1 | Community territory | typically 10-40 km2; Gombe 12 km2 in 1975-78, 5.4 km2 in 1979-82 ([Herbinger et al. 2001 / Gombe record](https://link.springer.com/article/10.1023/A:1005663212997), not read in full) | the middle 80% of the band's positions fit in 100 km2 (1,600 squares) (NOTE 5 Dec: savanna-mosaic chimpanzee ranges are 80-200 km2, and the Issa community of at least 67 uses about 85 km2 (search summaries only); the ceiling may be raised to 200 km2 once read in full) at every 55-day mark | day 220 about 10 x 9 km = 90 km2 with fidelity 3; 3,000 km2 (the whole window) without |
 | B2 | Daily travel | Fongoli 3.3 km, Sonso 2.1 km (Gruber et al. 2016 eLife table as read from a search summary; the page could not be fetched: TO SOURCE) | 1.5-4 km a day | TO MEASURE |
 | B3 | Share of the day travelling | Fongoli 11%, Sonso 7.5% (same, TO SOURCE) | 5-20% | moving 21-23% of all steps late (includes bumps into walls) |
 | B4 | Community size | 25-30 at Assirik (old estimate); Ngogo the largest known (Wood et al. 2017; number TO SOURCE) | 20-150 | 60 (an assumption) |
