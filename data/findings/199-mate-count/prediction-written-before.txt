@@ -1,0 +1,4 @@
+Written 6 Dec before the run (owner's question: after mating the urge and energy drop; how much time do they spend and how many are real matings?).
+mate.js, seeds 1-4, 365 days, standard settings (normal plant supply, lust 2). Counts every mate-action step of every awake person, those taken while NOT ready, and the matings that actually found a ready partner.
+Expect: attempts are 20-35% of awake person-steps (as in entry 197); at least 80% of attempts are taken while not ready; real matings found are fewer than 1 per 20 attempts; births 2-7 per world.
+Wrong if: more than half of attempts find a partner (then the time really is spent mating and the rule for the wait afterwards is the thing to check), or attempts are under 10% of steps at normal supply (then the 20-48% of entry 197 was caused by the doubled food).

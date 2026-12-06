@@ -696,6 +696,7 @@ function sim() {
     a.Vp = V;
     a.has = true;
     a.act = act;
+    if (globalThis.__MATE && a.sp === 0 && act === A_MATE) { const M = globalThis.__MATE, k = a.sex ? 'f' : 'm'; M[k + 'Att'] = (M[k + 'Att'] || 0) + 1; if (!a.rd) M[k + 'NotReady'] = (M[k + 'NotReady'] || 0) + 1; } // diagnostics only (entry 199): counts mate attempts; no effect on worlds
     a.th = actName(a, act);
     if (a === sel) {
       a.mind = mind(a, act, chosen, RF);
@@ -1239,6 +1240,7 @@ function sim() {
               }
         }
       if (b) {
+        if (globalThis.__MATE && a.sp === 0) { const M = globalThis.__MATE; M.ok = (M.ok || 0) + 1; M.conceived = (M.conceived || 0) + 0; }
         const fem = a.sex ? a : b,
           mal = a.sex ? b : a,
           n = a.sp === 0 ? 1 + (rnd() < 0.02) : S.lit[0] + ((rnd() * (S.lit[1] - S.lit[0] + 1)) | 0),
