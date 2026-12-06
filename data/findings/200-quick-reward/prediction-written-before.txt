@@ -1,0 +1,4 @@
+Written 6 Dec before the run (owner's idea: they are lonely and want a quick reward).
+who3.js, seeds 1-4, 365 days, standard settings and normal supply. Per awake step: action, reward received (a.rk), loneliness (a.lo), ready (a.rd), others in the same square. Grouped by action.
+Expect: (1) steps in the mate action have more company in their square than move steps (share with company at least 15 points higher); (2) the mean total reward of mate steps is above that of move steps and of stand steps; (3) the share of mate steps taken while NOT ready is at least 70%.
+Wrong if: mate steps have no more company than move steps (within 5 points) AND no higher mean reward than move steps (then it is neither loneliness nor a quick reward; it is a default choice, and the cause is in the brain's value estimates).
