@@ -1,0 +1,5 @@
+Written 7 Dec after arm C (entry 203: mate bonus 0.05 on seeds 5-8: mate share 2-7%, eating 14-45% of steps, alive 43, 20, 27, 23, hunger 11, 32, 39, 35).
+Observation to explain: with the mate habit gone, eating time rose from about 10% to 14-45% of steps, yet energy in per day stayed flat (about 1,600-2,400 kcal), so each eating step yields much less. Rough arithmetic: about 300 kcal an eat step at 10% share, about 80 at 40%.
+Test: eat.js (diagnostic counter), seeds 1 and 3, at mate bonus 1 and at 0.05 (four worlds), 365 days. Counts eat steps, those that raised energy, and the gain.
+Expect: at M = 1 at least 60% of eat steps gain energy; at M = 0.05 fewer than 45% gain (more empty eating), and the energy gained per eat step is at least 40% lower than at M = 1; energy per person-day about the same in the two arms (within 25%).
+Wrong if: at M = 0.05 at least 60% of eat steps still gain energy (then the yield per step falls for another reason, such as poorer food or depleted squares, not empty tries).

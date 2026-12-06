@@ -1681,6 +1681,7 @@ function sim() {
     }
     if (SOC.traces && a.sp === 0 && act === A_EAT && a.e > eAct) traceGain(a, a.e - eAct);
     if (a.sp === 0 && act === A_EAT && a.e > eAct) a.ateT = tick; // (honest watching) it visibly ate: no random numbers, nothing else reads it
+    if (globalThis.__EAT && a.sp === 0 && act === A_EAT) { const M = globalThis.__EAT; M.att = (M.att || 0) + 1; if (a.e > eAct) { M.ok = (M.ok || 0) + 1; M.gain = (M.gain || 0) + (a.e - eAct); } } // diagnostics only (entry 204): counts eat steps that raised energy; no effect on worlds
     if (a.age % 48 === a.id % 48 && a.age > 48) lessons(a);
     // the first time someone sleeps inside a heap of branches people carried together
     if (a.sp === 0 && a.asleep && stick[idx(a.x, a.y)] >= 7) did(a, 'shelter'); // each hour asleep in a shelter

@@ -3328,6 +3328,22 @@ caps within a decade, and the band whittled down by one kind or another until no
 **Result against the prediction.** Held: the valley band's spread in squares is 2.6 times the globe's (above the 1.5 threshold). **Not held:** valley lightning at about 100 times the globe's per km²: it is **zero** (the valley has no thunderstorms: its rain is replayed from outside; a limit that matters later for fire). Borderline: mother–juvenile distance (median 0; 90th 4.5 squares, under 5; 99th 3.3 km).
 **Interpretation.** In metres the valley band is **chimpanzee-sized already**: a spread of about 3.5 km is about a savanna chimpanzee range (63–85 km²; radius about 5 km); parties average 2.0 (Ugalla 3.1); mothers and children stay together. The smoke run's "12 km spread" was mostly units. **The real mismatch is the day's walk:** 1.2 km against about 3.3 km at Fongoli (Pruetz & Bertolani 2009). **Strength.** Moderate: 4 worlds each, one measure of spread (not the chimpanzee's own). **Lesson.** Convert before worrying: the same spread in squares and in metres tells opposite stories.
 
+### 203. The mating reward at 0.05 on new seeds 5-8: the habit stays gone and eating stays high, but survival is worse than before (28.25 alive, 29.25 hunger deaths), so arm B's two good worlds were luck of seeds; more time eating did not mean more energy — Dec 2026
+
+**Version.** As entry 202 (`--mate-bonus 0.05`), NEW seeds 5-8, 365 days, normal supply, lust 2. Outputs in `data/findings/201-mate-bonus/` (files `c_*.out`); prediction written before (`prediction-C-written-before.txt`). Baseline (M = 1, entry 192, seeds 5-8): alive 29, 40, 34, 34 (mean 34.25); hunger 24, 18, 17, 15 (18.5); births 1, 5, 4, 2 (12).
+
+**Results (seeds 5 / 6 / 7 / 8).** Alive 43, 20, 27, 23 (mean 28.25). Births 6, 3, 7, 2 (total 18). Died of hunger 11, 32, 39, 35 (mean 29.25). Killed by a predator 12, 5, 1, 4 (mean 5.5). Mate-action share of awake steps 2.5-6.7%; eating share: survivors 14.4 / 25.9 / 45.2 / 32.4%, starvers 14.5 / 31.3 / 44.8 / 42.1%. Energy in per day: starvers 2,401 / 2,310 / 1,828 / 1,630; survivors 1,901 / 1,904 / 1,600 / 1,533 kcal.
+
+**Both sets of seeds (M = 0.05, eight worlds) against M = 1 (the same eight seeds, entry 192).** Alive 32.1 against 34.75; hunger deaths 25.5 against 18.4; births 38 against 28; predator deaths 6.4 against 10.4.
+
+**Against the prediction (written before).** Mate share 12% or lower in at least three of four: right (all four). Eating share 25% or more in at least three of four: right (three). Alive spread of at least 15 between best and worst world: right (23). Mean alive 33-42: **wrong** (28.25). Births 10-20 in total: right (18). Neither stated failure line was met.
+
+**Interpretation.** Arm B's two excellent worlds (54 and 44 alive) were luck of the seeds: over eight worlds, a mating reward of 0.05 gives no more survivors than the old size (32.1 against 34.75) and more hunger deaths (25.5 against 18.4), with fewer predator deaths (6.4 against 10.4) and more births. What did hold across all eight worlds: the mate habit falls to 2-11% of steps, eating rises to 14-57% of steps, and the energy taken in per day does NOT rise with it (1,500-2,500 kcal, about as at 10% eating). Rough arithmetic, not measured: the same energy over four times the eating time means each eating step yields about a quarter as much. The same pattern as the mate steps: the eat action may often be an empty try (no food in reach, or nothing gained from it). Entry 204 counts it.
+
+**What next.** Entry 204 (running): of all eat steps, how many raise the person's energy, and by how much, at M = 1 and M = 0.05 on two seeds each.
+
+**Trust.** Moderate for "0.05 does not raise survival over eight worlds and the habit and the eating share move as stated"; low for why.
+
 ### 202. Cutting the reward for a mating to a twentieth (`--mate-bonus 0.05`): the mate habit collapses (3-11% of steps) and eating rises to 33-57% of steps, but survival is split: 54 and 44 alive in two worlds, 26 and 20 in the other two — Dec 2026
 
 **Version.** As entry 201 (`--mate-bonus`), M = 0.05, seeds 1-4, 365 days, normal supply, lust 2. Outputs in `data/findings/201-mate-bonus/` (files `b_*.out`); the prediction for this arm was written before it ran (`prediction-B-written-before.txt`). Baselines: entries 192 and 199 (M = 1), and entry 201 (M = 0.2).
