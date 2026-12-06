@@ -1,0 +1,4 @@
+Written 7 Dec after reading arm B (mate bonus 0.05, seeds 1-4: mate share 3-11%, eating up to 33-57% of steps, alive 54, 44, 26, 20, hunger 9, 11, 33, 34, births 9, 5, 4, 2).
+Arm C = the same setting (M = 0.05, who2.js, normal supply) on NEW seeds 5-8, to see whether arm B repeats. Baseline (M = 1, entry 192, seeds 5-8): alive 29, 40, 34, 34 (mean 34.25); hunger 24, 18, 17, 15 (mean 18.5); births 1, 5, 4, 2 (12).
+Expect: the mate share is 12% or lower in at least three of four worlds; the eating share is 25% or more in at least three of four; alive again spread widely (range at least 15 between best and worst world); mean alive 33-42; births 10-20 in total.
+Wrong if: the mate share is above 20% in two or more worlds (then arm B was luck of seeds 1-4), or all four worlds have between 33 and 40 alive (then the wide spread was luck).
