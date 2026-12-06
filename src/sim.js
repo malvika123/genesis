@@ -1279,8 +1279,8 @@ function sim() {
         // them keep more distance from an attractive stranger (Scheele et al. 2012), and people in
         // relationships rate others as less attractive. Less pull, not a rule: it can still happen.
         const pull = (p, q) => (!p.mate || p.mate === q ? 1 : 1 - 0.7 * bondOf(p, p.mate));
-        a.bonus[5] += pull(a, b);
-        b.bonus[5] += pull(b, a);
+        a.bonus[5] += SOC.mateBonus * pull(a, b); // --mate-bonus M (entry 201): the size of the reward for a mating, 1 = as before
+        b.bonus[5] += SOC.mateBonus * pull(b, a);
         a.ev[5] = b.ev[5] = 'it mated on day ' + dn;
       }
     } else if (act === A_GIVE && a.sp === 0 && a.e > 40) {

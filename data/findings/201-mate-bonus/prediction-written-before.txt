@@ -1,0 +1,6 @@
+Written 6 Dec before the run (owner: nothing is more rewarding than life and food; and not everyone has the same sex drive).
+New switch --mate-bonus M: the reward a brain gets for a mating as a multiple of its old size (default 1). who2.js, seeds 1-4, 365 days, normal plant supply, lust at its default, M = 0.2 (arm A) and M = 0.05 (arm B, queued after A). Baselines: entry 192 (hunger 18.25, alive 35.25, births 16 in four worlds) and entry 199 (mate attempts 24-34% of steps).
+Reasoning: the average try pays 4% x bonus; at 1 that is about 0.035 a step, above moving (0.018) and eating (0.02). At 0.2 it is about 0.007, below both.
+Expect, arm A (0.2): mate-action share of awake steps 8-15% (from about 28%); eating share up by at least 2 points; hunger deaths 13-17 on average; alive 35-42; births in the four worlds together 8-20 (the inborn pull still brings matings; a drop to near zero would be a problem).
+Wrong if: the mate share stays above 20% (then the reward size is not what keeps the habit), or births fall below 6 across the four worlds (then a smaller reward stops them breeding, and the bonus must be tuned differently), or hunger deaths average 18 or more.
+Arm B (0.05): written after A is read.
