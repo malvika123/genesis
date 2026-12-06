@@ -1,0 +1,5 @@
+Written 6 Dec after reading arm A (mate bonus 0.2), before arm B (0.05).
+Arm A surprised: the mate share went UP (43-56% in three worlds, against about 28%), alive 41.0 (from 35.25), births 28 in four worlds (from 16), hunger deaths 19.5 (from 18.25), predator deaths 5.25 a world (from 10.5).
+Question: is the change monotonic in the size of the reward, or is arm A one of several odd results (4 worlds)?
+Expect, arm B (0.05), 4 worlds, same setup: the mate share stays high, 35% or more in at least three of four worlds (no fall); births 20 or more in the four worlds together; predator deaths 5 or fewer a world on average; hunger deaths 17-22 on average.
+Wrong if: the mate share falls below 20% in three or more worlds (then arm A was the odd one and the effect is monotonic and ordinary), or predator deaths are back at 9 or more a world.
