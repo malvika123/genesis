@@ -9,10 +9,11 @@ f['valley-speed'] = 1; f['dens-tau'] = 1; f.fidelity = 3; f['berry-aversion'] = 
 const S = X.fromArgs(f), W = 200, HH = 240, DAYS = +process.argv[3];
 for (const seed of process.argv[2].split(',').map(Number)) {
   const E = createEngine({ valley: { W, H: HH, lat: -0.122 }, yearDays: 365, gam: 0.97 }); E.setSeed(seed); E.reset({ ...S.cfg, valley: true, openValley: true });
-  const rec = new Map(), seen = new Set(), cause = new Map();
+  const rec = new Map(), seen = new Set(), cause = new Map(); let births = 0; const bornSet = new Set(E.state().ag.filter((a) => a.sp === 0));
   const R = (a) => rec.get(a) || (rec.set(a, { n: 0, acts: {}, days: 0, kin: 0, eff: 0, ld: -1 }), rec.get(a));
   for (let t = 1; t <= E.DAY * DAYS; t++) {
     E.sim();
+    for (const a of E.state().ag) if (a.sp === 0 && !bornSet.has(a)) { bornSet.add(a); births++; }
     if (t % 4) continue;
     const st = E.state();
     for (const a of st.ag) {
@@ -33,5 +34,5 @@ for (const seed of process.argv[2].split(',').map(Number)) {
   }
   for (const g in grp) { const o = grp[g], sh = {}; for (const k in o.acts) sh[k] = +(o.acts[k] / o.steps).toFixed(3); const dt = Object.values(o.diet).reduce((x, y) => x + y, 0) || 1, dd = {}; for (const c in o.diet) dd[c] = +(o.diet[c] / dt).toFixed(3);
     grp[g] = { people: o.people, kcalInPerDay: Math.round(o.kin / o.days), effortKcalPerDay: Math.round(o.eff / o.days), actionShare: sh, dietShareOfKcal: dd }; }
-  console.log(JSON.stringify({ seed, days: DAYS, alive: E.state().ag.filter((a) => a.sp === 0 && !a.dead && !a.gone).length, grp }));
+  console.log(JSON.stringify({ seed, days: DAYS, births, alive: E.state().ag.filter((a) => a.sp === 0 && !a.dead && !a.gone).length, grp }));
 }
