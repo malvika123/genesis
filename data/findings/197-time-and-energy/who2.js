@@ -5,7 +5,7 @@ const { createEngine } = require(H + 'tools/engine'), X = require(H + 'tools/exp
 const bundle = fs.readFileSync(H + 'tools/validate.js', 'utf8').match(/const bundle = '([^']+)'/)[1].split(/\s+/);
 const f = {};
 for (let i = 0; i < bundle.length; i++) { if (!bundle[i].startsWith('--')) continue; const k = bundle[i].slice(2); f[k] = i + 1 < bundle.length && !bundle[i + 1].startsWith('--') ? (isNaN(+bundle[i + 1]) ? bundle[i + 1] : +bundle[i + 1]) : true; }
-f['valley-speed'] = 1; f['dens-tau'] = 1; f.fidelity = 3; f['berry-aversion'] = 30; f.gam = 0.97; f['year-mean'] = +(process.env.YM || 2);
+f['valley-speed'] = 1; f['dens-tau'] = 1; f.fidelity = 3; f['berry-aversion'] = 30; f.gam = 0.97; f['year-mean'] = +(process.env.YM || 2); if (process.env.LUST !== undefined) f.lust = +process.env.LUST;
 const S = X.fromArgs(f), W = 200, HH = 240, DAYS = +process.argv[3];
 for (const seed of process.argv[2].split(',').map(Number)) {
   const E = createEngine({ valley: { W, H: HH, lat: -0.122 }, yearDays: 365, gam: 0.97 }); E.setSeed(seed); E.reset({ ...S.cfg, valley: true, openValley: true });

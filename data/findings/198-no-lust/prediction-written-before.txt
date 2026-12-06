@@ -1,0 +1,5 @@
+Written 6 Dec before the run, after entry 197 (in the supply-x2 worlds about 20-48% of awake steps were the mate action, starvers the most).
+Diagnostic arm: who2.js, seeds 1-4, 365 days, normal plant supply (YM=1), the inborn pull toward a ready partner removed (--lust 0; default 2), otherwise as entry 192. Baseline outcomes = entry 192, seeds 1-4: alive 40, 33, 32, 36; hunger 18, 14, 21, 20 (mean 18.25); births 7, 2, 3, 4.
+Question: is time spent on the mate action what keeps them from feeding? (A diagnostic: lust 0 is not a proposal; real apes mate, briefly.)
+Expect: the mate share of awake steps falls from 20-48% to under 10% (a learned habit may keep some); eating share rises by at least 5 points; hunger deaths fall to 10-16 (mean); alive 38-46; births fall to 0-3 in total across the four worlds.
+Wrong if: hunger deaths average 17 or more (then the time spent mating is not what starves them; the mating steps are idle time that costs nothing) or the mate share stays above 20% (then the pull is not what drives the habit: it is learned, and the next step is the learning signal).
