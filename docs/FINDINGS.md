@@ -3328,6 +3328,20 @@ caps within a decade, and the band whittled down by one kind or another until no
 **Result against the prediction.** Held: the valley band's spread in squares is 2.6 times the globe's (above the 1.5 threshold). **Not held:** valley lightning at about 100 times the globe's per km²: it is **zero** (the valley has no thunderstorms: its rain is replayed from outside; a limit that matters later for fire). Borderline: mother–juvenile distance (median 0; 90th 4.5 squares, under 5; 99th 3.3 km).
 **Interpretation.** In metres the valley band is **chimpanzee-sized already**: a spread of about 3.5 km is about a savanna chimpanzee range (63–85 km²; radius about 5 km); parties average 2.0 (Ugalla 3.1); mothers and children stay together. The smoke run's "12 km spread" was mostly units. **The real mismatch is the day's walk:** 1.2 km against about 3.3 km at Fongoli (Pruetz & Bertolani 2009). **Strength.** Moderate: 4 worlds each, one measure of spread (not the chimpanzee's own). **Lesson.** Convert before worrying: the same spread in squares and in metres tells opposite stories.
 
+### 198. Removing the inborn pull toward a partner (`--lust 0`) does not cut the mate habit (still about 20% of waking steps) and does not cut hunger deaths (18.5 against 18.25): the mate habit is learned, not driven by the inborn pull — Dec 2026
+
+**Version.** No new code. `data/findings/198-no-lust/who2.js` (as entry 197), seeds 1-4, 365 days, NORMAL plant supply (`YM=1`), `--lust 0` (default 2): the inborn pull toward a ready partner removed as a diagnostic, not a proposal. Baseline outcomes = entry 192, seeds 1-4.
+
+**Results (seeds 1 / 2 / 3 / 4).** Alive 39, 32, 33, 31 (mean 33.75 [baseline 35.25]). Died of hunger 14, 20, 23, 17 (mean 18.5 [18.25]). Mate-action share of awake steps: survivors 18.6 / 24.8 / 21.1 / 16.7% (mean 20.3%); starvers 10.1 / 25.5 / 21.9 / 23.5% (mean 20.2%); killed by a predator 10.0 / 23.5 / 23.1 / 19.6%. Eating: survivors 7.9 / 9.1 / 10.9 / 13.3%. Energy in per day: starvers 2,010 / 1,704 / 1,997 / 1,725; survivors 1,628 / 1,851 / 1,596 / 1,660. Moving 33-52%, standing 5-23%. (Births were not recorded.)
+
+**Against the prediction (written before).** Mate share under 10%: **wrong** (about 20%). Eating share up 5 points or more: **wrong** (survivors about 10%). Hunger deaths 10-16: **wrong** (18.5). Alive 38-46: **wrong** (33.75). Both stated failure lines were met (hunger at 17 or more; mate share above 20%).
+
+**Interpretation.** With the inborn pull set to zero, the mate action is still taken on about a fifth of waking steps, so most of the habit is LEARNED (the brain has found that the action pays in its own learning signal, or it is a default it falls back on), not driven by the inborn pull `SOC.lust`; the share fell from about 30% (entry 197, doubled food) to 20%, with moving and standing taking the freed steps, and hunger did not change. So the time spent on the mate action is not, by itself, what starves them. What the count in entry 199 shows (how many of these steps are real matings) says whether the action is idle time or real mating. Why the brain prefers the action is the next question: its reward (does a failed attempt still give a reward?) and its alternatives.
+
+**What next.** Entry 199 (running): real matings against attempts. Then the learning signal of the mate action. Then who starves by sex, age and nursing.
+
+**Trust.** Moderate for "the habit survives lust 0 and hunger is unchanged" (4 worlds each, clear); low for why.
+
 ### 197. Where the time and the energy go: a third of every waking day is spent on the mate action (20-48% of steps), starvers the most, while eating is only 4-18%; starvers take in MORE energy than survivors, not less — Dec 2026
 
 **Version.** No engine change. `data/findings/197-time-and-energy/who2.js`: seeds 1-4, 365 days, plant supply doubled (as entries 194-195, which these four worlds repeat), every 4th awake step: the share of steps in every action; kcal eaten and effort kcal per day (the body ledger); diet by food class. Groups: died of hunger (59 people), alive (164), killed by a predator (38).
