@@ -3328,6 +3328,20 @@ caps within a decade, and the band whittled down by one kind or another until no
 **Result against the prediction.** Held: the valley band's spread in squares is 2.6 times the globe's (above the 1.5 threshold). **Not held:** valley lightning at about 100 times the globe's per km²: it is **zero** (the valley has no thunderstorms: its rain is replayed from outside; a limit that matters later for fire). Borderline: mother–juvenile distance (median 0; 90th 4.5 squares, under 5; 99th 3.3 km).
 **Interpretation.** In metres the valley band is **chimpanzee-sized already**: a spread of about 3.5 km is about a savanna chimpanzee range (63–85 km²; radius about 5 km); parties average 2.0 (Ugalla 3.1); mothers and children stay together. The smoke run's "12 km spread" was mostly units. **The real mismatch is the day's walk:** 1.2 km against about 3.3 km at Fongoli (Pruetz & Bertolani 2009). **Strength.** Moderate: 4 worlds each, one measure of spread (not the chimpanzee's own). **Lesson.** Convert before worrying: the same spread in squares and in metres tells opposite stories.
 
+### 206. The females who starve are mostly females who never bred: only 10 of 37 (27%) had been pregnant or nursing, and their energy ran lower all year (average 75 against 88 for those who lived) — Dec 2026
+
+**Version.** `data/findings/205-who-by-sex-age/who6.js`, seeds 1-4, 365 days, standard settings, normal supply. Every adult female tracked every 4th step: ever pregnant or nursing, age as a share of lifespan, average energy. (Brain-size gene was not recorded: wrong field name, so no brain result.)
+
+**Results (81 adult females in four worlds).** Died of hunger 43 (37 of them in the not-pregnant-not-nursing state at the end): ever bred 37%, age 0.62 of lifespan, average energy 74.7. Alive 24: ever bred 42%, age 0.51, average energy 88.5. Killed by a predator 14: ever bred 50%, age 0.64, energy 82.5. Of the 37 starved females in the other state, 10 (27%) had been pregnant or nursing.
+
+**Against the prediction (written before).** At least half had bred: **wrong** (27%). Under a third means a separate kind of female: **met.** They are not mothers at the end of a bad run (my first reading of entry 205 was wrong).
+
+**Interpretation.** Females who do not breed are not protected by the child-feeding rule and have no one feeding them; their energy sits about 14 points lower all year, so they are hungry long before they die, which also means a long, steady shortfall and not one bad run. They are somewhat older on average (0.62 vs 0.51), but age does not explain it. Whether they fail to breed because they are hungry, or are hungry because they do not breed, this test cannot say.
+
+**What next.** The feeding arm: a pull for grown people to share food with a hungry grown female (design note on male provisioning), several strengths; and why they do not breed (rank, size, partner supply).
+
+**Trust.** Moderate for "starving females mostly never bred" (four worlds agree in direction); low for the cause.
+
 ### 205. Who dies of hunger: not nursing mothers and not children, but adult females who are neither pregnant nor nursing (63% died of hunger in a year, against 21% of adult males) — Dec 2026
 
 **Version.** `data/findings/205-who-by-sex-age/who5.js`, seeds 1-4, 365 days, standard settings, normal supply, mating reward 1. Each person is put in a class by the last state seen (juvenile, elder, adult male, female pregnant, female nursing, other adult female); cause of death from hp, wounds and energy. (A first run reported nobody dying because dead people drop out of the state list; fixed by tracking each person, rerun.)
