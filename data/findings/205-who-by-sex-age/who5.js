@@ -5,6 +5,7 @@ const bundle = fs.readFileSync(H + 'tools/validate.js', 'utf8').match(/const bun
 const f = {};
 for (let i = 0; i < bundle.length; i++) { if (!bundle[i].startsWith('--')) continue; const k = bundle[i].slice(2); f[k] = i + 1 < bundle.length && !bundle[i + 1].startsWith('--') ? (isNaN(+bundle[i + 1]) ? bundle[i + 1] : +bundle[i + 1]) : true; }
 f['valley-speed'] = 1; f['dens-tau'] = 1; f.fidelity = 3; f['berry-aversion'] = 30; f.gam = 0.97;
+if (process.env.FA) f['feed-adult'] = +process.env.FA; if (process.env.MB) f['mate-bonus'] = +process.env.MB;
 const S = X.fromArgs(f), DAYS = +process.argv[3];
 for (const seed of process.argv[2].split(',').map(Number)) {
   const E = createEngine({ valley: { W: 200, H: 240, lat: -0.122 }, yearDays: 365, gam: 0.97 }); E.setSeed(seed); E.reset({ ...S.cfg, valley: true, openValley: true });

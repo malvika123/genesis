@@ -1,0 +1,3 @@
+Written 7 Dec before the run (entry 207). Controlled arm: --feed-adult 1 (a grown person with energy above 45 feeds a grown female below 35 energy as for its own young), seeds 1-4, 365 days, normal supply. Baseline = entry 205, same seeds: 73 hunger deaths in four worlds, 31 of them other adult females; alive at the end 20+? (see p_*.out of 205).
+Expect: hunger deaths of other adult females fall by at least a third (31 to 20 or fewer) and total hunger deaths by at least 15 (73 to 58 or fewer); predator deaths unchanged within a quarter.
+Wrong if: total hunger deaths stay above 65 (then feeding is not what these females lack; or the givers starve instead). Also report givers' own hunger deaths among males.

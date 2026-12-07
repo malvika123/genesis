@@ -3328,6 +3328,20 @@ caps within a decade, and the band whittled down by one kind or another until no
 **Result against the prediction.** Held: the valley band's spread in squares is 2.6 times the globe's (above the 1.5 threshold). **Not held:** valley lightning at about 100 times the globe's per km²: it is **zero** (the valley has no thunderstorms: its rain is replayed from outside; a limit that matters later for fire). Borderline: mother–juvenile distance (median 0; 90th 4.5 squares, under 5; 99th 3.3 km).
 **Interpretation.** In metres the valley band is **chimpanzee-sized already**: a spread of about 3.5 km is about a savanna chimpanzee range (63–85 km²; radius about 5 km); parties average 2.0 (Ugalla 3.1); mothers and children stay together. The smoke run's "12 km spread" was mostly units. **The real mismatch is the day's walk:** 1.2 km against about 3.3 km at Fongoli (Pruetz & Bertolani 2009). **Strength.** Moderate: 4 worlds each, one measure of spread (not the chimpanzee's own). **Lesson.** Convert before worrying: the same spread in squares and in metres tells opposite stories.
 
+### 207. Feeding starving grown females at full strength did not help: hunger deaths 79 against 73, alive 138 against 141; the females' deaths fell a little (31 to 26) and the givers' rose (males 14 to 19) — Dec 2026
+
+**Version.** New controlled arm `--feed-adult 1` (`SOC.feedAdult`, `src/senses.js` careFor; off by default, default worlds identical, checked): a grown person with energy above 45 is moved to feed, and feeds, a grown female below 35 energy as for its own young. Registered in `docs/ASSUMPTIONS.md` as a hypothesis test, not a proposal (the record does not show it for apes). `data/findings/207-feed-adult/who5.js`, seeds 1-4, 365 days, normal supply; compared with entry 205 on the same seeds.
+
+**Results (four worlds summed; 205 in brackets).** Hunger deaths 79 (73). Predator deaths 39 (42). Alive at the end 138 (141). By class, hunger deaths: other adult females 26 (31), adult males 19 (14), elders 14 (10), juveniles 13 (14), nursing 7 (4), pregnant 0 (0).
+
+**Against the prediction (written before).** Females' hunger deaths down by a third (to 20 or fewer): **wrong** (26). Total hunger deaths 58 or fewer: **wrong** (79; stated failure line, above 65, met). Predator deaths within a quarter: right.
+
+**Interpretation.** Feeding grown females moves hunger around instead of removing it: the females gain a little, the people who give (males, elders) starve more, and the total is the same within noise. This says the band as a whole does not have enough food in the right place for these people, not that one group is being left out; sharing cannot make food that is not found. It does not show feeding has no value at a lower strength (0.35 is running).
+
+**What next.** 0.35 strength result; then why individuals find less food (where they are, which food they know, body size), and the runs of bad days.
+
+**Trust.** Moderate that full-strength feeding gives no gain (four worlds, total within noise of baseline); the class shifts are small numbers.
+
 ### 206. The females who starve are mostly females who never bred: only 10 of 37 (27%) had been pregnant or nursing, and their energy ran lower all year (average 75 against 88 for those who lived) — Dec 2026
 
 **Version.** `data/findings/205-who-by-sex-age/who6.js`, seeds 1-4, 365 days, standard settings, normal supply. Every adult female tracked every 4th step: ever pregnant or nursing, age as a share of lifespan, average energy. (Brain-size gene was not recorded: wrong field name, so no brain result.)
