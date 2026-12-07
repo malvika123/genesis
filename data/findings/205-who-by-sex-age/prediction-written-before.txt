@@ -1,0 +1,4 @@
+Written 7 Dec before the run (the suspicion since entry 197: who dies first is decided by sex, age, pregnancy or nursing).
+who5.js, seeds 1-4, 365 days, standard settings, normal supply. Each person classed by the last state seen: juvenile, adult male, female pregnant, female nursing, female other, elder.
+Expect: nursing and pregnant females and juveniles die of hunger at a higher rate than adult males: the rate (hunger deaths / people in the class, summed over the four worlds) for nursing + pregnant females at least 1.5 times the adult males' rate; juveniles at least 1.2 times.
+Wrong if: adult males die of hunger at the same rate or higher than nursing and pregnant females (then the cost of reproduction is not what decides who starves, and it is something about individuals not yet looked at: body size, brain or genes).
