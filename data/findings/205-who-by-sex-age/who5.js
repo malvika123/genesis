@@ -13,10 +13,8 @@ for (const seed of process.argv[2].split(',').map(Number)) {
   for (let t = 1; t <= E.DAY * DAYS; t++) {
     E.sim();
     if (t % 4) continue;
-    for (const a of E.state().ag) {
-      if (a.sp !== 0) continue;
-      if (!a.dead && !a.gone) cls.set(a, classOf(a)); else if (cls.has(a) && !seen.has(a)) { seen.add(a); cause.set(a, a.dead ? a.cause || 'unknown' : a.hp <= 0 ? 'wounds' : a.w <= 0 ? 'thirst' : a.e <= 0 ? 'hunger' : 'other'); }
-    }
+    for (const a of E.state().ag) if (a.sp === 0 && !a.dead && !a.gone) cls.set(a, classOf(a));
+    for (const a of cls.keys()) if ((a.dead || a.gone) && !seen.has(a)) { seen.add(a); cause.set(a, a.dead ? a.cause || 'unknown' : a.hp <= 0 ? 'wounds' : a.w <= 0 ? 'thirst' : a.e <= 0 ? 'hunger' : 'other'); }
   }
   const out = {};
   for (const [a, c] of cls) { const o = out[c] || (out[c] = { people: 0, hunger: 0, predator: 0, other: 0, alive: 0 }); o.people++; if (!seen.has(a)) o.alive++; else { const ca = cause.get(a); if (ca === 'hunger') o.hunger++; else if (ca === 'killed by a predator') o.predator++; else o.other++; } }
