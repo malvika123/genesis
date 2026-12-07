@@ -250,6 +250,9 @@ function buildWorld(cfg) {
   SOC.follow = cfg.follow ?? 0; // entry 161: pull toward own kind seen a little way off, harder the farther (0 = none, the old rule; an assumption)
   SOC.digBare = cfg.digBare ?? 0.15; // chance a bare-handed dig for roots succeeds (an assumption, entry 175 tested 0.4)
   SOC.fidelity = cfg.fidelity ?? 0;
+  SOC.fertCond = cfg.fertCond ?? 0; // entry 208 (off by default): a female's chance of conceiving rises with her month-average energy, from 0 at 45 to full at this value
+  SOC.condDays = cfg.condDays ?? 30;
+  SOC.thinBirth = cfg.thinBirth ?? 0; // with fertCond: how many times more dangerous a birth is for a mother with no energy reserve (0 = as before)
   SOC.feedAdult = cfg.feedAdult ?? 0; // controlled arm (entry 207): the pull for a grown person to feed a starving grown female, 0 = nobody does (as apes: not shown)
   SOC.mateBonus = cfg.mateBonus ?? 1; // the reward a brain gets for a mating, as a multiple of the old size (entry 200: one try in 25 finds a partner and the reward is large, so the average try pays more than a meal)
   SOC.yearMean = cfg.yearMean ?? 1; // all plant foods grow by this multiple every year (1 = as before; a test of how much the supply limits survival)

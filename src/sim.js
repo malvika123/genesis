@@ -76,6 +76,7 @@ function sim() {
     const S = a.S,
       night = isNightAt(a.x);
     a.age++;
+    if (SOC.fertCond && a.sp === 0 && a.sex) a.cond = (a.cond ?? a.e) + (a.e - (a.cond ?? a.e)) / (SOC.condDays * DAY); // entry 208: a female's condition = her energy averaged over about a month
     if (!a.preg) a.cd = Math.max(0, a.cd - 1);
     a.kcd = Math.max(0, a.kcd - 1);
     if (a.preg) pregnancy(a, kids);
@@ -2013,7 +2014,9 @@ const conceptive = (a) => {
   let h = (Math.imul(a.id, 2654435761) ^ Math.imul(Math.floor((tick + a.cyc) / CYC) + 1, 2246822519)) >>> 0;
   h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0;
   h = (h ^ (h >>> 13)) >>> 0;
-  return h / 4294967296 < SOC.conceive;
+  // --fertile-by-energy E: the chance of conceiving rises from 0 at condition 45 (the old floor) to the full chance at E (chimpanzee cycling and conception depend on energy balance: Emery Thompson & Wrangham 2008); 0 = off, as before
+  const cf = SOC.fertCond && a.sp === 0 ? clamp(((a.cond ?? a.e) - 45) / (SOC.fertCond - 45), 0, 1) : 1;
+  return h / 4294967296 < SOC.conceive * cf;
 };
 const ovulating = (a) => !(SOC.cycle && a.sp === 0) || (cyclePos(a) >= SWELL - FERT && cyclePos(a) < SWELL && conceptive(a));
 // how much of yesterday's mood stays each step: mood follows roughly the last day (96 steps) — an assumption
@@ -2341,7 +2344,7 @@ function pregnancy(a, kids) {
   a.cd = S.cd; // nursing: not ready to conceive again for a while
   a.milk = { cost: 0.6 * P.cost, left: S.cd }; // and feeding them milk: the larger part, paid while they live
   a.ev[7] = 'it gave birth on day ' + dayN();
-  if (a.sp === 0 && rnd() < 0.01) {
+  if (a.sp === 0 && rnd() < 0.01 * (SOC.thinBirth && SOC.fertCond ? 1 + SOC.thinBirth * (1 - clamp((a.cond ?? a.e) / SOC.fertCond, 0, 1)) : 1)) {
     a.dead = true;
     a.cause = 'giving birth';
   }
