@@ -3336,9 +3336,9 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Against the prediction (written before).** Females' hunger deaths down by a third (to 20 or fewer): **wrong** (26). Total hunger deaths 58 or fewer: **wrong** (79; stated failure line, above 65, met). Predator deaths within a quarter: right.
 
-**Interpretation.** Feeding grown females moves hunger around instead of removing it: the females gain a little, the people who give (males, elders) starve more, and the total is the same within noise. This says the band as a whole does not have enough food in the right place for these people, not that one group is being left out; sharing cannot make food that is not found. It does not show feeding has no value at a lower strength (0.35 is running).
+**Interpretation.** Feeding grown females moves hunger around instead of removing it: the females gain a little, the people who give (males, elders) starve more, and the total is the same within noise. This says the band as a whole does not have enough food in the right place for these people, not that one group is being left out; sharing cannot make food that is not found. At strength 0.35 (same seeds): hunger deaths 61 (73 without feeding), predator deaths 47 (42), alive 142 (141); other adult females' hunger deaths 24 (31), males 13 (14), elders 11 (10), nursing 1 (4). Hunger deaths fell by 12 but more people were taken by predators and the number alive did not change, so at 0.35 too feeding does not raise survival (differences within the spread between worlds). Feeding grown females is therefore not what is missing.
 
-**What next.** 0.35 strength result; then why individuals find less food (where they are, which food they know, body size), and the runs of bad days.
+**What next.** Why individuals find less food (where they are, which food they know, body size), and the runs of bad days.
 
 **Trust.** Moderate that full-strength feeding gives no gain (four worlds, total within noise of baseline); the class shifts are small numbers.
 
