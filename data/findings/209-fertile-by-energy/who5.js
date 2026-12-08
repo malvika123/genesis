@@ -20,5 +20,5 @@ for (const seed of process.argv[2].split(',').map(Number)) {
   }
   const out = {};
   for (const [a, c] of cls) { const o = out[c] || (out[c] = { people: 0, hunger: 0, predator: 0, other: 0, alive: 0 }); o.people++; if (!seen.has(a)) o.alive++; else { const ca = cause.get(a); if (ca === 'hunger') o.hunger++; else if (ca === 'killed by a predator') o.predator++; else o.other++; } }
-  console.log(JSON.stringify({ seed, days: DAYS, byClass: out }));
+  console.log(JSON.stringify({ seed, days: DAYS, births: (E.state().births ?? null), byClass: out }));
 }

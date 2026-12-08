@@ -3328,6 +3328,20 @@ caps within a decade, and the band whittled down by one kind or another until no
 **Result against the prediction.** Held: the valley band's spread in squares is 2.6 times the globe's (above the 1.5 threshold). **Not held:** valley lightning at about 100 times the globe's per km²: it is **zero** (the valley has no thunderstorms: its rain is replayed from outside; a limit that matters later for fire). Borderline: mother–juvenile distance (median 0; 90th 4.5 squares, under 5; 99th 3.3 km).
 **Interpretation.** In metres the valley band is **chimpanzee-sized already**: a spread of about 3.5 km is about a savanna chimpanzee range (63–85 km²; radius about 5 km); parties average 2.0 (Ugalla 3.1); mothers and children stay together. The smoke run's "12 km spread" was mostly units. **The real mismatch is the day's walk:** 1.2 km against about 3.3 km at Fongoli (Pruetz & Bertolani 2009). **Strength.** Moderate: 4 worlds each, one measure of spread (not the chimpanzee's own). **Lesson.** Convert before worrying: the same spread in squares and in metres tells opposite stories.
 
+### 209. The "healthy mothers only" rule at its first setting (full chance only at month-average energy 75, birth up to five times as dangerous with no reserve) changed nothing in four worlds: every count matched the run without it — Dec 2026
+
+**Version.** New test arms `--fertile-by-energy 75` and `--thin-birth 4` (off by default, worlds identical, checked; `docs/ASSUMPTIONS.md`). `data/findings/209-fertile-by-energy/who5.js`, seeds 1-4, 365 days, standard settings, normal supply. Compared with entry 205 on the same seeds.
+
+**Results.** Every class count (people, hunger deaths, predator deaths, alive) in all four worlds equals the 205 count exactly. A check run (seed 1, 150 days, default settings, `chk.js`) shows the rule is live: ready females with a month-average energy under 75 did occur (52 samples), and the switch gives them a lower chance of conceiving; there it also changed no outcome.
+
+**Against the prediction (written before).** Births fall by a quarter: **wrong** (no change; births were not logged by this script, but the whole population record is unchanged to the digit). The stated failure line (births do not fall: the rule is idle) was met.
+
+**Interpretation.** At 75 the rule almost never bites: a female who is ready to mate has energy above 45, and in these worlds the ones who conceive are mostly well above 75 on a month average, and a conception decision is only affected when a cycle was going to be conceptive (1 in 5) and her condition was below 75. That is a handful of events a year. So the rule is not idle because it is wrong, but because well-fed and starving females are already separate groups: starving ones cannot conceive at all (energy under 45) and the others conceive at full chance. This also answers the earlier worry: the old model was not "any female breeds whatever her body": the floor at 45 already stopped starving females.
+
+**What next.** A stronger setting (full chance only at 100; queued) to see whether any effect appears; births and birth deaths to be logged in the same run.
+
+**Trust.** High that this setting changed nothing (exact match in four worlds); nothing is shown about stronger settings.
+
 ### 208. Adult females eat 22% fewer kcal than males, in proportion to their smaller bodies, and sit at the same average energy (83 vs 80-84) over the first 200 days: so the female starvation gap is not a lower intake per body — and it is not yet visible in the first 200 days — Dec 2026
 
 **Version.** `data/findings/208-female-vs-male/who7.js` (from entry 197's per-person ledger), seeds 1-4, 200 days, standard settings, normal supply, adults only (about 21 males and 20 females per world; people with 20 or more samples and 3 or more days).
