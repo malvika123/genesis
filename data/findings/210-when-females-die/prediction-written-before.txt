@@ -1,0 +1,3 @@
+Written 8 Dec before the run (entry 210). who9.js: seeds 1-4, 365 days, standard settings: for adult females and adult males, energy store by 30-day month and the day of every hunger death.
+Expect: the female hunger deaths come mostly after day 200 (at least 60% of them), and female average energy falls below male average energy in the last third of the year while it is level before.
+Wrong if: female hunger deaths are spread evenly through the year, or female energy is below male energy from the start (then the first-200-days result in entry 208 hid it for another reason).

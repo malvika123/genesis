@@ -3328,6 +3328,20 @@ caps within a decade, and the band whittled down by one kind or another until no
 **Result against the prediction.** Held: the valley band's spread in squares is 2.6 times the globe's (above the 1.5 threshold). **Not held:** valley lightning at about 100 times the globe's per km²: it is **zero** (the valley has no thunderstorms: its rain is replayed from outside; a limit that matters later for fire). Borderline: mother–juvenile distance (median 0; 90th 4.5 squares, under 5; 99th 3.3 km).
 **Interpretation.** In metres the valley band is **chimpanzee-sized already**: a spread of about 3.5 km is about a savanna chimpanzee range (63–85 km²; radius about 5 km); parties average 2.0 (Ugalla 3.1); mothers and children stay together. The smoke run's "12 km spread" was mostly units. **The real mismatch is the day's walk:** 1.2 km against about 3.3 km at Fongoli (Pruetz & Bertolani 2009). **Strength.** Moderate: 4 worlds each, one measure of spread (not the chimpanzee's own). **Lesson.** Convert before worrying: the same spread in squares and in metres tells opposite stories.
 
+### 208. Adult females eat 22% fewer kcal than males, in proportion to their smaller bodies, and sit at the same average energy (83 vs 80-84) over the first 200 days: so the female starvation gap is not a lower intake per body — and it is not yet visible in the first 200 days — Dec 2026
+
+**Version.** `data/findings/208-female-vs-male/who7.js` (from entry 197's per-person ledger), seeds 1-4, 200 days, standard settings, normal supply, adults only (about 21 males and 20 females per world; people with 20 or more samples and 3 or more days).
+
+**Results (means over four worlds).** Kcal eaten per day: males 2,550-2,700, females 1,960-2,010 (22% fewer). Effort kcal per day: males 390-570, females 360-430 (about 15% lower). Energy store (0-100): males 79-84, females 83-84. Time: mating share 27-44% of steps in males against 18-34% in females; eating 5-13% in both, 9-12% in females on average against 5-13% in males. Alive at day 200: 50, 40, 43, 45.
+
+**Against the prediction (written before).** Females eat at least 15% less: **right** (22%). Their effort is not lower: **wrong** (lower too). They stand or stay near young more: **not shown** (standing 5-8% against 3-5%, a small difference). The stated failure line (females eat as much or more) was not met.
+
+**Interpretation.** A 30 kg female needs about three quarters of what a 42 kg male does (energy need scales with weight to the power 0.79), and eats about that. So per kilogram she eats as well. Her average energy is the same as his. This does not show the starving females' problem: in 205 they averaged energy 75 over the year and 63% of them died, but here, in the first 200 days, the average is level. So the gap either appears later in the year (the first 200 days begin with full stores and founders in their prime) or in a few individuals the averages hide. This also means "females are smaller and so lose" is not supported: size itself is not the explanation.
+
+**What next.** Day of each hunger death and energy by month, by sex, over 365 days (is it a second-half problem?), and the individuals: age, size gene, home square, whether they were near food.
+
+**Trust.** Moderate for "intake is in proportion to body size and energy is level for 200 days" (four worlds consistent); the later-in-year explanation is a guess.
+
 ### 207. Feeding starving grown females at full strength did not help: hunger deaths 79 against 73, alive 138 against 141; the females' deaths fell a little (31 to 26) and the givers' rose (males 14 to 19) — Dec 2026
 
 **Version.** New controlled arm `--feed-adult 1` (`SOC.feedAdult`, `src/senses.js` careFor; off by default, default worlds identical, checked): a grown person with energy above 45 is moved to feed, and feeds, a grown female below 35 energy as for its own young. Registered in `docs/ASSUMPTIONS.md` as a hypothesis test, not a proposal (the record does not show it for apes). `data/findings/207-feed-adult/who5.js`, seeds 1-4, 365 days, normal supply; compared with entry 205 on the same seeds.
