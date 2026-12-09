@@ -522,6 +522,13 @@ function sim() {
         // are lethal (Robin et al. 1998) — once about 80% of fat reserves are gone, in rats and birds alike (reviews). Below
         // that level (20% of the store) the urge to search doubles (the doubling is an assumption: docs/ASSUMPTIONS.md).
         seek = atHand ? 0 : 2.5 * SOC.seekGain * thr(hu) * (SOC.refeed && a.e < SOC.refeedAt ? 2 : 1);
+      // --hunger-search K (entry 216; the owner, 9 Dec 2026: a hungry hominin whose learnt path fails should search around, not give up): hungry, with no food in sight and none under foot, keep going the way it was going
+      // (directional persistence: hungry animals search harder and further, and switch between wide and local search by what they meet; reviews, Movement Ecology 2013; vultures: non-monotonic). A pull, not a command.
+      if (SOC.hungerSearch > 0 && !atHand && hu > 0.3 && a.act >= 0 && a.act <= 7) {
+        let seen = 0;
+        for (let s = 0; s < 8; s++) seen = Math.max(seen, x[s * NCH + 1]);
+        if (seen < 0.05) RF[a.act] += SOC.hungerSearch * thr(hu);
+      }
       for (let s = 0; s < 8; s++) {
         RF[s] += seek * x[s * NCH + 1] + 2.5 * thr(th) * x[s * NCH];
         const p = x[s * NCH + 5];

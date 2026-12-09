@@ -236,6 +236,7 @@
     { key: 'fidelity', kind: 'num', def: 0, flag: 'fidelity', label: 'Site fidelity: the strength of the pull back toward the centre of the places a person has been (0 = off)', min: 0, max: 10, cfg: true },
     { key: 'yearSwing', kind: 'num', def: 0, flag: 'year-swing', label: 'Good and bad years: the spread (CV) of one yearly growth factor on all plant foods (0 = every year the same)', min: 0, max: 1, cfg: true },
     { key: 'yearMean', kind: 'num', def: 1, flag: 'year-mean', label: 'Plant food supply: each year, growth is multiplied by this (1 = as before)', min: 0.1, max: 5, cfg: true },
+    { key: 'hungerSearch', kind: 'num', def: 0, flag: 'hunger-search', label: 'Test arm: a hungry person with no food in sight keeps walking the way it was going (0 = no such pull; size of the pull when fully hungry)', min: 0, max: 10, cfg: true },
     { key: 'fatF', kind: 'num', def: 1, flag: 'fat-f', label: 'Test arm: how many times as much reserve (days of energy store) a female carries compared with before (1 = as before; people about 1.6)', min: 1, max: 4, cfg: true },
     { key: 'fertCond', kind: 'num', def: 0, flag: 'fertile-by-energy', label: 'Test arm: a female conceives only as well as her month-average energy allows (0 = no link, as before; N = full chance at energy N, none at 45)', min: 0, max: 100, cfg: true },
     { key: 'thinBirth', kind: 'num', def: 0, flag: 'thin-birth', label: 'Test arm (needs fertile-by-energy): extra danger of a birth for a mother with no reserve, as a multiple of the usual 1 in 100', min: 0, max: 20, cfg: true },

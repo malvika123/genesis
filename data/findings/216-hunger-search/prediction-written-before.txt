@@ -1,0 +1,3 @@
+Written 9 Dec before the run (entry 216). Owner's idea: hungry hominins whose learnt route fails should search around, not give up. Test arm --hunger-search 3 (hungry, no food in sight or underfoot: a pull to keep going the way it was going). Seeds 1-4, 365 days, normal supply; baseline entry 205 (hunger 73, females other 31, alive 141).
+Expect: total hunger deaths fall by at least a quarter (73 to 55 or fewer), alive rises by at least 8; predator deaths rise (more walking: at least +4), wall share (people at the edges) rises.
+Wrong if: hunger deaths stay above 65 (then the shortfall is not about giving up the search), or predator deaths do not rise (then walking was not what exposed them).
