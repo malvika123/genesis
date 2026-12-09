@@ -705,6 +705,7 @@ function sim() {
     a.has = true;
     a.act = act;
     if (globalThis.__HUN && a.sp === 0 && !a.asleep && a.age >= a.S.mat && a.e < 50) { const M = globalThis.__HUN, q = a.sex ? 'f' : 'm'; M[q + 'Steps'] = (M[q + 'Steps'] || 0) + 1; if (act === A_EAT) M[q + 'Eat'] = (M[q + 'Eat'] || 0) + 1; else if (act >= 0 && act <= 7) M[q + 'Move'] = (M[q + 'Move'] || 0) + 1; else if (act === A_MATE) M[q + 'Mate'] = (M[q + 'Mate'] || 0) + 1; else M[q + 'Other'] = (M[q + 'Other'] || 0) + 1; } // diagnostics only (entry 215): what hungry adults do; no effect on worlds
+    if (globalThis.__HUN && a.sp === 0 && act === A_EAT) { const hh = idx(a.x, a.y), mh = meatAt(a.x, a.y, 0); a._ce = !water[hh] && (fruit[hh] > 0.05 || COOK[hh] > 0.05 || (mh && !rotten(mh) && mh.meat > 0.05) || ROOT[hh] > 0.05 || leafy(a, hh) || (TERM && TERM[hh] > 0.05)) ? 1 : 0; } // diagnostics only (entry 217): was there anything edible under foot when it chose to eat
     if (globalThis.__MATE && a.sp === 0 && act === A_MATE) { const M = globalThis.__MATE, k = a.sex ? 'f' : 'm'; M[k + 'Att'] = (M[k + 'Att'] || 0) + 1; if (!a.rd) M[k + 'NotReady'] = (M[k + 'NotReady'] || 0) + 1; } // diagnostics only (entry 199): counts mate attempts; no effect on worlds
     a.th = actName(a, act);
     if (a === sel) {
@@ -1691,6 +1692,7 @@ function sim() {
     if (SOC.traces && a.sp === 0 && act === A_EAT && a.e > eAct) traceGain(a, a.e - eAct);
     if (a.sp === 0 && act === A_EAT && a.e > eAct) a.ateT = tick; // (honest watching) it visibly ate: no random numbers, nothing else reads it
     if (globalThis.__HUN && a.sp === 0 && act === A_EAT && a.age >= a.S.mat && eAct < 50) { const M = globalThis.__HUN, q = a.sex ? 'f' : 'm'; if (a.e > eAct) M[q + 'EatOk'] = (M[q + 'EatOk'] || 0) + 1; } // diagnostics only (entry 215)
+    if (globalThis.__HUN && a.sp === 0 && act === A_EAT && a._ce !== undefined) { const M = globalThis.__HUN, q = (a.e < 50 || eAct < 50 ? 'H' : 'W') + (a._ce ? 'food' : 'none') + (a.e > eAct ? 'Gain' : 'NoGain'); M[q] = (M[q] || 0) + 1; M[(eAct >= 99.5 ? 'full' : 'notfull') + (a._ce ? 'Food' : 'None')] = (M[(eAct >= 99.5 ? 'full' : 'notfull') + (a._ce ? 'Food' : 'None')] || 0) + 1; } // diagnostics only (entry 217): eat steps by hungry/well-fed, food under foot or not, energy gained or not, and whether the store was already full
     if (globalThis.__EAT && a.sp === 0 && act === A_EAT) { const M = globalThis.__EAT; M.att = (M.att || 0) + 1; if (a.e > eAct) { M.ok = (M.ok || 0) + 1; M.gain = (M.gain || 0) + (a.e - eAct); } } // diagnostics only (entry 204): counts eat steps that raised energy; no effect on worlds
     if (a.age % 48 === a.id % 48 && a.age > 48) lessons(a);
     // the first time someone sleeps inside a heap of branches people carried together
