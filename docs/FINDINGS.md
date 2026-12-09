@@ -3378,6 +3378,20 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Trust.** High for the split (large counts, four worlds); the root share depends on one assumption.
 
+### 220. Charging a small energy cost for an eat step that finds nothing (`--empty-eat 2`) cut hungry eating on empty squares from 30% to 17%, but did not help: hunger deaths 78 against 73, predator deaths 48 against 42, alive 129 against 141 — Dec 2026
+
+**Version.** New test arm `--empty-eat 2` (`SOC.emptyEat`, off = 0, worlds identical when off; `docs/ASSUMPTIONS.md` to follow): an eat step that raises no energy, with room to eat, costs 2 extra steps of resting burn. The size is my own guess, not a measured figure. `data/findings/220-empty-eat/`, seeds 1-4, 365 days, standard settings; compared with entries 205/218.
+
+**Results (four worlds summed).** Hunger deaths 78 (baseline 73), predator deaths 48 (42), alive 129 (141). Hunger deaths by class: other adult females 33 (31), adult males 14 (14), elders 13 (10), juveniles 16 (14), nursing 2 (4). Hungry eat steps 17,696: raised energy 38%, nothing at all underfoot 17% (was 30%), roots underfoot but no root dug 38% (was 28%), berries refused 8%.
+
+**Against the prediction (written before).** Empty share under 20%: **right** (17%). Hunger deaths 65 or fewer: **wrong** (78). Alive 150 or more: **wrong** (129); the stated failure line (alive below 130) was met.
+
+**Interpretation.** The brain does learn to stop eating on empty squares when it costs something (30% to 17% in one year), so the habit can be unlearned. But the cost drains hungry people more than the saved steps feed them, and failed root digs now cost too. This is not a fix and is not adopted. The owner's objection stands: nobody in real life loses energy for chewing air. A second arm (taking "eat" off the menu on an empty square, grass excluded) was written and then withdrawn before any run: no source found that primates never chew without food (a "vacuum activity" search found nothing usable), and the isotope record of *A. afarensis* (Wynn et al. 2013 and others) shows heavy C4 intake that may include grass or sedge parts. Not spoon-feeding, only what is evidenced.
+
+**What next.** Entry 221 (does empty eating fall with time and age in the normal world, i.e. is it a matter of untrained brains?), then the founders' childhood (dream world, `docs/design/dream-world.md`).
+
+**Trust.** Moderate that the cost does not help (four worlds, change within or beyond the spread); high that the empty share fell.
+
 ### 218. Hunger lowering the wish to mate (`--hunger-mate 4`): hunger deaths 67 against 73, predator deaths 33 against 42, alive 155 against 141 (+14, the best so far, but within the spread); female hunger deaths barely moved (27 against 31) — Dec 2026
 
 **Version.** New test arm `--hunger-mate 4` (`SOC.hungerMate`; off = 0, worlds identical, checked; `docs/ASSUMPTIONS.md`): the pull to mate is lowered in steps by felt hunger, nothing above 70% energy and 4 at starvation. `data/findings/218-hunger-mate/`, seeds 1-4, 365 days, normal supply; compared with entry 205. (The mating share of hungry steps was not counted in this run.)
