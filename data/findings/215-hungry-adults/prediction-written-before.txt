@@ -1,0 +1,3 @@
+Written 9 Dec before the run (entry 215): what hungry adults (energy under 50, awake) do, and whether their eating works, by sex. hun.js: seeds 1-4, 365 days, standard settings.
+Expect: hungry females choose to eat no more often than hungry males (within 20%), but a smaller share of their eat steps raises energy (at least 15% lower), i.e. they stand and eat where there is nothing.
+Wrong if: hungry females eat as often and as successfully as hungry males (then food-finding is not the gap, and it is something about what they burn or lose).

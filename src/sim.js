@@ -697,6 +697,7 @@ function sim() {
     a.Vp = V;
     a.has = true;
     a.act = act;
+    if (globalThis.__HUN && a.sp === 0 && !a.asleep && a.age >= a.S.mat && a.e < 50) { const M = globalThis.__HUN, q = a.sex ? 'f' : 'm'; M[q + 'Steps'] = (M[q + 'Steps'] || 0) + 1; if (act === A_EAT) M[q + 'Eat'] = (M[q + 'Eat'] || 0) + 1; else if (act >= 0 && act <= 7) M[q + 'Move'] = (M[q + 'Move'] || 0) + 1; else if (act === A_MATE) M[q + 'Mate'] = (M[q + 'Mate'] || 0) + 1; else M[q + 'Other'] = (M[q + 'Other'] || 0) + 1; } // diagnostics only (entry 215): what hungry adults do; no effect on worlds
     if (globalThis.__MATE && a.sp === 0 && act === A_MATE) { const M = globalThis.__MATE, k = a.sex ? 'f' : 'm'; M[k + 'Att'] = (M[k + 'Att'] || 0) + 1; if (!a.rd) M[k + 'NotReady'] = (M[k + 'NotReady'] || 0) + 1; } // diagnostics only (entry 199): counts mate attempts; no effect on worlds
     a.th = actName(a, act);
     if (a === sel) {
@@ -1682,6 +1683,7 @@ function sim() {
     }
     if (SOC.traces && a.sp === 0 && act === A_EAT && a.e > eAct) traceGain(a, a.e - eAct);
     if (a.sp === 0 && act === A_EAT && a.e > eAct) a.ateT = tick; // (honest watching) it visibly ate: no random numbers, nothing else reads it
+    if (globalThis.__HUN && a.sp === 0 && act === A_EAT && a.age >= a.S.mat && eAct < 50) { const M = globalThis.__HUN, q = a.sex ? 'f' : 'm'; if (a.e > eAct) M[q + 'EatOk'] = (M[q + 'EatOk'] || 0) + 1; } // diagnostics only (entry 215)
     if (globalThis.__EAT && a.sp === 0 && act === A_EAT) { const M = globalThis.__EAT; M.att = (M.att || 0) + 1; if (a.e > eAct) { M.ok = (M.ok || 0) + 1; M.gain = (M.gain || 0) + (a.e - eAct); } } // diagnostics only (entry 204): counts eat steps that raised energy; no effect on worlds
     if (a.age % 48 === a.id % 48 && a.age > 48) lessons(a);
     // the first time someone sleeps inside a heap of branches people carried together
