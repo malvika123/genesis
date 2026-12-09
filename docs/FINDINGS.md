@@ -3352,6 +3352,20 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Trust.** High that this setting changed nothing (exact match in four worlds); nothing is shown about stronger settings.
 
+### 213. Giving females a bigger energy reserve (people's ratio 1.6, or 2.5) did not cut female starvation: 28 and 25 hunger deaths against 31, alive 148 and 141 against 141 — Dec 2026
+
+**Version.** New test arm `--fat-f F` (`SOC.fatF`; off = 1, worlds identical, checked; registered in `docs/ASSUMPTIONS.md`): a female's energy store holds F times as many days of reserve (what she eats and burns, in store units, are both divided by F). `data/findings/213-female-fat/`, seeds 1-4, 365 days, normal supply; compared with entry 205.
+
+**Results (four worlds summed; 205 in brackets).** F = 1.6: hunger 66 (73), predator 44 (42), alive 148 (141); other adult females' hunger deaths 28 (31), nursing 6 (4), males 8 (14). F = 2.5: hunger 72, predator 44, alive 141; other adult females 25, nursing 11 (4), males 13.
+
+**Against the prediction (written before).** At 1.6, female hunger deaths down to 20 or fewer: **wrong** (28). Alive up by 8: **wrong** (+7, within the spread of worlds). The stated failure line (female deaths stay at 26 or more) was met at 1.6.
+
+**Interpretation.** A bigger reserve does not rescue the starving females: they are short all year, so a longer reserve delays death but does not remove its cause. At 2.5 the nursing mothers did worse (11 hunger deaths against 4), probably because a bigger store also makes the model's hunger signal arrive later, but that is a guess. The real record says females carry more fat, so the switch stays as the realistic setting; it simply is not the missing piece.
+
+**What next.** Where females differ in what they find: which food they reach, where they are, how long they spend near others who hold food; and the metabolism hint from entry 212 on more worlds.
+
+**Trust.** Moderate that a bigger reserve alone does not fix female starvation (two strengths, four worlds each); low for any gain.
+
 ### 212. Which females starve: older ones, and ones with a slightly higher inherited metabolism (7% higher, half a spread; a hint, not a finding); having no living mother barely matters — Dec 2026
 
 **Version.** `data/findings/212-which-females/who10.js`, seeds 1-4, 365 days, standard settings. 81 adult females: 43 died of hunger, 24 lived (the rest killed by predators or other causes). For each: all numeric genes, age as a share of lifespan, mother alive when first seen as an adult, ever pregnant or nursing.
