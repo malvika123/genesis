@@ -250,6 +250,7 @@ function buildWorld(cfg) {
   SOC.follow = cfg.follow ?? 0; // entry 161: pull toward own kind seen a little way off, harder the farther (0 = none, the old rule; an assumption)
   SOC.digBare = cfg.digBare ?? 0.15; // chance a bare-handed dig for roots succeeds (an assumption, entry 175 tested 0.4)
   SOC.fidelity = cfg.fidelity ?? 0;
+  SOC.hungerMate = cfg.hungerMate ?? 0; // entry 218 (off = 0): how much hunger lowers the pull to mate (full at starvation, nil above 70% energy)
   SOC.hungerSearch = cfg.hungerSearch ?? 0; // entry 216 (off = 0): the pull to keep walking the same way while hungry with no food in sight
   SOC.fatF = cfg.fatF ?? 1; // entry 213 (off = 1): how many times as many days of reserve a female's energy store holds
   SOC.fertCond = cfg.fertCond ?? 0; // entry 208 (off by default): a female's chance of conceiving rises with her month-average energy, from 0 at 45 to full at this value

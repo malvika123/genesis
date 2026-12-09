@@ -1,0 +1,3 @@
+Written 9 Dec before the run (entry 218). Test arm --hunger-mate 4: hunger lowers the pull to mate from nothing at 70% energy to 4 at starvation. Seeds 1-4, 365 days, normal supply; baseline entry 205 (hunger 73, alive 141; females other 31).
+Expect: the share of hungry people's steps on mating falls from 30-36% to under 15%; hunger deaths fall by at least a fifth (to 58 or fewer); births fall by less than a fifth.
+Wrong if: hunger deaths stay at 65 or more (then the empty mating is not what keeps them short: the time freed goes to something else that also does not feed them).

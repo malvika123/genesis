@@ -444,6 +444,8 @@ function sim() {
         if (x[HB + 1]) RF[A_DRINK] += SOC.hungerK * clamp((th - 0.3) / 0.7, 0, 1);
       }
     }
+    // --hunger-mate K (entry 218): hunger lowers the wish to mate, in steps, not a cliff: nil while well fed, full at starvation (food deprivation cuts sexual motivation before it cuts performance, and many mammals give up sex for feeding when energy is short: reviews; hamsters, rats; chimpanzee males give up feeding time on mating days)
+    if (SOC.hungerMate > 0 && a.sp === 0 && !a.asleep) RF[A_MATE] -= SOC.hungerMate * clamp((hu - 0.3) / 0.7, 0, 1);
     // --berry-aversion (entry 156): a person who refuses the red berries is not drawn to eat on that square (else it stood there choosing to eat and starved)
     if (SOC.aversionDays > 0 && a.sp === 0 && a.poisonT !== undefined && tick - a.poisonT < SOC.aversionDays * DAY && poison[idx(a.x, a.y)]) RF[A_EAT] = 0;
     // --starve K (entry 173): a person below SOC.starveAt % energy stops everything but finding and eating food: a strong pull to eat anything edible where it stands, and none to mate, give food away or stand still (hunger overrides the other urges; fasting animals turn sharply to feeding, Koubi et al. 1991; mice: Burnett et al. 2016). A pull, not a command; sleep stays.
