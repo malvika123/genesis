@@ -3352,6 +3352,20 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Trust.** High that this setting changed nothing (exact match in four worlds); nothing is shown about stronger settings.
 
+### 218. Hunger lowering the wish to mate (`--hunger-mate 4`): hunger deaths 67 against 73, predator deaths 33 against 42, alive 155 against 141 (+14, the best so far, but within the spread); female hunger deaths barely moved (27 against 31) — Dec 2026
+
+**Version.** New test arm `--hunger-mate 4` (`SOC.hungerMate`; off = 0, worlds identical, checked; `docs/ASSUMPTIONS.md`): the pull to mate is lowered in steps by felt hunger, nothing above 70% energy and 4 at starvation. `data/findings/218-hunger-mate/`, seeds 1-4, 365 days, normal supply; compared with entry 205. (The mating share of hungry steps was not counted in this run.)
+
+**Results (four worlds summed; 205 in brackets).** Hunger deaths 67 (73), predator deaths 33 (42), alive 155 (141). Hunger deaths by class: other adult females 27 (31), nursing 7 (4), adult males 9 (14), elders 14 (10), juveniles 10 (14).
+
+**Against the prediction (written before).** Hunger deaths 58 or fewer: **wrong** (67); the stated failure line (65 or more) was met. Mating share under 15%: **not measured.**
+
+**Interpretation.** Fewer predator deaths (33 against 42) and more alive (155 against 141) fit a band that walks less aimlessly and mates less when hungry, but hunger deaths hardly changed and the females who starve are as before. Alive +14 in four worlds is about the size of the run-to-run spread (earlier +11 for the fertility rule at 100 and +7 for the reserve): not a result by itself. Nothing so far lifts the female rate.
+
+**What next.** A second strength (8) and a count of the mating share, after the food-type split (217b).
+
+**Trust.** Low for the survival gain; moderate that it does not cure female hunger.
+
 ### 217. Half of hungry people's eat steps happen with nothing edible underfoot, and even with food underfoot only 27% raise energy: so they do eat air a lot (by the urge's own definition of food), and something on food squares also fails — Dec 2026
 
 **Version.** A second hook (diagnostics only, worlds identical, checked): at each eat step of an awake person, was anything edible underfoot (the same test as the hunger urge: fruit, cooked food, meat, roots, leaves, termites above 0.05, no water), was the store already full (100), did energy rise. Hungry = energy under 50. `data/findings/217-eating-air/hun.js`, seeds 1-4, 365 days.
