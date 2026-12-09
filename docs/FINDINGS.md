@@ -3352,6 +3352,20 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Trust.** High that this setting changed nothing (exact match in four worlds); nothing is shown about stronger settings.
 
+### 217. Half of hungry people's eat steps happen with nothing edible underfoot, and even with food underfoot only 27% raise energy: so they do eat air a lot (by the urge's own definition of food), and something on food squares also fails — Dec 2026
+
+**Version.** A second hook (diagnostics only, worlds identical, checked): at each eat step of an awake person, was anything edible underfoot (the same test as the hunger urge: fruit, cooked food, meat, roots, leaves, termites above 0.05, no water), was the store already full (100), did energy rise. Hungry = energy under 50. `data/findings/217-eating-air/hun.js`, seeds 1-4, 365 days.
+
+**Results (four worlds, all adults).** Hungry eat steps: 23,124. Food underfoot: 11,599 (50%), of which energy rose in 3,173 (27%). Nothing underfoot: 11,525 (50%), of which energy rose in 4,544 (39%). Well-fed eat steps: 485,000; 24% of all eat steps are by people whose store is already full (at 99.5 or more).
+
+**Against the prediction (written before).** Hungry people's eat steps with nothing underfoot under 30%: **wrong** (50%). With food underfoot at least 70% gain energy: **wrong** (27%). Most empty steps by full people: partly (a quarter of all eat steps are by full people).
+
+**Interpretation.** The owner was right: half the time a hungry person chooses to eat on a square where the model's own test finds nothing, and the model has no rule that stops that. Two cautions: the test for "edible underfoot" misses some foods that do give energy (39% of "nothing" steps still raised energy: nuts, sedges, carrion, things the test does not list), so the true share of eating air is lower than 50%; and with food underfoot only 27% gained, which is a separate problem. One candidate in the code: roots underfoot are eaten by bare-handed digging that works with chance 0.15 each step (`digBare`, a registered assumption), so a root square is mostly failed attempts; berry refusals (`--berry-aversion`) are another. Which food is underfoot in the failing steps is measured in entry 217b (queued).
+
+**What next.** Entry 217b: the failing hungry steps by what is underfoot (cooked, poison berries, meat, fruit, roots, dug roots, leaves, termites, grass). Then decide what is a flaw and what is the real cost of food that has to be dug.
+
+**Trust.** High that about half of hungry eat steps find nothing by the urge's test and only a third raise energy in all; low on the split by cause.
+
 ### 215. Hungry adults (energy under 50) spend a third of their steps on mating attempts that cannot work, and only a third of their eat steps raise energy (females 33%, males 40%) — Dec 2026
 
 **Version.** A counting hook in `src/sim.js` (diagnostics only, worlds identical, checked): every awake adult step with energy under 50, by sex and action; and eat steps that raised energy. `data/findings/215-hungry-adults/hun.js`, seeds 1-4, 365 days, standard settings, normal supply.
