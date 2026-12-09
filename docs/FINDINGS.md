@@ -3352,6 +3352,20 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Trust.** High that this setting changed nothing (exact match in four worlds); nothing is shown about stronger settings.
 
+### 215. Hungry adults (energy under 50) spend a third of their steps on mating attempts that cannot work, and only a third of their eat steps raise energy (females 33%, males 40%) — Dec 2026
+
+**Version.** A counting hook in `src/sim.js` (diagnostics only, worlds identical, checked): every awake adult step with energy under 50, by sex and action; and eat steps that raised energy. `data/findings/215-hungry-adults/hun.js`, seeds 1-4, 365 days, standard settings, normal supply.
+
+**Results (four worlds).** Hungry adult steps: females 69,127, males 73,297. Share by action, females / males: mating attempts 32.8% / 32.7%; moving 30.4% / 34.8%; eating 16.8% / 12.7%; everything else 20.0% / 19.9%. Eat steps that raised energy: females 32.8%, males 40.0%.
+
+**Against the prediction (written before).** Hungry females eat no more often than males (within 20%): **wrong** (they eat 32% more often). A smaller share of their eat steps raises energy (at least 15% lower): **right** (18% lower). The failure line (equal and equally successful) was not met.
+
+**Interpretation.** A hungry adult below energy 45 cannot mate in the model, yet a third of her steps are mating attempts: that is the learned mating habit running while she is hungry, and it takes about as much time as moving. The tries do not feed her. Females try to eat more than males and succeed less. Whether the failed eat steps are on squares with nothing edible, or are by full people or meat eaters, is measured in entry 217.
+
+**What next.** Entry 217 (food under foot or not, by eat step), and a graded "hunger lowers the wish to mate" switch (entry 218, queued).
+
+**Trust.** Moderate (four worlds, 140,000 hungry steps; the pattern is the same in all four).
+
 ### 216. Making a hungry person keep walking when no food is in sight (`--hunger-search 3`) cut male hunger deaths from 14 to 4, but left female hunger deaths where they were (29 against 31) and did not raise survival (139 alive against 141) — Dec 2026
 
 **Version.** New test arm `--hunger-search 3` (`SOC.hungerSearch`; off = 0, worlds identical, checked; `docs/ASSUMPTIONS.md`): a hungry person (felt hunger above 0.3) with no food in sight and none under foot gets a pull of that size, scaled by hunger, to carry on in the direction of her last step. `data/findings/216-hunger-search/`, seeds 1-4, 365 days, normal supply; compared with entry 205. (These worlds ran slower than earlier ones: more walking.)
