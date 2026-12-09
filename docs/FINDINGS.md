@@ -3352,6 +3352,20 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Trust.** High that this setting changed nothing (exact match in four worlds); nothing is shown about stronger settings.
 
+### 216. Making a hungry person keep walking when no food is in sight (`--hunger-search 3`) cut male hunger deaths from 14 to 4, but left female hunger deaths where they were (29 against 31) and did not raise survival (139 alive against 141) — Dec 2026
+
+**Version.** New test arm `--hunger-search 3` (`SOC.hungerSearch`; off = 0, worlds identical, checked; `docs/ASSUMPTIONS.md`): a hungry person (felt hunger above 0.3) with no food in sight and none under foot gets a pull of that size, scaled by hunger, to carry on in the direction of her last step. `data/findings/216-hunger-search/`, seeds 1-4, 365 days, normal supply; compared with entry 205. (These worlds ran slower than earlier ones: more walking.)
+
+**Results (four worlds summed; 205 in brackets).** Hunger deaths 63 (73), predator deaths 50 (42), alive 139 (141). Hunger deaths by class: adult males 4 (14), other adult females 29 (31), nursing 4 (4), elders 11 (10), juveniles 15 (14). Predator deaths: males 13 (11), other females 11 (6), juveniles 12 (10).
+
+**Against the prediction (written before).** Total hunger deaths 55 or fewer: **wrong** (63). Alive up by 8: **wrong** (-2). Predator deaths up by at least 4: **right** (+8). The failure line (hunger above 65) was not met (63), but only just.
+
+**Interpretation.** Search helps one group a great deal and another not at all. Males stopped starving (14 to 4); females did not (29). So the females' problem is not that they give up searching: whatever keeps a female short is something that walking on does not cure. The cost was more predator deaths (+8), and the net number alive did not change, which is the kind of trade-off a real forager faces. This is a useful negative: it removes "females do not look hard enough" from the list.
+
+**What next.** Entry 215 (what hungry adults do, by sex, and how often eating works) is running; then why walking cures males but not females (do females stand where there is no food, or eat where the food is gone, or are they held by something else: young, followers, the band?).
+
+**Trust.** Moderate that male hunger deaths fell (four worlds, 14 to 4); low for the net effect on survival.
+
 ### 214. The female excess is real on new worlds (54% of adult females starved against 19% of adult males, 2.8 times), age matters in both sexes, and the metabolism hint from entry 212 was chance — Dec 2026
 
 **Version.** `data/findings/214-both-sexes/who11.js`, seeds 5-8, 365 days, standard settings, normal supply: every adult (84 females, 85 males) with genes, age share, whether starved.
