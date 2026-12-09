@@ -250,6 +250,7 @@ function buildWorld(cfg) {
   SOC.follow = cfg.follow ?? 0; // entry 161: pull toward own kind seen a little way off, harder the farther (0 = none, the old rule; an assumption)
   SOC.digBare = cfg.digBare ?? 0.15; // chance a bare-handed dig for roots succeeds (an assumption, entry 175 tested 0.4)
   SOC.fidelity = cfg.fidelity ?? 0;
+  SOC.fatF = cfg.fatF ?? 1; // entry 213 (off = 1): how many times as many days of reserve a female's energy store holds
   SOC.fertCond = cfg.fertCond ?? 0; // entry 208 (off by default): a female's chance of conceiving rises with her month-average energy, from 0 at 45 to full at this value
   SOC.condDays = cfg.condDays ?? 30;
   SOC.thinBirth = cfg.thinBirth ?? 0; // with fertCond: how many times more dangerous a birth is for a mother with no energy reserve (0 = as before)

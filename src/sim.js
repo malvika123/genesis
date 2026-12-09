@@ -1982,8 +1982,10 @@ function walkCost(a) {
     day = SOC.pal * 70 * bodyKg(a) ** 0.75;
   return a.S.dE * BURN(a) * (kcal / day);
 }
-const MEAL = (a) => (a.sp === 0 && SOC.kleiber ? 1 / bodySize(a) : 1),
-  BURN = (a) => (a.sp === 0 && SOC.kleiber ? bodySize(a) ** -0.25 : 1);
+// --fat-f F (entry 213, off = 1): a female's store holds F times as many days of reserve (women carry about 1.6 times the body-fat share of men; bonobo and chimpanzee females more): what she eats and burns, in units of the 0-100 store, are both divided by F
+const FATF = (a) => (a.sex && a.sp === 0 && SOC.fatF > 1 ? 1 / SOC.fatF : 1);
+const MEAL = (a) => (a.sp === 0 && SOC.kleiber ? FATF(a) / bodySize(a) : FATF(a)),
+  BURN = (a) => (a.sp === 0 && SOC.kleiber ? FATF(a) * bodySize(a) ** -0.25 : FATF(a));
 // Can this creature eat leaves here? Early hominins (S.leaf, config.js), where the trees are thick enough
 // to browse, as plant-eaters do.
 // Hunger and thirst quieten the urge to explore and to copy others (hungry young animals stop playing: Siviy & Panksepp),

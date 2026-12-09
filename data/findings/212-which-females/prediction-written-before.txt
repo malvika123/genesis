@@ -1,0 +1,3 @@
+Written 9 Dec before the run (entry 212). who10.js: seeds 1-4, 365 days, standard settings. Every adult female (first seen as an adult): all her numeric genes, age as a share of lifespan, whether her mother is alive when she is first seen, her start square, whether she starved, bred, or lived.
+Expect: the starving females differ from the surviving ones in their mother being gone (at least 1.5 times as often) and in age (older); and no single gene differs by more than half a standard deviation.
+Wrong if: a gene (brain size, learning rate, body size, speed, metabolism) differs by more than half a standard deviation between starving and surviving females (then it is an inherited trait, and this is selection at work), or mother-alive is the same in both.

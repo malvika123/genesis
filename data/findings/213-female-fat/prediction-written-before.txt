@@ -1,0 +1,3 @@
+Written 9 Dec before the run (entry 213). Test arm --fat-f: a female's store holds F times as many days of reserve (1.6 = the human ratio of body fat; 2.5 = a bonobo-like larger ratio). Seeds 1-4, 365 days, normal supply; baseline entry 205 (hunger 73, other adult females 31 of 49, alive 141).
+Expect at 1.6: other adult females' hunger deaths fall by at least a third (31 to 20 or fewer) and alive rises by at least 8 (to 149); at 2.5 the fall is larger. Male hunger deaths unchanged within a quarter (no one is fed from the females' gain).
+Wrong if: female hunger deaths stay at 26 or more at 1.6 (then reserve length is not what kills them; individuals run chronically short, so a bigger reserve only delays death), or alive does not rise.
