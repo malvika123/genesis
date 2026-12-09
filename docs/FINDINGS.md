@@ -3352,6 +3352,20 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Trust.** High that this setting changed nothing (exact match in four worlds); nothing is shown about stronger settings.
 
+### 214. The female excess is real on new worlds (54% of adult females starved against 19% of adult males, 2.8 times), age matters in both sexes, and the metabolism hint from entry 212 was chance — Dec 2026
+
+**Version.** `data/findings/214-both-sexes/who11.js`, seeds 5-8, 365 days, standard settings, normal supply: every adult (84 females, 85 males) with genes, age share, whether starved.
+
+**Results.** Died of hunger: females 45 of 84 (54%), males 16 of 85 (19%); predators: females 16, males 15. Age share of lifespan, starved against lived: females 0.62 against 0.49, males 0.68 against 0.58. Metabolism gene `m` (difference in units of its spread): females -0.30, males 0.02. Brain size `bs`: females -0.26, males -0.45.
+
+**Against the prediction (written before).** Females at least twice the males' starvation rate: **right** (2.8 times). Older adults starve more in both sexes: **right**. Metabolism higher in starving males: **wrong** (0.02); in females it points the other way (-0.30), so entry 212's +0.50 was chance, as I said it might be.
+
+**Interpretation.** The sex gap is not luck of seeds 1-4. Age raises starvation in both sexes, so ageing in the model matters for everyone. The metabolism hint is gone. Brain size is a little lower in starving adults of both sexes in these worlds (-0.26, -0.45 of a spread, not enough to claim), the opposite of the "big brains starve" worry, and worth checking again on more worlds.
+
+**What next.** Hunger search (entry 216, running) and what hungry adults do (entry 215, queued); then a check of why age raises starvation (old adults' intake and speed in the model).
+
+**Trust.** Moderate for the 2.8 times (eight worlds in all give 54% and 63%); low for any gene.
+
 ### 213. Giving females a bigger energy reserve (people's ratio 1.6, or 2.5) did not cut female starvation: 28 and 25 hunger deaths against 31, alive 148 and 141 against 141 — Dec 2026
 
 **Version.** New test arm `--fat-f F` (`SOC.fatF`; off = 1, worlds identical, checked; registered in `docs/ASSUMPTIONS.md`): a female's energy store holds F times as many days of reserve (what she eats and burns, in store units, are both divided by F). `data/findings/213-female-fat/`, seeds 1-4, 365 days, normal supply; compared with entry 205.
