@@ -1,0 +1,3 @@
+Written 9 Dec before the run (entry 219; the owner: "old ones I understand, but the younglings"). who12.js: seeds 1-4, 365 days, standard settings. Every juvenile (below maturity) seen: age in years at last sight, cause, mother alive at last sight, mother nursing a newer baby at last sight.
+Expect: at least half of juvenile hunger deaths are in the 1-5 years after weaning age, and at least 60% of juvenile deaths of any kind happen when the mother is dead or is nursing a newer baby; infants under 1 year with a living mother rarely die of hunger (under 5%).
+Wrong if: deaths are spread evenly across ages 0-10 and mother status makes no difference (then it is not about being left by the mother, but about food for children in general).
