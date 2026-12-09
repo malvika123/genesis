@@ -3352,6 +3352,20 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Trust.** High that this setting changed nothing (exact match in four worlds); nothing is shown about stronger settings.
 
+### 212. Which females starve: older ones, and ones with a slightly higher inherited metabolism (7% higher, half a spread; a hint, not a finding); having no living mother barely matters — Dec 2026
+
+**Version.** `data/findings/212-which-females/who10.js`, seeds 1-4, 365 days, standard settings. 81 adult females: 43 died of hunger, 24 lived (the rest killed by predators or other causes). For each: all numeric genes, age as a share of lifespan, mother alive when first seen as an adult, ever pregnant or nursing.
+
+**Results (starved against lived).** Age 0.61 against 0.49 of lifespan. Mother alive 49% against 58%. Ever bred 37% against 42%. Genes, difference in units of the spread across all 81 females (the sampling error of such a difference is about 0.26): metabolism multiplier `m` 1.077 against 1.010 (+0.50); `sh` +0.43; `vf` -0.40; `cf` -0.36; `tm` -0.35; the others within 0.3. Brain size (`bs`), learning rate (`lr`), body size (`sz`) and speed (`s`) did not differ (0.08, 0.00, 0.07, -0.02).
+
+**Against the prediction (written before).** Older: **right**. No living mother at least 1.5 times as often: **wrong** (1.2 times). No gene more than half a spread apart: **borderline** (metabolism +0.50 exactly at the line).
+
+**Interpretation.** Older females starve more (a spread of ages is not surprising). Brain, learning and body size do not separate starvers from survivors. The one trait with a story is metabolism: a female with a 7% higher inherited metabolism burns that much more every day and the model gives her no extra food for it. But 21 genes were compared on 67 females, so one or two will look half a spread away by chance; this needs more worlds before it counts. If true it would mean selection is already acting on metabolism, which is the kind of thing the project exists to find.
+
+**What next.** The same comparison for males and for all adults pooled (more people), and a larger run (24 worlds) when the validation runs start; the fat reserve test (entry 213) running.
+
+**Trust.** Low for any single gene; moderate for "age, not brain or body size".
+
 ### 210. Female hunger deaths come all year round (12, 11, 7, 12 per quarter), and the average energy of females alive is level with males' all year: so it is not a second-half problem, and averages hide who dies — Dec 2026
 
 **Version.** `data/findings/210-when-females-die/who9.js`, seeds 1-4, 365 days, standard settings: adult hunger-death day and adult energy by 30-day month, by sex.
