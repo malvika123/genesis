@@ -1,0 +1,3 @@
+Written 9 Dec before the run (entry 214). who11.js: seeds 5-8, 365 days, standard settings; every adult, both sexes: genes, age share, mother alive, whether starved.
+Expect: older adults starve more in both sexes; the metabolism gene (m) is higher in starvers in males too (a general effect, not a female one); and adult females starve at least twice as often as males again on these new seeds.
+Wrong if: females starve at under 1.5 times the male rate on seeds 5-8 (then the 3 times in seeds 1-4 was partly luck of those worlds), or metabolism does not differ in males (then entry 212's hint was chance).
