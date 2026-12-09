@@ -5,7 +5,7 @@ const bundle = fs.readFileSync(H + 'tools/validate.js', 'utf8').match(/const bun
 const f = {};
 for (let i = 0; i < bundle.length; i++) { if (!bundle[i].startsWith('--')) continue; const k = bundle[i].slice(2); f[k] = i + 1 < bundle.length && !bundle[i + 1].startsWith('--') ? (isNaN(+bundle[i + 1]) ? bundle[i + 1] : +bundle[i + 1]) : true; }
 f['valley-speed'] = 1; f['dens-tau'] = 1; f.fidelity = 3; f['berry-aversion'] = 30; f.gam = 0.97;
-if (process.env.FC) f['fertile-by-energy'] = +process.env.FC; if (process.env.TB) f['thin-birth'] = +process.env.TB; if (process.env.FT) f['fat-f'] = +process.env.FT; if (process.env.HM) f['hunger-mate'] = +process.env.HM; if (process.env.FA) f['feed-adult'] = +process.env.FA; if (process.env.EE) f['empty-eat'] = +process.env.EE;
+if (process.env.FC) f['fertile-by-energy'] = +process.env.FC; if (process.env.TB) f['thin-birth'] = +process.env.TB; if (process.env.FT) f['fat-f'] = +process.env.FT; if (process.env.HM) f['hunger-mate'] = +process.env.HM; if (process.env.FA) f['feed-adult'] = +process.env.FA; if (process.env.EE) f['empty-eat'] = +process.env.EE; if (process.env.EN) f['eat-needs-food'] = +process.env.EN;
 if (process.env.MB) f['mate-bonus'] = +process.env.MB;
 if (process.env.MB) f['mate-bonus'] = +process.env.MB;
 const S = X.fromArgs(f), DAYS = +process.argv[3];
