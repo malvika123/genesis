@@ -3328,6 +3328,16 @@ caps within a decade, and the band whittled down by one kind or another until no
 **Result against the prediction.** Held: the valley band's spread in squares is 2.6 times the globe's (above the 1.5 threshold). **Not held:** valley lightning at about 100 times the globe's per km²: it is **zero** (the valley has no thunderstorms: its rain is replayed from outside; a limit that matters later for fire). Borderline: mother–juvenile distance (median 0; 90th 4.5 squares, under 5; 99th 3.3 km).
 **Interpretation.** In metres the valley band is **chimpanzee-sized already**: a spread of about 3.5 km is about a savanna chimpanzee range (63–85 km²; radius about 5 km); parties average 2.0 (Ugalla 3.1); mothers and children stay together. The smoke run's "12 km spread" was mostly units. **The real mismatch is the day's walk:** 1.2 km against about 3.3 km at Fongoli (Pruetz & Bertolani 2009). **Strength.** Moderate: 4 worlds each, one measure of spread (not the chimpanzee's own). **Lesson.** Convert before worrying: the same spread in squares and in metres tells opposite stories.
 
+### 211. A stronger healthy-mothers rule (full chance only at month-average energy 100) did change things: 152 alive against 141, male hunger deaths halved (14 to 7), predator deaths 34 against 42, but female hunger deaths did not fall (35 against 31) — Dec 2026
+
+**Version.** `--fertile-by-energy 100 --thin-birth 4`, otherwise entry 209 (seeds 1-4, 365 days). (The births counter printed nothing; births are still unrecorded.)
+
+**Results (four worlds summed; 205 in brackets).** Hunger deaths 62 (73), predator 34 (42), alive 152 (141). Hunger deaths: other adult females 35 (31), adult males 7 (14), elders 5 (10), juveniles 13 (14), nursing 2 (4).
+
+**Interpretation.** Making conception harder for thin females left fewer mouths and fewer young in the band, and the males, elders and predator toll improved; the starving non-breeding females did not. That fits entry 206 (they are the group that does not breed anyway). Alive +11 is about the spread between worlds, so it is not a result by itself. It does show the rule bites at 100 and not at 75.
+
+**Trust.** Low for the survival difference (+11, four worlds); moderate that female hunger deaths are untouched by breeding rules.
+
 ### 209. The "healthy mothers only" rule at its first setting (full chance only at month-average energy 75, birth up to five times as dangerous with no reserve) changed nothing in four worlds: every count matched the run without it — Dec 2026
 
 **Version.** New test arms `--fertile-by-energy 75` and `--thin-birth 4` (off by default, worlds identical, checked; `docs/ASSUMPTIONS.md`). `data/findings/209-fertile-by-energy/who5.js`, seeds 1-4, 365 days, standard settings, normal supply. Compared with entry 205 on the same seeds.
@@ -3341,6 +3351,20 @@ caps within a decade, and the band whittled down by one kind or another until no
 **What next.** A stronger setting (full chance only at 100; queued) to see whether any effect appears; births and birth deaths to be logged in the same run.
 
 **Trust.** High that this setting changed nothing (exact match in four worlds); nothing is shown about stronger settings.
+
+### 210. Female hunger deaths come all year round (12, 11, 7, 12 per quarter), and the average energy of females alive is level with males' all year: so it is not a second-half problem, and averages hide who dies — Dec 2026
+
+**Version.** `data/findings/210-when-females-die/who9.js`, seeds 1-4, 365 days, standard settings: adult hunger-death day and adult energy by 30-day month, by sex.
+
+**Results.** Adult hunger deaths: females 43, males 16. By quarter: females 12, 11, 7, 12; males 3, 6, 4, 3. Average energy among adults alive: month 0 females 76.7, males 70.2; months 3-4 equal (84-87); months 6-11 females 85-88, males 89-91 (about 3-5 lower).
+
+**Against the prediction (written before).** At least 60% of female hunger deaths after day 200: **wrong** (about 40%, flat through the year). Female energy falling below males' only in the last third: **half**: it is slightly lower from about month 5, not sharply.
+
+**Interpretation.** The starving females die at a steady rate all year, while the females alive stay as well fed as the males alive. So it is a subgroup, not a drift: some females sit on a low supply and die, the rest do fine. Entry 208's level averages are the survivors. The question is now which females: this needs per-person records (age, mother alive, genes, place), not group averages.
+
+**What next.** `who10.js`: per adult female, her genes, her age, whether her mother is alive, her place, against whether she starved.
+
+**Trust.** Moderate (four worlds, 43 female deaths).
 
 ### 208. Adult females eat 22% fewer kcal than males, in proportion to their smaller bodies, and sit at the same average energy (83 vs 80-84) over the first 200 days: so the female starvation gap is not a lower intake per body — and it is not yet visible in the first 200 days — Dec 2026
 
