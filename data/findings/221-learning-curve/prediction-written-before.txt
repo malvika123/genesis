@@ -1,0 +1,3 @@
+Written 9 Dec before the run (entry 221). Test of the claim "empty eating comes from untrained brains, so it should fall as a world gets older and be lower in grown people than in the young". Same four worlds as entry 217b (seeds 1-4, 365 days, standard settings, nothing changed); the hungry eat steps (energy under 50) are counted by quarter of the year and by age group, as the share with nothing underfoot ("air").
+Expect: the air share falls from the first quarter to the last (for example 40% to 25%); grown adults have a lower air share than juveniles.
+Wrong if: the air share is flat across the year and across ages. Then it is not about learning time, and the childhood fix would not cure it.
