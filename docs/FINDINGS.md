@@ -3352,6 +3352,32 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Trust.** High that this setting changed nothing (exact match in four worlds); nothing is shown about stronger settings.
 
+### 219. Young hominins die of hunger at every age from 0 to 10, mostly when the mother is dead; but the share with a dead mother is no higher among the dead than among the living, and predators kill as many with a mother as without — Dec 2026
+
+**Version.** Counting only (`data/findings/219-young-deaths/who12.js`, seeds 1-4, 365 days, standard settings; worlds identical). Every juvenile (below maturity) seen: age at last sight, cause, mother alive, mother nursing a newer baby, energy.
+
+**Results (four worlds).** About 90 juveniles; 25 died: 15 of hunger, 10 of predators. Hunger deaths by age: under 1 year 2 (both mother dead), 1-5 years 6, 6-10 years 7. Mother dead at last sight in 9 of the 15 hunger deaths; nursing a newer baby in 1; alive and not nursing in 5, of which 4 were 6-10 years old. No infant under 1 year with a living mother died of hunger. Of 10 predator deaths, 8 had a living, not-nursing mother and were at full energy (80-100). Among juveniles still alive at the end, most also had a dead mother (about two thirds), and they were at 90-100 energy.
+
+**Against the prediction (written before).** At least half the hunger deaths in the 1-5 years: **wrong** (40%; 47% at 6-10). At least 60% of all juvenile deaths with the mother dead or nursing: **wrong** (12 of 25 = 48%). Under 5% of infants with a living mother die of hunger: **right** (0 of about 8 seen). The stated failure line (no mother effect) is closer to the truth than the prediction.
+
+**Interpretation.** Young hunger deaths are not a story of motherless children being left to starve: living juveniles are mostly motherless too, and fine. Children are not dying at one age either; a late-juvenile group (6-10 years, mother alive, not nursing) dies of hunger like the starving adult females do, which fits them being fed like adults without the infant's special care. Predator deaths strike well-fed children with mothers nearby. Fat location does not enter: no sex split is possible here (sex not recorded). Eight to ten hunger deaths in a year among 90 juveniles is about 10% a year, roughly twice what A2/A3 allow.
+
+**What next.** The same hunger fix as for adults (217b). A 24-world count with sex of the child before any claim.
+
+**Trust.** Moderate for the counts (small numbers, four worlds); low for the late-juvenile reading.
+
+### 217b. Of hungry adults' eat steps, 30% find nothing at all, 28% are failed bare-hand root digs, 8% are refused poison berries; grass is 59% of the successes — Dec 2026
+
+**Version.** Diagnostics only (worlds identical): hungry (energy under 50) eat steps split by what was underfoot and whether energy rose. `data/findings/217-eating-air/hun.js`, seeds 1-4, 365 days, both sexes.
+
+**Results (four worlds summed, 23,051 hungry eat steps).** Raised energy 7,717 (33%): grass 4,540, roots 1,127, fruit 844, leaves 811, meat 194, dug roots 193, poison berries 8. Did not: nothing at all underfoot 6,981 (30%), roots underfoot but no root dug 6,469 (28%), berries refused 1,884 (8%).
+
+**Interpretation.** The owner was right about eating air: three in ten hungry eat steps are on a square with nothing to eat, and the model has no rule to stop that or make it cost anything but time. The root steps are partly real (bare-handed digging works 0.15 a step, a registered assumption: digging sticks came much later) and the refusals are the learned fear of poison. The empty steps are the flaw. Fix to test, not hard-coded: an eat step that finds nothing costs a little extra energy (a foraging effort), so the brain learns from its own hunger that empty eating is bad, rather than being told "never eat on an empty square".
+
+**What next.** Build `--empty-eat-cost` (off by default), run seeds 1-4 against 205.
+
+**Trust.** High for the split (large counts, four worlds); the root share depends on one assumption.
+
 ### 218. Hunger lowering the wish to mate (`--hunger-mate 4`): hunger deaths 67 against 73, predator deaths 33 against 42, alive 155 against 141 (+14, the best so far, but within the spread); female hunger deaths barely moved (27 against 31) — Dec 2026
 
 **Version.** New test arm `--hunger-mate 4` (`SOC.hungerMate`; off = 0, worlds identical, checked; `docs/ASSUMPTIONS.md`): the pull to mate is lowered in steps by felt hunger, nothing above 70% energy and 4 at starvation. `data/findings/218-hunger-mate/`, seeds 1-4, 365 days, normal supply; compared with entry 205. (The mating share of hungry steps was not counted in this run.)
