@@ -236,6 +236,7 @@
     { key: 'fidelity', kind: 'num', def: 0, flag: 'fidelity', label: 'Site fidelity: the strength of the pull back toward the centre of the places a person has been (0 = off)', min: 0, max: 10, cfg: true },
     { key: 'yearSwing', kind: 'num', def: 0, flag: 'year-swing', label: 'Good and bad years: the spread (CV) of one yearly growth factor on all plant foods (0 = every year the same)', min: 0, max: 1, cfg: true },
     { key: 'yearMean', kind: 'num', def: 1, flag: 'year-mean', label: 'Plant food supply: each year, growth is multiplied by this (1 = as before)', min: 0.1, max: 5, cfg: true },
+    { key: 'emptyEat', kind: 'num', def: 0, flag: 'empty-eat', label: 'Test arm: an eat step that raises no energy (with room to eat) costs this many steps of extra resting burn (0 = free, as before)', min: 0, max: 20, cfg: true },
     { key: 'hungerMate', kind: 'num', def: 0, flag: 'hunger-mate', label: 'Test arm: hunger lowers the pull to mate, step by step, from none at 70% energy to this size at starvation (0 = no such effect)', min: 0, max: 20, cfg: true },
     { key: 'hungerSearch', kind: 'num', def: 0, flag: 'hunger-search', label: 'Test arm: a hungry person with no food in sight keeps walking the way it was going (0 = no such pull; size of the pull when fully hungry)', min: 0, max: 10, cfg: true },
     { key: 'fatF', kind: 'num', def: 1, flag: 'fat-f', label: 'Test arm: how many times as much reserve (days of energy store) a female carries compared with before (1 = as before; people about 1.6)', min: 1, max: 4, cfg: true },

@@ -1,0 +1,3 @@
+Written 9 Dec before the run (entry 220). New test arm --empty-eat E (an eat step that raises no energy, with room to eat, costs E extra steps of resting burn; off = 0). Seeds 1-4, 365 days, standard settings, E=2 against the entry 205/218 baseline (hunger 73, predator 42, alive 141).
+Expect: the share of hungry eat steps with nothing underfoot (T_none_none) falls from 30% to under 20%; hunger deaths fall to 65 or fewer; alive rises to 150 or more. Female hunger deaths stay above male ones.
+Wrong if: the empty share stays above 25% (the brain does not learn from a small cost in 365 days), or alive falls below 130 (the cost just drains people).

@@ -1693,6 +1693,7 @@ function sim() {
       }
     }
     if (SOC.traces && a.sp === 0 && act === A_EAT && a.e > eAct) traceGain(a, a.e - eAct);
+    if (SOC.emptyEat > 0 && a.sp === 0 && act === A_EAT && eAct < 99.5 && a.e <= eAct) a.e = Math.max(0, a.e - (a.S.dE / DAY) * SOC.emptyEat * BURN(a)); // entry 220 (off = 0): an eat step that raised nothing, with room to eat, costs this many extra steps' worth of resting burn (reaching, digging, searching); nothing forbids it
     if (a.sp === 0 && act === A_EAT && a.e > eAct) a.ateT = tick; // (honest watching) it visibly ate: no random numbers, nothing else reads it
     if (globalThis.__HUN && a.sp === 0 && act === A_EAT && a.age >= a.S.mat && eAct < 50) { const M = globalThis.__HUN, q = a.sex ? 'f' : 'm'; if (a.e > eAct) M[q + 'EatOk'] = (M[q + 'EatOk'] || 0) + 1; } // diagnostics only (entry 215)
     if (globalThis.__HUN && a.sp === 0 && act === A_EAT && a._ce !== undefined) { const M = globalThis.__HUN, q = (a.e < 50 || eAct < 50 ? 'H' : 'W') + (a._ce ? 'food' : 'none') + (a.e > eAct ? 'Gain' : 'NoGain'); M[q] = (M[q] || 0) + 1; M[(eAct >= 99.5 ? 'full' : 'notfull') + (a._ce ? 'Food' : 'None')] = (M[(eAct >= 99.5 ? 'full' : 'notfull') + (a._ce ? 'Food' : 'None')] || 0) + 1; } // diagnostics only (entry 217): eat steps by hungry/well-fed, food under foot or not, energy gained or not, and whether the store was already full
