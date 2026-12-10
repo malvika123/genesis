@@ -3378,6 +3378,20 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Trust.** High for the split (large counts, four worlds); the root share depends on one assumption.
 
+### 227. Digging that depends on soil moisture (`--dig-soil 0.8`): on dig tries the soil factor averaged 0.97, so the dry-ground rule hardly acted; with a wet-ground chance of 0.19 the year ended with hunger deaths 64 and alive 146 (baseline 73 and 141); with 0.15, 72 and 133 — Dec 2026
+
+**Version.** New test arm `--dig-soil D` (`SOC.digSoil`, off = 0; `docs/ASSUMPTIONS.md`): the bare-hand digging chance is `dig-bare` on soaked soil and (1 − D) times that on bone-dry soil, by the square's own soil moisture (the same map that grows plants); tools unchanged. Basis: savanna chimpanzees dig roots only in the rainy season, soil hard to breach by hand (Hernandez-Aguilar et al. 2007; McGrew 2008); the size D = 0.8 is mine. `data/findings/227-dig-soil/`, seeds 1-4, 365 days, standard settings. Arm A: D 0.8, dig-bare 0.19. Arm B: D 0.8, dig-bare 0.15.
+
+**Results (four worlds summed; baseline of entries 205/218 in brackets: hunger 73, predator 42, alive 141).** Arm A: hunger 64, predator 42, alive 146; other adult females hunger 29 (31). Arm B: hunger 72, predator 46, alive 133; other adult females hunger 31. Mean soil factor over 85,085 dig tries (A) and 98,279 (B): 0.97 in both: the soil on the squares where people dig is almost always wet by the model's own map. Effective bare-hand chance: A about 0.18, B about 0.146 (the same as the baseline 0.15).
+
+**Against the prediction (written before).** Arm A alive 133-149: **right** (146). Digging clearly better in the wet season than the dry: **not seen** (the factor hardly varied). Arm B alive below 135: **right (133), but by chance:** its effective chance is the baseline's, so the 8 fewer alive against the baseline is the world-to-world spread (four worlds move alive by about ±8 with no real change).
+
+**Interpretation.** The soil rule did almost nothing, because the digging squares stay moist; whether that is real (roots grow where it is wet) or a model without a real dry season is measured in entry 228 before any soil result is trusted. The arm-B result is a warning: four worlds cannot see a +5 or −8 in alive. Arm A's hunger count (64 against 73) is the best so far but is of the same size as that spread. No claim that easier digging saves lives.
+
+**What next.** Entry 228 (does the soil dry), entry 226b (the unexplained drain), then more worlds (24) for any survival claim.
+
+**Trust.** Low for survival (spread ±8); high for the soil factor of 0.97.
+
 ### 226. Those who starve do not burn much more at rest (9.3 against 8.9 units a day) or work much more (2.4 against 2.3): the difference is an unexplained drain of 1.7 units a day against 0.5, in females and males alike — Dec 2026
 
 **Version.** Counting only (worlds identical): per day lived, for grown people by sex and fate, energy gained, resting burn, counted effort (walking, digging, climbing, swimming), and "the rest" found by subtraction (gain minus change in the store minus burn minus effort). `data/findings/226-energy-spending/who15.js`, seeds 1-4, 365 days.
