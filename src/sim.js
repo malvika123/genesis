@@ -83,7 +83,7 @@ function sim() {
     if (a.preg) pregnancy(a, kids);
     if (a.milk) {
       // nursing costs the mother while her young is alive and still small
-      if (a.kid && !a.kid.gone && !a.kid.dead && a.kid.mom === a && a.milk.left > 0) { a.e -= a.milk.cost / a.S.cd; if (globalThis.__LED && a.sp === 0) { const O = a._ot || (a._ot = {}); O['nurse'] = (O['nurse'] || 0) + a.milk.cost / a.S.cd; } // diagnostics only (entry 226b) }
+      if (a.kid && !a.kid.gone && !a.kid.dead && a.kid.mom === a && a.milk.left > 0) { a.e -= a.milk.cost / a.S.cd; if (globalThis.__LED && a.sp === 0) { const O = a._ot || (a._ot = {}); O['nurse'] = (O['nurse'] || 0) + a.milk.cost / a.S.cd; } } // diagnostics only (entry 226b)
       // A baby lost while still nursing: suckling stops, and with it the hormones that hold back ovulation, so
       // the mother can conceive again within weeks to months instead of years (chimpanzees: 26.6 months from
       // birth to birth after a lost baby against 68.9 after a surviving one, Emery Thompson et al. 2007; women
