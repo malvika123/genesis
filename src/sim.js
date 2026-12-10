@@ -205,7 +205,7 @@ function sim() {
       if (a.hp <= 0) {
         a.dead = true;
         a.cause = 'burned';
-        if (globalThis.__HUN && !a._bd) { a._bd = 1; const M = globalThis.__HUN, k = 'burn' + (a.asleep ? 'Asleep' : 'Awake') + (a.age < a.S.mat ? 'Juv' : 'Ad'); M[k] = (M[k] || 0) + 1; M.burnAct = M.burnAct || {}; M.burnAct[a.act] = (M.burnAct[a.act] || 0) + 1; M.burnSteps = M.burnSteps || {}; const sb = Math.min(30, a._fs || 0); M.burnSteps[sb] = (M.burnSteps[sb] || 0) + 1; } // diagnostics only (entry 231): once per person
+        if (globalThis.__HUN && !(globalThis.__BD || (globalThis.__BD = new Set())).has(a.id + ':' + (a.name || '') + ':' + a.born) && globalThis.__BD.add(a.id + ':' + (a.name || '') + ':' + a.born)) { const M = globalThis.__HUN, k = 'burn' + (a.asleep ? 'Asleep' : 'Awake') + (a.age < a.S.mat ? 'Juv' : 'Ad'); M[k] = (M[k] || 0) + 1; M.burnAct = M.burnAct || {}; M.burnAct[a.act] = (M.burnAct[a.act] || 0) + 1; M.burnSteps = M.burnSteps || {}; const sb = Math.min(30, a._fs || 0); M.burnSteps[sb] = (M.burnSteps[sb] || 0) + 1; } // diagnostics only (entry 231): once per person
       }
     }
     // a burning stick in the hand burns down, and the rain can put it out
