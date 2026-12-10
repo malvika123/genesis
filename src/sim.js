@@ -5,6 +5,7 @@
 function sim() {
   tick++;
   const dn = dayN();
+  if (globalThis.__MO && tick % (DAY * 15) === 0) { let n = 0, m = 0, rn = 0, rm = 0, dry = 0; for (let i = 0; i < MOIST.length; i++) { if (water[i]) continue; n++; m += MOIST[i]; if (MOIST[i] < 0.2) dry++; if (ROOT[i] > 0.05) { rn++; rm += MOIST[i]; } } globalThis.__MO.push({ day: Math.round(tick / DAY), moistAll: +(m / n).toFixed(3), dryShare: +(dry / n).toFixed(3), rootSquares: rn, moistRoot: rn ? +(rm / rn).toFixed(3) : null }); } // diagnostics only (entry 228): soil moisture over the year, everywhere and on root squares
   updateClimate();
   updateWeather();
   updateForest();

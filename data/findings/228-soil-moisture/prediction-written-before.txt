@@ -1,0 +1,3 @@
+Written 10 Dec before the run (entry 228). Entry 227 found the soil factor on dig tries averaged 0.97 over a year, so the dry-ground rule did almost nothing. Question: does the model's soil ever dry out, or is the valley always wet? One world (seed 1), 365 days, standard settings: every 15 days the mean soil moisture on land, the share of land under 0.2 (bone-dry), and the mean on root squares.
+Expect: land moisture swings with the seasons (low in the dry season, under 0.3 on average at some point, over a quarter of land under 0.2), while root squares stay wetter (over 0.6) because roots grow only where it is wet.
+Wrong if: moisture on land never falls below 0.5 (the model has no dry season in the valley, a fault to fix before any soil rule means anything).
