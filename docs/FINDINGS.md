@@ -3378,6 +3378,20 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Trust.** High for the split (large counts, four worlds); the root share depends on one assumption.
 
+### 229. The valley's weather ran about 122 times too fast, so the soil never dried; with the record stretched to the valley's year, 1000 mm of rain a year and a water balance in real units, soil moisture now follows the seasons (0.89 at the wettest, 0.03 at the driest, whole land under 0.2 for about three months) — Dec 2026
+
+**Version.** Three new switches, all off by default, worlds identical when off: `--weather-year` (the recorded Gona weather is a 288-step year; it was replayed one step per step in a 35,040-step year, so rain seasons lasted hours; now it is stretched to the valley year, and tree growth and die-back are scaled to the year: regrowth about 9 years, thinning about 5, instead of 28 and 14 days), `--valley-rain-mm R` (the recorded rain is scaled so a year brings R millimetres; one unit of soil moisture is `--soil-cap-mm` = 120 mm of plant-available water, my assumption), `--pet-mm` (potential evaporation 2000 mm a year, central Afar, Copernicus 2024; drainage only above 0.8 full, 20% of the excess a day: my assumption). `data/findings/229-weather-year/m.js`, seed 1 only, 365 days, rain 1000 mm (Pliocene Hadar 800-1200 mm a year, a strongly monsoonal climate; PNAS 2004 pollen study).
+
+**Results (one world).** First try (stretched record, old soil loss): moisture 0.000 on every sample (all land under 0.2), because the old loss (0.0006 a step plus evaporation, set for a 288-step year) removes about 21 times the soil's store a year. Second try (water balance in real units): moisture 0.27 at day 15, 0.88 at day 60-75, 0.81-0.85 through day 165, falling to 0.04-0.08 at day 240-270, a small rise to 0.23 at day 285-300, then 0.03 at day 360; share of land under 0.2: zero until day 210, then about 100% for days 225-270 and again 315-360.
+
+**Against the prediction (written before).** Wet season over 0.6: **right** (0.7-0.89 for days 45-180). Driest samples under 0.2: **right** (0.03-0.08). At least a month with over 30% of land dry: **right** (about 45 days, then about 45 more).
+
+**Interpretation.** The old world was soaked all year because of a clock mismatch, not by design; the fix gives a wet season of about four months, a short second rain, and long dry spells, the shape of the real monsoonal Afar (the exact months are the recorded year's, not checked against Gona). Open: the real month-by-month Gona pattern, the drainage rate (my assumption), the soil store (120 mm), and the other slow processes in `docs/design/environment-timescales.md` (roots, grass, young leaves, nuts). Only one world.
+
+**What next.** Survival with this weather (entry 230, seeds 1-4, 365 days, `--weather-year --valley-rain-mm 1000`); then the remaining slow rates, one by one with sources.
+
+**Trust.** High for the soil pattern; moderate for realism of the months and amounts.
+
 ### 228. The model's soil never dries: average moisture on land stayed between 0.94 and 0.96 all year, no square under 0.2, and roots above the eatable amount are on 99% of the land — Dec 2026
 
 **Version.** Counting only (worlds identical): every 15 days, the mean soil moisture on land, the share of land under 0.2, and the mean on squares with roots above 0.05. `data/findings/228-soil-moisture/m.js`, seed 1 only, 365 days, standard settings.
