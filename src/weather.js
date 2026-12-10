@@ -157,11 +157,15 @@ function moveStorms() {
 
 const NIGHT = new Uint8Array(W);
 let PATCH = null;
+// entry 229 (--weather-year, off = 0): the recorded Gona weather is 288 steps to the globe's year; the valley's year is TY steps (35,040 at 365 days), so replaying it one step per step squeezed a year of seasons into three days. On: the record is stretched to the valley's own year.
+function vfIdx(len) {
+  return SOC.weatherYear ? Math.floor((tick * 288) / TY) % len : tick % len;
+}
 function updateWeather() {
   const n = W * H;
   for (let y = 0; y < H; y++) LIFT[y] = lift(y);
   for (let x = 0; x < W; x++) NIGHT[x] = isNightAt(x) ? 1 : 0;
-  const VRAIN = SOC.valley ? (() => { const rec = VALLEY_FORCE[SOC.valleySeed % VALLEY_FORCE.length]; return rec.rain[tick % rec.rain.length] * SOC.valleyRainScale; })() : 0;
+  const VRAIN = SOC.valley ? (() => { const rec = VALLEY_FORCE[SOC.valleySeed % VALLEY_FORCE.length]; return rec.rain[vfIdx(rec.rain.length)] * SOC.valleyRainScale; })() : 0;
   // rising air is patchy along each belt, and the patches drift over the days (refreshed now and then)
   if (!PATCH || tick % 8 === 0) {
     if (!PATCH) PATCH = new Float32Array(n);
@@ -255,7 +259,7 @@ const drinkable = (i) => (liquid(i) && !salt[i]) || PUD[i] === 1;
 // The relaxation rate (SOC.valleyRelax, 0.2 a step: an assumption, nothing sourced) decides how far local evaporation can raise the humidity above the forcing.
 function valleyForce() {
   const rec = VALLEY_FORCE[SOC.valleySeed % VALLEY_FORCE.length],
-    t = tick % rec.hum.length,
+    t = vfIdx(rec.hum.length),
     h = rec.hum[t],
     c = rec.cld[t],
     k = SOC.valleyRelax,
