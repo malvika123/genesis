@@ -204,6 +204,7 @@ function sim() {
       if (a.hp <= 0) {
         a.dead = true;
         a.cause = 'burned';
+        if (globalThis.__HUN) { const M = globalThis.__HUN, k = 'burn' + (a.asleep ? 'Asleep' : 'Awake') + (a.age < a.S.mat ? 'Juv' : 'Ad'); M[k] = (M[k] || 0) + 1; M.burnAct = M.burnAct || {}; M.burnAct[a.act] = (M.burnAct[a.act] || 0) + 1; } // diagnostics only (entry 231)
       }
     }
     // a burning stick in the hand burns down, and the rain can put it out
