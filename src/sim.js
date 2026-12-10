@@ -197,6 +197,7 @@ function sim() {
     const burn = FIRE[idx(a.x, a.y)];
     if (burn > 0.03 && !fish) {
       a.hp -= 10 * burn;
+      a._fs = (a._fs || 0) + 1; // diagnostics only (entry 231): steps spent in fire
       a.painA = Math.max(a.painA, 0.9 * burn + 0.2);
       ouch(a, 0.9 * burn + 0.2, 'fire');
       a.ev[0] = 'it was burned by fire on day ' + dn;
@@ -204,7 +205,7 @@ function sim() {
       if (a.hp <= 0) {
         a.dead = true;
         a.cause = 'burned';
-        if (globalThis.__HUN) { const M = globalThis.__HUN, k = 'burn' + (a.asleep ? 'Asleep' : 'Awake') + (a.age < a.S.mat ? 'Juv' : 'Ad'); M[k] = (M[k] || 0) + 1; M.burnAct = M.burnAct || {}; M.burnAct[a.act] = (M.burnAct[a.act] || 0) + 1; } // diagnostics only (entry 231)
+        if (globalThis.__HUN && !a._bd) { a._bd = 1; const M = globalThis.__HUN, k = 'burn' + (a.asleep ? 'Asleep' : 'Awake') + (a.age < a.S.mat ? 'Juv' : 'Ad'); M[k] = (M[k] || 0) + 1; M.burnAct = M.burnAct || {}; M.burnAct[a.act] = (M.burnAct[a.act] || 0) + 1; M.burnSteps = M.burnSteps || {}; const sb = Math.min(30, a._fs || 0); M.burnSteps[sb] = (M.burnSteps[sb] || 0) + 1; } // diagnostics only (entry 231): once per person
       }
     }
     // a burning stick in the hand burns down, and the rain can put it out
