@@ -3378,6 +3378,20 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Trust.** High for the split (large counts, four worlds); the root share depends on one assumption.
 
+### 223. Place memory as traces (`--traces`, entry 168's switch) in four worlds for a year: empty eating fell from 30% to 21% of hungry eat steps, but survival did not improve: hunger deaths 77 against 73, predator deaths 37 against 42, alive 135 against 141 — Dec 2026
+
+**Version.** `--traces` (up to 6 remembered places; a good meal strengthens one, time weakens it, a visit that finds no real food cuts it to 30%; hungry, one comes to mind by chance). No code change; `data/findings/223-traces/`, seeds 1-4, 365 days, standard settings; compared with entries 205/218 (hunger 73, predator 42, alive 141).
+
+**Results (four worlds summed).** Hunger deaths 77 (73), predator deaths 37 (42), alive 135 (141). Hunger deaths by class: other adult females 34 (31), adult males 10 (14), elders 16 (10), juveniles 15 (14), nursing 2 (4). Hungry eat steps 22,028: raised energy 38%, nothing underfoot 20.6% (was 30%), roots underfoot but no root dug 34% (was 28%).
+
+**Against the prediction (written before).** Empty share under 22%: **right** (20.6%). Hunger deaths 68 or fewer: **wrong** (77). Alive 150 or more: **wrong** (135); the stated failure line (alive 141 or fewer) was met.
+
+**Interpretation.** A better memory of places made hungry people eat on empty ground less, but did not make more of them live. Together with entry 220 (the cost arm cut empty eating to 17% and survival fell), this is the second time that cutting empty eating has not helped survival: empty eating is not what starves them. What stays large is the share of hungry eat steps where roots are underfoot but none is dug up (28% to 34% across arms), a registered assumption (`digBare`, bare-hand digging works 0.15 of the steps). Female hunger deaths stay at about 30-34 of the 73-78 in every arm.
+
+**What next.** Survival first: check the evidence behind the bare-hand digging chance and what eating roots gives (`digBare`, `rootVal`), and test it as an evidence-backed range, since it is where hungry people spend the most failing steps. Entry 224's distance count is dropped for now.
+
+**Trust.** Moderate (four worlds each; the two arms agree).
+
 ### 222. On empty eat steps the remembered food place is almost never this square (5%), nearly all have no memory at all (95%), and food is in sight around them in 99%: they stand next to food, not on it — Dec 2026
 
 **Version.** Counting only (worlds identical): for each hungry (energy under 50) eat step with nothing edible underfoot, was the remembered food place this square, did the underfoot senses (roots, meat, colour channel) show anything, was food seen in any direction, did the person have a remembered food place at all. `data/findings/222-air-senses/hun.js`, seeds 1-4, 365 days, standard settings.
