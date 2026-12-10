@@ -1,0 +1,3 @@
+Written 10 Dec before the run (entry 225; survival first). Grown people in seeds 1-4, 365 days, standard settings, nothing changed: energy units gained per day lived, by food class (fruit, leaf, root, meat, insect, other), for adult females who starved, adult females who lived, adult males who starved, adult males who lived.
+Expect: females who starved gained less per day than females who lived, mostly from less fruit (the main food), and about the same from roots; males who starved are like females who starved. Roots and leaves a small part of the gain for everyone.
+Wrong if: starved and surviving females gain the same per day (then the difference is in what they spend, not in what they eat), or roots are the largest source for the starved.

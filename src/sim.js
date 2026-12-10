@@ -1909,6 +1909,7 @@ function tasteNote(a, cls) {
   t[cls] = (t[cls] || 0) + 1;
 }
 function ledgerEat(a, units, cls) {
+  if (globalThis.__LED && a.sp === 0) { const K = a._kc || (a._kc = {}); K[cls] = (K[cls] || 0) + units; } // diagnostics only (entry 225): energy units gained, by food class
   if (SOC.tasteK > 0 && a.sp === 0) tasteNote(a, cls);
   if (!SOC.ledger || a.sp !== 0) return;
   a.feedN = a.feedN || {};
