@@ -1,5 +1,7 @@
 # Known gaps in Genesis, in plain words (started 23 Nov 2026 at the owner's request: "we put important things for later and then forget")
 
+> **Update 10 Dec 2026:** a fresh review and ordered fix list is in `docs/reviews/2026-12-10-gaps-review-for-laptop-session.md` (main finding: the mate-versus-eat reward balance, entries 194-205).
+
 A gap is something real that our simulated hominins don't have yet, or have wrong. Each line says what is missing, why it matters, and where it stands. Kept up to date at every milestone and shown to the owner. (The long technical list is `docs/BACKLOG.md`.)
 
 **Building now**
