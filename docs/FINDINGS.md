@@ -3378,6 +3378,20 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Trust.** High for the split (large counts, four worlds); the root share depends on one assumption.
 
+### 230. With the weather on the valley's real year (`--weather-year --valley-rain-mm 1000`) the band dies out in a year: 3 alive of about 240, hunger deaths 134 (baseline 73, alive 141) — Dec 2026
+
+**Version.** Entry 229's switches (the recorded Gona weather stretched to the valley's year, 1000 mm of rain a year, soil store 120 mm, potential evaporation 2000 mm a year, trees on the year's clock). `data/findings/230-real-weather/who13.js`, seeds 1-4, 365 days, standard settings; baseline of entries 205/218.
+
+**Results (four worlds summed).** Hunger deaths 134 (73), predator deaths 21 (42), alive 3 (141). Hunger deaths by class: other adult females 41, juveniles 40, adult males 32, elders 21. Hungry eat steps 19,564: raised energy 49% (grass 6,775 of the 9,500 gains), nothing underfoot 29%, roots underfoot but not dug 17%. Fruit gains 730, roots 765 (dug 101), leaves 1,022.
+
+**Against the prediction (written before).** Hunger deaths 80 or more: **right** (134). Alive 125 or fewer: **right** (3), far beyond what was predicted. The pattern of deaths through the year was **not measured** in this run (entry 230b).
+
+**Interpretation.** Not a result about real hominins yet. The same band that holds 141 of 240 in a world with a soaked valley loses nearly everyone with real dry seasons, and I do not know which part of the new weather does it: a real shortage of food in the dry season that early hominins would have met some other way, a food supply in the model that depends too strongly on soil moisture, or one of my new assumptions (store 120 mm, drainage, 1000 mm) being too harsh. Entry 230b measures deaths by month and the food in the world each month.
+
+**What next.** Entry 230b, then separate the causes: rain 1000 against 1500 mm, store 120 against 200 mm, food growth against moisture; sources for each; no change to be kept without them.
+
+**Trust.** High that the band collapses under these settings; nothing yet on why.
+
 ### 229. The valley's weather ran about 122 times too fast, so the soil never dried; with the record stretched to the valley's year, 1000 mm of rain a year and a water balance in real units, soil moisture now follows the seasons (0.89 at the wettest, 0.03 at the driest, whole land under 0.2 for about three months) — Dec 2026
 
 **Version.** Three new switches, all off by default, worlds identical when off: `--weather-year` (the recorded Gona weather is a 288-step year; it was replayed one step per step in a 35,040-step year, so rain seasons lasted hours; now it is stretched to the valley year, and tree growth and die-back are scaled to the year: regrowth about 9 years, thinning about 5, instead of 28 and 14 days), `--valley-rain-mm R` (the recorded rain is scaled so a year brings R millimetres; one unit of soil moisture is `--soil-cap-mm` = 120 mm of plant-available water, my assumption), `--pet-mm` (potential evaporation 2000 mm a year, central Afar, Copernicus 2024; drainage only above 0.8 full, 20% of the excess a day: my assumption). `data/findings/229-weather-year/m.js`, seed 1 only, 365 days, rain 1000 mm (Pliocene Hadar 800-1200 mm a year, a strongly monsoonal climate; PNAS 2004 pollen study).
