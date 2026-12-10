@@ -82,7 +82,7 @@ function sim() {
     if (a.preg) pregnancy(a, kids);
     if (a.milk) {
       // nursing costs the mother while her young is alive and still small
-      if (a.kid && !a.kid.gone && !a.kid.dead && a.kid.mom === a && a.milk.left > 0) a.e -= a.milk.cost / a.S.cd;
+      if (a.kid && !a.kid.gone && !a.kid.dead && a.kid.mom === a && a.milk.left > 0) { a.e -= a.milk.cost / a.S.cd; if (globalThis.__LED && a.sp === 0) { const O = a._ot || (a._ot = {}); O['nurse'] = (O['nurse'] || 0) + a.milk.cost / a.S.cd; } // diagnostics only (entry 226b) }
       // A baby lost while still nursing: suckling stops, and with it the hormones that hold back ovulation, so
       // the mother can conceive again within weeks to months instead of years (chimpanzees: 26.6 months from
       // birth to birth after a lost baby against 68.9 after a surviving one, Emery Thompson et al. 2007; women
@@ -176,6 +176,7 @@ function sim() {
         }
       if (hud) a.cold *= 0.6;
       a.e -= 0.05 * a.cold;
+      if (globalThis.__LED && a.sp === 0) { const O = a._ot || (a._ot = {}); O['cold'] = (O['cold'] || 0) + 0.05 * a.cold; } // diagnostics only (entry 226b)
       if (a.cold > 0.7) a.hp -= (0.12 * (a.cold - 0.7)) / 0.3;
       if (a.cold > 0.6 && !a.wasCold) a.ev[8] = 'it was freezing on day ' + dn;
     }
@@ -993,6 +994,7 @@ function sim() {
           const climb = fish ? 0 : Math.max(0, alt[idx(X, Y)]) - Math.max(0, alt[idx(a.x, a.y)]);
           if (climb > 0) {
             a.e -= 1.5 * climb;
+            if (globalThis.__LED && a.sp === 0) { const O = a._ot || (a._ot = {}); O['slope'] = (O['slope'] || 0) + 1.5 * climb; } // diagnostics only (entry 226b)
             a.acc -= Math.min(1, climb);
           }
           // thick forest is slow going
@@ -1317,6 +1319,7 @@ function sim() {
       if (t) {
         const need = 1 - t.e / 100;
         a.e -= 12;
+        if (globalThis.__LED && a.sp === 0) { const O = a._ot || (a._ot = {}); O['give12'] = (O['give12'] || 0) + 12; } // diagnostics only (entry 226b)
         t.e = Math.min(100, t.e + 12);
         a.bonus[7] += 0.6 * need * Math.max(0.3, tc);
         a.ev[7] = (tc >= 1 ? 'it fed its hungry child on day ' : 'it fed a hungry child of the band on day ') + dn;
@@ -2334,6 +2337,7 @@ function pregnancy(a, kids) {
   const P = a.preg,
     S = a.S;
   a.e -= (0.4 * P.cost) / Math.max(1, S.gest); // growing them: the smaller part of the cost
+  if (globalThis.__LED && a.sp === 0) { const O = a._ot || (a._ot = {}); O['preg'] = (O['preg'] || 0) + (0.4 * P.cost) / Math.max(1, S.gest); } // diagnostics only (entry 226b)
   if (a.e < 3) {
     a.preg = null;
     a.cd = Math.round(0.2 * TY);
