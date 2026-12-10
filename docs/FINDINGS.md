@@ -3378,6 +3378,20 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Trust.** High for the split (large counts, four worlds); the root share depends on one assumption.
 
+### 228. The model's soil never dries: average moisture on land stayed between 0.94 and 0.96 all year, no square under 0.2, and roots above the eatable amount are on 99% of the land — Dec 2026
+
+**Version.** Counting only (worlds identical): every 15 days, the mean soil moisture on land, the share of land under 0.2, and the mean on squares with roots above 0.05. `data/findings/228-soil-moisture/m.js`, seed 1 only, 365 days, standard settings.
+
+**Results (one world).** Mean moisture on land by 15-day sample: lowest 0.938 (day 75), highest 0.961 (day 270); share of land under 0.2: 0 at every sample; squares with roots above 0.05: 47,473 to 47,513 (of about 48,000 land squares). Moisture on root squares equals the land mean.
+
+**Against the prediction (written before).** Land moisture falls under 0.3 on average at some point, a quarter of land under 0.2: **wrong** (never). The stated failure line (moisture never under 0.5, so the valley has no dry season) was met by a wide margin.
+
+**Interpretation.** In this world the ground is soaked all year, so the soil rule of entry 227 could only act as a plain digging chance, and plants are never short of water (the plant growth rule uses this same moisture). Real East African soil dries into a hard dry season: rainfall at Gona today is strongly seasonal (not looked up for the Pliocene yet). The valley's rain is the globe model's rain at Gona times a scale of 1, a model output "not checked against real rainfall" (comment in `src/world.js`). Two things need checking before any food or digging result is trusted for realism: (1) is the valley's rain and soil too wet because the globe's weather is, and (2) roots above the eatable amount on 99% of land squares: is that supported by anything. Only one world was measured.
+
+**What next.** Look up the rainfall seasonality and the plant-cover evidence for Gona/Hadar at about 2.5-3 Ma (rain per month, length of dry season, share of woodland, grass and sedge), and the real density of underground storage organs per hectare in savanna woodland; compare with the model's rain per month and the root map. Tell the owner which is off, and test a drier valley only against a target written first (`--valley-rain 0.5` exists, tested before).
+
+**Trust.** High that the soil never dries in this world; moderate that it holds for other seeds (one world).
+
 ### 227. Digging that depends on soil moisture (`--dig-soil 0.8`): on dig tries the soil factor averaged 0.97, so the dry-ground rule hardly acted; with a wet-ground chance of 0.19 the year ended with hunger deaths 64 and alive 146 (baseline 73 and 141); with 0.15, 72 and 133 — Dec 2026
 
 **Version.** New test arm `--dig-soil D` (`SOC.digSoil`, off = 0; `docs/ASSUMPTIONS.md`): the bare-hand digging chance is `dig-bare` on soaked soil and (1 − D) times that on bone-dry soil, by the square's own soil moisture (the same map that grows plants); tools unchanged. Basis: savanna chimpanzees dig roots only in the rainy season, soil hard to breach by hand (Hernandez-Aguilar et al. 2007; McGrew 2008); the size D = 0.8 is mine. `data/findings/227-dig-soil/`, seeds 1-4, 365 days, standard settings. Arm A: D 0.8, dig-bare 0.19. Arm B: D 0.8, dig-bare 0.15.
