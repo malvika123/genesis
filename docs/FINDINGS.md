@@ -3392,6 +3392,20 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Trust.** Low for survival (spread ±8); high for the soil factor of 0.97.
 
+### 226b. For females the extra drain of those who starve is giving food to others: 1.3 units a day against 0.4 for those who live; for males the extra drain (0.8 to 1.9 units a day) is still unexplained — Dec 2026
+
+**Version.** Counting only (worlds identical, after fixing a typo in the counters that crashed the first run): the energy a grown person pays out, split into giving 12 units to a hungry other (`A_GIVE`), climbing slopes, cold, nursing, pregnancy. `data/findings/226b-rest/who16.js`, seeds 1-4, 365 days.
+
+**Results (four worlds, store units a day).** "Rest" (not resting burn or counted effort) and what it is made of. Females who lived (24): rest 0.53, of which giving 0.43, pregnancy 0.01, unexplained 0.09. Females who starved (43): rest 1.68, giving 1.30, pregnancy 0.01, unexplained 0.36. Females who died otherwise (14): rest 0.79, giving 0.68. Males who lived (51): rest 0.83, named 0.00, unexplained 0.83. Males who starved (16): rest 1.86, unexplained 1.86. Males who died otherwise (18): rest 1.11, unexplained 1.11. Slopes, cold and nursing counted as 0.0 for everyone.
+
+**Against the prediction (written before).** Giving the largest part of the extra for those who starve: **right for females** (1.3 of the 1.7; the extra against those who live is 0.9 of the 1.2). Slopes second: **wrong** (about zero). Nursing and pregnancy small and equal: **right**. The stated failure line (unexplained above half of the extra) was met for **males**: their drain is not giving, slopes, cold, nursing or pregnancy.
+
+**Interpretation.** The starving females are the ones paying for others: in the standard setting only a mother feeds her own young (`apeCare`), and she gives 12 units each time while her own energy is above 40; those who starve gave three times as much as those who live. Whether a mother's gift of 12 units (and the 40 line) matches real ape or hominin mothers is not checked; it is a fixed number in the code, and no source for it has been looked up. The male drain is a mystery: candidates are mating (0.5 units a mating under the new rule; hungry adults spend a third of their steps on mating attempts, entry 215), injuries, and food not counted in the gain (cooked, grass). Not measured.
+
+**What next.** (1) Look up what real mothers of apes and early humans give their young, and whether the gift rule (12 units, at energy above 40) is evidenced. (2) Count mating and its cost for males. (3) Entry 228 (does the soil dry) is running now.
+
+**Trust.** Moderate (four worlds; the split of females is large against its noise).
+
 ### 226. Those who starve do not burn much more at rest (9.3 against 8.9 units a day) or work much more (2.4 against 2.3): the difference is an unexplained drain of 1.7 units a day against 0.5, in females and males alike — Dec 2026
 
 **Version.** Counting only (worlds identical): per day lived, for grown people by sex and fate, energy gained, resting burn, counted effort (walking, digging, climbing, swimming), and "the rest" found by subtraction (gain minus change in the store minus burn minus effort). `data/findings/226-energy-spending/who15.js`, seeds 1-4, 365 days.
