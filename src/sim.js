@@ -116,7 +116,7 @@ function sim() {
       // most +10% for a full-size brain, about 2% for a typical hominin's).
       const brain =
         a.sp !== 0 ? 1 : SOC.brainCost && ERA === 'hominin' ? 1 - SOC.brainF + (SOC.brainF * a.nh) / 20 : 1 + (0.1 * (a.nh - S.nh)) / Math.max(1, S.hmax - S.nh);
-      a.e -= (S.dE / DAY) * a.g.m * (0.8 + 0.2 * a.g.s + 0.04 * a.g.v) * df * brain * BURN(a);
+      { const bu = (S.dE / DAY) * a.g.m * (0.8 + 0.2 * a.g.s + 0.04 * a.g.v) * df * brain * BURN(a); a.e -= bu; if (globalThis.__LED && a.sp === 0) a._bb = (a._bb || 0) + bu; } // (a._bb: diagnostics only, entry 226)
       if (a.gut > 0 && gutOn(a)) {
         const d = Math.min(a.gut, gutCap(a) / (SOC.digestH * 4)); // digestion: a full stomach empties in SOC.digestH hours
         a.gut -= d;
@@ -1921,6 +1921,7 @@ function ledgerEat(a, units, cls) {
   a.protBy[cls] = (a.protBy[cls] || 0) + (kcal * PROT[cls]) / 100;
 }
 function ledgerWork(a, units) {
+  if (globalThis.__LED && a.sp === 0) a._wk = (a._wk || 0) + units; // diagnostics only (entry 226): effort spent
   if (!SOC.ledger || a.sp !== 0) return;
   a.effD = (a.effD || 0) + units * kcalOfStore(a);
 }

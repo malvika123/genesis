@@ -3378,6 +3378,20 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Trust.** High for the split (large counts, four worlds); the root share depends on one assumption.
 
+### 225. Adults who starve gain as much energy per day as those who live (females 12.9 against 11.7, males 11.7 against 11.3); roots are the largest source for everyone (about 40-50%), fruit second — Dec 2026
+
+**Version.** Counting only (worlds identical): energy gained from each food class (the energy store's units, only what was taken in), per day lived, for grown people by sex and fate. `data/findings/225-energy-sources/who14.js`, seeds 1-4, 365 days, standard settings.
+
+**Results (four worlds).** Per day lived, in store units. Females who lived (24): 11.7 (roots 4.8, fruit 4.5, leaves 1.5, nuts 0.8, meat 0.1). Females who starved (43, about 182 days each): 12.9 (roots 6.3, fruit 3.5, leaves 2.4, nuts 0.7). Females who died otherwise (14): 12.2. Males who lived (51): 11.3 (fruit 4.1, roots 4.0, leaves 2.1, nuts 1.0). Males who starved (16): 11.7 (roots 4.6, leaves 3.5, fruit 3.0). Males who died otherwise (18): 12.1.
+
+**Against the prediction (written before).** Females who starved gained less than those who lived: **wrong** (they gained a little more). Mostly from less fruit: half right (fruit 3.5 against 4.5, but roots and leaves made up for it). Roots a small part of everyone's gain: **wrong** (roots are the largest source or close to it in every group). The stated failure line (starved and surviving gain the same) was met.
+
+**Interpretation.** Starving is not about eating less per day: the people who starve gain as much as the people who live, so the difference is in what they spend, and everyone is close to break-even (gain about 11-13 units a day against a burn of similar size). Roots supply 40-50% of everyone's energy, so the failed bare-hand digs (entry 224: no evidence supports an easier chance) hang over everything: the model's food economy leans on a food that real apes and early hominins probably needed tools to get. That is a realism question to settle before any tuning. Fruit is a shrinking share for those who die, who gain less of it and more of roots and leaves.
+
+**What next.** Entry 226: where the energy goes (resting burn, effort, the rest) for the same groups.
+
+**Trust.** Moderate (four worlds; survivors are counted for a full year and the dead for part of one, so per-day figures are not the same kind of average).
+
 ### 224. Evidence check on bare-hand root digging (`digBare` 0.15): no source found that supports raising it; what was found points the other way — Dec 2026
 
 **Version.** No run, a literature check only (10 Dec, two searches). Question: is a bare-hand dig chance of 0.15 a step too low, so that hungry people fail on root squares for no good reason (a third of hungry eat steps in entries 217b and 223)?
