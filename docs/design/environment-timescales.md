@@ -17,3 +17,8 @@
 | Fruit | `forest.js` fruit calendar | scaled by the year length already (`TY`) | | looks right |
 
 **Rule.** When a rate is a time over days to years, give it in days (or in years), source it, and convert with `TY`; no raw per-step number for anything that has a season.
+
+## Added 11 Dec 2026 (entry 230b): the first things the real-weather world exposed
+- **Fire and trees.** `fire.js` takes 0.02 of tree cover per burning step; one dry-season grass fire took tree cover to 0.001 across four worlds and killed 62 people. Real savanna trees mostly survive grass fires (top-kill and resprout; Laikipia, Kenya). **Open:** set from sources.
+- **Fire avoidance.** Fongoli chimpanzees stay clear of fire calmly (Pruetz and Herzog 2017). **Open:** why 62 burned in the model.
+- **Dry-month intake.** A 10-15% fall in fruit and leaf gain in the first dry month starves a quarter of the band, because the band is at break-even. **Open:** real fruit and leaf seasonality, real dry-season fallback foods.

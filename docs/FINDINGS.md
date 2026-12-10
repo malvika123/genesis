@@ -3378,6 +3378,20 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Trust.** High for the split (large counts, four worlds); the root share depends on one assumption.
 
+### 230b. Under real weather timing half the hunger deaths come in the first 30 days (68 of 134) and a dry-season fire then burns the valley's trees to nothing (0.21 to 0.001) and kills 62 people; the usual soaked valley has neither — Dec 2026
+
+**Version.** Counting only. `data/findings/230-real-weather/who17.js`: deaths by 30-day bin and cause, and the world's mean grass, fruit, roots, young leaves, trees and soil moisture every 15 days; seeds 1-4, 365 days; with `--weather-year --valley-rain-mm 1000` (`rwb_*`) and in the usual valley (`rwc_*`). Plus a 30-day look at seed 1 (`e30_*`, `l30_*`) of what was eaten.
+
+**Results (four worlds).** *Real weather:* hunger deaths by 30-day bin 68, 11, 25, 4, 13, 3, 3, 1, 6, 0, 0, 0; burned 0 until day 210, then 40, 11, 6, 4, 1 (62 in all); thirst 20; tree cover 0.207 until day 210, 0.148 at day 225, 0.001 from day 240 on; fruit 0.0001 from day 240; grass 0.99 until day 210, then about 0.5; young leaves 0.08 at day 15, 0.18 in the wet months, 0.04 in the dry. *Usual valley:* hunger deaths 4 to 11 in every 30-day bin (73 in all, 11 in the first 60 days), predator deaths 1 to 7 a bin, no burning, trees 0.22-0.24 all year. *First 30 days, seed 1:* hunger deaths 14 (real weather) against 1; energy gained a day by females 15.8 against 18.1 and by males 11.9 against 13.2, fruit and leaves both lower; the males who starved gained 0.5 a day.
+
+**Against the prediction (written before).** In the usual world, most hunger deaths in the first 60 days: **wrong** (11 of 73; they are spread evenly). So the early die-off is new to the changed weather, not the blank founders. Hunger deaths bunch in the dry months: **wrong** (they bunch in the first month, when the soil is dry but food looks normal); the fire is what hits in the dry season.
+
+**Interpretation.** (1) Everyone lives at break-even (entries 225-226): a fall of about 10-15% in what the band gains in the first dry month starves about a quarter of it; the usual soaked valley hides this. (2) A grass fire in the dry season spread through the whole valley, burned tree cover to almost nothing and killed 62 people. Real savanna fires burn grass every dry season but most trees survive: in Laikipia, Kenya, virtually all trees were top-killed and sprouted again rather than dying (Kenya Long-term Exclosure Experiment and related work), and savanna chimpanzees at Fongoli in Senegal, where fire burns about three-quarters of their range each dry season, meet fire calmly and keep clear of it (Pruetz and Herzog 2017). In the model each burning square cuts tree cover directly (`fire.js`), and people have to learn to keep out of fire. Both look too harsh against these sources; neither is changed yet.
+
+**What next.** (a) Look up real tree top-kill and resprouting under savanna fire and set the model's effect on trees from it; (b) find why so many people were burned: what fire sensing and avoidance the model gives and what real apes do; (c) why fruit and leaves are lower in the first dry month than the break-even band can bear: real seasonality of fruit, and what real apes eat when it is short; (d) only then repeat the survival test, in 24 worlds.
+
+**Trust.** High for the counts and the fire; moderate for the reading of the first month (one seed looked at in detail).
+
 ### 230. With the weather on the valley's real year (`--weather-year --valley-rain-mm 1000`) the band dies out in a year: 3 alive of about 240, hunger deaths 134 (baseline 73, alive 141) — Dec 2026
 
 **Version.** Entry 229's switches (the recorded Gona weather stretched to the valley's year, 1000 mm of rain a year, soil store 120 mm, potential evaporation 2000 mm a year, trees on the year's clock). `data/findings/230-real-weather/who13.js`, seeds 1-4, 365 days, standard settings; baseline of entries 205/218.
