@@ -3378,6 +3378,18 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Trust.** High for the split (large counts, four worlds); the root share depends on one assumption.
 
+### 224. Evidence check on bare-hand root digging (`digBare` 0.15): no source found that supports raising it; what was found points the other way — Dec 2026
+
+**Version.** No run, a literature check only (10 Dec, two searches). Question: is a bare-hand dig chance of 0.15 a step too low, so that hungry people fail on root squares for no good reason (a third of hungry eat steps in entries 217b and 223)?
+
+**Found.** Savanna chimpanzees at Ugalla dig underground storage organs with sticks and bark tools, and the authors note the soil can be hard to breach by hand even in the rainy season, with digging seen only in the rainy season (Hernandez-Aguilar et al. 2007, PNAS; McGrew 2008, PNAS). Chimpanzee-like hominins could plausibly eat such foods, but archaeological evidence for digging technology is equivocal. No bare-hand success rate was found for apes or hominins. Hadza and Mikea return rates found (for example about 656 net kcal an hour for Malagasy children digging ovy tubers) are for people with digging sticks and are not evidence for bare hands.
+
+**Interpretation.** Nothing supports raising `digBare`; the little there is suggests bare-hand digging of hard soil is hard, so the model's failed root steps may be about right or too kind. Raising it would be tuning to get survival, not realism, and I am not doing it. The failed root steps are then partly a real cost: roots are a food that needed tools (a stick), which comes later in the story. A hungry hominin without a stick should in the end prefer other food, and the brain learning that is the open part.
+
+**What next.** Survival first, but from measured supply: the energy ledger (what each person's energy came from, by food type, starvers against survivors, by sex) to see which food is missing for the females who starve.
+
+**Trust.** Moderate (a quick search, not a review; no direct numbers either way).
+
 ### 223. Place memory as traces (`--traces`, entry 168's switch) in four worlds for a year: empty eating fell from 30% to 21% of hungry eat steps, but survival did not improve: hunger deaths 77 against 73, predator deaths 37 against 42, alive 135 against 141 — Dec 2026
 
 **Version.** `--traces` (up to 6 remembered places; a good meal strengthens one, time weakens it, a visit that finds no real food cuts it to 30%; hungry, one comes to mind by chance). No code change; `data/findings/223-traces/`, seeds 1-4, 365 days, standard settings; compared with entries 205/218 (hunger 73, predator 42, alive 141).
