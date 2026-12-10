@@ -3378,6 +3378,20 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Trust.** High for the split (large counts, four worlds); the root share depends on one assumption.
 
+### 222. On empty eat steps the remembered food place is almost never this square (5%), nearly all have no memory at all (95%), and food is in sight around them in 99%: they stand next to food, not on it — Dec 2026
+
+**Version.** Counting only (worlds identical): for each hungry (energy under 50) eat step with nothing edible underfoot, was the remembered food place this square, did the underfoot senses (roots, meat, colour channel) show anything, was food seen in any direction, did the person have a remembered food place at all. `data/findings/222-air-senses/hun.js`, seeds 1-4, 365 days, standard settings.
+
+**Results (four worlds, 6,981 empty steps; the same count as entry 217b).** Remembered place is this square: 341 (4.9%). No remembered place at all: 6,635 (95.0%). Food seen in some direction around (above 0.05 on the food channel): 6,922 (99.2%). Underfoot senses show nothing: 466 (6.7%); the other 93% show some small signal (a sense reports any amount above zero, the eat step needs more than 0.05, so a trace of regrowing root or leaf is felt but cannot be eaten).
+
+**Against the prediction (written before).** At least half the empty steps with memory pointing here and senses showing nothing: **wrong** (0.2%). The stated failure line (memory not here in most steps) was met.
+
+**Interpretation.** The owner's picture (memory of a place that is now empty) is not what happens: memory is hardly involved. What happens is that hungry people choose "eat" while food is in sight somewhere near but not on their square, and a faint underfoot signal tells them something is here when it is below the eatable amount. That is a mismatch between what is felt (any amount) and what can be eaten (more than 0.05), plus no clear difference in what the brain learns between food here and food nearby. Neither is yet tested. The traces test (entry 223, queued, survival first) still runs, since a better place memory may help survival for other reasons.
+
+**What next.** Entry 224: how far is the nearest edible food on an empty step, and what does the person do the step after (walk to it, or eat again). And whether the faint-signal mismatch is the cause (size of the underfoot signal on the empty steps).
+
+**Trust.** High for the percentages (large counts, same steps as 217b); the reading is a hypothesis.
+
 ### 221. Empty eating does not fall with experience: of hungry eat steps, 7% are on empty squares in the first quarter of the year, then 38%, 35% and 46%; grown adults 33%, elders 31%, juveniles 1% — Dec 2026
 
 **Version.** Counting only (worlds identical; checked on the first days): hungry (energy under 50) eat steps by quarter of the year and by age group, as the share with nothing edible underfoot. `data/findings/221-learning-curve/hun.js`, seeds 1-4, 365 days, standard settings.
