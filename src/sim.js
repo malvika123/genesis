@@ -1154,7 +1154,10 @@ function sim() {
         const dugHere = SOC.digAct && DUG[i] > 0.02,
           pd = dugHere ? 1 : SOC.digAct ? SOC.digBare : a.hand === 2 ? SOC.digStick : a.hand === 3 ? SOC.digFlake * dexOf(a) : a.hand === 1 ? SOC.digStone : SOC.digBare;
         if (!dugHere) { a.e -= 0.15; ledgerWork(a, 0.15); }
-        if (rnd() < pd) {
+        // entry 227 (--dig-soil D, off = 0): bare hands dig wet soil and fail on dry, hard ground (savanna chimpanzees dig only in the rainy season; Hernandez-Aguilar et al. 2007): the chance is dig-bare on soaked ground and (1 - D) times that on bone-dry ground, by this square's own soil moisture (the map that grows the plants). Tools are not changed.
+        const soilF = SOC.digSoil > 0 && !dugHere && (SOC.digAct || !(a.hand >= 1 && a.hand <= 3)) ? 1 - SOC.digSoil * (1 - clamp(MOIST[i], 0, 1)) : 1;
+        if (globalThis.__HUN && soilF < 1) { globalThis.__HUN.soilN = (globalThis.__HUN.soilN || 0) + 1; globalThis.__HUN.soilSum = (globalThis.__HUN.soilSum || 0) + soilF; } // diagnostics only (entry 227): dig tries and their mean soil factor
+        if (rnd() < pd * soilF) {
           const b = Math.min(dugHere ? DUG[i] : ROOT[i], 0.3);
           if (dugHere) DUG[i] -= b;
           else ROOT[i] -= b;
