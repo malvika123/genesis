@@ -53,7 +53,7 @@ function updateForest() {
     for (let i = 0; i < n; i++) {
       if (!tcap[i]) continue;
       const target = tcap[i] * clamp(0.3 + MOIST[i] * 2.2, 0, 1);
-      tree[i] += (target - tree[i]) * (target > tree[i] ? 0.003 : 0.006);
+      tree[i] += (target - tree[i]) * (target > tree[i] ? 0.003 : 0.006) * (SOC.weatherYear ? 288 / TY : 1); // --weather-year (entry 229): these rates were set for a 288-step year; in a 35,040-step year the same numbers made forest regrow in a month and thin in a fortnight
       if (tree[i] < 0.02) tree[i] = 0;
     }
   // fruit ripens on trees in the warm, growing part of the year, and slowly rots away.
