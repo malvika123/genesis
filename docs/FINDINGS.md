@@ -3378,6 +3378,18 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Trust.** High for the split (large counts, four worlds); the root share depends on one assumption.
 
+### 226. Those who starve do not burn much more at rest (9.3 against 8.9 units a day) or work much more (2.4 against 2.3): the difference is an unexplained drain of 1.7 units a day against 0.5, in females and males alike — Dec 2026
+
+**Version.** Counting only (worlds identical): per day lived, for grown people by sex and fate, energy gained, resting burn, counted effort (walking, digging, climbing, swimming), and "the rest" found by subtraction (gain minus change in the store minus burn minus effort). `data/findings/226-energy-spending/who15.js`, seeds 1-4, 365 days.
+
+**Results (four worlds, store units per day).** Females who lived (24): gain 11.7, resting burn 8.9, effort 2.3, rest 0.5. Females who starved (43): gain 12.9, burn 9.3, effort 2.4, rest 1.7, store falling 0.43 a day. Males who lived (51): gain 11.3, burn 8.3, effort 2.2, rest 0.8. Males who starved (16): gain 11.7, burn 8.5, effort 1.8, rest 1.9, store falling 0.43.
+
+**Against the prediction (written before).** Resting burn about two thirds of the spending: **right** (9 of 13). Starved spend about 10% more, mainly in resting burn: **half wrong** (13.4 against 11.7, +15%, but the extra is in "the rest", not in resting burn: burn +5%). The stated failure line (effort the main difference) was not met; the surprise is the rest.
+
+**Interpretation.** Everyone is at break-even, and the ones who starve are those who are paying about 1.2 units a day more on something that is not resting burn or counted effort, equal in the two sexes, so it is not pregnancy or nursing alone. Candidate drains in the code that are not counted as effort: giving 12 units of energy to a hungry other (feeding children), climbing slopes (1.5 units per unit of height), cold, nursing, pregnancy. Which one is measured in entry 226b (queued).
+
+**Trust.** Moderate (four worlds; per-day figures of those who died cover part of a year only).
+
 ### 225. Adults who starve gain as much energy per day as those who live (females 12.9 against 11.7, males 11.7 against 11.3); roots are the largest source for everyone (about 40-50%), fruit second — Dec 2026
 
 **Version.** Counting only (worlds identical): energy gained from each food class (the energy store's units, only what was taken in), per day lived, for grown people by sex and fate. `data/findings/225-energy-sources/who14.js`, seeds 1-4, 365 days, standard settings.
