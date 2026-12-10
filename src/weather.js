@@ -158,6 +158,18 @@ function moveStorms() {
 const NIGHT = new Uint8Array(W);
 let PATCH = null;
 // entry 229 (--weather-year, off = 0): the recorded Gona weather is 288 steps to the globe's year; the valley's year is TY steps (35,040 at 365 days), so replaying it one step per step squeezed a year of seasons into three days. On: the record is stretched to the valley's own year.
+// entry 229: with --valley-rain-mm R the record's rain is scaled so a valley year gets R millimetres: one unit of soil moisture is SOC.soilCapMm millimetres of plant-available water in the root zone (an assumption, about 120 for a metre of loamy soil) and rain adds 1.2 times its value to the moisture (the existing rule), so a year needs R / (soilCapMm x 1.2) units of rain spread over TY steps in the record's own seasonal shape.
+let VFK = null;
+function vfRainK(rec) {
+  if (!(SOC.weatherYear && SOC.valleyRainMm > 0)) return 1;
+  if (!VFK || VFK.rec !== rec || VFK.mm !== SOC.valleyRainMm || VFK.cap !== SOC.soilCapMm || VFK.ty !== TY) {
+    let m = 0;
+    for (const v of rec.rain) m += v;
+    m /= rec.rain.length;
+    VFK = { rec, mm: SOC.valleyRainMm, cap: SOC.soilCapMm, ty: TY, k: m > 0 ? SOC.valleyRainMm / (SOC.soilCapMm * 1.2) / (m * TY) : 1 };
+  }
+  return VFK.k;
+}
 function vfIdx(len) {
   return SOC.weatherYear ? Math.floor((tick * 288) / TY) % len : tick % len;
 }
@@ -165,7 +177,7 @@ function updateWeather() {
   const n = W * H;
   for (let y = 0; y < H; y++) LIFT[y] = lift(y);
   for (let x = 0; x < W; x++) NIGHT[x] = isNightAt(x) ? 1 : 0;
-  const VRAIN = SOC.valley ? (() => { const rec = VALLEY_FORCE[SOC.valleySeed % VALLEY_FORCE.length]; return rec.rain[vfIdx(rec.rain.length)] * SOC.valleyRainScale; })() : 0;
+  const VRAIN = SOC.valley ? (() => { const rec = VALLEY_FORCE[SOC.valleySeed % VALLEY_FORCE.length]; return rec.rain[vfIdx(rec.rain.length)] * SOC.valleyRainScale * vfRainK(rec); })() : 0;
   // rising air is patchy along each belt, and the patches drift over the days (refreshed now and then)
   if (!PATCH || tick % 8 === 0) {
     if (!PATCH) PATCH = new Float32Array(n);
