@@ -209,7 +209,7 @@ function updateWeather() {
       // shade under trees keeps the soil from drying out as fast
       const e = Math.min(MOIST[i], 0.004 * MOIST[i] * warm * dry * (1 - 0.4 * (tree ? tree[i] : 0)));
       HUM[i] += e;
-      MOIST[i] -= e * 0.8;
+      if (!(SOC.valley && SOC.weatherYear)) MOIST[i] -= e * 0.8; // --weather-year: the soil's water has its own balance below (entry 229)
     }
     // condensation: air holding more than it can makes cloud; clouds slowly vanish in dry air
     if (HUM[i] > cap) {
@@ -239,7 +239,9 @@ function updateWeather() {
     }
     if (!water[i]) {
       // rain soaks in; water also slowly drains away deeper into the ground
-      const m = MOIST[i] + r * 1.2 - 0.0006;
+      // --weather-year (entry 229): the old loss (0.0006 plus the evaporation above, set for a 288-step year) took about 21 times the soil's whole store a year at 35,040 steps, so rain could never build up. Now a bucket in real units: potential evaporation SOC.petMm a year (central Afar about 2000 mm, Copernicus 2024) taken from the store in proportion to how full it is, less under trees (0.4, as before); the store is SOC.soilCapMm mm; drainage only above 0.8 full, 20% of the excess a day (an assumption).
+      const loss = SOC.valley && SOC.weatherYear ? (SOC.petMm / (SOC.soilCapMm * TY)) * MOIST[i] * (1 - 0.4 * (tree ? tree[i] : 0)) + (0.2 / DAY) * Math.max(0, MOIST[i] - 0.8) : 0.0006;
+      const m = MOIST[i] + r * 1.2 - loss;
       MOIST[i] = clamp(m, 0, 1);
       // rain that the soaked ground can't take pools into a puddle, which seeps away and evaporates
       if (!rock[i] && !pit[i]) {

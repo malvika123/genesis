@@ -249,6 +249,7 @@ function buildWorld(cfg) {
   SOC.company = cfg.company ?? 0; // entry 160: strength of the pull of a lonely person back to where it last saw its own kind (0 = none, the old rule; an assumption)
   SOC.follow = cfg.follow ?? 0; // entry 161: pull toward own kind seen a little way off, harder the farther (0 = none, the old rule; an assumption)
   SOC.valleyRainMm = cfg.valleyRainMm ?? 0; // entry 229 (0 = as the record): millimetres of rain in a valley year, with --weather-year
+  SOC.petMm = cfg.petMm ?? 2000; // entry 229: potential evaporation, mm a year (central Afar about 2000, Copernicus 2024; Gona itself not found)
   SOC.soilCapMm = cfg.soilCapMm ?? 120; // entry 229: millimetres of plant-available water that one unit of soil moisture stands for (an assumption)
   SOC.weatherYear = cfg.weatherYear ? 1 : 0; // entry 229 (off): stretch the recorded Gona weather to the valley's real year
   SOC.digSoil = cfg.digSoil ?? 0; // entry 227 (off = 0): bare-hand digging chance falls on dry ground, by the square's own soil moisture
