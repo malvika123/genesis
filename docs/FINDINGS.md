@@ -3378,6 +3378,20 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Trust.** High for the split (large counts, four worlds); the root share depends on one assumption.
 
+### 221. Empty eating does not fall with experience: of hungry eat steps, 7% are on empty squares in the first quarter of the year, then 38%, 35% and 46%; grown adults 33%, elders 31%, juveniles 1% — Dec 2026
+
+**Version.** Counting only (worlds identical; checked on the first days): hungry (energy under 50) eat steps by quarter of the year and by age group, as the share with nothing edible underfoot. `data/findings/221-learning-curve/hun.js`, seeds 1-4, 365 days, standard settings.
+
+**Results (four worlds).** Empty share by quarter: 6.9% (460 of 6,713), 37.9% (2,796 of 7,387), 35.0% (1,243 of 3,556), 46.0% (2,482 of 5,395). By age: juveniles 1.3% (21 of 1,560), adults 33.0% (5,287 of 16,029), elders 30.6% (1,673 of 5,462).
+
+**Against the prediction (written before).** Share falls from first quarter to last: **wrong** (it rises, 7% to 46%). Grown adults lower than juveniles: **wrong** (33% against 1%). The stated failure line (no fall) was met, and more than met.
+
+**Interpretation.** My explanation that empty eating is a sign of untrained brains is not supported: it grows as the year goes on and grown people do it most, which is the opposite of unlearning. Two readings fit: food near the band runs out later in the year, so the habit of eating where food used to be meets empty ground; or hungry juveniles are mostly fed by others and so rarely choose to eat alone. Neither is tested. The founders' childhood is therefore not shown to cure this and I am not building it on this reason; it stays on the list for other reasons.
+
+**What next.** Entry 222: for each empty eat step, was food eaten on that square within the previous days (a depleted patch), and the share of squares with anything edible by quarter. That separates "food ran out" from "brain habit".
+
+**Trust.** Moderate (four worlds, large counts, but the groups differ in who is hungry).
+
 ### 220. Charging a small energy cost for an eat step that finds nothing (`--empty-eat 2`) cut hungry eating on empty squares from 30% to 17%, but did not help: hunger deaths 78 against 73, predator deaths 48 against 42, alive 129 against 141 — Dec 2026
 
 **Version.** New test arm `--empty-eat 2` (`SOC.emptyEat`, off = 0, worlds identical when off; `docs/ASSUMPTIONS.md` to follow): an eat step that raises no energy, with room to eat, costs 2 extra steps of resting burn. The size is my own guess, not a measured figure. `data/findings/220-empty-eat/`, seeds 1-4, 365 days, standard settings; compared with entries 205/218.
