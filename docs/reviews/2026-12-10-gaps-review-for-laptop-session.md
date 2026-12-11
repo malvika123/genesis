@@ -25,7 +25,18 @@ Reading: the brains learn "try to mate" from a jackpot reward far more than "eat
 
 **Checks.** Validation gate (192): none of 8 worlds passes the adult-loss or band-area bands. Reality checks 2 of 7 pass (B24). Ledger rows UNTESTED: tree-nest heights, body model on/off matched, more-herds persistence. Cloud runs (item 30) await the owner's decision.
 
-## 3. Suggested order (each step: sources checked online first, one switch, prediction written before, paired seeds, both ends of any uncertain number, a ledger row)
+## 3a. Do this FIRST (the owner, 11 Dec 2026): the fixed-habit probe, to split "the world" from "the brains"
+
+The band cannot survive one year, and real weather killed more (laptop entries after 205, not yet on GitHub). Before any other fix, one diagnostic probe, labelled as such (like the chain probe and the brain-size probe; CLAUDE.md allows "diagnostic probes outside the world"; never a result, never the default):
+
+- **Same world**: real weather, food, water, predators, seeds and settings as the current default; nothing else changed.
+- **One arm**: the band's brains are bypassed by a fixed, simple habit: eat when hungry (the best food in reach, else move toward the nearest food seen), drink when thirsty, stay within reach of the group, sleep in a tree at night, flee a seen hunter. No learning. A switch (e.g. `--fixed-habit-probe`) that is off by default; the identical-worlds check must show the default unchanged.
+- **Other arm**: the normal learning brains. Same seeds (at least 8), 365 days.
+- **Prediction written before**, with the decision rule: if the fixed-habit band survives the year at a real-range rate (adult loss near wild chimpanzees') and the learning band does not, the world is livable and the fault is in the brains (rewards, the mate-versus-eat balance, step 1 below). If the fixed-habit band also dies, the world is too harsh or wrong somewhere: trace causes of death (`state().deaths`) and look at food, water, weather and predators before touching the brains.
+- Report deaths by cause, by sex and age class (as entry 205), and energy over the year, for both arms.
+- This probe never becomes the main scenario and is never used to tune numbers toward survival; it only says where to look.
+
+## 3. Suggested order (after 3a) (each step: sources checked online first, one switch, prediction written before, paired seeds, both ends of any uncertain number, a ledger row)
 
 1. **Mating reward against the real record.** Source how rewarding mating is to a chimpanzee against a meal; compare with the registered `mate bonus`; then arms: bonus paid only when ready; an empty try with a cost. (Next steps already named in entries 200 and 205.)
 2. **Why do adult non-breeding females starve?** Trace them: age, body size, rank, food taken, energy in the 30 days before death, an earlier baby. Then, only if sourced, a test of food sharing to hungry grown females (see the male-provisioning note in `docs/design`).
