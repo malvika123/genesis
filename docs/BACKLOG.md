@@ -499,3 +499,12 @@ The hold lowers predator deaths about 25% but about three quarters of seizures e
 ## Found by Opus's design read (23 Nov): a small bug, not fixed (fixing it changes every world)
 `src/sim.js` about 233 sets `a.bored = 0` before about 236 uses it, so the curiosity term `(1 + 2 * a.bored)` is always 1 (boredom never raises curiosity). Decide whether to fix it as a switch with its own prediction.
 
+## Added 11 Dec 2026 (the owner): a fuller genome, selected by the world (AFTER the band survives)
+
+The owner: "what they do, body and brain evolve like that, it happens itself". Real example to verify and cite before building: the Bajau sea nomads have spleens about 50% larger than nearby land people, from inherited variants (PDE10A among them; Ilardo et al. 2018, *Cell*) that spread because diving fed families better. Behaviour makes the pressure; genes follow by selection.
+
+- Inherited genes with real costs and trade-offs (each sourced or registered with a range): breath-holding/diving, leg length and walking cost (longer legs with *Homo erectus* about 1.9 Ma), body size, hair and sweating (hair loss about 1.2 Ma), gut size, heat and cold tolerance; brain size already exists (`bs`).
+- Mutation at a registered rate, tested at both ends; nothing chosen by the hominin, nothing steered toward an outcome.
+- A lifetime can change its own body (muscle from use) but never its children's genes (CLAUDE.md rule).
+- Measure: does a gene spread in bands that live by water and not in inland bands? Needs many generations, several bands and a faster engine (F13, F14). Not before the one-year survival baseline (gaps review section 3a).
+- Evolving upright walking itself would need a separate, much earlier scenario (6-7 Ma) and a skeleton model: left for much later, if ever.
