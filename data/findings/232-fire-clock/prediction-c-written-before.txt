@@ -1,0 +1,4 @@
+Written 12 Dec before the third fire run (entry 232c). Second run: trees kept cover (0.15-0.2) and the fire crossed the grass (grass 0.46-0.58), but 35 hominins burned in two worlds, every one with 30 or more steps in fire, 14 of them asleep. Cause found: with trees as part of the fuel (weight 0.2), a square with trees never drops below the extinction threshold, so a weak fire smoulders for days. Change under --fire-clock: a square's fire lives on grass and litter only (0.7 grass + 0.08 sticks); when the grass is gone the fire there goes out.
+Seeds 1 and 2, real weather, 260 days, --fire-clock.
+Expect: hominins burned 8 or fewer across the two worlds, trees above 0.15 after the fire, grass still falling under 0.7.
+Wrong if: burned stays above 15 (the front itself catches people: the avoidance or the speed is the problem).

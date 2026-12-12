@@ -115,7 +115,7 @@ function updateFire() {
   for (const i of cur) {
     let f = FIRE[i];
     if (!f) continue;
-    const fuel = fuelOf(i),
+    const fuel = SOC.fireClock ? 0.7 * food[i] + 0.08 * stick[i] : fuelOf(i), // --fire-clock: a surface fire lives on grass and litter; with the grass gone a tree square does not smoulder on
       grassWood = 0.7 * food[i] + (SOC.fireClock ? 0.2 : 1.2) * tree[i], // --fire-clock: a savanna surface fire is carried by grass; trees add little fuel (crown fires are rare)
       d = dryness(i),
       // the fire a square's fuel can carry: grass and trees by how dry they are, sticks almost always

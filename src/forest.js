@@ -129,7 +129,7 @@ function updateDiet() {
   for (let i = 0; i < n; i++) {
     if (YL && SOC.youngLeaves && tree[i] > 0.05) {
       const target = tree[i] * (0.15 + 0.85 * clamp(MOIST[i], 0, 1));
-      YL[i] += (target - YL[i]) * (SOC.envClock ? (target > YL[i] ? 1 / (30 * DAY) : 1 / (15 * DAY)) : target > YL[i] ? SOC.ylRate : 0.05); // --env-clock (entry 233): young leaves follow the rains over weeks (30 days to regrow, 15 to drop: my assumption, no figure found)
+      YL[i] += (target - YL[i]) * (SOC.clkLeaf ? (target > YL[i] ? 1 / (30 * DAY) : 1 / (15 * DAY)) : target > YL[i] ? SOC.ylRate : 0.05); // --env-clock (entry 233): young leaves follow the rains over weeks (30 days to regrow, 15 to drop: my assumption, no figure found)
     }
     if (TERM && SOC.termites && TERMCAP[i] > 0 && TERM[i] < TERMCAP[i]) TERM[i] = Math.min(TERMCAP[i], TERM[i] + SOC.termRate * TERMCAP[i]);
   }

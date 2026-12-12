@@ -106,7 +106,7 @@ function updateItems() {
     // roots grow back slowly in the growing season
     if (tick % 4 === 0) {
       const rc = rootCap(i);
-      ROOT[i] = Math.min(rc, ROOT[i] + 0.0016 * rc * Math.max(0, growthAt(i)) * (SOC.envClock ? 288 / TY : 1)); // --env-clock (entry 233): set for a 288-step year; stretched to the valley year, regrowth after eating takes about two years (Cape geophytes: edible biomass fell only after three years of full harvest, Botha et al. 2022; Noongar tuber weight below pre-harvest after two years, Lullfitz et al. 2020)
+      ROOT[i] = Math.min(rc, ROOT[i] + 0.0016 * rc * Math.max(0, growthAt(i)) * (SOC.clkRoot ? 288 / TY : 1)); // --env-clock (entry 233): set for a 288-step year; stretched to the valley year, regrowth after eating takes about two years (Cape geophytes: edible biomass fell only after three years of full harvest, Botha et al. 2022; Noongar tuber weight below pre-harvest after two years, Lullfitz et al. 2020)
     }
     const c = nutCap(i);
     if (!c) {
