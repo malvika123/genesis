@@ -698,7 +698,8 @@ function sim() {
       for (let k = 0; k < 9; k++) a.cz[k] = a.cz[k] * 0.995 + Math.abs(a.rk[k]) * Math.abs(d);
     }
     a.V = V;
-    let act = SOC.fixedHabit && a.sp === 0 ? fixedHabit(a) : sample(a.z); // --fixed-habit-probe (entry 234): diagnostic only, brains bypassed
+    let act = SOC.fixedHabit && a.sp === 0 ? fixedHabit(a) : sample(a.z);
+    if (globalThis.__FH && a.sp === 0 && a.w < 40) { const F = globalThis.__FH; F['act' + act] = (F['act' + act] || 0) + 1; if (a.asleep) F.wasAsleep = (F.wasAsleep || 0) + 1; } // --fixed-habit-probe (entry 234): diagnostic only, brains bypassed
     const chosen = act;
     // exhausted, the body falls asleep — but not while standing in a lake or the sea: it must get out first
     if (a.sl >= 1 && !wade) act = A_SLEEP;
@@ -2026,7 +2027,7 @@ const marrowAt = (x, y) => BODIES.find((b) => b.x === x && b.y === y && b.marrow
 function walkCost(a) {
   const ck = SOC.carry ? carriedBy(a) : null, // a carried infant's weight is carried too (about in proportion: PMC10426031)
     kg = bodyKg(a) + (ck ? bodyKg(ck) : 0),
-    kcal = (SOC.walkJ * kg * 3000) / 4184,
+    kcal = (SOC.walkJ * kg * (SOC.walkSq && SOC.valley ? 250 : 3000)) / 4184, // --walk-square (entry 236, off): a valley square is 250 m, not the globe's 3 km; off, walking one valley square was charged as 3 km (12 times too much)
     day = SOC.pal * 70 * bodyKg(a) ** 0.75;
   return a.S.dE * BURN(a) * (kcal / day);
 }
@@ -2121,7 +2122,7 @@ function fixedHabit(a) {
   if (a.sl > 0.6 || (a.sl > 0.45 && isNightAt(a.x))) return A_SLEEP;
   // thirsty
   if (a.w < 40) {
-    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if (inb(cx + dx, cy + dy) && drinkable(idx(cx + dx, cy + dy))) return A_DRINK;
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if (inb(cx + dx, cy + dy) && drinkable(idx(cx + dx, cy + dy))) { if (globalThis.__FH) globalThis.__FH.drinkAdj++; return A_DRINK; }
     let bd = 1e9, bx = -1, by = -1;
     for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
       const X = cx + dx, Y = cy + dy;
@@ -2129,6 +2130,7 @@ function fixedHabit(a) {
       const d = dx * dx + dy * dy;
       if (d < bd) { bd = d; bx = X; by = Y; }
     }
+    if (globalThis.__FH) globalThis.__FH[bx >= 0 ? 'toWater' : 'noWaterSeen']++;
     if (bx >= 0) return toward(bx, by, false);
   }
   // hungry

@@ -1,0 +1,12 @@
+Entries 235-236 prediction, written 13 Dec 2026 before any full run. Seeds 1-4, 365 days, standard bundle.
+Switches (all off by default): --walk-square (walking cost per valley square uses 250 m, not 3 km: a unit bug, 12x too costly), --give-fair (a mother's gift is worth 12 x MEAL(child)/MEAL(mother) to the child), --leaf-cal (tree young leaves flush on the record's rain calendar 30 days ahead), --soil-cap-mm 330, --spinup-days 365 (a year of weather and plant growth before the band arrives).
+Arms:
+ A0  old world, as is                         (reference)
+ A1  old world + walk-square
+ B1  corrected world (weather-year, fire-clock, env-clock) + give-fair, leaf-cal, soil 330, spin-up 365, NO walk-square
+ B2  B1 + walk-square
+Guesses:
+ - A1 vs A0: hunger deaths fall by a third or more (73 -> under 50 summed over 4 worlds); alive rises by 15+. Effort was ~2.3 of ~12 units a day; most of it is walking.
+ - B1: still a collapse, but slower than entry 233's full set (0 alive): 10-60 alive of ~240.
+ - B2: better than B1 by 20+ alive; I give ~30% odds that B2 reaches A0's survival.
+ - If A1 does not beat A0 by more than the four-world noise (~8 alive), walking cost was not a main cause and I say so.

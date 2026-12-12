@@ -254,6 +254,7 @@ function buildWorld(cfg) {
   SOC.soilCapMm = cfg.soilCapMm ?? 120; // entry 229: millimetres of plant-available water that one unit of soil moisture stands for (an assumption)
   SOC.clkRoot = cfg.envClock || cfg.clkRoot ? 1 : 0; SOC.clkGrass = cfg.envClock || cfg.clkGrass ? 1 : 0; SOC.clkLeaf = cfg.envClock || cfg.clkLeaf ? 1 : 0; // entry 233: --env-clock sets all three; the parts can be tested alone
   SOC.envClock = cfg.envClock ? 1 : 0; // entry 233 (off): slow environment rates on the valley year: roots about two years, grass about 12 weeks, young leaves weeks
+  SOC.walkSq = cfg.walkSquare ? 1 : 0; // entry 236 (off): walking cost per valley square uses 250 m
   SOC.giveFair = cfg.giveFair ? 1 : 0; // entry 235 (off): a gift of food is worth more to a smaller body
   SOC.leafCal = cfg.leafCal ? 1 : 0; // entry 235 (off): tree leaves flush on the season's calendar, about a month before the rains
   SOC.weanCare = cfg.weanCare ? 1 : 0; // entry 233 (off): mothers feed their young only until weaning

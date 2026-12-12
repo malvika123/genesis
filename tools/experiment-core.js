@@ -243,6 +243,7 @@
     { key: 'fixedHabit', kind: 'on', def: false, flag: 'fixed-habit-probe', label: 'DIAGNOSTIC PROBE (never a result): brains bypassed by a fixed simple habit (eat when hungry, drink, flee, sleep, stay with the band; no learning, no mating)', cfg: true },
     { key: 'spinupDays', kind: 'num', def: 0, flag: 'spinup-days', min: 0, max: 5000, label: 'Days of weather, soil and plant growth before the band arrives (0 = none; 365 + k starts the band k days into the year)', cfg: true },
     { key: 'leafCal', kind: 'on', def: false, flag: 'leaf-cal', label: 'Tree leaves flush on the season calendar, about a month before the rains (needs --weather-year)', cfg: true },
+    { key: 'walkSquare', kind: 'on', def: false, flag: 'walk-square', label: 'Walking cost per valley square uses its real 250 m, not the globe square of 3 km', cfg: true },
     { key: 'giveFair', kind: 'on', def: false, flag: 'give-fair', label: 'Food a mother gives is worth more to a smaller child (12 x the size ratio), not 12 either way', cfg: true },
     { key: 'fireClock', kind: 'on', def: false, flag: 'fire-clock', label: 'Fire: a grass square burns out in about two 15-minute steps (a front passing at 0.12-0.14 m/s), not about thirty', cfg: true },
     { key: 'weatherYear', kind: 'on', def: false, flag: 'weather-year', label: 'Valley weather: stretch the recorded Gona weather (a 288-step year) to the valley\'s own year, so rain seasons last months, not hours', cfg: true },
