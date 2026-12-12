@@ -2,7 +2,7 @@
 cd ~/genesis-dev/data/findings/235-season-fixes
 arm=$1; seed=$2; out=${arm}_${seed}.out
 export GEN=$HOME/genesis-dev
-BODY="GF=1 TD=5 CPH=1 NW=1 PR=0.25"
+BODY="GF=1 TD=5 CPH=1 NW=1 PR=0.25 SS=1"
 case $arm in
  A1) export WS=1;;
  A2) export WS=1 VS=12;;

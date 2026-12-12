@@ -243,6 +243,7 @@
     { key: 'fixedHabit', kind: 'on', def: false, flag: 'fixed-habit-probe', label: 'DIAGNOSTIC PROBE (never a result): brains bypassed by a fixed simple habit (eat when hungry, drink, flee, sleep, stay with the band; no learning, no mating)', cfg: true },
     { key: 'spinupDays', kind: 'num', def: 0, flag: 'spinup-days', min: 0, max: 5000, label: 'Days of weather, soil and plant growth before the band arrives (0 = none; 365 + k starts the band k days into the year)', cfg: true },
     { key: 'leafCal', kind: 'on', def: false, flag: 'leaf-cal', label: 'Tree leaves flush on the season calendar, about a month before the rains (needs --weather-year)', cfg: true },
+    { key: 'soundSquare', kind: 'on', def: false, flag: 'sound-square', label: 'Sound in the valley travels over real 250 m squares, not 3 km ones', cfg: true },
     { key: 'thirstDays', kind: 'num', def: 0, min: 0, max: 60, flag: 'thirst-days', label: 'Days a full hominin lasts without drinking, before heat (0 = old rule, 25 days)', cfg: true },
     { key: 'climbPhysics', kind: 'on', def: false, flag: 'climb-physics', label: 'Climbing to a nest costs what lifting the body 12 m costs', cfg: true },
     { key: 'needWakes', kind: 'on', def: false, flag: 'need-wakes', label: 'A hominin below 20 energy or 20 water does not sleep on', cfg: true },

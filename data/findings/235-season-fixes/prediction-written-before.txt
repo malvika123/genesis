@@ -15,3 +15,7 @@ Guesses:
 --valley-speed 12 (all kinds at globe km per step, capped 1 square = 250 m per 15 min), --thirst-days 5, --climb-physics (12 m nest), --need-wakes, --preg-real 0.25.
 Extra arms: A2 = A1 + valley-speed 12 (entry 138 redone with walking cost fixed); A3 = A2 + give-fair, thirst-days 5, climb-physics, need-wakes, preg-real 0.25; B3 = B2 + valley-speed 12, thirst-days 5, climb-physics, need-wakes, preg-real 0.25.
 Guesses: A2 at least as good as A1 (entry 138's loss with speed came mostly from paying 12x per km) - 55% confident; more predator deaths in A2 than A1 (more meetings, entry 138) - 75%. A3 within noise of A2 (the body fixes push both ways: pregnancy and thirst harder, climbing and waking easier). B3 better than B2 by 10+ alive - 50%.
+
+--- Added 13 Dec 2026, before any full run: entry 238 --sound-square (sound distances on 250 m valley squares) joins the body fixes in A3 and B3 ---
+Physics without wind or leaves: a calling voice is heard to about 1.3 km (5 valley squares; old rule: only the same square), a baby's cry 1.6 km (6-7 squares), a roar 6.9 km (28 squares; old rule about 2).
+Guess: hearing farther helps more than it hurts: fewer predator deaths in A3 than A2 (alarm calls reach the band; hunters' roars heard earlier) - 55%. Not separable from the other body fixes in this run; a split follows if A3 differs from A2 by more than the noise.

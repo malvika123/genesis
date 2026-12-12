@@ -28,7 +28,7 @@ let CALLS = [], // the calls made this step: { x, y, k, a }
 // It is heard if it is still louder than the background (quiet wild country ~25 dB; rain much louder),
 // helped by the hearer's own ears. Sound travels at about 343 m/s (331 + 0.6 × °C), so even 10 km takes
 // under half a minute — far less than one 15-minute step: it is heard in the same step.
-// Simplified: a square is 3 km across, so two creatures in the same square are taken to be ~0.5 km
+// Simplified: a square is 3 km across (valley: 250 m with --sound-square), so two creatures in the same square are taken to be ~0.5 km
 // apart; footsteps and rustling are far too quiet to cross that.
 const SND = {
   // people: a baby's cry, a scream, and speech at a calling voice
@@ -58,11 +58,15 @@ function absorb(f, rh) {
   return dry + (moist - dry) * w;
 }
 const HEARBETTER = [0, 4, 5, 0]; // how much fainter a sound each role's ears can pick out than people's
+// km across one square: the globe's 3 km; the valley's 250 m with --sound-square (entry 238, off: the valley used 3 km, so a call one square (250 m)
+// away was worked out as 3 km away and voices were heard only from the same or the next square, not the 1-2 km the physics gives)
+const sqKm = () => (SOC.soundSq && SOC.valley ? 0.25 : 3);
 // how loud (dB) a call made at (x, y) is when it reaches a listener at (lx, ly)
 function received(c, lx, ly) {
-  const dx = dxw(lx - c.x) * 3,
-    dy = (ly - c.y) * 3, // km
-    d = Math.max(0.5, Math.hypot(dx, dy)),
+  const K = sqKm(),
+    dx = dxw(lx - c.x) * K,
+    dy = (ly - c.y) * K, // km
+    d = Math.max(K / 6, Math.hypot(dx, dy)), // same square: about a sixth of a square apart (0.5 km on the globe)
     i = idx(c.x, c.y),
     j = idx(lx, ly),
     T = cellTemp(i, isNightAt(c.x)),
@@ -110,7 +114,8 @@ function hear(a, x) {
     floor = ambient(j) - (HEARBETTER[a.sp] || 0);
   for (const c of HEARD) {
     if (c.a === a) continue;
-    if (Math.abs(dxw(c.x - a.x)) > 5 || Math.abs(c.y - a.y) > 5) continue; // nothing carries 15 km
+    const R = SOC.soundSq && SOC.valley ? 48 : 5; // nothing carries farther than about 12-15 km (globe: 5 squares; valley with --sound-square: 48 squares)
+    if (Math.abs(dxw(c.x - a.x)) > R || Math.abs(c.y - a.y) > R) continue;
     const dx = dxw(c.x - a.x),
       dy = c.y - a.y,
       d = Math.hypot(dx, dy),
