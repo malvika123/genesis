@@ -40,7 +40,7 @@ function initFire() {
 }
 
 // how much there is to burn in a square
-const fuelOf = (i) => (water[i] || rock[i] ? 0 : 0.7 * food[i] + 1.2 * tree[i] + 0.08 * stick[i]);
+const fuelOf = (i) => (water[i] || rock[i] ? 0 : 0.7 * food[i] + (SOC.fireClock ? 0.2 : 1.2) * tree[i] + 0.08 * stick[i]);
 // how dry its grass and wood are, 0 (soaked) … 1 (tinder-dry)
 function dryness(i) {
   if (water[i] || RAIN[i] > 0.002) return 0;
@@ -116,7 +116,7 @@ function updateFire() {
     let f = FIRE[i];
     if (!f) continue;
     const fuel = fuelOf(i),
-      grassWood = 0.7 * food[i] + 1.2 * tree[i],
+      grassWood = 0.7 * food[i] + (SOC.fireClock ? 0.2 : 1.2) * tree[i], // --fire-clock: a savanna surface fire is carried by grass; trees add little fuel (crown fires are rare)
       d = dryness(i),
       // the fire a square's fuel can carry: grass and trees by how dry they are, sticks almost always
       can = Math.min(1, grassWood * d + 0.08 * stick[i] * stickDry(i));
@@ -125,7 +125,7 @@ function updateFire() {
     else if (RAIN[i] > 0.002) f -= 0.15;
     // it burns what is there: grass fast, trees slowly, sticks one by one
     food[i] = Math.max(0, food[i] - (SOC.fireClock ? 0.5 : 0.08) * f); // --fire-clock: grass in a 250 m square burns out in about two 15-minute steps (spread 0.12-0.14 m/s: Lamto savanna, Ivory Coast)
-    tree[i] = Math.max(0, tree[i] - 0.02 * f);
+    tree[i] = Math.max(0, tree[i] - (SOC.fireClock ? 0.005 : 0.02) * f); // --fire-clock: most savanna trees survive a grass fire: top-killed, then resprout (Laikipia, Kenya); the cover lost here is the smaller trees
     if (stick[i] && rnd() < 0.12 * f) stick[i]--;
     // fruit burns; nuts on the ground roast in it
     fruit[i] = 0;
@@ -150,7 +150,7 @@ function updateFire() {
       if (Y < 0 || Y >= H) continue;
       const j = idx(x + dx, Y);
       if (FIRE[j] || water[j] || rock[j]) continue;
-      const fj = Math.min(1, 0.7 * food[j] + 1.2 * tree[j]),
+      const fj = Math.min(1, 0.7 * food[j] + (SOC.fireClock ? 0.2 : 1.2) * tree[j]),
         L = Math.hypot(dx, dy),
         along = (u * dx + v * dy) / (ws * L), // +1 straight downwind
         windF = 1 + 2 * Math.max(-0.4, along) * Math.min(1, ws / 0.25),
