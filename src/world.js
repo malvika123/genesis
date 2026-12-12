@@ -251,6 +251,8 @@ function buildWorld(cfg) {
   SOC.valleyRainMm = cfg.valleyRainMm ?? 0; // entry 229 (0 = as the record): millimetres of rain in a valley year, with --weather-year
   SOC.petMm = cfg.petMm ?? 2000; // entry 229: potential evaporation, mm a year (central Afar about 2000, Copernicus 2024; Gona itself not found)
   SOC.soilCapMm = cfg.soilCapMm ?? 120; // entry 229: millimetres of plant-available water that one unit of soil moisture stands for (an assumption)
+  SOC.envClock = cfg.envClock ? 1 : 0; // entry 233 (off): slow environment rates on the valley year: roots about two years, grass about 12 weeks, young leaves weeks
+  SOC.weanCare = cfg.weanCare ? 1 : 0; // entry 233 (off): mothers feed their young only until weaning
   SOC.fireClock = cfg.fireClock ? 1 : 0; // entry 232 (off): fire burns each square for about two steps, not thirty
   SOC.weatherYear = cfg.weatherYear ? 1 : 0; // entry 229 (off): stretch the recorded Gona weather to the valley's real year
   SOC.digSoil = cfg.digSoil ?? 0; // entry 227 (off = 0): bare-hand digging chance falls on dry ground, by the square's own soil moisture

@@ -19,6 +19,7 @@ const kinYoung = (a, o) =>
 const careFor = (a, o) => {
   if (o === a || o.dead || o.gone || o.sp !== a.sp) return 0;
   if (o.age >= o.S.mat) return SOC.feedAdult && a.sp === 0 && a.age >= a.S.mat && o.sex && o.e < 35 ? SOC.feedAdult : 0; // controlled arm (entry 207, off by default): a grown person feeds a starving grown female
+  if (SOC.apeCare && ERA === 'hominin' && a.sp === 0 && SOC.weanCare && o.age >= o.S.mat * o.S.wn) return 0; // --wean-care (entry 233): chimpanzees are nutritionally independent once weaned (3-5 years; Mahale mothers share food only when the infant asks)
   if (SOC.apeCare && ERA === 'hominin' && a.sp === 0) return o.mom === a ? (SOC.pcare ? a.g.pc ?? 1 : 1) : 0;
   if (kinYoung(a, o)) return a.sp === 0 && SOC.pcare ? a.g.pc ?? 1 : 1; // its own young and grandchildren: as much as its inborn parental care (creatures.js: pc)
   if (!SOC.care) return 0; // switched off for experiments: only its own young and grandchildren, as before
