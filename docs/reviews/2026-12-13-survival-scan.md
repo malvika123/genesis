@@ -32,7 +32,7 @@ The owner asked for a scan of the code for bugs and gaps that could stop the hom
 - 7: `--need-wakes`: below 20 energy or 20 water a hominin does not sleep on (an assumption).
 - 8: `--climb-physics`: climbing to a nest 12 m up costs what lifting the body costs at 25% efficiency (nest height an assumption).
 - 9 (tree falls) and 10 (days to starve): not changed. No evidence found for fall rates, and chimpanzees are lean with a small fat margin (Pontzer et al.), so 10-14 days may be close; kept as open questions.
-- 11 (hearing on 3 km squares): not changed yet.
+- 11: `--sound-square` (entry 238): sound distances in the valley use 250 m squares. Before, a call one square away was worked out as 3 km away, so voices were heard only inside the same square; now a calling voice carries about 1.3 km (5 squares), a roar about 7 km. `--honest-who` (watching only within the same square) is fine in the valley: a 250 m square is within sight.
 
 ## Tests queued (prediction in `data/findings/235-season-fixes/prediction-written-before.txt`)
 
