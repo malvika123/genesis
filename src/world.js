@@ -35,6 +35,7 @@ function reset(cfg = {}) {
     return;
   }
   buildWorld(cfg);
+  if (cfg.spinupDays > 0) envSpinup(cfg.spinupDays); // entry 235 (off): the landscape's past before the band arrives
 }
 function buildWorld(cfg) {
   SEED2 = (SEED ^ 0x9e3779b9) | 0; // the separate stream for later traits (state.js)
@@ -253,6 +254,8 @@ function buildWorld(cfg) {
   SOC.soilCapMm = cfg.soilCapMm ?? 120; // entry 229: millimetres of plant-available water that one unit of soil moisture stands for (an assumption)
   SOC.clkRoot = cfg.envClock || cfg.clkRoot ? 1 : 0; SOC.clkGrass = cfg.envClock || cfg.clkGrass ? 1 : 0; SOC.clkLeaf = cfg.envClock || cfg.clkLeaf ? 1 : 0; // entry 233: --env-clock sets all three; the parts can be tested alone
   SOC.envClock = cfg.envClock ? 1 : 0; // entry 233 (off): slow environment rates on the valley year: roots about two years, grass about 12 weeks, young leaves weeks
+  SOC.giveFair = cfg.giveFair ? 1 : 0; // entry 235 (off): a gift of food is worth more to a smaller body
+  SOC.leafCal = cfg.leafCal ? 1 : 0; // entry 235 (off): tree leaves flush on the season's calendar, about a month before the rains
   SOC.weanCare = cfg.weanCare ? 1 : 0; // entry 233 (off): mothers feed their young only until weaning
   SOC.fixedHabit = cfg.fixedHabit ? 1 : 0; // entry 234 (off): DIAGNOSTIC PROBE, a fixed simple habit replaces the brain
   SOC.fireClock = cfg.fireClock ? 1 : 0; // entry 232 (off): fire burns each square for about two steps, not thirty

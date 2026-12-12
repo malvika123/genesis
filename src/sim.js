@@ -1,6 +1,36 @@
 // Genesis — One step of the world: bodies, feelings, rewards, learning, choices, movement, eating, mating, hunting and death.
 // Copyright (c) 2026 Malvika Sen. MIT License.
 
+// grass growth on every square (moved out of sim() unchanged, so the spin-up below can use it)
+function growGrass() {
+  for (let i = 0; i < W * H; i++) {
+    if (rock[i]) continue;
+    // plants need warmth and water
+    const tf = (water[i] ? 0.5 : TF[ter[i]] * (1 - 0.35 * tree[i])) * growthAt(i) * wetness(i);
+    // grass spreads from what is left above ground, and grazed grass also grows back from its roots,
+    // which is why grasslands survive big herds; bare ground only greens again slowly, from seed
+    if (food[i] < 1)
+      food[i] += (0.006 * food[i] * (1 - food[i]) + 0.0004 + 0.003 * Math.max(0, 0.6 - food[i])) * tf * Math.sqrt(soil[i]) * (SOC.clkGrass ? 1 / 17 : 1); // --env-clock (entry 233): grass regrows over about 12 weeks after fire, not about two days (UF/IFAS wiregrass: regrowth levels off about 12 weeks after fire; Serengeti: recovery follows rainfall)
+    if (soil[i] !== 1) soil[i] += (1 - soil[i]) * 0.0002; // settles back slowly, over months
+  }
+}
+// --spinup-days N (entry 235, off = 0): the world runs N days of weather, soil, trees, leaves, roots, grass and fire before
+// the band arrives, so the plants and soil the band meets match the season instead of the starting guesses (a real band
+// arrives in a landscape with a past). No animal or hominin moves, ages or eats during it. N = 365 + k starts the band k days
+// into the record's year.
+function envSpinup(days) {
+  G = new Array(W * H);
+  for (let t = 0; t < days * DAY; t++) {
+    tick++;
+    updateClimate();
+    updateWeather();
+    updateForest();
+    updateItems();
+    updateFire();
+    growGrass();
+  }
+}
+
 // ---------- world step ----------
 function sim() {
   tick++;
@@ -17,16 +47,7 @@ function sim() {
   if (SOC.realDens && tick % DAY === 0) realDensities(); // hunters at real densities near people (creatures.js)
   if (SOC.rescue && !SOC.realDens && tick % DAY === 0) rescue(); // newcomers when a hunter kind is rare (creatures.js)
   if (SOC.disease) disease(); // outbreaks of illness among hominins (creatures.js)
-  for (let i = 0; i < W * H; i++) {
-    if (rock[i]) continue;
-    // plants need warmth and water
-    const tf = (water[i] ? 0.5 : TF[ter[i]] * (1 - 0.35 * tree[i])) * growthAt(i) * wetness(i);
-    // grass spreads from what is left above ground, and grazed grass also grows back from its roots,
-    // which is why grasslands survive big herds; bare ground only greens again slowly, from seed
-    if (food[i] < 1)
-      food[i] += (0.006 * food[i] * (1 - food[i]) + 0.0004 + 0.003 * Math.max(0, 0.6 - food[i])) * tf * Math.sqrt(soil[i]) * (SOC.clkGrass ? 1 / 17 : 1); // --env-clock (entry 233): grass regrows over about 12 weeks after fire, not about two days (UF/IFAS wiregrass: regrowth levels off about 12 weeks after fire; Serengeti: recovery follows rainfall)
-    if (soil[i] !== 1) soil[i] += (1 - soil[i]) * 0.0002; // settles back slowly, over months
-  }
+  growGrass();
   if (typeof preyTick === 'function') preyTick(); // (guarded: a cached old page may not load preymap.js) the prey map: regrowth, and herds shown near hominins and hunters (preymap.js; off unless --prey-map)
   G = new Array(W * H);
   const pop = [0, 0, 0, 0],
@@ -1323,7 +1344,7 @@ function sim() {
         const need = 1 - t.e / 100;
         a.e -= 12;
         if (globalThis.__LED && a.sp === 0) { const O = a._ot || (a._ot = {}); O['give12'] = (O['give12'] || 0) + 12; } // diagnostics only (entry 226b)
-        t.e = Math.min(100, t.e + 12);
+        t.e = Math.min(100, t.e + (SOC.giveFair ? (12 * MEAL(t)) / MEAL(a) : 12)); // --give-fair (entry 235): the food a mother hands over is worth 12 to her body; to a smaller body the same food is worth more (units are per body size), so the child gets 12 x MEAL(child)/MEAL(mother). Off: 12 either way, which threw most of the food away
         a.bonus[7] += 0.6 * need * Math.max(0.3, tc);
         a.ev[7] = (tc >= 1 ? 'it fed its hungry child on day ' : 'it fed a hungry child of the band on day ') + dn;
         a.shared++;
@@ -2094,6 +2115,7 @@ function fixedHabit(a) {
     const l = G[idx(X, Y)];
     if (l) for (const o of l) if (o.sp === 2 && !o.dead) { px += X; py += Y; pn++; }
   }
+  if (globalThis.__FH && a.w < 40) globalThis.__FH[pn ? 'thirstyFlee' : a.sl > 0.6 || (a.sl > 0.45 && isNightAt(a.x)) ? 'thirstySleep' : 'thirstyOther']++; // diagnostics only
   if (pn) return toward(px / pn, py / pn, true);
   // tired: sleep (the usual rules still stop sleeping in water)
   if (a.sl > 0.6 || (a.sl > 0.45 && isNightAt(a.x))) return A_SLEEP;

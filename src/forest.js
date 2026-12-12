@@ -45,7 +45,31 @@ function initForest() {
   }
 }
 
+// --leaf-cal (entry 235, off): savanna trees put out new leaves on the season's calendar, in the late dry season about a month
+// before the rains (Archibald & Scholes 2007, Kruger: tree green-up is best predicted by day length, 86% of events within a month;
+// pre-rain green-up: Ryan et al. 2017), drawing on deep water, not on the topsoil. The cue is the record's own rain, averaged over
+// its years, smoothed over 60 days, scaled to its peak and read 30 days ahead (the 30 and 60 days are my assumptions). Valley with
+// --weather-year only.
+let LEAFCUE = 0, LCC = null;
+function leafCue() {
+  if (!(SOC.leafCal && SOC.valley && SOC.weatherYear)) return 0;
+  const rec = VALLEY_FORCE[SOC.valleySeed % VALLEY_FORCE.length];
+  if (!LCC || LCC.rec !== rec) {
+    const m = new Float64Array(288), n = new Float64Array(288);
+    for (let i = 0; i < rec.rain.length; i++) { m[i % 288] += rec.rain[i]; n[i % 288]++; }
+    for (let k = 0; k < 288; k++) m[k] /= n[k] || 1;
+    const sm = new Float64Array(288), w = 24; // 60 days = about 47 record steps: +/- 24
+    let mx = 0;
+    for (let k = 0; k < 288; k++) { let s = 0; for (let d = -w; d <= w; d++) s += m[(k + d + 288) % 288]; sm[k] = s / (2 * w + 1); mx = Math.max(mx, sm[k]); }
+    for (let k = 0; k < 288; k++) sm[k] = mx > 0 ? sm[k] / mx : 0;
+    LCC = { rec, sm };
+  }
+  const k = (Math.floor((tick * 288) / TY) + 24) % 288; // 30 days ahead
+  return LCC.sm[k];
+}
+
 function updateForest() {
+  LEAFCUE = leafCue();
   const n = W * H;
   if (SOC.youngLeaves || SOC.termites) updateDiet();
   // slow change: every few steps, each forest moves toward what the climate and the soil allow
@@ -128,7 +152,7 @@ function updateDiet() {
   const n = W * H;
   for (let i = 0; i < n; i++) {
     if (YL && SOC.youngLeaves && tree[i] > 0.05) {
-      const target = tree[i] * (0.15 + 0.85 * clamp(MOIST[i], 0, 1));
+      const target = tree[i] * (0.15 + 0.85 * (SOC.leafCal ? Math.max(clamp(MOIST[i], 0, 1), LEAFCUE) : clamp(MOIST[i], 0, 1)));
       YL[i] += (target - YL[i]) * (SOC.clkLeaf ? (target > YL[i] ? 1 / (30 * DAY) : 1 / (15 * DAY)) : target > YL[i] ? SOC.ylRate : 0.05); // --env-clock (entry 233): young leaves follow the rains over weeks (30 days to regrow, 15 to drop: my assumption, no figure found)
     }
     if (TERM && SOC.termites && TERMCAP[i] > 0 && TERM[i] < TERMCAP[i]) TERM[i] = Math.min(TERMCAP[i], TERM[i] + SOC.termRate * TERMCAP[i]);
