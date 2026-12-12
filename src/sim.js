@@ -677,7 +677,7 @@ function sim() {
       for (let k = 0; k < 9; k++) a.cz[k] = a.cz[k] * 0.995 + Math.abs(a.rk[k]) * Math.abs(d);
     }
     a.V = V;
-    let act = sample(a.z);
+    let act = SOC.fixedHabit && a.sp === 0 ? fixedHabit(a) : sample(a.z); // --fixed-habit-probe (entry 234): diagnostic only, brains bypassed
     const chosen = act;
     // exhausted, the body falls asleep — but not while standing in a lake or the sea: it must get out first
     if (a.sl >= 1 && !wade) act = A_SLEEP;
@@ -2061,6 +2061,76 @@ const hunterSeen = (x) => {
   for (let s = 0; s < 8; s++) if (x[s * NCH + 5] > 0.1) return true;
   return false;
 };
+
+// DIAGNOSTIC PROBE (entry 234, off by default): a fixed, simple habit in place of the learning brain, to split "the world" from "the brains".
+// Eat when hungry (anything edible underfoot, else walk to the nearest edible square within sight), drink when thirsty, flee a seen predator,
+// sleep when tired, stay within reach of the band, otherwise wander. No learning, no mating, no climbing. Never a result, never the default.
+let _bandT = -1, _bandX = 0, _bandY = 0;
+function fixedHabit(a) {
+  const r = Math.max(2, Math.round(a.g.v)), here = idx(a.x, a.y), cx = a.x, cy = a.y;
+  const edible = (i, x, y) => {
+    if (water[i] || poison[i]) return false;
+    if (fruit[i] > 0.05 || COOK[i] > 0.05 || ROOT[i] > 0.05 || leafy(a, i) || (SOC.termites && TERM && TERM[i] > 0.05)) return true;
+    const m = meatAt(x, y, 0);
+    return !!(m && !rotten(m) && m.meat > 0.05);
+  };
+  const toward = (tx, ty, away) => {
+    let best = -1, bs = -1e9;
+    for (let k = 0; k < 8; k++) {
+      const X = cx + MV[k][0], Y = cy + MV[k][1];
+      if (!inb(X, Y)) continue;
+      const i = idx(X, Y);
+      if ((water[i] && !river[i]) || FIRE[i] > 0.03) continue;
+      const sc = ((tx - cx) * MV[k][0] + (ty - cy) * MV[k][1]) * (away ? -1 : 1);
+      if (sc > bs) { bs = sc; best = k; }
+    }
+    return best < 0 ? A_STAY : best;
+  };
+  // flee a seen predator
+  let px = 0, py = 0, pn = 0;
+  for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+    const X = cx + dx, Y = cy + dy;
+    if (!inb(X, Y)) continue;
+    const l = G[idx(X, Y)];
+    if (l) for (const o of l) if (o.sp === 2 && !o.dead) { px += X; py += Y; pn++; }
+  }
+  if (pn) return toward(px / pn, py / pn, true);
+  // tired: sleep (the usual rules still stop sleeping in water)
+  if (a.sl > 0.6 || (a.sl > 0.45 && isNightAt(a.x))) return A_SLEEP;
+  // thirsty
+  if (a.w < 40) {
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if (inb(cx + dx, cy + dy) && drinkable(idx(cx + dx, cy + dy))) return A_DRINK;
+    let bd = 1e9, bx = -1, by = -1;
+    for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+      const X = cx + dx, Y = cy + dy;
+      if (!inb(X, Y) || !drinkable(idx(X, Y))) continue;
+      const d = dx * dx + dy * dy;
+      if (d < bd) { bd = d; bx = X; by = Y; }
+    }
+    if (bx >= 0) return toward(bx, by, false);
+  }
+  // hungry
+  if (a.e < 75) {
+    if (edible(here, cx, cy)) return A_EAT;
+    let bd = 1e9, bx = -1, by = -1;
+    for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+      const X = cx + dx, Y = cy + dy;
+      if (!inb(X, Y)) continue;
+      const d = dx * dx + dy * dy;
+      if (d < bd && edible(idx(X, Y), X, Y)) { bd = d; bx = X; by = Y; }
+    }
+    if (bx >= 0) return toward(bx, by, false);
+  }
+  // stay with the band
+  if (_bandT !== tick) {
+    let sx = 0, sy = 0, n = 0;
+    for (const o of ag) if (o.sp === 0 && !o.dead) { sx += o.x; sy += o.y; n++; }
+    _bandT = tick; _bandX = n ? sx / n : cx; _bandY = n ? sy / n : cy;
+  }
+  if ((_bandX - cx) ** 2 + (_bandY - cy) ** 2 > 100) return toward(_bandX, _bandY, false);
+  return rnd() < 0.5 ? A_STAY : (rnd() * 8) | 0;
+}
+function d1(x, y, cx, cy) { return Math.abs(x - cx) <= 1 && Math.abs(y - cy) <= 1; }
 const leafy = (a, i) => a.sp === 0 && SOC.leaves && a.S.leaf > 0 && tree[i] > 0.3 && !water[i] && (!SOC.youngLeaves || YL[i] > 0.05);
 // treeMin: the cover a square needs to have a tree to sleep up (0.4 was set for the globe's 3 km squares, where it means a forest); nestPull: how strongly dusk pulls an ape up it (both: docs/design/tree-nests.md)
 const SOC = { aversionDays: 0, passCd: 4, homTry: 1, valleyPrey: false, kidPull: 1, noBigAtk: false, treeMin: 0.4, nestPull: 1, valleySpeed: 1, openValley: false, dexterity: false, dexMean: 0.75, homAvoid: false, atkHom: 0.6, atkHomEasy: 0.9, realDens: false, densMul: 1, densZone: 1, densTau: 5, extraN: 2, extraHerdN: 2, youngLeaves: false, ylRate: 0.03, ylRed: 0.6, colourEye: false, tasteK: 0, termites: false, moundDens: 1, termRate: 0.05, termVal: 120, bodyModel: false, bodySpread: 0.08, growFloor: 0.2, catchUp: 0.3, growEnd: 16, protW: 1, effRef: 400, musShareF: 0.37, musShareM: 0.45, musGain: 0.0007, musLoss: 0.003, ledger: false, fullBrakeOn: true, fullBrake: 12, atkP: 0.6, atkEasy: 0.9, fruitCal: true, fruitHang: 1 / 12, mutP: 0.2, mutStep: 0.3, wireMutP: 0.03, wireMutSd: 0.4, digAct: true, preyFlight: true, campFix: true, cutAct: true, cutKg: 0.75, fleshOnly: true, fleshShare: 0.5, rotBySize: true, marrowKg: true, marrowFrac: 0.0025, marrowKcal: 7860, stickHumid: true, brandByDry: true, fireNatural: true, rotByKg: true, homMeatKg: true, biteBareKg: 0.25, biteFlakeKg: 0.75, meatKcal: 1140, herdYoung: true, youngShare: 0.25, forestPrey: 1000, meatMemory: true, keepKill: true, homStrikeKg: true, huntPull: true, atkFixed: 0.25, gut: true, gutShare: 0.25, digestH: 24, mealSleep: 2, preyMap: false, preyLevel: 5000, buffShare: 0.5, preyRegrow: 0.3, preyZone: 1, preyRule: 'soft', bigK: 2, preyMaxX: 1, smallPrey: true, maxPreyKg: 15, marrow: true, marrowShare: 0.15, marrowVal: 110, digStick: 0.55, digFlake: 0.4, digStone: 0.3, digBare: 0.15, sedges: true, sedgeCap: 0.5, africanNuts: true, rootVal: 80, voiceGenes: true, fireMaking: true, founderElders: 0.12, brainCost: true, brainF: 0.1, carry: true, carryAge: 2, walkE: true, walkJ: 4, pal: 1.7, growBodies: true, massF: 30, massM: 42, swimLearn: true, swimDeep: 0.02, swimShallow: 0.004, swimWatch: false, homFish: false, huntP: 0.25, flakeP: 0.05, cutFlake: 0.35, cutBare: 0.12, hairy: true, hardNuts: true, nutP0: 0.02, nutCeil: 0.83, nutG: 1 - Math.pow(0.2, 1 / 500), copyNuts: true, fireWatch: false, copying: true, copyByResult: true, copySeq: true, copyClose: true, copyWorked: true, backReplay: true, calmValue: true, grassPull: false, disease: true, diseaseRate: 1 / 7, cycleChance: true, conceive: 0.2, nearPrey: true, preyRadius: 8, rescue: true, rescueRate: 1, rescueBelow: 4, newMating: true, maleWaitH: 1, vicarGene: true, peopleCap: false, apeCare: true, refeed: true, refeedAt: 20, momPull: true, needEye: false, babyNoAttack: true, watchWho: false, watchWhat: false, noPathCopy: false, noVoiceCopy: false, honestHurt: false, watchSuccess: false, watchSteps: 2, peerHi: 0.5, peerLo: 0.19, peerTool: 3, peerMom: 3, copyThin: 0, cycle: true, mood: true, oneMove: true, temper: true, pcare: true, hungerFirst: true, hungerK: 6, practice: false, flight: true, kleiber: true, grassEye: false, loss: true, resume: 74 / 365, lust: 2, leaves: true, vic: true, pick: true, sound: true, calls: true, modern: false, home: true, earth: false, care: true, shelter: true, shield: false, trees: true },

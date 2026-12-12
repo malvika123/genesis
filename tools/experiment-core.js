@@ -240,6 +240,7 @@
     { key: 'clkGrass', kind: 'on', def: false, flag: 'clock-grass', label: 'Only the grass of the environment clock: grass regrows over about 12 weeks', cfg: true },
     { key: 'clkLeaf', kind: 'on', def: false, flag: 'clock-leaves', label: 'Only the young leaves of the environment clock: 30 days to regrow, 15 to drop', cfg: true },
     { key: 'weanCare', kind: 'on', def: false, flag: 'wean-care', label: 'Mothers feed their young only until weaning, as chimpanzee mothers do', cfg: true },
+    { key: 'fixedHabit', kind: 'on', def: false, flag: 'fixed-habit-probe', label: 'DIAGNOSTIC PROBE (never a result): brains bypassed by a fixed simple habit (eat when hungry, drink, flee, sleep, stay with the band; no learning, no mating)', cfg: true },
     { key: 'fireClock', kind: 'on', def: false, flag: 'fire-clock', label: 'Fire: a grass square burns out in about two 15-minute steps (a front passing at 0.12-0.14 m/s), not about thirty', cfg: true },
     { key: 'weatherYear', kind: 'on', def: false, flag: 'weather-year', label: 'Valley weather: stretch the recorded Gona weather (a 288-step year) to the valley\'s own year, so rain seasons last months, not hours', cfg: true },
     { key: 'digSoil', kind: 'num', def: 0, flag: 'dig-soil', label: 'Test arm: bare-hand digging fails on dry ground: the chance is dig-bare on soaked soil and (1 minus this) times that on bone-dry soil (0 = the same everywhere)', min: 0, max: 1, cfg: true },

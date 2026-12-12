@@ -1,0 +1,13 @@
+Entry 234 prediction, written 12 Dec 2026 before any full run.
+Probe: --fixed-habit-probe (diagnostic only, off by default). Habit: flee seen predator; sleep when tired; drink when thirsty; eat when energy <75 (anything edible underfoot, else walk to nearest edible square in sight); stay within ~10 squares of band centre; else wander. No learning, no mating, no climbing, no carrying.
+Arms: world A = standard default (old soaked weather); world B = corrected world (weather-year + fire-clock + env-clock). Each with learning brains (L) and fixed habit (F). Seeds 1-8, 365 days. 32 runs.
+Decision rule (cloud review 3a): F survives at real-range rate (adult loss ~2-8%/yr) and L does not -> world livable, fault in brains. F also dies -> world too harsh or wrong; trace causes before touching brains.
+My guesses (numbers, so I can be wrong in print):
+ - World A: L loses ~60% of adults in the year (as the baseline). F loses 15-40% of adults (better than L, still above real range because no one shares, no tree-sleep, no learning).
+ - World B: L loses nearly all (0 alive of 240 as in entry 233). F loses 60-90% (dry start, slow regrowth, no range).
+ - Hunger will still be the main cause for F in world B; predators will be a larger share for F than L.
+ - Most likely reading: world B is too harsh even for a simple forager, so look at food/weather first, not the brains.
+
+--- Added 13 Dec 2026 before the rerun (probe v2) ---
+v1 result: forager died out in all 16 runs. A 120-day tally showed ~40% died of thirst (energy fine, water 0): my habit only drank at non-river water squares and did not use the game's own "drinkable within one square" test (which counts rivers). A fault in my probe, not in the world. Fixed. v1 outputs kept in v1/.
+v2 prediction (8 seeds, 365 days, arms AF and BF only; learner arms AL/BL reused): forager now loses adults at 20-50% in world A and 60-95% in world B; thirst deaths near 0; hunger the main cause; still worse than or equal to learners in B, and I now expect it to BEAT learners in A only if the rest of the habit is sound (probability ~35%).

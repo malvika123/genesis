@@ -254,6 +254,7 @@ function buildWorld(cfg) {
   SOC.clkRoot = cfg.envClock || cfg.clkRoot ? 1 : 0; SOC.clkGrass = cfg.envClock || cfg.clkGrass ? 1 : 0; SOC.clkLeaf = cfg.envClock || cfg.clkLeaf ? 1 : 0; // entry 233: --env-clock sets all three; the parts can be tested alone
   SOC.envClock = cfg.envClock ? 1 : 0; // entry 233 (off): slow environment rates on the valley year: roots about two years, grass about 12 weeks, young leaves weeks
   SOC.weanCare = cfg.weanCare ? 1 : 0; // entry 233 (off): mothers feed their young only until weaning
+  SOC.fixedHabit = cfg.fixedHabit ? 1 : 0; // entry 234 (off): DIAGNOSTIC PROBE, a fixed simple habit replaces the brain
   SOC.fireClock = cfg.fireClock ? 1 : 0; // entry 232 (off): fire burns each square for about two steps, not thirty
   SOC.weatherYear = cfg.weatherYear ? 1 : 0; // entry 229 (off): stretch the recorded Gona weather to the valley's real year
   SOC.digSoil = cfg.digSoil ?? 0; // entry 227 (off = 0): bare-hand digging chance falls on dry ground, by the square's own soil moisture
