@@ -2113,7 +2113,7 @@ function fixedHabit(a) {
     const X = cx + dx, Y = cy + dy;
     if (!inb(X, Y)) continue;
     const l = G[idx(X, Y)];
-    if (l) for (const o of l) if (o.sp === 2 && !o.dead) { px += X; py += Y; pn++; }
+    if (l) for (const o of l) if (o.sp === 2 && !o.dead && !o.asleep && Math.abs(dx) <= 3 && Math.abs(dy) <= 3) { px += X; py += Y; pn++; } // v3: flee only an awake hunter close by (v2 fled every hunter in sight and never reached water)
   }
   if (globalThis.__FH && a.w < 40) globalThis.__FH[pn ? 'thirstyFlee' : a.sl > 0.6 || (a.sl > 0.45 && isNightAt(a.x)) ? 'thirstySleep' : 'thirstyOther']++; // diagnostics only
   if (pn) return toward(px / pn, py / pn, true);

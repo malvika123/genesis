@@ -11,3 +11,7 @@ My guesses (numbers, so I can be wrong in print):
 --- Added 13 Dec 2026 before the rerun (probe v2) ---
 v1 result: forager died out in all 16 runs. A 120-day tally showed ~40% died of thirst (energy fine, water 0): my habit only drank at non-river water squares and did not use the game's own "drinkable within one square" test (which counts rivers). A fault in my probe, not in the world. Fixed. v1 outputs kept in v1/.
 v2 prediction (8 seeds, 365 days, arms AF and BF only; learner arms AL/BL reused): forager now loses adults at 20-50% in world A and 60-95% in world B; thirst deaths near 0; hunger the main cause; still worse than or equal to learners in B, and I now expect it to BEAT learners in A only if the rest of the habit is sound (probability ~35%).
+
+--- Added 13 Dec 2026 before probe v3 ---
+v2 (drinks at rivers) was stopped after 2 runs: world B still lost 17 and 34 to thirst in the first 30 days, though water was 0-3 squares away. A count showed thirsty foragers spent 69% of their steps fleeing any hunter in sight (sleeping ones too), so they never got to water. Probe fault again. v3: flee only an awake hunter within 3 squares. v2 outputs kept in v2/.
+v3 prediction: thirst deaths under 5 per world; predator deaths now above 0 (5-15 per world); world A forager loses 20-50%, world B 60-95%.
