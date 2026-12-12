@@ -3378,6 +3378,20 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Trust.** High for the split (large counts, four worlds); the root share depends on one assumption.
 
+### 234. Evidence search for the three open environment items (no run) — Dec 2026
+
+**Soil drying.** No African savanna paper found with a drydown time constant or a 1 m store in mm. Two things found: daily evapotranspiration after a big rain decays exponentially (Williams et al. 2004, Botswana, Water Resources Research), and the Kruger savanna (Skukuza, five years of eddy covariance) shows a mean 40% fall in the post-wetting peak over about 30 days (Complexity in water and carbon dioxide fluxes following rain pulses in an African savanna, Oecologia 2009). A 40% fall in 30 days is an e-folding time of about 59 days. The model's bucket (`--pet-mm 2000`, `--soil-cap-mm 120`) gives an e-folding time of about 22 days (store over daily potential evaporation, 120 / 5.5), so the soil dries about 2.7 times too fast against that one measurement. A store of about 330 mm would match it (the rooting depth of savanna trees is deeper than the 1 m the 120 was for). **Fitted number, from one measurement:** `--soil-cap-mm 330`; to be tested at 120 and 330.
+
+**Nuts and seeds.** No source for nut fall dates, how long they stay on the ground, or pod timing was found; Ugalla chimpanzees do eat seeds and pods from legumes in the dry season (Ugalla and Issa diet papers). Nuts are 0.3-1.0 of about 12 energy units a day for everyone (entry 225). Left as the registered assumption; low priority.
+
+**Male energy drain.** Evidence on mating cost: mate guarding cuts feeding time (Taï, Kibale) but "is not energetically costly in every situation", males who mate most do not show higher energy costs (Kanyawara, C-peptide; Harvard dissertation), though urinary C-peptide is lower on mating days. So the model's 0.5 units a mating is on the high side of the evidence but not absurd; what the male "rest" of 0.8-1.9 units a day is made of is still not measured (a counter for mating cost, calls and the minor deductions is needed).
+
+**Other figures gathered on 12 Dec for the fixes in entry 233.** Savanna geophyte harvests: edible biomass fell only after three years of full harvest (Cape, Botha et al. 2022); tuber weight still below pre-harvest after two years (Noongar, Lullfitz et al. 2020). Grass after fire: regrowth begins at once, levels off at about 12 weeks (UF/IFAS). Chimpanzee mothers share food only on the infant's request and offspring are nutritionally independent after weaning at 3-5 years (Mahale). Savanna chimpanzees in the dry season eat more woodland species and fibrous, low-quality parts when fruit is short (Issa; Ugalla).
+
+**What next.** Fit the remaining unknowns to the validation gate, with the target written first and every run reported: soil store (120, 330 mm), root regrowth (1, 2, 3 years), young-leaf regrowth (15, 30, 60 days). Cost: one arm of four worlds is 35 CPU-minutes a world; the grid is many hours on this laptop; a rented machine would do it in a day.
+
+**Trust.** Moderate for the Kruger figure (one site, one measurement); the rest is as stated.
+
 ### 230b. Under real weather timing half the hunger deaths come in the first 30 days (68 of 134) and a dry-season fire then burns the valley's trees to nothing (0.21 to 0.001) and kills 62 people; the usual soaked valley has neither — Dec 2026
 
 **Version.** Counting only. `data/findings/230-real-weather/who17.js`: deaths by 30-day bin and cause, and the world's mean grass, fruit, roots, young leaves, trees and soil moisture every 15 days; seeds 1-4, 365 days; with `--weather-year --valley-rain-mm 1000` (`rwb_*`) and in the usual valley (`rwc_*`). Plus a 30-day look at seed 1 (`e30_*`, `l30_*`) of what was eaten.
