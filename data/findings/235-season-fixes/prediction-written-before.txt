@@ -24,3 +24,7 @@ Guess: hearing farther helps more than it hurts: fewer predator deaths in A3 tha
 Before: one fruit bite could give ~49 units (about 9,000 kcal) to a 30 kg female; now at most ~1 unit (12.2 kcal a minute; Kibale chimpanzees). Leaves 7.8, roots 6.0 (assumption), termites 2.8 (assumption) kcal a minute. Meat, nuts and marrow not capped yet.
 Arms A4 = A3 + intake-rate, B4 = B3 + intake-rate.
 Guesses: A4 has MORE hunger deaths than A3 (brains learned to live on a few huge bites; now they must eat for hours a day) - 70%. Eat steps per adult-day rise from a few to 10-25. If A4 collapses, that says the brains cannot yet forage all day, not that the rate is wrong.
+
+--- Added 13 Dec 2026, before any B run: entry 240 --pans joins ALL B arms (B1-B4) ---
+Found: in the corrected world rain pooled on every square (47,555 of ~48,000 drinkable in the wet months) and drained at about 70 mm a day, so after the rains only river and lakes (416 squares) were left; the fixed-habit forager lost half its band to thirst (entry 234b). --pans: water stands only in the lowest 3% of land, fed by 10 squares' run-off, losing 10 mm a day, up to 1 m deep scaled by how low the pan lies (assumptions).
+Guess: thirst deaths in B arms under 10 a world (entry 234b learners: 73 in 8 worlds, ~9 a world); with --thirst-days 5 in B3/B4 thirst could rise again - 50%.

@@ -173,7 +173,40 @@ function vfRainK(rec) {
 function vfIdx(len) {
   return SOC.weatherYear ? Math.floor((tick * 288) / TY) % len : tick % len;
 }
+// --pans (entry 240, off; valley with --weather-year): without it, rain that a full soil cannot take pools on EVERY square and drains at
+// about 70 mm a day, so in the wet months the whole valley was one sheet of drinkable water and in the dry months there was none away
+// from the river. Real savanna water stands in scattered pans and hollows and lasts weeks to months after the rains. Here the pans are
+// the SOC.panShare of land squares lowest against the land around them (within 2 squares); recomputed daily because the open valley's
+// window moves. Each pan's greatest depth scales with how low it lies (deepest SOC.panMaxMm), so shallow pans dry early in the dry
+// season and deep ones last (KAZA: ephemeral water shrinks about 62% from the wettest time to the driest).
+let PANS = null, PANSON = false, PANT = -1;
+function updatePans() {
+  PANSON = !!(SOC.pans && SOC.valley && SOC.weatherYear);
+  if (!PANSON || (PANS && tick - PANT < DAY)) return;
+  PANT = tick;
+  const n = W * H;
+  if (!PANS || PANS.length !== n) PANS = new Uint8Array(n);
+  const rel = [];
+  for (let y = 0; y < H; y++)
+    for (let x = 0; x < W; x++) {
+      const i = y * W + x;
+      if (water[i] || rock[i]) continue;
+      let s = 0, c = 0;
+      for (let dy = -2; dy <= 2; dy++)
+        for (let dx = -2; dx <= 2; dx++) {
+          const Y = y + dy, X = x + dx;
+          if (Y < 0 || Y >= H || X < 0 || X >= W) continue;
+          s += alt[Y * W + X]; c++;
+        }
+      rel.push([s / c - alt[i], i]);
+    }
+  rel.sort((a, b) => b[0] - a[0]);
+  PANS.fill(0);
+  const k = Math.round(rel.length * SOC.panShare);
+  for (let j = 0; j < k; j++) PANS[rel[j][1]] = 1 + Math.floor(254 * (1 - j / k)); // depth class: the lowest spots hold the deepest water (1-255)
+}
 function updateWeather() {
+  updatePans();
   const n = W * H;
   for (let y = 0; y < H; y++) LIFT[y] = lift(y);
   for (let x = 0; x < W; x++) NIGHT[x] = isNightAt(x) ? 1 : 0;
@@ -245,7 +278,12 @@ function updateWeather() {
       MOIST[i] = clamp(m, 0, 1);
       // rain that the soaked ground can't take pools into a puddle, which seeps away and evaporates
       if (!rock[i] && !pit[i]) {
-        PW[i] = Math.max(0, PW[i] + Math.max(0, m - 1) - 0.006 - 0.008 * warm);
+        if (PANSON) {
+          // --pans (entry 240): only low spots hold water; each takes the run-off of SOC.panCatch squares around it, and loses
+          // SOC.panLossMm a day (open-water evaporation about 5.5 mm a day at a potential evaporation of 2000 mm a year, plus seepage:
+          // an assumption) up to SOC.panMaxMm deep
+          PW[i] = PANS[i] ? clamp(PW[i] + Math.max(0, m - 1) * SOC.panCatch - SOC.panLossMm / SOC.soilCapMm / DAY, 0, (SOC.panMaxMm * PANS[i]) / 255 / SOC.soilCapMm) : 0; // deepest pans up to SOC.panMaxMm, the shallowest a few mm
+        } else PW[i] = Math.max(0, PW[i] + Math.max(0, m - 1) - 0.006 - 0.008 * warm);
         PUD[i] = PW[i] > 0.1 ? 1 : 0;
       }
     }
