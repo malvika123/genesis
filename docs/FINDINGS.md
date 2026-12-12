@@ -3378,6 +3378,34 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Trust.** High for the split (large counts, four worlds); the root share depends on one assumption.
 
+### 233. With the weather on the valley's real year, the first 60 days kill 79 of 240 (none of the new clocks on); each slow-regrowth clock adds to it (young leaves +29, roots +10, grass +1, all three +80); the mothers' weaning rule lowers it (58 against 79) — Dec 2026
+
+**Version.** Switches (all off by default; `docs/ASSUMPTIONS.md`, `docs/design/environment-timescales.md`): `--weather-year --valley-rain-mm 1000` (entry 229), `--fire-clock` (entry 232), `--env-clock` (roots regrow over about two years, grass over about 12 weeks, young leaves 30 days to regrow and 15 to drop; also `--clock-roots`, `--clock-grass`, `--clock-leaves` alone), `--wean-care` (a mother feeds her young only until weaning at 4 years). `data/findings/233-fixed-world/`. Seeds 1-4.
+
+**Results.** Full year with everything on (`h_*`, 365 days): alive 0 of 240, hunger deaths 214, 125 of them in the first 30 days, in every class (adult males 62 of 67). Sixty-day arms (hunger deaths of 240; alive): *none of the three clocks, no wean-care* (D) 79; 147. *Roots clock only* 89; 133. *Grass clock only* 80; 147. *Leaves clock only* 108; 120. *All three clocks, no wean-care* (B) 159; 71. *No clocks, with wean-care* (C) 58; 168. For comparison the usual soaked valley had 11 hunger deaths in the first 60 days (entry 230b).
+
+**Against the predictions (written before).** Full set 40 or more alive: **wrong** (0). Ablation: without the clocks much milder, without wean-care close to the full set: **right** (58 and 159). Split: roots alone cost the most: **wrong** (leaves did, 108, my one number with no source); leaves 100 or more was my stated failure line and it was met. Base D 50-60: **wrong** (79).
+
+**Interpretation.** (1) The real-weather start alone costs about a third of the band in 60 days (D 79 against 11 in the soaked valley): the year in the record starts in a dry spell and the band has no margin. (2) The slow clocks make it far worse (79 to 159), by more than the sum of the parts (+40), as expected for a band at break-even. (3) The mothers' weaning rule helps (58 against 79): a mother's gifts of energy to a child cost her more than they give the child, as entry 226b found. (4) Leaves, the unsourced figure, matter most: Kruger trees flush new leaves before the rains (August-September, peaking October-November; Whitecross 2017 and related work), while the model's young leaves follow wet soil, so the dry-start shortage of leaves may be too strict. (5) None of this says real hominins would die out: it says the model's food has no margin once timing and regrowth are real, and the band cannot range or switch food as real apes do.
+
+**What next.** (a) The fixed-habit probe from `docs/reviews/2026-12-10-gaps-review-for-laptop-session.md` (a simple fixed forager, no learning, in the real-weather world: does the world allow life at all?); (b) start years in the wet season and run several years, so a dry first month does not decide the result; (c) young-leaf flush before the rains; (d) fitted soil store (330 mm).
+
+**Trust.** High that the clocks add deaths; moderate for the split (four worlds, 60 days).
+
+### 232. The fire: a grass square burns about two steps (spread 0.12-0.14 m/s, Lamto, Ivory Coast); with trees carrying little fuel and the fire going out when the grass is gone, hominin deaths by burning fell from 34 to 9 in two worlds and trees kept 0.16-0.17 cover — Dec 2026
+
+**Version.** `--fire-clock` (off by default): grass burns out in about two steps (was 15-30); a square's fire follows its fuel within a step or two; the chance to light a neighbour raised to 0.25 so the front moves about half a square a step downwind; trees carry little fuel (weight 0.2, was 1.2) and lose 0.005 a step (was 0.02); a fire lives on grass and litter and goes out when the grass is gone. `data/findings/231-burned/`, `232-fire-clock/`. Seeds 1 and 2, real weather, 260 days.
+
+**Results (two worlds; hominins burned, tree cover after the fire).** No clock: 34 burned, 31 of them awake, all after 16-30 or more steps in fire (the burned animals counted before were mostly prey and predators: the burning code hits every animal), trees 0.001. Clock only: 23, trees 0.002. Trees light fuel: 35 (14 asleep), trees 0.15-0.16: a tree square never fell under the threshold and smouldered for days. Fire goes out with the grass: **9**, trees 0.158-0.165, grass 0.49-0.55 (the fire still crosses the valley).
+
+**Against the prediction (written before; last run).** Hominins burned 8 or fewer: **missed by one** (9); trees above 0.15: **right**; grass under 0.7: **right**. Earlier runs: burned 6 or fewer **wrong** (23, 35).
+
+**Interpretation.** The long exposure came from the model's fire burning each square for hours and from trees as fuel, not from sudden flames; with those fixed, most people escape. Nine still burned, each with 30 or more steps in fire in all, so the front itself still catches some: how real apes avoid fire (calmly, ahead of it: Fongoli, Pruetz and Herzog 2017) is not modelled. Fire also kills the valley's animals: not yet counted.
+
+**What next.** Count the animals burned; look at fire avoidance; keep the fire clock for the corrected world.
+
+**Trust.** Moderate (two worlds).
+
 ### 234. Evidence search for the three open environment items (no run) — Dec 2026
 
 **Soil drying.** No African savanna paper found with a drydown time constant or a 1 m store in mm. Two things found: daily evapotranspiration after a big rain decays exponentially (Williams et al. 2004, Botswana, Water Resources Research), and the Kruger savanna (Skukuza, five years of eddy covariance) shows a mean 40% fall in the post-wetting peak over about 30 days (Complexity in water and carbon dioxide fluxes following rain pulses in an African savanna, Oecologia 2009). A 40% fall in 30 days is an e-folding time of about 59 days. The model's bucket (`--pet-mm 2000`, `--soil-cap-mm 120`) gives an e-folding time of about 22 days (store over daily potential evaporation, 120 / 5.5), so the soil dries about 2.7 times too fast against that one measurement. A store of about 330 mm would match it (the rooting depth of savanna trees is deeper than the 1 m the 120 was for). **Fitted number, from one measurement:** `--soil-cap-mm 330`; to be tested at 120 and 330.
