@@ -254,6 +254,8 @@ function buildWorld(cfg) {
   SOC.soilCapMm = cfg.soilCapMm ?? 120; // entry 229: millimetres of plant-available water that one unit of soil moisture stands for (an assumption)
   SOC.clkRoot = cfg.envClock || cfg.clkRoot ? 1 : 0; SOC.clkGrass = cfg.envClock || cfg.clkGrass ? 1 : 0; SOC.clkLeaf = cfg.envClock || cfg.clkLeaf ? 1 : 0; // entry 233: --env-clock sets all three; the parts can be tested alone
   SOC.envClock = cfg.envClock ? 1 : 0; // entry 233 (off): slow environment rates on the valley year: roots about two years, grass about 12 weeks, young leaves weeks
+  SOC.intakeRate = cfg.intakeRate ? 1 : 0; // entry 239 (off): real feeding rates cap what one step can give
+  SOC.rateFruit = 12.2; SOC.rateLeaf = 7.8; SOC.rateRoot = 6.0; SOC.rateInsect = 2.8; // kcal a minute (entry 239; Kibale chimpanzees; roots and termites by hand: assumptions)
   SOC.soundSq = cfg.soundSquare ? 1 : 0; // entry 238 (off): sound distances in the valley use 250 m squares
   SOC.thirstDays = +cfg.thirstDays || 0; // entry 237 (off = 0)
   SOC.climbPhys = cfg.climbPhysics ? 1 : 0; // entry 237 (off)

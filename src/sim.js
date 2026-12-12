@@ -1165,9 +1165,8 @@ function sim() {
         }
       } else if ((a.sp === 0 || a.S.omni) && fruit[i] > 0.05) {
         // fruit from the trees: more filling than leaves and roots
-        const b = Math.min(fruit[i], 0.4);
-        fruit[i] -= b;
-        { const u = b * 70 * MEAL(a), got = Math.min(u, Math.max(0, 100 - a.e)); a.e = Math.min(100, a.e + u); ledgerEat(a, got, 'fruit'); }
+        let b = Math.min(fruit[i], 0.4);
+        { const u0 = b * 70 * MEAL(a), u = eatCap(a, u0, SOC.rateFruit); b *= u0 > 0 ? u / u0 : 1; fruit[i] -= b; const got = Math.min(u, Math.max(0, 100 - a.e)); a.e = Math.min(100, a.e + u); ledgerEat(a, got, 'fruit'); }
         if (hu > 0.5) a.ev[2] = 'it ate fruit after going hungry on day ' + dn;
         did(a, 'fruit');
         if (a.sp === 0 && !firsts.fruit) {
@@ -1185,10 +1184,12 @@ function sim() {
         const soilF = SOC.digSoil > 0 && !dugHere && (SOC.digAct || !(a.hand >= 1 && a.hand <= 3)) ? 1 - SOC.digSoil * (1 - clamp(MOIST[i], 0, 1)) : 1;
         if (globalThis.__HUN && soilF < 1) { globalThis.__HUN.soilN = (globalThis.__HUN.soilN || 0) + 1; globalThis.__HUN.soilSum = (globalThis.__HUN.soilSum || 0) + soilF; } // diagnostics only (entry 227): dig tries and their mean soil factor
         if (rnd() < pd * soilF) {
-          const b = Math.min(dugHere ? DUG[i] : ROOT[i], 0.3);
+          let b = Math.min(dugHere ? DUG[i] : ROOT[i], 0.3);
+          const u0 = b * SOC.rootVal * MEAL(a), uc = eatCap(a, u0, SOC.rateRoot);
+          b *= u0 > 0 ? uc / u0 : 1;
           if (dugHere) DUG[i] -= b;
           else ROOT[i] -= b;
-          { const u = b * SOC.rootVal * MEAL(a), got = Math.min(u, Math.max(0, 100 - a.e)); a.e = Math.min(100, a.e + u); ledgerEat(a, got, 'root'); } // roots and tubers (SOC.rootVal: an assumption, tested lower)
+          { const u = uc, got = Math.min(u, Math.max(0, 100 - a.e)); a.e = Math.min(100, a.e + u); ledgerEat(a, got, 'root'); } // roots and tubers (SOC.rootVal: an assumption, tested lower)
           if (hu > 0.5) a.ev[2] = 'it dug up roots after going hungry on day ' + dn;
           did(a, 'root');
           if (!firsts.root) {
@@ -1206,9 +1207,11 @@ function sim() {
         // spend about a fifth of their feeding time on leaves and lean on them when fruit is scarce. They give
         // less a minute than ripe fruit (S.leaf of it: Kibale chimpanzees, Uwimbabazi et al. 2016); a band
         // of apes does not strip a forest of its leaves, so the trees are not thinned.
-        const b = SOC.youngLeaves ? Math.min(YL[i], 0.4) : 0.4;
+        let b = SOC.youngLeaves ? Math.min(YL[i], 0.4) : 0.4;
+        const u0 = b * 70 * a.S.leaf * MEAL(a), uc = eatCap(a, u0, SOC.rateLeaf);
+        b *= u0 > 0 ? uc / u0 : 1;
         if (SOC.youngLeaves) YL[i] -= b;
-        { const u = b * 70 * a.S.leaf * MEAL(a), got = Math.min(u, Math.max(0, 100 - a.e)); a.e = Math.min(100, a.e + u); ledgerEat(a, got, 'leaf'); }
+        { const u = uc, got = Math.min(u, Math.max(0, 100 - a.e)); a.e = Math.min(100, a.e + u); ledgerEat(a, got, 'leaf'); }
         if (hu > 0.5) a.ev[2] = 'it ate leaves after going hungry on day ' + dn;
         did(a, 'leaves');
         if (!firsts.leaves) {
@@ -1217,9 +1220,11 @@ function sim() {
         }
       } else if (a.sp === 0 && SOC.termites && TERM[i] > 0.05) {
         // termites from a mound, by hand: a small, patchy, seasonal food (no tool: termite fishing is a later step)
-        const b = Math.min(TERM[i], 0.15);
+        let b = Math.min(TERM[i], 0.15);
+        const u0 = b * SOC.termVal * MEAL(a), uc = eatCap(a, u0, SOC.rateInsect);
+        b *= u0 > 0 ? uc / u0 : 1;
         TERM[i] -= b;
-        { const u = b * SOC.termVal * MEAL(a), got = Math.min(u, Math.max(0, 100 - a.e)); a.e = Math.min(100, a.e + u); ledgerEat(a, got, 'insect'); }
+        { const u = uc, got = Math.min(u, Math.max(0, 100 - a.e)); a.e = Math.min(100, a.e + u); ledgerEat(a, got, 'insect'); }
         if (hu > 0.5) a.ev[2] = 'it ate termites after going hungry on day ' + dn;
         did(a, 'termites');
         if (!firsts.termites) {
@@ -2032,6 +2037,17 @@ function climbCost(a) {
     kcal = (kg * 9.81 * SOC.nestM) / 0.25 / 4184,
     day = SOC.pal * 70 * bodyKg(a) ** 0.75;
   return a.S.dE * BURN(a) * (kcal / day);
+}
+// --intake-rate (entry 239, off): how much a hominin can take in during one 15-minute step, from real feeding rates. Off, one bite of
+// fruit could give about 48 units (about 9,000 kcal, six days of food) in 15 minutes. Wild chimpanzees at Kibale take in ripe fruit at
+// 12.2 kcal a minute, young leaves 7.8, pith 6.0, seeds 2.8, feeding about 304 minutes a day for about 2,400-3,000 kcal (Uwimbabazi
+// et al., PeerJ preprint). Roots by bare hand: the pith rate (an assumption; Mikea with digging sticks net about 11 kcal a minute);
+// termites by hand: the seed rate (an assumption). Units per kcal for this body: the same accounting as walkCost.
+function eatCap(a, u, rate) {
+  if (!SOC.intakeRate || a.sp !== 0) return u;
+  const day = SOC.pal * 70 * bodyKg(a) ** 0.75, // kcal a day
+    perK = (a.S.dE * BURN(a)) / day; // store units per kcal
+  return Math.min(u, rate * 15 * perK);
 }
 function walkCost(a) {
   const ck = SOC.carry ? carriedBy(a) : null, // a carried infant's weight is carried too (about in proportion: PMC10426031)

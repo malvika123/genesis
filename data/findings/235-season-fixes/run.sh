@@ -7,6 +7,8 @@ case $arm in
  A1) export WS=1;;
  A2) export WS=1 VS=12;;
  A3) export WS=1 VS=12 $BODY;;
+ A4) export WS=1 VS=12 $BODY IR=1;;
+ B4) export WY=1 FCK=1 EC=1 LC=1 CAP=330 SU=365 WS=1 VS=12 $BODY IR=1;;
  B1) export WY=1 FCK=1 EC=1 GF=1 LC=1 CAP=330 SU=365;;
  B2) export WY=1 FCK=1 EC=1 GF=1 LC=1 CAP=330 SU=365 WS=1;;
  B3) export WY=1 FCK=1 EC=1 LC=1 CAP=330 SU=365 WS=1 VS=12 $BODY;;
