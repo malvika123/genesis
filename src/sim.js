@@ -144,7 +144,7 @@ function sim() {
         a.gut -= d;
         a.e = Math.min(100, a.e + d * eKg(a));
       }
-      a.w -= (S.dW / DAY) * df;
+      a.w -= ((SOC.thirstDays > 0 && a.sp === 0 ? 100 / SOC.thirstDays : S.dW) / DAY) * df; // --thirst-days D (entry 237, off = 0): a full body empties in D days without drinking (people: about a week in comfort, about 3 days in heat with the heat drain below; Tipton 2025); off, 4 a day = 25 days
     }
     const fish = a.sp === 3,
       onW = water[idx(a.x, a.y)] === 1 && (fish || !river[idx(a.x, a.y)]), // a river square is mostly bank
@@ -704,7 +704,7 @@ function sim() {
     // exhausted, the body falls asleep — but not while standing in a lake or the sea: it must get out first
     if (a.sl >= 1 && !wade) act = A_SLEEP;
     if (act === A_SLEEP && !a.asleep && a.sl < 0.45) act = A_STAY;
-    if (a.asleep && a.sl > 0.08 && a.painA < 0.3 && a.painW < 0.3 && a.hp > 40) act = A_SLEEP;
+    if (a.asleep && a.sl > 0.08 && a.painA < 0.3 && a.painW < 0.3 && a.hp > 40 && !(SOC.needWakes && a.sp === 0 && (a.e < 20 || a.w < 20))) act = A_SLEEP; // --need-wakes (entry 237): a starving or parched body does not sleep on (CLAUDE.md: hunger and thirst come first)
     if (wade && act === A_SLEEP) act = A_STAY; // no sleeping standing in a lake or the sea
     if (a.whO === 'berries' && x[IB + 16] && hu > 0.4 && act !== A_EAT)
       followed(a, 'berries', 'walked past the red berries, hungry as it was');
@@ -958,7 +958,7 @@ function sim() {
       else if (act === A_CLIMB) {
         if (!a.up && tree[here] >= SOC.treeMin) {
           a.up = true;
-          { a.e -= 0.2; ledgerWork(a, 0.2); } // climbing is work
+          { const c = SOC.climbPhys && a.sp === 0 ? climbCost(a) : 0.2; a.e -= c; ledgerWork(a, c); } // climbing is work (--climb-physics, entry 237: lifting the body to a nest, from physics)
           did(a, 'tree');
           if (!firsts.tree) {
             firsts.tree = 1;
@@ -2024,6 +2024,15 @@ function gulp(a, kg) {
 const homKgE = (a) => (a.S.dE * BURN(a) * SOC.meatKcal) / (86 * bodyKg(a) ** 0.792);
 const preyKg = (t) => (t.drawKg !== undefined ? t.drawKg : t.S.mass * (t.age < t.S.mat ? clamp(0.1 + (0.9 * t.age) / t.S.mat, 0.1, 1) : 1)); // drawKg: the animal met in a herd (A36)
 const marrowAt = (x, y) => BODIES.find((b) => b.x === x && b.y === y && b.marrow > 0.01) || null;
+// --climb-physics (entry 237, off): the energy to lift the body to a nest SOC.nestM metres up (chimpanzee nests mostly 10-20 m;
+// 12 m an assumption), at about 25% muscle efficiency, as a share of the store (same accounting as walkCost). Off: 0.2 units, about 14 times this.
+function climbCost(a) {
+  const ck = SOC.carry ? carriedBy(a) : null,
+    kg = bodyKg(a) + (ck ? bodyKg(ck) : 0),
+    kcal = (kg * 9.81 * SOC.nestM) / 0.25 / 4184,
+    day = SOC.pal * 70 * bodyKg(a) ** 0.75;
+  return a.S.dE * BURN(a) * (kcal / day);
+}
 function walkCost(a) {
   const ck = SOC.carry ? carriedBy(a) : null, // a carried infant's weight is carried too (about in proportion: PMC10426031)
     kg = bodyKg(a) + (ck ? bodyKg(ck) : 0),
@@ -2433,7 +2442,8 @@ function expecting(k) {
 function pregnancy(a, kids) {
   const P = a.preg,
     S = a.S;
-  a.e -= (0.4 * P.cost) / Math.max(1, S.gest); // growing them: the smaller part of the cost
+  if (SOC.pregReal && a.sp === 0) { const pc = (SOC.pregReal * S.dE * BURN(a)) / DAY; a.e -= pc; if (globalThis.__LED) { const O = a._ot || (a._ot = {}); O['preg'] = (O['preg'] || 0) + pc; } } // --preg-real F (entry 237): gestation raises the daily need by F (primates about 0.25: Key & Ross 1999)
+  else a.e -= (0.4 * P.cost) / Math.max(1, S.gest); // growing them: the smaller part of the cost
   if (globalThis.__LED && a.sp === 0) { const O = a._ot || (a._ot = {}); O['preg'] = (O['preg'] || 0) + (0.4 * P.cost) / Math.max(1, S.gest); } // diagnostics only (entry 226b)
   if (a.e < 3) {
     a.preg = null;

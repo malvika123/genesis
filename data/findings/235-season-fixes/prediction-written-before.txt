@@ -10,3 +10,8 @@ Guesses:
  - B1: still a collapse, but slower than entry 233's full set (0 alive): 10-60 alive of ~240.
  - B2: better than B1 by 20+ alive; I give ~30% odds that B2 reaches A0's survival.
  - If A1 does not beat A0 by more than the four-world noise (~8 alive), walking cost was not a main cause and I say so.
+
+--- Added 13 Dec 2026, before any full run: entry 237 body fixes (all off by default) ---
+--valley-speed 12 (all kinds at globe km per step, capped 1 square = 250 m per 15 min), --thirst-days 5, --climb-physics (12 m nest), --need-wakes, --preg-real 0.25.
+Extra arms: A2 = A1 + valley-speed 12 (entry 138 redone with walking cost fixed); A3 = A2 + give-fair, thirst-days 5, climb-physics, need-wakes, preg-real 0.25; B3 = B2 + valley-speed 12, thirst-days 5, climb-physics, need-wakes, preg-real 0.25.
+Guesses: A2 at least as good as A1 (entry 138's loss with speed came mostly from paying 12x per km) - 55% confident; more predator deaths in A2 than A1 (more meetings, entry 138) - 75%. A3 within noise of A2 (the body fixes push both ways: pregnancy and thirst harder, climbing and waking easier). B3 better than B2 by 10+ alive - 50%.
