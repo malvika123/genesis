@@ -1,0 +1,29 @@
+# Survival scan, 13 Dec 2026
+
+The owner asked for a scan of the code for bugs and gaps that could stop the hominins surviving the way real hominins did. This scan covered every place energy or water enters or leaves a hominin's body (`src/sim.js`), the walking code, per-step chances that are not tied to the clock, pregnancy and nursing, and the settings for each kind (`src/config.js`). It did **not** cover the brain and learning code (`brain.js`, `lessons.js`), how predators choose what to do, or the mating reward (cloud review step 1).
+
+## Bugs (units wrong)
+
+| # | What | Where | Size | Switch (off by default) |
+|---|---|---|---|---|
+| 1 | Walking one valley square is charged as walking 3 km (the globe's square). A valley square is 250 m, so walking costs 12 times too much. | `walkCost`, sim.js | Effort was about 2.3 of about 12 units a day (entry 226), most of it walking; fixed, about 0.2 | `--walk-square` (entry 236) |
+| 2 | When a mother gives food she loses 12 units and the child gains 12. But units are relative to body size, so the same food is worth several times more to a small child. Most of the food was lost. | A_GIVE, sim.js | Gift cost mothers more than it helped (entries 226b, 233) | `--give-fair` (entry 235) |
+| 3 | Walking speed is set in globe squares per step, so in the valley a hominin walks about 150 m an hour (about 12 times too slow). Known (entry 138), but entry 138's verdict that faster walking kills was measured with bug 1 in place: at 12 times the speed it also paid 12 times too much per km. That verdict needs re-running with `--walk-square`. | `mvv`, sim.js | Large: slow to reach food and water | `--valley-speed` (exists) |
+| 4 | Fixed-habit probe (my own): v1 ignored river water and v2 fled every hunter in sight. Both are fixed (v3). | `fixedHabit` | The probe only | `--fixed-habit-probe` |
+
+## Gaps (numbers far from the real record)
+
+| # | What | Direction |
+|---|---|---|
+| 5 | Pregnancy costs 8.8 units in all (real: roughly 10-20% more energy a day for about 7 months, well over 100 units). Milk's fixed cost is 13 units over 4 years. The real nursing cost is the 0.03 per nursing step paid by the mother (about 3 units a day). | Too easy on mothers |
+| 6 | Water: 4 units a day out of 100, so about 25 days without drinking (real: a few days in heat). | Too easy |
+| 7 | Hunger and thirst do not wake a sleeper; only pain does. | Small |
+| 8 | Climbing a tree costs 0.2 units (about 14 times the physics). | Small (about 2% of a day) |
+| 9 | Falling out of a tree asleep: 0.00005 per step, about one fall per sleeper in two years, 12 hp each. | Probably high; unsourced |
+| 10 | Full to dead after 10-14 days without food (entry 164); real primates last weeks. `--fat-f` did not fix female starvation (entry 213). | Too harsh |
+| 11 | Hearing and "close enough to watch" assume 3 km squares (`talk.js`, `--honest-who`). | Not checked for effect |
+| 12 | Environment timescales (entries 229-233): fixed behind switches. Leaf calendar, soil store of 330 mm and a year's spin-up were built in entry 235. | Being tested |
+
+## Tests queued (prediction in `data/findings/235-season-fixes/prediction-written-before.txt`)
+
+Seeds 1-4, 365 days: A0 (old world), A1 (+walk-square), B1 (corrected world + give-fair, leaf-cal, soil 330, spin-up), B2 (B1 + walk-square). The identical-worlds check for the new switches runs before any merge to develop.
