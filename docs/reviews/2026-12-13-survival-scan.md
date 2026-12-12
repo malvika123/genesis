@@ -37,3 +37,8 @@ The owner asked for a scan of the code for bugs and gaps that could stop the hom
 ## Tests queued (prediction in `data/findings/235-season-fixes/prediction-written-before.txt`)
 
 Seeds 1-4, 365 days: A0 (old world), A1 (+walk-square), A2 (A1 + real speed), A3 (A2 + all body fixes), B1 (corrected world + give-fair, leaf-cal, soil 330, spin-up), B2 (B1 + walk-square), B3 (B2 + real speed + body fixes). The identical-worlds check for the new switches runs before any merge to develop.
+
+## Found later, 13 Dec
+
+- **Feeding speed (fixed behind `--intake-rate`, entry 239).** One 15-minute bite of fruit could give a 30 kg female about 49 units (about 9,000 kcal, six days of food). Wild chimpanzees take in ripe fruit at 12.2 kcal a minute, young leaves 7.8, pith 6.0, seeds 2.8, and feed about 304 minutes a day (Kibale; Uwimbabazi et al.). With the switch one step gives at most about 1 unit of fruit. Meat, nuts and marrow are not capped yet.
+- **Sleep length (not changed).** Hominins sleep about 8 hours; chimpanzees sleep about 9.7 (Samson & Nunn 2015) and spend about 11-12 hours in the nest. Small effect on energy; listed.
