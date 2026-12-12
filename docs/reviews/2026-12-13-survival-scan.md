@@ -24,6 +24,16 @@ The owner asked for a scan of the code for bugs and gaps that could stop the hom
 | 11 | Hearing and "close enough to watch" assume 3 km squares (`talk.js`, `--honest-who`). | Not checked for effect |
 | 12 | Environment timescales (entries 229-233): fixed behind switches. Leaf calendar, soil store of 330 mm and a year's spin-up were built in entry 235. | Being tested |
 
+## Fixed 13 Dec (all switches, off by default; entry 237)
+
+- 3: `--valley-speed 12` (exists): every kind at the globe's km per step, capped at one 250 m square per 15 minutes.
+- 5: `--preg-real 0.25`: gestation raises the daily need by 25% (primates: Key & Ross 1999). Lactation (about 32% while nursing) left as is: inside the primate range of 50-100% only at its low end, noted.
+- 6: `--thirst-days 5`: a full body lasts 5 days without drinking before heat; the heat drain makes it about 3-4 days in heat (Tipton 2025: about 3 days in heat, a week or more in comfort).
+- 7: `--need-wakes`: below 20 energy or 20 water a hominin does not sleep on (an assumption).
+- 8: `--climb-physics`: climbing to a nest 12 m up costs what lifting the body costs at 25% efficiency (nest height an assumption).
+- 9 (tree falls) and 10 (days to starve): not changed. No evidence found for fall rates, and chimpanzees are lean with a small fat margin (Pontzer et al.), so 10-14 days may be close; kept as open questions.
+- 11 (hearing on 3 km squares): not changed yet.
+
 ## Tests queued (prediction in `data/findings/235-season-fixes/prediction-written-before.txt`)
 
-Seeds 1-4, 365 days: A0 (old world), A1 (+walk-square), B1 (corrected world + give-fair, leaf-cal, soil 330, spin-up), B2 (B1 + walk-square). The identical-worlds check for the new switches runs before any merge to develop.
+Seeds 1-4, 365 days: A0 (old world), A1 (+walk-square), A2 (A1 + real speed), A3 (A2 + all body fixes), B1 (corrected world + give-fair, leaf-cal, soil 330, spin-up), B2 (B1 + walk-square), B3 (B2 + real speed + body fixes). The identical-worlds check for the new switches runs before any merge to develop.
