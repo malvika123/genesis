@@ -120,11 +120,11 @@ function updateFire() {
       d = dryness(i),
       // the fire a square's fuel can carry: grass and trees by how dry they are, sticks almost always
       can = Math.min(1, grassWood * d + 0.08 * stick[i] * stickDry(i));
-    f += 0.2 * (can - f);
+    f += (SOC.fireClock ? 0.7 : 0.2) * (can - f); // --fire-clock (entry 232): a square's fire follows its fuel within a step or two, as a passing front does
     if (RAIN[i] > 0.004) f -= 0.4;
     else if (RAIN[i] > 0.002) f -= 0.15;
     // it burns what is there: grass fast, trees slowly, sticks one by one
-    food[i] = Math.max(0, food[i] - 0.08 * f);
+    food[i] = Math.max(0, food[i] - (SOC.fireClock ? 0.5 : 0.08) * f); // --fire-clock: grass in a 250 m square burns out in about two 15-minute steps (spread 0.12-0.14 m/s: Lamto savanna, Ivory Coast)
     tree[i] = Math.max(0, tree[i] - 0.02 * f);
     if (stick[i] && rnd() < 0.12 * f) stick[i]--;
     // fruit burns; nuts on the ground roast in it
@@ -155,7 +155,7 @@ function updateFire() {
         along = (u * dx + v * dy) / (ws * L), // +1 straight downwind
         windF = 1 + 2 * Math.max(-0.4, along) * Math.min(1, ws / 0.25),
         slopeF = 1 + clamp((alt[j] - alt[i]) * 3, -0.5, 1.5),
-        p = 0.12 * f * fj * dryness(j) * windF * slopeF;
+        p = (SOC.fireClock ? 0.25 : 0.12) * f * fj * dryness(j) * windF * slopeF; // --fire-clock: with squares burning for two steps instead of thirty, the chance per step to light a neighbour is raised so the front still travels about half a square a step downwind
       if (rnd() < p) ignite(j, 0.1);
     }
   }

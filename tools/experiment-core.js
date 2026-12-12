@@ -235,6 +235,7 @@
     { key: 'valleyRainMm', kind: 'num', def: 0, flag: 'valley-rain-mm', label: 'With weather-year: rain in a valley year, millimetres (0 = as recorded); real Hadar in the Pliocene about 800-1200, today near 400', min: 0, max: 3000, cfg: true },
     { key: 'petMm', kind: 'num', def: 2000, flag: 'pet-mm', label: 'With weather-year: potential evaporation from the soil, millimetres a year (central Afar about 2000)', min: 200, max: 4000, cfg: true },
     { key: 'soilCapMm', kind: 'num', def: 120, flag: 'soil-cap-mm', label: 'Millimetres of plant-available water that one unit of soil moisture stands for (an assumption; about 120 for a metre of loam)', min: 30, max: 400, cfg: true },
+    { key: 'fireClock', kind: 'on', def: false, flag: 'fire-clock', label: 'Fire: a grass square burns out in about two 15-minute steps (a front passing at 0.12-0.14 m/s), not about thirty', cfg: true },
     { key: 'weatherYear', kind: 'on', def: false, flag: 'weather-year', label: 'Valley weather: stretch the recorded Gona weather (a 288-step year) to the valley\'s own year, so rain seasons last months, not hours', cfg: true },
     { key: 'digSoil', kind: 'num', def: 0, flag: 'dig-soil', label: 'Test arm: bare-hand digging fails on dry ground: the chance is dig-bare on soaked soil and (1 minus this) times that on bone-dry soil (0 = the same everywhere)', min: 0, max: 1, cfg: true },
     { key: 'digBare', kind: 'num', def: 0.15, flag: 'dig-bare', label: 'Chance a bare-handed try at digging roots succeeds (an assumption; 0.15 until tested)', min: 0.05, max: 1, cfg: true },
