@@ -27,7 +27,7 @@ The owner asked for a scan of the code for bugs and gaps that could stop the hom
 ## Fixed 13 Dec (all switches, off by default; entry 237)
 
 - 3: `--valley-speed 12` (exists): every kind at the globe's km per step, capped at one 250 m square per 15 minutes.
-- 5: `--preg-real 0.25`: gestation raises the daily need by 25% (primates: Key & Ross 1999). Lactation (about 32% while nursing) left as is: inside the primate range of 50-100% only at its low end, noted.
+- 5: `--preg-real 0.25`: gestation raises the daily need by 25% (primates: Key & Ross 1999). Lactation (about 32% more while nursing) left as is for now: below the primate range of 50-100% (Key & Ross 1999), so mothers may have it too easy here; a later arm.
 - 6: `--thirst-days 5`: a full body lasts 5 days without drinking before heat; the heat drain makes it about 3-4 days in heat (Tipton 2025: about 3 days in heat, a week or more in comfort).
 - 7: `--need-wakes`: below 20 energy or 20 water a hominin does not sleep on (an assumption).
 - 8: `--climb-physics`: climbing to a nest 12 m up costs what lifting the body costs at 25% efficiency (nest height an assumption).
