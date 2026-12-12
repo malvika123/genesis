@@ -1,0 +1,3 @@
+Written 12 Dec before arm D. The split (60 days, four worlds): roots alone 89 hunger deaths, grass alone 80, young leaves alone 108, all three with wean-care 159 (B, no wean-care) and the full set 167 by day 60. Arm D = real weather and fire clock with none of the three clocks and no wean-care, same seeds and days: the base for those numbers.
+Expect: D about 50-60 hunger deaths (arm C, with wean-care, had 58), so roots add about 30, grass about 25, leaves about 50, which together add up to less than the 100 the three cost jointly (interaction).
+Wrong if: D is already near 80 or more (then the weather and fire alone starve the band and the clocks add little), or under 30.
