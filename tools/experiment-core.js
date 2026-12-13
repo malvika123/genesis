@@ -251,6 +251,7 @@
     { key: 'starveSlow', kind: 'num', def: undefined, min: 0, max: 0.5, flag: 'starve-slow', label: 'A starving body burns up to this share less as its store falls below half (fasts: 15-25%; valley default 0.2)', cfg: true },
     { key: 'adaptiveReward', kind: 'on', def: undefined, flag: 'adaptive-reward', label: 'Big moments (sleep replay, path replay, copying) are judged against the creature\'s own recent rewards, not a fixed 0.3 (valley default)', cfg: true },
     { key: 'smallPreySense', kind: 'on', def: undefined, flag: 'small-prey-sense', label: 'Prey too big to attack is not felt as prey beside (valley default)', cfg: true },
+    { key: 'founderNursing', kind: 'on', def: false, flag: 'founder-nursing', label: 'The starting mothers of young children are nursing them and do not cycle until the nursing time ends, as every mother who gives birth in the world is', cfg: true },
     { key: 'coverCut', kind: 'num', def: 0, min: 0, max: 0.5, flag: 'valley-cover-cut', label: 'Tree cover a square needs to bear fruit and leaves (0 = old rule: 0.25 and 0.3, set for the globe\'s 3 km squares; 0.02 = a few trees in 6.25 ha)', cfg: true },
     { key: 'digNet', kind: 'on', def: false, flag: 'dig-net', label: 'The root feeding rate is the net rate per step of digging, not capped again after the chance of success', cfg: true },
     { key: 'drinkLitres', kind: 'on', def: false, flag: 'drink-litres', label: 'A drink takes the litres drunk from a pan, not 10 mm off the whole 6.25 ha square', cfg: true },

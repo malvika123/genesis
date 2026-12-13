@@ -275,6 +275,7 @@ function buildWorld(cfg) {
   SOC.coverCut = +cfg.coverCut || 0; // entry 250 (off = 0): the cover a square needs for fruit and leaves (old 0.25 and 0.3)
   SOC.digNet = !!cfg.digNet; // entry 250 (off)
   SOC.drinkLitres = !!cfg.drinkLitres; // entry 250 (off)
+  SOC.founderNursing = !!cfg.founderNursing; // entry 251 (off): starting mothers of young children are nursing and do not cycle
   SOC.diurnal = +(cfg.diurnalRange ?? (cfg.valley ? 12 : 0)) || 0; // entry 248b: the day's course of air temperature (valley default 12 C)
   SOC.bodyHeat = !!(cfg.bodyHeat ?? cfg.valley); // entry 248: body temperature and sweating (valley default)
   SOC.sunHeat = +cfg.sunHeat || 0; // entry 246 (off = 0)
@@ -520,6 +521,14 @@ function makeBand(ppl = ag.filter((a) => a.sp === 0)) {
     if (!mo) continue;
     c.mom = mo;
     if (!mo.kid || mo.kid.age > c.age) mo.kid = c;
+    // --founder-nursing (entry 251): a mother of a child still in the nursing time does not cycle until it ends, and is nursing it (milk), as every
+    // mother who gives birth in the world is; before, the starting mothers of young children all cycled and mated (chimpanzee mothers do not cycle
+    // for 3.9 years at Gombe and 4.6 at Mahale after a birth: Deschner et al. 2007). The model's own nursing time S.cd is kept.
+    if (SOC.founderNursing && c.age < mo.S.cd) {
+      const rem = Math.round(mo.S.cd - c.age);
+      mo.cd = Math.max(mo.cd, rem);
+      if (!mo.milk || mo.milk.left < rem) mo.milk = { cost: 0.6 * (10 + (mo.S.yc ?? 12)), left: rem };
+    }
     c.x = mo.x;
     c.y = mo.y;
     c.bond = 0.6;
