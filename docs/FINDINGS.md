@@ -3378,6 +3378,18 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Trust.** High for the split (large counts, four worlds); the root share depends on one assumption.
 
+### 240b. The fixed-habit probe in the fully fixed world dies of thirst (F3: 1 of 240 alive, 237 thirst; F4: 0 alive, 122 thirst in the first month); the learners do better (B3 40, B4 16): the probe's simple water rule is too crude for this world, so it says nothing about the world — Dec 2026
+
+**Version.** Branch `season-fixes`, f9fc157. `data/findings/235-season-fixes/` arms F3 (B3 + `--fixed-habit-probe`) and F4 (B4 + probe), seeds 1-4, 365 days.
+
+**Result.** F3: 1/240 alive; thirst 237, predator 2; thirst deaths in every month (33, 34, 44, 35, 11, 8, 12, 35, ...). F4: 0/240; thirst 130 (122 in the first month), hunger 108, predator 2.
+
+**Against the prediction (written before).** F3 above 80 alive: **wrong** (1). F4 above 60: **wrong** (0). Predator deaths stay high: **wrong** (2).
+
+**Interpretation.** The probe drinks only when water drops below 40 and looks for water only within sight while staying within 10 squares of the band. With a body that lasts 5 days without water (`--thirst-days 5`), 40 leaves two days, and in the dry valley water is often farther than sight. Under real feeding speed it eats all day and dies of thirst in the first month. The learners, who move with the band and remember, do better. The probe answered the old world's question (entry 234b) but is too crude for this one: it cannot separate world from brain here. Predators barely touch the probe (2 deaths): it flees an awake hunter within 3 squares and keeps close to the band, which is worth noting against the learners' 50-70.
+
+**Lesson.** A diagnostic must be as capable as a plain animal in the world it tests. Not repaired: the next tests (entry 241) are of the learners with a practice year.
+
 ### 235-240. The fix test: correcting the walking cost alone changes nothing; real walking speed halves hunger deaths but triples predator deaths; real feeding speed starves most of the band in its first four months; the corrected world with every fix keeps 40 of 244 alive (none of the fixes is on by default) — Dec 2026
 
 **Version.** Branch `season-fixes`, commits 19f08df-7c4cd0f. New switches, all off by default: `--walk-square` (235/236: walking a valley square costs 250 m, not 3 km), `--give-fair` (a gift is worth the same food to the child as to the mother), `--leaf-cal` (young leaves flush 30 days before the rains, from the record's rain calendar), `--spinup-days` (a year of weather and plant growth before the band arrives), `--thirst-days`, `--climb-physics`, `--need-wakes`, `--preg-real` (237), `--sound-square` (238), `--intake-rate` (239), `--pans` (240). Scan behind them: `docs/reviews/2026-12-13-survival-scan.md`.
