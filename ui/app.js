@@ -3521,7 +3521,7 @@ function startWorld(then) {
   let d = 0;
   const step = () => {
     if (tok !== settleTok) return; // a newer start replaced this one
-    const n = Math.min(3, total - d);
+    const n = 1; // one day at a time (about a second), so the page answers between days
     envSpinup(n);
     d += n;
     $('play').textContent = 'Settling the valley: month ' + Math.min(12, Math.ceil((d / total) * 12)) + ' of 12';
