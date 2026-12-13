@@ -3506,14 +3506,41 @@ function onExtinct() {
   running = false;
   $('play').textContent = 'Play';
 }
+// The valley first lives a year of weather, soil and plants before the band arrives (entry 235; the realistic world is the
+// default, the owner 13 Dec 2026). That year takes minutes, so the page runs it in small pieces and shows how far it has
+// got, instead of freezing. The result is the same world: the same days in the same order.
+let settleTok = 0;
+function startWorld(then) {
+  const cfg = readCfg(),
+    tok = ++settleTok,
+    total = cfg.valley && !cfg.practiceDays ? REAL_SPINUP : 0;
+  reset(total ? { ...cfg, spinupDays: 0 } : cfg);
+  if (!total) return then();
+  running = false;
+  $('play').disabled = true;
+  let d = 0;
+  const step = () => {
+    if (tok !== settleTok) return; // a newer start replaced this one
+    const n = Math.min(3, total - d);
+    envSpinup(n);
+    d += n;
+    $('play').textContent = 'Settling the valley: month ' + Math.min(12, Math.ceil((d / total) * 12)) + ' of 12';
+    if (d < total) return setTimeout(step, 0);
+    $('play').disabled = false;
+    then();
+  };
+  $('play').textContent = 'Settling the valley…';
+  setTimeout(step, 0);
+}
 $('reset').onclick = () => {
   FLAT.n = 0;
   GL.tdata = null;
   if (G3D.ok) G3D.repaint();
-  reset(readCfg());
-  fillIdeas();
-  running = true;
-  $('play').textContent = 'Pause';
+  startWorld(() => {
+    fillIdeas();
+    running = true;
+    $('play').textContent = 'Pause';
+  });
   showTab('world');
 };
 function fillIdeas() {
@@ -3879,7 +3906,10 @@ $('dmin').onclick = () => {
 };
 new ResizeObserver(fit).observe($('stage'));
 window.addEventListener('resize', fit);
-reset(readCfg());
-fillIdeas();
+startWorld(() => {
+  fillIdeas();
+  running = true;
+  $('play').textContent = 'Pause';
+});
 setView('globe');
 loop();

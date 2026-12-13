@@ -4,6 +4,8 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
+- **The realistic valley is the default** (the owner, 13 Dec 2026: keep every fix that matches the real world, whatever the result; entries 229-240): in the valley, walking costs and speed per real 250 m square, fair food gifts, real feeding speed, a 5-day thirst limit, a 25% pregnancy cost, hunger and thirst wake a sleeper, climbing by physics, sound by 250 m squares, the leaf and environment calendars, pans, a 330 mm soil store and a settling year before the band arrives. The globe keeps its old rules. Each fix can be set back for comparison (`--no-<flag>` or `--<flag> false`). All 100 tests pass. The settling year takes about 6½ minutes, so the valley page runs it in small pieces and shows "Settling the valley: month N of 12" instead of freezing.
+
 - **The valley in 3D, at true size** (`ui/valley3d.js`, docs/design/valley-3d.md): on the valley page, zoom from 85 km up down to the ground, drag, turn and tilt like a map app; trees, bushes, grass and boulders at real sizes near the camera; hominins about 1.3 m tall; the Eyes view works in the valley again. Drawing only.
 - **Entry 137:** 30 years open valley against walled: the walls make no difference, but both fall about 9% a year (cause not yet counted).
 

@@ -17,6 +17,9 @@ const plural = (n) =>
 // again from the same seed, identical, and each founder keeps the brain it trained. Learned knowledge is never
 // inherited, so every child is still born knowing nothing. cfg.practiceDays sets how long; it is 0 (off) by default
 // everywhere — in a test it did not reduce hunger and drowning doubled (the owner, 12 Nov 2026); cfg.naive skips it.
+// The realistic world is the default (the owner, 13 Dec 2026: keep every fix that matches the real world, whatever the
+// result; entries 229-240), in the valley (the globe keeps its own scale). Each can be set back to the old rule for comparison (cfg key false, or the --no-/--old- flags).
+const REAL_SPINUP = 365;
 function reset(cfg = {}) {
   const days = cfg.naive ? 0 : cfg.practiceDays ?? 0,
     seed = SEED;
@@ -35,7 +38,7 @@ function reset(cfg = {}) {
     return;
   }
   buildWorld(cfg);
-  if (cfg.spinupDays > 0) envSpinup(cfg.spinupDays); // entry 235 (off): the landscape's past before the band arrives
+  if ((cfg.spinupDays ?? (cfg.valley ? REAL_SPINUP : 0)) > 0) envSpinup(cfg.spinupDays ?? REAL_SPINUP); // entry 235 (off): the landscape's past before the band arrives
 }
 function buildWorld(cfg) {
   SEED2 = (SEED ^ 0x9e3779b9) | 0; // the separate stream for later traits (state.js)
@@ -251,26 +254,26 @@ function buildWorld(cfg) {
   SOC.follow = cfg.follow ?? 0; // entry 161: pull toward own kind seen a little way off, harder the farther (0 = none, the old rule; an assumption)
   SOC.valleyRainMm = cfg.valleyRainMm ?? 0; // entry 229 (0 = as the record): millimetres of rain in a valley year, with --weather-year
   SOC.petMm = cfg.petMm ?? 2000; // entry 229: potential evaporation, mm a year (central Afar about 2000, Copernicus 2024; Gona itself not found)
-  SOC.soilCapMm = cfg.soilCapMm ?? 120; // entry 229: millimetres of plant-available water that one unit of soil moisture stands for (an assumption)
-  SOC.clkRoot = cfg.envClock || cfg.clkRoot ? 1 : 0; SOC.clkGrass = cfg.envClock || cfg.clkGrass ? 1 : 0; SOC.clkLeaf = cfg.envClock || cfg.clkLeaf ? 1 : 0; // entry 233: --env-clock sets all three; the parts can be tested alone
-  SOC.envClock = cfg.envClock ? 1 : 0; // entry 233 (off): slow environment rates on the valley year: roots about two years, grass about 12 weeks, young leaves weeks
-  SOC.pans = cfg.pans ? 1 : 0; // entry 240 (off): water stands only in low-lying pans, and lasts
+  SOC.soilCapMm = cfg.soilCapMm ?? (cfg.valley ? 330 : 120); // entry 229: millimetres of plant-available water that one unit of soil moisture stands for (an assumption)
+  SOC.clkRoot = (cfg.envClock ?? !!cfg.valley) || cfg.clkRoot ? 1 : 0; SOC.clkGrass = (cfg.envClock ?? !!cfg.valley) || cfg.clkGrass ? 1 : 0; SOC.clkLeaf = (cfg.envClock ?? !!cfg.valley) || cfg.clkLeaf ? 1 : 0; // entry 233: --env-clock sets all three; the parts can be tested alone
+  SOC.envClock = (cfg.envClock ?? !!cfg.valley) ? 1 : 0; // entry 233 (off): slow environment rates on the valley year: roots about two years, grass about 12 weeks, young leaves weeks
+  SOC.pans = (cfg.pans ?? !!cfg.valley) ? 1 : 0; // entry 240 (off): water stands only in low-lying pans, and lasts
   SOC.panShare = 0.03; SOC.panCatch = 10; SOC.panLossMm = 10; SOC.panMaxMm = 1000; // entry 240: 3% of land in pans, each fed by 10 squares' run-off, losing 10 mm a day, at most 1 m deep (assumptions)
-  SOC.intakeRate = cfg.intakeRate ? 1 : 0; // entry 239 (off): real feeding rates cap what one step can give
+  SOC.intakeRate = (cfg.intakeRate ?? !!cfg.valley) ? 1 : 0; // entry 239 (off): real feeding rates cap what one step can give
   SOC.rateFruit = 12.2; SOC.rateLeaf = 7.8; SOC.rateRoot = 6.0; SOC.rateInsect = 2.8; // kcal a minute (entry 239; Kibale chimpanzees; roots and termites by hand: assumptions)
-  SOC.soundSq = cfg.soundSquare ? 1 : 0; // entry 238 (off): sound distances in the valley use 250 m squares
-  SOC.thirstDays = +cfg.thirstDays || 0; // entry 237 (off = 0)
-  SOC.climbPhys = cfg.climbPhysics ? 1 : 0; // entry 237 (off)
+  SOC.soundSq = (cfg.soundSquare ?? !!cfg.valley) ? 1 : 0; // entry 238 (off): sound distances in the valley use 250 m squares
+  SOC.thirstDays = +(cfg.thirstDays ?? (cfg.valley ? 5 : 0)) || 0; // entry 237 (off = 0)
+  SOC.climbPhys = (cfg.climbPhysics ?? !!cfg.valley) ? 1 : 0; // entry 237 (off)
   SOC.nestM = 12; // entry 237: nest height in metres for --climb-physics (assumption; chimpanzee nests mostly 10-20 m)
-  SOC.needWakes = cfg.needWakes ? 1 : 0; // entry 237 (off)
-  SOC.pregReal = +cfg.pregReal || 0; // entry 237 (off = 0)
-  SOC.walkSq = cfg.walkSquare ? 1 : 0; // entry 236 (off): walking cost per valley square uses 250 m
-  SOC.giveFair = cfg.giveFair ? 1 : 0; // entry 235 (off): a gift of food is worth more to a smaller body
-  SOC.leafCal = cfg.leafCal ? 1 : 0; // entry 235 (off): tree leaves flush on the season's calendar, about a month before the rains
+  SOC.needWakes = (cfg.needWakes ?? !!cfg.valley) ? 1 : 0; // entry 237 (off)
+  SOC.pregReal = +(cfg.pregReal ?? (cfg.valley ? 0.25 : 0)) || 0; // entry 237 (off = 0)
+  SOC.walkSq = (cfg.walkSquare ?? !!cfg.valley) ? 1 : 0; // entry 236 (off): walking cost per valley square uses 250 m
+  SOC.giveFair = (cfg.giveFair ?? !!cfg.valley) ? 1 : 0; // entry 235 (off): a gift of food is worth more to a smaller body
+  SOC.leafCal = (cfg.leafCal ?? !!cfg.valley) ? 1 : 0; // entry 235 (off): tree leaves flush on the season's calendar, about a month before the rains
   SOC.weanCare = cfg.weanCare ? 1 : 0; // entry 233 (off): mothers feed their young only until weaning
   SOC.fixedHabit = cfg.fixedHabit ? 1 : 0; // entry 234 (off): DIAGNOSTIC PROBE, a fixed simple habit replaces the brain
-  SOC.fireClock = cfg.fireClock ? 1 : 0; // entry 232 (off): fire burns each square for about two steps, not thirty
-  SOC.weatherYear = cfg.weatherYear ? 1 : 0; // entry 229 (off): stretch the recorded Gona weather to the valley's real year
+  SOC.fireClock = (cfg.fireClock ?? !!cfg.valley) ? 1 : 0; // entry 232 (off): fire burns each square for about two steps, not thirty
+  SOC.weatherYear = (cfg.weatherYear ?? !!cfg.valley) ? 1 : 0; // entry 229 (off): stretch the recorded Gona weather to the valley's real year
   SOC.digSoil = cfg.digSoil ?? 0; // entry 227 (off = 0): bare-hand digging chance falls on dry ground, by the square's own soil moisture
   SOC.digBare = cfg.digBare ?? 0.15; // chance a bare-handed dig for roots succeeds (an assumption, entry 175 tested 0.4)
   SOC.fidelity = cfg.fidelity ?? 0;
@@ -307,7 +310,7 @@ function buildWorld(cfg) {
   SOC.densMul = cfg.densMul ?? 1; // all hunter densities times this (sensitivity; the extinct kinds' densities are assumptions)
   SOC.treeMin = cfg.treeMin ?? 0.4; // the cover a square needs for a hominin to climb a tree in it
   SOC.nestPull = cfg.nestPull ?? 1; // times the dusk pull to climb
-  SOC.valleySpeed = cfg.valleySpeed ?? 1; // valley only: multiplies every kind's speed in squares per step (see sim.js)
+  SOC.valleySpeed = cfg.valleySpeed ?? 12; // valley only: multiplies every kind's speed in squares per step (see sim.js)
   SOC.densZone = cfg.densZone ?? 1; // squares around each hominin that hold their real share of hunters
   SOC.densTau = cfg.densTau ?? 5; // days over which a gap in the number of hunters is filled by newcomers (an assumption)
   SOC.rescue = cfg.rescue !== false; // newcomers from the wider population when a hunter kind is rare (off: the old closed world)

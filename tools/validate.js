@@ -14,7 +14,7 @@ const DAYS = +args[1], YD = 365;
 const bundle = '--more-hunters --giant-hyena --african-megantereon --more-herds --real-densities --dens-zone 18 --body-model --young-leaves --termites --hom-avoid --no-big-attacks --valley-prey-scale --people 60 --hom-try 0.01 --pass-cd 96'.split(/\s+/);
 const f = {};
 for (let i = 0; i < bundle.length; i++) { if (!bundle[i].startsWith('--')) continue; const k = bundle[i].slice(2); f[k] = i + 1 < bundle.length && !bundle[i + 1].startsWith('--') ? +bundle[i + 1] : true; }
-f['valley-speed'] = 1; f['dens-tau'] = 1;
+f['dens-tau'] = 1; // valley speed: the world's default (12, the realistic valley, 13 Dec 2026)
 for (let i = 2; i < args.length; i++) if (args[i] === '--set') { const [k, v] = args[++i].split('='); f[k] = v === undefined ? true : isNaN(+v) ? v : +v; }
 const S = X.fromArgs(f), W = 200, HH = 240, KM2 = 0.0625;
 const band = [

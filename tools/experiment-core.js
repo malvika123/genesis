@@ -234,26 +234,26 @@
     { key: 'follow', kind: 'num', def: 0, flag: 'follow', label: 'Strength of the inborn pull toward others of its own kind seen a little way off (0 = none, the old rule; the pull of a mother to her child is about 3)', min: 0, max: 10, cfg: true },
     { key: 'valleyRainMm', kind: 'num', def: 0, flag: 'valley-rain-mm', label: 'With weather-year: rain in a valley year, millimetres (0 = as recorded); real Hadar in the Pliocene about 800-1200, today near 400', min: 0, max: 3000, cfg: true },
     { key: 'petMm', kind: 'num', def: 2000, flag: 'pet-mm', label: 'With weather-year: potential evaporation from the soil, millimetres a year (central Afar about 2000)', min: 200, max: 4000, cfg: true },
-    { key: 'soilCapMm', kind: 'num', def: 120, flag: 'soil-cap-mm', label: 'Millimetres of plant-available water that one unit of soil moisture stands for (an assumption; about 120 for a metre of loam)', min: 30, max: 400, cfg: true },
-    { key: 'envClock', kind: 'on', def: false, flag: 'env-clock', label: 'Environment on the valley year: roots regrow over about two years, grass over about 12 weeks, young leaves over weeks', cfg: true },
+    { key: 'soilCapMm', kind: 'num', def: undefined, flag: 'soil-cap-mm', label: 'Millimetres of plant-available water that one unit of soil moisture stands for (an assumption; about 120 for a metre of loam)', min: 30, max: 400, cfg: true },
+    { key: 'envClock', kind: 'on', def: undefined, flag: 'env-clock', label: 'Environment on the valley year: roots regrow over about two years, grass over about 12 weeks, young leaves over weeks', cfg: true },
     { key: 'clkRoot', kind: 'on', def: false, flag: 'clock-roots', label: 'Only the roots of the environment clock: roots regrow over about two years', cfg: true },
     { key: 'clkGrass', kind: 'on', def: false, flag: 'clock-grass', label: 'Only the grass of the environment clock: grass regrows over about 12 weeks', cfg: true },
     { key: 'clkLeaf', kind: 'on', def: false, flag: 'clock-leaves', label: 'Only the young leaves of the environment clock: 30 days to regrow, 15 to drop', cfg: true },
     { key: 'weanCare', kind: 'on', def: false, flag: 'wean-care', label: 'Mothers feed their young only until weaning, as chimpanzee mothers do', cfg: true },
     { key: 'fixedHabit', kind: 'on', def: false, flag: 'fixed-habit-probe', label: 'DIAGNOSTIC PROBE (never a result): brains bypassed by a fixed simple habit (eat when hungry, drink, flee, sleep, stay with the band; no learning, no mating)', cfg: true },
-    { key: 'spinupDays', kind: 'num', def: 0, flag: 'spinup-days', min: 0, max: 5000, label: 'Days of weather, soil and plant growth before the band arrives (0 = none; 365 + k starts the band k days into the year)', cfg: true },
-    { key: 'leafCal', kind: 'on', def: false, flag: 'leaf-cal', label: 'Tree leaves flush on the season calendar, about a month before the rains (needs --weather-year)', cfg: true },
-    { key: 'pans', kind: 'on', def: false, flag: 'pans', label: 'Rain water stands only in low pans (3% of land) and lasts weeks to months, not on every square for a few days (needs --weather-year)', cfg: true },
-    { key: 'intakeRate', kind: 'on', def: false, flag: 'intake-rate', label: 'Real feeding speed: one 15-minute step gives at most what wild chimpanzees take in (fruit 12.2 kcal a minute, leaves 7.8, roots 6, termites 2.8)', cfg: true },
-    { key: 'soundSquare', kind: 'on', def: false, flag: 'sound-square', label: 'Sound in the valley travels over real 250 m squares, not 3 km ones', cfg: true },
-    { key: 'thirstDays', kind: 'num', def: 0, min: 0, max: 60, flag: 'thirst-days', label: 'Days a full hominin lasts without drinking, before heat (0 = old rule, 25 days)', cfg: true },
-    { key: 'climbPhysics', kind: 'on', def: false, flag: 'climb-physics', label: 'Climbing to a nest costs what lifting the body 12 m costs', cfg: true },
-    { key: 'needWakes', kind: 'on', def: false, flag: 'need-wakes', label: 'A hominin below 20 energy or 20 water does not sleep on', cfg: true },
-    { key: 'pregReal', kind: 'num', def: 0, min: 0, max: 1, flag: 'preg-real', label: 'Pregnancy raises the daily energy need by this share (primates about 0.25; 0 = old rule)', cfg: true },
-    { key: 'walkSquare', kind: 'on', def: false, flag: 'walk-square', label: 'Walking cost per valley square uses its real 250 m, not the globe square of 3 km', cfg: true },
-    { key: 'giveFair', kind: 'on', def: false, flag: 'give-fair', label: 'Food a mother gives is worth more to a smaller child (12 x the size ratio), not 12 either way', cfg: true },
-    { key: 'fireClock', kind: 'on', def: false, flag: 'fire-clock', label: 'Fire: a grass square burns out in about two 15-minute steps (a front passing at 0.12-0.14 m/s), not about thirty', cfg: true },
-    { key: 'weatherYear', kind: 'on', def: false, flag: 'weather-year', label: 'Valley weather: stretch the recorded Gona weather (a 288-step year) to the valley\'s own year, so rain seasons last months, not hours', cfg: true },
+    { key: 'spinupDays', kind: 'num', def: undefined, flag: 'spinup-days', min: 0, max: 5000, label: 'Days of weather, soil and plant growth before the band arrives (0 = none; 365 + k starts the band k days into the year)', cfg: true },
+    { key: 'leafCal', kind: 'on', def: undefined, flag: 'leaf-cal', label: 'Tree leaves flush on the season calendar, about a month before the rains (needs --weather-year)', cfg: true },
+    { key: 'pans', kind: 'on', def: undefined, flag: 'pans', label: 'Rain water stands only in low pans (3% of land) and lasts weeks to months, not on every square for a few days (needs --weather-year)', cfg: true },
+    { key: 'intakeRate', kind: 'on', def: undefined, flag: 'intake-rate', label: 'Real feeding speed: one 15-minute step gives at most what wild chimpanzees take in (fruit 12.2 kcal a minute, leaves 7.8, roots 6, termites 2.8)', cfg: true },
+    { key: 'soundSquare', kind: 'on', def: undefined, flag: 'sound-square', label: 'Sound in the valley travels over real 250 m squares, not 3 km ones', cfg: true },
+    { key: 'thirstDays', kind: 'num', def: undefined, min: 0, max: 60, flag: 'thirst-days', label: 'Days a full hominin lasts without drinking, before heat (0 = old rule, 25 days)', cfg: true },
+    { key: 'climbPhysics', kind: 'on', def: undefined, flag: 'climb-physics', label: 'Climbing to a nest costs what lifting the body 12 m costs', cfg: true },
+    { key: 'needWakes', kind: 'on', def: undefined, flag: 'need-wakes', label: 'A hominin below 20 energy or 20 water does not sleep on', cfg: true },
+    { key: 'pregReal', kind: 'num', def: undefined, min: 0, max: 1, flag: 'preg-real', label: 'Pregnancy raises the daily energy need by this share (primates about 0.25; 0 = old rule)', cfg: true },
+    { key: 'walkSquare', kind: 'on', def: undefined, flag: 'walk-square', label: 'Walking cost per valley square uses its real 250 m, not the globe square of 3 km', cfg: true },
+    { key: 'giveFair', kind: 'on', def: undefined, flag: 'give-fair', label: 'Food a mother gives is worth more to a smaller child (12 x the size ratio), not 12 either way', cfg: true },
+    { key: 'fireClock', kind: 'on', def: undefined, flag: 'fire-clock', label: 'Fire: a grass square burns out in about two 15-minute steps (a front passing at 0.12-0.14 m/s), not about thirty', cfg: true },
+    { key: 'weatherYear', kind: 'on', def: undefined, flag: 'weather-year', label: 'Valley weather: stretch the recorded Gona weather (a 288-step year) to the valley\'s own year, so rain seasons last months, not hours', cfg: true },
     { key: 'digSoil', kind: 'num', def: 0, flag: 'dig-soil', label: 'Test arm: bare-hand digging fails on dry ground: the chance is dig-bare on soaked soil and (1 minus this) times that on bone-dry soil (0 = the same everywhere)', min: 0, max: 1, cfg: true },
     { key: 'digBare', kind: 'num', def: 0.15, flag: 'dig-bare', label: 'Chance a bare-handed try at digging roots succeeds (an assumption; 0.15 until tested)', min: 0.05, max: 1, cfg: true },
     { key: 'fidelity', kind: 'num', def: 0, flag: 'fidelity', label: 'Site fidelity: the strength of the pull back toward the centre of the places a person has been (0 = off)', min: 0, max: 10, cfg: true },
@@ -284,7 +284,7 @@
     { key: 'densMul', kind: 'num', def: 1, flag: 'dens-mul', label: 'All hunter densities times this (sensitivity)', min: 0, max: 10, cfg: true },
     { key: 'treeMin', kind: 'num', def: 0.4, flag: 'tree-min', label: 'Tree cover a square needs for a hominin to climb a tree in it (0.4 was set for the globe\'s 3 km squares; an assumption)', min: 0.01, max: 1, cfg: true },
     { key: 'nestPull', kind: 'num', def: 1, flag: 'nest-pull', label: 'Times the dusk pull of a tree-sleeping ape up a tree (an assumption; real chimpanzees nest in trees on 88-97% of nights)', min: 0, max: 20, cfg: true },
-    { key: 'valleySpeed', kind: 'num', def: 1, flag: 'valley-speed', label: 'Valley only: multiplier on every kind\'s speed in squares per step (12 = the globe\'s km per step; an assumption)', min: 0.25, max: 24, cfg: true },
+    { key: 'valleySpeed', kind: 'num', def: undefined, flag: 'valley-speed', label: 'Valley only: multiplier on every kind\'s speed in squares per step (12 = the globe\'s km per step; an assumption)', min: 0.25, max: 24, cfg: true },
     { key: 'densZone', kind: 'num', def: 1, flag: 'dens-zone', label: 'Squares around each hominin that hold their share of hunters (an assumption)', min: 0, max: 4, cfg: true },
     { key: 'densTau', kind: 'num', def: 5, flag: 'dens-tau', label: 'Days over which newcomers fill a gap in hunter numbers (an assumption)', min: 0.5, max: 60, cfg: true },
     { key: 'rescue', kind: 'off', def: true, flag: 'no-rescue', label: 'Newcomers from the wider population arrive when a hunter kind is rare (off: a closed world, where a kind can die out for good)', cfg: true },
@@ -317,7 +317,7 @@
     const v = {};
     for (const s of SETTINGS) {
       if (s.kind === 'num') v[s.key] = a[s.flag] === undefined ? s.def : Number(a[s.flag]);
-      else if (s.kind === 'on') v[s.key] = !!a[s.flag];
+      else if (s.kind === 'on') v[s.key] = a[s.flag] === undefined ? s.def : !(a[s.flag] === false || a[s.flag] === 'false' || a[s.flag] === '0'); // def undefined: the world's own default (the realistic valley, 13 Dec 2026); --flag false turns it off
       else v[s.key] = !a[s.flag];
     }
     return build(v);
@@ -341,6 +341,7 @@
         if (x !== s.def) parts.push('--' + s.flag + ' ' + x);
       } else if (s.kind === 'on') {
         if (x) parts.push('--' + s.flag);
+        else if (x === false && s.def === undefined) parts.push('--' + s.flag + ' false');
       } else if (!x) parts.push('--' + s.flag);
     }
     if (workers > 1) parts.push('--workers ' + workers);
