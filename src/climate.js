@@ -82,7 +82,11 @@ function heatOf(a, night, workC = 0) {
   if (a.sp === 3) return 0;
   const i = idx(a.x, a.y),
     shade = typeof tree !== 'undefined' && tree ? cover(i) : 0;
-  return clamp((cellTemp(i, night) + workC - a.S.hot - 4 * shade - (water[i] ? 6 : 0)) / 12, 0, 1);
+  // --sun-heat S (entry 246, off = 0): air temperature is a shade reading, so the honest term is extra heat in the open sun by day (globe
+  // temperature in sun about 8 C above shade with the air within 1 C: PMC8807448; not savanna, range 5-10 an assumption), cut by cover;
+  // off, the old rule: shade cools 4 C below the air. --water-cool C (entry 246): how much standing in water cools (old 6 C, no source found).
+  const sun = SOC.sunHeat > 0 ? (night ? 0 : SOC.sunHeat * (1 - shade)) : -4 * shade;
+  return clamp((cellTemp(i, night) + workC - a.S.hot + sun - (water[i] ? SOC.waterCool : 0)) / 12, 0, 1);
 }
 function seasonName(y) {
   const h = lat(y) < 0 ? 1 : -1,
