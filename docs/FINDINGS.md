@@ -3378,6 +3378,36 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Trust.** High for the split (large counts, four worlds); the root share depends on one assumption.
 
+### 235-240. The fix test: correcting the walking cost alone changes nothing; real walking speed halves hunger deaths but triples predator deaths; real feeding speed starves most of the band in its first four months; the corrected world with every fix keeps 40 of 244 alive (none of the fixes is on by default) — Dec 2026
+
+**Version.** Branch `season-fixes`, commits 19f08df-7c4cd0f. New switches, all off by default: `--walk-square` (235/236: walking a valley square costs 250 m, not 3 km), `--give-fair` (a gift is worth the same food to the child as to the mother), `--leaf-cal` (young leaves flush 30 days before the rains, from the record's rain calendar), `--spinup-days` (a year of weather and plant growth before the band arrives), `--thirst-days`, `--climb-physics`, `--need-wakes`, `--preg-real` (237), `--sound-square` (238), `--intake-rate` (239), `--pans` (240). Scan behind them: `docs/reviews/2026-12-13-survival-scan.md`.
+
+**Data.** `data/findings/235-season-fixes/` (`who18.js`, `run.sh`, `jobs.txt`, `A*_*.out`, `B*_*.out`, `prediction-written-before.txt`). Seeds 1-4, 365 days, standard settings. Old world: A0 as is; A1 walk-square; A2 A1 + valley speed 12; A3 A2 + give-fair, thirst 5 days, climb physics, need-wakes, pregnancy +25%, sound-square; A4 A3 + intake-rate. Corrected world (weather year, fire clock, environment clocks, leaf calendar, soil 330 mm, a year's spin-up, pans): B1 + give-fair; B2 B1 + walk-square; B3 B2 + speed and body fixes; B4 B3 + intake-rate.
+
+**Result (four worlds summed).**
+
+| Arm | Alive | Hunger | Predator | Thirst | Other |
+|---|---|---|---|---|---|
+| A0 old world | 141/256 | 73 | 42 | 0 | 0 |
+| A1 + walk-square | 138/255 | 75 | 41 | 0 | 1 |
+| A2 + real speed | 103/260 | 24 | 127 | 0 | 6 |
+| A3 + body fixes | 106/254 | 27 | 111 | 8 | 2 |
+| A4 + feeding speed | 20/243 | 153 | 65 | 5 | 0 |
+| B1 corrected world | 5/241 | 209 | 17 | 10 | 0 |
+| B2 + walk-square | 13/241 | 189 | 21 | 18 | 0 |
+| B3 + speed, body fixes | 40/244 | 96 | 50 | 58 | 0 |
+| B4 + feeding speed | 16/240 | 115 | 70 | 39 | 0 |
+
+Share of steps spent eating: about 8-10% in A2/A3 (about 2 hours a day), 34-46% with `--intake-rate` (8-11 hours a day; wild chimpanzees feed about 5 hours a day). Under `--intake-rate` hunger deaths come almost all in the first four months (A4: 13, 43, 53, 26, then 1-4 a month); those who get through then rarely starve. In B3 thirst kills in the first month (16) and again in month 8 (19), the dry season.
+
+**Against the prediction (written before).** A1 cuts hunger deaths by a third: **wrong** (75 against 73); walking cost was not a main cause. B1 keeps 10-60 alive: **wrong** (5). B2 beats B1 by 20+: **wrong** (+8). A2 at least as good as A1: **wrong** (103 against 138); more predator deaths in A2: **right** (127 against 41). A3 within noise of A2: **right**. Fewer predator deaths with longer hearing: **weakly right** (111 against 127, within noise). B3 beats B2 by 10+: **right** (+27). A4 more hunger deaths than A3: **right** (153 against 27). Pans keep thirst under 10 a world: **right** for B1-B2 (2.5 and 4.5), **wrong** for B3-B4 (14.5 and about 10) once a body lasts 5 days without water, as I feared.
+
+**Interpretation.** (1) The walking-cost bug was real but cheap at the old slow speed, so fixing it alone does nothing; it matters only once hominins walk at a real pace. (2) At real speed hominins reach food: hunger deaths fall by two thirds. But they also walk into predators three times as often. Real hominins and chimpanzees meet predators too, and survive by being in groups, watching and climbing; ours have not learned that. (3) At a real feeding speed a hominin must forage most of the day, as real apes do. The learning brains find that only slowly: the band starves in the first months while it learns, and the survivors cope. This agrees with entry 234b (a simple fixed forager keeps 84% alive in the old world): the bodies and the world mostly allow life; the young brains are what fail. (4) The corrected world is still too hard: even with every fix a band keeps only a sixth alive, through hunger early and thirst in the dry season.
+
+**Strength.** Four worlds per arm; differences of 8 or more alive are beyond the seed noise; the 30-day bins are counts, not tests.
+
+**Lesson.** Fixing the world's numbers one by one is right but not enough: the learners need time, or an inborn pull, to do what a fixed forager does at once. Next: (a) the fixed-habit probe in the fully fixed world (B3/B4 settings), to see whether the world or the brains are now the limit; (b) what real apes do about predators when moving (group travel, vigilance) and whether ours have the senses for it; (c) meat, nuts and marrow still uncapped under `--intake-rate`.
+
 ### 234b. The fixed-habit probe: a simple non-learning forager keeps 84% of the band alive for a year in the old world (learners 55%), but dies out in the corrected real-weather world, half of it from thirst — Dec 2026
 
 **Version.** `--fixed-habit-probe` (diagnostic only, off by default; never a result): the brain is bypassed by a fixed habit: flee an awake hunter within 3 squares, sleep when tired, drink when thirsty (any drinkable square in reach, else walk to the nearest seen), eat when below 75 energy (anything edible underfoot, else walk to the nearest seen), stay within about 10 squares of the band, else wander. No learning, no mating, no climbing, no giving. Two worlds: A = the standard bundle (old weather), B = A + `--weather-year --fire-clock --env-clock`. Seeds 1-8, 365 days. Script `data/findings/234-fixed-habit/who17.js`; learner arms AL, BL; forager arms AF, BF (v3). Predictions written before each version: `prediction-written-before.txt`. Asked for by the cloud review (`docs/reviews/2026-12-10-gaps-review-for-laptop-session.md`, 3a).
