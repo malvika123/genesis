@@ -129,7 +129,7 @@ function sim() {
     if (baby && mom && (SOC.carry && ERA === 'hominin' && a.sp === 0 ? mom.x === a.x && mom.y === a.y : dxw(mom.x - a.x) ** 2 + (mom.y - a.y) ** 2 <= 36)) {
       a.e = Math.min(100, a.e + 0.12);
       a.w = Math.min(100, a.w + 0.2);
-      mom.e -= 0.03;
+      mom.e -= 0.03; if (globalThis.__LED && mom.sp === 0) { const O = mom._ot || (mom._ot = {}); O['suckle'] = (O['suckle'] || 0) + 0.03; } // diagnostics only (entry 244)
     } else {
       // a big brain is costly to run: a grown human brain burns a large share of the body's energy
       // the brain's share of the energy (realism audit, gap 13): 8-10% of resting metabolism in other primates, 20-25% in
@@ -139,7 +139,8 @@ function sim() {
       const brain =
         a.sp !== 0 ? 1 : SOC.brainCost && ERA === 'hominin' ? 1 - SOC.brainF + (SOC.brainF * a.nh) / 20 : 1 + (0.1 * (a.nh - S.nh)) / Math.max(1, S.hmax - S.nh);
       // --pal-rest P (entry 244, off = 0): the steady drain is the day's need without travel (P x resting), since walking and climbing are charged step by step; off, travel was charged twice
-      { const bu = (S.dE / DAY) * a.g.m * (0.8 + 0.2 * a.g.s + 0.04 * a.g.v) * df * brain * BURN(a) * (SOC.palRest > 0 && a.sp === 0 ? SOC.palRest / SOC.pal : 1); a.e -= bu; if (globalThis.__LED && a.sp === 0) a._bb = (a._bb || 0) + bu; } // (a._bb: diagnostics only, entry 226)
+      // --starve-slow F (entry 249): a starving body burns up to F less (15-25% in long fasts: Elia 1999; Keys 1950), rising as the store falls below half (an assumption)
+      { const bu = (S.dE / DAY) * a.g.m * (0.8 + 0.2 * a.g.s + 0.04 * a.g.v) * df * brain * BURN(a) * (SOC.palRest > 0 && a.sp === 0 ? SOC.palRest / SOC.pal : 1) * (SOC.starveSlow > 0 && a.sp === 0 ? 1 - SOC.starveSlow * clamp((50 - a.e) / 50, 0, 1) : 1); a.e -= bu; if (globalThis.__LED && a.sp === 0) a._bb = (a._bb || 0) + bu; } // (a._bb: diagnostics only, entry 226)
       if (a.gut > 0 && gutOn(a)) {
         const d = Math.min(a.gut, gutCap(a) / (SOC.digestH * 4)); // digestion: a full stomach empties in SOC.digestH hours
         a.gut -= d;
@@ -214,8 +215,9 @@ function sim() {
       workC = ((a.wk || 0) / ((S.dE * BURN(a)) / (DAY * SOC.pal))) * SOC.workHeat;
       a.wk = 0;
     }
-    a.heat = heatOf(a, night, workC);
-    if (a.heat > 0) {
+    if (SOC.bodyHeat && a.sp === 0) bodyHeat(a, night, S);
+    else a.heat = heatOf(a, night, workC);
+    if (a.heat > 0 && !(SOC.bodyHeat && a.sp === 0)) {
       // people sweat far more than hairy apes (about ten times the sweat glands of chimpanzees); hominins of 2.5 Ma were still
       // hairy (hair loss about 1.2 Ma: Rogers et al. 2004), so they lose water to heat as other furred animals do (SOC.hairy;
       // --furless-hominins: the old rule, sweating like people)
@@ -656,11 +658,16 @@ function sim() {
       : a.age < S.mat * 2.2
         ? S.adl + (1 - S.adl) * Math.max(0, 1 - (a.age - S.mat) / (S.mat * 0.3))
         : S.adl * 0.8;
-    if (a.has && a.sp !== 3 && Math.abs(r) > 0.3) remember(a, lastAct, r, V);
+    // --adaptive-reward (entry 249): what counts as a big moment is judged against this creature's own recent rewards (dopamine neurons
+    // scale to the range of rewards expected: Tobler, Fiorillo & Schultz 2005, Science), not a fixed 0.3: three times its average
+    // size over about a day, at least 0.02 (an assumption). Off: 0.3, which after real feeding speed no meal reaches (entry 239).
+    if (SOC.adaptiveReward && a.sp === 0) a.rAvg = (a.rAvg ?? 0.05) * MOODKEEP + (1 - MOODKEEP) * Math.abs(r);
+    const rGate = SOC.adaptiveReward && a.sp === 0 ? Math.max(0.02, 3 * (a.rAvg ?? 0.05)) : 0.3;
+    if (a.has && a.sp !== 3 && Math.abs(r) > rGate) remember(a, lastAct, r, V);
     // the path that led here, replayed backwards at a good surprise (brain.js; research log entry 51; --no-back-replay: none)
     if (SOC.backReplay && a.sp === 0 && a.has) {
       notePath(a, a.xl, lastAct, r);
-      if (r > 0.3) {
+      if (r > rGate) {
         // youngsters watching in the same square learn from the whole sequence that led to it (brain.js: copySequence)
         if (SOC.copySeq && !SOC.noPathCopy && S.imit && SOC.copying && (SOC.copyNuts || !(lastAct === A_STRIKE && a.nutT === tick - 1)))
           for (const o of G[idx(a.x, a.y)] || [])
@@ -916,7 +923,7 @@ function sim() {
       a.said = k;
       a.saidT = tick;
       a.word = word;
-      a.e -= 0.02;
+      a.e -= SOC.actPhys && a.sp === 0 ? actCost(a, 1, 10) : 0.02; if (globalThis.__LED && a.sp === 0) { const O = a._ot || (a._ot = {}); O['call'] = (O['call'] || 0) + 0.02; } // diagnostics only (entry 244)
       CALLS.push({ x: a.x, y: a.y, k, a, t: tick, L: SND.voice[k].L, f: SND.voice[k].f, w, word, p: pitchOf(a) });
       let st = k < 2 ? SNDSTAT[k] : WSTAT.get(word);
       if (!st) {
@@ -968,7 +975,7 @@ function sim() {
       else if (act === A_CLIMB) {
         if (!a.up && tree[here] >= SOC.treeMin) {
           a.up = true;
-          { const c = SOC.climbPhys && a.sp === 0 ? climbCost(a) : 0.2; a.e -= c; ledgerWork(a, c); if (SOC.workHeat > 0) a.wk = (a.wk || 0) + c; } // climbing is work (--climb-physics, entry 237: lifting the body to a nest, from physics)
+          { const c = SOC.climbPhys && a.sp === 0 ? climbCost(a) : 0.2; a.e -= c; ledgerWork(a, c); if (SOC.workHeat > 0 || SOC.bodyHeat) a.wk = (a.wk || 0) + c; } // climbing is work (--climb-physics, entry 237: lifting the body to a nest, from physics)
           did(a, 'tree');
           if (!firsts.tree) {
             firsts.tree = 1;
@@ -1035,7 +1042,7 @@ function sim() {
           // thick forest is slow going
           if (!fish) a.acc -= 0.25 * cover(idx(X, Y));
           // walking costs energy (realism audit, gap 8): a hominin pays for the distance it walks
-          if (a.sp === 0 && SOC.walkE && ERA === 'hominin') { const w = walkCost(a) * Math.hypot(MV[act][0], MV[act][1]); a.e -= w; ledgerWork(a, w); if (SOC.workHeat > 0) a.wk = (a.wk || 0) + w; }
+          if (a.sp === 0 && SOC.walkE && ERA === 'hominin') { const w = walkCost(a) * Math.hypot(MV[act][0], MV[act][1]); a.e -= w; ledgerWork(a, w); if (SOC.workHeat > 0 || SOC.bodyHeat) a.wk = (a.wk || 0) + w; }
           a.x = X;
           a.y = Y;
           // her infant clings to her and comes along (the infant's grasp reflex)
@@ -1323,7 +1330,7 @@ function sim() {
         // mate most show no higher energy costs (C-peptide; Harvard dissertation). The wait (1 h) and the cost (0.5) are
         // assumptions. --old-mating: the old rule for everyone (a 36-day wait for him, the nursing wait for her, cost 10).
         if (a.sp === 0 && SOC.newMating) {
-          mal.e -= 0.5;
+          mal.e -= SOC.actPhys ? actCost(mal, 3, 15) : 0.5; if (globalThis.__LED) { const O = fem._ot || (fem._ot = {}); O.mated = (O.mated || 0) + 1; if (fem.milk && fem.milk.left > 0) O.matedNursing = (O.matedNursing || 0) + 1; } if (globalThis.__LED && mal.sp === 0) { const O = mal._ot || (mal._ot = {}); O['mate'] = (O['mate'] || 0) + (SOC.actPhys ? actCost(mal, 3, 15) : 0.5); } // diagnostics only (entries 244, 247)
           mal.cd = Math.max(1, Math.round((SOC.maleWaitH * DAY) / 24));
           if (fem.preg) fem.cd = S.cd;
         } else {
@@ -1337,8 +1344,13 @@ function sim() {
         // them keep more distance from an attractive stranger (Scheele et al. 2012), and people in
         // relationships rate others as less attractive. Less pull, not a rule: it can still happen.
         const pull = (p, q) => (!p.mate || p.mate === q ? 1 : 1 - 0.7 * bondOf(p, p.mate));
-        a.bonus[5] += SOC.mateBonus * pull(a, b); // --mate-bonus M (entry 201): the size of the reward for a mating, 1 = as before
-        b.bonus[5] += SOC.mateBonus * pull(b, a);
+        // --mate-hunger (entry 249): a hungry body finds mating less rewarding (food deprivation suppresses sexual motivation: Schneider 2004,
+        // Physiol Behav; CLAUDE.md "hunger first"): the reward falls linearly below energy 60 to nothing at 20 (the bounds an assumption).
+        // --mate-credit (entry 249): the partner's reward counts only if its own act this step was mating (off: it was credited to whatever
+        // the partner was doing, often walking, and replayed in sleep as "walking here paid").
+        const mh = (p) => (SOC.mateHunger && p.sp === 0 ? clamp((p.e - 20) / 40, 0, 1) : 1);
+        a.bonus[5] += SOC.mateBonus * pull(a, b) * mh(a); // --mate-bonus M (entry 201): the size of the reward for a mating, 1 = as before
+        if (!SOC.mateCredit || b.act === A_MATE) b.bonus[5] += SOC.mateBonus * pull(b, a) * mh(b);
         a.ev[5] = b.ev[5] = 'it mated on day ' + dn;
       }
     } else if (act === A_GIVE && a.sp === 0 && a.e > 40) {
@@ -1353,14 +1365,15 @@ function sim() {
               // the child it cares for most, and the hungriest
               const c = careFor(a, o),
                 v = c * (1 - o.e / 100);
-              if (c > 0 && (!t || v > tv)) (t = o), (tv = v), (tc = c);
+              if (c > 0 && (!SOC.giveHandful || o.e < 70) && (!t || v > tv)) (t = o), (tv = v), (tc = c); // --give-handful: only to a hungry child (below 70)
             }
         }
       if (t) {
         const need = 1 - t.e / 100;
-        a.e -= 12;
+        const gk = SOC.giveHandful ? SOC.rateFruit * 15 : 0; // --give-handful (entry 249): a gift is one handful, what one 15-minute step of fruit feeding brings in (12.2 kcal a minute); off: 12 store units (about 1.7 days of food)
+        a.e -= SOC.giveHandful ? (gk * a.S.dE * BURN(a)) / (SOC.pal * 70 * bodyKg(a) ** 0.75) : 12;
         if (globalThis.__LED && a.sp === 0) { const O = a._ot || (a._ot = {}); O['give12'] = (O['give12'] || 0) + 12; } // diagnostics only (entry 226b)
-        t.e = Math.min(100, t.e + (SOC.giveFair ? (12 * MEAL(t)) / MEAL(a) : 12)); // --give-fair (entry 235): the food a mother hands over is worth 12 to her body; to a smaller body the same food is worth more (units are per body size), so the child gets 12 x MEAL(child)/MEAL(mother). Off: 12 either way, which threw most of the food away
+        t.e = Math.min(100, t.e + (SOC.giveHandful ? (gk * t.S.dE * BURN(t)) / (SOC.pal * 70 * bodyKg(t) ** 0.75) : SOC.giveFair ? (12 * MEAL(t)) / MEAL(a) : 12)); // --give-fair (entry 235): the food a mother hands over is worth 12 to her body; to a smaller body the same food is worth more (units are per body size), so the child gets 12 x MEAL(child)/MEAL(mother). Off: 12 either way, which threw most of the food away
         a.bonus[7] += 0.6 * need * Math.max(0.3, tc);
         a.ev[7] = (tc >= 1 ? 'it fed its hungry child on day ' : 'it fed a hungry child of the band on day ') + dn;
         a.shared++;
@@ -1392,7 +1405,7 @@ function sim() {
       }
     } else if (act === A_TAKE && a.sp === 0 && !a.asleep) {
       if (pickUp(a)) {
-        a.e -= 0.02;
+        a.e -= 0.02; if (globalThis.__LED && a.sp === 0) { const O = a._ot || (a._ot = {}); O['take'] = (O['take'] || 0) + 0.02; } // diagnostics only (entry 244)
         did(a, 'take');
         if (!firsts.take) {
           firsts.take = 1;
@@ -1592,7 +1605,7 @@ function sim() {
         for (let xx = -1; xx <= 1 && !t; xx++) {
           const l = G[idx(a.x + xx, clamp(a.y + yy, 0, H - 1))];
           // a sleeper up a tree is out of reach of a hunter that cannot climb
-          if (l) t = l.find((o) => edible(a, o) && (!o.up || climbs(a)) && !(SOC.noBigAtk && a.sp === 0 && o.sp === 1 && o.S.mass && preyKg(o) > SOC.maxPreyKg)) || null; // --no-big-attacks: a hominin does not take on prey it cannot bring down (entry 144)
+          if (l) t = l.find((o) => edible(a, o) && (!o.up || climbs(a)) && !(SOC.passFix && a.sp === 2 && o.sp === 0 && tick < (a.homCd || 0)) && !(SOC.noBigAtk && a.sp === 0 && o.sp === 1 && o.S.mass && preyKg(o) > SOC.maxPreyKg)) || null; // --no-big-attacks: a hominin does not take on prey it cannot bring down (entry 144)
         }
       // --confront (docs/design/heat-and-defence.md, off): a hominin can go at a hunter beside it, as chimpanzees mob, chase and
       // sometimes rob leopards (Tai, Boesch 1991) and a big male pulled an infant from a leopard (Gombe). No pull to do it is
@@ -1647,11 +1660,11 @@ function sim() {
       // Hunters take primates less than their share of the available prey (Hayward et al. prey-preference papers: leopard 2.8% of kills against 5.1% of prey, ratio 0.55; spotted hyena 0.75% against 26.1%, ratio 0.03): a try at a hominin is dropped with chance 1 - homAvoid (--hom-avoid)
       // --hom-try X (entry 151): of the tries at a hominin that remain, only this share go ahead (a calibration of an unknown, the hunters' stalking, against the real attack rate on chimpanzees)
       if (t && a.sp === 2 && t.sp === 0 && SOC.homTry < 1 && rnd() >= SOC.homTry) {
-        a.kcd = SOC.passCd; // --pass-cd (entry 152): how many steps the hunter leaves it alone after passing it by (4 = the old retry within the hour)
+        if (SOC.passFix) a.homCd = tick + SOC.passCd; else a.kcd = SOC.passCd; // --pass-fix (entry 249): passing a hominin by leaves only hominins alone, not all prey; --pass-cd (entry 152): how many steps the hunter leaves it alone after passing it by (4 = the old retry within the hour)
         t = null;
       }
       if (t && a.sp === 2 && t.sp === 0 && SOC.homAvoid && rnd() >= (a.S.homAvoid ?? 1)) {
-        a.kcd = SOC.passCd;
+        if (SOC.passFix) a.homCd = tick + SOC.passCd; else a.kcd = SOC.passCd;
         t = null;
       }
       if (t) {
@@ -2100,6 +2113,53 @@ const preyKg = (t) => (t.drawKg !== undefined ? t.drawKg : t.S.mass * (t.age < t
 const marrowAt = (x, y) => BODIES.find((b) => b.x === x && b.y === y && b.marrow > 0.01) || null;
 // --climb-physics (entry 237, off): the energy to lift the body to a nest SOC.nestM metres up (chimpanzee nests mostly 10-20 m;
 // 12 m an assumption), at about 25% muscle efficiency, as a share of the store (same accounting as walkCost). Off: 0.2 units, about 14 times this.
+// --body-heat (entry 248): each hominin has a body temperature, kept by a heat balance every 15-minute step (docs/design/body-heat.md).
+// Heat in: its own metabolism (the day's steady burn plus this step's walking and climbing, all ending as heat) and the surroundings:
+// dry exchange h x A x (To - skin), h about 9 W/m2 per degree (combined convection and radiation, textbook), A = 0.1 x kg^(2/3) m2 (Meeh),
+// skin 35 C; To = the square's temperature, which already includes the sun's heating of open dry ground by day (cellTemp), with tree
+// cover cutting that sun part by 60% (canopies cut sunlight 45-80%: research notes, heat_physics.md). Standing in water: feet in water
+// lose 55 W at 30 C water to 151 W at 10 C (measured; the water taken as the square's base temperature, an assumption).
+// Heat out: sweating (and a little panting), up to a ceiling: a haired body sheds about 107-160 W at most (Ruxton & Wilkinson model as
+// re-run by David-Barrett & Dunbar 2016), 130 W taken, times the inherited trait sw (founders about 1; a modern person about 5). Each
+// watt of sweat costs water (2.43 MJ a litre); the water store is 100 units = 15% of body water (60% of the body), the loss at death.
+// What cannot be shed is stored: 3.47 kJ per kg per degree. Above 40 C the body is damaged; at 42.5 C it dies of heatstroke (people
+// about 41.6-42, monkeys all died at 43.8: research notes). Felt heat (a.heat, what the brain feels) rises with the core, 37 to 40 C,
+// and a little with hot surroundings (skin), so the brain can learn that work in the sun heats and shade and rest cool.
+const HBT = { h: 9, skin: 35, shadeCut: 0.6, eMax: 130, lethal: 42.5, harm: 40 };
+function bodyHeat(a, night, S) {
+  const i = idx(a.x, a.y),
+    kg = bodyKg(a),
+    A = 0.1 * kg ** (2 / 3),
+    dt = (24 * 3600) / DAY,
+    dayKcal = SOC.pal * 70 * kg ** 0.75, // the store's scale (as walkCost)
+    restW = ((SOC.palRest > 0 ? SOC.palRest : SOC.pal) * 70 * kg ** 0.75 * 4184) / 86400,
+    workW = (((a.wk || 0) * dayKcal) / (S.dE * BURN(a))) * 4184 / dt,
+    M = restW + workW;
+  a.wk = 0;
+  const cov = typeof tree !== 'undefined' && tree ? cover(i) : 0,
+    open = cellTemp(i, night),
+    base = tempAt((i / W) | 0, night),
+    sunPart = night ? 0 : Math.max(0, open - base),
+    To = open - HBT.shadeCut * cov * sunPart,
+    dry = HBT.h * A * (To - HBT.skin),
+    wet = water[i] ? Math.max(0, 55 + ((151 - 55) * (30 - base)) / 20) : 0;
+  if (a.tb === undefined) a.tb = 37;
+  const C = kg * 3470, // J per degree
+    eMax = HBT.eMax * (a.g && a.g.sw !== undefined ? a.g.sw : 1) * (ERA === 'hominin' ? 1 : 5),
+    E = clamp(M + dry - wet + (C * (a.tb - 37)) / dt, 0, eMax);
+  a.tb = Math.max(37, a.tb + ((M + dry - wet - E) * dt) / C);
+  const litres = (E * dt) / 2.43e6;
+  a.w -= (litres * 100) / (0.09 * kg);
+  a.sweatL = (a.sweatL || 0) + litres; // diagnostics only
+  a.heat = clamp((a.tb - 37) / 3 + Math.max(0, To - HBT.skin) / 30, 0, 1);
+  if (a.tb > HBT.harm) a.hp -= 1.5 * (a.tb - HBT.harm);
+  if (a.tb >= HBT.lethal && !a.dead) { a.dead = true; a.cause = 'heatstroke'; }
+  if (a.heat > 0.6 && !a.wasHot) a.ev[8] = 'it was overheating on day ' + dayN();
+}
+// --act-physics (entry 245, off): short acts cost what their seconds of effort cost. A call: about 10 s at about twice resting (calling raises
+// metabolism about 2 times in birds, Ophir et al. 2010; no primate measurement found). A mating: about 15 s at about four times resting (an
+// assumption; chimpanzee copulations last seconds, and the males who mate most show no higher energy costs). Off: 0.02 and 0.5 units.
+const actCost = (a, extraX, secs) => (a.S.dE * BURN(a) * ((extraX * secs) / 86400)) / SOC.pal;
 function climbCost(a) {
   const ck = SOC.carry ? carriedBy(a) : null,
     kg = bodyKg(a) + (ck ? bodyKg(ck) : 0),
@@ -2251,7 +2311,7 @@ function fixedHabit(a) {
 function d1(x, y, cx, cy) { return Math.abs(x - cx) <= 1 && Math.abs(y - cy) <= 1; }
 const leafy = (a, i) => a.sp === 0 && SOC.leaves && a.S.leaf > 0 && tree[i] > 0.3 && !water[i] && (!SOC.youngLeaves || YL[i] > 0.05);
 // treeMin: the cover a square needs to have a tree to sleep up (0.4 was set for the globe's 3 km squares, where it means a forest); nestPull: how strongly dusk pulls an ape up it (both: docs/design/tree-nests.md)
-const SOC = { palRest: 0, meatSame: false, foodWater: 0, workHeat: 0, confront: false, aversionDays: 0, passCd: 4, homTry: 1, valleyPrey: false, kidPull: 1, noBigAtk: false, treeMin: 0.4, nestPull: 1, valleySpeed: 1, openValley: false, dexterity: false, dexMean: 0.75, homAvoid: false, atkHom: 0.6, atkHomEasy: 0.9, realDens: false, densMul: 1, densZone: 1, densTau: 5, extraN: 2, extraHerdN: 2, youngLeaves: false, ylRate: 0.03, ylRed: 0.6, colourEye: false, tasteK: 0, termites: false, moundDens: 1, termRate: 0.05, termVal: 120, bodyModel: false, bodySpread: 0.08, growFloor: 0.2, catchUp: 0.3, growEnd: 16, protW: 1, effRef: 400, musShareF: 0.37, musShareM: 0.45, musGain: 0.0007, musLoss: 0.003, ledger: false, fullBrakeOn: true, fullBrake: 12, atkP: 0.6, atkEasy: 0.9, fruitCal: true, fruitHang: 1 / 12, mutP: 0.2, mutStep: 0.3, wireMutP: 0.03, wireMutSd: 0.4, digAct: true, preyFlight: true, campFix: true, cutAct: true, cutKg: 0.75, fleshOnly: true, fleshShare: 0.5, rotBySize: true, marrowKg: true, marrowFrac: 0.0025, marrowKcal: 7860, stickHumid: true, brandByDry: true, fireNatural: true, rotByKg: true, homMeatKg: true, biteBareKg: 0.25, biteFlakeKg: 0.75, meatKcal: 1140, herdYoung: true, youngShare: 0.25, forestPrey: 1000, meatMemory: true, keepKill: true, homStrikeKg: true, huntPull: true, atkFixed: 0.25, gut: true, gutShare: 0.25, digestH: 24, mealSleep: 2, preyMap: false, preyLevel: 5000, buffShare: 0.5, preyRegrow: 0.3, preyZone: 1, preyRule: 'soft', bigK: 2, preyMaxX: 1, smallPrey: true, maxPreyKg: 15, marrow: true, marrowShare: 0.15, marrowVal: 110, digStick: 0.55, digFlake: 0.4, digStone: 0.3, digBare: 0.15, sedges: true, sedgeCap: 0.5, africanNuts: true, rootVal: 80, voiceGenes: true, fireMaking: true, founderElders: 0.12, brainCost: true, brainF: 0.1, carry: true, carryAge: 2, walkE: true, walkJ: 4, pal: 1.7, growBodies: true, massF: 30, massM: 42, swimLearn: true, swimDeep: 0.02, swimShallow: 0.004, swimWatch: false, homFish: false, huntP: 0.25, flakeP: 0.05, cutFlake: 0.35, cutBare: 0.12, hairy: true, hardNuts: true, nutP0: 0.02, nutCeil: 0.83, nutG: 1 - Math.pow(0.2, 1 / 500), copyNuts: true, fireWatch: false, copying: true, copyByResult: true, copySeq: true, copyClose: true, copyWorked: true, backReplay: true, calmValue: true, grassPull: false, disease: true, diseaseRate: 1 / 7, cycleChance: true, conceive: 0.2, nearPrey: true, preyRadius: 8, rescue: true, rescueRate: 1, rescueBelow: 4, newMating: true, maleWaitH: 1, vicarGene: true, peopleCap: false, apeCare: true, refeed: true, refeedAt: 20, momPull: true, needEye: false, babyNoAttack: true, watchWho: false, watchWhat: false, noPathCopy: false, noVoiceCopy: false, honestHurt: false, watchSuccess: false, watchSteps: 2, peerHi: 0.5, peerLo: 0.19, peerTool: 3, peerMom: 3, copyThin: 0, cycle: true, mood: true, oneMove: true, temper: true, pcare: true, hungerFirst: true, hungerK: 6, practice: false, flight: true, kleiber: true, grassEye: false, loss: true, resume: 74 / 365, lust: 2, leaves: true, vic: true, pick: true, sound: true, calls: true, modern: false, home: true, earth: false, care: true, shelter: true, shield: false, trees: true },
+const SOC = { passFix: false, mateHunger: false, mateCredit: false, giveHandful: false, starveSlow: 0, adaptiveReward: false, smallPreySense: false, bodyHeat: false, sunHeat: 0, waterCool: 6, actPhys: false, palRest: 0, meatSame: false, foodWater: 0, workHeat: 0, confront: false, aversionDays: 0, passCd: 4, homTry: 1, valleyPrey: false, kidPull: 1, noBigAtk: false, treeMin: 0.4, nestPull: 1, valleySpeed: 1, openValley: false, dexterity: false, dexMean: 0.75, homAvoid: false, atkHom: 0.6, atkHomEasy: 0.9, realDens: false, densMul: 1, densZone: 1, densTau: 5, extraN: 2, extraHerdN: 2, youngLeaves: false, ylRate: 0.03, ylRed: 0.6, colourEye: false, tasteK: 0, termites: false, moundDens: 1, termRate: 0.05, termVal: 120, bodyModel: false, bodySpread: 0.08, growFloor: 0.2, catchUp: 0.3, growEnd: 16, protW: 1, effRef: 400, musShareF: 0.37, musShareM: 0.45, musGain: 0.0007, musLoss: 0.003, ledger: false, fullBrakeOn: true, fullBrake: 12, atkP: 0.6, atkEasy: 0.9, fruitCal: true, fruitHang: 1 / 12, mutP: 0.2, mutStep: 0.3, wireMutP: 0.03, wireMutSd: 0.4, digAct: true, preyFlight: true, campFix: true, cutAct: true, cutKg: 0.75, fleshOnly: true, fleshShare: 0.5, rotBySize: true, marrowKg: true, marrowFrac: 0.0025, marrowKcal: 7860, stickHumid: true, brandByDry: true, fireNatural: true, rotByKg: true, homMeatKg: true, biteBareKg: 0.25, biteFlakeKg: 0.75, meatKcal: 1140, herdYoung: true, youngShare: 0.25, forestPrey: 1000, meatMemory: true, keepKill: true, homStrikeKg: true, huntPull: true, atkFixed: 0.25, gut: true, gutShare: 0.25, digestH: 24, mealSleep: 2, preyMap: false, preyLevel: 5000, buffShare: 0.5, preyRegrow: 0.3, preyZone: 1, preyRule: 'soft', bigK: 2, preyMaxX: 1, smallPrey: true, maxPreyKg: 15, marrow: true, marrowShare: 0.15, marrowVal: 110, digStick: 0.55, digFlake: 0.4, digStone: 0.3, digBare: 0.15, sedges: true, sedgeCap: 0.5, africanNuts: true, rootVal: 80, voiceGenes: true, fireMaking: true, founderElders: 0.12, brainCost: true, brainF: 0.1, carry: true, carryAge: 2, walkE: true, walkJ: 4, pal: 1.7, growBodies: true, massF: 30, massM: 42, swimLearn: true, swimDeep: 0.02, swimShallow: 0.004, swimWatch: false, homFish: false, huntP: 0.25, flakeP: 0.05, cutFlake: 0.35, cutBare: 0.12, hairy: true, hardNuts: true, nutP0: 0.02, nutCeil: 0.83, nutG: 1 - Math.pow(0.2, 1 / 500), copyNuts: true, fireWatch: false, copying: true, copyByResult: true, copySeq: true, copyClose: true, copyWorked: true, backReplay: true, calmValue: true, grassPull: false, disease: true, diseaseRate: 1 / 7, cycleChance: true, conceive: 0.2, nearPrey: true, preyRadius: 8, rescue: true, rescueRate: 1, rescueBelow: 4, newMating: true, maleWaitH: 1, vicarGene: true, peopleCap: false, apeCare: true, refeed: true, refeedAt: 20, momPull: true, needEye: false, babyNoAttack: true, watchWho: false, watchWhat: false, noPathCopy: false, noVoiceCopy: false, honestHurt: false, watchSuccess: false, watchSteps: 2, peerHi: 0.5, peerLo: 0.19, peerTool: 3, peerMom: 3, copyThin: 0, cycle: true, mood: true, oneMove: true, temper: true, pcare: true, hungerFirst: true, hungerK: 6, practice: false, flight: true, kleiber: true, grassEye: false, loss: true, resume: 74 / 365, lust: 2, leaves: true, vic: true, pick: true, sound: true, calls: true, modern: false, home: true, earth: false, care: true, shelter: true, shield: false, trees: true },
   OUCH = [],
   PREPARED = { bitten: 1, killed: 1, prey: 0.9, fire: 1, fall: 1, drowned: 1, berries: 1, meat: 1, lightning: 0.6, wounds: 0.5 },
   OUCHW = {
@@ -2559,7 +2619,7 @@ function pregnancy(a, kids) {
   if (a.sp !== 3) {
     a.painA = Math.min(1, a.painA + (a.sp === 0 ? 0.6 : 0.3)); // labour hurts
     a.e -= 5;
-  }
+  } if (globalThis.__LED && a.sp === 0) { const O = a._ot || (a._ot = {}); O['birth'] = (O['birth'] || 0) + 5; } // diagnostics only (entry 244)
   a.cd = S.cd; // nursing: not ready to conceive again for a while
   a.milk = { cost: 0.6 * P.cost, left: S.cd }; // and feeding them milk: the larger part, paid while they live
   a.ev[7] = 'it gave birth on day ' + dayN();

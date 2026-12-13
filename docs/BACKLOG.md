@@ -517,3 +517,17 @@ The owner: "what they do, body and brain evolve like that, it happens itself". R
 - Fixed-habit probe too crude for the fixed world (entry 240b): fix its water rule if the probe is needed again.
 - Release of season-fixes to develop: tests pass and worlds are identical; page check still to do.
 - Page settling year is slow (13 Dec): about 2 s a day on the valley page (0.5 s headless), so about 12 minutes before the band moves (it now uses messages, not timers, so a tab in the background is not slowed to a crawl). Ideas: run the settling year in a Web Worker, skip drawing while settling, or keep a settled landscape per seed. The world must stay the same.
+- Next after entry 244 (13 Dec, from the research report `reports/Hominin survival rates and math.md`):
+  - Switch on and test `--act-physics` (entry 245, built): calls and matings cost their seconds (old 0.02 and 0.5 units, about 5 and 115 kcal; about 2.8 of 12.5 units a day).
+  - Measure mating frequency: about 3.3 matings per adult per day in the model; Gombe about 2-3 a day for a whole community (1,137 in 16 months). Check whether nursing mothers cycle (real: years of lactational pause).
+  - Test `--sun-heat` 5 and 10 and `--water-cool` 0 (entry 246, built, off).
+  - Store size: a lean ape-like body should last about 3-6 weeks without food (now about 18 days at rest with --pal-rest); fat share 2-21% unknown, register and test.
+  - Check when predators kill (real: night, dusk, dawn, sleeping sites, in bursts).
+  - Measure weaned children's foraging by age (real: near-adult on fruit and leaves by 4-6 years).
+- From the code audit of 14 Dec (`research_notes/Open survival questions/code_audit_brain_predators_mating.md`), ranked; each to be built as a switch with a written prediction:
+  1. Learning signal: after real feeding speed (entry 239) one eating step rewards about 0.01-0.05, a mating 1.0 to both partners; replay, path credit, one-try learning and copying act only above a fixed 0.3, so the brains learn mating, not eating (107 of 109 big rewards were matings). Candidate fixes (evidence first): a hominin stomach so a meal is felt (as hunters have); replay threshold relative to the creature's own usual surprise (adaptive coding of reward: Tobler et al. 2005); mating reward falls with hunger (CLAUDE.md "hunger first", Burnett et al. 2016).
+  2. The partner's share of a mating reward is credited to whatever the partner was doing (sim.js about line 1341): `--mate-credit`.
+  3. Gifts: a mother pays 12 store units (about 1.7 days of food, about 2,300 kcal) per gift, about 1.15 gifts a day, even to a nearly full child; all 12 "other females" starved in N_1. Real: chimpanzee mothers share small items. Candidate: a gift is one handful (one step's intake), only to a hungry child.
+  4. About 10% of waking time is spent on attacks that cannot happen (prey over 15 kg are cancelled by --no-big-attacks but still sensed as prey): `--small-prey-sense`.
+  5. Predators: passing up a hominin blocks a hunter's attacks on all prey for a day; hunters are born pulled toward people; a failed attack costs the target 25 health (no source); a bite's "rage" pulls toward futile attack; hom-try 0.01 was fitted at the old walking speed (re-measure against 0.082% attacks a person-day); leopard need 4.2 kg a day in code against about 2.2 (Mills & Biggs 1993).
+  6. Novelty reward uses 1 km blocks in the valley (144 km2 on the globe) and the visited map is not moved with the window.

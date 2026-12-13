@@ -263,9 +263,21 @@ function buildWorld(cfg) {
   SOC.pans = (cfg.pans ?? !!cfg.valley) ? 1 : 0; // entry 240 (off): water stands only in low-lying pans, and lasts
   SOC.panShare = 0.03; SOC.panCatch = 10; SOC.panLossMm = 10; SOC.panMaxMm = 1000; // entry 240: 3% of land in pans, each fed by 10 squares' run-off, losing 10 mm a day, at most 1 m deep (assumptions)
   SOC.intakeRate = (cfg.intakeRate ?? !!cfg.valley) ? 1 : 0; // entry 239 (off): real feeding rates cap what one step can give
-  SOC.palRest = +cfg.palRest || 0; // entry 244 (off = 0)
-  SOC.meatSame = !!cfg.meatSame; // entry 244 (off)
-  SOC.foodWater = +cfg.foodWater || 0; // entry 244 (off = 0)
+  // entry 249 fixes from the 14 Dec code audit, valley default (each can be set back for comparison)
+  SOC.actPhys = !!(cfg.actPhysics ?? cfg.valley);
+  SOC.passFix = !!(cfg.passFix ?? cfg.valley);
+  SOC.mateHunger = !!(cfg.mateHunger ?? cfg.valley);
+  SOC.mateCredit = !!(cfg.mateCredit ?? cfg.valley);
+  SOC.giveHandful = !!(cfg.giveHandful ?? cfg.valley);
+  SOC.starveSlow = +(cfg.starveSlow ?? (cfg.valley ? 0.2 : 0)) || 0;
+  SOC.adaptiveReward = !!(cfg.adaptiveReward ?? cfg.valley);
+  SOC.smallPreySense = !!(cfg.smallPreySense ?? cfg.valley);
+  SOC.bodyHeat = !!(cfg.bodyHeat ?? cfg.valley); // entry 248: body temperature and sweating (valley default)
+  SOC.sunHeat = +cfg.sunHeat || 0; // entry 246 (off = 0)
+  SOC.waterCool = cfg.waterCool ?? 6; // entry 246 (6 = the old rule)
+  SOC.palRest = +(cfg.palRest ?? (cfg.valley ? 1.33 : 0)) || 0; // entry 244: valley default (travel is charged step by step, not twice)
+  SOC.meatSame = !!(cfg.meatSame ?? cfg.valley); // entry 244: valley default
+  SOC.foodWater = +(cfg.foodWater ?? (cfg.valley ? 0.55 : 0)) || 0; // entry 244: valley default, the middle of the measured range 0.2 (Hadza diet) - 0.9 (wild chimpanzee diet), tested at both ends
   SOC.workHeat = +cfg.workHeat || 0; // (off = 0): a working body makes heat, degrees of felt air per unit of metabolic rate above rest (docs/design/heat-and-defence.md)
   SOC.confront = !!cfg.confront; // (off): a hominin can go at a hunter beside it (docs/design/heat-and-defence.md)
   SOC.rateFruit = 12.2; SOC.rateLeaf = 7.8; SOC.rateRoot = 6.0; SOC.rateInsect = 2.8; // kcal a minute (entry 239; Kibale chimpanzees; roots and termites by hand: assumptions)
@@ -312,8 +324,8 @@ function buildWorld(cfg) {
   SOC.kidPull = cfg.kidPull ?? 1; // a multiplier on the child's pull to stay near its carers (entry 146; 1 = as before; the strengths 3 and 1.5 are assumptions)
   SOC.noBigAtk = cfg.noBigAtk === true; // hominins do not attack prey heavier than SOC.maxPreyKg (entry 144; the sim already gave them no chance of bringing it down, but the attempt still hurt them)
   SOC.homAvoid = cfg.homAvoid === true; // hunters pass up hominins as their real kinds do (leopard 0.55, spotted hyena 0.03 of their share of available prey)
-  SOC.atkHom = cfg.atkHom ?? 0.6; // a hunter's base success per attack on a hominin (same as other prey, 0.6, until tuned against the measured rate)
-  SOC.atkHomEasy = cfg.atkHomEasy ?? 0.9; // the same on a sleeping or young hominin
+  SOC.atkHom = cfg.atkHom ?? (cfg.valley ? 0.18 : 0.6); // valley (entry 244): 4 of 22 leopard encounters with Taï chimpanzees fatal (Boesch 1991), 9-18% of attacks; // a hunter's base success per attack on a hominin (same as other prey, 0.6, until tuned against the measured rate)
+  SOC.atkHomEasy = cfg.atkHomEasy ?? (cfg.valley ? 0.35 : 0.9); // valley (entry 244): an assumption, the top of the measured 9-35% (gelada 1 kill in 3 attempts); // the same on a sleeping or young hominin
   SOC.realDens = cfg.realDensities === true; // hunters at real densities near people, no rescue floor or caps (plan item 29)
   SOC.densMul = cfg.densMul ?? 1; // all hunter densities times this (sensitivity; the extinct kinds' densities are assumptions)
   SOC.treeMin = cfg.treeMin ?? 0.4; // the cover a square needs for a hominin to climb a tree in it

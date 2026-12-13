@@ -1,0 +1,8 @@
+Entry 249 prediction, written 14 Dec 2026 before any run. The valley default now adds, on top of entry 244's world (travel not charged twice, meat formula, food water 0.55, attack kills 18%/35%): body temperature and sweating (248), calls and matings costing their seconds, a hunter that passes a hominin by leaves only hominins alone, mating reward falls with hunger and goes only to the one mating, a food gift is one handful to a hungry child, a starving body burns up to 20% less, big moments judged against the creature's own recent rewards (not a fixed 0.3), and prey too big to attack is not felt as prey. Seeds 1-4, 365 days. Arms: F = all; BH0 = no body heat; AR0 = fixed 0.3 gate; GH0 = old gift (12 units); MH0 = old mating reward (no hunger damping, partner credited on any act).
+Real target: a band loses about 2-8% a year. Entry 240 B4 (old world): 16 of 240 alive.
+Guesses:
+ - F: more alive than entry 244's N (whatever N shows) - 70%; at least 100 of 240 alive - 45%; hunger deaths in months 1-4 under 40 - 55%.
+ - BH0: within noise of F (the valley rarely heats a body past what sweat can shed: a 10-day check showed no rise above 37 C) - 65%.
+ - AR0: fewer alive than F (meals cannot teach) - 60%.
+ - GH0: more deaths of adult females than F - 70%.
+ - MH0: fewer alive than F - 55%.

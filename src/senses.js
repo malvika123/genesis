@@ -399,7 +399,7 @@ function sense(a, x, night) {
       const l = G[i];
       if (l)
         for (const o of l) {
-          if (edible(a, o)) pa = 1;
+          if (edible(a, o) && !(SOC.smallPreySense && a.sp === 0 && SOC.noBigAtk && o.sp === 1 && o.S.mass && preyKg(o) > SOC.maxPreyKg)) pa = 1; // --small-prey-sense (entry 249): prey a hominin will not attack (too big) is not felt as prey beside
           if (o !== a && o.sp === a.sp && o.sex !== a.sex && o.rd && a.rd) ma = 1;
         }
     }

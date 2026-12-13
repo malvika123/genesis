@@ -24,6 +24,7 @@ const gene = (sp, inst) => ({
   // --body-model (entry 125): inherited potential for adult size (sz) and for muscle (st), around 1, from the separate stream rnd2 so worlds are unchanged with the switch off; a spread of SOC.bodySpread either way (an assumption: 0 = everyone the same)
   ...(SOC.bodyModel && sp === 0 ? { sz: 1 + (rnd2() * 2 - 1) * SOC.bodySpread, st: 1 + (rnd2() * 2 - 1) * SOC.bodySpread * 2 } : {}),
   // --dexterity (entry 135): inherited precision of the hand (thumb and finger), 1 = as the old rates assumed, around SOC.dexMean; own random stream (rnd2), only when on
+  ...(SOC.bodyHeat && sp === 0 ? { sw: 1 + (rnd2() * 2 - 1) * 0.1 } : {}), // --body-heat (entry 248): inherited sweating ability, founders about ape-like (1), own random stream
   ...(SOC.dexterity && sp === 0 ? { dx: Math.min(1.2, SOC.dexMean * (1 + (rnd2() * 2 - 1) * 0.1)) } : {}),
 });
 // Traits added later, drawn from their own random stream (state.js: rnd2) so worlds stay the same without them.
@@ -191,6 +192,7 @@ function child(p, q) {
     pc: mut2((rnd2() < 0.5 ? p.g.pc : q.g.pc) ?? 1, 0.3, 1.8),
     ...(SOC.vicarGene ? { vf: mut2((rnd2() < 0.5 ? p.g.vf : q.g.vf) ?? 1, 0.05, 3) } : {}),
     nm: mut3((rnd3() < 0.5 ? p.g.nm : q.g.nm) ?? 0.5),
+    ...(SOC.bodyHeat && p.g.sw !== undefined ? { sw: mut2((rnd2() < 0.5 ? p.g.sw : q.g.sw) ?? 1, 0.5, 5) } : {}),
     ...(SOC.dexterity && p.g.dx !== undefined ? { dx: mut2((rnd2() < 0.5 ? p.g.dx : q.g.dx) ?? SOC.dexMean, 0.2, 1.2) } : {}),
     ...(SOC.bodyModel && p.g.sz !== undefined ? { sz: mut2((rnd2() < 0.5 ? p.g.sz : q.g.sz) ?? 1, 0.6, 1.5), st: mut2((rnd2() < 0.5 ? p.g.st : q.g.st) ?? 1, 0.4, 2) } : {}),
     w,
