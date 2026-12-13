@@ -22,9 +22,11 @@ const plural = (n) =>
 const REAL_SPINUP = 365;
 function reset(cfg = {}) {
   const days = cfg.naive ? 0 : cfg.practiceDays ?? 0,
-    seed = SEED;
+    seed = SEED,
+    spin = cfg.spinupDays ?? (cfg.valley ? REAL_SPINUP : 0);
   if (days > 0) {
     buildWorld(cfg);
+    if (spin > 0) envSpinup(spin); // the practice happens in the same landscape the band will meet (fix, 13 Dec: before, spin-up was skipped when practice was on)
     const founders = ag.slice();
     SOC.practice = true;
     for (let t = 0; t < days * DAY; t++) sim();
@@ -35,10 +37,11 @@ function reset(cfg = {}) {
     ag.forEach((a, i) => {
       if (learned[i] && learned[i].length === a.lw.length) a.lw = learned[i];
     });
+    if (spin > 0) envSpinup(spin);
     return;
   }
   buildWorld(cfg);
-  if ((cfg.spinupDays ?? (cfg.valley ? REAL_SPINUP : 0)) > 0) envSpinup(cfg.spinupDays ?? REAL_SPINUP); // entry 235 (off): the landscape's past before the band arrives
+  if (spin > 0) envSpinup(spin); // entry 235: the landscape's past before the band arrives
 }
 function buildWorld(cfg) {
   SEED2 = (SEED ^ 0x9e3779b9) | 0; // the separate stream for later traits (state.js)
@@ -260,6 +263,8 @@ function buildWorld(cfg) {
   SOC.pans = (cfg.pans ?? !!cfg.valley) ? 1 : 0; // entry 240 (off): water stands only in low-lying pans, and lasts
   SOC.panShare = 0.03; SOC.panCatch = 10; SOC.panLossMm = 10; SOC.panMaxMm = 1000; // entry 240: 3% of land in pans, each fed by 10 squares' run-off, losing 10 mm a day, at most 1 m deep (assumptions)
   SOC.intakeRate = (cfg.intakeRate ?? !!cfg.valley) ? 1 : 0; // entry 239 (off): real feeding rates cap what one step can give
+  SOC.workHeat = +cfg.workHeat || 0; // (off = 0): a working body makes heat, degrees of felt air per unit of metabolic rate above rest (docs/design/heat-and-defence.md)
+  SOC.confront = !!cfg.confront; // (off): a hominin can go at a hunter beside it (docs/design/heat-and-defence.md)
   SOC.rateFruit = 12.2; SOC.rateLeaf = 7.8; SOC.rateRoot = 6.0; SOC.rateInsect = 2.8; // kcal a minute (entry 239; Kibale chimpanzees; roots and termites by hand: assumptions)
   SOC.soundSq = (cfg.soundSquare ?? !!cfg.valley) ? 1 : 0; // entry 238 (off): sound distances in the valley use 250 m squares
   SOC.thirstDays = +(cfg.thirstDays ?? (cfg.valley ? 5 : 0)) || 0; // entry 237 (off = 0)

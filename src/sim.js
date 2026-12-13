@@ -204,7 +204,16 @@ function sim() {
     }
     a.wasCold = a.cold > 0.6;
     // heat: sweating and panting cost water, and it is dangerous when extreme
-    a.heat = heatOf(a, night);
+    // --work-heat C (docs/design/heat-and-defence.md, off = 0): a working body makes heat. Walking on the level is about 2.5 times
+    // the heat of sitting (ASHRAE); each unit of metabolic rate above rest (58.2 W/m2) must leave through the skin, which at a
+    // combined heat-transfer coefficient of about 9 W/m2 per degree is like the air being about C = 6.5 degrees warmer (an
+    // assumption from textbook values; tested 4 and 9). Last step's walking and climbing count; resting adds nothing.
+    let workC = 0;
+    if (SOC.workHeat > 0 && a.sp === 0) {
+      workC = ((a.wk || 0) / ((S.dE * BURN(a)) / (DAY * SOC.pal))) * SOC.workHeat;
+      a.wk = 0;
+    }
+    a.heat = heatOf(a, night, workC);
     if (a.heat > 0) {
       // people sweat far more than hairy apes (about ten times the sweat glands of chimpanzees); hominins of 2.5 Ma were still
       // hairy (hair loss about 1.2 Ma: Rogers et al. 2004), so they lose water to heat as other furred animals do (SOC.hairy;
@@ -958,7 +967,7 @@ function sim() {
       else if (act === A_CLIMB) {
         if (!a.up && tree[here] >= SOC.treeMin) {
           a.up = true;
-          { const c = SOC.climbPhys && a.sp === 0 ? climbCost(a) : 0.2; a.e -= c; ledgerWork(a, c); } // climbing is work (--climb-physics, entry 237: lifting the body to a nest, from physics)
+          { const c = SOC.climbPhys && a.sp === 0 ? climbCost(a) : 0.2; a.e -= c; ledgerWork(a, c); if (SOC.workHeat > 0) a.wk = (a.wk || 0) + c; } // climbing is work (--climb-physics, entry 237: lifting the body to a nest, from physics)
           did(a, 'tree');
           if (!firsts.tree) {
             firsts.tree = 1;
@@ -1025,7 +1034,7 @@ function sim() {
           // thick forest is slow going
           if (!fish) a.acc -= 0.25 * cover(idx(X, Y));
           // walking costs energy (realism audit, gap 8): a hominin pays for the distance it walks
-          if (a.sp === 0 && SOC.walkE && ERA === 'hominin') { const w = walkCost(a) * Math.hypot(MV[act][0], MV[act][1]); a.e -= w; ledgerWork(a, w); }
+          if (a.sp === 0 && SOC.walkE && ERA === 'hominin') { const w = walkCost(a) * Math.hypot(MV[act][0], MV[act][1]); a.e -= w; ledgerWork(a, w); if (SOC.workHeat > 0) a.wk = (a.wk || 0) + w; }
           a.x = X;
           a.y = Y;
           // her infant clings to her and comes along (the infant's grasp reflex)
@@ -1584,6 +1593,50 @@ function sim() {
           // a sleeper up a tree is out of reach of a hunter that cannot climb
           if (l) t = l.find((o) => edible(a, o) && (!o.up || climbs(a)) && !(SOC.noBigAtk && a.sp === 0 && o.sp === 1 && o.S.mass && preyKg(o) > SOC.maxPreyKg)) || null; // --no-big-attacks: a hominin does not take on prey it cannot bring down (entry 144)
         }
+      // --confront (docs/design/heat-and-defence.md, off): a hominin can go at a hunter beside it, as chimpanzees mob, chase and
+      // sometimes rob leopards (Tai, Boesch 1991) and a big male pulled an infant from a leopard (Gombe). No pull to do it is
+      // added: the brain chooses A_ATK or not. The fight uses the rules already in place for a hominin striking an animal:
+      // the same chance to land a blow, harm by its weight (with awake grown hominins beside it helping, as a pack helps a
+      // hunter) against the hunter's, and the same 0.3 chance to be hurt back by size. The hunter feels the pain and learns
+      // from it like any creature; nothing makes it give up.
+      if (!t && SOC.confront && a.sp === 0) {
+        let h = null;
+        for (let yy = -1; yy <= 1 && !h; yy++)
+          for (let xx = -1; xx <= 1 && !h; xx++) {
+            const l = G[idx(a.x + xx, clamp(a.y + yy, 0, H - 1))];
+            if (l) h = l.find((o) => o.sp === 2 && !o.dead && (!o.up || climbs(a))) || null;
+          }
+        if (h) {
+          a.kcd = 4;
+          let help = 0;
+          for (let yy = -1; yy <= 1; yy++)
+            for (let xx = -1; xx <= 1; xx++) {
+              const l = G[idx(a.x + xx, clamp(a.y + yy, 0, H - 1))];
+              if (l) for (const o of l) if (o !== a && o.sp === 0 && !o.dead && !o.asleep && o.age >= o.S.mat) help++;
+            }
+          const HS = h.S;
+          if (rnd() < SOC.huntP * (a.hand === 2 ? 1.5 : a.hand === 3 ? 1.25 : 1) * (h.asleep ? 0.8 : 0.35)) {
+            h.hp -= 12 * Math.min(1, (bodyKg(a) * (1 + 0.6 * help)) / (HS.mass || 50));
+            h.painA = Math.min(1, h.painA + 0.8);
+            h.rage = 1;
+            if (h.hp <= 0) {
+              h.dead = true;
+              h.cause = 'killed by people';
+            }
+          }
+          if (!h.asleep && rnd() < 0.3) {
+            a.hp -= 10 * (HS.size || 1);
+            a.painA = Math.min(1, a.painA + 0.6);
+            ouch(a, 0.6, 'hunter');
+            a.ev[0] = 'it was hurt by a ' + HS.n.toLowerCase() + ' it went at on day ' + dn;
+            if (a.hp <= 0) {
+              a.dead = true;
+              a.cause = 'killed by a predator';
+            }
+          }
+          globalThis.__CONF = (globalThis.__CONF || 0) + 1; // diagnostics only: how often it happened
+        }
+      }
       // Hunters take primates less than their share of the available prey (Hayward et al. prey-preference papers: leopard 2.8% of kills against 5.1% of prey, ratio 0.55; spotted hyena 0.75% against 26.1%, ratio 0.03): a try at a hominin is dropped with chance 1 - homAvoid (--hom-avoid)
       // --hom-try X (entry 151): of the tries at a hominin that remain, only this share go ahead (a calibration of an unknown, the hunters' stalking, against the real attack rate on chimpanzees)
       if (t && a.sp === 2 && t.sp === 0 && SOC.homTry < 1 && rnd() >= SOC.homTry) {
@@ -2182,7 +2235,7 @@ function fixedHabit(a) {
 function d1(x, y, cx, cy) { return Math.abs(x - cx) <= 1 && Math.abs(y - cy) <= 1; }
 const leafy = (a, i) => a.sp === 0 && SOC.leaves && a.S.leaf > 0 && tree[i] > 0.3 && !water[i] && (!SOC.youngLeaves || YL[i] > 0.05);
 // treeMin: the cover a square needs to have a tree to sleep up (0.4 was set for the globe's 3 km squares, where it means a forest); nestPull: how strongly dusk pulls an ape up it (both: docs/design/tree-nests.md)
-const SOC = { aversionDays: 0, passCd: 4, homTry: 1, valleyPrey: false, kidPull: 1, noBigAtk: false, treeMin: 0.4, nestPull: 1, valleySpeed: 1, openValley: false, dexterity: false, dexMean: 0.75, homAvoid: false, atkHom: 0.6, atkHomEasy: 0.9, realDens: false, densMul: 1, densZone: 1, densTau: 5, extraN: 2, extraHerdN: 2, youngLeaves: false, ylRate: 0.03, ylRed: 0.6, colourEye: false, tasteK: 0, termites: false, moundDens: 1, termRate: 0.05, termVal: 120, bodyModel: false, bodySpread: 0.08, growFloor: 0.2, catchUp: 0.3, growEnd: 16, protW: 1, effRef: 400, musShareF: 0.37, musShareM: 0.45, musGain: 0.0007, musLoss: 0.003, ledger: false, fullBrakeOn: true, fullBrake: 12, atkP: 0.6, atkEasy: 0.9, fruitCal: true, fruitHang: 1 / 12, mutP: 0.2, mutStep: 0.3, wireMutP: 0.03, wireMutSd: 0.4, digAct: true, preyFlight: true, campFix: true, cutAct: true, cutKg: 0.75, fleshOnly: true, fleshShare: 0.5, rotBySize: true, marrowKg: true, marrowFrac: 0.0025, marrowKcal: 7860, stickHumid: true, brandByDry: true, fireNatural: true, rotByKg: true, homMeatKg: true, biteBareKg: 0.25, biteFlakeKg: 0.75, meatKcal: 1140, herdYoung: true, youngShare: 0.25, forestPrey: 1000, meatMemory: true, keepKill: true, homStrikeKg: true, huntPull: true, atkFixed: 0.25, gut: true, gutShare: 0.25, digestH: 24, mealSleep: 2, preyMap: false, preyLevel: 5000, buffShare: 0.5, preyRegrow: 0.3, preyZone: 1, preyRule: 'soft', bigK: 2, preyMaxX: 1, smallPrey: true, maxPreyKg: 15, marrow: true, marrowShare: 0.15, marrowVal: 110, digStick: 0.55, digFlake: 0.4, digStone: 0.3, digBare: 0.15, sedges: true, sedgeCap: 0.5, africanNuts: true, rootVal: 80, voiceGenes: true, fireMaking: true, founderElders: 0.12, brainCost: true, brainF: 0.1, carry: true, carryAge: 2, walkE: true, walkJ: 4, pal: 1.7, growBodies: true, massF: 30, massM: 42, swimLearn: true, swimDeep: 0.02, swimShallow: 0.004, swimWatch: false, homFish: false, huntP: 0.25, flakeP: 0.05, cutFlake: 0.35, cutBare: 0.12, hairy: true, hardNuts: true, nutP0: 0.02, nutCeil: 0.83, nutG: 1 - Math.pow(0.2, 1 / 500), copyNuts: true, fireWatch: false, copying: true, copyByResult: true, copySeq: true, copyClose: true, copyWorked: true, backReplay: true, calmValue: true, grassPull: false, disease: true, diseaseRate: 1 / 7, cycleChance: true, conceive: 0.2, nearPrey: true, preyRadius: 8, rescue: true, rescueRate: 1, rescueBelow: 4, newMating: true, maleWaitH: 1, vicarGene: true, peopleCap: false, apeCare: true, refeed: true, refeedAt: 20, momPull: true, needEye: false, babyNoAttack: true, watchWho: false, watchWhat: false, noPathCopy: false, noVoiceCopy: false, honestHurt: false, watchSuccess: false, watchSteps: 2, peerHi: 0.5, peerLo: 0.19, peerTool: 3, peerMom: 3, copyThin: 0, cycle: true, mood: true, oneMove: true, temper: true, pcare: true, hungerFirst: true, hungerK: 6, practice: false, flight: true, kleiber: true, grassEye: false, loss: true, resume: 74 / 365, lust: 2, leaves: true, vic: true, pick: true, sound: true, calls: true, modern: false, home: true, earth: false, care: true, shelter: true, shield: false, trees: true },
+const SOC = { workHeat: 0, confront: false, aversionDays: 0, passCd: 4, homTry: 1, valleyPrey: false, kidPull: 1, noBigAtk: false, treeMin: 0.4, nestPull: 1, valleySpeed: 1, openValley: false, dexterity: false, dexMean: 0.75, homAvoid: false, atkHom: 0.6, atkHomEasy: 0.9, realDens: false, densMul: 1, densZone: 1, densTau: 5, extraN: 2, extraHerdN: 2, youngLeaves: false, ylRate: 0.03, ylRed: 0.6, colourEye: false, tasteK: 0, termites: false, moundDens: 1, termRate: 0.05, termVal: 120, bodyModel: false, bodySpread: 0.08, growFloor: 0.2, catchUp: 0.3, growEnd: 16, protW: 1, effRef: 400, musShareF: 0.37, musShareM: 0.45, musGain: 0.0007, musLoss: 0.003, ledger: false, fullBrakeOn: true, fullBrake: 12, atkP: 0.6, atkEasy: 0.9, fruitCal: true, fruitHang: 1 / 12, mutP: 0.2, mutStep: 0.3, wireMutP: 0.03, wireMutSd: 0.4, digAct: true, preyFlight: true, campFix: true, cutAct: true, cutKg: 0.75, fleshOnly: true, fleshShare: 0.5, rotBySize: true, marrowKg: true, marrowFrac: 0.0025, marrowKcal: 7860, stickHumid: true, brandByDry: true, fireNatural: true, rotByKg: true, homMeatKg: true, biteBareKg: 0.25, biteFlakeKg: 0.75, meatKcal: 1140, herdYoung: true, youngShare: 0.25, forestPrey: 1000, meatMemory: true, keepKill: true, homStrikeKg: true, huntPull: true, atkFixed: 0.25, gut: true, gutShare: 0.25, digestH: 24, mealSleep: 2, preyMap: false, preyLevel: 5000, buffShare: 0.5, preyRegrow: 0.3, preyZone: 1, preyRule: 'soft', bigK: 2, preyMaxX: 1, smallPrey: true, maxPreyKg: 15, marrow: true, marrowShare: 0.15, marrowVal: 110, digStick: 0.55, digFlake: 0.4, digStone: 0.3, digBare: 0.15, sedges: true, sedgeCap: 0.5, africanNuts: true, rootVal: 80, voiceGenes: true, fireMaking: true, founderElders: 0.12, brainCost: true, brainF: 0.1, carry: true, carryAge: 2, walkE: true, walkJ: 4, pal: 1.7, growBodies: true, massF: 30, massM: 42, swimLearn: true, swimDeep: 0.02, swimShallow: 0.004, swimWatch: false, homFish: false, huntP: 0.25, flakeP: 0.05, cutFlake: 0.35, cutBare: 0.12, hairy: true, hardNuts: true, nutP0: 0.02, nutCeil: 0.83, nutG: 1 - Math.pow(0.2, 1 / 500), copyNuts: true, fireWatch: false, copying: true, copyByResult: true, copySeq: true, copyClose: true, copyWorked: true, backReplay: true, calmValue: true, grassPull: false, disease: true, diseaseRate: 1 / 7, cycleChance: true, conceive: 0.2, nearPrey: true, preyRadius: 8, rescue: true, rescueRate: 1, rescueBelow: 4, newMating: true, maleWaitH: 1, vicarGene: true, peopleCap: false, apeCare: true, refeed: true, refeedAt: 20, momPull: true, needEye: false, babyNoAttack: true, watchWho: false, watchWhat: false, noPathCopy: false, noVoiceCopy: false, honestHurt: false, watchSuccess: false, watchSteps: 2, peerHi: 0.5, peerLo: 0.19, peerTool: 3, peerMom: 3, copyThin: 0, cycle: true, mood: true, oneMove: true, temper: true, pcare: true, hungerFirst: true, hungerK: 6, practice: false, flight: true, kleiber: true, grassEye: false, loss: true, resume: 74 / 365, lust: 2, leaves: true, vic: true, pick: true, sound: true, calls: true, modern: false, home: true, earth: false, care: true, shelter: true, shield: false, trees: true },
   OUCH = [],
   PREPARED = { bitten: 1, killed: 1, prey: 0.9, fire: 1, fall: 1, drowned: 1, berries: 1, meat: 1, lightning: 0.6, wounds: 0.5 },
   OUCHW = {

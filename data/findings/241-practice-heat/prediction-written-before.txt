@@ -1,0 +1,6 @@
+Entry 241 prediction, written 13 Dec 2026 before any run. Seeds 1-4, 365 days. Baseline: B4 of entries 235-240 (corrected world, every fix, real feeding speed): 16 of 240 alive; hunger 115 (most in the first four months), thirst 39, predator 70.
+Arms: P4 = B4 + --practice-days 365 (founders live a year in the same landscape where nobody can die, then the world restarts and they keep what they learned; children born blank). H4 = B4 + --work-heat 6.5 + --confront. PH4 = all three.
+Guesses:
+ - P4: far fewer hunger deaths in the first four months than B4 (under half: B4 had about 109 of 115 in months 1-4) - 65%; alive at least 40 - 55%. If practice does not help, the brains cannot learn all-day foraging even with a year, and I say so.
+ - H4: confrontations are rare (under 50 a world: they have no pull to do it) - 75%; work heat raises thirst deaths a little in the dry months (more than B4's 39) - 55%; alive within noise of B4.
+ - PH4: like P4, with a few more confrontations than H4 (practised adults are bolder? no basis: 50%).

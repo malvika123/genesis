@@ -78,11 +78,11 @@ function coldOf(a, night) {
 }
 // how much too hot it feels, 0 … 1: shade under trees is several degrees cooler, and standing in
 // water cools the body
-function heatOf(a, night) {
+function heatOf(a, night, workC = 0) {
   if (a.sp === 3) return 0;
   const i = idx(a.x, a.y),
     shade = typeof tree !== 'undefined' && tree ? cover(i) : 0;
-  return clamp((cellTemp(i, night) - a.S.hot - 4 * shade - (water[i] ? 6 : 0)) / 12, 0, 1);
+  return clamp((cellTemp(i, night) + workC - a.S.hot - 4 * shade - (water[i] ? 6 : 0)) / 12, 0, 1);
 }
 function seasonName(y) {
   const h = lat(y) < 0 ? 1 : -1,
