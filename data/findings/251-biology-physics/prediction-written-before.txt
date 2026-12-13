@@ -1,0 +1,8 @@
+Entry 251 prediction, written 14 Dec 2026 before any run (the owner asked for all remaining physics and biology fixes while asleep). Base for every arm: entry 249's full world PLUS entry 250's five food fixes (cover cut 0.02, dig-net, drink-litres, traces, 50 mounds a km2). X1 = that base. X2 = X1 + founder nursing + standing in water cools 3 C (not 6; research: warm savanna pools 2-5 C). X3 = X2 + nursing wait 3.9 years (Gombe; model default 2.25), which lowers births, so it is an honesty test, not a survival fix. X4 = X2 with body heat off. Seeds 1-4, 365 days, 240 hominins.
+Real target: a band loses 2-8% a year; a band of 60 should lose 1.5-5 people.
+Guesses:
+ - X1: at least 100 of 240 alive - 40%; hunger deaths under 80 in all 4 worlds together - 40%.
+ - X2: within noise of X1 (founder nursing touches 1 mother in 6; 3 C instead of 6 C matters only in hot hours) - 75%.
+ - X3: births in the year fall by at least a quarter against X2 - 60%; alive at the end within noise - 55%.
+ - X4: within noise of X2 - 60%.
+Not built (needs more evidence or a unit rework, see BACKLOG): illness realism (no measured per-day rates found), male guarding cost (emerges from learned pulls; not hand-coded), starvation store from fat and lean (needs unit rework of store vs food units).
