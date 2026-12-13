@@ -1,0 +1,4 @@
+old: ce4c191 Entry 205: other adult females die of hunger most (63%); nursing mothers and children do not
+new: working tree f96190a 
+worlds: seeds 1-2 x 20 days
+IDENTICAL (2 rows x 176 columns)
