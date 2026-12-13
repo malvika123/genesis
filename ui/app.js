@@ -3519,18 +3519,22 @@ function startWorld(then) {
   running = false;
   $('play').disabled = true;
   let d = 0;
+  // a message to itself, not a timer: browsers slow timers in a tab you are not looking at (to once a minute), not messages
+  const mc = new MessageChannel(),
+    next = () => mc.port2.postMessage(0);
   const step = () => {
     if (tok !== settleTok) return; // a newer start replaced this one
     const n = 1; // one day at a time (about a second), so the page answers between days
     envSpinup(n);
     d += n;
     $('play').textContent = 'Settling the valley: month ' + Math.min(12, Math.ceil((d / total) * 12)) + ' of 12';
-    if (d < total) return setTimeout(step, 0);
+    if (d < total) return next();
     $('play').disabled = false;
     then();
   };
   $('play').textContent = 'Settling the valley…';
-  setTimeout(step, 0);
+  mc.port1.onmessage = step;
+  next();
 }
 $('reset').onclick = () => {
   FLAT.n = 0;
