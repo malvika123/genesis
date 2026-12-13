@@ -3378,6 +3378,27 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Trust.** High for the split (large counts, four worlds); the root share depends on one assumption.
 
+### 241. A practice year and fighting back do not help: practised founders starve less in the first four months (85 and 62 hunger deaths against 109) but die of thirst far more (101 and 108 against 39), so fewer are alive (P4 7, PH4 10 of 240 against B4 16); fighting back is chosen hundreds of times a world (H4 about 460, PH4 about 3,000; predicted under 50) without cutting predator deaths clearly (56 and 59 against 70); work heat (H4) alive 6 — Dec 2026
+
+**Question.** In the fully fixed world (B4, entries 235-240), does a year of practice (the founders live a year where nobody can die, then the world restarts and they keep what they learned; children are still born blank) stop the first months' starvation? Does work heat (walking and climbing warm the body: `--work-heat 6.5`, degrees at a full day's work) with the new choice to strike a hunter within one square (`--confront`) change deaths?
+
+**Version.** Branch heat-defence (commit f96190a), worktree `~/genesis-heat`; `who19.js`. **Data.** `data/findings/241-practice-heat/` (on heat-defence until merged); baseline B4 from `data/findings/235-season-fixes/`. Identical-worlds check (new switches off): IDENTICAL, 2 seeds x 20 days, 176 columns.
+
+**Prediction** (written before, `prediction-written-before.txt`): P4 hunger in months 1-4 under half of B4's (65%), alive at least 40 (55%); H4 confrontations under 50 a world (75%), thirst above 39 (55%), alive within noise of B4; PH4 like P4 (50%).
+
+| Arm (seeds 1-4, 365 days) | Alive of 240 (per seed) | Hunger (months 1-4) | Thirst | Predator | Confrontations |
+|---|---|---|---|---|---|
+| B4 every fix | 16 (6, 1, 8, 1) | 115 (109) | 39 | 70 | - |
+| P4 + practice year | 7 (4, 0, 2, 1) | 89 (85) | 101 | 40 | 0 |
+| H4 + work heat + confront | 6 (3, 1, 0, 2) | 135 (126) | 43 | 56 | 1,851 |
+| PH4 all three | 10 (2, 6, 0, 2) of 241 | 64 (62) | 108 | 59 | 12,152 |
+
+**Predictions.** P4 hunger under half: wrong (85 of 109; PH4's 62 is just over half). P4 alive at least 40: wrong (7). H4 confrontations under 50: wrong (about 460 a world). H4 thirst above 39: right, but by 4, within noise. H4 alive within noise of B4: probably right (6 against 16, with seeds ranging 0-8). PH4 like P4: roughly right. 2 of 6 right.
+
+**What it means.** The practice year moves deaths from hunger to thirst: the founders learn to keep eating, but more of them die of thirst. One guess: in the practice year nobody can die, so a dry body costs nothing beyond its feeling, and the brains learn to put water off. That is not checked. Striking a hunter is learned, not given: it is the ordinary attack choice beside a hunter, with no pull toward it. It is chosen often, most of all by practised founders, but predator deaths fall only a little (70 to 56-59, within what seeds vary by). Whether any hunter is driven off or killed is not counted by `who19.js`. None of these arms keeps the band going. With every fix on, the learners still lose most of the band in a year, so the missing piece is still in how they learn to live through the first months, not in a gift.
+
+**Next.** Count what confrontations do (hunters hurt, killed, driven off; hominins hurt). Check why practised founders die of thirst (water seeking before and after the restart). Both switches stay off by default until then.
+
 ### 240b. The fixed-habit probe in the fully fixed world dies of thirst (F3: 1 of 240 alive, 237 thirst; F4: 0 alive, 122 thirst in the first month); the learners do better (B3 40, B4 16): the probe's simple water rule is too crude for this world, so it says nothing about the world — Dec 2026
 
 **Version.** Branch `season-fixes`, f9fc157. `data/findings/235-season-fixes/` arms F3 (B3 + `--fixed-habit-probe`) and F4 (B4 + probe), seeds 1-4, 365 days.
