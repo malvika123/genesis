@@ -1,0 +1,9 @@
+Entry 244 prediction, written 13 Dec 2026 before any run. The research report (reports/Hominin survival rates and math.md) found errors; these switches fix the evidence-backed ones. Seeds 1-4, 365 days, the realistic valley (B4 of entry 240; B5 is B4 re-run on today's code). Real target: a band loses about 2-8% a year (1.5-5 deaths of 60); B4 lost about 93%.
+Arms: P = --pal-rest 1.33 (walking and climbing no longer charged twice); M = --meat-same (meat valued by the same daily need; cuts meat's worth about 20%); W9 / W2 = --food-water 0.9 / 0.2 (moist food brings water: wild chimpanzee diet / Hadza diet); K = --atk-hom 0.18 --atk-hom-easy 0.35 (a predator attack kills 9-35% of the time, Boesch 1991 4 of 22; was 0.6 / 0.9); A9 / A2 = all together with food water 0.9 / 0.2.
+Guesses:
+ - B5 matches B4 within noise (16 alive; hunger 115, thirst 39, predator 70) - 85%.
+ - P: hunger deaths fall below 80 - 60%; alive above 16 - 55%.
+ - M: within noise of B5 (meat is under 5% of energy) - 75%.
+ - W9: thirst deaths below 10 - 80%; alive above B5 - 60%.  W2: thirst deaths fall by less than half - 60%.
+ - K: predator deaths below 35 - 70%.
+ - A9: at least 60 of 240 alive - 50%. A2: at least 40 - 45%. Even A9 stays far worse than real (under 150 alive) - 85%.

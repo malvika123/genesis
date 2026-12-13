@@ -263,6 +263,9 @@ function buildWorld(cfg) {
   SOC.pans = (cfg.pans ?? !!cfg.valley) ? 1 : 0; // entry 240 (off): water stands only in low-lying pans, and lasts
   SOC.panShare = 0.03; SOC.panCatch = 10; SOC.panLossMm = 10; SOC.panMaxMm = 1000; // entry 240: 3% of land in pans, each fed by 10 squares' run-off, losing 10 mm a day, at most 1 m deep (assumptions)
   SOC.intakeRate = (cfg.intakeRate ?? !!cfg.valley) ? 1 : 0; // entry 239 (off): real feeding rates cap what one step can give
+  SOC.palRest = +cfg.palRest || 0; // entry 244 (off = 0)
+  SOC.meatSame = !!cfg.meatSame; // entry 244 (off)
+  SOC.foodWater = +cfg.foodWater || 0; // entry 244 (off = 0)
   SOC.workHeat = +cfg.workHeat || 0; // (off = 0): a working body makes heat, degrees of felt air per unit of metabolic rate above rest (docs/design/heat-and-defence.md)
   SOC.confront = !!cfg.confront; // (off): a hominin can go at a hunter beside it (docs/design/heat-and-defence.md)
   SOC.rateFruit = 12.2; SOC.rateLeaf = 7.8; SOC.rateRoot = 6.0; SOC.rateInsect = 2.8; // kcal a minute (entry 239; Kibale chimpanzees; roots and termites by hand: assumptions)
