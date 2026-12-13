@@ -27,7 +27,7 @@ The owner asked for a scan of the code for bugs and gaps that could stop the hom
 ## Fixed 13 Dec (all switches, off by default; entry 237)
 
 - 3: `--valley-speed 12` (exists): every kind at the globe's km per step, capped at one 250 m square per 15 minutes.
-- 5: `--preg-real 0.25`: gestation raises the daily need by 25% (primates: Key & Ross 1999). Lactation (about 32% more while nursing) left as is for now: below the primate range of 50-100% (Key & Ross 1999), so mothers may have it too easy here; a later arm.
+- 5: `--preg-real 0.25`: gestation raises the daily need by 25% (primates: Key & Ross 1999). Lactation (about 32% more while nursing) left as is. Corrected 13 Dec: the earlier note said the primate range is 50-100% (Key & Ross 1999), but I could not find that figure. Mammals need 66-188% more while nursing, primates sit at the low end of that range (Dufour & Sauther 2002, cited in Murray et al. 2009, Behav Ecol), and chimpanzee mothers do not feed much longer while nursing (54% against 59% of the day, Gombe; Murray et al. 2009). 32% is not clearly wrong, so it is not changed.
 - 6: `--thirst-days 5`: a full body lasts 5 days without drinking before heat; the heat drain makes it about 3-4 days in heat (Tipton 2025: about 3 days in heat, a week or more in comfort).
 - 7: `--need-wakes`: below 20 energy or 20 water a hominin does not sleep on (an assumption).
 - 8: `--climb-physics`: climbing to a nest 12 m up costs what lifting the body costs at 25% efficiency (nest height an assumption).
@@ -40,7 +40,7 @@ Seeds 1-4, 365 days: A0 (old world), A1 (+walk-square), A2 (A1 + real speed), A3
 
 ## Found later, 13 Dec
 
-- **Feeding speed (fixed behind `--intake-rate`, entry 239).** One 15-minute bite of fruit could give a 30 kg female about 49 units (about 9,000 kcal, six days of food). Wild chimpanzees take in ripe fruit at 12.2 kcal a minute, young leaves 7.8, pith 6.0, seeds 2.8, and feed about 304 minutes a day (Kibale; Uwimbabazi et al.). With the switch one step gives at most about 1 unit of fruit. Meat, nuts and marrow are not capped yet.
+- **Feeding speed (fixed behind `--intake-rate`, entry 239).** One 15-minute bite of fruit could give a 30 kg female about 49 units (about 9,000 kcal, six days of food). Wild chimpanzees take in ripe fruit at 12.2 kcal a minute, young leaves 7.8, pith 6.0, seeds 2.8, and feed about 304 minutes a day (Kibale; Uwimbabazi et al.). With the switch one step gives at most about 1 unit of fruit. Meat, nuts and marrow are not capped yet: no measured eating rate (kcal a minute) was found for chimpanzee meat eating or nut cracking (searched 13 Dec; Boesch & Boesch 1983 and Günther & Boesch 1993 may hold one but could not be read). Nuts give 0.3-1.0 of about 12 units a day (entry 225), so the hole is small. Left open rather than guessed.
 - **Sleep length (not changed).** Hominins sleep about 8 hours; chimpanzees sleep about 9.7 (Samson & Nunn 2015) and spend about 11-12 hours in the nest. Small effect on energy; listed.
 
 ## How real apes and hominins lived through harsh valleys, against the code (13 Dec, second scan)

@@ -508,3 +508,11 @@ The owner: "what they do, body and brain evolve like that, it happens itself". R
 - A lifetime can change its own body (muscle from use) but never its children's genes (CLAUDE.md rule).
 - Measure: does a gene spread in bands that live by water and not in inland bands? Needs many generations, several bands and a faster engine (F13, F14). Not before the one-year survival baseline (gaps review section 3a).
 - Evolving upright walking itself would need a separate, much earlier scenario (6-7 Ma) and a skeleton model: left for much later, if ever.
+
+## Added 13 Dec 2026 (survival scans)
+- Feeding-speed cap for meat, nuts and marrow under `--intake-rate`: needs a measured eating rate (Boesch & Boesch 1983; Günther & Boesch 1993).
+- Wells in dry riverbeds (Semliki, Mahale, Assirik): only matters if valley rivers can dry.
+- Caves as cool shelter (Fongoli): revisit the "no caves in the valley" rule.
+- Page views for the new switches (walk-square, give-fair, leaf-cal, spin-up, thirst-days, climb-physics, need-wakes, preg-real, sound-square, intake-rate, pans, work-heat, confront).
+- Fixed-habit probe too crude for the fixed world (entry 240b): fix its water rule if the probe is needed again.
+- Release of season-fixes to develop: tests pass and worlds are identical; page check still to do.
