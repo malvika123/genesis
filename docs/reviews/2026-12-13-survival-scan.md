@@ -42,3 +42,15 @@ Seeds 1-4, 365 days: A0 (old world), A1 (+walk-square), A2 (A1 + real speed), A3
 
 - **Feeding speed (fixed behind `--intake-rate`, entry 239).** One 15-minute bite of fruit could give a 30 kg female about 49 units (about 9,000 kcal, six days of food). Wild chimpanzees take in ripe fruit at 12.2 kcal a minute, young leaves 7.8, pith 6.0, seeds 2.8, and feed about 304 minutes a day (Kibale; Uwimbabazi et al.). With the switch one step gives at most about 1 unit of fruit. Meat, nuts and marrow are not capped yet.
 - **Sleep length (not changed).** Hominins sleep about 8 hours; chimpanzees sleep about 9.7 (Samson & Nunn 2015) and spend about 11-12 hours in the nest. Small effect on energy; listed.
+
+## How real apes and hominins lived through harsh valleys, against the code (13 Dec, second scan)
+
+| How the real ones coped | Evidence | In the model? |
+|---|---|---|
+| Rest through the midday heat (savanna chimpanzees rest 5-7 hours a day; baboons shift activity to morning and afternoon) | Fongoli (Wessling et al. 2018); chacma baboons (Sci Rep 2025; McFarland et al.) | **Missing in effect.** Heat load (`heatOf`, climate.js) depends on air temperature, shade and water, not on whether the body is working: walking in the noon sun costs the same water as resting in shade, so there is nothing to learn from resting. |
+| Stay close to reliable water in the dry season; drink daily | Fongoli (Wessling et al. 2018) | Partly: pans (entry 240), site fidelity (`--fidelity`, off by default). |
+| Dig wells in dry sandy riverbeds | Semliki (91 wells in two days, 2006), Mahale, Assirik | Missing. Rivers in the valley never dry, so not urgent yet. |
+| Mob and chase leopards; big males pull an infant from a leopard | Taï (Boesch 1991), Gombe | **Missing.** A hominin cannot act against a predator at all (only flee, climb, call), so defence cannot be learned. Note: bigger groups do not get fewer leopard attacks (Zuberbühler 2002 found the opposite), so no "safety in numbers" rule should be added. |
+| Caves and pools to cool off | Fongoli | Caves removed from the valley ("no habitual cave use at 2.5 Ma"); chimpanzees do use them, so this may be worth revisiting. |
+| Learn foraging from the mother over about 5 years | Budongo, Gombe | Present (copying, mother pull). Founders arrive trained; children born blank. |
+| Underground foods, sedges, termites, marrow, scavenging | Isotopes (P. boisei C4), USO reviews | Present. |
