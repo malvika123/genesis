@@ -2,7 +2,7 @@ Entry 249 prediction, written 14 Dec 2026 before any run. The valley default now
 Real target: a band loses about 2-8% a year. Entry 240 B4 (old world): 16 of 240 alive.
 Guesses:
  - F: more alive than entry 244's N (whatever N shows) - 70%; at least 100 of 240 alive - 45%; hunger deaths in months 1-4 under 40 - 55%.
- - BH0: within noise of F (the valley rarely heats a body past what sweat can shed: a 10-day check showed no rise above 37 C) - 65%.
+ - BH0: within noise of F (amended before any run, after adding the day's temperature curve, 248b: a resting body sheds its heat below about 42 C operative; only walking in dry open sun in the afternoon should push the core up) - 60%. Heatstroke deaths in F: fewer than 5 in all 4 worlds - 65%.
  - AR0: fewer alive than F (meals cannot teach) - 60%.
  - GH0: more deaths of adult females than F - 70%.
  - MH0: fewer alive than F - 55%.

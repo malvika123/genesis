@@ -251,6 +251,7 @@
     { key: 'starveSlow', kind: 'num', def: undefined, min: 0, max: 0.5, flag: 'starve-slow', label: 'A starving body burns up to this share less as its store falls below half (fasts: 15-25%; valley default 0.2)', cfg: true },
     { key: 'adaptiveReward', kind: 'on', def: undefined, flag: 'adaptive-reward', label: 'Big moments (sleep replay, path replay, copying) are judged against the creature\'s own recent rewards, not a fixed 0.3 (valley default)', cfg: true },
     { key: 'smallPreySense', kind: 'on', def: undefined, flag: 'small-prey-sense', label: 'Prey too big to attack is not felt as prey beside (valley default)', cfg: true },
+    { key: 'diurnalRange', kind: 'num', def: undefined, min: 0, max: 25, flag: 'diurnal-range', label: 'Degrees between the coolest (dawn) and warmest (15:00) air of the day, for body heat (valley default 12; 0 = old rule: flat day, night 4 C cooler)', cfg: true },
     { key: 'bodyHeat', kind: 'on', def: undefined, flag: 'body-heat', label: 'Body temperature and sweating: metabolism, work and the sun heat the body; sweat cools it and costs water; heatstroke at 42.5 C (valley default)', cfg: true },
     { key: 'sunHeat', kind: 'num', def: 0, min: 0, max: 15, flag: 'sun-heat', label: 'Heat of the open sun by day above the shade air temperature, cut by tree cover (about 8 C; 0 = old rule, shade cools 4 C)', cfg: true },
     { key: 'waterCool', kind: 'num', def: 6, min: 0, max: 10, flag: 'water-cool', label: 'How much standing in water cools, in C (6 = old rule, no source found)', cfg: true },
