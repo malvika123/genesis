@@ -12,5 +12,7 @@ case $arm in
  B1) export PN=1 WY=1 FCK=1 EC=1 GF=1 LC=1 CAP=330 SU=365;;
  B2) export PN=1 WY=1 FCK=1 EC=1 GF=1 LC=1 CAP=330 SU=365 WS=1;;
  B3) export PN=1 WY=1 FCK=1 EC=1 LC=1 CAP=330 SU=365 WS=1 VS=12 $BODY;;
+ F3) export FH=1 PN=1 WY=1 FCK=1 EC=1 LC=1 CAP=330 SU=365 WS=1 VS=12 $BODY;;
+ F4) export FH=1 PN=1 WY=1 FCK=1 EC=1 LC=1 CAP=330 SU=365 WS=1 VS=12 $BODY IR=1;;
 esac
 nice node who18.js $seed 365 > $out 2>&1

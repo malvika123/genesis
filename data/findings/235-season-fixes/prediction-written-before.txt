@@ -28,3 +28,8 @@ Guesses: A4 has MORE hunger deaths than A3 (brains learned to live on a few huge
 --- Added 13 Dec 2026, before any B run: entry 240 --pans joins ALL B arms (B1-B4) ---
 Found: in the corrected world rain pooled on every square (47,555 of ~48,000 drinkable in the wet months) and drained at about 70 mm a day, so after the rains only river and lakes (416 squares) were left; the fixed-habit forager lost half its band to thirst (entry 234b). --pans: water stands only in the lowest 3% of land, fed by 10 squares' run-off, losing 10 mm a day, up to 1 m deep scaled by how low the pan lies (assumptions).
 Guess: thirst deaths in B arms under 10 a world (entry 234b learners: 73 in 8 worlds, ~9 a world); with --thirst-days 5 in B3/B4 thirst could rise again - 50%.
+
+--- Added 13 Dec 2026, after entries 235-240 and before any run: the fixed-habit probe in the fully fixed world ---
+Arms F3 = B3 + --fixed-habit-probe, F4 = B4 + --fixed-habit-probe (only the hominins' choice of action is replaced by the simple forager; everything else identical). Seeds 1-4, 365 days.
+Question: with every fix on, is the world or the learning brain the limit?
+Guesses: F3 keeps more alive than B3 (40/244) - 70%: say 80+ alive. F4 keeps far more alive than B4 (16/240), because the forager eats whenever hungry and does not need to learn to feed all day - 75%: say 60+. Predator deaths stay high in both (the forager only flees a hunter within 3 squares) - 65%. If F3 is also under 60 alive, the fixed world itself is still too hard and I say so.
