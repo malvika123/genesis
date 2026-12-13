@@ -1615,11 +1615,15 @@ function sim() {
               if (l) for (const o of l) if (o !== a && o.sp === 0 && !o.dead && !o.asleep && o.age >= o.S.mat) help++;
             }
           const HS = h.S;
+          globalThis.__CF = globalThis.__CF || {}; const CF = globalThis.__CF; // diagnostics only (entry 242): what confrontations do
+          CF.tries = (CF.tries || 0) + 1; if (h.asleep) CF.asleep = (CF.asleep || 0) + 1; CF['k' + h.k] = (CF['k' + h.k] || 0) + 1; CF.help = (CF.help || 0) + help;
           if (rnd() < SOC.huntP * (a.hand === 2 ? 1.5 : a.hand === 3 ? 1.25 : 1) * (h.asleep ? 0.8 : 0.35)) {
             h.hp -= 12 * Math.min(1, (bodyKg(a) * (1 + 0.6 * help)) / (HS.mass || 50));
             h.painA = Math.min(1, h.painA + 0.8);
             h.rage = 1;
+            CF.hit = (CF.hit || 0) + 1;
             if (h.hp <= 0) {
+              CF.hunterKilled = (CF.hunterKilled || 0) + 1;
               h.dead = true;
               h.cause = 'killed by people';
             }
@@ -1629,7 +1633,9 @@ function sim() {
             a.painA = Math.min(1, a.painA + 0.6);
             ouch(a, 0.6, 'hunter');
             a.ev[0] = 'it was hurt by a ' + HS.n.toLowerCase() + ' it went at on day ' + dn;
+            CF.hurt = (CF.hurt || 0) + 1;
             if (a.hp <= 0) {
+              CF.hominidDied = (CF.hominidDied || 0) + 1;
               a.dead = true;
               a.cause = 'killed by a predator';
             }

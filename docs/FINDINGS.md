@@ -3378,6 +3378,30 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Trust.** High for the split (large counts, four worlds); the root share depends on one assumption.
 
+### 242. What fighting back does: of 1,851 goes at a hunter in four worlds, 68% were at awake hunters, 16% landed a blow, none killed or drove off a hunter that we can see, 363 hominins were hurt and 1 died of it — the fights are mostly harmless pokes that cost the hominin — Dec 2026
+
+**Question.** In entry 241's H4 (every fix, work heat 6.5, confront on), what does each confrontation do?
+
+**Version.** Branch season-fixes after the merge of heat-defence; diagnostic counters only (`globalThis.__CF` in the confront block of `src/sim.js`; no random draws added). **Data.** `data/findings/242-confront-outcomes/` (`who20.js`, `run.sh`). Same seeds and settings as 241 H4: the totals match exactly (1,851 confrontations, 56 predator deaths), so the counters changed nothing.
+
+**Prediction** (written before): mostly at awake hunters (70%); fewer than 1 in 10 land a blow (65%); fewer than 5 hunters killed (70%); about 3 in 10 awake tries hurt the hominin (80%); more than 10 hominins killed by it (50%).
+
+| Seed | Goes at a hunter | At sleeping hunters | Blows landed | Hunters killed | Hominins hurt | Hominins killed | Helpers beside (mean) |
+|---|---|---|---|---|---|---|---|
+| 1 | 460 | 134 | 80 | 0 | 102 | 0 | 1.6 |
+| 2 | 472 | 150 | 74 | 0 | 96 | 0 | 1.7 |
+| 3 | 444 | 148 | 74 | 0 | 79 | 1 | 1.9 |
+| 4 | 475 | 158 | 62 | 0 | 86 | 0 | 1.9 |
+| All | 1,851 | 590 (32%) | 290 (16%) | 0 | 363 (29% of awake) | 1 | 1.8 |
+
+By kind: leopards 667, hyenas 282, sabre-tooths 170, the rest the other large hunters.
+
+**Predictions.** Mostly awake: right (68%). Under 1 in 10 land: wrong (16%). Under 5 hunters killed: right (0). About 3 in 10 awake tries hurt: right (29%). More than 10 hominins killed: wrong (1). 3 of 5 right.
+
+**What it means.** A blow takes at most 12 of a hunter's health and hunters heal, so no hunter is ever killed. That is close to the record: chimpanzees mobbing leopards chase and harass, and kill adults very rarely (Boesch 1991). The cost to hominins is real but rarely fatal. Whether a struck hunter leaves or stays is not measured: a struck hunter becomes angry (`rage`), which may make it more dangerous, not less. Predator deaths (56 against B4's 70) are within seed noise. The switch stays off by default.
+
+**Next.** Count whether a struck hunter leaves the band's square within the hour, and whether it attacks again sooner.
+
 ### 241. A practice year and fighting back do not help: practised founders starve less in the first four months (85 and 62 hunger deaths against 109) but die of thirst far more (101 and 108 against 39), so fewer are alive (P4 7, PH4 10 of 240 against B4 16); fighting back is chosen hundreds of times a world (H4 about 460, PH4 about 3,000; predicted under 50) without cutting predator deaths clearly (56 and 59 against 70); work heat (H4) alive 6 — Dec 2026
 
 **Question.** In the fully fixed world (B4, entries 235-240), does a year of practice (the founders live a year where nobody can die, then the world restarts and they keep what they learned; children are still born blank) stop the first months' starvation? Does work heat (walking and climbing warm the body: `--work-heat 6.5`, degrees at a full day's work) with the new choice to strike a hunter within one square (`--confront`) change deaths?
