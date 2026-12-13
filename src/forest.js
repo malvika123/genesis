@@ -91,7 +91,7 @@ function updateForest() {
     mS = cal ? fruitMonth(false) : 0,
     mN = cal ? fruitMonth(true) : 0;
   for (let i = 0; i < n; i++) {
-    if (tree[i] < 0.25 || water[i]) {
+    if (tree[i] < (SOC.coverCut > 0 ? SOC.coverCut : 0.25) || water[i]) { // --valley-cover-cut (entry 250): the 0.25 was set for the globe's 3 km squares (a forest); in a 250 m square a few trees count
       fruit[i] = 0;
       continue;
     }

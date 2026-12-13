@@ -272,6 +272,9 @@ function buildWorld(cfg) {
   SOC.starveSlow = +(cfg.starveSlow ?? (cfg.valley ? 0.2 : 0)) || 0;
   SOC.adaptiveReward = !!(cfg.adaptiveReward ?? cfg.valley);
   SOC.smallPreySense = !!(cfg.smallPreySense ?? cfg.valley);
+  SOC.coverCut = +cfg.coverCut || 0; // entry 250 (off = 0): the cover a square needs for fruit and leaves (old 0.25 and 0.3)
+  SOC.digNet = !!cfg.digNet; // entry 250 (off)
+  SOC.drinkLitres = !!cfg.drinkLitres; // entry 250 (off)
   SOC.diurnal = +(cfg.diurnalRange ?? (cfg.valley ? 12 : 0)) || 0; // entry 248b: the day's course of air temperature (valley default 12 C)
   SOC.bodyHeat = !!(cfg.bodyHeat ?? cfg.valley); // entry 248: body temperature and sweating (valley default)
   SOC.sunHeat = +cfg.sunHeat || 0; // entry 246 (off = 0)

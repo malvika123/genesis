@@ -1,0 +1,9 @@
+Entry 250 prediction, written 14 Dec 2026 before any run. Baseline: entry 249's F arm (the full survival-fix world, same code; F results are the comparison). Arms each turn ONE audit fix on: C = fruit/leaf/nest cover cut 0.02 instead of 0.25/0.3/0.4 (--valley-cover-cut 0.02, --tree-min 0.02); D = --dig-net (roots pay their registered 6 kcal a minute net instead of about 0.9); L = --drink-litres (a drink takes litres from a pan, not 10 mm); T = --traces (place memory follows real food, not grass); M = --mound-dens 50 (termite mounds 50 a km2, 0.5 a ha, the low end of measured 0.46-6 a ha; before, termites could never be eaten in the valley); ALL = all five. Seeds 1-4, 365 days, 240 hominins.
+Real target: a band loses 2-8% a year.
+Guesses (alive of 240 vs F, hunger deaths in the first 4 months vs F):
+ - C: hunger deaths fall by at least a third - 65%; alive higher than F by at least 15 - 60%. Cover is the biggest single food limit in the audit.
+ - D: hunger deaths fall by at least 10% - 55%; alive within noise of F - 55%.
+ - L: thirst deaths within noise of F in the first year (pans matter in the dry season) - 65%.
+ - T: alive within +-10 of F - 65%.
+ - M: within noise of F - 80%.
+ - ALL: alive at least 100 of 240 - 40%; still under 200 (far from real) - 80%.
