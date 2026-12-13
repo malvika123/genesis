@@ -22,6 +22,7 @@ function reset(cfg = {}) {
     seed = SEED;
   if (days > 0) {
     buildWorld(cfg);
+    if (cfg.spinupDays > 0) envSpinup(cfg.spinupDays); // the practice happens in the same landscape the band will meet (fix, 13 Dec: before, spin-up was skipped when practice was on)
     const founders = ag.slice();
     SOC.practice = true;
     for (let t = 0; t < days * DAY; t++) sim();
@@ -32,6 +33,7 @@ function reset(cfg = {}) {
     ag.forEach((a, i) => {
       if (learned[i] && learned[i].length === a.lw.length) a.lw = learned[i];
     });
+    if (cfg.spinupDays > 0) envSpinup(cfg.spinupDays);
     return;
   }
   buildWorld(cfg);
@@ -257,6 +259,8 @@ function buildWorld(cfg) {
   SOC.pans = cfg.pans ? 1 : 0; // entry 240 (off): water stands only in low-lying pans, and lasts
   SOC.panShare = 0.03; SOC.panCatch = 10; SOC.panLossMm = 10; SOC.panMaxMm = 1000; // entry 240: 3% of land in pans, each fed by 10 squares' run-off, losing 10 mm a day, at most 1 m deep (assumptions)
   SOC.intakeRate = cfg.intakeRate ? 1 : 0; // entry 239 (off): real feeding rates cap what one step can give
+  SOC.workHeat = +cfg.workHeat || 0; // (off = 0): a working body makes heat, degrees of felt air per unit of metabolic rate above rest (docs/design/heat-and-defence.md)
+  SOC.confront = !!cfg.confront; // (off): a hominin can go at a hunter beside it (docs/design/heat-and-defence.md)
   SOC.rateFruit = 12.2; SOC.rateLeaf = 7.8; SOC.rateRoot = 6.0; SOC.rateInsect = 2.8; // kcal a minute (entry 239; Kibale chimpanzees; roots and termites by hand: assumptions)
   SOC.soundSq = cfg.soundSquare ? 1 : 0; // entry 238 (off): sound distances in the valley use 250 m squares
   SOC.thirstDays = +cfg.thirstDays || 0; // entry 237 (off = 0)
