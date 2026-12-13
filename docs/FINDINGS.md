@@ -3378,6 +3378,29 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Trust.** High for the split (large counts, four worlds); the root share depends on one assumption.
 
+### 234b. The fixed-habit probe: a simple non-learning forager keeps 84% of the band alive for a year in the old world (learners 55%), but dies out in the corrected real-weather world, half of it from thirst — Dec 2026
+
+**Version.** `--fixed-habit-probe` (diagnostic only, off by default; never a result): the brain is bypassed by a fixed habit: flee an awake hunter within 3 squares, sleep when tired, drink when thirsty (any drinkable square in reach, else walk to the nearest seen), eat when below 75 energy (anything edible underfoot, else walk to the nearest seen), stay within about 10 squares of the band, else wander. No learning, no mating, no climbing, no giving. Two worlds: A = the standard bundle (old weather), B = A + `--weather-year --fire-clock --env-clock`. Seeds 1-8, 365 days. Script `data/findings/234-fixed-habit/who17.js`; learner arms AL, BL; forager arms AF, BF (v3). Predictions written before each version: `prediction-written-before.txt`. Asked for by the cloud review (`docs/reviews/2026-12-10-gaps-review-for-laptop-session.md`, 3a).
+
+**Probe faults found on the way (both mine, outputs kept).** v1 drank only at lake squares, not rivers: 276 of 480 "other" deaths, mostly thirst (`v1/`). v2 fled every hunter in sight, asleep or awake: thirsty foragers spent 69% of their steps fleeing and never reached water (`v2/`, stopped after 2 runs). v3 is the one reported.
+
+**Results (8 worlds summed; deaths by cause).**
+
+| Arm | People | Alive at the end | Hunger | Predator | Thirst | Burned | Illness |
+|---|---|---|---|---|---|---|---|
+| A, learners | 508 | 278 (55%) | 147 | 83 | 0 | 0 | 0 |
+| A, fixed habit | 480 | 405 (84%) | 57 | 14 | 0 | 0 | 4 |
+| B, learners | 485 | 16 (3%) | 337 | 48 | 73 | 10 | 1 |
+| B, fixed habit | 480 | 6 (1%) | 224 | 21 | 224 | 5 | 0 |
+
+(The foragers do not mate, so their band has no births; the learners' counts include babies born during the year.)
+
+**Against the predictions.** v3: thirst under 5 a world: right in A (0), **wrong** in B (28 a world). Predator deaths 5-15 a world: **wrong** (about 2 in A, 3 in B: fewer). World A forager loses 20-50%: **wrong**, it did better (16%). World B forager loses 60-95%: **wrong**, worse (99%). First version's guess (A forager 15-40%): right at its low end.
+
+**What it means.** By the cloud review's rule: in the old world, a simple habit survives far better than the learning brains (16% lost against 45%), so in that world much of the fault is in the brains (how they choose), not in the food supply. The forager still loses more than real apes (adults 2-8% a year): 57 hunger deaths in 8 worlds remain. In the corrected world the simple habit dies out too, so the corrected world is too harsh or wrong somewhere, and the first thing to look at is water: half the foragers' deaths and 73 of the learners' were thirst, which never happened in the old world. Checked next: whether drinkable water disappears in the dry season.
+
+**Trust.** Strong for the direction in A (8 of 8 worlds: forager above learners); strong that B kills both. The probe is crude (no memory of water or food places, no trees), so it understates what a simple ape could do.
+
 ### 233. With the weather on the valley's real year, the first 60 days kill 79 of 240 (none of the new clocks on); each slow-regrowth clock adds to it (young leaves +29, roots +10, grass +1, all three +80); the mothers' weaning rule lowers it (58 against 79) — Dec 2026
 
 **Version.** Switches (all off by default; `docs/ASSUMPTIONS.md`, `docs/design/environment-timescales.md`): `--weather-year --valley-rain-mm 1000` (entry 229), `--fire-clock` (entry 232), `--env-clock` (roots regrow over about two years, grass over about 12 weeks, young leaves 30 days to regrow and 15 to drop; also `--clock-roots`, `--clock-grass`, `--clock-leaves` alone), `--wean-care` (a mother feeds her young only until weaning at 4 years). `data/findings/233-fixed-world/`. Seeds 1-4.
