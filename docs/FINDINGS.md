@@ -3378,6 +3378,23 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Trust.** High for the split (large counts, four worlds); the root share depends on one assumption.
 
+### 243. A hunter that is gone at does not leave: 85% are still beside the band an hour later and 77% after four hours, against 78% and 68% of hunters beside the band that were not gone at — Dec 2026
+
+**Question.** In 241 H4 / 242, does a confrontation drive the hunter away?
+
+**Version.** season-fixes; diagnostics only (`h.cfT`, the step of the last go at it; `who21.js` follows hunters). **Data.** `data/findings/243-struck-hunters/`. Predator deaths match 242 exactly (15, 15, 18, 8), so nothing changed.
+
+**Prediction** (written before): struck and unstruck hunters stay near the band within 10 points of each other (60%); if anything struck ones stay more (40%).
+
+| Seeds 1-4 | Samples | Still within one square of a hominin after 1 hour | after 4 hours |
+|---|---|---|---|
+| Gone at | 1,384 | 85% | 77% |
+| Beside the band, not gone at (once a hunter a day) | 16,331 | 78% | 68% |
+
+**Predictions.** Both right: within 10 points, and struck hunters stay a little more.
+
+**What it means.** In the model, going at a hunter does not drive it off. Hunters that are gone at are probably the ones already close and settled (asleep or resting beside the band), so this is not proof that striking makes them stay. Real mobbing makes leopards leave or be cornered (Boesch 1991; Cowlishaw 1994: baboon males killed the leopard in 4 of 11 cases). The model's hunter has nothing that makes harassment costly to stay for, except pain it learns from slowly. Combined with 242, the confront switch adds injuries and no protection. It stays off.
+
 ### 242. What fighting back does: of 1,851 goes at a hunter in four worlds, 68% were at awake hunters, 16% landed a blow, none killed or drove off a hunter that we can see, 363 hominins were hurt and 1 died of it — the fights are mostly harmless pokes that cost the hominin — Dec 2026
 
 **Question.** In entry 241's H4 (every fix, work heat 6.5, confront on), what does each confrontation do?

@@ -1616,7 +1616,7 @@ function sim() {
             }
           const HS = h.S;
           globalThis.__CF = globalThis.__CF || {}; const CF = globalThis.__CF; // diagnostics only (entry 242): what confrontations do
-          CF.tries = (CF.tries || 0) + 1; if (h.asleep) CF.asleep = (CF.asleep || 0) + 1; CF['k' + h.k] = (CF['k' + h.k] || 0) + 1; CF.help = (CF.help || 0) + help;
+          CF.tries = (CF.tries || 0) + 1; h.cfT = tick; if (h.asleep) CF.asleep = (CF.asleep || 0) + 1; CF['k' + h.k] = (CF['k' + h.k] || 0) + 1; CF.help = (CF.help || 0) + help;
           if (rnd() < SOC.huntP * (a.hand === 2 ? 1.5 : a.hand === 3 ? 1.25 : 1) * (h.asleep ? 0.8 : 0.35)) {
             h.hp -= 12 * Math.min(1, (bodyKg(a) * (1 + 0.6 * help)) / (HS.mass || 50));
             h.painA = Math.min(1, h.painA + 0.8);
