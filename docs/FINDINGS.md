@@ -3378,6 +3378,27 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Trust.** High for the split (large counts, four worlds); the root share depends on one assumption.
 
+### 244. The research fixes: a predator attack that kills 18% of the time cuts predator deaths from 70 to 18, but only 19 of 240 are alive at the end of a year, because hunger deaths (151) and thirst deaths (52) stay high; food water cuts thirst deaths only from 85 to about 48 — Dec 2026
+
+**Question.** After the survival-research report (14 Dec: `reports/Hominin survival rates and math.md`), the valley default gets: travel no longer charged twice (`--pal-rest 1.33`), one daily-need formula for meat (`--meat-same`), water from food (`--food-water 0.55`), and a predator attack that kills 18% (35% if asleep or young) instead of 60% (90%). Which of them matters?
+
+**Version.** Branch season-fixes, commit 9a2abcf. **Data.** `data/findings/244-research-fixes/` (`who22.js`, `run.sh`). Seeds 1-4, 365 days, 240 hominins.
+
+| Arm | Alive | Hunger (months 1-4) | Thirst | Predator |
+|---|---|---|---|---|
+| Old world, entry 240 B4 | 16 | 115 (109) | 39 | 70 |
+| N: new default | 19 | 151 (128) | 52 | 18 |
+| NP: old double travel charge | 14 | 161 (140) | 48 | 17 |
+| NM: old meat formula | 31 | 144 (118) | 53 | 15 |
+| NK: old attack odds (0.6/0.9) | 26 | 129 (116) | 36 | 50 |
+| W0: no food water | 19 | 113 (97) | 85 | 25 |
+| W2: food water 0.2 | 50 | 122 (109) | 48 | 21 |
+| W9: food water 0.9 | 33 | 139 (114) | 48 | 20 |
+
+**Predictions (written before).** N alive at least 60: wrong (19). N thirst under 15: wrong (52). N predator under 35: right (18). Still far worse than real: right. NP at least 15 more hunger deaths: wrong (10 more). NM within noise: right. NK predator at least double: right (50 against 18). W0 thirst 25-55: wrong (85). W9 thirst under 5: wrong (48). W2 between W0 and N: wrong. 4 of 11 right.
+
+**What it means.** The attack fix works: predator deaths fall to about 6% a year of the band, near the real 3-9%. Food water helps thirst (85 deaths with none, about 48 with any), but 48 is the floor, not zero: the remaining thirst deaths are not caused by the water supply in the body. Walking no longer charged twice lowers hunger deaths by about 10 and moves nothing else. Alive counts swing between 14 and 50 across arms that differ little, so they are within seed noise (alive per world 0-14). With predators fixed, hunger is the killer and it is not about calories: entry 250 and 249 test the food supply and the learning. Not yet checked: why the thirst floor stays at about 48.
+
 ### 243. A hunter that is gone at does not leave: 85% are still beside the band an hour later and 77% after four hours, against 78% and 68% of hunters beside the band that were not gone at — Dec 2026
 
 **Question.** In 241 H4 / 242, does a confrontation drive the hunter away?

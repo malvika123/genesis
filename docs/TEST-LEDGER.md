@@ -141,3 +141,4 @@ Rule: every built item has a row. Status: TESTED (a check ran and the result is 
 | Entry 241: practice year, work heat, confront in the fixed world (seeds 1-4) | B4 16/240; P4 7 (thirst 101); H4 6 (confront 1,851); PH4 10 (thirst 108, confront 12,152) | data/findings/241-practice-heat | 2 of 6 right | DONE; neither helps |
 | Entry 242: what confrontations do (241 H4, seeds 1-4) | 1,851 goes; 16% land; 0 hunters killed; 363 hominins hurt, 1 killed | data/findings/242-confront-outcomes | 3 of 5 right | DONE; harmless pokes |
 | Entry 243: does a struck hunter leave? (seeds 1-4) | stays beside band 85%/77% (1h/4h) against 78%/68% unstruck | data/findings/243-struck-hunters | right | DONE; no driving off |
+| Entry 244: research fixes in the valley default (seeds 1-4, 8 arms) | N 19/240 alive (B4 16); predators 70 to 18; hunger 151; thirst 52 | data/findings/244-research-fixes | 4 of 11 right | DONE; predator fix works, hunger and thirst floor remain |

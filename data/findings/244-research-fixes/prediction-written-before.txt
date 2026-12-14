@@ -1,9 +1,8 @@
-Entry 244 prediction, written 13 Dec 2026 before any run. The research report (reports/Hominin survival rates and math.md) found errors; these switches fix the evidence-backed ones. Seeds 1-4, 365 days, the realistic valley (B4 of entry 240; B5 is B4 re-run on today's code). Real target: a band loses about 2-8% a year (1.5-5 deaths of 60); B4 lost about 93%.
-Arms: P = --pal-rest 1.33 (walking and climbing no longer charged twice); M = --meat-same (meat valued by the same daily need; cuts meat's worth about 20%); W9 / W2 = --food-water 0.9 / 0.2 (moist food brings water: wild chimpanzee diet / Hadza diet); K = --atk-hom 0.18 --atk-hom-easy 0.35 (a predator attack kills 9-35% of the time, Boesch 1991 4 of 22; was 0.6 / 0.9); A9 / A2 = all together with food water 0.9 / 0.2.
+Entry 244 prediction, written 13 Dec 2026 before any run (replaces an earlier design stopped after a few minutes, no results read). The owner asked for the research fixes to be in the world before the next test. The valley default now has: travel not charged twice (--pal-rest 1.33), meat valued by the same daily need (--meat-same), moist food brings water (--food-water 0.55, the middle of 0.2-0.9), and a predator attack kills 18% (35% asleep or young) instead of 60% (90%). Seeds 1-4, 365 days. Each arm turns one fix back to the old rule, or moves food water to an end of its range. Baseline for the old world: B4 of entry 240 (16 of 240 alive; hunger 115, thirst 39, predator 70). Real target: a band loses about 2-8% a year.
+Arms: N = new default; NP = old double travel charge; NM = old meat value; NK = old attack odds; W0 / W2 / W9 = food water 0 / 0.2 / 0.9.
 Guesses:
- - B5 matches B4 within noise (16 alive; hunger 115, thirst 39, predator 70) - 85%.
- - P: hunger deaths fall below 80 - 60%; alive above 16 - 55%.
- - M: within noise of B5 (meat is under 5% of energy) - 75%.
- - W9: thirst deaths below 10 - 80%; alive above B5 - 60%.  W2: thirst deaths fall by less than half - 60%.
- - K: predator deaths below 35 - 70%.
- - A9: at least 60 of 240 alive - 50%. A2: at least 40 - 45%. Even A9 stays far worse than real (under 150 alive) - 85%.
+ - N: at least 60 of 240 alive - 50%; thirst deaths under 15 - 70%; predator deaths under 35 - 70%; still far worse than real (under 150 alive) - 85%.
+ - NP: more hunger deaths than N, by at least 15 - 60%.
+ - NM: within noise of N - 75%.
+ - NK: predator deaths at least twice N's - 70%.
+ - W0: thirst deaths near B4's 39 (25-55) - 65%. W9: thirst deaths under 5 - 70%. W2: between W0 and N - 60%.
