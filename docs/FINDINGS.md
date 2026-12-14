@@ -3378,6 +3378,29 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Trust.** High for the split (large counts, four worlds); the root share depends on one assumption.
 
+### 250. The food supply: real digging pay for roots is the biggest single gain (74 alive, early hunger deaths 96 to 55); real litres from pans halve thirst deaths (72 to 38); all five food fixes together give 85 of 240 alive, still far from real; adult females nearly all die (1 of 59 non-pregnant females alive in ALL) — Dec 2026
+
+**Version** survival-fixes branch (genesis-fix), on top of entry 249's F world. **Data** `data/findings/250-food-supply` (`prediction-written-before.txt`, run.sh, jobs.txt); tally `node tools/tally-runs.js data/findings/250-food-supply`.
+**Added** Each arm turns one audit fix on: C = fruit, leaf and nest cover threshold 0.02 (`--valley-cover-cut 0.02 --tree-min 0.02`); D = `--dig-net` (roots pay their registered net 6 kcal a minute, not about 0.9); L = `--drink-litres` (a drink takes litres from a pan, not 10 mm); T = `--traces` (place memory follows real food, not grass); M = `--mound-dens 50` (termite mounds 0.5 a ha, low end of measured 0.46-6); ALL = all five. Sources in ASSUMPTIONS and `research_notes/Open survival questions/code_audit_food_water_disease.md`.
+**Test** 6 arms x seeds 1-4 x 365 days, about 240 people per arm; compared with entry 249 F (same code, all off).
+**Result**
+
+| Arm | Alive | Hunger (months 1-4) | Thirst | Predator |
+|---|---|---|---|---|
+| 249 F (baseline) | 39 | 106 (96) | 72 | 25 |
+| C cover | 56 | 91 (82) | 71 | 20 |
+| D roots | 74 | 75 (55) | 72 | 23 |
+| L litres | 59 | 124 (102) | 38 | 21 |
+| T traces | 65 | 105 (96) | 54 | 17 |
+| M termites | 60 | 105 (97) | 56 | 13 |
+| ALL | 85 | 81 (54) | 52 | 27 |
+
+Alive by class in ALL: juveniles 37 of 78, adult males 30 of 66, elders 14 of 35, non-pregnant adult females 1 of 59 (32 starved).
+Predictions (written before): C hunger down a third, wrong (106 to 91); C alive +15, right; D hunger down 10%, right; D alive within noise, wrong (+35); L thirst within noise, wrong (halved); T within +-10, wrong (+26); M within noise, wrong (+21); ALL at least 100, wrong (85); ALL under 200, right. 3 of 9 right.
+**Interpretation** Root pay is the one fix that moves the early starving (96 to 55 in months 1-4); the rest do not touch it. Pan litres fix thirst, and the people saved then starve. Every arm, even termites and traces, beats F by 17 or more, so either F's 4 worlds were unlucky or the noise between arms is larger than the +-10 assumed; 4 worlds are too few to rank the small fixes. The clearest signal: adult females who are not pregnant almost all die, most of hunger, in every arm; males and children do much better. That points at what females pay (nursing, gifts, carrying) or what they can get, and is the next thing to measure.
+**Strength** Moderate for D and L (large, matching their mechanism); weak for C, T, M (within the possible noise).
+**Lesson** The land as built underpaid roots about sevenfold; that, not learning, drove most of the early starving. Next: why adult females starve; more seeds for the small fixes.
+
 ### 249. The audit fixes: twice as many alive (39 of 240 against 19), but hunger still kills 106, nearly all in the first four months; switching off any single learning or gift fix does not lower survival (AR0 53, GH0 49, MH0 49), so the brain's learning signal is not the main cause of the starving; adult females fare worst (2 of 64 alive) — Dec 2026
 
 **Version** survival-fixes branch (genesis-fix), valley default as in the prediction file. **Data** `data/findings/249-audit-fixes` (who25.js, run.sh, jobs.txt, `prediction-written-before.txt`); tally `node tools/tally-runs.js data/findings/249-audit-fixes`.
