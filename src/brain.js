@@ -224,6 +224,10 @@ function forward(w, x, h, z, nh, rf = null, zv = null, rfv = null) {
       for (let i = 0; i < NI; i++) s += w[o + i] * x[i];
       o = OVH + v * H;
       for (let j = 0; j < nh; j++) s += w[o + j] * h[j];
+      // --one-voice (entry 255, off): silence against making a sound is one choice, not one against three (cry, scream, speak):
+      // each sound mode loses ln 3, as the eight ways to walk share one choice (ONEMOVE). Without it an undecided brain makes a sound
+      // three times in four (measured: a sound in 78% of waking steps, whatever it was doing).
+      if (v >= 1 && v < 4 && typeof SOC !== 'undefined' && SOC.oneVoice) s -= LN3;
       zv[v] = s;
     }
     // each group of the voice's choices (speak or not; each part of the mouth) is its own choice
@@ -577,6 +581,7 @@ function imitateVoice(a, vc, rate) {
 }
 // the voice's choices: whether to make a sound, and if it speaks, how the mouth moves for each part
 const LN8 = Math.log(8),
+  LN3 = Math.log(3),
   ONEMOVE = () => typeof SOC === 'undefined' || SOC.oneMove !== false;
 function sampleV(zv) {
   const c = new Array(VG.length).fill(-1);
