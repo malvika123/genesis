@@ -271,6 +271,7 @@ function buildWorld(cfg) {
   SOC.mateCredit = !!(cfg.mateCredit ?? cfg.valley);
   SOC.giveHandful = !!(cfg.giveHandful ?? cfg.valley);
   SOC.starveSlow = +(cfg.starveSlow ?? (cfg.valley ? 0.2 : 0)) || 0;
+  SOC.sedgeRate = +(cfg.sedgeRate ?? 0) || 0; // --sedge-rate K (entry 256): kcal a minute from sedge corms at the water's edge (off = 0: the general root rate)
   SOC.oneVoice = !!cfg.oneVoice; // --one-voice (entry 255): silence against a sound is one choice (off)
   SOC.mateReady = +(cfg.mateReady ?? 0) || 0; // --mate-ready K (entry 253): no wish to mate when not ready (off = 0)
   SOC.bodyReserve = +(cfg.bodyReserve ?? 0) || 0; // --body-reserve F (entry 252): fat share of body weight; fat and lean reserve (off = 0)
