@@ -1,0 +1,28 @@
+Overnight summary written automatically Tue Dec 15 00:18:33 IST 2026
+Entry 244 (old attack odds etc., /genesis-dev), 249 (all fixes), 250 (food fixes, one at a time), 251 (all + water-cool, nursing)
+== /Users/malvikasen/genesis-dev/data/findings/244-research-fixes
+NK    worlds 4 people 241 alive 26 hunger 129 (months 1-4: 116) thirst 36 predator 50 heatstroke 0 other 0
+NM    worlds 4 people 243 alive 31 hunger 144 (months 1-4: 118) thirst 53 predator 15 heatstroke 0 other 0
+NP    worlds 4 people 241 alive 14 hunger 161 (months 1-4: 140) thirst 48 predator 17 heatstroke 0 other 1
+N     worlds 4 people 240 alive 19 hunger 151 (months 1-4: 128) thirst 52 predator 18 heatstroke 0 other 0
+W0    worlds 4 people 242 alive 19 hunger 113 (months 1-4: 97) thirst 85 predator 25 heatstroke 0 other 0
+W2    worlds 4 people 241 alive 50 hunger 122 (months 1-4: 109) thirst 48 predator 21 heatstroke 0 other 0
+W9    worlds 4 people 240 alive 33 hunger 139 (months 1-4: 114) thirst 48 predator 20 heatstroke 0 other 0
+== data/findings/249-audit-fixes
+AR0   worlds 4 people 242 alive 53 hunger 107 (months 1-4: 95) thirst 60 predator 22 heatstroke 0 other 0
+BH0   worlds 4 people 242 alive 37 hunger 117 (months 1-4: 92) thirst 70 predator 18 heatstroke 0 other 0
+F     worlds 4 people 242 alive 39 hunger 106 (months 1-4: 96) thirst 72 predator 25 heatstroke 0 other 0
+GH0   worlds 4 people 241 alive 49 hunger 106 (months 1-4: 87) thirst 65 predator 21 heatstroke 0 other 0
+MH0   worlds 4 people 242 alive 49 hunger 106 (months 1-4: 89) thirst 55 predator 32 heatstroke 0 other 0
+== data/findings/250-food-supply
+ALL   worlds 4 people 245 alive 85 hunger 81 (months 1-4: 54) thirst 52 predator 27 heatstroke 0 other 0
+C     worlds 4 people 243 alive 56 hunger 91 (months 1-4: 82) thirst 71 predator 20 heatstroke 0 other 5
+D     worlds 4 people 244 alive 74 hunger 75 (months 1-4: 55) thirst 72 predator 23 heatstroke 0 other 0
+L     worlds 4 people 242 alive 59 hunger 124 (months 1-4: 102) thirst 38 predator 21 heatstroke 0 other 0
+M     worlds 4 people 241 alive 60 hunger 105 (months 1-4: 97) thirst 56 predator 13 heatstroke 0 other 7
+T     worlds 4 people 241 alive 65 hunger 105 (months 1-4: 96) thirst 54 predator 17 heatstroke 0 other 0
+== data/findings/251-biology-physics
+X1    worlds 4 people 245 alive 85 hunger 81 (months 1-4: 54) thirst 52 predator 27 heatstroke 0 other 0
+X2    worlds 4 people 248 alive 84 hunger 83 (months 1-4: 68) thirst 62 predator 19 heatstroke 0 other 0
+X3    worlds 4 people 243 alive 107 hunger 82 (months 1-4: 62) thirst 31 predator 22 heatstroke 0 other 1
+X4    worlds 4 people 248 alive 94 hunger 95 (months 1-4: 68) thirst 36 predator 22 heatstroke 0 other 1
