@@ -3378,6 +3378,28 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Trust.** High for the split (large counts, four worlds); the root share depends on one assumption.
 
+### 249. The audit fixes: twice as many alive (39 of 240 against 19), but hunger still kills 106, nearly all in the first four months; switching off any single learning or gift fix does not lower survival (AR0 53, GH0 49, MH0 49), so the brain's learning signal is not the main cause of the starving; adult females fare worst (2 of 64 alive) — Dec 2026
+
+**Version** survival-fixes branch (genesis-fix), valley default as in the prediction file. **Data** `data/findings/249-audit-fixes` (who25.js, run.sh, jobs.txt, `prediction-written-before.txt`); tally `node tools/tally-runs.js data/findings/249-audit-fixes`.
+**Added** On top of entry 244: body heat and sweating with a day temperature curve (248), calls and matings cost their seconds, a hunter that passes a hominin by leaves only hominins alone, mating reward falls with hunger and goes only to the one mating, a gift is one handful to a hungry child, a starving body burns up to 20% less, big moments judged against the creature's own recent rewards, and prey too big to attack is not felt as prey. Sources in ASSUMPTIONS and `research_notes/Open survival questions/`.
+**Test** 5 arms x seeds 1-4 x 365 days, about 240 people per arm. F = all on; BH0 no body heat; AR0 fixed 0.3 gate; GH0 old gift (12 units); MH0 old mating reward.
+**Result**
+
+| Arm | Alive | Hunger (months 1-4) | Thirst | Predator | Heatstroke |
+|---|---|---|---|---|---|
+| 244 N (before) | 19 | 151 | 52 | 18 | - |
+| F | 39 | 106 (96) | 72 | 25 | 0 |
+| BH0 | 37 | 117 (92) | 70 | 18 | 0 |
+| AR0 | 53 | 107 (95) | 60 | 22 | 0 |
+| GH0 | 49 | 106 (87) | 65 | 21 | 0 |
+| MH0 | 49 | 106 (89) | 55 | 32 | 0 |
+
+Alive by class in F: juveniles 22 of 78, adult males 10 of 65, adult females 2 of 64, elders 5 of 35.
+Predictions (written before): F more alive than 244 N, right; F at least 100 alive, wrong; F hunger deaths in months 1-4 under 40, wrong (96); BH0 within noise of F, right; heatstroke under 5, right (0); AR0 fewer alive than F, wrong (53); GH0 more adult female deaths, wrong (61 against 62); MH0 fewer alive, wrong (49). 3 of 8 right.
+**Interpretation** The bundle helps (19 to 39 alive), but no single learning or gift fix carries it: each one switched off leaves the same or more alive, within the noise of 4 worlds (about +-10). The gain must come from the parts not switched off one by one (starving body burns less, hunters leave hominins alone after passing, action costs, prey sensing). Hunger in the first four months is unchanged at about 90-96 in every arm, so the early starving is not a learning-signal problem; it points at the start (founders' state and skill) or the food supply (entry 250). People who live longer then die of thirst (52 to 72). Body heat does nothing in this mild valley (core temperature never rises; valley about 25-26 C against Hadar about 27-29 C, open).
+**Strength** Moderate: 4 worlds per arm; differences under about 10 alive are noise.
+**Lesson** My main guess (learning) was wrong. Test the food supply and the founders' first months next.
+
 ### 244. The research fixes: a predator attack that kills 18% of the time cuts predator deaths from 70 to 18, but only 19 of 240 are alive at the end of a year, because hunger deaths (151) and thirst deaths (52) stay high; food water cuts thirst deaths only from 85 to about 48 — Dec 2026
 
 **Question.** After the survival-research report (14 Dec: `reports/Hominin survival rates and math.md`), the valley default gets: travel no longer charged twice (`--pal-rest 1.33`), one daily-need formula for meat (`--meat-same`), water from food (`--food-water 0.55`), and a predator attack that kills 18% (35% if asleep or young) instead of 60% (90%). Which of them matters?
