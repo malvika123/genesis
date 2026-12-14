@@ -1,0 +1,3 @@
+Entry 254 prediction, written 15 Dec 2026 before any run (the owner saw a 4-year-old roaming alone on the page). Base: entry 251's X1 world (85 of 245 alive; juveniles 37 of 78 alive, 15 starved, 13 killed by predators). Change: infants carried until 4 years instead of 2 (--carry-age 4, inside the registered range 0.6-4; chimpanzee infants weaned at 3-5 and travel with the mother for years: van de Rijt-Plooij & Plooij 1987; social independence about 12 years at Gombe). The carried child's weight adds to the mother's walking cost. Seeds 1-4, 365 days.
+Guesses:
+ - CA4: fewer juvenile predator deaths than X1's 13 - 60%; fewer juvenile hunger deaths than 15 - 50%; more adult female hunger deaths than X1's 32 (heavier carrying) - 50%; alive within +-12 of X1 - 55%.

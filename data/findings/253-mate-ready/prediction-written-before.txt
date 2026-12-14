@@ -1,0 +1,7 @@
+Entry 253 prediction, written 15 Dec 2026 before any run. Base: entry 251's X1 world (85 of 245 alive; hunger 81, 35 of them in month 3 when fruit falls about 80%; thirst 52; predators 27). Record from entry 251: awake adults below half energy chose the mating act in 61-65% of steps and eating in 13-16%; readiness already needs energy above 45, so those mating acts did nothing. New switch --mate-ready 20: no wish to mate in a body that is not ready (Wallen 2001; Burnett et al. 2016, 2019; Emery Thompson & Wrangham 2008). Existing switch --fertile-by-energy 75 (entry 208): a female conceives only as well as her month-average energy allows. Arms: MR = mate-ready 20; FE = fertile-by-energy 75; MRFE = both. Seeds 1-4, 365 days.
+Real target: a band loses 2-8% a year; real females mate about 0.1-0.2 times a day on average (Gombe).
+Guesses:
+ - MR: hunger deaths fewer than X1's 81 - 65%; by at least a quarter (60 or fewer) - 40%; month-3 hunger deaths under 25 - 45%; alive more than X1 by at least 10 - 55%.
+ - FE: within noise of X1 for alive (+-12) - 60%; fewer adult female hunger deaths (X1: 32) - 55%.
+ - MRFE: the most alive of the three - 50%; at least 110 of 240 - 35%.
+ - Hungry-step choice of mating in MR falls below 5% (it should be nearly gone) - 90%.
