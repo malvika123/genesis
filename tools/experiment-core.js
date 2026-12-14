@@ -248,6 +248,7 @@
     { key: 'mateHunger', kind: 'on', def: undefined, flag: 'mate-hunger', label: 'A hungry body finds mating less rewarding: none at energy 20, full at 60 (valley default)', cfg: true },
     { key: 'mateCredit', kind: 'on', def: undefined, flag: 'mate-credit', label: 'The partner\'s mating reward counts only if it was mating itself, not whatever else it was doing (valley default)', cfg: true },
     { key: 'giveHandful', kind: 'on', def: undefined, flag: 'give-handful', label: 'A food gift is one handful (one 15-minute step of fruit, about 180 kcal), only to a child below 70 energy, not 12 store units (valley default)', cfg: true },
+    { key: 'bodyReserve', kind: 'num', def: undefined, min: 0, max: 0.25, flag: 'body-reserve', label: 'Fat and lean: a starving body lives on its lean tissue after its fat; F = fat share of body weight (wild apes about 0.036, range 0.01-0.086; off = 0)', cfg: true },
     { key: 'starveSlow', kind: 'num', def: undefined, min: 0, max: 0.5, flag: 'starve-slow', label: 'A starving body burns up to this share less as its store falls below half (fasts: 15-25%; valley default 0.2)', cfg: true },
     { key: 'adaptiveReward', kind: 'on', def: undefined, flag: 'adaptive-reward', label: 'Big moments (sleep replay, path replay, copying) are judged against the creature\'s own recent rewards, not a fixed 0.3 (valley default)', cfg: true },
     { key: 'smallPreySense', kind: 'on', def: undefined, flag: 'small-prey-sense', label: 'Prey too big to attack is not felt as prey beside (valley default)', cfg: true },

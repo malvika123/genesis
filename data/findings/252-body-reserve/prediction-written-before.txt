@@ -1,0 +1,7 @@
+Entry 252 prediction, written 15 Dec 2026 before any run. Base: entry 251's X1 world (entry 249 full world plus entry 250's five food fixes; X1: 85 of 245 alive, hunger 81, 54 of them in months 1-4, thirst 52, predators 27). New switch --body-reserve F: after the 100-unit store (mostly fat) is spent, a starving body lives on lean tissue until it has lost about 30% of it (Elia, Stubbs & Henry 1999; Hall 2008); F = fat share of body weight. Whole reserve 0.89 x F x kg x 9,400 + 0.30 x (1-F) x kg x 1,800 kcal. F = 0.036 (bonobo mean, Zihlman & Bolter 2015) adds about 30 units (about 26 days at rest instead of about 20); F = 0.086 (top of their range) adds about 92 units (about 39 days). Lean is rebuilt over about 60 days from food beyond half a store. Arms B36, B86; seeds 1-4, 365 days. Note: entry 251's X2-X4 also switched on wean-care by an env name clash (WC); X1 is clean and is the base here.
+Real target: a band loses 2-8% a year.
+Guesses:
+ - B36: hunger deaths fewer than X1's 81 - 70%; by at least a quarter (60 or fewer) - 45%; alive more than X1 by at least 10 - 55%.
+ - B86: hunger deaths fewer than B36 - 70%; alive at least 120 of 240 - 35%.
+ - Both: thirst deaths rise (people kept alive longer die of thirst instead, as in entries 249 and 250) - 55%.
+ - Adult non-pregnant females still mostly die (under 10 alive in 4 worlds) in B36 - 65%.
