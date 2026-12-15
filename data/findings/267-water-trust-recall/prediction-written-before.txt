@@ -1,0 +1,14 @@
+Entry 267 prediction, written 15 Dec 2026 before any run. Owner: "real hominins walked the earth for ages and must have evolved a way to
+survive the dry months; not everyone perfectly, but something". Evidence: Hadza camps move to permanent water in the dry season (Marlowe
+2010); baboon day routes centre on known waterholes (Altmann & Altmann 1970); elephant families with older matriarchs survived drought
+better (Foley et al. 2008); Fongoli chimpanzees use pools and caves in the hot dry season (Pruetz 2007).
+Found in the code: the inborn thirst pull is only toward water in SIGHT; remembered water is only a brain input to be learned.
+261 WMEM's 45 thirst deaths: all held a memory; 24 were heading to a place that had dried; peaks in months 6 and 9 (pans drying).
+New switches (off by default): --water-trust 30 (a place is chosen by distance x (1 + days since last seen wet / 30); assumption);
+--water-recall 2.5 (thirsty, drawn toward remembered water when none is in sight; same size as the pull to water in sight).
+Arms on WMEM (ALL + water memory): TR, RC, TRRC. Seeds 1-4, 365 days. Base WMEM: 170 of 254 alive, thirst 45.
+Guesses:
+ - TRRC thirst deaths below 45 - 75%; below 20 - 40%; below 5 (near real) - 10%.
+ - RC alone helps more than TR alone (fewer thirst deaths) - 60%.
+ - TR alone: fewer thirst deaths heading to dried places (WMEM 24) - 70%.
+ - TRRC alive above 180 - 50%.

@@ -517,8 +517,11 @@ function waterPlaces(a) {
       if (!wet) L.splice(k, 1);
     }
   }
+  // --water-trust T (entry 267, off = 0): a place last seen wet long ago is trusted less: it is chosen by distance x (1 + days since seen
+  // wet / T). Animals keep track of when resources were last good and rely on recently confirmed ones (chimpanzees monitor fruit trees:
+  // Janmaat et al. 2013); T is an assumption. Nothing marks a place as lasting: the river and springs are simply seen wet again and again.
   let best = null, bd = 1e9;
-  for (const p of L) { const d = Math.hypot(dxw(p.x - a.x), p.y - a.y); if (d < bd) { bd = d; best = p; } }
+  for (const p of L) { const d = Math.hypot(dxw(p.x - a.x), p.y - a.y) * (SOC.waterTrust > 0 ? 1 + (tick - p.t) / (SOC.waterTrust * DAY) : 1); if (d < bd) { bd = d; best = p; } }
   if (best) { a.mw = { x: best.x, y: best.y }; a.mwT = best.t; }
   else if (a.mw && a.mwT !== tick) a.mw = null;
 }
