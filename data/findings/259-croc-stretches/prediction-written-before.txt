@@ -1,0 +1,9 @@
+Entry 259 prediction, written 15 Dec 2026 before any run. Owner's point: not every water body has crocodiles.
+In the valley test world there are only two kinds of water: the one big permanent river, and rain pans. Pans already had no crocodiles (entry 257).
+New switch --croc-share S: the river is cut into 2 km stretches and only a share S hold crocodiles (they gather at sandbanks, islands, river
+mouths: Behangana et al. 2017; only at permanent water in drought: Shirley et al. 2009). S = 0.3 is an assumption (no published share).
+Arm: ALLCS = entry 258's ALL world + croc 0.0002 + croc-share 0.3. Seeds 1-4, 365 days. Compare with 258's ALL (no crocodiles) and ALLC (crocodiles on every stretch).
+Guesses:
+ - Crocodile kills fall to about a third of ALLC's (any count at or below half of ALLC's) - 65%.
+ - ALLCS alive between ALLC and ALL - 60%.
+ - The hominins visibly drink more at croc-free stretches (exposure per kill-free stretch share above 0.7 of drink steps) - 30% (only one year of learning; probably too short).

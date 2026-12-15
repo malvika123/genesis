@@ -271,6 +271,7 @@ function buildWorld(cfg) {
   SOC.mateCredit = !!(cfg.mateCredit ?? cfg.valley);
   SOC.giveHandful = !!(cfg.giveHandful ?? cfg.valley);
   SOC.starveSlow = +(cfg.starveSlow ?? (cfg.valley ? 0.2 : 0)) || 0;
+  SOC.crocShare = +(cfg.crocShare ?? 0) || 0; if (SOC.crocShare > 0) SOC.crocSeed = (rnd() * 1e9) | 0; // --croc-share S (entry 259): share of river stretches with crocodiles (off = 0: all)
   SOC.croc = +(cfg.croc ?? 0) || 0; // --croc P (entry 257): crocodile strike chance per step at a river or lake (off = 0)
   SOC.sedgeRate = +(cfg.sedgeRate ?? 0) || 0; // --sedge-rate K (entry 256): kcal a minute from sedge corms at the water's edge (off = 0: the general root rate)
   SOC.oneVoice = !!cfg.oneVoice; // --one-voice (entry 255): silence against a sound is one choice (off)
