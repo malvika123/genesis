@@ -457,7 +457,7 @@ function sense(a, x, night) {
   // short-term memory: what its brain was doing a moment ago
   for (let j = 0; j < NM; j++) x[IB + 27 + j] = a.hm[j];
   if (a.sp !== 3) hear(a, x);
-  if (SOC.strikeSound) hearStrike(a); // --strike-sound (entry 265): turn toward a stone strike
+  if (SOC.strikeSound || SOC.noises) hearStrike(a); // --strike-sound (entry 265): turn toward a stone strike
   if (a.sp === 0) seeOthers(a, x);
   if (a.sp === 0) {
     x[IB + 19] = a.hand === 1 || a.hand === 5 ? 1 : 0; // a stone (or a shiny one)

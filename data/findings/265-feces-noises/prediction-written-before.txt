@@ -1,0 +1,15 @@
+Entry 265/266 prediction, written 15 Dec 2026 before any real run (6-day crash checks: ~3.5 stools a person a day, ~57 g each,
+~0.14 L water a day lost in stool; first version turned dung infections into the deadly epidemic - fixed to diarrhoea before this run).
+Owner: "poop: urge to pass, pain if held, stink, as per research"; "sound physics, cant we have it?"
+Base: 261 WMEM (ALL world + water memory): 170 of 254 alive, thirst 45, hunger 25, seeds 1-4.
+--feces 36: stool from each food's undigested remainder (30% dry: Kanyawara chimp scats 26-35%; fibre fractions assumptions), reaches the
+  rectum over ~36 h (Milton & Demment 1988); bolus ~120 g at 40 kg (from 6.7 a day, Wrangham et al. 1994); urge from 0.6 bolus pulls to stay;
+  passed when still, from the nest at night when full, forced at 1.6; held past full it hurts; 70% water lost; dung on the ground halves in
+  ~2 days; disgust lowers eating on fouled ground (Sarabian et al. 2017, 2018); eating there can bring 3 days of diarrhoea (+0.5 L/day lost).
+--noises (+ --strike-sound): thunder (level set to match the observed 15-25 km hearing range) and kills (100 dB, assumption) travel by
+  the sound physics; a sudden sound over ~85 dB startles (fear +0.3, wakes a sleeper; Davis 1984); hearers turn toward the loudest.
+Arms: FEC = WMEM + feces 36; NOI = WMEM + noises + strike-sound. Seeds 1-4, 365 days.
+Guesses:
+ - FEC thirst deaths more than WMEM's 45 (stool takes water: ~0.14 L/day plus diarrhoea) - 60%; alive lower than 170 - 60%.
+ - FEC stools per person per day between 2 and 8 - 75%.
+ - NOI alive within +-15 of 170 - 70%; startles wake sleepers often enough to raise night predator deaths - 20%.

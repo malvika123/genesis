@@ -271,6 +271,10 @@ function updateWeather() {
     if (THUNDER[i] && rnd() < 0.015 * conv) {
       const sy = clamp(y + Math.round((rnd() * 2 - 1) * 1.5), 0, H - 1);
       STRIKES.push({ x: wx((i % W) + Math.round((rnd() * 2 - 1) * 1.5)), y: sy, t: tick });
+      // --noises (entry 266): thunder. Simple spreading over-predicts how far it carries (thunder bends up and away), so its level is set
+      // so that the sound physics gives the observed range: usually heard to about 15 km, up to about 25 km on a still night, rarely beyond
+      // 20 km (Bureau of Meteorology; WMO cloud atlas): 110 dB at 1 m, 100 Hz.
+      if (SOC.noises && typeof STRIKESND !== 'undefined') { const st = STRIKES[STRIKES.length - 1]; STRIKESND.push({ x: st.x, y: st.y, a: null, L: 110, f: 100, k: 'thunder' }); }
     }
     if (!water[i]) {
       // rain soaks in; water also slowly drains away deeper into the ground

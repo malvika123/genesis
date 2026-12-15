@@ -348,6 +348,8 @@ function doingHTML(a, S, stage, night) {
   o += '<br>Energy ' + a.e.toFixed(0) + ' · water ' + a.w.toFixed(0) + ' · health ' + a.hp.toFixed(0);
   if (a.sp === 0 && SOC.homGut > 0) o += '<br>Stomach ' + Math.round(100 * Math.min(1, (a.gk || 0) / (SOC.homGutShare * (bodyKg(a) || 40)))) + '% full, still digesting ' + (a.gutE || 0).toFixed(0) + ' energy';
   if (a.sp === 0 && SOC.waterPlaces > 0) o += '<br>Water places it remembers: ' + (a.wp ? a.wp.length : 0);
+  if (a.sp === 0 && SOC.feces > 0) { const u = (a.rect || 0) / stoolBolus(a); o += '<br>Bowels: ' + (u < 0.6 ? 'no urge' : u < 1 ? 'needs to go' : u < 1.6 ? 'holding it, and it hurts' : 'cannot hold it') + (a.diar > 0 ? ' · has diarrhoea' : ''); }
+  if (a.sp === 0 && SOC.feces > 0 && DUNG && DUNG[idx(a.x, a.y)] > 5) o += '<br>It smells of dung here';
   if (a.sp === 0 && SOC.treeHoles > 0 && typeof TH !== 'undefined' && TH && TH[idx(a.x, a.y)] > 0.05) o += '<br>Rainwater in the tree holes here';
   if (a.sp === 0) o += '<br>In its hand: ' + HAND[a.hand] + (a.nuts ? ' · nuts cracked: ' + a.nuts : '') + ' · swimming: ' + ((a.swim || 0) < 0.1 ? 'cannot swim' : Math.round(100 * a.swim) + '%');
   // the body ledger (entry 123; only with the switch on): what it has eaten and spent lately, in plain words
@@ -555,6 +557,8 @@ function weatherText(i) {
       ? ''
       : typeof SPRING !== 'undefined' && SPRING && SPRING[i]
         ? ', a spring seeping from the slope'
+      : typeof DUNG !== 'undefined' && DUNG && DUNG[i] > 5
+        ? ', dung on the ground (it smells)'
       : PUD[i]
         ? ', puddles on the ground'
         : MOIST[i] < 0.15
@@ -853,6 +857,14 @@ function drawTerrain(g, v, relief = true) {
         g.fillStyle = v('--water');
         g.beginPath();
         g.arc(x * C + C / 2, y * C + C / 2, C * 0.18, 0, 7);
+        g.fill();
+      }
+      if (typeof DUNG !== 'undefined' && DUNG && DUNG[i] > 5) {
+        // --feces (entry 266): stool on the ground, a small brown heap that fades as beetles and the sun take it
+        g.globalAlpha = Math.min(0.9, DUNG[i] / 150);
+        g.fillStyle = '#6b4a2b';
+        g.beginPath();
+        g.ellipse(x * C + C * 0.7, y * C + C * 0.3, Math.max(1, C * 0.09), Math.max(1, C * 0.06), 0, 0, 7);
         g.fill();
       }
       if (typeof TH !== 'undefined' && TH && TH[i] > 0.05) {

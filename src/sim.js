@@ -43,6 +43,7 @@ function sim() {
   updateBodies();
   passCalls();
   passStrikes(); // --strike-sound (entry 265)
+  updateDung(); // --feces (entry 266)
   updateFire();
   if (SOC.openValley && tick % DAY === 0) maybeShiftWindow(); // the open valley: the 250 m window follows the band (openvalley.js)
   if (SOC.realDens && tick % DAY === 0) realDensities(); // hunters at real densities near people (creatures.js)
@@ -147,6 +148,7 @@ function sim() {
         a.gut -= d;
         a.e = Math.min(100, a.e + d * eKg(a));
       }
+      if (SOC.feces > 0 && a.sp === 0) bowel(a);
       if (a.gutE > 0 && homGutOn(a)) {
         const d = Math.min(a.gutE / (SOC.homGut * 4), Math.max(0, 100 - a.e)); // digestion (--hom-gut): waits while the body's store is full
         a.gk = a.gk * (1 - d / a.gutE);
@@ -498,6 +500,13 @@ function sim() {
     // Thompson, Muller & Wrangham 2012). Before, a hungry adult chose the mating act in about 60% of its waking hungry steps (entry 251
     // record), an act that does nothing when it is not ready. K = how strongly the wish is absent (20: in effect none).
     if (SOC.mateReady > 0 && a.sp === 0 && !a.asleep && !a.rd) RF[A_MATE] -= SOC.mateReady;
+    if (SOC.feces > 0 && a.sp === 0 && !a.asleep) {
+      // --feces (entry 266): the urge to pass stool is a pull to stop and stay; food on fouled ground is put off (disgust: chimpanzees and
+      // bonobos delay or refuse food near faeces, Sarabian et al. 2017, 2018; the strength, 3 at a fully fouled square, is an assumption)
+      const u = (a.rect || 0) / stoolBolus(a);
+      if (u > 0.6) RF[A_STAY] += 2 * clamp(u - 0.6, 0, 1);
+      if (DUNG && DUNG[idx(a.x, a.y)] > 5) RF[A_EAT] -= 3 * Math.min(1, DUNG[idx(a.x, a.y)] / 200);
+    }
     // --berry-aversion (entry 156): a person who refuses the red berries is not drawn to eat on that square (else it stood there choosing to eat and starved)
     if (SOC.aversionDays > 0 && a.sp === 0 && a.poisonT !== undefined && tick - a.poisonT < SOC.aversionDays * DAY && poison[idx(a.x, a.y)]) RF[A_EAT] = 0;
     // --starve K (entry 173): a person below SOC.starveAt % energy stops everything but finding and eating food: a strong pull to eat anything edible where it stands, and none to mate, give food away or stand still (hunger overrides the other urges; fasting animals turn sharply to feeding, Koubi et al. 1991; mice: Burnett et al. 2016). A pull, not a command; sleep stays.
@@ -1478,7 +1487,7 @@ function sim() {
       // --strike-sound (entry 265, off): a stone striking stone (or a nut or bone on stone) is loud and sharp. No measured level at a
       // distance was found (knapping studies report pitch and relative loudness only: Duffy 2024; DeForest); 90 dB at 1 m for stone on
       // stone and 80 for stone on anything else, at about 2 kHz, are assumptions (about a hand clap). It travels by the same physics as calls.
-      if (SOC.strikeSound && a.hand === 1) STRIKESND.push({ x: a.x, y: a.y, a, L: stone[i] > 0 ? 90 : 80, f: 2000 });
+      if (SOC.strikeSound && a.hand === 1) STRIKESND.push({ x: a.x, y: a.y, a, L: stone[i] > 0 ? 90 : 80, f: 2000, k: 'stone' });
       const tinder = (food[i] > 0.1 && dryness(i) > 0.4) || (stick[i] > 0 && stickDry(i) > 0.5);
       if (a.hand === 2 && FIRE[i] > 0.05) {
         // a stick pushed into a fire catches
@@ -1817,6 +1826,9 @@ function sim() {
           if (t.hp <= 0) {
             t.dead = true;
             t.cause = 'killed by a predator';
+            // --noises (entry 266): a kill is loud - the victim's screams and the killer's growls (100 dB at 1 m, about 800 Hz: an assumption;
+            // hyenas and lions find kills by such sounds from far off: Kruuk 1972)
+            if (SOC.noises) STRIKESND.push({ x: t.x, y: t.y, a, L: 100, f: 800, k: 'kill' });
             t.killedBy = a.S.n + ' (wounds)';
             kills[t.sp]++;
           }
@@ -2126,6 +2138,8 @@ function ledgerEat(a, units, cls) {
   // (wild chimpanzee diet 2.54 mL per kcal against a turnover of 2.79: R about 0.9, Pontzer et al. 2021; the Hadza diet 0.38 mL per kcal: R
   // about 0.15-0.25). Meat and insects about 0.6 mL per kcal (70% water, 1.14 kcal a gram): 0.22. Nuts and marrow: dry, none.
   // Eating a whole day's energy gives R of a whole day's water (the day's water drain is 100 / thirst-days units).
+  if (SOC.feces > 0 && a.sp === 0 && units > 0) a.col = (a.col || 0) + (units * kcalOfStore(a) * (STOOLDRY[cls] ?? 0.05)) / 0.3; // --feces: wet stool (g), 30% dry matter
+  if (SOC.feces > 0 && a.sp === 0 && units > 0) dungInfect(a); // eating on fouled ground
   if (SOC.foodWater > 0 && a.sp === 0 && units > 0) {
     // --food-water-kind (entry 263, off): each food its own water, as mL of water per kcal against the apes' water turnover of about 2.8 mL
     // per kcal (Pontzer et al. 2021), plus the water the body makes burning food (metabolic water: about 0.12 mL per kcal, all foods).
@@ -2451,7 +2465,7 @@ function fixedHabit(a) {
 function d1(x, y, cx, cy) { return Math.abs(x - cx) <= 1 && Math.abs(y - cy) <= 1; }
 const leafy = (a, i) => a.sp === 0 && SOC.leaves && a.S.leaf > 0 && tree[i] > (SOC.coverCut > 0 ? SOC.coverCut : 0.3) && !water[i] && (!SOC.youngLeaves || YL[i] > 0.05);
 // treeMin: the cover a square needs to have a tree to sleep up (0.4 was set for the globe's 3 km squares, where it means a forest); nestPull: how strongly dusk pulls an ape up it (both: docs/design/tree-nests.md)
-const SOC = { strikeSound: false, homGut: 0, homGutShare: 0.05, foodWaterKind: false, springs: 0, treeHoles: 0, waterPlaces: 0, waterMemDays: 0, waterHear: 0, croc: 0, crocShare: 0, crocSeed: 0, sedgeRate: 0, oneVoice: false, mateReady: 0, bodyReserve: 0, founderNursing: false, coverCut: 0, digNet: false, drinkLitres: false, diurnal: 0, passFix: false, mateHunger: false, mateCredit: false, giveHandful: false, starveSlow: 0, adaptiveReward: false, smallPreySense: false, bodyHeat: false, sunHeat: 0, waterCool: 6, actPhys: false, palRest: 0, meatSame: false, foodWater: 0, workHeat: 0, confront: false, aversionDays: 0, passCd: 4, homTry: 1, valleyPrey: false, kidPull: 1, noBigAtk: false, treeMin: 0.4, nestPull: 1, valleySpeed: 1, openValley: false, dexterity: false, dexMean: 0.75, homAvoid: false, atkHom: 0.6, atkHomEasy: 0.9, realDens: false, densMul: 1, densZone: 1, densTau: 5, extraN: 2, extraHerdN: 2, youngLeaves: false, ylRate: 0.03, ylRed: 0.6, colourEye: false, tasteK: 0, termites: false, moundDens: 1, termRate: 0.05, termVal: 120, bodyModel: false, bodySpread: 0.08, growFloor: 0.2, catchUp: 0.3, growEnd: 16, protW: 1, effRef: 400, musShareF: 0.37, musShareM: 0.45, musGain: 0.0007, musLoss: 0.003, ledger: false, fullBrakeOn: true, fullBrake: 12, atkP: 0.6, atkEasy: 0.9, fruitCal: true, fruitHang: 1 / 12, mutP: 0.2, mutStep: 0.3, wireMutP: 0.03, wireMutSd: 0.4, digAct: true, preyFlight: true, campFix: true, cutAct: true, cutKg: 0.75, fleshOnly: true, fleshShare: 0.5, rotBySize: true, marrowKg: true, marrowFrac: 0.0025, marrowKcal: 7860, stickHumid: true, brandByDry: true, fireNatural: true, rotByKg: true, homMeatKg: true, biteBareKg: 0.25, biteFlakeKg: 0.75, meatKcal: 1140, herdYoung: true, youngShare: 0.25, forestPrey: 1000, meatMemory: true, keepKill: true, homStrikeKg: true, huntPull: true, atkFixed: 0.25, gut: true, gutShare: 0.25, digestH: 24, mealSleep: 2, preyMap: false, preyLevel: 5000, buffShare: 0.5, preyRegrow: 0.3, preyZone: 1, preyRule: 'soft', bigK: 2, preyMaxX: 1, smallPrey: true, maxPreyKg: 15, marrow: true, marrowShare: 0.15, marrowVal: 110, digStick: 0.55, digFlake: 0.4, digStone: 0.3, digBare: 0.15, sedges: true, sedgeCap: 0.5, africanNuts: true, rootVal: 80, voiceGenes: true, fireMaking: true, founderElders: 0.12, brainCost: true, brainF: 0.1, carry: true, carryAge: 2, walkE: true, walkJ: 4, pal: 1.7, growBodies: true, massF: 30, massM: 42, swimLearn: true, swimDeep: 0.02, swimShallow: 0.004, swimWatch: false, homFish: false, huntP: 0.25, flakeP: 0.05, cutFlake: 0.35, cutBare: 0.12, hairy: true, hardNuts: true, nutP0: 0.02, nutCeil: 0.83, nutG: 1 - Math.pow(0.2, 1 / 500), copyNuts: true, fireWatch: false, copying: true, copyByResult: true, copySeq: true, copyClose: true, copyWorked: true, backReplay: true, calmValue: true, grassPull: false, disease: true, diseaseRate: 1 / 7, cycleChance: true, conceive: 0.2, nearPrey: true, preyRadius: 8, rescue: true, rescueRate: 1, rescueBelow: 4, newMating: true, maleWaitH: 1, vicarGene: true, peopleCap: false, apeCare: true, refeed: true, refeedAt: 20, momPull: true, needEye: false, babyNoAttack: true, watchWho: false, watchWhat: false, noPathCopy: false, noVoiceCopy: false, honestHurt: false, watchSuccess: false, watchSteps: 2, peerHi: 0.5, peerLo: 0.19, peerTool: 3, peerMom: 3, copyThin: 0, cycle: true, mood: true, oneMove: true, temper: true, pcare: true, hungerFirst: true, hungerK: 6, practice: false, flight: true, kleiber: true, grassEye: false, loss: true, resume: 74 / 365, lust: 2, leaves: true, vic: true, pick: true, sound: true, calls: true, modern: false, home: true, earth: false, care: true, shelter: true, shield: false, trees: true },
+const SOC = { feces: 0, noises: false, strikeSound: false, homGut: 0, homGutShare: 0.05, foodWaterKind: false, springs: 0, treeHoles: 0, waterPlaces: 0, waterMemDays: 0, waterHear: 0, croc: 0, crocShare: 0, crocSeed: 0, sedgeRate: 0, oneVoice: false, mateReady: 0, bodyReserve: 0, founderNursing: false, coverCut: 0, digNet: false, drinkLitres: false, diurnal: 0, passFix: false, mateHunger: false, mateCredit: false, giveHandful: false, starveSlow: 0, adaptiveReward: false, smallPreySense: false, bodyHeat: false, sunHeat: 0, waterCool: 6, actPhys: false, palRest: 0, meatSame: false, foodWater: 0, workHeat: 0, confront: false, aversionDays: 0, passCd: 4, homTry: 1, valleyPrey: false, kidPull: 1, noBigAtk: false, treeMin: 0.4, nestPull: 1, valleySpeed: 1, openValley: false, dexterity: false, dexMean: 0.75, homAvoid: false, atkHom: 0.6, atkHomEasy: 0.9, realDens: false, densMul: 1, densZone: 1, densTau: 5, extraN: 2, extraHerdN: 2, youngLeaves: false, ylRate: 0.03, ylRed: 0.6, colourEye: false, tasteK: 0, termites: false, moundDens: 1, termRate: 0.05, termVal: 120, bodyModel: false, bodySpread: 0.08, growFloor: 0.2, catchUp: 0.3, growEnd: 16, protW: 1, effRef: 400, musShareF: 0.37, musShareM: 0.45, musGain: 0.0007, musLoss: 0.003, ledger: false, fullBrakeOn: true, fullBrake: 12, atkP: 0.6, atkEasy: 0.9, fruitCal: true, fruitHang: 1 / 12, mutP: 0.2, mutStep: 0.3, wireMutP: 0.03, wireMutSd: 0.4, digAct: true, preyFlight: true, campFix: true, cutAct: true, cutKg: 0.75, fleshOnly: true, fleshShare: 0.5, rotBySize: true, marrowKg: true, marrowFrac: 0.0025, marrowKcal: 7860, stickHumid: true, brandByDry: true, fireNatural: true, rotByKg: true, homMeatKg: true, biteBareKg: 0.25, biteFlakeKg: 0.75, meatKcal: 1140, herdYoung: true, youngShare: 0.25, forestPrey: 1000, meatMemory: true, keepKill: true, homStrikeKg: true, huntPull: true, atkFixed: 0.25, gut: true, gutShare: 0.25, digestH: 24, mealSleep: 2, preyMap: false, preyLevel: 5000, buffShare: 0.5, preyRegrow: 0.3, preyZone: 1, preyRule: 'soft', bigK: 2, preyMaxX: 1, smallPrey: true, maxPreyKg: 15, marrow: true, marrowShare: 0.15, marrowVal: 110, digStick: 0.55, digFlake: 0.4, digStone: 0.3, digBare: 0.15, sedges: true, sedgeCap: 0.5, africanNuts: true, rootVal: 80, voiceGenes: true, fireMaking: true, founderElders: 0.12, brainCost: true, brainF: 0.1, carry: true, carryAge: 2, walkE: true, walkJ: 4, pal: 1.7, growBodies: true, massF: 30, massM: 42, swimLearn: true, swimDeep: 0.02, swimShallow: 0.004, swimWatch: false, homFish: false, huntP: 0.25, flakeP: 0.05, cutFlake: 0.35, cutBare: 0.12, hairy: true, hardNuts: true, nutP0: 0.02, nutCeil: 0.83, nutG: 1 - Math.pow(0.2, 1 / 500), copyNuts: true, fireWatch: false, copying: true, copyByResult: true, copySeq: true, copyClose: true, copyWorked: true, backReplay: true, calmValue: true, grassPull: false, disease: true, diseaseRate: 1 / 7, cycleChance: true, conceive: 0.2, nearPrey: true, preyRadius: 8, rescue: true, rescueRate: 1, rescueBelow: 4, newMating: true, maleWaitH: 1, vicarGene: true, peopleCap: false, apeCare: true, refeed: true, refeedAt: 20, momPull: true, needEye: false, babyNoAttack: true, watchWho: false, watchWhat: false, noPathCopy: false, noVoiceCopy: false, honestHurt: false, watchSuccess: false, watchSteps: 2, peerHi: 0.5, peerLo: 0.19, peerTool: 3, peerMom: 3, copyThin: 0, cycle: true, mood: true, oneMove: true, temper: true, pcare: true, hungerFirst: true, hungerK: 6, practice: false, flight: true, kleiber: true, grassEye: false, loss: true, resume: 74 / 365, lust: 2, leaves: true, vic: true, pick: true, sound: true, calls: true, modern: false, home: true, earth: false, care: true, shelter: true, shield: false, trees: true },
   OUCH = [],
   PREPARED = { bitten: 1, killed: 1, prey: 0.9, fire: 1, fall: 1, drowned: 1, berries: 1, meat: 1, lightning: 0.6, wounds: 0.5 },
   OUCHW = {
@@ -2812,18 +2826,85 @@ function passStrikes() {
   STRIKESND = [];
 }
 function hearStrike(a) {
-  if (!SOC.strikeSound || a.sp !== 0 || a.asleep || !STRIKEHEARD.length) return;
+  if (!(SOC.strikeSound || SOC.noises) || a.sp !== 0 || !STRIKEHEARD.length) return;
+  // --noises (entry 266): the startle reflex - a sudden sound above about 85 dB at the ear (humans: startle needs about 80-90 dB; Davis 1984)
+  // makes the body jump: fear rises and a sleeper wakes. Thunder within about 1 km (over 100 dB there) and a kill close by do this.
+  if (SOC.noises)
+    for (const c of STRIKEHEARD) {
+      if (c.a === a) continue;
+      const dx = dxw(c.x - a.x), dy = c.y - a.y, dKm = Math.hypot(dx, dy) * sqKm();
+      const loud = c.k === 'thunder' ? dKm <= 1 : received(c, a.x, a.y) > 85;
+      if (loud) {
+        a.fear = Math.min(1, (a.fear || 0) + 0.3);
+        if (a.asleep) a.asleep = false;
+        if (globalThis.__SS) { const Q = globalThis.__SS; Q.startle = (Q.startle || 0) + 1; }
+        break;
+      }
+    }
+  if (a.asleep) return;
   const floor = ambient(idx(a.x, a.y)) - (HEARBETTER[a.sp] || 0);
   let best = 0, bs = null;
   for (const c of STRIKEHEARD) {
     if (c.a === a) continue;
     const dx = dxw(c.x - a.x), dy = c.y - a.y;
-    if (Math.abs(dx) > 12 || Math.abs(dy) > 12) continue;
+    if (c.k !== 'thunder' && (Math.abs(dx) > 12 || Math.abs(dy) > 12)) continue;
+    if (c.k === 'thunder' && Math.hypot(dx, dy) * sqKm() > 30) continue;
     const L = received(c, a.x, a.y) - floor;
     if (L > best) { best = L; bs = c; }
   }
   if (!bs) return;
   const dx = dxw(bs.x - a.x), dy = bs.y - a.y;
   if (dx || dy) a.hd = (Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) + 8) % 8;
-  if (globalThis.__SS) { const Q = globalThis.__SS; Q.heard = (Q.heard || 0) + 1; }
+  if (globalThis.__SS) { const Q = globalThis.__SS; Q.heard = (Q.heard || 0) + 1; Q['heard_' + bs.k] = (Q['heard_' + bs.k] || 0) + 1; }
+}
+
+// --feces T (entry 266, off = 0): stool. What is eaten leaves an undigested remainder - fibre, and the gut bacteria grown on it - as stool
+// of 30% dry matter (wild chimpanzee scats 26-35% dry, Kanyawara: Phillips et al. 2017 / PMC5493990). Dry stool per kcal eaten, from each
+// food's water, energy and fibre (assumptions from food composition; about half of the fibre is fermented): wild fruit 0.16 g, leaves 0.35,
+// roots and corms 0.08, termites 0.05 (chitin), nuts 0.02, meat 0.01, marrow 0. It reaches the rectum over about T hours (whole-gut transit
+// in chimpanzees and people about 1.5-2 days: Milton & Demment 1988). Wild chimpanzees defecate about 6.7 times a day (Wrangham et al. 1994);
+// a bolus is the day's stool over that, about 120 g for a 40 kg body on a fruit diet (an assumption from the numbers above).
+// The urge starts at about 0.6 of a bolus. Passing needs the body still (not walking): when it is, the stool is passed; asleep, it is passed
+// from the nest once the rectum is full (chimpanzees defecate at night too: Nakamura et al. 2017). Held past full, it hurts more and more;
+// at 1.6 bolus it cannot be held. Stool is 70% water: that water is lost. It lies on the ground and smells; dung beetles and drying remove
+// it, half in about 2 days (an assumption). Eating on fouled ground can bring a gut upset - diarrhoea, losing extra water (faecal-oral; chance and size are assumptions).
+const STOOLDRY = { fruit: 0.16, leaf: 0.35, root: 0.08, insect: 0.05, nut: 0.02, meat: 0.01, marrow: 0 };
+let DUNG = null;
+const stoolBolus = (a) => 120 * (bodyKg(a) || 40) / 40;
+function bowel(a) {
+  if (a.diar > 0) { a.diar--; a.w -= 0.5 / (0.0009 * (bodyKg(a) || 40)) / DAY; }
+  if (a.col > 0) {
+    const f = a.col / (SOC.feces * 4);
+    a.col -= f;
+    a.rect = (a.rect || 0) + f;
+  }
+  const u = (a.rect || 0) / stoolBolus(a);
+  if (u <= 0.6) return;
+  const still = a.act === undefined || a.act >= 8;
+  if ((still && !a.asleep) || (a.asleep && u >= 1) || u >= 1.6) {
+    const g = a.rect,
+      L = (g * 0.7) / 1000; // litres of water in it
+    a.w -= L / (0.0009 * (bodyKg(a) || 40)); // 100 water units = 15% of body water (60% of the body)
+    if (!DUNG || DUNG.length !== W * H) DUNG = new Float32Array(W * H);
+    DUNG[idx(a.x, a.y)] += g;
+    a.rect = 0;
+    if (globalThis.__FC) { const Q = globalThis.__FC; Q.passed = (Q.passed || 0) + 1; Q.g = (Q.g || 0) + g; Q.L = (Q.L || 0) + L; if (u >= 1.6) Q.forced = (Q.forced || 0) + 1; }
+    return;
+  }
+  if (u > 1) a.painA = Math.min(1, a.painA + 0.01 * (u - 1)); // held past full: it hurts
+}
+function updateDung() {
+  if (!SOC.feces || !DUNG) return;
+  const k = Math.pow(0.5, 1 / (2 * DAY));
+  for (let i = 0; i < DUNG.length; i++) if (DUNG[i] > 0) DUNG[i] = DUNG[i] < 1 ? 0 : DUNG[i] * k;
+}
+function dungInfect(a) {
+  if (!SOC.feces || !DUNG || a.sp !== 0) return;
+  const d = DUNG[idx(a.x, a.y)];
+  // a gut upset, not an epidemic: diarrhoea for about 3 days, losing about half a litre of extra water a day (assumptions; faecal-oral
+  // parasites are common in wild apes and mostly not deadly)
+  if (d > 5 && !(a.diar > 0) && rnd() < 0.002 * Math.min(1, d / 200)) {
+    a.diar = 3 * DAY;
+    if (globalThis.__FC) { const Q = globalThis.__FC; Q.infected = (Q.infected || 0) + 1; }
+  }
 }
