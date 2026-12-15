@@ -3378,6 +3378,37 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Trust.** High for the split (large counts, four worlds); the root share depends on one assumption.
 
+### 253-262. Survival fixes, one table: mating only when ready, fertility by energy, one voice and sedge corms together lift the band to 138 of 252 alive (X1 85); crocodiles cost 20 lives on every river stretch and 8 on 30% of stretches; more water memory gave 170 alive on seeds 1-4 but did NOT repeat on seeds 5-8 (167 against 154, thirst 39 against 37) — Dec 2026
+
+**Version** survival-fixes branch, switches off by default. **Data** `data/findings/253-*` to `262-*`, each with its prediction written before; tally `node tools/tally-runs.js <folder>`.
+**Result** (4 worlds each, one year, real loss 2-8% a year)
+
+| Entry | Arm | Seeds | Alive | Hunger | Thirst | Predator | Other |
+|---|---|---|---|---|---|---|---|
+| 251 | X1 base | 1-4 | 85 of 245 | 81 | 52 | 27 | 0 |
+| 253 | FE fertile by energy | 1-4 | 83 of 244 | 80 | 56 | 25 | 0 |
+| 253 | MR mate when ready | 1-4 | 110 of 252 | 36 | 78 | 22 | 6 |
+| 253 | MRFE both | 1-4 | 133 of 251 | 36 | 57 | 19 | 6 |
+| 254 | CA4 carry to age 4 | 1-4 | 90 of 249 | 77 | 63 | 19 | 0 |
+| 255 | OV one voice | 1-4 | 108 of 243 | 78 | 38 | 19 | 0 |
+| 256 | S17 sedge corms | 1-4 | 104 of 247 | 67 | 59 | 17 | 0 |
+| 257 | CL crocodiles 0.0002 | 1-4 | 86 of 246 | 60 | 57 | 24 | 19 |
+| 257 | CH crocodiles 0.002 | 1-4 | 62 of 250 | 69 | 37 | 19 | 63 |
+| 258 | ALL (fat 3.6% + MR + FE + OV + S17) | 1-4 | 138 of 252 | 12 | 80 | 21 | 1 |
+| 258 | ALLC = ALL + crocodiles everywhere | 1-4 | 125 of 252 | 34 | 51 | 22 | 20 |
+| 259 | ALLCS = crocodiles on 30% of stretches | 1-4 | 120 of 255 | 24 | 80 | 23 | 8 |
+| 261 | WMEM = ALL + 12 water places, 3-year memory, river heard at 500 m | 1-4 | 170 of 254 | 25 | 45 | 14 | 0 |
+| 261 | WSRC = ALL + springs, tree holes | 1-4 | 120 of 248 | 29 | 78 | 18 | 3 |
+| 261 | WALL = all water switches | 1-4 | 163 of 257 | 25 | 40 | 29 | 0 |
+| 262 | ALL (repeat) | 5-8 | 154 of 250 | 20 | 37 | 39 | 0 |
+| 262 | WMEM (repeat) | 5-8 | 167 of 258 | 28 | 39 | 23 | 1 |
+
+260 (record only): of the thirst deaths in ALL, most were walking to a remembered pan that had dried; peaks in months 6 and 9 when the pans dry.
+**262 predictions** (written before): WMEM thirst deaths below ALL's on new seeds, 80% - WRONG (39 against 37); WMEM at least 20 more alive, 60% - WRONG (+13).
+**Interpretation** Mating only when the body is ready is the largest single gain: it stops weak adults wasting their day on mating. Together the fixes leave starving small. The water-memory gain is not proven: on seeds 5-8 the base world itself had only 37 thirst deaths (80 on seeds 1-4), so how dry a world's year is matters more than memory. Predator deaths differ by world as much as by switch. Springs and tree holes as built do not help.
+**Strength** Good for ALL against X1 (repeats on 5-8: 154 alive). Weak for water memory (did not repeat).
+**Lesson** Every promising arm needs its own repeat on new seeds before it counts; 4 worlds are too few for thirst, which swings with the year's rain.
+
 ### 252. Fat and lean: a starving body that lives on its lean tissue after its fat survives far better; with 3.6% body fat 109 of 243 are alive (X1 85) and hunger deaths fall from 81 to 53; with 8.6% fat 127 of 244 are alive and hunger deaths fall to 32, the most alive so far; thirst deaths rise a little (53, 60 against 52) — Dec 2026
 
 **Version** survival-fixes branch, new switch `--body-reserve F` (off by default). **Data** `data/findings/252-body-reserve` (prediction written before); tally `node tools/tally-runs.js data/findings/252-body-reserve`.
