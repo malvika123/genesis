@@ -514,12 +514,30 @@ function waterPlaces(a) {
     if (Math.abs(dxw(p.x - a.x)) <= 1 && Math.abs(p.y - a.y) <= 1) {
       let wet = false;
       for (let yy = -1; yy <= 1 && !wet; yy++) for (let xx = -1; xx <= 1; xx++) { const Y = p.y + yy; if (inb(p.x + xx, Y) && drinkable(idx(p.x + xx, Y))) { wet = true; break; } }
-      if (!wet) L.splice(k, 1);
+      if (!wet) { if (SOC.waterLasting) p.dry = tick; else L.splice(k, 1); }
     }
   }
   // --water-trust T (entry 267, off = 0): a place last seen wet long ago is trusted less: it is chosen by distance x (1 + days since seen
   // wet / T). Animals keep track of when resources were last good and rely on recently confirmed ones (chimpanzees monitor fruit trees:
   // Janmaat et al. 2013); T is an assumption. Nothing marks a place as lasting: the river and springs are simply seen wet again and again.
+  // --water-lasting (entry 268, off): a place found dry is kept, marked dry, not forgotten; and a place is expected to still hold water
+  // only if it has been seen wet for at least as long as it has been since it was last seen (wet span >= days since). The river, seen
+  // wet month after month, passes; a pan seen wet for a week after rain, last seen a month ago, does not. Learned from what the person
+  // saw, nothing gifted. Real animals turn to lasting water as the dry season goes on: baboon routes centre on permanent waterholes
+  // (Altmann & Altmann 1970); Hadza camps move to permanent water (Marlowe 2010); old elephant matriarchs lead to distant lasting water
+  // in drought (Foley et al. 2008). The span rule itself is an assumption.
+  if (SOC.waterLasting) {
+    let best = null, bd = 1e9, alt = null, ad = 1e9;
+    for (const p of L) {
+      if (p.dry) continue;
+      const d = Math.hypot(dxw(p.x - a.x), p.y - a.y);
+      if (p.t - p.f >= tick - p.t) { if (d < bd) { bd = d; best = p; } } else if (d < ad) { ad = d; alt = p; }
+    }
+    best = best || alt;
+    if (best) { a.mw = { x: best.x, y: best.y }; a.mwT = best.t; }
+    else if (a.mw && a.mwT !== tick) a.mw = null;
+    return;
+  }
   let best = null, bd = 1e9;
   for (const p of L) { const d = Math.hypot(dxw(p.x - a.x), p.y - a.y) * (SOC.waterTrust > 0 ? 1 + (tick - p.t) / (SOC.waterTrust * DAY) : 1); if (d < bd) { bd = d; best = p; } }
   if (best) { a.mw = { x: best.x, y: best.y }; a.mwT = best.t; }
@@ -528,9 +546,9 @@ function waterPlaces(a) {
 function addWaterPlace(a, x, y) {
   const L = a.wp || (a.wp = []),
     near = L.find((p) => Math.abs(dxw(p.x - x)) <= 2 && Math.abs(p.y - y) <= 2);
-  if (near) near.t = tick;
+  if (near) { if (near.dry) { near.dry = 0; near.f = tick; } near.t = tick; } // seen wet again after drying: its wet span starts anew
   else {
-    L.push({ x, y, t: tick });
+    L.push({ x, y, t: tick, f: tick });
     if (L.length > SOC.waterPlaces) L.splice(L.reduce((o, p, k) => (p.t < L[o].t ? k : o), 0), 1);
   }
 }

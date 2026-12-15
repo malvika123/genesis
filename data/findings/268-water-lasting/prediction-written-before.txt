@@ -1,0 +1,16 @@
+Entry 268 prediction, written 16 Dec 2026 ~00:40 before any full run (owner: "Recall can we fix it or make it better?").
+Found in 267 RC (recall on, seeds 1-4): thirst deaths 26 (WMEM 45), but by a rough count from the death records most were still heading
+to a remembered place that had dried. Cause in the code: recall picks the NEAREST remembered place; a place found dry is simply forgotten,
+so the person then walks to the next nearest, often another drying pan; nothing tells a lasting place from a passing one.
+New switch --water-lasting (off by default): a place found dry is kept and marked dry (skipped until seen wet again); a place is expected to
+still hold water only if it has been seen wet for at least as long as it has been since last seen; the nearest such place is chosen, else the
+nearest of the rest. Learned from what each person saw; the rule is an assumption. Evidence for turning to lasting water as the dry season
+goes on: Altmann & Altmann 1970 (baboons), Marlowe 2010 (Hadza), Foley et al. 2008 (elephant matriarchs), Pruetz 2007 (Fongoli chimps).
+Arms: RCL = WMEM + recall 2.5 + lasting, seeds 1-8; RC = WMEM + recall 2.5, seeds 5-8 (repeat of 267's RC on new worlds; seeds 1-4 from 267).
+Guesses:
+ - RC on seeds 5-8: thirst deaths below 262 WMEM's 39 on the same seeds - 70% (does recall repeat?).
+ - RCL thirst deaths below RC on seeds 1-4 (26) - 60%; below RC on seeds 5-8 - 60%.
+ - RCL thirst deaths heading to a dried place fewer than RC's - 70%.
+ - RCL predator deaths higher than RC (longer walks to the river) - 50%.
+ - RCL alive over 8 worlds at least 20 more than WMEM over the same 8 (170+167 = 337) - 45%.
+Real target: thirst deaths near zero; a band loses 2-8% a year from all causes.
