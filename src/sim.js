@@ -1869,6 +1869,18 @@ function sim() {
               ? 'old age'
               : null;
     if (!c) return true;
+    if (globalThis.__TDW && c === 'thirst' && a.sp === 0) { // diagnostic only (entry 260): where a thirst death happens
+      let bd = 99;
+      for (let r = 0; r <= 40 && bd === 99; r++)
+        for (let yy = -r; yy <= r; yy++) for (let xx = -r; xx <= r; xx++) {
+          if (Math.max(Math.abs(xx), Math.abs(yy)) !== r) continue;
+          const Y = a.y + yy; if (Y < 0 || Y >= H) continue;
+          const j = idx(a.x + xx, Y);
+          if (water[j] && !salt[j] && !deep[j] && !iced(j)) { bd = r; break; }
+        }
+      const T = globalThis.__TDW;
+      T.push({ day: (tick / DAY) | 0, age: +(a.age / TY).toFixed(1), fem: a.sex ? 1 : 0, kid: ag.some((o) => o.mom === a && o.age < 4 * TY && !o.dead && !o.gone) ? 1 : 0, distSq: bd, mem: a.mw ? 1 : 0, memAgeD: a.mw ? +((tick - a.mwT) / DAY).toFixed(1) : -1, memDist: a.mw ? Math.round(Math.hypot(dxw(a.mw.x - a.x), a.mw.y - a.y)) : -1, asleep: a.asleep ? 1 : 0, e: Math.round(a.e) });
+    }
     // the record of who killed what, in kg (the ledger; changes nothing)
     if (a.killedBy && (c === 'killed by a predator' || c === 'caught by a person')) {
       const kk = a.killedBy + ' > ' + a.S.n;

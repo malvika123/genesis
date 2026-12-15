@@ -1,0 +1,10 @@
+Entry 260 (diagnostic, changes nothing), written 15 Dec 2026 before any run. Entry 258 ALL world: 80 of 252 died of thirst in a year;
+real wild primates almost never do. Owner asks: do they have no options, no memory? Code today: water is the one river plus rain pans;
+moist food gives water (--food-water 0.55, on); each person remembers ONE water place, the nearest seen, for 60 days; no sound of water,
+no springs, no tree holes, no digging in dry sand for water.
+Record at each thirst death: squares to the nearest drinkable water, whether a water memory was held and how old/far it was, sex, a child under 4, asleep.
+Guesses:
+ - Most thirst deaths (over half) happen more than 8 squares (2 km) from water - 60%.
+ - Most thirst deaths happen while the person still holds a water memory - 55% (then the problem is choice, not knowledge).
+ - Over half of thirst deaths are in months 1-2 and 9-12 (dry times) - 65%.
+ - Most female thirst deaths are mothers with a child under 4 - 60%.
