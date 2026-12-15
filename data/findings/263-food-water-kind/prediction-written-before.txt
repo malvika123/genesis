@@ -1,0 +1,9 @@
+Entry 263 prediction, written 15 Dec 2026 ~22:00 before any run. Owner: "every plant food the same water value is wrong - fix it".
+Base: 261 WMEM (ALL world + 12 water places, 3-year memory, river heard at 500 m): 170 of 254 alive, thirst 45, seeds 1-4.
+New switch --food-water-kind: each food's water per kcal against the apes' 2.8 mL/kcal turnover (Pontzer et al. 2021), plus metabolic water 0.12 mL/kcal:
+ fruit (1.6+0.12)/2.8 = 0.61 (was 0.55); leaves 0.94 (was 0.55); roots and corms 0.33 (was 0.55); meat 0.26 (was 0.22); termites 0.19 (was 0.22); nuts and marrow 0.04 (was 0).
+Note before running: per calorie, wild fruit was already about right; the change is small for a fruit diet (about 70% fruit, 4% leaves, 8% roots).
+Arm: FWK = WMEM + food-water-kind, seeds 1-4, 365 days; compare with 261 WMEM on the same seeds.
+Guesses:
+ - Thirst deaths within noise of WMEM's 45 (+-12) - 60%; fewer by more than 12 - 25%.
+ - Alive within +-15 of 170 - 65%.

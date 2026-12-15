@@ -248,6 +248,7 @@
     { key: 'mateHunger', kind: 'on', def: undefined, flag: 'mate-hunger', label: 'A hungry body finds mating less rewarding: none at energy 20, full at 60 (valley default)', cfg: true },
     { key: 'mateCredit', kind: 'on', def: undefined, flag: 'mate-credit', label: 'The partner\'s mating reward counts only if it was mating itself, not whatever else it was doing (valley default)', cfg: true },
     { key: 'giveHandful', kind: 'on', def: undefined, flag: 'give-handful', label: 'A food gift is one handful (one 15-minute step of fruit, about 180 kcal), only to a child below 70 energy, not 12 store units (valley default)', cfg: true },
+    { key: 'foodWaterKind', kind: 'on', def: false, flag: 'food-water-kind', label: 'Each food gives its own water (fruit, leaves, roots, meat, termites, nuts) plus the water made burning food (off: every plant food the same)', cfg: true },
     { key: 'springs', kind: 'num', def: undefined, min: 0, max: 50, flag: 'springs', label: 'Springs and seeps on the valley sides, this many per 100 km2; they never dry (Cuthbert & Ashley 2014; the count is an assumption; off = 0)', cfg: true },
     { key: 'treeHoles', kind: 'num', def: undefined, min: 0, max: 365, flag: 'tree-holes', label: 'Tree holes hold rainwater for this many days; drunk a little at a time (chimpanzees at Tongo; the days are an assumption; off = 0)', cfg: true },
     { key: 'waterPlaces', kind: 'num', def: undefined, min: 0, max: 50, flag: 'water-places', label: 'How many water places a person remembers (off = 0: only the last one seen)', cfg: true },
