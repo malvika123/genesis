@@ -3378,6 +3378,25 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Trust.** High for the split (large counts, four worlds); the root share depends on one assumption.
 
+### 267. Walking back to remembered water: recall cuts thirst deaths from 45 to 26 (173 alive); recall with trust gives the most alive yet, 182 of 258, but more thirst deaths than recall alone (34); trust alone barely helps (42); most remaining thirst deaths are still on the way to a place that had dried — Dec 2026
+
+**Version** survival-fixes branch, switches `--water-trust 30`, `--water-recall 2.5` (off by default). **Data** `data/findings/267-water-trust-recall` (prediction written before); tally `node tools/tally-runs.js data/findings/267-water-trust-recall`.
+**Test** WMEM world (entry 261: ALL + 12 water places, 3-year memory, river heard at 500 m), seeds 1-4, 365 days. Base WMEM 170 of 254 alive, thirst 45, predators 14.
+**Result**
+
+| Arm | Alive | Hunger | Thirst | Predator | Thirst deaths heading to a dried place (rough count) |
+|---|---|---|---|---|---|
+| WMEM (261) | 170 of 254 | 25 | 45 | 14 | 24 |
+| TR trust | 166 of 255 | 17 | 42 | 28 | 21 |
+| RC recall | 173 of 255 | 24 | 26 | 32 | 23 |
+| TRRC both | 182 of 258 | 21 | 34 | 21 | 23 |
+
+The rough count (memory held and the person farther from water than the remembered place was) is not the same measure as entry 260's, so compare it only between arms here.
+Predictions (written before): TRRC thirst below 45 (75%) right; below 20 (40%) wrong; below 5 (10%) wrong; RC helps more than TR (60%) right; TR fewer heading to dried places (70%) right but by only 3, within noise; TRRC alive above 180 (50%) right. 4 of 6.
+**Interpretation** The inborn pull toward water in sight did not reach remembered water; adding it helps thirst most. Trust in recently seen places does not stop people walking to dried pans, because nothing tells a lasting place from a passing one. Predator deaths swing 14-32 between arms on the same worlds, so they are mostly noise here. Same seeds as 261, so none of this is yet repeated (262 showed WMEM did not repeat).
+**Strength** Moderate for RC (thirst nearly halved); weak for the others. Not repeated.
+**Lesson** The next fix is knowing which water lasts (entry 268, `--water-lasting`), with recall repeated on seeds 5-8.
+
 ### 253-262. Survival fixes, one table: mating only when ready, fertility by energy, one voice and sedge corms together lift the band to 138 of 252 alive (X1 85); crocodiles cost 20 lives on every river stretch and 8 on 30% of stretches; more water memory gave 170 alive on seeds 1-4 but did NOT repeat on seeds 5-8 (167 against 154, thirst 39 against 37) — Dec 2026
 
 **Version** survival-fixes branch, switches off by default. **Data** `data/findings/253-*` to `262-*`, each with its prediction written before; tally `node tools/tally-runs.js <folder>`.
