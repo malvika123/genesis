@@ -1,0 +1,15 @@
+Entry 264 prediction, written 15 Dec 2026 ~22:35 before any real run (a 5-day crash check passed: strikes heard 709 times, no deaths).
+Owner: "we need a digestive system for them"; "does the physics of sound work? like stone smashing".
+Base: 261 WMEM (ALL world + water memory): 170 of 254 alive, thirst 45, hunger 25, seeds 1-4.
+New switches (off by default):
+ --hom-gut 6: food goes into a stomach (5% of body weight in wet food, an assumption) and reaches the body over hours (1/24 of what is left each
+   15 minutes; human gastric emptying 2-4 h + small intestine 3-5 h; whole-gut 1.5-2 days, Milton & Demment 1988). A full stomach is felt and stops eating.
+   A bite that does not fit is wasted. No faeces yet (their water is inside the daily loss).
+ --strike-sound: a stone strike makes a sound (90 dB at 1 m stone on stone, 80 otherwise, 2 kHz: assumptions, no measured level found),
+   carried by the calls' sound physics; a hearer who is awake turns its head toward it (orienting response, Sokolov 1963), nothing more.
+Arms: GUT = WMEM + hom-gut 6; SND = WMEM + strike-sound. Seeds 1-4, 365 days.
+Guesses:
+ - GUT hunger deaths more than WMEM's 25 (a stomach slows refuelling; leafy and fruit meals are bulky) - 55%; alive within +-20 of 170 - 55%.
+ - GUT changes thirst deaths by less than 12 - 60%.
+ - SND alive within +-15 of 170 (orienting alone should change little in one year) - 75%.
+ - SND: more stone strikes per person than WMEM (others see strikers more often and copy) - 30%.

@@ -42,6 +42,7 @@ function sim() {
   updateItems();
   updateBodies();
   passCalls();
+  passStrikes(); // --strike-sound (entry 265)
   updateFire();
   if (SOC.openValley && tick % DAY === 0) maybeShiftWindow(); // the open valley: the 250 m window follows the band (openvalley.js)
   if (SOC.realDens && tick % DAY === 0) realDensities(); // hunters at real densities near people (creatures.js)
@@ -145,6 +146,12 @@ function sim() {
         const d = Math.min(a.gut, gutCap(a) / (SOC.digestH * 4)); // digestion: a full stomach empties in SOC.digestH hours
         a.gut -= d;
         a.e = Math.min(100, a.e + d * eKg(a));
+      }
+      if (a.gutE > 0 && homGutOn(a)) {
+        const d = Math.min(a.gutE / (SOC.homGut * 4), Math.max(0, 100 - a.e)); // digestion (--hom-gut): waits while the body's store is full
+        a.gk = a.gk * (1 - d / a.gutE);
+        a.gutE -= d;
+        a.e += d;
       }
       a.w -= ((SOC.thirstDays > 0 && a.sp === 0 ? 100 / SOC.thirstDays : S.dW) / DAY) * df; // --thirst-days D (entry 237, off = 0): a full body empties in D days without drinking (people: about a week in comfort, about 3 days in heat with the heat drain below; Tipton 2025); off, 4 a day = 25 days
     }
@@ -1468,6 +1475,10 @@ function sim() {
       // and when it did what it was for (a.stkOk): a nut cracked, a root loosened, a bone broken, a flake knocked off, meat cut, a stick caught
       a.stk = a.hand === 1 && stone[i] > 0 ? 'stone' : 'hit';
       a.stkT = tick;
+      // --strike-sound (entry 265, off): a stone striking stone (or a nut or bone on stone) is loud and sharp. No measured level at a
+      // distance was found (knapping studies report pitch and relative loudness only: Duffy 2024; DeForest); 90 dB at 1 m for stone on
+      // stone and 80 for stone on anything else, at about 2 kHz, are assumptions (about a hand clap). It travels by the same physics as calls.
+      if (SOC.strikeSound && a.hand === 1) STRIKESND.push({ x: a.x, y: a.y, a, L: stone[i] > 0 ? 90 : 80, f: 2000 });
       const tinder = (food[i] > 0.1 && dryness(i) > 0.4) || (stick[i] > 0 && stickDry(i) > 0.5);
       if (a.hand === 2 && FIRE[i] > 0.05) {
         // a stick pushed into a fire catches
@@ -2101,6 +2112,16 @@ function crocTry(a) {
   a.ev[0] = 'it was bitten by a crocodile at the water on day ' + ((tick / DAY) | 0);
 }
 function ledgerEat(a, units, cls) {
+  if (homGutOn(a) && units > 0) {
+    const ks = kcalOfStore(a),
+      kg = (units * ks) / (1000 * (HOMKPG[cls] || 1)),
+      room = Math.max(0, homGutKg(a) - (a.gk || 0)),
+      fit = kg > room ? room / kg : 1;
+    a.e -= units; // the energy is not in the body yet: it waits in the stomach
+    units *= fit;
+    a.gk = (a.gk || 0) + kg * fit;
+    a.gutE = (a.gutE || 0) + units;
+  }
   // --food-water R (entry 244, off = 0): food brings water. R = water in moist plant food as a share of the body's water turnover per kcal
   // (wild chimpanzee diet 2.54 mL per kcal against a turnover of 2.79: R about 0.9, Pontzer et al. 2021; the Hadza diet 0.38 mL per kcal: R
   // about 0.15-0.25). Meat and insects about 0.6 mL per kcal (70% water, 1.14 kcal a gram): 0.22. Nuts and marrow: dry, none.
@@ -2192,11 +2213,21 @@ const carriedBy = (m) => (m.kid && m.kid.mom === m && !m.kid.dead && !m.kid.gone
 // gives a day's energy divided by the kind's daily need (leopard 3.5–4.9 kg, hyena 3.8–4.0 kg a day). A full stomach is felt:
 // hunger is felt less as it fills (stretch of the stomach signals fullness), and it makes the hunter sleepy (carnivores rest
 // after a meal; lions up to 20–21 hours a day). --instant-meals: the old rule (a kill gives 70% of the store at once).
+// --hom-gut H (entry 264, off = 0): a hominin stomach. Food goes into the stomach first and its energy reaches the body as it is digested,
+// a share 1/(4H) of what is left each 15-minute step (H hours; an assumption from human gastric emptying of 2-4 h and small-intestine
+// transit of 3-5 h; the whole gut takes longer, about 1.5-2 days in chimpanzees and people, Milton & Demment 1988, but most energy is
+// taken up in the first hours). The stomach holds SOC.homGutShare of the body's weight in wet food (0.05: an assumption; about 2 kg for
+// a 40 kg body). A full stomach is felt (as for hunters, A30), so eating stops when the stomach is full, not when the body's store is.
+// Wet weight of a store unit of each food from its energy per gram (as --food-water-kind): fruit 0.5 kcal/g, leaves 0.3, roots 0.9,
+// meat 1.14, termites 1.5, nuts 6, marrow 7.9. A bite that does not fit is left uneaten (its share of the food is wasted).
+const HOMKPG = { fruit: 0.5, leaf: 0.3, root: 0.9, meat: 1.14, insect: 1.5, nut: 6, marrow: 7.9 },
+  homGutOn = (a) => SOC.homGut > 0 && a.sp === 0,
+  homGutKg = (a) => SOC.homGutShare * (bodyKg(a) || 40);
 const gutOn = (a) => SOC.gut && a.sp === 2 && !!a.S.mass,
   gutCap = (a) => SOC.gutShare * a.S.mass,
   needKg = (a) => a.S.need || 4.2 * (a.S.mass / 45) ** 0.75, // kinds without a measured need: a leopard's, by Kleiber's law
   eKg = (a) => a.S.dE / needKg(a), // energy (% of the store) from one kg of meat
-  gutFill = (a) => (gutOn(a) ? Math.min(1, (a.gut || 0) / gutCap(a)) : 0),
+  gutFill = (a) => (gutOn(a) ? Math.min(1, (a.gut || 0) / gutCap(a)) : homGutOn(a) ? Math.min(1, (a.gk || 0) / homGutKg(a)) : 0),
   feltHunger = (a) => (1 - a.e / 100) * (1 - gutFill(a));
 // eat kg of meat into the stomach, as much as fits; returns the kg eaten
 function gulp(a, kg) {
@@ -2420,7 +2451,7 @@ function fixedHabit(a) {
 function d1(x, y, cx, cy) { return Math.abs(x - cx) <= 1 && Math.abs(y - cy) <= 1; }
 const leafy = (a, i) => a.sp === 0 && SOC.leaves && a.S.leaf > 0 && tree[i] > (SOC.coverCut > 0 ? SOC.coverCut : 0.3) && !water[i] && (!SOC.youngLeaves || YL[i] > 0.05);
 // treeMin: the cover a square needs to have a tree to sleep up (0.4 was set for the globe's 3 km squares, where it means a forest); nestPull: how strongly dusk pulls an ape up it (both: docs/design/tree-nests.md)
-const SOC = { foodWaterKind: false, springs: 0, treeHoles: 0, waterPlaces: 0, waterMemDays: 0, waterHear: 0, croc: 0, crocShare: 0, crocSeed: 0, sedgeRate: 0, oneVoice: false, mateReady: 0, bodyReserve: 0, founderNursing: false, coverCut: 0, digNet: false, drinkLitres: false, diurnal: 0, passFix: false, mateHunger: false, mateCredit: false, giveHandful: false, starveSlow: 0, adaptiveReward: false, smallPreySense: false, bodyHeat: false, sunHeat: 0, waterCool: 6, actPhys: false, palRest: 0, meatSame: false, foodWater: 0, workHeat: 0, confront: false, aversionDays: 0, passCd: 4, homTry: 1, valleyPrey: false, kidPull: 1, noBigAtk: false, treeMin: 0.4, nestPull: 1, valleySpeed: 1, openValley: false, dexterity: false, dexMean: 0.75, homAvoid: false, atkHom: 0.6, atkHomEasy: 0.9, realDens: false, densMul: 1, densZone: 1, densTau: 5, extraN: 2, extraHerdN: 2, youngLeaves: false, ylRate: 0.03, ylRed: 0.6, colourEye: false, tasteK: 0, termites: false, moundDens: 1, termRate: 0.05, termVal: 120, bodyModel: false, bodySpread: 0.08, growFloor: 0.2, catchUp: 0.3, growEnd: 16, protW: 1, effRef: 400, musShareF: 0.37, musShareM: 0.45, musGain: 0.0007, musLoss: 0.003, ledger: false, fullBrakeOn: true, fullBrake: 12, atkP: 0.6, atkEasy: 0.9, fruitCal: true, fruitHang: 1 / 12, mutP: 0.2, mutStep: 0.3, wireMutP: 0.03, wireMutSd: 0.4, digAct: true, preyFlight: true, campFix: true, cutAct: true, cutKg: 0.75, fleshOnly: true, fleshShare: 0.5, rotBySize: true, marrowKg: true, marrowFrac: 0.0025, marrowKcal: 7860, stickHumid: true, brandByDry: true, fireNatural: true, rotByKg: true, homMeatKg: true, biteBareKg: 0.25, biteFlakeKg: 0.75, meatKcal: 1140, herdYoung: true, youngShare: 0.25, forestPrey: 1000, meatMemory: true, keepKill: true, homStrikeKg: true, huntPull: true, atkFixed: 0.25, gut: true, gutShare: 0.25, digestH: 24, mealSleep: 2, preyMap: false, preyLevel: 5000, buffShare: 0.5, preyRegrow: 0.3, preyZone: 1, preyRule: 'soft', bigK: 2, preyMaxX: 1, smallPrey: true, maxPreyKg: 15, marrow: true, marrowShare: 0.15, marrowVal: 110, digStick: 0.55, digFlake: 0.4, digStone: 0.3, digBare: 0.15, sedges: true, sedgeCap: 0.5, africanNuts: true, rootVal: 80, voiceGenes: true, fireMaking: true, founderElders: 0.12, brainCost: true, brainF: 0.1, carry: true, carryAge: 2, walkE: true, walkJ: 4, pal: 1.7, growBodies: true, massF: 30, massM: 42, swimLearn: true, swimDeep: 0.02, swimShallow: 0.004, swimWatch: false, homFish: false, huntP: 0.25, flakeP: 0.05, cutFlake: 0.35, cutBare: 0.12, hairy: true, hardNuts: true, nutP0: 0.02, nutCeil: 0.83, nutG: 1 - Math.pow(0.2, 1 / 500), copyNuts: true, fireWatch: false, copying: true, copyByResult: true, copySeq: true, copyClose: true, copyWorked: true, backReplay: true, calmValue: true, grassPull: false, disease: true, diseaseRate: 1 / 7, cycleChance: true, conceive: 0.2, nearPrey: true, preyRadius: 8, rescue: true, rescueRate: 1, rescueBelow: 4, newMating: true, maleWaitH: 1, vicarGene: true, peopleCap: false, apeCare: true, refeed: true, refeedAt: 20, momPull: true, needEye: false, babyNoAttack: true, watchWho: false, watchWhat: false, noPathCopy: false, noVoiceCopy: false, honestHurt: false, watchSuccess: false, watchSteps: 2, peerHi: 0.5, peerLo: 0.19, peerTool: 3, peerMom: 3, copyThin: 0, cycle: true, mood: true, oneMove: true, temper: true, pcare: true, hungerFirst: true, hungerK: 6, practice: false, flight: true, kleiber: true, grassEye: false, loss: true, resume: 74 / 365, lust: 2, leaves: true, vic: true, pick: true, sound: true, calls: true, modern: false, home: true, earth: false, care: true, shelter: true, shield: false, trees: true },
+const SOC = { strikeSound: false, homGut: 0, homGutShare: 0.05, foodWaterKind: false, springs: 0, treeHoles: 0, waterPlaces: 0, waterMemDays: 0, waterHear: 0, croc: 0, crocShare: 0, crocSeed: 0, sedgeRate: 0, oneVoice: false, mateReady: 0, bodyReserve: 0, founderNursing: false, coverCut: 0, digNet: false, drinkLitres: false, diurnal: 0, passFix: false, mateHunger: false, mateCredit: false, giveHandful: false, starveSlow: 0, adaptiveReward: false, smallPreySense: false, bodyHeat: false, sunHeat: 0, waterCool: 6, actPhys: false, palRest: 0, meatSame: false, foodWater: 0, workHeat: 0, confront: false, aversionDays: 0, passCd: 4, homTry: 1, valleyPrey: false, kidPull: 1, noBigAtk: false, treeMin: 0.4, nestPull: 1, valleySpeed: 1, openValley: false, dexterity: false, dexMean: 0.75, homAvoid: false, atkHom: 0.6, atkHomEasy: 0.9, realDens: false, densMul: 1, densZone: 1, densTau: 5, extraN: 2, extraHerdN: 2, youngLeaves: false, ylRate: 0.03, ylRed: 0.6, colourEye: false, tasteK: 0, termites: false, moundDens: 1, termRate: 0.05, termVal: 120, bodyModel: false, bodySpread: 0.08, growFloor: 0.2, catchUp: 0.3, growEnd: 16, protW: 1, effRef: 400, musShareF: 0.37, musShareM: 0.45, musGain: 0.0007, musLoss: 0.003, ledger: false, fullBrakeOn: true, fullBrake: 12, atkP: 0.6, atkEasy: 0.9, fruitCal: true, fruitHang: 1 / 12, mutP: 0.2, mutStep: 0.3, wireMutP: 0.03, wireMutSd: 0.4, digAct: true, preyFlight: true, campFix: true, cutAct: true, cutKg: 0.75, fleshOnly: true, fleshShare: 0.5, rotBySize: true, marrowKg: true, marrowFrac: 0.0025, marrowKcal: 7860, stickHumid: true, brandByDry: true, fireNatural: true, rotByKg: true, homMeatKg: true, biteBareKg: 0.25, biteFlakeKg: 0.75, meatKcal: 1140, herdYoung: true, youngShare: 0.25, forestPrey: 1000, meatMemory: true, keepKill: true, homStrikeKg: true, huntPull: true, atkFixed: 0.25, gut: true, gutShare: 0.25, digestH: 24, mealSleep: 2, preyMap: false, preyLevel: 5000, buffShare: 0.5, preyRegrow: 0.3, preyZone: 1, preyRule: 'soft', bigK: 2, preyMaxX: 1, smallPrey: true, maxPreyKg: 15, marrow: true, marrowShare: 0.15, marrowVal: 110, digStick: 0.55, digFlake: 0.4, digStone: 0.3, digBare: 0.15, sedges: true, sedgeCap: 0.5, africanNuts: true, rootVal: 80, voiceGenes: true, fireMaking: true, founderElders: 0.12, brainCost: true, brainF: 0.1, carry: true, carryAge: 2, walkE: true, walkJ: 4, pal: 1.7, growBodies: true, massF: 30, massM: 42, swimLearn: true, swimDeep: 0.02, swimShallow: 0.004, swimWatch: false, homFish: false, huntP: 0.25, flakeP: 0.05, cutFlake: 0.35, cutBare: 0.12, hairy: true, hardNuts: true, nutP0: 0.02, nutCeil: 0.83, nutG: 1 - Math.pow(0.2, 1 / 500), copyNuts: true, fireWatch: false, copying: true, copyByResult: true, copySeq: true, copyClose: true, copyWorked: true, backReplay: true, calmValue: true, grassPull: false, disease: true, diseaseRate: 1 / 7, cycleChance: true, conceive: 0.2, nearPrey: true, preyRadius: 8, rescue: true, rescueRate: 1, rescueBelow: 4, newMating: true, maleWaitH: 1, vicarGene: true, peopleCap: false, apeCare: true, refeed: true, refeedAt: 20, momPull: true, needEye: false, babyNoAttack: true, watchWho: false, watchWhat: false, noPathCopy: false, noVoiceCopy: false, honestHurt: false, watchSuccess: false, watchSteps: 2, peerHi: 0.5, peerLo: 0.19, peerTool: 3, peerMom: 3, copyThin: 0, cycle: true, mood: true, oneMove: true, temper: true, pcare: true, hungerFirst: true, hungerK: 6, practice: false, flight: true, kleiber: true, grassEye: false, loss: true, resume: 74 / 365, lust: 2, leaves: true, vic: true, pick: true, sound: true, calls: true, modern: false, home: true, earth: false, care: true, shelter: true, shield: false, trees: true },
   OUCH = [],
   PREPARED = { bitten: 1, killed: 1, prey: 0.9, fire: 1, fall: 1, drowned: 1, berries: 1, meat: 1, lightning: 0.6, wounds: 0.5 },
   OUCHW = {
@@ -2770,4 +2801,29 @@ function animalCalls(a, x, seeOwn) {
   CALLS.push({ x: a.x, y: a.y, an: k, a, t: tick, L: s.L, f: s.f });
   a.callT = tick;
   a.callK = k;
+}
+
+// --strike-sound (entry 265): last step's stone strikes are heard now. A sudden sharp sound draws the eyes: the orienting response,
+// inborn in mammals (Sokolov 1963) - the hearer turns its head toward it (so it may see who made it), and nothing more: whether to go
+// closer, watch or copy is left to the brain. Only when the person is awake and not walking this step.
+let STRIKESND = [], STRIKEHEARD = [];
+function passStrikes() {
+  STRIKEHEARD = STRIKESND;
+  STRIKESND = [];
+}
+function hearStrike(a) {
+  if (!SOC.strikeSound || a.sp !== 0 || a.asleep || !STRIKEHEARD.length) return;
+  const floor = ambient(idx(a.x, a.y)) - (HEARBETTER[a.sp] || 0);
+  let best = 0, bs = null;
+  for (const c of STRIKEHEARD) {
+    if (c.a === a) continue;
+    const dx = dxw(c.x - a.x), dy = c.y - a.y;
+    if (Math.abs(dx) > 12 || Math.abs(dy) > 12) continue;
+    const L = received(c, a.x, a.y) - floor;
+    if (L > best) { best = L; bs = c; }
+  }
+  if (!bs) return;
+  const dx = dxw(bs.x - a.x), dy = bs.y - a.y;
+  if (dx || dy) a.hd = (Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) + 8) % 8;
+  if (globalThis.__SS) { const Q = globalThis.__SS; Q.heard = (Q.heard || 0) + 1; }
 }

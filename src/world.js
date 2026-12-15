@@ -272,6 +272,8 @@ function buildWorld(cfg) {
   SOC.giveHandful = !!(cfg.giveHandful ?? cfg.valley);
   SOC.starveSlow = +(cfg.starveSlow ?? (cfg.valley ? 0.2 : 0)) || 0;
   SOC.crocShare = +(cfg.crocShare ?? 0) || 0; if (SOC.crocShare > 0) SOC.crocSeed = (rnd() * 1e9) | 0; // --croc-share S (entry 259): share of river stretches with crocodiles (off = 0: all)
+  SOC.strikeSound = !!cfg.strikeSound; // --strike-sound (entry 265, off): stone strikes make sound; hearers turn to look
+  SOC.homGut = +(cfg.homGut ?? 0) || 0; SOC.homGutShare = +(cfg.homGutShare ?? 0.05) || 0.05; // --hom-gut H, --hom-gut-share S (entry 264): a hominin stomach (off = 0)
   SOC.foodWaterKind = !!cfg.foodWaterKind; // --food-water-kind (entry 263, off): each food its own water content, plus metabolic water
   SOC.springs = +(cfg.springs ?? 0) || 0; // --springs K (entry 261): springs and seeps per 100 km2 on the valley sides (off = 0)
   SOC.treeHoles = +(cfg.treeHoles ?? 0) || 0; // --tree-holes D (entry 261): days a full tree hole holds rainwater (off = 0: no tree holes)
