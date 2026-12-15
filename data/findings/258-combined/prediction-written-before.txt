@@ -1,0 +1,8 @@
+Entry 258 prediction, written 15 Dec 2026 16:05 before any run. Base: X1 world (85 of 245 alive after a year; hunger 81, thirst 52, predators 27).
+Single-switch results (4 worlds each): fat+lean 3.6% B36 109 alive; mate-ready MR 110; MR+fertile-by-energy MRFE 133; one-voice OV 108; sedge corms S17 104; carry-age 4 CA4 90 (no help); crocodiles CL 86 (17 taken), CH 62 (55 taken).
+Arms: ALL = body-reserve 0.036 + mate-ready 20 + fertile-by-energy 75 + one-voice + sedge-rate 17. ALLC = ALL + croc 0.0002. Seeds 1-4, 365 days.
+Real target: a band loses 2-8% a year.
+Guesses:
+ - ALL alive more than MRFE's 133 - 70%; at least 150 of ~245 - 45%; at least 200 (near real) - 5%.
+ - ALL hunger deaths under 30 - 50%; thirst stays the biggest killer in ALL - 60%.
+ - ALLC alive lower than ALL by 10-25 (crocodiles) - 55%.
