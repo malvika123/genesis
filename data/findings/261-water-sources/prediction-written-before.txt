@@ -1,0 +1,15 @@
+Entry 261 prediction, written 15 Dec 2026 ~18:10 before any full run (a 20-day check run with all switches on ran without errors).
+Base: entry 258 ALL world (138 of 252 alive; thirst 80, predators 21, hunger 12). Owner asked for: longer memory, water sound, springs, tree holes, digging.
+New switches (all off by default):
+ --water-places 12 + --water-mem-days 1095: up to 12 water places remembered for 3 years (Janmaat et al. 2013, chimpanzee recall of fruit trees up to 3 years); a place found dry is forgotten; drinking places remembered.
+ --water-hear 2: a river is noticed within 2 squares (500 m) unseen (an assumption).
+ --springs 1: one spring or seep per 100 km2 on the steeper valley sides, never dry (Cuthbert & Ashley 2014; count an assumption).
+ --tree-holes 30: tree holes fill with ~10 mm of rain, hold water 30 days, a drink gives a quarter (Tongo chimpanzees; numbers assumptions).
+ Digging in dry riverbeds NOT added: the valley has no seasonal sandy streams to dig in.
+Arms (ALL world + ...): WMEM = memory + hearing; WSRC = springs + tree holes; WALL = all of them. Seeds 1-4, 365 days.
+Real target: thirst deaths near 0; a band loses 2-8% a year.
+Guesses:
+ - WALL thirst deaths fewer than 80 - 80%; under 40 - 50%; under 10 (near real) - 15%.
+ - WMEM thirst fewer than 80 - 60% (if 260 shows deaths happen with a memory in hand, memory will not help much).
+ - WSRC thirst fewer than 80 - 65%; tree-hole drinks above 5% of all drinks - 40%; spring drinks above 5% - 35%.
+ - WALL alive more than 138 by at least 15 - 55%.

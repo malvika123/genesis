@@ -15,6 +15,8 @@ let HUM, // water vapour in the air
   MOIST, // soil moisture on land, 0 (parched) … 1 (soaked)
   PUD, // a puddle after heavy rain: drinkable, shallow, dries up again
   PW, // how much water is standing in that puddle
+  SPRING = null, // --springs (entry 261): a spring or seep on this square (permanent; groundwater)
+  TH = null, // --tree-holes (entry 261): rainwater held in tree holes on this square (0 … 1)
   CONV, // convection: warm, moist air rising off sun-heated ground (0 … 1.5)
   THUNDER; // a thunderstorm overhead
 // recent lightning strikes, for the creatures nearby and for drawing: { x, y, t }
@@ -286,6 +288,10 @@ function updateWeather() {
         } else PW[i] = Math.max(0, PW[i] + Math.max(0, m - 1) - 0.006 - 0.008 * warm);
         PUD[i] = PW[i] > 0.1 ? 1 : 0;
       }
+      // --tree-holes D (entry 261, off = 0): hollows in trees catch rain and hold it for weeks; chimpanzees at Tongo (no surface water)
+      // drink from them with moss sponges (Lapuente et al. 2018 cite it). Squares with tree cover over 0.3 have holes; a soaking rain fills
+      // them (about 10 mm of rain fills one) and a full hole lasts SOC.treeHoles days without rain (an assumption: no measured rate found).
+      if (TH !== null && tree && tree[i] > 0.3) TH[i] = clamp(TH[i] + (r * 1.2 * SOC.soilCapMm) / 10 - 1 / (SOC.treeHoles * DAY), 0, 1); // about 10 mm of rain fills a hole (an assumption)
     }
   }
   STRIKES = STRIKES.filter((b) => tick - b.t < 6);
@@ -304,7 +310,9 @@ const stormy = (i) => THUNDER && THUNDER[i] === 1;
 // how well plants grow with this much water in the ground
 const wetness = (i) => (water[i] ? 1 : clamp(0.5 + MOIST[i] * 1.25, 0, 1));
 // drinkable water at a cell: open (unfrozen) water, or a puddle
-const drinkable = (i) => (liquid(i) && !salt[i]) || PUD[i] === 1;
+const drinkable = (i) => (liquid(i) && !salt[i]) || PUD[i] === 1 || (SPRING !== null && SPRING[i] === 1) || (TH !== null && TH[i] > 0.05);
+// a drink from a tree hole only (no open water, pan or spring within reach): sponged up a little at a time
+const treeHoleOnly = (i) => TH !== null && TH[i] > 0.05 && !((liquid(i) && !salt[i]) || PUD[i] === 1 || (SPRING !== null && SPRING[i] === 1));
 
 // The valley's weather (entry 117, docs/design/valley-spec.md; V1b): humidity and cloud relax toward the globe's recorded values at the square that holds Gona (src/valleyforce.js, made by
 // tools/analysis/record-gona-weather.js); what makes one place wetter than another is local: the river and wet ground evaporate, shade, slopes lift (the code above), and then the air relaxes back.

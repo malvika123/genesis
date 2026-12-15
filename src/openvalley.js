@@ -124,7 +124,7 @@ const OVMARGIN = 30; // squares (7.5 km)
 let OVSHIFTS = 0; // how many times the window has moved
 // every layer that holds one number per square (found by running a valley world and testing each name), as the engine keeps them
 const windowArrays = () =>
-  [alt, BURNT, cave, CLD, CONV, COOK, CT, deep, DUG, FIRE, fkind, flake, food, fruit, HUM, MOIST, nut, OLIFT, pit, poison, PUD, PW, pyrite, RAIN, river, rock, ROOT, salt, SEDGE, SLIFT, SMOL, soil, stick, stone, tcap, ter, TERM, TERMCAP, THUNDER, tree, water, YL, ...(PREY || []), ...(PCAP || [])].filter(
+  [alt, BURNT, cave, CLD, CONV, COOK, CT, deep, DUG, FIRE, fkind, flake, food, fruit, HUM, MOIST, nut, OLIFT, pit, poison, PUD, PW, pyrite, RAIN, river, rock, ROOT, salt, SEDGE, SLIFT, SMOL, soil, stick, stone, tcap, ter, TERM, TERMCAP, THUNDER, tree, water, YL, SPRING, TH, ...(PREY || []), ...(PCAP || [])].filter(
     (a) => a && a.length === W * H
   );
 function shiftWindow(dx, dy) {
@@ -178,7 +178,7 @@ function shiftWindow(dx, dy) {
       a.rx -= dx;
       a.ry -= dy;
     }
-    for (const m of [a.mw, a.mf, a.hf, ...(a.tr || [])]) if (m) ((m.x -= dx), (m.y -= dy));
+    for (const m of [a.mw, a.mf, a.hf, ...(a.tr || []), ...(a.wp || [])]) if (m) ((m.x -= dx), (m.y -= dy));
     if (!inside(a)) a.left = true;
   }
   ag = ag.filter((a) => !a.left || ((a.left = false), false));

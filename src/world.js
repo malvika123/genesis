@@ -272,6 +272,11 @@ function buildWorld(cfg) {
   SOC.giveHandful = !!(cfg.giveHandful ?? cfg.valley);
   SOC.starveSlow = +(cfg.starveSlow ?? (cfg.valley ? 0.2 : 0)) || 0;
   SOC.crocShare = +(cfg.crocShare ?? 0) || 0; if (SOC.crocShare > 0) SOC.crocSeed = (rnd() * 1e9) | 0; // --croc-share S (entry 259): share of river stretches with crocodiles (off = 0: all)
+  SOC.springs = +(cfg.springs ?? 0) || 0; // --springs K (entry 261): springs and seeps per 100 km2 on the valley sides (off = 0)
+  SOC.treeHoles = +(cfg.treeHoles ?? 0) || 0; // --tree-holes D (entry 261): days a full tree hole holds rainwater (off = 0: no tree holes)
+  SOC.waterPlaces = +(cfg.waterPlaces ?? 0) || 0; // --water-places N (entry 261): how many water places a person remembers (off = 0: one, the old rule)
+  SOC.waterMemDays = +(cfg.waterMemDays ?? 0) || 0; // --water-mem-days D (entry 261): how long a water place is remembered (off = 0: the species' 60 days)
+  SOC.waterHear = +(cfg.waterHear ?? 0) || 0; // --water-hear R (entry 261): a river is heard within R squares, seen or not (off = 0)
   SOC.croc = +(cfg.croc ?? 0) || 0; // --croc P (entry 257): crocodile strike chance per step at a river or lake (off = 0)
   SOC.sedgeRate = +(cfg.sedgeRate ?? 0) || 0; // --sedge-rate K (entry 256): kcal a minute from sedge corms at the water's edge (off = 0: the general root rate)
   SOC.oneVoice = !!cfg.oneVoice; // --one-voice (entry 255): silence against a sound is one choice (off)
@@ -402,6 +407,29 @@ function buildWorld(cfg) {
           ? rnd() * 0.5
           : (0.35 + rnd() * 0.5) * TF[ter[i]] * Math.min(1, growthAt(i) + 0.2);
   initWeather();
+  // --springs K (entry 261): groundwater springs and seeps. Springs kept flowing at Olduvai through the driest times around 1.8 Ma and
+  // are thought to have been widespread in the East African Rift (Cuthbert & Ashley 2014); desert baboons drink at seeps (Kuiseb).
+  // Springs rise where ground water meets a slope: here on land squares among the steepest fifth of the valley's slopes, K per
+  // 100 km2 (1,600 squares; an assumption: no count for the Pliocene Awash). They never dry; crocodiles do not live in them.
+  SPRING = null;
+  if (SOC.springs > 0) {
+    const n = W * H, sl = new Float32Array(n), vals = [];
+    SPRING = new Uint8Array(n);
+    for (let i = 0; i < n; i++) {
+      if (water[i] || salt[i] || rock[i]) continue;
+      const x = i % W, y = (i / W) | 0;
+      let s = 0;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const Y = y + dy; if (Y < 0 || Y >= H) continue; s = Math.max(s, Math.abs(alt[idx(x + dx, Y)] - alt[i])); }
+      sl[i] = s; vals.push(s);
+    }
+    vals.sort((p, q) => p - q);
+    const cut = vals[Math.floor(vals.length * 0.8)] || 0, cand = [];
+    for (let i = 0; i < n; i++) if (!water[i] && !salt[i] && !rock[i] && sl[i] >= cut && sl[i] > 0) cand.push(i);
+    const want = Math.round((SOC.springs * n) / 1600);
+    for (let k = 0; k < want && cand.length; k++) { const j = (rnd() * cand.length) | 0; SPRING[cand[j]] = 1; cand.splice(j, 1); }
+    if (globalThis.__WS) globalThis.__WS.springsPlaced = want; // diagnostic only
+  }
+  TH = SOC.treeHoles > 0 ? new Float32Array(W * H) : null;
   // On the real Earth the rains, not a rule of thumb by latitude, decide where forests and deserts are:
   // let the weather run for a year first (the Sahara dries, the Congo stays wet), and grow the land
   // from what that year was like.

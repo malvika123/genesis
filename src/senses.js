@@ -350,10 +350,24 @@ function sense(a, x, night) {
       if (inb(X, Y) && drinkable(idx(X, Y)) && !deep[idx(X, Y)] && d < bd) {
         bd = d;
         a.mw = { x: wx(X), y: Y };
+        a._mwSeen = tick;
       }
     }
   }
-  const MEM = S.mem * DAY;
+  // --water-hear R (entry 261, off = 0): running water is heard. A river within R squares is noticed even unseen (at night, behind
+  // trees); R is an assumption (sound falls off like a line source, about 3 dB for each doubling of distance; a quiet lowland river
+  // carries less far than rapids).
+  if (!wm && SOC.waterHear > 0 && a.sp === 0)
+    for (const [dx, dy, d] of OFF) {
+      if (d > SOC.waterHear) break;
+      const X = a.x + dx, Y = a.y + dy;
+      if (inb(X, Y) && river[idx(X, Y)] && !deep[idx(X, Y)]) { a.mw = { x: wx(X), y: Y }; a.mwT = tick; a._mwSeen = tick; break; }
+    }
+  // --water-places N (entry 261, off = 0): a person keeps up to N water places (seen, heard or drunk at), each for SOC.waterMemDays
+  // days (chimpanzees recall where fruit trees are for up to 3 years: Janmaat, Ban & Boesch 2013), and is drawn toward the nearest.
+  // A remembered place found dry is forgotten (it is learned again when seen with water).
+  if (SOC.waterPlaces > 0 && a.sp === 0) waterPlaces(a);
+  const MEM = (SOC.waterMemDays > 0 && a.sp === 0 ? SOC.waterMemDays : S.mem) * DAY;
   if (a.mw && tick - a.mwT > MEM) a.mw = null;
   if (a.mf && tick - a.mfT > MEM && !(SOC.traces && a.sp === 0)) a.mf = null;
   if (a.mw) {
@@ -486,5 +500,33 @@ function seeOthers(a, x) {
       L = Math.hypot(mx, my);
     x[SEEPT + 3] = mx / L;
     x[SEEPT + 4] = my / L;
+  }
+}
+
+// --water-places (entry 261): the list of remembered water places, and which one the person is drawn to
+function waterPlaces(a) {
+  const L = a.wp || (a.wp = []), keep = (SOC.waterMemDays > 0 ? SOC.waterMemDays : a.S.mem) * DAY;
+  if (a.mw && a._mwSeen === tick) addWaterPlace(a, a.mw.x, a.mw.y);
+  for (let k = L.length - 1; k >= 0; k--) {
+    const p = L[k];
+    if (tick - p.t > keep) { L.splice(k, 1); continue; }
+    if (Math.abs(dxw(p.x - a.x)) <= 1 && Math.abs(p.y - a.y) <= 1) {
+      let wet = false;
+      for (let yy = -1; yy <= 1 && !wet; yy++) for (let xx = -1; xx <= 1; xx++) { const Y = p.y + yy; if (inb(p.x + xx, Y) && drinkable(idx(p.x + xx, Y))) { wet = true; break; } }
+      if (!wet) L.splice(k, 1);
+    }
+  }
+  let best = null, bd = 1e9;
+  for (const p of L) { const d = Math.hypot(dxw(p.x - a.x), p.y - a.y); if (d < bd) { bd = d; best = p; } }
+  if (best) { a.mw = { x: best.x, y: best.y }; a.mwT = best.t; }
+  else if (a.mw && a.mwT !== tick) a.mw = null;
+}
+function addWaterPlace(a, x, y) {
+  const L = a.wp || (a.wp = []),
+    near = L.find((p) => Math.abs(dxw(p.x - x)) <= 2 && Math.abs(p.y - y) <= 2);
+  if (near) near.t = tick;
+  else {
+    L.push({ x, y, t: tick });
+    if (L.length > SOC.waterPlaces) L.splice(L.reduce((o, p, k) => (p.t < L[o].t ? k : o), 0), 1);
   }
 }
