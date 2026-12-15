@@ -3378,6 +3378,33 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Trust.** High for the split (large counts, four worlds); the root share depends on one assumption.
 
+### 252. Fat and lean: a starving body that lives on its lean tissue after its fat survives far better; with 3.6% body fat 109 of 243 are alive (X1 85) and hunger deaths fall from 81 to 53; with 8.6% fat 127 of 244 are alive and hunger deaths fall to 32, the most alive so far; thirst deaths rise a little (53, 60 against 52) — Dec 2026
+
+**Version** survival-fixes branch, new switch `--body-reserve F` (off by default). **Data** `data/findings/252-body-reserve` (prediction written before); tally `node tools/tally-runs.js data/findings/252-body-reserve`.
+**Added** The 100-unit store is the body's ready fuel (mostly fat). When it is spent the body lives on lean tissue until it has lost about 30% of it, then dies. Whole reserve = 0.89 x F x kg x 9,400 + 0.30 x (1-F) x kg x 1,800 kcal (Elia, Stubbs & Henry 1999; Hall 2008); F = fat share of body weight (bonobo females 3.6%, range under 1 to 8.6%: Zihlman & Bolter 2015). Lean is rebuilt over about 60 days from food beyond half a store (Dulloo & Jacquet 1998). A hominin at rest now lasts about 26 days (F 0.036) or 39 days (F 0.086) without food, against about 20 before; real lean apes and people: 3-6 weeks.
+**Test** Entry 251's X1 world, seeds 1-4, 365 days; B36 = F 0.036, B86 = F 0.086.
+**Result**
+
+| Arm | Alive | Hunger (months 1-4) | Thirst | Predator |
+|---|---|---|---|---|
+| X1 (251) | 85 of 245 | 81 (54) | 52 | 27 |
+| B36 | 109 of 243 | 53 (41) | 53 | 28 |
+| B86 | 127 of 244 | 32 (25) | 60 | 25 |
+
+Predictions (written before): B36 hunger deaths fewer than 81, right; by at least a quarter (60 or fewer), right; alive +10, right; B86 fewer hunger deaths than B36, right; B86 at least 120 alive, right; thirst rises in both, right (small). Adult females (not measured by class here) unchecked. 6 of 6 checked right.
+**Interpretation** The old store ran out about a third too early for a lean ape body; that alone drove a large share of the starving. Fat share is a real unknown inside a measured range; both ends help, the upper end most. People kept alive longer meet the dry season and die of thirst instead.
+**Strength** Good: large effects, in the predicted direction, both ends of the range.
+**Lesson** Body chemistry mattered more than any behaviour fix so far. Next: make the reserve a valley default inside the measured range (owner's call on the fat share: 3.6% mean or a value from the range), then re-test the other fixes on it.
+
+### 251. The remaining physics and biology fixes: founder nursing and cooler water make no difference (X2 84 against X1 85); real 3.9-year birth spacing gives 107 alive; but X2-X4 also switched on wean-care by a setting-name clash in the runner, so only X1 is clean — Dec 2026
+
+**Version** survival-fixes branch. **Data** `data/findings/251-biology-physics` (prediction written before).
+**Test** X1 = entry 249 world plus entry 250's five food fixes; X2 = X1 + founder nursing + water cools 3 C; X3 = X2 + nursing wait 3.9 years; X4 = X2 with body heat off. Seeds 1-4, 365 days.
+**Result** X1 85 of 245 alive (hunger 81, 54 in months 1-4, thirst 52, predators 27; identical to entry 250 ALL, as it must be); X2 84 of 248 (83, 62, 19); X3 107 of 243 (82, 31, 22); X4 94 of 248 (95, 36, 22). By month in X1: 35 of the 81 hunger deaths fell in month 3, when fruit dropped about 80% (land record); thirst peaks in months 1 and 9.
+**Flaw** The runner used the environment name WC for both --wean-care and --water-cool, so X2, X3 and X4 also had wean-care on. Their differences from X1 mix two changes; X1 is clean.
+Predictions: X1 at least 100 alive, wrong; X1 hunger under 80, wrong (81); X2 within noise of X1, right; X3 fewer births, not measurable (births not recorded); X4 within noise of X2, right (94 against 84, inside the spread). 2 of 4 checkable right.
+**Lesson** Name every runner switch uniquely and check the switches actually set before a run. Re-test nursing years 3.9 cleanly.
+
 ### 250. The food supply: real digging pay for roots is the biggest single gain (74 alive, early hunger deaths 96 to 55); real litres from pans halve thirst deaths (72 to 38); all five food fixes together give 85 of 240 alive, still far from real; adult females nearly all die (1 of 59 non-pregnant females alive in ALL) — Dec 2026
 
 **Version** survival-fixes branch (genesis-fix), on top of entry 249's F world. **Data** `data/findings/250-food-supply` (`prediction-written-before.txt`, run.sh, jobs.txt); tally `node tools/tally-runs.js data/findings/250-food-supply`.
