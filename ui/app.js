@@ -346,6 +346,9 @@ function doingHTML(a, S, stage, night) {
   d += '<br>' + weatherText(idx(a.x, a.y));
   o += '<br><br>' + (a.sex ? 'Female' : 'Male') + ' ' + stage + ', generation ' + a.gen;
   o += '<br>Energy ' + a.e.toFixed(0) + ' · water ' + a.w.toFixed(0) + ' · health ' + a.hp.toFixed(0);
+  if (a.sp === 0 && SOC.homGut > 0) o += '<br>Stomach ' + Math.round(100 * Math.min(1, (a.gk || 0) / (SOC.homGutShare * (bodyKg(a) || 40)))) + '% full, still digesting ' + (a.gutE || 0).toFixed(0) + ' energy';
+  if (a.sp === 0 && SOC.waterPlaces > 0) o += '<br>Water places it remembers: ' + (a.wp ? a.wp.length : 0);
+  if (a.sp === 0 && SOC.treeHoles > 0 && typeof TH !== 'undefined' && TH && TH[idx(a.x, a.y)] > 0.05) o += '<br>Rainwater in the tree holes here';
   if (a.sp === 0) o += '<br>In its hand: ' + HAND[a.hand] + (a.nuts ? ' · nuts cracked: ' + a.nuts : '') + ' · swimming: ' + ((a.swim || 0) < 0.1 ? 'cannot swim' : Math.round(100 * a.swim) + '%');
   // the body ledger (entry 123; only with the switch on): what it has eaten and spent lately, in plain words
   // the realistic diet (entry 124): what it has eaten, what stands out to it, how curious and wary it is (only when the switches are on)
@@ -550,6 +553,8 @@ function weatherText(i) {
     shelter = raining(i) && tree[i] > 0.4 ? ', but sheltered by the trees' : '',
     ground = water[i]
       ? ''
+      : typeof SPRING !== 'undefined' && SPRING && SPRING[i]
+        ? ', a spring seeping from the slope'
       : PUD[i]
         ? ', puddles on the ground'
         : MOIST[i] < 0.15
@@ -836,6 +841,26 @@ function drawTerrain(g, v, relief = true) {
         g.globalAlpha = (0.2 - MOIST[i]) * 2;
         g.fillStyle = '#d9b77a';
         g.fillRect(x * C, y * C, C, C);
+      }
+      if (typeof SPRING !== 'undefined' && SPRING && SPRING[i]) {
+        // --springs (entry 261): a spring, a small bright pool with a ring of green round it
+        g.globalAlpha = 0.6;
+        g.fillStyle = '#4f9a4a';
+        g.beginPath();
+        g.arc(x * C + C / 2, y * C + C / 2, C * 0.34, 0, 7);
+        g.fill();
+        g.globalAlpha = 0.95;
+        g.fillStyle = v('--water');
+        g.beginPath();
+        g.arc(x * C + C / 2, y * C + C / 2, C * 0.18, 0, 7);
+        g.fill();
+      }
+      if (typeof TH !== 'undefined' && TH && TH[i] > 0.05) {
+        // --tree-holes (entry 261): rainwater held in tree holes, two small dark-blue dots among the trees
+        g.globalAlpha = 0.8 * Math.min(1, TH[i] * 2);
+        g.fillStyle = '#2b5d8a';
+        g.fillRect(x * C + C * 0.25, y * C + C * 0.3, Math.max(1, C * 0.1), Math.max(1, C * 0.1));
+        g.fillRect(x * C + C * 0.62, y * C + C * 0.6, Math.max(1, C * 0.1), Math.max(1, C * 0.1));
       }
       if (PUD[i]) {
         // a puddle: a soft round pool, not a square
@@ -1881,6 +1906,19 @@ function drawPerson(g, a, X, Y, k, gr, col) {
   g.fill();
   if (a.hand) drawHeld(g, a.hand, rx, ry, h, Math.max(1, h * 0.04));
   if (act === A_STRIKE && stk) drawStrikeTarget(g, stk, stkOk, h, foot, sw); // what the blow lands on, and what comes of it
+  if (act === A_STRIKE && stk && SOC.strikeSound && a.hand === 1) {
+    // --strike-sound (entry 265): the crack of stone, drawn as two thin rings spreading from the blow
+    g.save();
+    g.strokeStyle = '#8a8a8a';
+    g.lineWidth = Math.max(1, h * 0.015);
+    for (const k of [0.35, 0.6]) {
+      g.globalAlpha = 0.5 * (1 - k);
+      g.beginPath();
+      g.arc(0, foot, h * k, Math.PI * 1.1, Math.PI * 1.9);
+      g.stroke();
+    }
+    g.restore();
+  }
   // neck and head
   g.fillStyle = skin;
   g.fillRect(-h * 0.025, hcy + hr * 0.7, h * 0.05, neckY - hcy - hr * 0.6);
