@@ -3378,6 +3378,16 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Trust.** High for the split (large counts, four worlds); the root share depends on one assumption.
 
+### 263. Water by kind of food: giving each food its own water (leaves wetter, roots and nuts drier) lowers thirst deaths from 45 to 34 and lifts alive from 170 to 188 of 256 on seeds 1-4; not repeated — Dec 2026
+
+**Version** survival-fixes branch, switch `--food-water-kind` (off by default): water per kcal against the apes' 2.8 mL/kcal turnover (Pontzer et al. 2021) plus 0.12 mL/kcal from burning food: fruit 0.61, leaves 0.94, roots and corms 0.33, meat 0.26, termites 0.19, nuts and marrow 0.04 (all foods were 0.55 for plants before). **Data** `data/findings/263-food-water-kind` (prediction written before).
+**Test** WMEM world (261), seeds 1-4, 365 days. Diet eaten (seed 1): fruit 68%, leaves 9%, meat 9%, nuts 7%, roots 6%.
+**Result** FWK 188 of 256 alive (WMEM 170 of 254); thirst 34 (45); hunger 19 (25); predator 15 (14).
+Predictions (written before): thirst within 12 of 45 (60%) right, just (11 fewer); fewer by more than 12 (25%) wrong; alive within 15 of 170 (65%) wrong (+18).
+**Interpretation** The fix is a realism correction, not a survival tool; its gain is a little larger than expected, probably because leaves are eaten more in the dry months, when they matter most. Not repeated, and seed-to-seed swings in thirst are as large as this (entry 262).
+**Strength** Weak to moderate; one seed set.
+**Lesson** Keep it as a realism fix in the combined world; judge its size only in a repeated run.
+
 ### 268. Knowing which water lasts: recall repeats on new worlds (thirst 39 to 25, 182 alive); with lasting water added, 382 of 509 are alive over 8 worlds (75%, the best so far; WMEM 337 of 512, ALL 292 of 502) and fewer die walking to dried places (26 against 41); on seeds 1-4 thirst deaths did not fall (27 against 26) — Dec 2026
 
 **Version** survival-fixes branch, new switch `--water-lasting` (off by default): a place found dry is kept and marked dry; a place is expected wet only if seen wet for at least as long as since last seen (assumption; evidence for turning to lasting water in the dry season: Altmann & Altmann 1970, Marlowe 2010, Foley et al. 2008, Pruetz 2007). **Data** `data/findings/268-water-lasting` (prediction written before).
