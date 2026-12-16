@@ -3406,6 +3406,14 @@ Predictions (written before): thirst within 12 of 45 (60%) right, just (11 fewer
 **Strength** Weak to moderate; one seed set.
 **Lesson** Keep it as a realism fix in the combined world; judge its size only in a repeated run.
 
+### 270. Ears: thunder is now heard (150,000-177,000 times a world, about 2,800 a person a year) and startles about 150 times a person a year; kill sounds heard 9-31 times a world (was 1-7); survival unchanged (163 of 253 against 159) — Dec 2026
+
+**Version** survival-fixes branch, `--ears` (off by default; numbers in docs/ASSUMPTIONS.md). **Data** `data/findings/270-ears` (prediction written before). **Test** NOI world (265) + ears, seeds 1-4, 365 days.
+**Result** EARS 163 of 253 alive, hunger 30, thirst 35, predators 25 (NOI: 159 of 255; 35, 43, 18). Lightning 6,675-6,803 strikes a world; startles all from thunder (8,008-10,072 a world); kills that made a sound 15-31 a world, heard 9-31.
+Predictions (written before): thunder heard at least 100 times a person (70%) right; kill sounds at least 10 times NOI's (75%) wrong (about 4 times); startles happen (90%) right; mostly thunder (60%) right; alive within 15 (65%) right; more predator deaths (35%) right (25 against 18). 5 of 6.
+**Interpretation** The world now has thunder. Kill sounds are few because only kills of animals drawn on the map near hominins make a sound (15-31 a year a world): herd deaths elsewhere on the prey map are silent, so entry 272's "herd kills already sound" is only half true. Startled sleepers may explain the small rise in predator deaths (not shown).
+**Strength** Moderate; one seed set. **Lesson** Give prey-map deaths a sound where they happen.
+
 ### 269. How much water memory matters: none of the memory versions differ; a weak memory (4 places, 1 year) gives 360 of 506 alive and 43 thirst deaths against 355 of 512 and 51 for 12 places and 3 years; memory by strength gives 362 and 359 — memory is no longer what kills — Dec 2026
 
 **Version** survival-fixes branch, new switch `--water-strength TAU` (off by default; numbers in docs/ASSUMPTIONS.md, registered before building). **Data** `data/findings/269-water-strength` (prediction written before).
