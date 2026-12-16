@@ -16,6 +16,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| toughness | 1000 | - | base default: effectively lasting |
 | density | 1000 | - | kg/m3 |
 | water | 1 | - | pure |
 | stick | 0.05 | 0 - 0.2 | assumption: liquids leave a thin film on skin and hair |
@@ -29,6 +30,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| toughness | 1000 | - | base default: effectively lasting |
 | density | 1020 | 1005 - 1030 | kg/m3, specific gravity 1.005-1.030 (clinical urinalysis) |
 | water | 0.95 | 0.91 - 0.97 | about 95% water (urinalysis references) |
 | stick | 0.05 | 0 - 0.2 | assumption: liquids leave a thin film on skin and hair |
@@ -42,6 +44,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| toughness | 1000 | - | base default: effectively lasting |
 | density | 1000 | - | kg/m3 |
 | water | 0.99 | - | about 99% water (sweat composition reviews) |
 | stick | 0.05 | 0 - 0.2 | assumption: liquids leave a thin film on skin and hair |
@@ -55,6 +58,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| toughness | 1000 | - | base default: effectively lasting |
 | density | 1060 | 1043 - 1060 | kg/m3 (whole blood 1043-1060) |
 | water | 0.8 | 0.78 - 0.83 | about 80% water (whole blood) |
 | stick | 0.6 | 0.4 - 0.8 | assumption: clots and dries onto hair |
@@ -68,6 +72,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| toughness | 1000 | - | base default: effectively lasting |
 | density | 1060 | 1000 - 1100 | assumption: about the density of soft tissue; stool both floats and sinks |
 | water | 0.7 | 0.65 - 0.74 | wild chimpanzee scats 26-35% dry matter (Phillips et al. 2017) |
 | stick | 0.7 | 0.5 - 0.9 | assumption: a fibrous paste that clings to hair |
@@ -81,6 +86,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| toughness | 1000 | - | base default: effectively lasting |
 | density | 1700 | 1500 - 1900 | kg/m3, wet clay-silt mud (1500-1900) |
 | water | 0.35 | 0.25 - 0.5 | assumption: wet mud |
 | stick | 0.5 | 0.3 - 0.9 | assumption: a paste clings to hair |
@@ -94,6 +100,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| toughness | 1000 | - | base default: effectively lasting |
 | density | 900 | 880 - 920 | kg/m3, animal fat floats |
 | water | 0.1 | 0.05 - 0.2 | adipose tissue about 10-20% water |
 | stick | 0.6 | 0.4 - 0.8 | assumption: greasy |
@@ -107,6 +114,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| toughness | 3 | 1 - 10 | assumption: a crumpled handful of leaves tears apart after a few rubs |
 | density | 600 | 400 - 900 | assumption: fresh leaves with air spaces float |
 | water | 0.7 | 0.45 - 0.85 | fresh leaves about 60-85% water (see leaf-season, entry 272) |
 | stick | 0 | - | base default |
@@ -120,6 +128,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| toughness | 5 | 2 - 15 | assumption: a grass wad frays after a few rubs |
 | density | 500 | 300 - 800 | assumption: dry grass floats |
 | water | 0.4 | 0.1 - 0.8 | assumption: from dry to green |
 | stick | 0 | - | base default |
@@ -133,6 +142,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| toughness | 200 | 50 - 1000 | assumption: a digging stick frays and splinters over days of use |
 | density | 700 | 500 - 1000 | kg/m3, savanna hardwoods about 500-1000 (green wood heavier) |
 | water | 0.4 | 0.1 - 0.6 | assumption: fallen branch |
 | stick | 0 | - | base default |
@@ -146,6 +156,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| toughness | 5000 | 1000 - 20000 | assumption: a hammerstone lasts very long but can crack |
 | density | 2700 | 2600 - 3000 | kg/m3, basalt and quartz 2600-3000 |
 | water | 0 | - | base default |
 | stick | 0 | - | base default |

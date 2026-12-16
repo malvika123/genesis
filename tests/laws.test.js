@@ -49,3 +49,12 @@ test('a brand-new substance needs only data: honey behaves as its family and its
   const wash = (P) => P.loosen.v * (1 - 0.5 * P.stick.v);
   assert.ok(wash(honey) < wash(LAWS.subst.water) && wash(honey) > 0, 'rinses off, more slowly than water');
 });
+
+test('wear: one law for every solid, by its toughness (leaves tear long before stone)', () => {
+  const T = (k) => LAWS.subst[k].toughness.v;
+  for (const k of Object.keys(LAWS.subst)) assert.ok(T(k) > 0, k + ' has a toughness');
+  assert.ok(T('leaf') < T('grass') && T('grass') < T('wood') && T('wood') < T('stone'));
+  const bark = LAWS.kind(LAWS.families.Solid, { toughness: { v: 40, src: 'assumption: a strip of bark', lo: 10, hi: 100 } });
+  assert.strictEqual(bark.absorb.v, 0, 'inherits the rest');
+  assert.ok(bark.toughness.v > T('leaf') && bark.toughness.v < T('wood'), 'a new solid wears by its own value');
+});

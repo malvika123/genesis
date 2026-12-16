@@ -20,7 +20,8 @@ const LAWS = (() => {
   // rest. A property added to the base reaches every family and every substance at once (with the default until a better value is
   // known). Properties: density kg/m3; water (share of mass); stick 0-1 (clings to skin and hair); loosen 0-1 (water loosens it);
   // absorb mL a gram it soaks up; irritant 0-1 (on skin); pathogen 0-1 (carries gut infection); hard 0-1 (Mohs-like / 10).
-  const Substance = { state: 'solid', density: v(1000, 'base default'), water: v(0, 'base default'), stick: v(0, 'base default'), loosen: v(0, 'base default'), absorb: v(0, 'base default'), irritant: v(0, 'base default'), pathogen: v(0, 'base default'), hard: v(0, 'base default') };
+  // toughness: how many standard uses (a rub, a blow, a dig of one 15-minute step) a piece takes before it tears, dulls or breaks.
+  const Substance = { toughness: v(1000, 'base default: effectively lasting'), state: 'solid', density: v(1000, 'base default'), water: v(0, 'base default'), stick: v(0, 'base default'), loosen: v(0, 'base default'), absorb: v(0, 'base default'), irritant: v(0, 'base default'), pathogen: v(0, 'base default'), hard: v(0, 'base default') };
   const kind = (parent, own) => Object.assign(Object.create(null), parent, own, { parent: own.name || parent.name });
   const Liquid = kind(Substance, { name: 'Liquid', state: 'liquid', stick: v(0.05, 'assumption: liquids leave a thin film on skin and hair', 0, 0.2), loosen: v(1, 'a liquid mixes with water') });
   const Paste = kind(Substance, { name: 'Paste', state: 'paste', stick: v(0.5, 'assumption: a paste clings to hair', 0.3, 0.9) });
@@ -33,10 +34,10 @@ const LAWS = (() => {
     dung: kind(Paste, { density: v(1060, 'assumption: about the density of soft tissue; stool both floats and sinks', 1000, 1100), water: v(0.7, 'wild chimpanzee scats 26-35% dry matter (Phillips et al. 2017)', 0.65, 0.74), stick: v(0.7, 'assumption: a fibrous paste that clings to hair', 0.5, 0.9), loosen: v(0.5, 'assumption: fibre and mucus soften in water slowly', 0.3, 0.8), irritant: v(0.5, 'assumption: smell and skin irritation', 0.3, 0.8), pathogen: v(1, 'faecal-oral route: the reference substance') }),
     mud: kind(Paste, { density: v(1700, 'kg/m3, wet clay-silt mud (1500-1900)', 1500, 1900), water: v(0.35, 'assumption: wet mud', 0.25, 0.5), loosen: v(0.9, 'clay and silt disperse in water', 0.7, 1), irritant: v(0.05, 'assumption', 0, 0.2), pathogen: v(0.1, 'assumption', 0, 0.3) }),
     fat: kind(Paste, { density: v(900, 'kg/m3, animal fat floats', 880, 920), water: v(0.1, 'adipose tissue about 10-20% water', 0.05, 0.2), stick: v(0.6, 'assumption: greasy', 0.4, 0.8), loosen: v(0.2, 'grease resists plain water', 0.1, 0.3), pathogen: v(0.1, 'assumption', 0, 0.3) }),
-    leaf: kind(Solid, { density: v(600, 'assumption: fresh leaves with air spaces float', 400, 900), water: v(0.7, 'fresh leaves about 60-85% water (see leaf-season, entry 272)', 0.45, 0.85), absorb: v(0.6, 'assumption: a crumpled handful soaks up about 30 mL per 50 g; chimpanzee leaf sponges', 0.3, 1.5), hard: v(0.05, 'soft') }),
-    grass: kind(Solid, { density: v(500, 'assumption: dry grass floats', 300, 800), water: v(0.4, 'assumption: from dry to green', 0.1, 0.8), absorb: v(0.4, 'assumption: about 20 mL per 50 g', 0.2, 1), hard: v(0.1, 'soft') }),
-    wood: kind(Solid, { density: v(700, 'kg/m3, savanna hardwoods about 500-1000 (green wood heavier)', 500, 1000), water: v(0.4, 'assumption: fallen branch', 0.1, 0.6), absorb: v(0.05, 'assumption', 0, 0.2), hard: v(0.5, 'assumption: wood about Mohs 2-3 scaled', 0.3, 0.6) }),
-    stone: kind(Solid, { density: v(2700, 'kg/m3, basalt and quartz 2600-3000', 2600, 3000), hard: v(0.65, 'Mohs about 6-7 (quartz 7, basalt 6) / 10', 0.6, 0.7) }),
+    leaf: kind(Solid, { toughness: v(3, 'assumption: a crumpled handful of leaves tears apart after a few rubs', 1, 10), density: v(600, 'assumption: fresh leaves with air spaces float', 400, 900), water: v(0.7, 'fresh leaves about 60-85% water (see leaf-season, entry 272)', 0.45, 0.85), absorb: v(0.6, 'assumption: a crumpled handful soaks up about 30 mL per 50 g; chimpanzee leaf sponges', 0.3, 1.5), hard: v(0.05, 'soft') }),
+    grass: kind(Solid, { toughness: v(5, 'assumption: a grass wad frays after a few rubs', 2, 15), density: v(500, 'assumption: dry grass floats', 300, 800), water: v(0.4, 'assumption: from dry to green', 0.1, 0.8), absorb: v(0.4, 'assumption: about 20 mL per 50 g', 0.2, 1), hard: v(0.1, 'soft') }),
+    wood: kind(Solid, { toughness: v(200, 'assumption: a digging stick frays and splinters over days of use', 50, 1000), density: v(700, 'kg/m3, savanna hardwoods about 500-1000 (green wood heavier)', 500, 1000), water: v(0.4, 'assumption: fallen branch', 0.1, 0.6), absorb: v(0.05, 'assumption', 0, 0.2), hard: v(0.5, 'assumption: wood about Mohs 2-3 scaled', 0.3, 0.6) }),
+    stone: kind(Solid, { toughness: v(5000, 'assumption: a hammerstone lasts very long but can crack', 1000, 20000), density: v(2700, 'kg/m3, basalt and quartz 2600-3000', 2600, 3000), hard: v(0.65, 'Mohs about 6-7 (quartz 7, basalt 6) / 10', 0.6, 0.7) }),
   };
   for (const k in subst) subst[k].name = k;
   // Process rates (one number each, used for every substance; the substance's own properties do the rest)
@@ -59,5 +60,7 @@ const LAWS = (() => {
 const LV = (o) => o.v; // the value of a law entry
 const STEP_MIN = () => (24 * 60) / DAY; // minutes in one model step
 const halfStep = (halfMin) => 1 - Math.pow(0.5, STEP_MIN() / halfMin); // share removed in one step, from a half-life in minutes
+// the wear law, the same for every solid: each use wears a piece by 1 / toughness; at 1 it has torn, dulled or broken
+const wearOf = (sub, uses) => Math.min(1, uses / LV(LAWS.subst[sub].toughness));
 const perStep = (perHour) => (perHour * STEP_MIN()) / 60; // an amount or chance per step, from one per hour
 if (typeof module === 'object' && module.exports) module.exports = { LAWS };
