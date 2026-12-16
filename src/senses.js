@@ -506,11 +506,15 @@ function seeOthers(a, x) {
 
 // --water-places (entry 261): the list of remembered water places, and which one the person is drawn to
 function waterPlaces(a) {
-  const L = a.wp || (a.wp = []), keep = (SOC.waterMemDays > 0 ? SOC.waterMemDays : a.S.mem) * DAY;
-  if (a.mw && a._mwSeen === tick) addWaterPlace(a, a.mw.x, a.mw.y);
+  const L = a.wp || (a.wp = []), keep = (SOC.waterMemDays > 0 ? SOC.waterMemDays : a.S.mem) * DAY, ST = SOC.waterStrength;
+  if (a.mw && a._mwSeen === tick) addWaterPlace(a, a.mw.x, a.mw.y, 0);
+  // --water-strength TAU (entry 269, off = 0): each place's strength fades by e every TAU days; below 0.03 it is forgotten. This replaces
+  // the fixed keeping time (--water-mem-days). Drinking there when thirsty strengthens it (addWaterPlace). Numbers in docs/ASSUMPTIONS.md.
+  const fade = ST > 0 && (tick + a.id) % DAY === 0 ? Math.exp(-1 / ST) : 1;
   for (let k = L.length - 1; k >= 0; k--) {
     const p = L[k];
-    if (tick - p.t > keep) { L.splice(k, 1); continue; }
+    if (ST > 0) { p.s = (p.s ?? 0.1) * fade; if (p.s < 0.03) { L.splice(k, 1); continue; } }
+    else if (tick - p.t > keep) { L.splice(k, 1); continue; }
     if (Math.abs(dxw(p.x - a.x)) <= 1 && Math.abs(p.y - a.y) <= 1) {
       let wet = false;
       for (let yy = -1; yy <= 1 && !wet; yy++) for (let xx = -1; xx <= 1; xx++) { const Y = p.y + yy; if (inb(p.x + xx, Y) && drinkable(idx(p.x + xx, Y))) { wet = true; break; } }
@@ -543,12 +547,17 @@ function waterPlaces(a) {
   if (best) { a.mw = { x: best.x, y: best.y }; a.mwT = best.t; }
   else if (a.mw && a.mwT !== tick) a.mw = null;
 }
-function addWaterPlace(a, x, y) {
-  const L = a.wp || (a.wp = []),
+// add (--water-strength only): the strength a drink adds, the thirst felt before drinking (0-1): what mattered is kept (McGaugh 2004).
+// Seeing a place wet only lifts it to a floor of 0.1.
+function addWaterPlace(a, x, y, add) {
+  const L = a.wp || (a.wp = []), ST = SOC.waterStrength > 0,
     near = L.find((p) => Math.abs(dxw(p.x - x)) <= 2 && Math.abs(p.y - y) <= 2);
-  if (near) { if (near.dry) { near.dry = 0; near.f = tick; } near.t = tick; } // seen wet again after drying: its wet span starts anew
-  else {
-    L.push({ x, y, t: tick, f: tick });
-    if (L.length > SOC.waterPlaces) L.splice(L.reduce((o, p, k) => (p.t < L[o].t ? k : o), 0), 1);
+  if (near) {
+    if (near.dry) { near.dry = 0; near.f = tick; } // seen wet again after drying: its wet span starts anew
+    near.t = tick;
+    if (ST) near.s = Math.max(0.1, Math.min(1, (near.s ?? 0.1) + (add || 0)));
+  } else {
+    L.push(ST ? { x, y, t: tick, f: tick, s: Math.max(0.1, Math.min(1, add || 0)) } : { x, y, t: tick, f: tick });
+    if (L.length > SOC.waterPlaces) L.splice(L.reduce((o, p, k) => (ST ? p.s < L[o].s : p.t < L[o].t) ? k : o, 0), 1); // full: the weakest (strength) or the oldest goes
   }
 }

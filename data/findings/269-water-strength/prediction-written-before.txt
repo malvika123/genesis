@@ -1,0 +1,17 @@
+Entry 269 prediction, written 16 Dec 2026 ~15:30 before any run (a side chat found the water-memory numbers unregistered; the owner agreed
+to "memory that grows stronger with use and thirst and fades otherwise", behind a switch). Numbers registered first in docs/ASSUMPTIONS.md.
+New switch --water-strength TAU (off = 0): each remembered water place has a strength 0-1; drinking there adds the thirst felt before
+drinking; seeing it wet lifts it to at least 0.1; strength fades by e every TAU days and the place is forgotten below 0.03 (replaces the fixed
+3-year keep); a full memory drops its weakest place (now the least recently seen). Choice of place is unchanged (nearest). Basis: McGaugh 2004
+(arousal strengthens memory); Janmaat et al. 2013 (recall windows 2 months to about 3 years). Add, floor and forget level are assumptions.
+Base for every arm: RC = WMEM (ALL + 12 places, 3-year keep, river heard at 500 m) + recall 2.5. RC results already run: seeds 1-4 (entry 267)
+173 of 255 alive, thirst 26; seeds 5-8 (entry 268) 182 of 257, thirst 25; together 355 of 512, thirst 51. Not rerun here.
+Arms, seeds 1-8, 365 days:
+ M4   = RC with the current memory at its weak end: 4 places, kept 1 year.
+ S60  = RC + water-strength 60 days (a place seen once is gone in about 2.5 months; a thirsty drink lasts about 7 months).
+ S300 = RC + water-strength 300 days (seen once: about a year; a thirsty drink: about 3 years).
+Guesses (over 8 worlds, against RC 355 alive, thirst 51):
+ - M4 more thirst deaths than RC - 65%; M4 at least 15 fewer alive - 45%.
+ - S300 fewer thirst deaths than RC - 50%; S300 alive within +-20 of RC - 55%.
+ - S60 more thirst deaths than S300 - 65%; S60 more thirst deaths than RC - 55%.
+Real target: thirst deaths near zero; a band loses 2-8% a year.
