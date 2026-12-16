@@ -1,0 +1,9 @@
+Entry 280 prediction, written 17 Dec 2026 ~00:35, after 273's F3 arm (seeds 1-4: 196 of 260 alive against RC 173 of 255; thirst 20 vs 26,
+predators 24 vs 32, hunger 20 vs 24) and before any of these runs. Owner: "they should if ancestor apes did it".
+Basis: primates are born social (group living across monkeys and apes; distress at separation: Harlow); baboon troops move together
+(Strandburg-Peshkin et al. 2015). The strength K of --follow is an assumption, tested here at both ends.
+Arms: F3 on new seeds 5-8 (compare RC seeds 5-8, entry 268: 182 of 257 alive, thirst 25); F1 and F6 on seeds 1-4 (compare RC 173 and F3 196).
+Guesses:
+ - F3 on seeds 5-8 more alive than RC's 182 - 70%; at least 10 more - 50%.
+ - F1 between RC and F3 for alive - 50%.
+ - F6 more hunger deaths than F3 (crowding) - 50%; more alive than F3 - 35%.
