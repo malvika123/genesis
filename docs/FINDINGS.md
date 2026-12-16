@@ -3378,6 +3378,25 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Trust.** High for the split (large counts, four worlds); the root share depends on one assumption.
 
+### 268. Knowing which water lasts: recall repeats on new worlds (thirst 39 to 25, 182 alive); with lasting water added, 382 of 509 are alive over 8 worlds (75%, the best so far; WMEM 337 of 512, ALL 292 of 502) and fewer die walking to dried places (26 against 41); on seeds 1-4 thirst deaths did not fall (27 against 26) — Dec 2026
+
+**Version** survival-fixes branch, new switch `--water-lasting` (off by default): a place found dry is kept and marked dry; a place is expected wet only if seen wet for at least as long as since last seen (assumption; evidence for turning to lasting water in the dry season: Altmann & Altmann 1970, Marlowe 2010, Foley et al. 2008, Pruetz 2007). **Data** `data/findings/268-water-lasting` (prediction written before).
+**Test** WMEM world + recall 2.5; RCL adds lasting water, seeds 1-8; RC repeats recall on seeds 5-8. 365 days.
+**Result**
+
+| Arm | Seeds | Alive | Thirst | Heading to a dried place (rough count) | Predator |
+|---|---|---|---|---|---|
+| ALL (258, 262) | 1-4 / 5-8 | 138 / 154 | 80 / 37 | - | 21 / 39 |
+| WMEM (261, 262) | 1-4 / 5-8 | 170 / 167 | 45 / 39 | 24 / - | 14 / 23 |
+| RC (267, 268) | 1-4 / 5-8 | 173 / 182 | 26 / 25 | 23 / 18 | 32 / 21 |
+| RCL | 1-4 / 5-8 | 185 of 253 / 197 of 256 | 27 / 17 | 14 / 12 | 14 / 20 |
+
+RCL over 8 worlds: hunger 44, thirst 44, predator 34, other 5.
+Predictions (written before): RC on 5-8 below WMEM's 39 (70%) right (25); RCL below RC on 1-4 (60%) wrong (27 against 26); RCL below RC on 5-8 (60%) right (17 against 25); fewer heading to dried places (70%) right (26 against 41); RCL more predator deaths (50%) wrong (34 against 53); RCL at least 20 more alive than WMEM over 8 worlds (45%) right (+45). 4 of 6.
+**Interpretation** Recall is now repeated on new worlds. Lasting water cuts the walks to dried places by about a third and lifts survival on both seed sets, but on seeds 1-4 the people saved from dried pans died of thirst some other way. Still a 25% loss a year against a real 2-8%; thirst, hunger and predators now kill about equally.
+**Strength** Good for recall (repeated); moderate for lasting water (better on both seed sets for alive, mixed for thirst).
+**Lesson** The remaining thirst deaths need their own record (where, how far from the river, which month) before the next fix.
+
 ### 267. Walking back to remembered water: recall cuts thirst deaths from 45 to 26 (173 alive); recall with trust gives the most alive yet, 182 of 258, but more thirst deaths than recall alone (34); trust alone barely helps (42); most remaining thirst deaths are still on the way to a place that had dried — Dec 2026
 
 **Version** survival-fixes branch, switches `--water-trust 30`, `--water-recall 2.5` (off by default). **Data** `data/findings/267-water-trust-recall` (prediction written before); tally `node tools/tally-runs.js data/findings/267-water-trust-recall`.
