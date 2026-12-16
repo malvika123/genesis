@@ -179,7 +179,8 @@ function sim() {
       // a gut upset (faecal-oral); rain washes it off, grooming picks it off, and whatever soaks it up wipes it off. Rates are assumptions.
       if (SOC.soiling && a.sp === 0 && a.dirt > 0) {
         a.painA = Math.min(1, a.painA + 0.003 * a.dirt);
-        if (RAIN[idx(a.x, a.y)] > 0.002) a.dirt *= 0.97;
+        if (liquid(idx(a.x, a.y)) || (PUD && PUD[idx(a.x, a.y)] === 1 && a.act === A_DRINK)) a.dirt *= 0.85; // in a river, lake or pan, water washes it off (wading, swimming; or scooping water at a pan)
+        else if (RAIN[idx(a.x, a.y)] > 0.002) a.dirt *= 0.97;
         else if (a.act === A_STAY && !a.asleep) a.dirt *= 0.995; // picking at itself
         if (a.act === A_EAT && !(a.diar > 0) && rnd() < 0.0005 * a.dirt) { a.diar = 3 * DAY; if (globalThis.__SO) globalThis.__SO.sick = (globalThis.__SO.sick || 0) + 1; }
         if (a.dirt < 0.01) a.dirt = 0;
