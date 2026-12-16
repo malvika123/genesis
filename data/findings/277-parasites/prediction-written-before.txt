@@ -1,0 +1,9 @@
+Entry 277 prediction, written 16 Dec 2026 ~23:45 before any run (owner: "do they itch?").
+New switch --parasites (off; numbers in docs/ASSUMPTIONS.md): lice breed on the body and pass by contact; ticks are picked up in tall grass and
+drop off in about a week; itch is a mild discomfort; ticks drain up to 1% of a day's energy; staying put beside another grooms it (8% of its load
+a step), alone one scratches oneself (2-3%). Evidence: Zamma 2011, 2013; Tanaka & Takefushi 1993; Akinyi et al. 2013 (grooming lowers tick load).
+Arm: PAR = RC (WMEM + recall 2.5) + parasites, seeds 1-4, 365 days. Compare RC (entry 267): 173 of 255 alive.
+Guesses:
+ - Grooming another happens at least as often as self-scratching - 40%.
+ - Mean itch at day-ends between 0.1 and 0.6 - 60%.
+ - Alive within +-15 of RC's 173 - 70%.

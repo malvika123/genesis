@@ -174,6 +174,7 @@ function sim() {
       }
       if (SOC.feces > 0 && a.sp === 0) bowel(a);
       if (SOC.urine && a.sp === 0) bladder(a);
+      if (SOC.parasites && a.sp === 0) parasites(a);
       // --midday-log (entry 276, diagnostics only): where awake people spend 11:00-15:00, by month: in shade (tree cover 0.3+ or a cave), still or moving
       if (SOC.middayLog && a.sp === 0 && globalThis.__MD) {
         const hr = ((tick % DAY) / DAY) * 24;
@@ -1393,6 +1394,7 @@ function sim() {
       // (no measured hole volumes or densities for East Africa were found: rot holes hold from a few millilitres to litres; L is an assumption)
       if (only && SOC.treeHoleL > 0) {
         let need = (5 * 0.0009 * (bodyKg(a) || 40)) / SOC.treeHoleL; // litres drunk, as a share of the square's holes
+        if (globalThis.__WS) globalThis.__WS.thUsed = (globalThis.__WS.thUsed || 0) + 1;
         for (let yy = -1; yy <= 1 && need > 0; yy++)
           for (let xx = -1; xx <= 1 && need > 0; xx++) {
             const j = idx(a.x + xx, clamp(a.y + yy, 0, H - 1));
@@ -2570,7 +2572,7 @@ function fixedHabit(a) {
 function d1(x, y, cx, cy) { return Math.abs(x - cx) <= 1 && Math.abs(y - cy) <= 1; }
 const leafy = (a, i) => a.sp === 0 && SOC.leaves && a.S.leaf > 0 && tree[i] > (SOC.coverCut > 0 ? SOC.coverCut : 0.3) && !water[i] && (!SOC.youngLeaves || YL[i] > 0.05);
 // treeMin: the cover a square needs to have a tree to sleep up (0.4 was set for the globe's 3 km squares, where it means a forest); nestPull: how strongly dusk pulls an ape up it (both: docs/design/tree-nests.md)
-const SOC = { sandStreams: 0, sandDays: 120, waterRoots: 0, middayLog: false, urine: false, infantPull: 0, lightningReal: false, lightIgn: 0.01, earsAll: false, treeHoleL: 0, leafSeason: false, fecesNet: false, cgDensity: 2, ears: false, waterStrength: 0, waterLasting: false, waterTrust: 0, waterRecall: 0, feces: 0, noises: false, strikeSound: false, homGut: 0, homGutShare: 0.05, foodWaterKind: false, springs: 0, treeHoles: 0, waterPlaces: 0, waterMemDays: 0, waterHear: 0, croc: 0, crocShare: 0, crocSeed: 0, sedgeRate: 0, oneVoice: false, mateReady: 0, bodyReserve: 0, founderNursing: false, coverCut: 0, digNet: false, drinkLitres: false, diurnal: 0, passFix: false, mateHunger: false, mateCredit: false, giveHandful: false, starveSlow: 0, adaptiveReward: false, smallPreySense: false, bodyHeat: false, sunHeat: 0, waterCool: 6, actPhys: false, palRest: 0, meatSame: false, foodWater: 0, workHeat: 0, confront: false, aversionDays: 0, passCd: 4, homTry: 1, valleyPrey: false, kidPull: 1, noBigAtk: false, treeMin: 0.4, nestPull: 1, valleySpeed: 1, openValley: false, dexterity: false, dexMean: 0.75, homAvoid: false, atkHom: 0.6, atkHomEasy: 0.9, realDens: false, densMul: 1, densZone: 1, densTau: 5, extraN: 2, extraHerdN: 2, youngLeaves: false, ylRate: 0.03, ylRed: 0.6, colourEye: false, tasteK: 0, termites: false, moundDens: 1, termRate: 0.05, termVal: 120, bodyModel: false, bodySpread: 0.08, growFloor: 0.2, catchUp: 0.3, growEnd: 16, protW: 1, effRef: 400, musShareF: 0.37, musShareM: 0.45, musGain: 0.0007, musLoss: 0.003, ledger: false, fullBrakeOn: true, fullBrake: 12, atkP: 0.6, atkEasy: 0.9, fruitCal: true, fruitHang: 1 / 12, mutP: 0.2, mutStep: 0.3, wireMutP: 0.03, wireMutSd: 0.4, digAct: true, preyFlight: true, campFix: true, cutAct: true, cutKg: 0.75, fleshOnly: true, fleshShare: 0.5, rotBySize: true, marrowKg: true, marrowFrac: 0.0025, marrowKcal: 7860, stickHumid: true, brandByDry: true, fireNatural: true, rotByKg: true, homMeatKg: true, biteBareKg: 0.25, biteFlakeKg: 0.75, meatKcal: 1140, herdYoung: true, youngShare: 0.25, forestPrey: 1000, meatMemory: true, keepKill: true, homStrikeKg: true, huntPull: true, atkFixed: 0.25, gut: true, gutShare: 0.25, digestH: 24, mealSleep: 2, preyMap: false, preyLevel: 5000, buffShare: 0.5, preyRegrow: 0.3, preyZone: 1, preyRule: 'soft', bigK: 2, preyMaxX: 1, smallPrey: true, maxPreyKg: 15, marrow: true, marrowShare: 0.15, marrowVal: 110, digStick: 0.55, digFlake: 0.4, digStone: 0.3, digBare: 0.15, sedges: true, sedgeCap: 0.5, africanNuts: true, rootVal: 80, voiceGenes: true, fireMaking: true, founderElders: 0.12, brainCost: true, brainF: 0.1, carry: true, carryAge: 2, walkE: true, walkJ: 4, pal: 1.7, growBodies: true, massF: 30, massM: 42, swimLearn: true, swimDeep: 0.02, swimShallow: 0.004, swimWatch: false, homFish: false, huntP: 0.25, flakeP: 0.05, cutFlake: 0.35, cutBare: 0.12, hairy: true, hardNuts: true, nutP0: 0.02, nutCeil: 0.83, nutG: 1 - Math.pow(0.2, 1 / 500), copyNuts: true, fireWatch: false, copying: true, copyByResult: true, copySeq: true, copyClose: true, copyWorked: true, backReplay: true, calmValue: true, grassPull: false, disease: true, diseaseRate: 1 / 7, cycleChance: true, conceive: 0.2, nearPrey: true, preyRadius: 8, rescue: true, rescueRate: 1, rescueBelow: 4, newMating: true, maleWaitH: 1, vicarGene: true, peopleCap: false, apeCare: true, refeed: true, refeedAt: 20, momPull: true, needEye: false, babyNoAttack: true, watchWho: false, watchWhat: false, noPathCopy: false, noVoiceCopy: false, honestHurt: false, watchSuccess: false, watchSteps: 2, peerHi: 0.5, peerLo: 0.19, peerTool: 3, peerMom: 3, copyThin: 0, cycle: true, mood: true, oneMove: true, temper: true, pcare: true, hungerFirst: true, hungerK: 6, practice: false, flight: true, kleiber: true, grassEye: false, loss: true, resume: 74 / 365, lust: 2, leaves: true, vic: true, pick: true, sound: true, calls: true, modern: false, home: true, earth: false, care: true, shelter: true, shield: false, trees: true },
+const SOC = { parasites: false, sandStreams: 0, sandDays: 120, waterRoots: 0, middayLog: false, urine: false, infantPull: 0, lightningReal: false, lightIgn: 0.01, earsAll: false, treeHoleL: 0, leafSeason: false, fecesNet: false, cgDensity: 2, ears: false, waterStrength: 0, waterLasting: false, waterTrust: 0, waterRecall: 0, feces: 0, noises: false, strikeSound: false, homGut: 0, homGutShare: 0.05, foodWaterKind: false, springs: 0, treeHoles: 0, waterPlaces: 0, waterMemDays: 0, waterHear: 0, croc: 0, crocShare: 0, crocSeed: 0, sedgeRate: 0, oneVoice: false, mateReady: 0, bodyReserve: 0, founderNursing: false, coverCut: 0, digNet: false, drinkLitres: false, diurnal: 0, passFix: false, mateHunger: false, mateCredit: false, giveHandful: false, starveSlow: 0, adaptiveReward: false, smallPreySense: false, bodyHeat: false, sunHeat: 0, waterCool: 6, actPhys: false, palRest: 0, meatSame: false, foodWater: 0, workHeat: 0, confront: false, aversionDays: 0, passCd: 4, homTry: 1, valleyPrey: false, kidPull: 1, noBigAtk: false, treeMin: 0.4, nestPull: 1, valleySpeed: 1, openValley: false, dexterity: false, dexMean: 0.75, homAvoid: false, atkHom: 0.6, atkHomEasy: 0.9, realDens: false, densMul: 1, densZone: 1, densTau: 5, extraN: 2, extraHerdN: 2, youngLeaves: false, ylRate: 0.03, ylRed: 0.6, colourEye: false, tasteK: 0, termites: false, moundDens: 1, termRate: 0.05, termVal: 120, bodyModel: false, bodySpread: 0.08, growFloor: 0.2, catchUp: 0.3, growEnd: 16, protW: 1, effRef: 400, musShareF: 0.37, musShareM: 0.45, musGain: 0.0007, musLoss: 0.003, ledger: false, fullBrakeOn: true, fullBrake: 12, atkP: 0.6, atkEasy: 0.9, fruitCal: true, fruitHang: 1 / 12, mutP: 0.2, mutStep: 0.3, wireMutP: 0.03, wireMutSd: 0.4, digAct: true, preyFlight: true, campFix: true, cutAct: true, cutKg: 0.75, fleshOnly: true, fleshShare: 0.5, rotBySize: true, marrowKg: true, marrowFrac: 0.0025, marrowKcal: 7860, stickHumid: true, brandByDry: true, fireNatural: true, rotByKg: true, homMeatKg: true, biteBareKg: 0.25, biteFlakeKg: 0.75, meatKcal: 1140, herdYoung: true, youngShare: 0.25, forestPrey: 1000, meatMemory: true, keepKill: true, homStrikeKg: true, huntPull: true, atkFixed: 0.25, gut: true, gutShare: 0.25, digestH: 24, mealSleep: 2, preyMap: false, preyLevel: 5000, buffShare: 0.5, preyRegrow: 0.3, preyZone: 1, preyRule: 'soft', bigK: 2, preyMaxX: 1, smallPrey: true, maxPreyKg: 15, marrow: true, marrowShare: 0.15, marrowVal: 110, digStick: 0.55, digFlake: 0.4, digStone: 0.3, digBare: 0.15, sedges: true, sedgeCap: 0.5, africanNuts: true, rootVal: 80, voiceGenes: true, fireMaking: true, founderElders: 0.12, brainCost: true, brainF: 0.1, carry: true, carryAge: 2, walkE: true, walkJ: 4, pal: 1.7, growBodies: true, massF: 30, massM: 42, swimLearn: true, swimDeep: 0.02, swimShallow: 0.004, swimWatch: false, homFish: false, huntP: 0.25, flakeP: 0.05, cutFlake: 0.35, cutBare: 0.12, hairy: true, hardNuts: true, nutP0: 0.02, nutCeil: 0.83, nutG: 1 - Math.pow(0.2, 1 / 500), copyNuts: true, fireWatch: false, copying: true, copyByResult: true, copySeq: true, copyClose: true, copyWorked: true, backReplay: true, calmValue: true, grassPull: false, disease: true, diseaseRate: 1 / 7, cycleChance: true, conceive: 0.2, nearPrey: true, preyRadius: 8, rescue: true, rescueRate: 1, rescueBelow: 4, newMating: true, maleWaitH: 1, vicarGene: true, peopleCap: false, apeCare: true, refeed: true, refeedAt: 20, momPull: true, needEye: false, babyNoAttack: true, watchWho: false, watchWhat: false, noPathCopy: false, noVoiceCopy: false, honestHurt: false, watchSuccess: false, watchSteps: 2, peerHi: 0.5, peerLo: 0.19, peerTool: 3, peerMom: 3, copyThin: 0, cycle: true, mood: true, oneMove: true, temper: true, pcare: true, hungerFirst: true, hungerK: 6, practice: false, flight: true, kleiber: true, grassEye: false, loss: true, resume: 74 / 365, lust: 2, leaves: true, vic: true, pick: true, sound: true, calls: true, modern: false, home: true, earth: false, care: true, shelter: true, shield: false, trees: true },
   OUCH = [],
   PREPARED = { bitten: 1, killed: 1, prey: 0.9, fire: 1, fall: 1, drowned: 1, berries: 1, meat: 1, lightning: 0.6, wounds: 0.5 },
   OUCHW = {
@@ -3052,6 +3054,38 @@ function bladder(a) {
     return;
   }
   if (u > 1) a.painA = Math.min(1, a.painA + 0.005 * (u - 1)); // held past full: discomfort
+}
+// --parasites (entry 277, off): lice and ticks, itch, and grooming. Lice breed fast on the body, so monkeys must groom daily (Zamma 2013;
+// 98.9% of what Japanese macaques pick off and eat while grooming are lice eggs: Tanaka & Takefushi 1993); they pass by contact. Ticks
+// climb on from tall grass and drop off after feeding, about a week (an assumption from tick life cycles). Baboons groomed more carry fewer
+// ticks and have more red blood cells (Akinyi et al. 2013, Amboseli). Itch is felt as a mild discomfort. Grooming: an awake person staying
+// put beside another picks parasites off the one beside it with the heaviest load (two hands, which clean far better: Zamma 2011);
+// alone, it scratches and picks at itself, much less well. Being groomed eases loneliness for both (social comfort). Rates are assumptions.
+function parasites(a) {
+  if (a.lice === undefined) { a.lice = 0.1 + 0.2 * rnd(); a.tick = 0; }
+  const i = idx(a.x, a.y), d = 1 / DAY;
+  a.lice = clamp(a.lice + 0.15 * d * a.lice * (1 - a.lice), 0, 1); // breeds: doubles in about 5 days when few
+  if (food[i] > 0.3 && !(a.act >= 8)) a.tick = clamp(a.tick + 0.3 * d * food[i], 0, 1); // picked up walking through tall grass
+  a.tick = Math.max(0, a.tick - a.tick * d / 7); // fed ticks drop off
+  const l = G[i];
+  if (l) for (const o of l) if (o !== a && o.sp === 0 && !o.dead && o.lice > a.lice) a.lice = Math.min(1, a.lice + 0.02 * d * o.lice); // lice pass by contact
+  a.itch = clamp(a.lice + a.tick, 0, 1);
+  a.painA = Math.min(1, a.painA + 0.002 * a.itch); // the itch: a mild, steady discomfort
+  a.e -= 1 * a.tick * d; // ticks feed on blood (about 1% of a day's energy at a heavy load: an assumption)
+  if (a.act === A_STAY && !a.asleep) {
+    let t = null;
+    if (l) for (const o of l) if (o !== a && o.sp === 0 && !o.dead && (!t || o.itch > t.itch)) t = o;
+    if (t) {
+      t.lice *= 1 - 0.08; t.tick *= 1 - 0.08; // picked off by another's two hands
+      t.lo = Math.max(0, (t.lo || 0) - 0.01); a.lo = Math.max(0, (a.lo || 0) - 0.005);
+      a.grT = tick; t.grdT = tick;
+      if (globalThis.__PA) globalThis.__PA.groom = (globalThis.__PA.groom || 0) + 1;
+    } else {
+      a.lice *= 1 - 0.02; a.tick *= 1 - 0.03; // scratching and picking at itself
+      if (globalThis.__PA) globalThis.__PA.self = (globalThis.__PA.self || 0) + 1;
+    }
+  }
+  if (globalThis.__PA && tick % DAY === 0) { const Q = globalThis.__PA; Q.n = (Q.n || 0) + 1; Q.itch = (Q.itch || 0) + a.itch; }
 }
 function updateDung() {
   if (SOC.urine && URINE) { const k = Math.pow(0.5, 1 / (DAY / 2)); for (let i = 0; i < URINE.length; i++) if (URINE[i] > 0) URINE[i] = URINE[i] < 1 ? 0 : URINE[i] * k; }

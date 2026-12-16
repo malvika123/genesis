@@ -257,6 +257,7 @@
     { key: 'sandDays', kind: 'num', def: undefined, min: 1, max: 3650, flag: 'sand-days', label: 'Days a full sandy stream bed takes to empty (default 120)', cfg: true },
     { key: 'waterRoots', kind: 'num', def: undefined, min: 0, max: 1, flag: 'water-roots', label: 'Share of squares whose roots are water roots, about 90% water (off = 0)', cfg: true },
     { key: 'middayLog', kind: 'on', def: false, flag: 'midday-log', label: 'Diagnostics: where awake people spend midday, by month (changes nothing)', cfg: true },
+    { key: 'parasites', kind: 'on', def: false, flag: 'parasites', label: 'Lice and ticks: they breed or are picked up in grass, itch, ticks drain a little energy; staying beside someone grooms them, alone it scratches itself (off)', cfg: true },
     { key: 'urine', kind: 'on', def: false, flag: 'urine', label: 'A bladder: urine fills it (water is still lost as before), an urge to stop, passed when still; a wet patch smells for a day (off)', cfg: true },
     { key: 'infantPull', kind: 'num', def: undefined, min: 0, max: 10, flag: 'infant-pull', label: 'Young females who have not borne young are drawn to other mothers\' infants, rising to a peak at maturity (off = 0)', cfg: true },
     { key: 'earsAll', kind: 'on', def: false, flag: 'ears-all', label: 'With --ears: hunters and grazers also hear stone, kill and thunder sounds by their own ears; they turn toward them and startle (off: only hominins)', cfg: true },
