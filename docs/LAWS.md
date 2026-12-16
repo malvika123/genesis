@@ -1,0 +1,170 @@
+# The laws (generated from src/laws.js; do not edit by hand)
+
+Constants of physics, the properties of substances and the rates of the processes that act on them. Values marked "assumption" have no measured source yet; the range is what the evidence allows.
+
+## Physics
+
+| Constant | Value | Range | Source |
+|---|---|---|---|
+| g | 9.81 | - | standard gravity, m/s2 |
+| waterDensity | 1000 | - | kg/m3 at about 4-25 C |
+| latentHeatWater | 2450000 | - | J/kg, evaporation of water at about 20-30 C |
+| soundSpeed | 343 | - | m/s in air at 20 C (331 + 0.6 x C) |
+| bodyWaterShare | 0.6 | 0.55 - 0.65 | share of body weight that is water, adult mammals (about 55-65%) |
+
+## water (liquid; family Liquid)
+
+| Property | Value | Range | Source |
+|---|---|---|---|
+| density | 1000 | - | kg/m3 |
+| water | 1 | - | pure |
+| stick | 0.05 | 0 - 0.2 | assumption: liquids leave a thin film on skin and hair |
+| loosen | 1 | - | a liquid mixes with water |
+| absorb | 0 | - | base default |
+| irritant | 0 | - | base default |
+| pathogen | 0 | - | base default |
+| hard | 0 | - | base default |
+
+## urine (liquid; family Liquid)
+
+| Property | Value | Range | Source |
+|---|---|---|---|
+| density | 1020 | 1005 - 1030 | kg/m3, specific gravity 1.005-1.030 (clinical urinalysis) |
+| water | 0.95 | 0.91 - 0.97 | about 95% water (urinalysis references) |
+| stick | 0.05 | 0 - 0.2 | assumption: liquids leave a thin film on skin and hair |
+| loosen | 1 | - | a liquid mixes with water |
+| absorb | 0 | - | base default |
+| irritant | 0.2 | 0 - 0.5 | assumption: urea breaks down to ammonia on skin (diaper dermatitis literature) |
+| pathogen | 0.05 | 0 - 0.2 | assumption: fresh urine nearly sterile |
+| hard | 0 | - | base default |
+
+## sweat (liquid; family Liquid)
+
+| Property | Value | Range | Source |
+|---|---|---|---|
+| density | 1000 | - | kg/m3 |
+| water | 0.99 | - | about 99% water (sweat composition reviews) |
+| stick | 0.05 | 0 - 0.2 | assumption: liquids leave a thin film on skin and hair |
+| loosen | 1 | - | a liquid mixes with water |
+| absorb | 0 | - | base default |
+| irritant | 0.05 | 0 - 0.2 | assumption: salt as it dries |
+| pathogen | 0 | - | base default |
+| hard | 0 | - | base default |
+
+## blood (liquid; family Liquid)
+
+| Property | Value | Range | Source |
+|---|---|---|---|
+| density | 1060 | 1043 - 1060 | kg/m3 (whole blood 1043-1060) |
+| water | 0.8 | 0.78 - 0.83 | about 80% water (whole blood) |
+| stick | 0.6 | 0.4 - 0.8 | assumption: clots and dries onto hair |
+| loosen | 0.6 | 0.3 - 0.9 | assumption: fresh blood rinses, dried less |
+| absorb | 0 | - | base default |
+| irritant | 0.05 | 0 - 0.2 | assumption |
+| pathogen | 0.2 | 0 - 0.5 | assumption: carcass blood carries microbes |
+| hard | 0 | - | base default |
+
+## dung (paste; family Paste)
+
+| Property | Value | Range | Source |
+|---|---|---|---|
+| density | 1060 | 1000 - 1100 | assumption: about the density of soft tissue; stool both floats and sinks |
+| water | 0.7 | 0.65 - 0.74 | wild chimpanzee scats 26-35% dry matter (Phillips et al. 2017) |
+| stick | 0.7 | 0.5 - 0.9 | assumption: a fibrous paste that clings to hair |
+| loosen | 0.5 | 0.3 - 0.8 | assumption: fibre and mucus soften in water slowly |
+| absorb | 0 | - | base default |
+| irritant | 0.5 | 0.3 - 0.8 | assumption: smell and skin irritation |
+| pathogen | 1 | - | faecal-oral route: the reference substance |
+| hard | 0 | - | base default |
+
+## mud (paste; family Paste)
+
+| Property | Value | Range | Source |
+|---|---|---|---|
+| density | 1700 | 1500 - 1900 | kg/m3, wet clay-silt mud (1500-1900) |
+| water | 0.35 | 0.25 - 0.5 | assumption: wet mud |
+| stick | 0.5 | 0.3 - 0.9 | assumption: a paste clings to hair |
+| loosen | 0.9 | 0.7 - 1 | clay and silt disperse in water |
+| absorb | 0 | - | base default |
+| irritant | 0.05 | 0 - 0.2 | assumption |
+| pathogen | 0.1 | 0 - 0.3 | assumption |
+| hard | 0 | - | base default |
+
+## fat (paste; family Paste)
+
+| Property | Value | Range | Source |
+|---|---|---|---|
+| density | 900 | 880 - 920 | kg/m3, animal fat floats |
+| water | 0.1 | 0.05 - 0.2 | adipose tissue about 10-20% water |
+| stick | 0.6 | 0.4 - 0.8 | assumption: greasy |
+| loosen | 0.2 | 0.1 - 0.3 | grease resists plain water |
+| absorb | 0 | - | base default |
+| irritant | 0 | - | base default |
+| pathogen | 0.1 | 0 - 0.3 | assumption |
+| hard | 0 | - | base default |
+
+## leaf (solid; family Solid)
+
+| Property | Value | Range | Source |
+|---|---|---|---|
+| density | 600 | 400 - 900 | assumption: fresh leaves with air spaces float |
+| water | 0.7 | 0.45 - 0.85 | fresh leaves about 60-85% water (see leaf-season, entry 272) |
+| stick | 0 | - | base default |
+| loosen | 0 | - | base default |
+| absorb | 0.6 | 0.3 - 1.5 | assumption: a crumpled handful soaks up about 30 mL per 50 g; chimpanzee leaf sponges |
+| irritant | 0 | - | base default |
+| pathogen | 0 | - | base default |
+| hard | 0.05 | - | soft |
+
+## grass (solid; family Solid)
+
+| Property | Value | Range | Source |
+|---|---|---|---|
+| density | 500 | 300 - 800 | assumption: dry grass floats |
+| water | 0.4 | 0.1 - 0.8 | assumption: from dry to green |
+| stick | 0 | - | base default |
+| loosen | 0 | - | base default |
+| absorb | 0.4 | 0.2 - 1 | assumption: about 20 mL per 50 g |
+| irritant | 0 | - | base default |
+| pathogen | 0 | - | base default |
+| hard | 0.1 | - | soft |
+
+## wood (solid; family Solid)
+
+| Property | Value | Range | Source |
+|---|---|---|---|
+| density | 700 | 500 - 1000 | kg/m3, savanna hardwoods about 500-1000 (green wood heavier) |
+| water | 0.4 | 0.1 - 0.6 | assumption: fallen branch |
+| stick | 0 | - | base default |
+| loosen | 0 | - | base default |
+| absorb | 0.05 | 0 - 0.2 | assumption |
+| irritant | 0 | - | base default |
+| pathogen | 0 | - | base default |
+| hard | 0.5 | 0.3 - 0.6 | assumption: wood about Mohs 2-3 scaled |
+
+## stone (solid; family Solid)
+
+| Property | Value | Range | Source |
+|---|---|---|---|
+| density | 2700 | 2600 - 3000 | kg/m3, basalt and quartz 2600-3000 |
+| water | 0 | - | base default |
+| stick | 0 | - | base default |
+| loosen | 0 | - | base default |
+| absorb | 0 | - | base default |
+| irritant | 0 | - | base default |
+| pathogen | 0 | - | base default |
+| hard | 0.65 | 0.6 - 0.7 | Mohs about 6-7 (quartz 7, basalt 6) / 10 |
+
+## Process rates
+
+| Rate | Value | Range | Source |
+|---|---|---|---|
+| washImmersedHalfMin | 15 | 5 - 60 | assumption: wading or swimming carries off half of the loosenable, unstuck part of what is on the coat in about 15 minutes |
+| washRainHalfMin | 100 | 30 - 600 | assumption: rain does about a seventh of what immersion does |
+| dryHalfMin | 30 | 10 - 120 | assumption: a wet coat loses half its water in about 30 minutes in warm dry air; slower in humid air |
+| groomHalfMin | 200 | 60 - 600 | assumption: a groomer picks out half of what clings in the hair in about 3 hours of grooming |
+| selfPickHalfMin | 2000 | 500 - 10000 | assumption: picking at oneself, far less well (two-handed social grooming cleans better: Zamma 2011) |
+| irritantPainPerHour | 0.012 | 0.004 - 0.04 | assumption: discomfort an hour at a heavy coating of a full irritant |
+| heavyGrams | 30 | 10 - 100 | assumption: grams of paste that make a heavy soiling of the coat |
+| eatInfectPerHour | 0.002 | 0.0004 - 0.008 | assumption: chance an hour of eating with a heavy pathogen load on the coat that a gut upset follows |
+| milkWater | 0.87 | 0.85 - 0.9 | share of water in primate milk (great ape milk about 87-89% water: Milligan 2008; human 87%) |

@@ -1,0 +1,51 @@
+// The laws: frozen, every value sourced or marked an assumption, inside its range; and one law treats like substances alike.
+const test = require('node:test'), assert = require('node:assert');
+const { LAWS } = require('../src/laws.js');
+const entries = () => {
+  const out = [];
+  for (const [k, e] of Object.entries(LAWS.phys)) out.push([k, e]);
+  for (const [s, P] of Object.entries(LAWS.subst)) for (const [k, e] of Object.entries(P)) if (e && typeof e === 'object') out.push([s + '.' + k, e]);
+  for (const [k, e] of Object.entries(LAWS.rate)) out.push(['rate.' + k, e]);
+  return out;
+};
+test('the laws cannot be changed during a run', () => {
+  assert.ok(Object.isFrozen(LAWS) && Object.isFrozen(LAWS.subst.water) && Object.isFrozen(LAWS.subst.water.density));
+  assert.throws(() => { 'use strict'; LAWS.subst.water.density.v = 2; });
+});
+test('every value has a source and sits inside its range', () => {
+  for (const [k, e] of entries()) {
+    assert.ok(typeof e.src === 'string' && e.src.length > 2, k + ' has no source');
+    assert.ok(e.lo <= e.v && e.v <= e.hi, k + ' outside its range');
+  }
+});
+test('substances that are mostly water behave like water', () => {
+  const S = LAWS.subst;
+  for (const s of ['urine', 'sweat']) {
+    assert.strictEqual(S[s].state, 'liquid');
+    assert.ok(S[s].water.v >= 0.9, s + ' is mostly water');
+    assert.strictEqual(S[s].loosen.v, S.water.loosen.v, s + ' rinses like water');
+    assert.ok(Math.abs(S[s].stick.v - S.water.stick.v) < 0.1, s + ' clings like water');
+  }
+});
+test('floating follows density against water', () => {
+  const W = LAWS.phys.waterDensity.v, S = LAWS.subst;
+  assert.ok(S.wood.density.v < W && S.fat.density.v < W && S.leaf.density.v < W, 'wood, fat and leaves float');
+  assert.ok(S.stone.density.v > W && S.mud.density.v > W, 'stone and mud sink');
+});
+test('water rinses mud faster than dung (the same washing law, different properties)', () => {
+  const S = LAWS.subst, wash = (P) => P.loosen.v * (1 - 0.5 * P.stick.v);
+  assert.ok(wash(S.mud) > wash(S.dung));
+});
+
+test('every substance inherits every property of the base Substance (a new base property reaches all)', () => {
+  const base = Object.keys(LAWS.families.Substance);
+  for (const [s, P] of Object.entries(LAWS.subst)) for (const k of base) assert.ok(k in P, s + ' lacks ' + k);
+});
+test('a brand-new substance needs only data: honey behaves as its family and its own properties say', () => {
+  const honey = LAWS.kind(LAWS.families.Liquid, { density: { v: 1420, src: 'kg/m3, honey 1380-1450', lo: 1380, hi: 1450 }, water: { v: 0.17, src: 'about 17% water', lo: 0.14, hi: 0.2 }, stick: { v: 0.8, src: 'assumption: sticky', lo: 0.6, hi: 0.9 }, loosen: { v: 0.7, src: 'assumption: dissolves in water', lo: 0.5, hi: 0.9 } });
+  assert.strictEqual(honey.state, 'liquid', 'inherits liquid');
+  assert.strictEqual(honey.absorb.v, 0, 'inherits the base default');
+  assert.ok(honey.density.v > LAWS.phys.waterDensity.v, 'sinks in water');
+  const wash = (P) => P.loosen.v * (1 - 0.5 * P.stick.v);
+  assert.ok(wash(honey) < wash(LAWS.subst.water) && wash(honey) > 0, 'rinses off, more slowly than water');
+});

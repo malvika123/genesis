@@ -1,4 +1,6 @@
 config
+laws
+ledger
 state
 voice
 climate
@@ -11,6 +13,7 @@ openvalley
 terrain
 forest
 items
+coat
 talk
 fire
 preymap
