@@ -122,6 +122,7 @@ function sim() {
     if (a.dead) continue;
     LOGWHO = a; // news from this creature's turn is about it
     wlCheck(a); // the water ledger (ledger.js): recording only
+    if (a.pendingUse) { const r = toolUse(a, a.pendingUse === 2); a.pendingUse = 0; if (r && a.sp === 0) a.ev[1] = r + ' on day ' + dn; } // --laws: tool wear (tools.js)
     const S = a.S,
       night = isNightAt(a.x);
     a.age++;
@@ -1610,11 +1611,13 @@ function sim() {
         Q.rubs = (Q.rubs || 0) + 1;
         if (dirt0 >= 0.1) K.soiled++; else K.clean++;
       }
-      a.hand = 0;
+      if (SOC.laws) a.pendingUse = 1; // --laws: the handful wears by its toughness (a few rubs) instead of being spent at once
+      else a.hand = 0;
     } else if (act === A_STRIKE && a.sp === 0 && a.hand && !a.asleep) {
       // What a blow does is up to the world, not the creature: a stone breaks a nut's shell; a stone
       // struck on another stone can knock a sharp flake off it; a stick or a flake just hits the ground.
       const i = idx(a.x, a.y);
+      if (SOC.laws) a.pendingUse = 1; // --laws (entry 280): the blow wears the tool (tools.js), applied at its next turn
       { a.e -= 0.05; ledgerWork(a, 0.05); }
       // for the page (entry-free, drawing only: no random numbers, nothing reads it but the drawing): what this blow hit (a.stk), when (a.stkT)
       // and when it did what it was for (a.stkOk): a nut cracked, a root loosened, a bone broken, a flake knocked off, meat cut, a stick caught
@@ -1665,7 +1668,7 @@ function sim() {
         if (sk > 0.15 && rnd() < sk) a.bonus[6] += 0.02 * (1 - sk); // smoke rising from the wood
         if (rnd() < (a.rub >= 4 ? 0.0004 : 0) + 0.6 * sk * sk && SOC.fireMaking && ignite(i, 0.08)) fireMade(a, 'rub');
         else if (a.rub >= 2) firePractice(a, 0.004); // only steady, sustained rubbing teaches anything
-      } else if (a.hand === 1 && nut[i] > 0.05 && !SOC.hardNuts) {
+      } else if ((SOC.laws ? toolHammer(a) : a.hand === 1) && nut[i] > 0.05 && !SOC.hardNuts) {
         // the old rule (--easy-nuts): every strike on a nut opens it
         a.stk = 'nut';
         a.stkOk = tick;
@@ -1679,7 +1682,7 @@ function sim() {
           firsts.nut = 1;
           log(a.name + ' cracked a nut open with a stone. Nobody showed them how.');
         }
-      } else if (a.hand === 1 && nut[i] > 0.05) {
+      } else if ((SOC.laws ? toolHammer(a) : a.hand === 1) && nut[i] > 0.05) {
         // Cracking a nut is hard (backlog A26; docs/design/nut-cracking-hard.md). Experienced Bossou chimpanzees open a
         // whole kernel in 83% of bouts (Berdugo et al. 2024); young ones start at about 3.5 years and take years to learn
         // (Inoue-Nakamura & Matsuzawa 1997; Biro et al. 2003); naive wild chimpanzees given nuts and stones never cracked
@@ -1710,7 +1713,7 @@ function sim() {
         // with the tool's chance (SOC.digStick, digFlake, digStone, as before), leaving them dug up and lying ready to eat
         { a.e -= 0.15; ledgerWork(a, 0.15); }
         a.stk = 'dig';
-        const pd = a.hand === 2 ? SOC.digStick : a.hand === 3 ? SOC.digFlake * dexOf(a) : SOC.digStone;
+        const pd = SOC.laws ? toolDig(a) * (a.hand === 3 ? dexOf(a) : 1) : a.hand === 2 ? SOC.digStick : a.hand === 3 ? SOC.digFlake * dexOf(a) : SOC.digStone; // --laws: by the tool's properties (tools.js)
         if (rnd() < pd) {
           a.stkOk = tick;
           const b = Math.min(ROOT[i], 0.3);
@@ -1730,14 +1733,15 @@ function sim() {
         a.stk = 'cut';
         if (m.kgU > 0 && free > 0.01) {
           a.stkOk = tick;
-          m.cut = (m.cut || 0) + Math.min(free, SOC.cutKg);
+          m.cut = (m.cut || 0) + Math.min(free, SOC.cutKg * (SOC.laws ? toolEdge(a) : 1)); // --laws: a duller edge cuts less
+          if (SOC.laws) a.pendingUse = 2; // an edge use: dulls the flake
           did(a, 'butcher');
           if (!firsts.butcher) {
             firsts.butcher = 1;
             log(a.name + ' cut meat from a body with a sharp stone.');
           }
         }
-      } else if (a.hand === 1 && SOC.marrow && marrowAt(a.x, a.y)) {
+      } else if ((SOC.laws ? toolHammer(a) : a.hand === 1) && SOC.marrow && marrowAt(a.x, a.y)) {
         // a bone cracked open with a stone: the marrow inside, rich in fat (the earliest known percussion marks on bones,
         // Bouri, 2.5 Ma: de Heinzelin et al. 1999). Birds and insects cannot reach it (realism audit, gap 5; --no-marrow)
         const mb = marrowAt(a.x, a.y),

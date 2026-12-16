@@ -245,6 +245,7 @@ const lying = (i) => stone[i] + stick[i] + flake[i] + pyrite[i];
 function pickUp(a) {
   const i = idx(a.x, a.y);
   if (a.hand) return 0;
+  a.wearU = 0; a.edgeU = 0; // a fresh piece (--laws: tool wear, tools.js)
   // a shiny stone catches the eye first
   if (pyrite[i]) (pyrite[i]--, (a.hand = 5));
   else if (stone[i]) (stone[i]--, (a.hand = 1));

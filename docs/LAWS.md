@@ -16,6 +16,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| edgeLife | 0 | - | base default: holds no edge |
 | toughness | 1000 | - | base default: effectively lasting |
 | density | 1000 | - | kg/m3 |
 | water | 1 | - | pure |
@@ -30,6 +31,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| edgeLife | 0 | - | base default: holds no edge |
 | toughness | 1000 | - | base default: effectively lasting |
 | density | 1020 | 1005 - 1030 | kg/m3, specific gravity 1.005-1.030 (clinical urinalysis) |
 | water | 0.95 | 0.91 - 0.97 | about 95% water (urinalysis references) |
@@ -44,6 +46,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| edgeLife | 0 | - | base default: holds no edge |
 | toughness | 1000 | - | base default: effectively lasting |
 | density | 1000 | - | kg/m3 |
 | water | 0.99 | - | about 99% water (sweat composition reviews) |
@@ -58,6 +61,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| edgeLife | 0 | - | base default: holds no edge |
 | toughness | 1000 | - | base default: effectively lasting |
 | density | 1060 | 1043 - 1060 | kg/m3 (whole blood 1043-1060) |
 | water | 0.8 | 0.78 - 0.83 | about 80% water (whole blood) |
@@ -72,6 +76,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| edgeLife | 0 | - | base default: holds no edge |
 | toughness | 1000 | - | base default: effectively lasting |
 | density | 1060 | 1000 - 1100 | assumption: about the density of soft tissue; stool both floats and sinks |
 | water | 0.7 | 0.65 - 0.74 | wild chimpanzee scats 26-35% dry matter (Phillips et al. 2017) |
@@ -86,6 +91,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| edgeLife | 0 | - | base default: holds no edge |
 | toughness | 1000 | - | base default: effectively lasting |
 | density | 1700 | 1500 - 1900 | kg/m3, wet clay-silt mud (1500-1900) |
 | water | 0.35 | 0.25 - 0.5 | assumption: wet mud |
@@ -100,6 +106,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| edgeLife | 0 | - | base default: holds no edge |
 | toughness | 1000 | - | base default: effectively lasting |
 | density | 900 | 880 - 920 | kg/m3, animal fat floats |
 | water | 0.1 | 0.05 - 0.2 | adipose tissue about 10-20% water |
@@ -114,6 +121,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| edgeLife | 0 | - | base default: holds no edge |
 | toughness | 3 | 1 - 10 | assumption: a crumpled handful of leaves tears apart after a few rubs |
 | density | 600 | 400 - 900 | assumption: fresh leaves with air spaces float |
 | water | 0.7 | 0.45 - 0.85 | fresh leaves about 60-85% water (see leaf-season, entry 272) |
@@ -128,6 +136,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| edgeLife | 0 | - | base default: holds no edge |
 | toughness | 5 | 2 - 15 | assumption: a grass wad frays after a few rubs |
 | density | 500 | 300 - 800 | assumption: dry grass floats |
 | water | 0.4 | 0.1 - 0.8 | assumption: from dry to green |
@@ -142,6 +151,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| edgeLife | 0 | - | base default: holds no edge |
 | toughness | 200 | 50 - 1000 | assumption: a digging stick frays and splinters over days of use |
 | density | 700 | 500 - 1000 | kg/m3, savanna hardwoods about 500-1000 (green wood heavier) |
 | water | 0.4 | 0.1 - 0.6 | assumption: fallen branch |
@@ -156,6 +166,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| edgeLife | 12 | 4 - 40 | assumption: a basalt or quartz flake edge dulls after about 3 hours of cutting (use-wear on Oldowan flakes is common; no measured duration found) |
 | toughness | 5000 | 1000 - 20000 | assumption: a hammerstone lasts very long but can crack |
 | density | 2700 | 2600 - 3000 | kg/m3, basalt and quartz 2600-3000 |
 | water | 0 | - | base default |
@@ -165,6 +176,21 @@ Constants of physics, the properties of substances and the rates of the processe
 | irritant | 0 | - | base default |
 | pathogen | 0 | - | base default |
 | hard | 0.65 | 0.6 - 0.7 | Mohs about 6-7 (quartz 7, basalt 6) / 10 |
+
+## pyrite (solid; family Solid)
+
+| Property | Value | Range | Source |
+|---|---|---|---|
+| edgeLife | 0 | - | base default: holds no edge |
+| toughness | 3000 | 1000 - 10000 | assumption: brittle but heavy |
+| density | 5000 | 4950 - 5100 | kg/m3, pyrite 4,950-5,100 |
+| water | 0 | - | base default |
+| stick | 0 | - | base default |
+| loosen | 0 | - | base default |
+| absorb | 0 | - | base default |
+| irritant | 0 | - | base default |
+| pathogen | 0 | - | base default |
+| hard | 0.63 | 0.6 - 0.65 | Mohs 6-6.5 / 10 |
 
 ## Process rates
 
@@ -178,4 +204,7 @@ Constants of physics, the properties of substances and the rates of the processe
 | irritantPainPerHour | 0.012 | 0.004 - 0.04 | assumption: discomfort an hour at a heavy coating of a full irritant |
 | heavyGrams | 30 | 10 - 100 | assumption: grams of paste that make a heavy soiling of the coat |
 | eatInfectPerHour | 0.002 | 0.0004 - 0.008 | assumption: chance an hour of eating with a heavy pathogen load on the coat that a gut upset follows |
+| digPry | 0.4 | 0.2 - 0.6 | from the registered stick chance (0.55 - 0.15 bare) |
+| digEdge | 0.25 | 0.1 - 0.4 | from the registered flake chance (0.40 - 0.15) |
+| digMass | 0.15 | 0.05 - 0.3 | from the registered stone chance (0.30 - 0.15) |
 | milkWater | 0.87 | 0.85 - 0.9 | share of water in primate milk (great ape milk about 87-89% water: Milligan 2008; human 87%) |

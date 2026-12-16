@@ -21,7 +21,8 @@ const LAWS = (() => {
   // known). Properties: density kg/m3; water (share of mass); stick 0-1 (clings to skin and hair); loosen 0-1 (water loosens it);
   // absorb mL a gram it soaks up; irritant 0-1 (on skin); pathogen 0-1 (carries gut infection); hard 0-1 (Mohs-like / 10).
   // toughness: how many standard uses (a rub, a blow, a dig of one 15-minute step) a piece takes before it tears, dulls or breaks.
-  const Substance = { toughness: v(1000, 'base default: effectively lasting'), state: 'solid', density: v(1000, 'base default'), water: v(0, 'base default'), stick: v(0, 'base default'), loosen: v(0, 'base default'), absorb: v(0, 'base default'), irritant: v(0, 'base default'), pathogen: v(0, 'base default'), hard: v(0, 'base default') };
+  // edgeLife: standard uses (15-minute steps of cutting) a sharp edge of this substance stays sharp.
+  const Substance = { edgeLife: v(0, 'base default: holds no edge'), toughness: v(1000, 'base default: effectively lasting'), state: 'solid', density: v(1000, 'base default'), water: v(0, 'base default'), stick: v(0, 'base default'), loosen: v(0, 'base default'), absorb: v(0, 'base default'), irritant: v(0, 'base default'), pathogen: v(0, 'base default'), hard: v(0, 'base default') };
   const kind = (parent, own) => Object.assign(Object.create(null), parent, own, { parent: own.name || parent.name });
   const Liquid = kind(Substance, { name: 'Liquid', state: 'liquid', stick: v(0.05, 'assumption: liquids leave a thin film on skin and hair', 0, 0.2), loosen: v(1, 'a liquid mixes with water') });
   const Paste = kind(Substance, { name: 'Paste', state: 'paste', stick: v(0.5, 'assumption: a paste clings to hair', 0.3, 0.9) });
@@ -37,7 +38,8 @@ const LAWS = (() => {
     leaf: kind(Solid, { toughness: v(3, 'assumption: a crumpled handful of leaves tears apart after a few rubs', 1, 10), density: v(600, 'assumption: fresh leaves with air spaces float', 400, 900), water: v(0.7, 'fresh leaves about 60-85% water (see leaf-season, entry 272)', 0.45, 0.85), absorb: v(0.6, 'assumption: a crumpled handful soaks up about 30 mL per 50 g; chimpanzee leaf sponges', 0.3, 1.5), hard: v(0.05, 'soft') }),
     grass: kind(Solid, { toughness: v(5, 'assumption: a grass wad frays after a few rubs', 2, 15), density: v(500, 'assumption: dry grass floats', 300, 800), water: v(0.4, 'assumption: from dry to green', 0.1, 0.8), absorb: v(0.4, 'assumption: about 20 mL per 50 g', 0.2, 1), hard: v(0.1, 'soft') }),
     wood: kind(Solid, { toughness: v(200, 'assumption: a digging stick frays and splinters over days of use', 50, 1000), density: v(700, 'kg/m3, savanna hardwoods about 500-1000 (green wood heavier)', 500, 1000), water: v(0.4, 'assumption: fallen branch', 0.1, 0.6), absorb: v(0.05, 'assumption', 0, 0.2), hard: v(0.5, 'assumption: wood about Mohs 2-3 scaled', 0.3, 0.6) }),
-    stone: kind(Solid, { toughness: v(5000, 'assumption: a hammerstone lasts very long but can crack', 1000, 20000), density: v(2700, 'kg/m3, basalt and quartz 2600-3000', 2600, 3000), hard: v(0.65, 'Mohs about 6-7 (quartz 7, basalt 6) / 10', 0.6, 0.7) }),
+    stone: kind(Solid, { edgeLife: v(12, 'assumption: a basalt or quartz flake edge dulls after about 3 hours of cutting (use-wear on Oldowan flakes is common; no measured duration found)', 4, 40), toughness: v(5000, 'assumption: a hammerstone lasts very long but can crack', 1000, 20000), density: v(2700, 'kg/m3, basalt and quartz 2600-3000', 2600, 3000), hard: v(0.65, 'Mohs about 6-7 (quartz 7, basalt 6) / 10', 0.6, 0.7) }),
+    pyrite: kind(Solid, { density: v(5000, 'kg/m3, pyrite 4,950-5,100', 4950, 5100), hard: v(0.63, 'Mohs 6-6.5 / 10', 0.6, 0.65), toughness: v(3000, 'assumption: brittle but heavy', 1000, 10000) }),
   };
   for (const k in subst) subst[k].name = k;
   // Process rates (one number each, used for every substance; the substance's own properties do the rest)
@@ -52,6 +54,13 @@ const LAWS = (() => {
     irritantPainPerHour: v(0.012, 'assumption: discomfort an hour at a heavy coating of a full irritant', 0.004, 0.04),
     heavyGrams: v(30, 'assumption: grams of paste that make a heavy soiling of the coat', 10, 100),
     eatInfectPerHour: v(0.002, 'assumption: chance an hour of eating with a heavy pathogen load on the coat that a gut upset follows', 0.0004, 0.008),
+    // Tool laws (entry 280): the chance a 15-minute step of digging loosens roots is the bare-handed chance plus what the tool's
+    // properties add: prying, by length (above a hand's span) times stiffness; cutting soil and roots, by a sharp edge; breaking the
+    // crust, by a heavy hard mass. The three coefficients are set so the registered tool chances come out for the four kinds already in
+    // the world (bare 0.15, stick 0.55, flake 0.40, stone 0.30: docs/ASSUMPTIONS.md); any new tool then follows from its properties.
+    digPry: v(0.4, 'from the registered stick chance (0.55 - 0.15 bare)', 0.2, 0.6),
+    digEdge: v(0.25, 'from the registered flake chance (0.40 - 0.15)', 0.1, 0.4),
+    digMass: v(0.15, 'from the registered stone chance (0.30 - 0.15)', 0.05, 0.3),
     milkWater: v(0.87, 'share of water in primate milk (great ape milk about 87-89% water: Milligan 2008; human 87%)', 0.85, 0.9),
   };
   const deep = (o) => { Object.values(o).forEach((x) => x && typeof x === 'object' && deep(x)); return Object.freeze(o); };
