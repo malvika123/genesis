@@ -162,6 +162,7 @@ let PATCH = null;
 // entry 229 (--weather-year, off = 0): the recorded Gona weather is 288 steps to the globe's year; the valley's year is TY steps (35,040 at 365 days), so replaying it one step per step squeezed a year of seasons into three days. On: the record is stretched to the valley's own year.
 // entry 229: with --valley-rain-mm R the record's rain is scaled so a valley year gets R millimetres: one unit of soil moisture is SOC.soilCapMm millimetres of plant-available water in the root zone (an assumption, about 120 for a metre of loamy soil) and rain adds 1.2 times its value to the moisture (the existing rule), so a year needs R / (soilCapMm x 1.2) units of rain spread over TY steps in the record's own seasonal shape.
 let VFK = null;
+let VLT = null; // --ears: the rain record's mean, for lightning
 function vfRainK(rec) {
   if (!(SOC.weatherYear && SOC.valleyRainMm > 0)) return 1;
   if (!VFK || VFK.rec !== rec || VFK.mm !== SOC.valleyRainMm || VFK.cap !== SOC.soilCapMm || VFK.ty !== TY) {
@@ -213,6 +214,22 @@ function updateWeather() {
   for (let y = 0; y < H; y++) LIFT[y] = lift(y);
   for (let x = 0; x < W; x++) NIGHT[x] = isNightAt(x) ? 1 : 0;
   const VRAIN = SOC.valley ? (() => { const rec = VALLEY_FORCE[SOC.valleySeed % VALLEY_FORCE.length]; return rec.rain[vfIdx(rec.rain.length)] * SOC.valleyRainScale * vfRainK(rec); })() : 0;
+  // --ears (entry 270): in the valley the rain comes from a station record, and the model's own storm clouds almost never form there, so
+  // it rained without thunder (entry 265: no lightning at all in 60 days). Rain in East Africa falls mostly in thunderstorms, and thunder
+  // days follow the rainy seasons (Kenya 1987-2017: many in March-May and October-December, very few in June-August). So here lightning
+  // follows the rain: cloud-to-ground strikes spread over the year in proportion to the rain falling, SOC.cgDensity strikes a km2 a year
+  // (2: an assumption; satellite counts give about 10-30 flashes a km2 a year over much of East Africa, over 150 at the rift lakes, with
+  // about a quarter reaching the ground; NASA LIS; Albrecht et al. 2016). Sound only: these strikes do not hurt or start fires (not yet tested).
+  if (SOC.ears && SOC.valley && VRAIN > 0 && typeof STRIKESND !== 'undefined' && !(typeof SPINUP !== 'undefined' && SPINUP)) {
+    const rec = VALLEY_FORCE[SOC.valleySeed % VALLEY_FORCE.length];
+    if (!VLT || VLT.rec !== rec) { let m = 0; for (const v of rec.rain) m += v; VLT = { rec, m: m / rec.rain.length }; }
+    let lam = (SOC.cgDensity * W * H * 0.0625 * VRAIN) / (VLT.m * SOC.valleyRainScale * vfRainK(rec) * TY);
+    for (; lam > 0; lam -= 1)
+      if (lam >= 1 || rnd() < lam) {
+        STRIKESND.push({ x: (rnd() * W) | 0, y: (rnd() * H) | 0, a: null, L: 160, f: 100, k: 'thunder' });
+        if (globalThis.__SS) globalThis.__SS.lightning = (globalThis.__SS.lightning || 0) + 1;
+      }
+  }
   // rising air is patchy along each belt, and the patches drift over the days (refreshed now and then)
   if (!PATCH || tick % 8 === 0) {
     if (!PATCH) PATCH = new Float32Array(n);
@@ -274,7 +291,8 @@ function updateWeather() {
       // --noises (entry 266): thunder. Simple spreading over-predicts how far it carries (thunder bends up and away), so its level is set
       // so that the sound physics gives the observed range: usually heard to about 15 km, up to about 25 km on a still night, rarely beyond
       // 20 km (Bureau of Meteorology; WMO cloud atlas): 110 dB at 1 m, 100 Hz.
-      if (SOC.noises && typeof STRIKESND !== 'undefined') { const st = STRIKES[STRIKES.length - 1]; STRIKESND.push({ x: st.x, y: st.y, a: null, L: 110, f: 100, k: 'thunder' }); }
+      if (globalThis.__SS && !(typeof SPINUP !== "undefined" && SPINUP)) globalThis.__SS.lightning = (globalThis.__SS.lightning || 0) + 1; // diagnostics only
+      if (SOC.noises && typeof STRIKESND !== 'undefined' && !(SOC.ears && typeof SPINUP !== "undefined" && SPINUP)) { const st = STRIKES[STRIKES.length - 1]; STRIKESND.push({ x: st.x, y: st.y, a: null, L: SOC.ears ? 160 : 110, f: 100, k: 'thunder' }); } // --ears: 160 dB at 1 m, about 120 dB at 100 m (near the channel 165-180 dB: Wikipedia, Thunder); its reach is cut by the shadow, not by a weak source
     }
     if (!water[i]) {
       // rain soaks in; water also slowly drains away deeper into the ground

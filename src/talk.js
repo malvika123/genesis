@@ -58,6 +58,27 @@ function absorb(f, rh) {
   return dry + (moist - dry) * w;
 }
 const HEARBETTER = [0, 4, 5, 0]; // how much fainter a sound each role's ears can pick out than people's
+// --ears (entry 270, off): each kind of animal hears by its own measured hearing curve (audiogram) instead of one level for all. A tone is
+// heard when it is louder than both the animal's threshold at that pitch and the background noise. The curve is drawn through three
+// measured points: the lowest and highest pitch heard at 60 dB, and the best pitch with its threshold; between them threshold rises with
+// the square of the octave distance from the best pitch. Hominins: human hearing, 31 Hz-17.6 kHz at 60 dB, best about -10 dB at 4 kHz
+// (Heffner 2004, Anat Rec 281A); chimpanzee and human thresholds are close and speech-ready hearing is thought older than the split
+// (2023, Sci Rep, PMC10676368). Grazers: cattle 23 Hz-35 kHz at 60 dB (Heffner & Heffner 1983); best level 0 dB at 8 kHz an assumption.
+// Hunters: domestic cat low limit 48 Hz (Heffner & Heffner 1985); tigers hear like other cats but with a lower top (Bergevin et al. 2012),
+// so 40 kHz; best -5 dB at 4 kHz an assumption. No lion, leopard or hyena audiogram exists. Fish do not hear in air.
+const EARS = [
+  { lo: 31, hi: 17600, fb: 4000, tb: -10 },
+  { lo: 23, hi: 35000, fb: 8000, tb: 0 },
+  { lo: 48, hi: 40000, fb: 4000, tb: -5 },
+  null,
+];
+function hearThr(sp, f) {
+  const E = EARS[sp];
+  if (!E) return 999;
+  const u = Math.log(f / E.fb) / Math.log((f < E.fb ? E.lo : E.hi) / E.fb);
+  return E.tb + (60 - E.tb) * u * u;
+}
+const hearFloor = (sp, j, f) => Math.max(ambient(j), hearThr(sp, f));
 // km across one square: the globe's 3 km; the valley's 250 m with --sound-square (entry 238, off: the valley used 3 km, so a call one square (250 m)
 // away was worked out as 3 km away and voices were heard only from the same or the next square, not the 1-2 km the physics gives)
 const sqKm = () => (SOC.soundSq && SOC.valley ? 0.25 : 3);
@@ -119,9 +140,10 @@ function hear(a, x) {
     const dx = dxw(c.x - a.x),
       dy = c.y - a.y,
       d = Math.hypot(dx, dy),
-      L = SOC.sound ? received(c, a.x, a.y) : 0;
-    if (SOC.sound ? L <= floor : d > 2.2) continue;
-    const q = SOC.sound ? clamp((L - floor) / 30, 0.05, 1) : 1 - d / 3.2,
+      L = SOC.sound ? received(c, a.x, a.y) : 0,
+      fl = SOC.ears ? hearFloor(a.sp, j, c.f) : floor;
+    if (SOC.sound ? L <= fl : d > 2.2) continue;
+    const q = SOC.sound ? clamp((L - fl) / 30, 0.05, 1) : 1 - d / 3.2,
       o = c.an !== undefined ? ACALL + c.an * 3 : HEAR + c.k * 3;
     if (q > x[o]) {
       x[o] = q;

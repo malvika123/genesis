@@ -1,0 +1,18 @@
+Entry 270 prediction, written 16 Dec 2026 ~16:15 before any full run (owner: "every animal has different ears and dB to hear, we need to fix
+this asap, without sound the world is unreal").
+Found (entry 265 NOI): thunder heard 0 times and 0 startles in 4 worlds; kills heard 1-7 times a world. Causes found: (1) the valley's rain is a
+station record and the model's own storm clouds almost never form there, so there was no lightning at all (60-day probe: 0 strikes); (2) only
+the single loudest sound counted each step, so nearby stone strikes hid everything else; (3) a fixed 3 km cut for non-thunder sounds; (4) one
+hearing level for every animal; (5) thunder set to 110 dB at 1 m to fit its range by spreading, far below real (165-180 dB near the channel).
+New switch --ears (off by default; numbers in docs/ASSUMPTIONS.md): each kind of animal hears by its own measured hearing curve (hominins human
+31 Hz-17.6 kHz, best -10 dB at 4 kHz; grazers cattle 23 Hz-35 kHz; hunters cat-like 48 Hz-40 kHz); every sound above threshold and background
+is heard; startle above 85 dB at the ear; thunder 160 dB at 1 m, heard to 16 km by day and 25 km at night (acoustic shadow); lightning follows
+the rain record at 2 ground strikes a km2 a year (sound only). Smoke check results are added below this line only after this file was written.
+Arm: EARS = 265's NOI world (WMEM + noises + strike sound) + ears, seeds 1-4, 365 days. Compare with NOI (159 of 255 alive; thirst 43, hunger 35,
+predators 18).
+Guesses:
+ - Thunder heard by the average person at least 100 times in the year - 70%.
+ - Kill sounds heard at least 10 times as often as in NOI (1-7 a world) - 75%.
+ - Startles happen (at least 1 a world) - 90%; most of them from thunder - 60%.
+ - Alive within +-15 of NOI's 159 - 65%.
+ - Predator deaths higher than NOI's 18 (startled sleepers wake and move at night) - 35%.

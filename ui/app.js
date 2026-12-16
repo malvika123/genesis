@@ -347,6 +347,10 @@ function doingHTML(a, S, stage, night) {
   o += '<br><br>' + (a.sex ? 'Female' : 'Male') + ' ' + stage + ', generation ' + a.gen;
   o += '<br>Energy ' + a.e.toFixed(0) + ' · water ' + a.w.toFixed(0) + ' · health ' + a.hp.toFixed(0);
   if (a.sp === 0 && SOC.homGut > 0) o += '<br>Stomach ' + Math.round(100 * Math.min(1, (a.gk || 0) / (SOC.homGutShare * (bodyKg(a) || 40)))) + '% full, still digesting ' + (a.gutE || 0).toFixed(0) + ' energy';
+  if (a.sp === 0 && SOC.ears && a.lastSnd && tick - a.lastSnd.t < 96) {
+    const nm = { stone: 'stone striking stone', kill: 'an animal being killed', thunder: 'thunder' }[a.lastSnd.k] || a.lastSnd.k;
+    o += '<br>Last heard: ' + nm + ', ' + a.lastSnd.km + ' km away' + (a.lastSnd.st ? ' — it jumped at it' : '');
+  }
   if (a.sp === 0 && SOC.waterPlaces > 0) o += '<br>Water places it remembers: ' + (a.wp ? a.wp.length : 0) + (SOC.waterStrength > 0 && a.wp && a.wp.length ? ' (strongest ' + Math.round(100 * Math.max(...a.wp.map((p) => p.s ?? 0))) + '%, weakest ' + Math.round(100 * Math.min(...a.wp.map((p) => p.s ?? 0))) + '%)' : '') + (SOC.waterLasting && a.wp ? ' (expects water at ' + a.wp.filter((p) => !p.dry && p.t - p.f >= tick - p.t).length + ', knows ' + a.wp.filter((p) => p.dry).length + ' dried)' : '');
   if (a.sp === 0 && SOC.feces > 0) { const u = (a.rect || 0) / stoolBolus(a); o += '<br>Bowels: ' + (u < 0.6 ? 'no urge' : u < 1 ? 'needs to go' : u < 1.6 ? 'holding it, and it hurts' : 'cannot hold it') + (a.diar > 0 ? ' · has diarrhoea' : ''); }
   if (a.sp === 0 && SOC.feces > 0 && DUNG && DUNG[idx(a.x, a.y)] > 5) o += '<br>It smells of dung here';
