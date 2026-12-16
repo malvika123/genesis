@@ -272,7 +272,29 @@ function buildWorld(cfg) {
   SOC.giveHandful = !!(cfg.giveHandful ?? cfg.valley);
   SOC.starveSlow = +(cfg.starveSlow ?? (cfg.valley ? 0.2 : 0)) || 0;
   SOC.crocShare = +(cfg.crocShare ?? 0) || 0; if (SOC.crocShare > 0) SOC.crocSeed = (rnd() * 1e9) | 0; // --croc-share S (entry 259): share of river stretches with crocodiles (off = 0: all)
-  SOC.waterTrust = +(cfg.waterTrust ?? 0) || 0; SOC.waterRecall = +(cfg.waterRecall ?? 0) || 0; SOC.waterLasting = !!cfg.waterLasting; SOC.waterStrength = +(cfg.waterStrength ?? 0) || 0; SOC.ears = !!cfg.ears; SOC.fecesNet = !!cfg.fecesNet; SOC.leafSeason = !!cfg.leafSeason; SOC.earsAll = !!cfg.earsAll; SOC.infantPull = +(cfg.infantPull ?? 0) || 0; SOC.urine = !!cfg.urine; SOC.parasites = !!cfg.parasites; SOC.materials = !!cfg.materials; SOC.laws = !!cfg.laws; // --laws (entry 279): substances and the coat under one set of laws (laws.js, coat.js) SOC.soiling = !!cfg.soiling; // entry 278 // --parasites (entry 277) SOC.sandStreams = +(cfg.sandStreams ?? 0) || 0; SOC.sandDays = +(cfg.sandDays ?? 120) || 120; SOC.waterRoots = +(cfg.waterRoots ?? 0) || 0; SOC.middayLog = !!cfg.middayLog; // entry 276 // --urine (entry 275) // --infant-pull (entry 274) SOC.lightningReal = !!cfg.lightningReal; SOC.lightIgn = +(cfg.lightIgn ?? 0.01) || 0.01; // --lightning-real, --light-ign (entry 272) // --ears-all (entry 272) SOC.treeHoleL = +(cfg.treeHoleLitres ?? 0) || 0; // --tree-hole-litres (entry 272) // --leaf-season (entry 272) // --feces-net (entry 271) SOC.cgDensity = +(cfg.cgDensity ?? 2) || 2; // --ears (entry 270) // --water-strength TAU days (entry 269) // --water-lasting (entry 268) // --water-trust T, --water-recall K (entry 267)
+  // One setting per line (17 Dec 2026): these were on one long line, and a // comment in it silently switched off every setting after it.
+  SOC.waterTrust = +(cfg.waterTrust ?? 0) || 0;
+  SOC.waterRecall = +(cfg.waterRecall ?? 0) || 0;
+  SOC.waterLasting = !!cfg.waterLasting;
+  SOC.waterStrength = +(cfg.waterStrength ?? 0) || 0;
+  SOC.ears = !!cfg.ears;
+  SOC.fecesNet = !!cfg.fecesNet;
+  SOC.leafSeason = !!cfg.leafSeason;
+  SOC.earsAll = !!cfg.earsAll;
+  SOC.infantPull = +(cfg.infantPull ?? 0) || 0;
+  SOC.urine = !!cfg.urine;
+  SOC.parasites = !!cfg.parasites;
+  SOC.materials = !!cfg.materials;
+  SOC.laws = !!cfg.laws;
+  SOC.soiling = !!cfg.soiling;
+  SOC.sandStreams = +(cfg.sandStreams ?? 0) || 0;
+  SOC.sandDays = +(cfg.sandDays ?? 120) || 120;
+  SOC.waterRoots = +(cfg.waterRoots ?? 0) || 0;
+  SOC.middayLog = !!cfg.middayLog;
+  SOC.lightningReal = !!cfg.lightningReal;
+  SOC.lightIgn = +(cfg.lightIgn ?? 0.01) || 0.01;
+  SOC.treeHoleL = +(cfg.treeHoleLitres ?? 0) || 0;
+  SOC.cgDensity = +(cfg.cgDensity ?? 2) || 2;
   SOC.feces = +(cfg.feces ?? 0) || 0; SOC.noises = !!cfg.noises; DUNG = null; URINE = null; // --feces T, --noises (entry 266)
   SOC.strikeSound = !!cfg.strikeSound; // --strike-sound (entry 265, off): stone strikes make sound; hearers turn to look
   SOC.homGut = +(cfg.homGut ?? 0) || 0; SOC.homGutShare = +(cfg.homGutShare ?? 0.05) || 0.05; // --hom-gut H, --hom-gut-share S (entry 264): a hominin stomach (off = 0)
