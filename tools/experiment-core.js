@@ -253,6 +253,7 @@
     { key: 'treeHoleLitres', kind: 'num', def: undefined, min: 0, max: 1000, flag: 'tree-hole-litres', label: 'Litres the tree holes of one square hold when full; drinking uses them up (off = 0: they never run dry)', cfg: true },
     { key: 'lightningReal', kind: 'on', def: false, flag: 'lightning-real', label: 'With --ears: valley lightning also hits the ground: kills within 10 m, hurts within 30 m, may light dry fuel (off: sound only)', cfg: true },
     { key: 'lightIgn', kind: 'num', def: undefined, min: 0, max: 1, flag: 'light-ign', label: 'Chance a real lightning strike lights fully dry fuel (with --lightning-real; default 0.01)', cfg: true },
+    { key: 'urine', kind: 'on', def: false, flag: 'urine', label: 'A bladder: urine fills it (water is still lost as before), an urge to stop, passed when still; a wet patch smells for a day (off)', cfg: true },
     { key: 'infantPull', kind: 'num', def: undefined, min: 0, max: 10, flag: 'infant-pull', label: 'Young females who have not borne young are drawn to other mothers\' infants, rising to a peak at maturity (off = 0)', cfg: true },
     { key: 'earsAll', kind: 'on', def: false, flag: 'ears-all', label: 'With --ears: hunters and grazers also hear stone, kill and thunder sounds by their own ears; they turn toward them and startle (off: only hominins)', cfg: true },
     { key: 'leafSeason', kind: 'on', def: false, flag: 'leaf-season', label: 'Leaf water follows the soil: about 78% water when wet, 55% when dry (off: one value all year)', cfg: true },

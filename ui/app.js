@@ -347,6 +347,7 @@ function doingHTML(a, S, stage, night) {
   o += '<br><br>' + (a.sex ? 'Female' : 'Male') + ' ' + stage + ', generation ' + a.gen;
   o += '<br>Energy ' + a.e.toFixed(0) + ' · water ' + a.w.toFixed(0) + ' · health ' + a.hp.toFixed(0);
   if (a.sp === 0 && SOC.homGut > 0) o += '<br>Stomach ' + Math.round(100 * Math.min(1, (a.gk || 0) / (SOC.homGutShare * (bodyKg(a) || 40)))) + '% full, still digesting ' + (a.gutE || 0).toFixed(0) + ' energy';
+  if (a.sp === 0 && SOC.urine) { const u = (a.bl || 0) / ((450 * (bodyKg(a) || 40)) / 70); o += u > 1 ? '<br>It badly needs to pee' : u > 0.6 ? '<br>It needs to pee' : ''; if (a.peeT && tick - a.peeT < 4) o += '<br>It just peed'; if (typeof URINE !== 'undefined' && URINE && URINE[idx(a.x, a.y)] > 20) o += '<br>It smells of urine here'; }
   if (a.sp === 0 && SOC.infantPull > 0 && a.sex && a.ihT > 0) o += '<br>Time spent beside other mothers\' babies: ' + Math.round(a.ihT / 4) + ' hours';
   if (a.sp === 0 && SOC.ears && a.lastSnd && tick - a.lastSnd.t < 96) {
     const nm = { stone: 'stone striking stone', kill: 'an animal being killed', thunder: 'thunder' }[a.lastSnd.k] || a.lastSnd.k;
