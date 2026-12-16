@@ -3012,10 +3012,10 @@ function bladder(a) {
   const u = a.bl / bladderCap(a);
   if (u <= 0.6) return;
   const still = a.act === undefined || a.act >= 8;
-  if ((still && !a.asleep) || (a.asleep && u >= 1) || u >= 1.3) {
+  if ((still && !a.asleep) || u >= 1) { // once full it is passed anyway: a pause of seconds fits inside a 15-minute step (entry 275 check: 46% forced)
     if (!URINE || URINE.length !== W * H) URINE = new Float32Array(W * H);
     URINE[idx(a.x, a.y)] += a.bl;
-    if (globalThis.__UR) { const Q = globalThis.__UR; Q.passed = (Q.passed || 0) + 1; Q.mL = (Q.mL || 0) + a.bl; if (u >= 1.3) Q.forced = (Q.forced || 0) + 1; }
+    if (globalThis.__UR) { const Q = globalThis.__UR; Q.passed = (Q.passed || 0) + 1; Q.mL = (Q.mL || 0) + a.bl; if (u >= 1) Q.full = (Q.full || 0) + 1; }
     a.bl = 0;
     a.peeT = tick;
     return;
