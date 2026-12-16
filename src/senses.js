@@ -463,6 +463,7 @@ function sense(a, x, night) {
     x[IB + 19] = a.hand === 1 || a.hand === 5 ? 1 : 0; // a stone (or a shiny one)
     x[IB + 20] = a.hand === 2 || a.hand === 4 ? 1 : 0; // a stick (perhaps burning)
     x[IB + 21] = a.hand === 3 ? 1 : 0;
+    if (SOC.materials) { const m = MAT[a.hand] || MAT[0]; x[IB + 19] = m.hard; x[IB + 20] = m.len; x[IB + 21] = m.sharp; } // --materials: felt by what it is like
     x[IB + 22] = stone[here] + flake[here] + pyrite[here] > 0 ? 1 : 0;
     x[IB + 23] = stick[here] > 0 ? 1 : 0;
     x[IB + 24] = nut[here] > 0.05 ? 1 : 0;

@@ -77,7 +77,9 @@ function doingWord(a, k) {
               ? 'cracking a nut with a stone'
               : a.hand === 1 && stone[i]
                 ? 'knocking two stones together'
-                : 'banging ' + HAND[a.hand] + ' on the ground';
+                : a.hand >= 6
+                  ? 'rubbing itself with ' + HAND[a.hand]
+                  : 'banging ' + HAND[a.hand] + ' on the ground';
   }
   if (k < 8) return 'walking ' + CP[k];
   // climbing (the "Doing" text had no words for it, and a selected creature that climbed froze the page: fixed 14 Nov 2026)
@@ -348,6 +350,7 @@ function doingHTML(a, S, stage, night) {
   o += '<br>Energy ' + a.e.toFixed(0) + ' · water ' + a.w.toFixed(0) + ' · health ' + a.hp.toFixed(0);
   if (a.sp === 0 && SOC.homGut > 0) o += '<br>Stomach ' + Math.round(100 * Math.min(1, (a.gk || 0) / (SOC.homGutShare * (bodyKg(a) || 40)))) + '% full, still digesting ' + (a.gutE || 0).toFixed(0) + ' energy';
   if (a.sp === 0 && typeof SAND !== 'undefined' && SAND && SAND[idx(a.x, a.y)]) o += '<br>A sandy stream bed' + (SUB[idx(a.x, a.y)] > 0.9 ? ', water flowing' : SEEP[idx(a.x, a.y)] > 0 ? ', a dug hole holds water' : SUB[idx(a.x, a.y)] > 0.05 ? ' (water lies under the sand)' : ', dry to the bottom');
+  if (a.sp === 0 && SOC.soiling && a.dirt > 0.05) o += a.dirt > 0.4 ? '<br>It is badly soiled' : '<br>It is a little soiled'; if (a.sp === 0 && a.wipeT && tick - a.wipeT < 3) o += '<br>It just wiped itself';
   if (a.sp === 0 && SOC.parasites && a.itch !== undefined) { o += a.itch > 0.6 ? '<br>It itches badly (lice and ticks)' : a.itch > 0.3 ? '<br>It itches' : ''; if (a.grT && tick - a.grT < 2) o += '<br>It is grooming someone'; if (a.grdT && tick - a.grdT < 2) o += '<br>Someone is grooming it'; }
   if (a.sp === 0 && SOC.urine) { const u = (a.bl || 0) / ((450 * (bodyKg(a) || 40)) / 70); o += u > 1 ? '<br>It badly needs to pee' : u > 0.6 ? '<br>It needs to pee' : ''; if (a.peeT && tick - a.peeT < 4) o += '<br>It just peed'; if (typeof URINE !== 'undefined' && URINE && URINE[idx(a.x, a.y)] > 20) o += '<br>It smells of urine here'; }
   if (a.sp === 0 && SOC.infantPull > 0 && a.sex && a.ihT > 0) o += '<br>Time spent beside other mothers\' babies: ' + Math.round(a.ihT / 4) + ' hours';

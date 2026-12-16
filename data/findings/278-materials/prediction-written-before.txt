@@ -1,0 +1,13 @@
+Entry 278 prediction, written 17 Dec 2026 ~00:30 before any run (owner: "why isn't sim physics like ours... wiping can't be forced; it comes
+from disgust, irritation, itching, illness").
+New switches (off; numbers in docs/ASSUMPTIONS.md): --materials (held things by property - weight, hardness, length, sharpness, soaking up;
+leaves and grass can be picked up; the hand feels properties, not names; a soft handful struck rubs the body); --soiling (with --feces: dirt
+after stool, much with diarrhoea; mildly unpleasant; can bring diarrhoea when eating; washed by rain, picked off, wiped off by what soaks it up).
+Nothing tells anyone to wipe.
+Base: FECN = WMEM + feces 36 + feces-net (entry 271: 126 of 248 alive, thirst 74). Arms: SOIL = FECN + soiling (no way to wipe);
+SOILM = FECN + soiling + materials. Seeds 1-4, 365 days.
+Guesses:
+ - Someone wipes at least once in a world (SOILM) - 60%; wiping at least 100 times a world - 20%.
+ - Mean dirt lower in SOILM than SOIL - 45%.
+ - Diarrhoea from dirt (sick) lower in SOILM than SOIL - 40%.
+ - Alive in SOIL within +-15 of FECN's 126 - 65%.

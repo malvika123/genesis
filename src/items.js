@@ -29,7 +29,22 @@ let stone, // loose stones on the ground, a few in each cell
   nut, // nuts under the trees: energy-rich, but locked in a hard shell
   pyrite, // shiny, brassy stones (fool's gold) found in rocky hills: struck with a stone, they throw hot sparks
   SEDGE; // land at the edge of fresh water or along a river, where sedges grow (realism audit, gap 6)
-const HAND = ['nothing', 'a stone', 'a stick', 'a sharp stone', 'a burning stick', 'a shiny yellow stone'];
+const HAND = ['nothing', 'a stone', 'a stick', 'a sharp stone', 'a burning stick', 'a shiny yellow stone', 'a handful of leaves', 'a handful of grass'];
+// --materials (entry 278, off): what a held thing is made of, by measured kinds of property rather than by name, so that what it can do
+// follows from what it is: weight (kg), hardness (0-1), length (0-1, a stick's reach = 1), sharpness (0-1) and how much liquid it soaks
+// up (mL). A handful of leaves or grass is soft and soaks up liquid (chimpanzees wipe dirt off with leaf napkins and sponge water with
+// leaves: Goodall; Whiten et al. 1999); how much is an assumption (about 30 mL for leaves, 20 for grass). The hand feels a held thing by
+// these properties (hard, long, sharp), not by its name.
+const MAT = [
+  { kg: 0, hard: 0, len: 0, sharp: 0, absorb: 0 },
+  { kg: 0.5, hard: 1, len: 0.1, sharp: 0, absorb: 0 },
+  { kg: 0.5, hard: 0.5, len: 1, sharp: 0, absorb: 0 },
+  { kg: 0.2, hard: 1, len: 0.1, sharp: 1, absorb: 0 },
+  { kg: 0.5, hard: 0.5, len: 1, sharp: 0, absorb: 0 },
+  { kg: 0.5, hard: 1, len: 0.1, sharp: 0, absorb: 0 },
+  { kg: 0.05, hard: 0.05, len: 0.2, sharp: 0, absorb: 30 },
+  { kg: 0.05, hard: 0.1, len: 0.3, sharp: 0, absorb: 20 },
+];
 
 function initItems() {
   BODIES = [];
@@ -235,9 +250,12 @@ function pickUp(a) {
   else if (stone[i]) (stone[i]--, (a.hand = 1));
   else if (stick[i]) (stick[i]--, (a.hand = 2));
   else if (flake[i]) (flake[i]--, (a.hand = 3));
+  else if (SOC.materials && tree && tree[i] > 0.2) a.hand = 6; // a handful of leaves off a branch
+  else if (SOC.materials && food[i] > 0.3) a.hand = 7; // a handful of grass
   return a.hand;
 }
 function putDown(a) {
+  if (a.hand >= 6) { a.hand = 0; return; } // leaves and grass just fall and scatter
   const i = idx(a.x, a.y),
     L = a.hand === 1 ? stone : a.hand === 2 || a.hand === 4 ? stick : a.hand === 5 ? pyrite : flake;
   // branches can be heaped up (a pile of them is a shelter: forest.js); other things only a few to a place
