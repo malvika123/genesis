@@ -1590,7 +1590,7 @@ function sim() {
     } else if (act === A_STRIKE && a.sp === 0 && a.hand >= 6 && !a.asleep) {
       // --materials (entry 278): a soft handful is not a hammer: a blow with it rubs it on the body. Whatever soaks into it comes off: dirt
       // (--soiling) up to what it can hold; then it is spent and dropped. Nothing tells anyone to do this, or when.
-      const m = MAT[a.hand];
+      const m = MAT[a.hand], dirt0 = a.dirt || 0; // dirt before the rub (for the learning check)
       if (SOC.laws && a.coat) {
         const took = coatWipe(a, a.hand === 6 ? 'leaf' : 'grass', 50); // a 50 g handful (an assumption)
         a.wipeT = tick;
@@ -1603,7 +1603,13 @@ function sim() {
         if (globalThis.__SO) { const Q = globalThis.__SO; Q.wipes = (Q.wipes || 0) + 1; Q.wiped = (Q.wiped || 0) + took; }
         if (!firsts.wipe) { firsts.wipe = 1; log(a.name + ' wiped itself clean with ' + HAND[a.hand] + '. Nobody showed them how.'); }
       }
-      if (globalThis.__SO) globalThis.__SO.rubs = (globalThis.__SO.rubs || 0) + 1;
+      if (globalThis.__SO) {
+        // learning check (diagnostics only): rubs by month, split by whether the body was soiled (dirt 0.1+) or clean; a learned habit
+        // shows as soiled rubs rising faster than clean ones
+        const Q = globalThis.__SO, mo = Math.floor(((tick % TY) / TY) * 12), M = Q.byMonth || (Q.byMonth = {}), K = M[mo] || (M[mo] = { soiled: 0, clean: 0 });
+        Q.rubs = (Q.rubs || 0) + 1;
+        if (dirt0 >= 0.1) K.soiled++; else K.clean++;
+      }
       a.hand = 0;
     } else if (act === A_STRIKE && a.sp === 0 && a.hand && !a.asleep) {
       // What a blow does is up to the world, not the creature: a stone breaks a nut's shell; a stone
