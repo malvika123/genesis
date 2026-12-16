@@ -432,6 +432,7 @@ function sim() {
             const l = G[idx(a.x + xx, clamp(a.y + yy, 0, H - 1))];
             if (l) for (const q of l) if (q !== a && q.sp === 0 && !q.dead && q.mom !== a && q.age < q.S.mat * q.S.wn) { const d = Math.hypot(xx, yy); if (d < bd) { bd = d; bi = { xx, yy }; } }
           }
+        if (globalThis.__IH) { const Q = globalThis.__IH; Q.elig = (Q.elig || 0) + 1; if (bi) Q.seen = (Q.seen || 0) + 1; }
         if (bi && bd >= 1) {
           for (let s = 0; s < 8; s++) RF[s] += k * Math.max(0, (MV[s][0] * bi.xx + MV[s][1] * bi.yy) / (bd * Math.hypot(MV[s][0], MV[s][1])));
         }
