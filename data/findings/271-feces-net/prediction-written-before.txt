@@ -1,0 +1,10 @@
+Entry 271 prediction, written 16 Dec 2026 ~17:45 before any run.
+Found in 265: with --feces, thirst deaths 84 against WMEM's 45, because the daily water drain (set from human losses without drinking) already
+held stool water and --feces took the stool's water again (model stool about 430 g wet, about 0.29 L of water, a person a day).
+New switch --feces-net (off by default): with --feces, the human share of stool water, 150 mL a day at 70 kg (100-200 mL: US National
+Academies DRI) = 2.4 of the 20 water units a day, is taken out of the drain. A wild-fruit diet still loses more through stool than a human
+one (model about 8 units a day), so the net drain stays about 5-6 units a day higher than WMEM's: about a quarter more.
+Arm: FECN = WMEM + feces 36 + feces-net, seeds 1-4, 365 days. Compare FEC (265: 116 of 246 alive, thirst 84) and WMEM (170 of 254, thirst 45).
+Guesses:
+ - FECN thirst deaths below FEC's 84 - 70%; still above WMEM's 45 - 75%.
+ - FECN alive between FEC (116) and WMEM (170) - 70%.
