@@ -272,7 +272,7 @@ function buildWorld(cfg) {
   SOC.giveHandful = !!(cfg.giveHandful ?? cfg.valley);
   SOC.starveSlow = +(cfg.starveSlow ?? (cfg.valley ? 0.2 : 0)) || 0;
   SOC.crocShare = +(cfg.crocShare ?? 0) || 0; if (SOC.crocShare > 0) SOC.crocSeed = (rnd() * 1e9) | 0; // --croc-share S (entry 259): share of river stretches with crocodiles (off = 0: all)
-  SOC.waterTrust = +(cfg.waterTrust ?? 0) || 0; SOC.waterRecall = +(cfg.waterRecall ?? 0) || 0; SOC.waterLasting = !!cfg.waterLasting; SOC.waterStrength = +(cfg.waterStrength ?? 0) || 0; SOC.ears = !!cfg.ears; SOC.fecesNet = !!cfg.fecesNet; SOC.leafSeason = !!cfg.leafSeason; SOC.earsAll = !!cfg.earsAll; SOC.infantPull = +(cfg.infantPull ?? 0) || 0; SOC.urine = !!cfg.urine; // --urine (entry 275) // --infant-pull (entry 274) SOC.lightningReal = !!cfg.lightningReal; SOC.lightIgn = +(cfg.lightIgn ?? 0.01) || 0.01; // --lightning-real, --light-ign (entry 272) // --ears-all (entry 272) SOC.treeHoleL = +(cfg.treeHoleLitres ?? 0) || 0; // --tree-hole-litres (entry 272) // --leaf-season (entry 272) // --feces-net (entry 271) SOC.cgDensity = +(cfg.cgDensity ?? 2) || 2; // --ears (entry 270) // --water-strength TAU days (entry 269) // --water-lasting (entry 268) // --water-trust T, --water-recall K (entry 267)
+  SOC.waterTrust = +(cfg.waterTrust ?? 0) || 0; SOC.waterRecall = +(cfg.waterRecall ?? 0) || 0; SOC.waterLasting = !!cfg.waterLasting; SOC.waterStrength = +(cfg.waterStrength ?? 0) || 0; SOC.ears = !!cfg.ears; SOC.fecesNet = !!cfg.fecesNet; SOC.leafSeason = !!cfg.leafSeason; SOC.earsAll = !!cfg.earsAll; SOC.infantPull = +(cfg.infantPull ?? 0) || 0; SOC.urine = !!cfg.urine; SOC.sandStreams = +(cfg.sandStreams ?? 0) || 0; SOC.sandDays = +(cfg.sandDays ?? 120) || 120; SOC.waterRoots = +(cfg.waterRoots ?? 0) || 0; SOC.middayLog = !!cfg.middayLog; // entry 276 // --urine (entry 275) // --infant-pull (entry 274) SOC.lightningReal = !!cfg.lightningReal; SOC.lightIgn = +(cfg.lightIgn ?? 0.01) || 0.01; // --lightning-real, --light-ign (entry 272) // --ears-all (entry 272) SOC.treeHoleL = +(cfg.treeHoleLitres ?? 0) || 0; // --tree-hole-litres (entry 272) // --leaf-season (entry 272) // --feces-net (entry 271) SOC.cgDensity = +(cfg.cgDensity ?? 2) || 2; // --ears (entry 270) // --water-strength TAU days (entry 269) // --water-lasting (entry 268) // --water-trust T, --water-recall K (entry 267)
   SOC.feces = +(cfg.feces ?? 0) || 0; SOC.noises = !!cfg.noises; DUNG = null; URINE = null; // --feces T, --noises (entry 266)
   SOC.strikeSound = !!cfg.strikeSound; // --strike-sound (entry 265, off): stone strikes make sound; hearers turn to look
   SOC.homGut = +(cfg.homGut ?? 0) || 0; SOC.homGutShare = +(cfg.homGutShare ?? 0.05) || 0.05; // --hom-gut H, --hom-gut-share S (entry 264): a hominin stomach (off = 0)
@@ -433,6 +433,26 @@ function buildWorld(cfg) {
     const want = Math.round((SOC.springs * n) / 1600);
     for (let k = 0; k < want && cand.length; k++) { const j = (rnd() * cand.length) | 0; SPRING[cand[j]] = 1; cand.splice(j, 1); }
     if (globalThis.__WS) globalThis.__WS.springsPlaced = want; // diagnostic only
+  }
+  // --sand-streams C (entry 276, off = 0): seasonal sandy stream beds along the valley's own drainage lines: every land square that drains
+  // (by steepest descent on the height map) at least C squares of land and is not already river. Real dry-country streams are sand-bedded
+  // and flow only after rain (Kenyan luggas, the Tiva); chimpanzees at Semliki dig wells by hand in dry sandy riverbeds (91 along 950 m:
+  // Hunt & McGrew 2002 and later Semliki studies). C is an assumption (400 squares = 25 km2).
+  SAND = SUB = SEEP = null;
+  if (SOC.sandStreams > 0) {
+    const n = W * H, acc = new Float32Array(n).fill(1), ord = [];
+    for (let i = 0; i < n; i++) if (!water[i] && !salt[i]) ord.push(i);
+    ord.sort((p, q) => alt[q] - alt[p]);
+    for (const i of ord) {
+      const x = i % W, y = (i / W) | 0;
+      let lo = -1, la = alt[i];
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const Y = y + dy; if ((!dx && !dy) || Y < 0 || Y >= H) continue; const j = idx(x + dx, Y); if (alt[j] < la) { la = alt[j]; lo = j; } }
+      if (lo >= 0) acc[lo] += acc[i];
+    }
+    SAND = new Uint8Array(n); SUB = new Float32Array(n); SEEP = new Uint16Array(n);
+    let k = 0;
+    for (const i of ord) if (acc[i] >= SOC.sandStreams && !rock[i]) { SAND[i] = 1; k++; }
+    if (globalThis.__WS) globalThis.__WS.sandSquares = k; // diagnostic only
   }
   TH = SOC.treeHoles > 0 ? new Float32Array(W * H) : null;
   // On the real Earth the rains, not a rule of thumb by latitude, decide where forests and deserts are:

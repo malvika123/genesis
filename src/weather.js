@@ -16,6 +16,9 @@ let HUM, // water vapour in the air
   PUD, // a puddle after heavy rain: drinkable, shallow, dries up again
   PW, // how much water is standing in that puddle
   SPRING = null, // --springs (entry 261): a spring or seep on this square (permanent; groundwater)
+  SAND = null, // --sand-streams (entry 276): 1 on a seasonal sandy stream bed
+  SUB = null, // water held in the sand of a stream bed, 0-1
+  SEEP = null, // steps left of a dug scoop hole holding water
   TH = null, // --tree-holes (entry 261): rainwater held in tree holes on this square (0 … 1)
   CONV, // convection: warm, moist air rising off sun-heated ground (0 … 1.5)
   THUNDER; // a thunderstorm overhead
@@ -315,6 +318,11 @@ function updateWeather() {
       // --tree-holes D (entry 261, off = 0): hollows in trees catch rain and hold it for weeks; chimpanzees at Tongo (no surface water)
       // drink from them with moss sponges (Lapuente et al. 2018 cite it). Squares with tree cover over 0.3 have holes; a soaking rain fills
       // them (about 10 mm of rain fills one) and a full hole lasts SOC.treeHoles days without rain (an assumption: no measured rate found).
+      // --sand-streams (entry 276): a seasonal sandy stream bed fills from the rain its catchment sheds (about 20 mm of rain fills it, an
+      // assumption) and its sand holds the water, emptying over SOC.sandDays days (seasonal rivers flow a few weeks a year but water seeps
+      // through the sand well into the dry season: Sheldrick Trust, Tiva River; Tsavo Trust; no measured duration found)
+      if (SAND !== null && SAND[i]) SUB[i] = clamp(SUB[i] + (r * 1.2 * SOC.soilCapMm) / 20 - 1 / (SOC.sandDays * DAY), 0, 1);
+      if (SEEP !== null && SEEP[i] > 0) SEEP[i]--;
       if (TH !== null && tree && tree[i] > 0.3) TH[i] = clamp(TH[i] + (r * 1.2 * SOC.soilCapMm) / 10 - 1 / (SOC.treeHoles * DAY), 0, 1); // about 10 mm of rain fills a hole (an assumption)
     }
   }
@@ -334,7 +342,7 @@ const stormy = (i) => THUNDER && THUNDER[i] === 1;
 // how well plants grow with this much water in the ground
 const wetness = (i) => (water[i] ? 1 : clamp(0.5 + MOIST[i] * 1.25, 0, 1));
 // drinkable water at a cell: open (unfrozen) water, or a puddle
-const drinkable = (i) => (liquid(i) && !salt[i]) || PUD[i] === 1 || (SPRING !== null && SPRING[i] === 1) || (TH !== null && TH[i] > 0.05);
+const drinkable = (i) => (liquid(i) && !salt[i]) || PUD[i] === 1 || (SPRING !== null && SPRING[i] === 1) || (TH !== null && TH[i] > 0.05) || (SAND !== null && (SUB[i] > 0.9 || SEEP[i] > 0)); // --sand-streams: flowing after rain, or a dug scoop hole
 // a drink from a tree hole only (no open water, pan or spring within reach): sponged up a little at a time
 const treeHoleOnly = (i) => TH !== null && TH[i] > 0.05 && !((liquid(i) && !salt[i]) || PUD[i] === 1 || (SPRING !== null && SPRING[i] === 1));
 

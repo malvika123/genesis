@@ -347,6 +347,7 @@ function doingHTML(a, S, stage, night) {
   o += '<br><br>' + (a.sex ? 'Female' : 'Male') + ' ' + stage + ', generation ' + a.gen;
   o += '<br>Energy ' + a.e.toFixed(0) + ' · water ' + a.w.toFixed(0) + ' · health ' + a.hp.toFixed(0);
   if (a.sp === 0 && SOC.homGut > 0) o += '<br>Stomach ' + Math.round(100 * Math.min(1, (a.gk || 0) / (SOC.homGutShare * (bodyKg(a) || 40)))) + '% full, still digesting ' + (a.gutE || 0).toFixed(0) + ' energy';
+  if (a.sp === 0 && typeof SAND !== 'undefined' && SAND && SAND[idx(a.x, a.y)]) o += '<br>A sandy stream bed' + (SUB[idx(a.x, a.y)] > 0.9 ? ', water flowing' : SEEP[idx(a.x, a.y)] > 0 ? ', a dug hole holds water' : SUB[idx(a.x, a.y)] > 0.05 ? ' (water lies under the sand)' : ', dry to the bottom');
   if (a.sp === 0 && SOC.urine) { const u = (a.bl || 0) / ((450 * (bodyKg(a) || 40)) / 70); o += u > 1 ? '<br>It badly needs to pee' : u > 0.6 ? '<br>It needs to pee' : ''; if (a.peeT && tick - a.peeT < 4) o += '<br>It just peed'; if (typeof URINE !== 'undefined' && URINE && URINE[idx(a.x, a.y)] > 20) o += '<br>It smells of urine here'; }
   if (a.sp === 0 && SOC.infantPull > 0 && a.sex && a.ihT > 0) o += '<br>Time spent beside other mothers\' babies: ' + Math.round(a.ihT / 4) + ' hours';
   if (a.sp === 0 && SOC.ears && a.lastSnd && tick - a.lastSnd.t < 96) {
@@ -853,6 +854,14 @@ function drawTerrain(g, v, relief = true) {
         g.globalAlpha = (0.2 - MOIST[i]) * 2;
         g.fillStyle = '#d9b77a';
         g.fillRect(x * C, y * C, C, C);
+      }
+      if (typeof SAND !== 'undefined' && SAND && SAND[i]) {
+        // --sand-streams (entry 276): a sandy stream bed, pale sand; bluer the more water its sand holds; a dug scoop hole is a dark blue dot
+        g.globalAlpha = 0.45 + 0.4 * (SUB[i] > 0.9 ? 1 : 0);
+        g.fillStyle = SUB[i] > 0.9 ? v('--water') : SUB[i] > 0.05 ? '#c9b37a' : '#ddd0a8';
+        g.fillRect(x * C + C * 0.2, y * C + C * 0.2, C * 0.6, C * 0.6);
+        if (SEEP[i] > 0) { g.globalAlpha = 0.95; g.fillStyle = v('--water'); g.beginPath(); g.arc(x * C + C / 2, y * C + C / 2, C * 0.18, 0, 7); g.fill(); }
+        g.globalAlpha = 1;
       }
       if (typeof SPRING !== 'undefined' && SPRING && SPRING[i]) {
         // --springs (entry 261): a spring, a small bright pool with a ring of green round it

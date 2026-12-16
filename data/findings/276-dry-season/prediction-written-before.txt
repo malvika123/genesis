@@ -1,0 +1,13 @@
+Entry 276 prediction, written 16 Dec 2026 ~22:15 before any run (owner: add seasonal sandy streams and see if hominins dig them; check
+whether they rest in shade at midday; add watery tubers; check these hold in our world).
+New switches (off by default; numbers in docs/ASSUMPTIONS.md): --sand-streams 400 (sandy stream beds along drainage lines that drain at least
+400 squares; the sand fills with rain and empties over 120 days; hand digging into it reaches water with chance = how full; a scoop hole holds
+water a day; Semliki chimpanzees dig such wells); --water-roots 0.1 (a tenth of squares give roots that are about 90% water; San water roots);
+--midday-log (diagnostics: where awake people are 11:00-15:00 by month).
+Base for every arm: RC = WMEM + recall 2.5 (entry 267, seeds 1-4: 173 of 255 alive, thirst 26). All arms carry --midday-log (changes nothing).
+Arms: RCM = RC + log (also a rerun check: should match RC exactly); SAND = RCM + sand-streams 400; WR = RCM + water-roots 0.1. Seeds 1-4, 365 days.
+Guesses:
+ - RCM matches RC exactly (173 alive, thirst 26) - 90%.
+ - Midday shade: awake people in shade at midday no more often in the hottest dry months than in the wet months - 55% (no learned heat cost?).
+ - SAND: someone opens a sand well at least once in a world - 70%; wells opened at least 100 times a world - 35%; fewer thirst deaths than RC - 40%.
+ - WR: fewer thirst deaths than RC - 50%; alive within +-15 - 60%.
