@@ -554,5 +554,5 @@ The owner: "what they do, body and brain evolve like that, it happens itself". R
 - Hearing a river 500 m unseen: find a source or test both ends.
 
 ## Drives that change with age (owner's idea, 16 Dec 2026; evidence checked)
-- Young females' pull toward infants (infant handling), from the juvenile years and strongest in adolescence: bonobos (2018, adolescent females handle most; mothers later back them), rhesus macaques (juvenile females very interested from early on); "learning to mother" (Maestripieri & Roney review). Check chimpanzee data before building; first-infant survival is the link to the population goal.
+- BUILT 16 Dec as --infant-pull (entry 274). Young females' pull toward infants (infant handling), from the juvenile years and strongest in adolescence: bonobos (2018, adolescent females handle most; mothers later back them), rhesus macaques (juvenile females very interested from early on); "learning to mother" (Maestripieri & Roney review). Check chimpanzee data before building; first-infant survival is the link to the population goal.
 - Old age: interest in new objects gone by early adulthood (already: curiosity fades from 2 to 8 years); the oldest stay interested in others but keep fewer companions (Almeling et al. 2016, Barbary macaques). Not built.

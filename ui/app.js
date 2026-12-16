@@ -347,6 +347,7 @@ function doingHTML(a, S, stage, night) {
   o += '<br><br>' + (a.sex ? 'Female' : 'Male') + ' ' + stage + ', generation ' + a.gen;
   o += '<br>Energy ' + a.e.toFixed(0) + ' · water ' + a.w.toFixed(0) + ' · health ' + a.hp.toFixed(0);
   if (a.sp === 0 && SOC.homGut > 0) o += '<br>Stomach ' + Math.round(100 * Math.min(1, (a.gk || 0) / (SOC.homGutShare * (bodyKg(a) || 40)))) + '% full, still digesting ' + (a.gutE || 0).toFixed(0) + ' energy';
+  if (a.sp === 0 && SOC.infantPull > 0 && a.sex && a.ihT > 0) o += '<br>Time spent beside other mothers\' babies: ' + Math.round(a.ihT / 4) + ' hours';
   if (a.sp === 0 && SOC.ears && a.lastSnd && tick - a.lastSnd.t < 96) {
     const nm = { stone: 'stone striking stone', kill: 'an animal being killed', thunder: 'thunder' }[a.lastSnd.k] || a.lastSnd.k;
     o += '<br>Last heard: ' + nm + ', ' + a.lastSnd.km + ' km away' + (a.lastSnd.st ? ' — it jumped at it' : '');

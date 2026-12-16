@@ -1,0 +1,13 @@
+Entry 274 prediction, written 16 Dec 2026 ~20:15 before any run (owner: pulls come with age - girls feel the mothering pull as they grow).
+Evidence: at Mahale nulliparous subadult female chimpanzees are the most earnest caretakers of others' infants, mothers mostly indifferent
+to infants not their own (Nishida 1983); adolescent female bonobos handle infants most (2018); juvenile female rhesus very interested from
+early on (Maestripieri & Roney review): "learning to mother".
+New switch --infant-pull K (off by default): a female who has not borne young, from a third of the way to maturity, rising to a peak at
+maturity and lasting until her first young, is drawn toward the nearest unweaned infant (not her own) seen within 3 squares; no pull once
+beside it. What she does there is learned. Not modelled: any gain in later mothering skill (no measured size found), so this test can only
+show where young females spend time and whether being near infants changes deaths (theirs or the infants').
+Base: RC = WMEM + recall 2.5, seeds 1-4 (entry 267): 173 of 255 alive. 365 days. Arms: IP1 = infant-pull 1; IP3 = infant-pull 3.
+Guesses:
+ - Young females spend more time beside others' infants in IP3 than IP1 - 85%.
+ - Alive within +-15 of RC's 173 in both arms - 70%.
+ - Juvenile predator deaths lower in IP3 than RC (more company around infants) - 40%.
