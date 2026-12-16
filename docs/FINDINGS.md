@@ -3423,6 +3423,7 @@ SND: 6,761-6,869 lightning strikes a world, none struck anyone (no "struck" or "
 Predictions (written before): LS more thirst (65%) right; TH5 more thirst than TH0 (70%) not testable (fault); lightning kills 0-2 (80%) right; a lightning fire (50%) not counted; kill sounds 100+ a world (60%) wrong (18-24); hunters hear kills 10+ (60%) right; SND alive within 15 (60%) right.
 **Interpretation** Seasonal leaf water is the more realistic rule and costs water in the dry months. Real lightning is as rare a killer as in life. The tree-hole volume must be traced before it can be judged.
 **Strength** Moderate; one seed set. **Lesson** A switch that changes nothing at all is a fault until shown otherwise; check byte-identical outputs.
+**Correction (17 Dec 2026):** the fault was found: in `src/world.js` the switches were set on one long line, and a `//` comment inside it silently switched off every setting after it: `--tree-hole-litres`, `--lightning-real`, `--light-ign`, `--sand-streams`, `--sand-days`, `--water-roots`, `--midday-log` (and `--cg-density`, harmlessly at its default). So TH5 and the lightning harm in SND never ran; their results above say nothing. Fixed (one setting per line); TH5 and SND rerun as entry 281.
 
 ### 271. Stool water counted once: thirst deaths fall from 84 to 74 (126 of 248 alive) but stay far above the 45 without stool; the stool of a wild-fruit diet (about 430 g wet, 0.29 L of water a person a day in the model) is a large water cost — Dec 2026
 

@@ -1,0 +1,4 @@
+Entry 281 prediction, written 17 Dec 2026 ~01:05 before any run. Rerun of entry 272's TH5 and SND arms after the settings-line fault was
+fixed (--tree-hole-litres and --lightning-real were silently off in 272). Same predictions as 272 (written there before 272 ran):
+ - TH5 more thirst deaths than TH0 (272: 19) - 70%.
+ - SND: lightning kills 0-2 people in 4 worlds - 80%; at least one lightning fire in 4 worlds - 50%.

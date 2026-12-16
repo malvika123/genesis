@@ -1,0 +1,8 @@
+TH5 1
+TH5 2
+TH5 3
+TH5 4
+SND 1
+SND 2
+SND 3
+SND 4
