@@ -3406,6 +3406,24 @@ Predictions (written before): thirst within 12 of 45 (60%) right, just (11 fewer
 **Strength** Weak to moderate; one seed set.
 **Lesson** Keep it as a realism fix in the combined world; judge its size only in a repeated run.
 
+### 269. How much water memory matters: none of the memory versions differ; a weak memory (4 places, 1 year) gives 360 of 506 alive and 43 thirst deaths against 355 of 512 and 51 for 12 places and 3 years; memory by strength gives 362 and 359 — memory is no longer what kills — Dec 2026
+
+**Version** survival-fixes branch, new switch `--water-strength TAU` (off by default; numbers in docs/ASSUMPTIONS.md, registered before building). **Data** `data/findings/269-water-strength` (prediction written before).
+**Test** RC world (WMEM + recall 2.5), seeds 1-8, 365 days. RC itself from entries 267 (seeds 1-4) and 268 (seeds 5-8).
+**Result** (8 worlds each)
+
+| Arm | Alive | Hunger | Thirst | Heading to a dried place (rough) | Predator |
+|---|---|---|---|---|---|
+| RC: 12 places, 3 years | 355 of 512 | 53 | 51 | 41 | 53 |
+| M4: 4 places, 1 year | 360 of 506 | 55 | 43 | 30 | 47 |
+| S60: strength, fades over 60 days | 362 of 510 | 49 | 49 | 34 | 49 |
+| S300: strength, fades over 300 days | 359 of 510 | 50 | 51 | 35 | 44 |
+
+Predictions (written before): M4 more thirst deaths (65%) wrong; M4 at least 15 fewer alive (45%) wrong; S300 fewer thirst deaths (50%) wrong (equal); S300 alive within 20 (55%) right; S60 more thirst than S300 (65%) wrong; S60 more thirst than RC (55%) wrong. 1 of 6.
+**Interpretation** With recall on, how many places are kept, for how long, and which are kept makes no difference to survival. The remaining thirst deaths (about 5 a band a year) do not come from forgetting water. Most still die on the way to a place that had dried (the rough count), so the cause is when and where they go in the dry months, or how far real water is, not memory.
+**Strength** Good: 8 worlds an arm, all within noise of each other.
+**Lesson** Stop working on memory. Next: what real dry-season behaviour the model lacks (staying near lasting water as the dry months come; Hadza camps move to permanent water, Marlowe 2010), and the leaf water fix (entry 272).
+
 ### 265. Stool and noises: with stool, thirst deaths nearly double (84 against 45; 116 of 246 alive) because the stool's water is counted twice; with noises, thunder was never heard and no one was startled, because the valley had no lightning at all — Dec 2026
 
 **Version** survival-fixes branch, switches `--feces 36`, `--noises` with `--strike-sound` (off by default). **Data** `data/findings/265-feces-noises` (prediction written before).
