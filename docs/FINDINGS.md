@@ -3378,6 +3378,24 @@ caps within a decade, and the band whittled down by one kind or another until no
 
 **Trust.** High for the split (large counts, four worlds); the root share depends on one assumption.
 
+### 264. A stomach and the sound of stone: with a stomach, hunger deaths fall from 25 to 7 but thirst deaths rise from 45 to 61 (not understood) and 157 of 253 are alive (WMEM 170); stone strikes heard 10,000-22,000 times a world change little (157 alive, thirst 40) — Dec 2026
+
+**Version** survival-fixes branch, switches `--hom-gut 6` and `--strike-sound` (off by default; see the prediction file for the evidence). **Data** `data/findings/264-gut-and-sound` (prediction written before).
+**Test** WMEM world (261), seeds 1-4, 365 days.
+**Result**
+
+| Arm | Alive | Hunger | Thirst | Predator |
+|---|---|---|---|---|
+| WMEM (261) | 170 of 254 | 25 | 45 | 14 |
+| GUT stomach | 157 of 253 | 7 | 61 | 28 |
+| SND stone sound | 157 of 253 | 31 | 40 | 25 |
+
+With the stomach, adults spend about twice as many steps eating (seed 1: 42,723 against 22,505 male eat steps) and are felt full far more often. Stone strikes were heard 11,588 / 16,228 / 21,944 / 10,491 times in the four worlds.
+Predictions (written before): GUT more hunger deaths (55%) wrong (7 against 25); GUT alive within 20 (55%) right (-13); GUT thirst changes by under 12 (60%) wrong (+16); SND alive within 15 (75%) right (-13); SND more strikes per person (30%) not measured.
+**Interpretation** A stomach smooths energy: food eaten when the body is full is kept, not lost, so few starve. Why thirst rises is not known: perhaps eating many small meals keeps them on food squares, away from water, or bites that do not fit are wasted along with their water. Needs a record of water from food per day before the stomach can join the combined world. Sound: as expected, turning to look changes little in a year; it matters only later, for watching and copying stone work.
+**Strength** Moderate for the hunger fall (large); weak for the rest (one seed set; predator deaths swing between arms).
+**Lesson** A first read of a diagnostic counter ("food gain") looked like the stomach stopping food water; it counts energy rising at the eating step, which a stomach delays by design. Check what a counter measures before reading it.
+
 ### 263. Water by kind of food: giving each food its own water (leaves wetter, roots and nuts drier) lowers thirst deaths from 45 to 34 and lifts alive from 170 to 188 of 256 on seeds 1-4; not repeated — Dec 2026
 
 **Version** survival-fixes branch, switch `--food-water-kind` (off by default): water per kcal against the apes' 2.8 mL/kcal turnover (Pontzer et al. 2021) plus 0.12 mL/kcal from burning food: fruit 0.61, leaves 0.94, roots and corms 0.33, meat 0.26, termites 0.19, nuts and marrow 0.04 (all foods were 0.55 for plants before). **Data** `data/findings/263-food-water-kind` (prediction written before).
