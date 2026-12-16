@@ -1,0 +1,18 @@
+Entry 272 prediction, written 16 Dec 2026 ~18:30 before any run (owner: "fix 1-6 now", after the realism audit
+docs/reviews/2026-12-16-realism-audit.md). Numbers registered first in docs/ASSUMPTIONS.md. All switches off by default.
+Base for every arm: RC = WMEM (ALL + 12 water places, 3-year keep, river heard at 500 m) + recall 2.5; RC seeds 1-4 (entry 267): 173 of 255
+alive, thirst 26, hunger 24, predators 32. Seeds 1-4, 365 days.
+Fixes:
+ 1 --leaf-season: leaf water follows soil water, about 78% wet to 55% dry (old: one value all year, 0.55 of turnover a kcal).
+ 2 --tree-hole-litres 5: a square's tree holes hold 5 litres and drinking uses them up (old: never run dry).
+ 3 (stool counted twice: --feces-net, test 271).
+ 4 herd kills: no code change needed - the hunted herd animal dies in the same attack step that makes the kill sound; the hearing hid it.
+ 5 --ears-all: hunters and grazers also hear stone, kill and thunder sounds by their own hearing curves; they turn toward them and startle.
+ 6 --lightning-real: valley strikes also hit the ground: kill within 10 m, hurt within 30 m, light fully dry fuel with chance 0.01.
+Arms: LS = RC + leaf-season; TH0 = RC + tree holes 30 days (never empty); TH5 = TH0 + 5 litres a square;
+ SND = RC + noises + strike-sound + ears + ears-all + lightning-real.
+Guesses:
+ - LS more thirst deaths than RC's 26 (dry-season leaves give less water than before) - 65%.
+ - TH5 more thirst deaths than TH0 (holes now run dry) - 70%.
+ - SND: lightning kills 0-2 people in 4 worlds - 80%; at least one lightning fire in 4 worlds - 50%; kill sounds made at least 100 a world - 60%;
+   hunters hear kill sounds at least 10 times a world - 60%; alive within +-15 of RC's 173 - 60%.

@@ -82,6 +82,27 @@ function sim() {
       for (const a of ag) {
         if (a.dead || a.sp === 3) continue;
         const d = Math.hypot(dxw(a.x - b.x), a.y - b.y);
+        // --lightning-real (entry 272): one real strike, somewhere in a 250 m square. Ground current kills within about 9-10 m and
+        // injures out to 15-30 m (Environment Canada; US National Weather Service: ground current is the main killer of livestock).
+        // Being in the same square puts the body within 10 m of the strike with chance pi x 10^2 / 62,500 = 0.005, within 30 m 0.045.
+        if (b.real) {
+          if (d >= 0.5) continue;
+          const r = rnd();
+          if (r < 0.005) {
+            a.hp -= 60;
+            a.painA = 1;
+            if (a.hp <= 0) { a.dead = true; a.cause = 'struck by lightning'; }
+            if (a.sp === 0) log(a.name + ' was struck by lightning.');
+            a.ev[0] = 'it was struck by lightning on day ' + dn;
+            if (globalThis.__SS) globalThis.__SS.struck = (globalThis.__SS.struck || 0) + 1;
+          } else if (r < 0.045) {
+            a.painA = Math.min(1, a.painA + 0.3);
+            a.fear = Math.min(1, a.fear + 0.6);
+            a.ev[0] = 'lightning struck the ground close by on day ' + dn;
+            if (globalThis.__SS) globalThis.__SS.shocked = (globalThis.__SS.shocked || 0) + 1;
+          }
+          continue;
+        }
         // a strike lands somewhere in its 3 km square; being hit yourself is very rare
         if (d < 0.5 && rnd() < 0.002) {
           a.hp -= 60;
@@ -1317,7 +1338,17 @@ function sim() {
       if (only) for (let yy = -1; yy <= 1 && only; yy++) for (let xx = -1; xx <= 1; xx++) { const j = idx(a.x + xx, clamp(a.y + yy, 0, H - 1)); if (drinkable(j) && !treeHoleOnly(j)) { only = false; break; } }
       if (globalThis.__WS && a.sp === 0) { const Q = globalThis.__WS; Q.drinks = (Q.drinks || 0) + 1; if (only) Q.treeHole = (Q.treeHole || 0) + 1; else if (SPRING !== null) { let sp = false; for (let yy = -1; yy <= 1 && !sp; yy++) for (let xx = -1; xx <= 1; xx++) { const j = idx(a.x + xx, clamp(a.y + yy, 0, H - 1)); if (SPRING[j] && !water[j] && !PUD[j]) { sp = true; break; } } if (sp) Q.spring = (Q.spring || 0) + 1; } if (a.w < 30) Q.thirsty = (Q.thirsty || 0) + 1; } // diagnostic only (entry 261)
       const thBefore = 1 - a.w / 100;
-      a.w = Math.min(100, a.w + (only ? 5 : 20)); // --tree-holes (entry 261): sponging from a tree hole gets about a quarter of a drink a step (an assumption)
+      a.w = Math.min(100, a.w + (only ? 5 : 20));
+      // --tree-hole-litres L (entry 272, off = 0): the tree holes of a square hold L litres when full, and what is drunk is gone
+      // (no measured hole volumes or densities for East Africa were found: rot holes hold from a few millilitres to litres; L is an assumption)
+      if (only && SOC.treeHoleL > 0) {
+        let need = (5 * 0.0009 * (bodyKg(a) || 40)) / SOC.treeHoleL; // litres drunk, as a share of the square's holes
+        for (let yy = -1; yy <= 1 && need > 0; yy++)
+          for (let xx = -1; xx <= 1 && need > 0; xx++) {
+            const j = idx(a.x + xx, clamp(a.y + yy, 0, H - 1));
+            if (TH[j] > 0.05) { const t = Math.min(TH[j], need); TH[j] -= t; need -= t; }
+          }
+      } // --tree-holes (entry 261): sponging from a tree hole gets about a quarter of a drink a step (an assumption)
       if (SOC.waterPlaces > 0 && a.sp === 0) addWaterPlace(a, wx(a.x), a.y, thBefore); // a place where it drank is remembered, more strongly the thirstier it was (--water-strength)
       crocTry(a);
       // drinking from a puddle uses it up a little
@@ -2162,7 +2193,13 @@ function ledgerEat(a, units, cls) {
     // termites about 60% water at about 1.5 kcal a gram -> 0.4; nuts and marrow dry -> 0. (Standard food-composition values; wild-food
     // energy per gram is uncertain and registered as an assumption.)
     const FWK = { fruit: 1.6, leaf: 2.5, root: 0.8, meat: 0.6, insect: 0.4, nut: 0, marrow: 0 },
-      r = SOC.foodWaterKind ? ((FWK[cls] ?? 0) + 0.12) / 2.8 : cls === 'fruit' || cls === 'leaf' || cls === 'root' ? SOC.foodWater : cls === 'meat' || cls === 'insect' ? 0.22 : 0,
+      // --leaf-season (entry 272, off): leaves are not equally wet all year. Fresh leaves of a well-watered plant are about 78% water;
+      // as the soil dries the leaves left are older and drier, about 55% (assumptions inside the usual 45-85% for leaves; water content
+      // falls from early to late dry season in about half the plants antelope eat, Gorongosa, J Anim Ecol 2025; browsers eat mostly mature
+      // leaves, young ones only early in the rains). Water share w follows the soil's plant water here; energy a gram follows the dry matter
+      // (1 - w) x 1.36 kcal a gram, matching 0.3 kcal a gram at 78% water, so mL a kcal = w / ((1 - w) x 1.36): 2.6 wet, 0.9 dry.
+      lw = cls === 'leaf' && SOC.leafSeason && MOIST ? 0.55 + 0.23 * clamp(MOIST[idx(a.x, a.y)] / 0.5, 0, 1) : 0,
+      r = lw ? (lw / ((1 - lw) * 1.36) + 0.12) / 2.8 : SOC.foodWaterKind ? ((FWK[cls] ?? 0) + 0.12) / 2.8 : cls === 'fruit' || cls === 'leaf' || cls === 'root' ? SOC.foodWater : cls === 'meat' || cls === 'insect' ? 0.22 : 0,
       dayW = SOC.thirstDays > 0 ? 100 / SOC.thirstDays : a.S.dW;
     if (r > 0) a.w = Math.min(100, a.w + (units / (a.S.dE * BURN(a))) * dayW * r);
   }
@@ -2479,7 +2516,7 @@ function fixedHabit(a) {
 function d1(x, y, cx, cy) { return Math.abs(x - cx) <= 1 && Math.abs(y - cy) <= 1; }
 const leafy = (a, i) => a.sp === 0 && SOC.leaves && a.S.leaf > 0 && tree[i] > (SOC.coverCut > 0 ? SOC.coverCut : 0.3) && !water[i] && (!SOC.youngLeaves || YL[i] > 0.05);
 // treeMin: the cover a square needs to have a tree to sleep up (0.4 was set for the globe's 3 km squares, where it means a forest); nestPull: how strongly dusk pulls an ape up it (both: docs/design/tree-nests.md)
-const SOC = { fecesNet: false, cgDensity: 2, ears: false, waterStrength: 0, waterLasting: false, waterTrust: 0, waterRecall: 0, feces: 0, noises: false, strikeSound: false, homGut: 0, homGutShare: 0.05, foodWaterKind: false, springs: 0, treeHoles: 0, waterPlaces: 0, waterMemDays: 0, waterHear: 0, croc: 0, crocShare: 0, crocSeed: 0, sedgeRate: 0, oneVoice: false, mateReady: 0, bodyReserve: 0, founderNursing: false, coverCut: 0, digNet: false, drinkLitres: false, diurnal: 0, passFix: false, mateHunger: false, mateCredit: false, giveHandful: false, starveSlow: 0, adaptiveReward: false, smallPreySense: false, bodyHeat: false, sunHeat: 0, waterCool: 6, actPhys: false, palRest: 0, meatSame: false, foodWater: 0, workHeat: 0, confront: false, aversionDays: 0, passCd: 4, homTry: 1, valleyPrey: false, kidPull: 1, noBigAtk: false, treeMin: 0.4, nestPull: 1, valleySpeed: 1, openValley: false, dexterity: false, dexMean: 0.75, homAvoid: false, atkHom: 0.6, atkHomEasy: 0.9, realDens: false, densMul: 1, densZone: 1, densTau: 5, extraN: 2, extraHerdN: 2, youngLeaves: false, ylRate: 0.03, ylRed: 0.6, colourEye: false, tasteK: 0, termites: false, moundDens: 1, termRate: 0.05, termVal: 120, bodyModel: false, bodySpread: 0.08, growFloor: 0.2, catchUp: 0.3, growEnd: 16, protW: 1, effRef: 400, musShareF: 0.37, musShareM: 0.45, musGain: 0.0007, musLoss: 0.003, ledger: false, fullBrakeOn: true, fullBrake: 12, atkP: 0.6, atkEasy: 0.9, fruitCal: true, fruitHang: 1 / 12, mutP: 0.2, mutStep: 0.3, wireMutP: 0.03, wireMutSd: 0.4, digAct: true, preyFlight: true, campFix: true, cutAct: true, cutKg: 0.75, fleshOnly: true, fleshShare: 0.5, rotBySize: true, marrowKg: true, marrowFrac: 0.0025, marrowKcal: 7860, stickHumid: true, brandByDry: true, fireNatural: true, rotByKg: true, homMeatKg: true, biteBareKg: 0.25, biteFlakeKg: 0.75, meatKcal: 1140, herdYoung: true, youngShare: 0.25, forestPrey: 1000, meatMemory: true, keepKill: true, homStrikeKg: true, huntPull: true, atkFixed: 0.25, gut: true, gutShare: 0.25, digestH: 24, mealSleep: 2, preyMap: false, preyLevel: 5000, buffShare: 0.5, preyRegrow: 0.3, preyZone: 1, preyRule: 'soft', bigK: 2, preyMaxX: 1, smallPrey: true, maxPreyKg: 15, marrow: true, marrowShare: 0.15, marrowVal: 110, digStick: 0.55, digFlake: 0.4, digStone: 0.3, digBare: 0.15, sedges: true, sedgeCap: 0.5, africanNuts: true, rootVal: 80, voiceGenes: true, fireMaking: true, founderElders: 0.12, brainCost: true, brainF: 0.1, carry: true, carryAge: 2, walkE: true, walkJ: 4, pal: 1.7, growBodies: true, massF: 30, massM: 42, swimLearn: true, swimDeep: 0.02, swimShallow: 0.004, swimWatch: false, homFish: false, huntP: 0.25, flakeP: 0.05, cutFlake: 0.35, cutBare: 0.12, hairy: true, hardNuts: true, nutP0: 0.02, nutCeil: 0.83, nutG: 1 - Math.pow(0.2, 1 / 500), copyNuts: true, fireWatch: false, copying: true, copyByResult: true, copySeq: true, copyClose: true, copyWorked: true, backReplay: true, calmValue: true, grassPull: false, disease: true, diseaseRate: 1 / 7, cycleChance: true, conceive: 0.2, nearPrey: true, preyRadius: 8, rescue: true, rescueRate: 1, rescueBelow: 4, newMating: true, maleWaitH: 1, vicarGene: true, peopleCap: false, apeCare: true, refeed: true, refeedAt: 20, momPull: true, needEye: false, babyNoAttack: true, watchWho: false, watchWhat: false, noPathCopy: false, noVoiceCopy: false, honestHurt: false, watchSuccess: false, watchSteps: 2, peerHi: 0.5, peerLo: 0.19, peerTool: 3, peerMom: 3, copyThin: 0, cycle: true, mood: true, oneMove: true, temper: true, pcare: true, hungerFirst: true, hungerK: 6, practice: false, flight: true, kleiber: true, grassEye: false, loss: true, resume: 74 / 365, lust: 2, leaves: true, vic: true, pick: true, sound: true, calls: true, modern: false, home: true, earth: false, care: true, shelter: true, shield: false, trees: true },
+const SOC = { lightningReal: false, lightIgn: 0.01, earsAll: false, treeHoleL: 0, leafSeason: false, fecesNet: false, cgDensity: 2, ears: false, waterStrength: 0, waterLasting: false, waterTrust: 0, waterRecall: 0, feces: 0, noises: false, strikeSound: false, homGut: 0, homGutShare: 0.05, foodWaterKind: false, springs: 0, treeHoles: 0, waterPlaces: 0, waterMemDays: 0, waterHear: 0, croc: 0, crocShare: 0, crocSeed: 0, sedgeRate: 0, oneVoice: false, mateReady: 0, bodyReserve: 0, founderNursing: false, coverCut: 0, digNet: false, drinkLitres: false, diurnal: 0, passFix: false, mateHunger: false, mateCredit: false, giveHandful: false, starveSlow: 0, adaptiveReward: false, smallPreySense: false, bodyHeat: false, sunHeat: 0, waterCool: 6, actPhys: false, palRest: 0, meatSame: false, foodWater: 0, workHeat: 0, confront: false, aversionDays: 0, passCd: 4, homTry: 1, valleyPrey: false, kidPull: 1, noBigAtk: false, treeMin: 0.4, nestPull: 1, valleySpeed: 1, openValley: false, dexterity: false, dexMean: 0.75, homAvoid: false, atkHom: 0.6, atkHomEasy: 0.9, realDens: false, densMul: 1, densZone: 1, densTau: 5, extraN: 2, extraHerdN: 2, youngLeaves: false, ylRate: 0.03, ylRed: 0.6, colourEye: false, tasteK: 0, termites: false, moundDens: 1, termRate: 0.05, termVal: 120, bodyModel: false, bodySpread: 0.08, growFloor: 0.2, catchUp: 0.3, growEnd: 16, protW: 1, effRef: 400, musShareF: 0.37, musShareM: 0.45, musGain: 0.0007, musLoss: 0.003, ledger: false, fullBrakeOn: true, fullBrake: 12, atkP: 0.6, atkEasy: 0.9, fruitCal: true, fruitHang: 1 / 12, mutP: 0.2, mutStep: 0.3, wireMutP: 0.03, wireMutSd: 0.4, digAct: true, preyFlight: true, campFix: true, cutAct: true, cutKg: 0.75, fleshOnly: true, fleshShare: 0.5, rotBySize: true, marrowKg: true, marrowFrac: 0.0025, marrowKcal: 7860, stickHumid: true, brandByDry: true, fireNatural: true, rotByKg: true, homMeatKg: true, biteBareKg: 0.25, biteFlakeKg: 0.75, meatKcal: 1140, herdYoung: true, youngShare: 0.25, forestPrey: 1000, meatMemory: true, keepKill: true, homStrikeKg: true, huntPull: true, atkFixed: 0.25, gut: true, gutShare: 0.25, digestH: 24, mealSleep: 2, preyMap: false, preyLevel: 5000, buffShare: 0.5, preyRegrow: 0.3, preyZone: 1, preyRule: 'soft', bigK: 2, preyMaxX: 1, smallPrey: true, maxPreyKg: 15, marrow: true, marrowShare: 0.15, marrowVal: 110, digStick: 0.55, digFlake: 0.4, digStone: 0.3, digBare: 0.15, sedges: true, sedgeCap: 0.5, africanNuts: true, rootVal: 80, voiceGenes: true, fireMaking: true, founderElders: 0.12, brainCost: true, brainF: 0.1, carry: true, carryAge: 2, walkE: true, walkJ: 4, pal: 1.7, growBodies: true, massF: 30, massM: 42, swimLearn: true, swimDeep: 0.02, swimShallow: 0.004, swimWatch: false, homFish: false, huntP: 0.25, flakeP: 0.05, cutFlake: 0.35, cutBare: 0.12, hairy: true, hardNuts: true, nutP0: 0.02, nutCeil: 0.83, nutG: 1 - Math.pow(0.2, 1 / 500), copyNuts: true, fireWatch: false, copying: true, copyByResult: true, copySeq: true, copyClose: true, copyWorked: true, backReplay: true, calmValue: true, grassPull: false, disease: true, diseaseRate: 1 / 7, cycleChance: true, conceive: 0.2, nearPrey: true, preyRadius: 8, rescue: true, rescueRate: 1, rescueBelow: 4, newMating: true, maleWaitH: 1, vicarGene: true, peopleCap: false, apeCare: true, refeed: true, refeedAt: 20, momPull: true, needEye: false, babyNoAttack: true, watchWho: false, watchWhat: false, noPathCopy: false, noVoiceCopy: false, honestHurt: false, watchSuccess: false, watchSteps: 2, peerHi: 0.5, peerLo: 0.19, peerTool: 3, peerMom: 3, copyThin: 0, cycle: true, mood: true, oneMove: true, temper: true, pcare: true, hungerFirst: true, hungerK: 6, practice: false, flight: true, kleiber: true, grassEye: false, loss: true, resume: 74 / 365, lust: 2, leaves: true, vic: true, pick: true, sound: true, calls: true, modern: false, home: true, earth: false, care: true, shelter: true, shield: false, trees: true },
   OUCH = [],
   PREPARED = { bitten: 1, killed: 1, prey: 0.9, fire: 1, fall: 1, drowned: 1, berries: 1, meat: 1, lightning: 0.6, wounds: 0.5 },
   OUCHW = {
@@ -2840,6 +2877,7 @@ function passStrikes() {
   STRIKESND = [];
 }
 function hearStrike(a) {
+  if (SOC.ears && SOC.earsAll && a.sp !== 3 && STRIKEHEARD.length) return hearAll(a); // --ears-all (entry 272): every animal with ears, not only hominins
   if (!(SOC.strikeSound || SOC.noises) || a.sp !== 0 || !STRIKEHEARD.length) return;
   if (SOC.ears) return hearAll(a);
   // --noises (entry 266): the startle reflex - a sudden sound above about 85 dB at the ear (humans: startle needs about 80-90 dB; Davis 1984)
@@ -2887,12 +2925,12 @@ function hearAll(a) {
     if (c.k === 'thunder' ? dKm > (night ? 25 : 16) : c.L - 20 * Math.log10(Math.max(1, dKm * 1000)) < -10) continue; // shadow; or too faint even for the best ear
     const L = received(c, a.x, a.y), over = L - hearFloor(a.sp, j, c.f);
     if (over <= 0) continue;
-    if (globalThis.__SS) { const Q = globalThis.__SS; Q.heard = (Q.heard || 0) + 1; Q['heard_' + c.k] = (Q['heard_' + c.k] || 0) + 1; }
+    if (globalThis.__SS) { const Q = globalThis.__SS, p = a.sp ? 'sp' + a.sp + '_' : ''; Q[p + 'heard'] = (Q[p + 'heard'] || 0) + 1; Q[p + 'heard_' + c.k] = (Q[p + 'heard_' + c.k] || 0) + 1; }
     if (!startled && L > 85) {
       startled = true;
       a.fear = Math.min(1, (a.fear || 0) + 0.3);
       if (a.asleep) a.asleep = false;
-      if (globalThis.__SS) { const Q = globalThis.__SS; Q.startle = (Q.startle || 0) + 1; Q['startle_' + c.k] = (Q['startle_' + c.k] || 0) + 1; }
+      if (globalThis.__SS) { const Q = globalThis.__SS, p = a.sp ? 'sp' + a.sp + '_' : ''; Q[p + 'startle'] = (Q[p + 'startle'] || 0) + 1; Q[p + 'startle_' + c.k] = (Q[p + 'startle_' + c.k] || 0) + 1; }
     }
     if (over > best) { best = over; bs = c; }
   }

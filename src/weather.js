@@ -226,7 +226,9 @@ function updateWeather() {
     let lam = (SOC.cgDensity * W * H * 0.0625 * VRAIN) / (VLT.m * SOC.valleyRainScale * vfRainK(rec) * TY);
     for (; lam > 0; lam -= 1)
       if (lam >= 1 || rnd() < lam) {
-        STRIKESND.push({ x: (rnd() * W) | 0, y: (rnd() * H) | 0, a: null, L: 160, f: 100, k: 'thunder' });
+        const sx = (rnd() * W) | 0, sy = (rnd() * H) | 0;
+        STRIKESND.push({ x: sx, y: sy, a: null, L: 160, f: 100, k: 'thunder' });
+        if (SOC.lightningReal) STRIKES.push({ x: sx, y: sy, t: tick, real: true }); // --lightning-real (entry 272): it also hits the ground
         if (globalThis.__SS) globalThis.__SS.lightning = (globalThis.__SS.lightning || 0) + 1;
       }
   }

@@ -79,8 +79,11 @@ function updateFire() {
     const i = b.y * W + b.x;
     if (fuelOf(i) < 0.06) continue;
     // each strike here stands for the many real flashes of a storm, so on dry fuel one often catches
+    // --lightning-real (entry 272): one real strike, not a storm's worth: it lights dry fuel with chance SOC.lightIgn x dryness (0.01: an
+    // assumption; no per-strike figure for African savanna found; lightning lights about a third of southern African wildfires, people
+    // the rest today, and lightning fires come when the lightning peak meets dry fuel: Nature Geoscience 2023)
     const d = dryness(i),
-      p = 0.6 * d * (RAIN[i] > 0.008 ? 0.3 : 1);
+      p = (b.real ? SOC.lightIgn : 0.6) * d * (RAIN[i] > 0.008 ? 0.3 : 1);
     if (rnd() < p) {
       if (d > 0.4) ignite(i, 0.15);
       else SMOL[i] = DAY;
