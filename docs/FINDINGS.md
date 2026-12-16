@@ -3406,6 +3406,24 @@ Predictions (written before): thirst within 12 of 45 (60%) right, just (11 fewer
 **Strength** Weak to moderate; one seed set.
 **Lesson** Keep it as a realism fix in the combined world; judge its size only in a repeated run.
 
+### 265. Stool and noises: with stool, thirst deaths nearly double (84 against 45; 116 of 246 alive) because the stool's water is counted twice; with noises, thunder was never heard and no one was startled, because the valley had no lightning at all — Dec 2026
+
+**Version** survival-fixes branch, switches `--feces 36`, `--noises` with `--strike-sound` (off by default). **Data** `data/findings/265-feces-noises` (prediction written before).
+**Test** WMEM world (261), seeds 1-4, 365 days.
+**Result**
+
+| Arm | Alive | Hunger | Thirst | Predator | Other |
+|---|---|---|---|---|---|
+| WMEM (261) | 170 of 254 | 25 | 45 | 14 | 0 |
+| FEC stool | 116 of 246 | 25 | 84 | 15 | 6 |
+| NOI noises | 159 of 255 | 35 | 43 | 18 | 0 |
+
+Stool (four worlds): 123,000-191,000 passed a world, about 64 g each, about 6-7 a person a day (wild chimpanzees 6.7: Wrangham et al. 1994), 313-935 forced, 128-230 bouts of diarrhoea. Noises: stone strikes heard 9,790-24,349 times a world; kills 1-7; thunder 0; startles 0.
+Predictions (written before): FEC more thirst deaths (60%) right but for a wrong reason; FEC fewer alive (60%) right, same; stools 2-8 a day (75%) right; NOI alive within 15 (70%) right (-11); startles raise night predator deaths (20%) not testable (no startles).
+**Interpretation** Two faults of the build, not findings about the world. (1) The daily water drain (100 units over 5 thirst days) is set from how fast an ape dries out with nothing to drink, which already includes stool water; --feces takes about 0.3 L a day more on top. Fix: with --feces, take stool water out of the base drain (to build). (2) The valley's rain is a station record and the model's own storm clouds almost never form there, so no lightning (60-day probe: 0 strikes); and only the loudest sound counted, with a 3 km cut, so kills were hidden by nearby stone strikes. Fixed by `--ears` (entry 270).
+**Strength** The FEC and NOI survival numbers say nothing about real stool or real sound until the faults are fixed.
+**Lesson** Every new body loss must be checked against what the base drain already holds; every new sound must be counted at its source before it is counted at the ear.
+
 ### 268. Knowing which water lasts: recall repeats on new worlds (thirst 39 to 25, 182 alive); with lasting water added, 382 of 509 are alive over 8 worlds (75%, the best so far; WMEM 337 of 512, ALL 292 of 502) and fewer die walking to dried places (26 against 41); on seeds 1-4 thirst deaths did not fall (27 against 26) — Dec 2026
 
 **Version** survival-fixes branch, new switch `--water-lasting` (off by default): a place found dry is kept and marked dry; a place is expected wet only if seen wet for at least as long as since last seen (assumption; evidence for turning to lasting water in the dry season: Altmann & Altmann 1970, Marlowe 2010, Foley et al. 2008, Pruetz 2007). **Data** `data/findings/268-water-lasting` (prediction written before).
