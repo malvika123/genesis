@@ -1,0 +1,16 @@
+Entry 273 prediction, written 16 Dec 2026 ~19:55 before any run (owner asked whether hominins passed on survival knowledge; no language at
+2.5 Ma, but young apes learn by travelling with their mothers and groups move together).
+Evidence: baboon troops move collectively and follow where several members head, not the dominant (Strandburg-Peshkin et al. 2015, Science);
+savanna chimpanzees centre dry-season ranging on fallback water and sometimes move en masse to another part of the range (Mt Assirik 1982;
+Kent thesis on chimpanzee water use); elephant families with older matriarchs survived drought better (Foley et al. 2008).
+No new code: the existing switch --follow K (entry 161; inborn pull toward own kind seen a little way off, none once close), and --follow-cap N
+(entry 163; no pull once others are in N of 8 directions). In the November world (no real water or weather) follow 10 cut predator deaths
+but raised hunger deaths, with no gain in survival (entries 162-163). Not yet tried in the real-water world.
+Base: RC = WMEM + recall 2.5, seeds 1-4 (entry 267): 173 of 255 alive, thirst 26, hunger 24, predators 32. 365 days.
+Arms: F3 = RC + follow 3; F3C = RC + follow 3 + follow-cap 3.
+Guesses:
+ - F3 fewer predator deaths than RC's 32 - 65%.
+ - F3 fewer thirst deaths than RC's 26 (the thirsty move with others who head for water) - 45%.
+ - F3 more hunger deaths than RC's 24 (crowding at food) - 55%.
+ - F3 alive more than RC's 173 by at least 10 - 35%.
+ - F3C between RC and F3 on every cause - 40%.
