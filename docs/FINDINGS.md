@@ -3406,6 +3406,24 @@ Predictions (written before): thirst within 12 of 45 (60%) right, just (11 fewer
 **Strength** Weak to moderate; one seed set.
 **Lesson** Keep it as a realism fix in the combined world; judge its size only in a repeated run.
 
+### 272. Five realism fixes: drier leaves in the dry season raise thirst deaths (37 against 26) as predicted; every animal hearing plus real lightning: nobody struck in 6,800 strikes a world, hunters startled about 10,000 times, predator deaths 18 against 32 (not shown to be caused); tree holes with a volume gave exactly the same result as without - the volume never took effect (a fault, not found yet) — Dec 2026
+
+**Version** survival-fixes branch, `--leaf-season`, `--tree-hole-litres`, `--ears-all`, `--lightning-real` (off by default; numbers in docs/ASSUMPTIONS.md; audit docs/reviews/2026-12-16-realism-audit.md). **Data** `data/findings/272-realism-fixes` (prediction written before).
+**Test** RC world (WMEM + recall 2.5), seeds 1-4, 365 days. RC: 173 of 255 alive, thirst 26, hunger 24, predators 32.
+**Result**
+
+| Arm | Alive | Hunger | Thirst | Predator |
+|---|---|---|---|---|
+| LS leaf water by season | 184 of 258 | 17 | 37 | 18 |
+| SND ears for all + real lightning (+ noises, strike sound) | 177 of 250 | 30 | 25 | 18 |
+| TH0 tree holes, never empty | 169 of 252 | 39 | 19 | 22 |
+| TH5 tree holes, 5 litres | identical to TH0 | | | |
+
+SND: 6,761-6,869 lightning strikes a world, none struck anyone (no "struck" or "shocked" counts); kill sounds made 18-24 a world, hunters heard kills 25-55 times; grazers startled about 1,800-2,200 times and hunters about 9,750-11,400. TH0 and TH5: 44,436 tree-hole drinks in seed 1, yet both runs are byte-identical, so the volume code never ran.
+Predictions (written before): LS more thirst (65%) right; TH5 more thirst than TH0 (70%) not testable (fault); lightning kills 0-2 (80%) right; a lightning fire (50%) not counted; kill sounds 100+ a world (60%) wrong (18-24); hunters hear kills 10+ (60%) right; SND alive within 15 (60%) right.
+**Interpretation** Seasonal leaf water is the more realistic rule and costs water in the dry months. Real lightning is as rare a killer as in life. The tree-hole volume must be traced before it can be judged.
+**Strength** Moderate; one seed set. **Lesson** A switch that changes nothing at all is a fault until shown otherwise; check byte-identical outputs.
+
 ### 271. Stool water counted once: thirst deaths fall from 84 to 74 (126 of 248 alive) but stay far above the 45 without stool; the stool of a wild-fruit diet (about 430 g wet, 0.29 L of water a person a day in the model) is a large water cost — Dec 2026
 
 **Version** survival-fixes branch, `--feces-net` (off by default). **Data** `data/findings/271-feces-net` (prediction written before). **Test** WMEM + feces 36 + feces-net, seeds 1-4, 365 days.
