@@ -3406,6 +3406,14 @@ Predictions (written before): thirst within 12 of 45 (60%) right, just (11 fewer
 **Strength** Weak to moderate; one seed set.
 **Lesson** Keep it as a realism fix in the combined world; judge its size only in a repeated run.
 
+### 271. Stool water counted once: thirst deaths fall from 84 to 74 (126 of 248 alive) but stay far above the 45 without stool; the stool of a wild-fruit diet (about 430 g wet, 0.29 L of water a person a day in the model) is a large water cost — Dec 2026
+
+**Version** survival-fixes branch, `--feces-net` (off by default). **Data** `data/findings/271-feces-net` (prediction written before). **Test** WMEM + feces 36 + feces-net, seeds 1-4, 365 days.
+**Result** FECN 126 of 248 alive, thirst 74, hunger 24, predators 21 (FEC 116 of 246, thirst 84; WMEM 170 of 254, thirst 45).
+Predictions (written before): below 84 (70%) right; above 45 (75%) right; alive between 116 and 170 (70%) right. 3 of 3.
+**Interpretation** Only 2.4 of the model's about 8 water units a day of stool water was double counted; the rest is the model's claim that a wild-fruit diet passes about 430 g of wet stool a day. That rests on assumed dry stool per kcal (fruit 0.16 g) and 70% water; no wild chimpanzee daily stool mass was found (gorillas 0.4-3.6 kg a day). If real, real apes must get more water from food or lose less elsewhere than the model says.
+**Strength** Moderate; one seed set. **Lesson** Before --feces joins the combined world, find a measured daily stool mass and water share for a wild ape, and check the food-water side against total water turnover (Pontzer et al. 2021).
+
 ### 270. Ears: thunder is now heard (150,000-177,000 times a world, about 2,800 a person a year) and startles about 150 times a person a year; kill sounds heard 9-31 times a world (was 1-7); survival unchanged (163 of 253 against 159) — Dec 2026
 
 **Version** survival-fixes branch, `--ears` (off by default; numbers in docs/ASSUMPTIONS.md). **Data** `data/findings/270-ears` (prediction written before). **Test** NOI world (265) + ears, seeds 1-4, 365 days.
