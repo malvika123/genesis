@@ -3397,6 +3397,27 @@ Predictions (written before): RC on 5-8 below WMEM's 39 (70%) right (25); RCL be
 **Strength** Good for recall (repeated); moderate for lasting water (better on both seed sets for alive, mixed for thirst).
 **Lesson** The remaining thirst deaths need their own record (where, how far from the river, which month) before the next fix.
 
+### 268. Knowing which water lasts: with recall and lasting water 382 of 509 are alive over 8 worlds, the most yet (WMEM 337); fewer die walking to a dried place on both seed sets (14 against 23, 12 against 18); thirst deaths fall on seeds 5-8 (17 against 25) but not on seeds 1-4 (27 against 26); recall's own gain repeats on new worlds (thirst 25 against 39) — Dec 2026
+
+**Version** survival-fixes branch, switch `--water-lasting` (off by default) with `--water-recall 2.5`. **Data** `data/findings/268-water-lasting` (prediction written before); tally `node tools/tally-runs.js data/findings/268-water-lasting`.
+**Added** A place found dry is kept in memory, marked dry and skipped until seen wet again; a place is expected to still hold water only if it has been seen wet for at least as long as it has been since it was last seen; the nearest such place is chosen, else the nearest of the rest. Each person learns it only from what they saw. Evidence for turning to lasting water as the dry season goes on: Altmann & Altmann 1970 (baboons), Marlowe 2010 (Hadza), Foley et al. 2008 (elephant matriarchs), Pruetz 2007 (Fongoli chimpanzees). The exact rule is an assumption.
+**Test** WMEM world (entry 261), 365 days. RCL = recall + lasting, seeds 1-8; RC = recall alone, seeds 5-8 (repeat of 267's RC on new worlds).
+**Result**
+
+| Arm | Seeds | Alive | Hunger | Thirst | Predator | Other | Thirst deaths heading to a dried place (rough count) |
+|---|---|---|---|---|---|---|---|
+| RC recall (267) | 1-4 | 173 of 255 | 24 | 26 | 32 | 0 | 23 |
+| **RCL recall + lasting** | 1-4 | **185 of 253** | 22 | 27 | 14 | 5 | **14** |
+| WMEM (262) | 5-8 | 167 of 258 | 28 | 39 | 23 | 1 | 28 |
+| RC recall (repeat) | 5-8 | 182 of 257 | 29 | 25 | 21 | 0 | 18 |
+| **RCL recall + lasting** | 5-8 | **197 of 256** | 22 | **17** | 20 | 0 | **12** |
+
+Rough count as in entry 267 (memory held and the person farther from real water than the remembered place); it reproduces 267's RC count of 23. Compare it only between arms.
+Predictions (written before): RC on seeds 5-8 thirst below WMEM's 39 (70%) right (25); RCL thirst below RC on seeds 1-4 (60%) wrong (27 against 26); below RC on seeds 5-8 (60%) right (17 against 25); RCL fewer heading to a dried place than RC (70%) right on both seed sets; RCL more predator deaths than RC (50%) wrong (14 against 32, 20 against 21); RCL alive over 8 worlds at least 357 (45%) right (382). 4 of 6.
+**Interpretation** Walking back to remembered water is the first water fix that repeats on new worlds. Knowing which places last cuts deaths on the way to dried pans on both seed sets, and adds 12-15 alive over recall alone; it lowers thirst deaths on one seed set only, so on seeds 1-4 the people saved from dried pans died of thirst some other way (five more "other" deaths there too). Still far from the real record: about a quarter of the people die within a year (real loss 2-8% a year), and thirst deaths should be near zero.
+**Strength** Moderate: recall repeats; lasting water helps on the dried-pan count on both sets and alive on both, thirst on one. 8 worlds.
+**Lesson** Read the thirst deaths left under RCL (where, which month, what they remembered) before the next fix; check what the five "other" deaths on seeds 1-4 are.
+
 ### 267. Walking back to remembered water: recall cuts thirst deaths from 45 to 26 (173 alive); recall with trust gives the most alive yet, 182 of 258, but more thirst deaths than recall alone (34); trust alone barely helps (42); most remaining thirst deaths are still on the way to a place that had dried — Dec 2026
 
 **Version** survival-fixes branch, switches `--water-trust 30`, `--water-recall 2.5` (off by default). **Data** `data/findings/267-water-trust-recall` (prediction written before); tally `node tools/tally-runs.js data/findings/267-water-trust-recall`.
