@@ -94,7 +94,7 @@ show no leaks and no broken numbers; tests cover it.
 | 5 | Water and energy ledgers (all changes recorded; leaks flagged) | done |
 | 6 | Body heat and water: sweat and evaporation from latent heat and humidity; thirst drain from real losses (urine, breath, skin, stool) as one water budget | done: water budget by its parts (body.js; adds up to the old drain at 40 kg); heat-balance constants in the laws |
 | 7 | Food as substances: every food (fruit, leaf, root, meat, marrow, nut, termites) with energy, water, fibre, protein a gram; eating, the stomach, stool from the same records | done for energy, water and residue (food water, stomach kg and stool all derived; identical to the old tables); protein still separate |
-| 8 | Water on the land as one process: river, pans, soil water, sand beds, tree holes, springs with one storage-and-flow law | to do |
+| 8 | Water on the land as one process: river, pans, soil water, sand beds, tree holes, springs with one storage-and-flow law | done for loss: one evaporation law from the weather (hydro.js) and seepage by floor, for soil, pans, sand beds and tree holes; empties at the old rates at the reference weather; rain filling and run-off still the old rules |
 | 9 | Plants: growth, fruiting, leaf flush and drying, roots, grass, by one plant law on soil water, heat and season | to do |
 | 10 | Fire as chemistry: fuel by substance (dryness, energy a gram), ignition, spread, burning out | to do |
 | 11 | Sound: sources and hearing curves in the laws (mostly done, entries 265-270) | partly |

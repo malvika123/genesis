@@ -93,6 +93,20 @@ const LAWS = (() => {
     heatLethal: v(42.5, 'C core, heatstroke death (people about 41.6-42; monkeys all died at 43.8)', 41.6, 43.8),
     heatHarm: v(40, 'C core, damage begins'),
     apeTurnoverMlPerKcal: v(2.8, 'mL of water turned over a kcal spent, great apes (Pontzer et al. 2021: about 2.79)', 2.6, 3.0),
+    // Water on the land (hydro.js, entry 288): one evaporation law for every open or near-surface store, driven by the weather; one
+    // seepage law by what the store's floor is made of. Potential evaporation rises about 6% a degree (the saturation vapour pressure,
+    // Clausius-Clapeyron) and with dry air; its reference is the Afar's about 2,000 mm a year.
+    petRefMmDay: v(5.5, 'mm a day potential evaporation at the reference (central Afar about 2,000 mm a year: Copernicus 2024)', 4, 7),
+    petRefT: v(27, 'C, the valley\'s mean air temperature (model climate, entry 248)', 25, 29),
+    petRefRH: v(0.5, 'relative humidity at the reference'),
+    petPerDegree: v(0.06, 'share a degree (saturation vapour pressure rises about 6-7% a degree)', 0.05, 0.07),
+    openWaterFactor: v(1, 'open water evaporates about as fast as the reference (pan and lake coefficients 0.7-1.3)', 0.7, 1.3),
+    sandShield: v(0.1, 'assumption: a dry sand surface cuts evaporation from water beneath by about 90% (water lies protected in sand: Tsavo Trust)', 0.03, 0.3),
+    seepClayMmDay: v(4.5, 'assumption: seepage through a clay pan floor (1-10 mm a day)', 1, 10),
+    seepSandMmDay: v(2, 'assumption: water drains along a sand bed (downstream) a day', 0.5, 5),
+    sandStoreMm: v(300, 'assumption: water a full sand bed holds (porosity about 0.3 over about 1 m)', 100, 600),
+    holeDepthMm: v(150, 'assumption: water depth of a full tree hole', 50, 400),
+    holeShade: v(0.9, 'assumption: a hole in a trunk is a little shaded', 0.5, 1),
     milkWater: v(0.87, 'share of water in primate milk (great ape milk about 87-89% water: Milligan 2008; human 87%)', 0.85, 0.9),
   };
   const deep = (o) => { Object.values(o).forEach((x) => x && typeof x === 'object' && deep(x)); return Object.freeze(o); };
