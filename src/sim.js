@@ -48,6 +48,7 @@ function sim() {
   passStrikes(); // --strike-sound (entry 265)
   updateDung(); // --feces (entry 266)
   if (SOC.laws) spillStep(); // --laws (entry 284): liquids on the ground (spills.js)
+  if (globalThis.__ML && tick % DAY === 0) globalThis.__MLGAP = matterCheck(ag); // the matter ledger's daily check (recording only)
   updateFire();
   if (SOC.openValley && tick % DAY === 0) maybeShiftWindow(); // the open valley: the 250 m window follows the band (openvalley.js)
   if (SOC.realDens && tick % DAY === 0) realDensities(); // hunters at real densities near people (creatures.js)

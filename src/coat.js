@@ -13,6 +13,7 @@ function coatAdd(a, s, amount) {
   if (!(amount > 0) || !LAWS.subst[s]) return;
   const c = coatOf(a);
   c[s] = (c[s] || 0) + amount;
+  ml(s, amount, 'onCoat');
 }
 // how soiled, 0-1, by the stuck pastes (for the page and for old readers of a.dirt)
 function coatDirt(a) {
@@ -38,12 +39,13 @@ function coatStep(a) {
   let pain = 0, germ = 0;
   for (const s in c) {
     const P = LAWS.subst[s];
-    let m = c[s];
+    let m = c[s], m1;
     // water carries off what it loosens and what does not cling: the same law for every substance
-    if (wash > 0) m *= 1 - wash * LV(P.loosen) * (1 - 0.5 * LV(P.stick));
+    if (wash > 0) { m1 = m * (1 - wash * LV(P.loosen) * (1 - 0.5 * LV(P.stick))); ml(s, m1 - m, 'washed'); m = m1; }
     // liquids dry: their water evaporates (urine and sweat leave a little residue: not tracked)
-    if (P.state === 'liquid') m *= 1 - dry * LV(P.water);
-    if (still) m *= 1 - halfStep(LV(R.selfPickHalfMin)) * LV(P.stick);
+    if (P.state === 'liquid') { m1 = m * (1 - dry * LV(P.water)); ml(s, m1 - m, 'dried'); m = m1; }
+    if (still) { m1 = m * (1 - halfStep(LV(R.selfPickHalfMin)) * LV(P.stick)); ml(s, m1 - m, 'picked'); m = m1; }
+    if (m < 0.01) ml(s, -m, 'lost-trace');
     c[s] = m < 0.01 ? 0 : m;
     if (!c[s]) delete c[s];
     else {
@@ -63,7 +65,7 @@ function coatStep(a) {
 function coatGroom(t) {
   const c = t.coat;
   if (!c) return;
-  for (const s in c) c[s] *= 1 - halfStep(LV(LAWS.rate.groomHalfMin)) * LV(LAWS.subst[s].stick);
+  for (const s in c) { const m1 = c[s] * (1 - halfStep(LV(LAWS.rate.groomHalfMin)) * LV(LAWS.subst[s].stick)); ml(s, m1 - c[s], 'groomed'); c[s] = m1; }
   t.dirt = coatDirt(t);
 }
 // a held handful of a soaking substance rubbed on the coat takes up liquids and loosened paste, up to what it can hold
@@ -75,9 +77,10 @@ function coatWipe(a, holdSub, grams) {
     if (cap <= 0) break;
     const P = LAWS.subst[s], can = c[s] * (P.state === 'liquid' ? 1 : 1 - 0.5 * LV(P.stick)), t = Math.min(can, cap);
     c[s] -= t;
+    ml(s, -t, 'wiped');
     cap -= t;
     took += t;
-    if (c[s] < 0.01) delete c[s];
+    if (c[s] < 0.01) { ml(s, -c[s], 'lost-trace'); delete c[s]; }
   }
   a.dirt = coatDirt(a);
   return took;

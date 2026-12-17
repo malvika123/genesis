@@ -35,3 +35,23 @@ function elCheck(a) {
   a._ep = a.e;
   a._er = 0;
 }
+// The matter ledger (entry 292): every gram or mL of a substance put on a coat or spilled on the ground, and every amount taken off
+// (washed, dried, soaked in, picked, wiped), is recorded by substance and kind. What is left in the world must equal what was put in
+// minus what was taken off: matterCheck() returns the gap for each substance (0 = nothing appeared or vanished).
+function ml(sub, delta, kind) {
+  if (!globalThis.__ML || !delta) return;
+  const Q = globalThis.__ML, S = Q[sub] || (Q[sub] = {});
+  S[kind] = (S[kind] || 0) + delta;
+}
+function matterCheck(people) {
+  const stock = {};
+  for (const a of people) if (a.coat) for (const s in a.coat) stock[s] = (stock[s] || 0) + a.coat[s];
+  if (typeof SPILL !== 'undefined' && SPILL) for (const s in SPILL) { let t = 0; for (const x of SPILL[s]) t += x; stock[s] = (stock[s] || 0) + t; }
+  const gap = {};
+  for (const s of new Set([...Object.keys(stock), ...Object.keys(globalThis.__ML || {})])) {
+    let net = 0;
+    for (const k in (globalThis.__ML || {})[s] || {}) net += globalThis.__ML[s][k];
+    gap[s] = +((stock[s] || 0) - net).toFixed(6);
+  }
+  return gap;
+}

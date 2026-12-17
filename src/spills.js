@@ -8,6 +8,7 @@ function spillAdd(i, sub, mL) {
   if (!SPILL) { SPILL = {}; SPILLI = new Set(); }
   const L = SPILL[sub] || (SPILL[sub] = new Float32Array(W * H));
   L[i] += mL;
+  ml(sub, mL, 'spilled');
   SPILLI.add(i);
 }
 function spillAt(i, sub) {
@@ -27,8 +28,10 @@ function spillStep() {
       const P = LAWS.subst[sub],
         soak = water[i] ? 1 : halfStep(LV(R.soakWaterHalfMin) * LV(P.viscosity) / (1.001 - 0.8 * wet)), // into the soil (into water: mixed away)
         dry = rain ? 0 : halfStep(LV(R.groundDryHalfMin) * (0.5 + rh)) * LV(P.water);
-      L[i] *= (1 - soak) * (1 - dry);
-      if (L[i] < 0.5) L[i] = 0;
+      const m0 = L[i], m1 = m0 * (1 - soak), m2 = m1 * (1 - dry);
+      ml(sub, m1 - m0, 'soaked'); ml(sub, m2 - m1, 'dried');
+      L[i] = m2;
+      if (L[i] < 0.5) { ml(sub, -L[i], 'lost-trace'); L[i] = 0; }
       else any = true;
     }
     if (!any) SPILLI.delete(i);
