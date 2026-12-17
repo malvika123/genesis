@@ -67,6 +67,14 @@ const LAWS = (() => {
     soakWaterHalfMin: v(10, 'assumption: a small spill of water soaks into dry savanna soil in minutes (infiltration of sandy loam about 10-30 mm an hour)', 3, 60),
     groundDryHalfMin: v(120, 'assumption: what stays on the surface dries in a couple of hours in warm air', 30, 600),
     bloodShed: v(0.012, 'assumption: share of body weight shed as blood on the ground at a kill (blood is about 7% of body weight; part spills)', 0.005, 0.03),
+    // The body's water budget (entry 286): the steady losses and the water made by burning food, for a 70 kg body at rest, scaled to
+    // other bodies by metabolic rate (kg^0.75) and by how hard the body is running (sleep lowers it). Sweat to shed heat is separate:
+    // it comes from the heat balance and the latent heat of water (bodyHeat). At 40 kg these give a net 0.72 L a day without drinking,
+    // the same as the 5-day thirst limit they replace (Tipton 2025: about 3 days in heat, a week in comfort).
+    insensibleL70: v(0.8, 'L a day through breath and skin at 70 kg (US National Academies DRI: insensible loss about 0.7-0.9 L)', 0.6, 1.0),
+    urineMinL70: v(0.5, 'L a day, the least urine that carries off the day\'s wastes at 70 kg (Brandis, Fluid Physiology; DRI)', 0.4, 0.6),
+    stoolWaterL70: v(0.15, 'L a day of water in stool at 70 kg (DRI: 100-200 mL)', 0.1, 0.2),
+    metabolicWaterPerKcal: v(0.12, 'mL of water made a kcal burned (oxidation of a mixed diet: about 0.11-0.13)', 0.11, 0.13),
     milkWater: v(0.87, 'share of water in primate milk (great ape milk about 87-89% water: Milligan 2008; human 87%)', 0.85, 0.9),
   };
   const deep = (o) => { Object.values(o).forEach((x) => x && typeof x === 'object' && deep(x)); return Object.freeze(o); };

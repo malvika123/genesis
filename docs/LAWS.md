@@ -16,6 +16,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| viscosity | 0.9 | 0.7 - 1 | mPa.s, water at 25 C (1.0 at 20 C, 0.7 at 37 C) |
 | edgeLife | 0 | - | base default: holds no edge |
 | toughness | 1000 | - | base default: effectively lasting |
 | density | 1000 | - | kg/m3 |
@@ -31,6 +32,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| viscosity | 1 | 0.8 - 1.1 | mPa.s, close to water (urine about 0.8-1.1: Inman et al. 2013) |
 | edgeLife | 0 | - | base default: holds no edge |
 | toughness | 1000 | - | base default: effectively lasting |
 | density | 1020 | 1005 - 1030 | kg/m3, specific gravity 1.005-1.030 (clinical urinalysis) |
@@ -46,6 +48,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| viscosity | 1 | - | family default: like water |
 | edgeLife | 0 | - | base default: holds no edge |
 | toughness | 1000 | - | base default: effectively lasting |
 | density | 1000 | - | kg/m3 |
@@ -61,6 +64,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| viscosity | 4 | 3 - 5.5 | mPa.s, whole blood at 37 C about 3-5.5 (haematology references) |
 | edgeLife | 0 | - | base default: holds no edge |
 | toughness | 1000 | - | base default: effectively lasting |
 | density | 1060 | 1043 - 1060 | kg/m3 (whole blood 1043-1060) |
@@ -76,6 +80,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| viscosity | 1000000000000 | - | base default: a solid does not flow |
 | edgeLife | 0 | - | base default: holds no edge |
 | toughness | 1000 | - | base default: effectively lasting |
 | density | 1060 | 1000 - 1100 | assumption: about the density of soft tissue; stool both floats and sinks |
@@ -91,6 +96,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| viscosity | 1000000000000 | - | base default: a solid does not flow |
 | edgeLife | 0 | - | base default: holds no edge |
 | toughness | 1000 | - | base default: effectively lasting |
 | density | 1700 | 1500 - 1900 | kg/m3, wet clay-silt mud (1500-1900) |
@@ -106,6 +112,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| viscosity | 1000000000000 | - | base default: a solid does not flow |
 | edgeLife | 0 | - | base default: holds no edge |
 | toughness | 1000 | - | base default: effectively lasting |
 | density | 900 | 880 - 920 | kg/m3, animal fat floats |
@@ -121,6 +128,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| viscosity | 1000000000000 | - | base default: a solid does not flow |
 | edgeLife | 0 | - | base default: holds no edge |
 | toughness | 3 | 1 - 10 | assumption: a crumpled handful of leaves tears apart after a few rubs |
 | density | 600 | 400 - 900 | assumption: fresh leaves with air spaces float |
@@ -136,6 +144,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| viscosity | 1000000000000 | - | base default: a solid does not flow |
 | edgeLife | 0 | - | base default: holds no edge |
 | toughness | 5 | 2 - 15 | assumption: a grass wad frays after a few rubs |
 | density | 500 | 300 - 800 | assumption: dry grass floats |
@@ -151,6 +160,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| viscosity | 1000000000000 | - | base default: a solid does not flow |
 | edgeLife | 0 | - | base default: holds no edge |
 | toughness | 200 | 50 - 1000 | assumption: a digging stick frays and splinters over days of use |
 | density | 700 | 500 - 1000 | kg/m3, savanna hardwoods about 500-1000 (green wood heavier) |
@@ -166,6 +176,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| viscosity | 1000000000000 | - | base default: a solid does not flow |
 | edgeLife | 12 | 4 - 40 | assumption: a basalt or quartz flake edge dulls after about 3 hours of cutting (use-wear on Oldowan flakes is common; no measured duration found) |
 | toughness | 5000 | 1000 - 20000 | assumption: a hammerstone lasts very long but can crack |
 | density | 2700 | 2600 - 3000 | kg/m3, basalt and quartz 2600-3000 |
@@ -181,6 +192,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| viscosity | 1000000000000 | - | base default: a solid does not flow |
 | edgeLife | 0 | - | base default: holds no edge |
 | toughness | 3000 | 1000 - 10000 | assumption: brittle but heavy |
 | density | 5000 | 4950 - 5100 | kg/m3, pyrite 4,950-5,100 |
@@ -207,4 +219,11 @@ Constants of physics, the properties of substances and the rates of the processe
 | digPry | 0.4 | 0.2 - 0.6 | from the registered stick chance (0.55 - 0.15 bare) |
 | digEdge | 0.25 | 0.1 - 0.4 | from the registered flake chance (0.40 - 0.15) |
 | digMass | 0.15 | 0.05 - 0.3 | from the registered stone chance (0.30 - 0.15) |
+| soakWaterHalfMin | 10 | 3 - 60 | assumption: a small spill of water soaks into dry savanna soil in minutes (infiltration of sandy loam about 10-30 mm an hour) |
+| groundDryHalfMin | 120 | 30 - 600 | assumption: what stays on the surface dries in a couple of hours in warm air |
+| bloodShed | 0.012 | 0.005 - 0.03 | assumption: share of body weight shed as blood on the ground at a kill (blood is about 7% of body weight; part spills) |
+| insensibleL70 | 0.8 | 0.6 - 1 | L a day through breath and skin at 70 kg (US National Academies DRI: insensible loss about 0.7-0.9 L) |
+| urineMinL70 | 0.5 | 0.4 - 0.6 | L a day, the least urine that carries off the day's wastes at 70 kg (Brandis, Fluid Physiology; DRI) |
+| stoolWaterL70 | 0.15 | 0.1 - 0.2 | L a day of water in stool at 70 kg (DRI: 100-200 mL) |
+| metabolicWaterPerKcal | 0.12 | 0.11 - 0.13 | mL of water made a kcal burned (oxidation of a mixed diet: about 0.11-0.13) |
 | milkWater | 0.87 | 0.85 - 0.9 | share of water in primate milk (great ape milk about 87-89% water: Milligan 2008; human 87%) |

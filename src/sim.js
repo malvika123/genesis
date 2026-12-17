@@ -219,7 +219,8 @@ function sim() {
       // --feces (entry 271 fix): the thirst-days drain was set from human losses without drinking, which already hold about 150 mL a day of
       // stool water at 70 kg (100-200 mL: US National Academies DRI; Brandis, Fluid Physiology); with --feces the stool's water is lost when it
       // is passed, so that human share (0.15 L / (0.0009 x 70 kg) = 2.4 units a day at any body size) is taken out of the drain here.
-      { const w0 = a.w; a.w -= (((SOC.thirstDays > 0 && a.sp === 0 ? 100 / SOC.thirstDays : S.dW) - (SOC.feces > 0 && SOC.fecesNet && a.sp === 0 ? 0.15 / (0.0009 * 70) : 0)) / DAY) * df; wl(a, a.w - w0, 'drain'); } // --thirst-days D (entry 237, off = 0): a full body empties in D days without drinking (people: about a week in comfort, about 3 days in heat with the heat drain below; Tipton 2025); off, 4 a day = 25 days
+      if (SOC.laws && a.sp === 0) bodyWaterStep(a, df); // --laws (entry 286): the water budget by its parts (body.js)
+      else { const w0 = a.w; a.w -= (((SOC.thirstDays > 0 && a.sp === 0 ? 100 / SOC.thirstDays : S.dW) - (SOC.feces > 0 && SOC.fecesNet && a.sp === 0 ? 0.15 / (0.0009 * 70) : 0)) / DAY) * df; wl(a, a.w - w0, 'drain'); } // --thirst-days D (entry 237, off = 0): a full body empties in D days without drinking (people: about a week in comfort, about 3 days in heat with the heat drain below; Tipton 2025); off, 4 a day = 25 days
     }
     const fish = a.sp === 3,
       onW = water[idx(a.x, a.y)] === 1 && (fish || !river[idx(a.x, a.y)]), // a river square is mostly bank
@@ -3091,7 +3092,7 @@ function bowel(a) {
 let URINE = null;
 const bladderCap = (a) => (450 * (bodyKg(a) || 40)) / 70;
 function bladder(a) {
-  a.bl = (a.bl || 0) + (500 * (bodyKg(a) || 40)) / 70 / DAY;
+  a.bl = (a.bl || 0) + (SOC.laws && a._urineStep !== undefined ? a._urineStep : (500 * (bodyKg(a) || 40)) / 70 / DAY); // --laws: the budget's urine
   const u = a.bl / bladderCap(a);
   if (u <= 0.6) return;
   const still = a.act === undefined || a.act >= 8;
