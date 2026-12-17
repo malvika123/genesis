@@ -1,0 +1,6 @@
+Entry 283 prediction, written 17 Dec 2026 ~23:55 before any run. Rerun of entry 277 (parasites) after the NaN fault was fixed (a groomed body
+whose load was not yet set became NaN, spreading into pain, energy and the brain; 88 of 116 thirst deaths in month 1). Same guesses as 277:
+ - Grooming another at least as often as self-scratching - 40%.
+ - Mean itch at day-ends between 0.1 and 0.6 - 60%.
+ - Alive within +-15 of RC's 173 - 70%.
+ - New: broken numbers (NaN) counted 0 in every world - 90%.

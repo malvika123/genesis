@@ -1,0 +1,6 @@
+Entry 282 prediction, written 17 Dec 2026 ~10:20 before any run. Entry 274: --infant-pull never triggered (no eligible young female within
+3 squares of another mother's unweaned infant in a whole year, 4 worlds), because the band scatters without the stay-together pull.
+Arm: F3I3 = RC + follow 3 + infant-pull 3, seeds 1-4, 365 days; compare 273's F3 (RC + follow 3): 196 of 260 alive.
+Guesses:
+ - Young females spend time beside others' infants (counter above 0) - 80%.
+ - Alive within +-15 of F3's 196 - 70%.

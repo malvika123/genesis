@@ -123,6 +123,8 @@ function sim() {
     LOGWHO = a; // news from this creature's turn is about it
     wlCheck(a); // the water ledger (ledger.js): recording only
     if (a.pendingUse) { const r = toolUse(a, a.pendingUse === 2); a.pendingUse = 0; if (r && a.sp === 0) a.ev[1] = r + ' on day ' + dn; } // --laws: tool wear (tools.js)
+    if (globalThis.__NAN && (Number.isNaN(a.e) || Number.isNaN(a.w) || Number.isNaN(a.hp) || Number.isNaN(a.painA))) globalThis.__NAN.n = (globalThis.__NAN.n || 0) + 1; // a broken number is a bug, counted
+    if (globalThis.__EW && a.sp === 0 && tick % DAY === 0) { const Q = globalThis.__EW, dd = Math.floor(tick / DAY) % 365; const K = Q[dd] || (Q[dd] = { n: 0, e: 0, w: 0, still: 0 }); K.n++; K.e += a.e; K.w += a.w; if (a.act === A_STAY) K.still++; } // diagnostics only
     const S = a.S,
       night = isNightAt(a.x);
     a.age++;
@@ -3107,8 +3109,11 @@ function bladder(a) {
 // ticks and have more red blood cells (Akinyi et al. 2013, Amboseli). Itch is felt as a mild discomfort. Grooming: an awake person staying
 // put beside another picks parasites off the one beside it with the heaviest load (two hands, which clean far better: Zamma 2011);
 // alone, it scratches and picks at itself, much less well. Being groomed eases loneliness for both (social comfort). Rates are assumptions.
+function parasInit(o) {
+  if (o.lice === undefined) { o.lice = 0.1 + 0.2 * rnd(); o.tick = 0; o.itch = 0; }
+}
 function parasites(a) {
-  if (a.lice === undefined) { a.lice = 0.1 + 0.2 * rnd(); a.tick = 0; }
+  parasInit(a);
   const i = idx(a.x, a.y), d = 1 / DAY;
   a.lice = clamp(a.lice + 0.15 * d * a.lice * (1 - a.lice), 0, 1); // breeds: doubles in about 5 days when few
   if (food[i] > 0.3 && !(a.act >= 8)) a.tick = clamp(a.tick + 0.3 * d * food[i], 0, 1); // picked up walking through tall grass
@@ -3120,8 +3125,9 @@ function parasites(a) {
   a.e -= 1 * a.tick * d; // ticks feed on blood (about 1% of a day's energy at a heavy load: an assumption)
   if (a.act === A_STAY && !a.asleep) {
     let t = null;
-    if (l) for (const o of l) if (o !== a && o.sp === 0 && !o.dead && (!t || o.itch > t.itch)) t = o;
+    if (l) for (const o of l) if (o !== a && o.sp === 0 && !o.dead && (!t || (o.itch || 0) > (t.itch || 0))) t = o;
     if (t) {
+      parasInit(t); // the one groomed may not have had its own turn yet (entry 277 fault: its load was undefined, so NaN spread)
       t.lice *= 1 - 0.08; t.tick *= 1 - 0.08; // picked off by another's two hands
       if (SOC.laws) coatGroom(t);
       else if (t.dirt > 0) t.dirt *= 1 - 0.05; // and dried dirt picked out of the hair
@@ -3133,7 +3139,7 @@ function parasites(a) {
       if (globalThis.__PA) globalThis.__PA.self = (globalThis.__PA.self || 0) + 1;
     }
   }
-  if (globalThis.__PA && tick % DAY === 0) { const Q = globalThis.__PA; Q.n = (Q.n || 0) + 1; Q.itch = (Q.itch || 0) + a.itch; }
+  if (globalThis.__PA && tick % DAY === 0) { const Q = globalThis.__PA; Q.n = (Q.n || 0) + 1; Q.itch = (Q.itch || 0) + a.itch; Q.pain = (Q.pain || 0) + a.painA; Q.lice = (Q.lice || 0) + a.lice; Q.tick = (Q.tick || 0) + a.tick; Q.w = (Q.w || 0) + a.w; Q.e = (Q.e || 0) + a.e; }
 }
 function updateDung() {
   if (SOC.urine && URINE) { const k = Math.pow(0.5, 1 / (DAY / 2)); for (let i = 0; i < URINE.length; i++) if (URINE[i] > 0) URINE[i] = URINE[i] < 1 ? 0 : URINE[i] * k; }
