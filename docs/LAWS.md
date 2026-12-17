@@ -376,4 +376,10 @@ Constants of physics, the properties of substances and the rates of the processe
 | sandStoreMm | 300 | 100 - 600 | assumption: water a full sand bed holds (porosity about 0.3 over about 1 m) |
 | holeDepthMm | 150 | 50 - 400 | assumption: water depth of a full tree hole |
 | holeShade | 0.9 | 0.5 - 1 | assumption: a hole in a trunk is a little shaded |
+| treeRiseDays | 3380 | 1500 - 8000 | days for woody cover to close most of the way to what the soil allows (years: savanna woody cover changes over decades) |
+| treeFallDays | 1690 | 700 - 5000 | days for woody cover to thin toward a drier capacity |
+| leafRiseDays | 30 | 10 - 60 | days for young leaves to flush after the rains begin (weeks; entry 233) |
+| leafFallDays | 15 | 5 - 40 | days for young leaves to harden or drop as the soil dries |
+| rootRegrowDays | 792 | 365 - 1500 | days for a dug-out patch of roots and tubers to regrow fully (about 2 years; entry 233) |
+| grassGrowPerDay | 0.0339 | 0.015 - 0.06 | share a day grass spreads from what is left, in full growing weather (about 12 weeks to recover: entry 233) |
 | milkWater | 0.87 | 0.85 - 0.9 | share of water in primate milk (great ape milk about 87-89% water: Milligan 2008; human 87%) |

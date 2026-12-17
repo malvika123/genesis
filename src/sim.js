@@ -10,7 +10,7 @@ function growGrass() {
     // grass spreads from what is left above ground, and grazed grass also grows back from its roots,
     // which is why grasslands survive big herds; bare ground only greens again slowly, from seed
     if (food[i] < 1)
-      food[i] += (0.006 * food[i] * (1 - food[i]) + 0.0004 + 0.003 * Math.max(0, 0.6 - food[i])) * tf * Math.sqrt(soil[i]) * (SOC.clkGrass ? 1 / 17 : 1); // --env-clock (entry 233): grass regrows over about 12 weeks after fire, not about two days (UF/IFAS wiregrass: regrowth levels off about 12 weeks after fire; Serengeti: recovery follows rainfall)
+      food[i] += (SOC.laws ? (LV(LAWS.rate.grassGrowPerDay) / DAY / 0.006) * (0.006 * food[i] * (1 - food[i]) + 0.0004 + 0.003 * Math.max(0, 0.6 - food[i])) : (0.006 * food[i] * (1 - food[i]) + 0.0004 + 0.003 * Math.max(0, 0.6 - food[i])) * (SOC.clkGrass ? 1 / 17 : 1)) * tf * Math.sqrt(soil[i]); // --laws: grass pace in real days // --env-clock (entry 233): grass regrows over about 12 weeks after fire, not about two days (UF/IFAS wiregrass: regrowth levels off about 12 weeks after fire; Serengeti: recovery follows rainfall)
     if (soil[i] !== 1) soil[i] += (1 - soil[i]) * 0.0002; // settles back slowly, over months
   }
 }

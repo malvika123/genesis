@@ -107,6 +107,14 @@ const LAWS = (() => {
     sandStoreMm: v(300, 'assumption: water a full sand bed holds (porosity about 0.3 over about 1 m)', 100, 600),
     holeDepthMm: v(150, 'assumption: water depth of a full tree hole', 50, 400),
     holeShade: v(0.9, 'assumption: a hole in a trunk is a little shaded', 0.5, 1),
+    // Plants (entry 289): every plant part moves toward what soil water and warmth allow, by one growth law (plants.js), at its own pace
+    // given in real days (the environment clocks of entry 233; docs/design/environment-timescales.md).
+    treeRiseDays: v(3380, 'days for woody cover to close most of the way to what the soil allows (years: savanna woody cover changes over decades)', 1500, 8000),
+    treeFallDays: v(1690, 'days for woody cover to thin toward a drier capacity', 700, 5000),
+    leafRiseDays: v(30, 'days for young leaves to flush after the rains begin (weeks; entry 233)', 10, 60),
+    leafFallDays: v(15, 'days for young leaves to harden or drop as the soil dries', 5, 40),
+    rootRegrowDays: v(792, 'days for a dug-out patch of roots and tubers to regrow fully (about 2 years; entry 233)', 365, 1500),
+    grassGrowPerDay: v(0.0339, 'share a day grass spreads from what is left, in full growing weather (about 12 weeks to recover: entry 233)', 0.015, 0.06),
     milkWater: v(0.87, 'share of water in primate milk (great ape milk about 87-89% water: Milligan 2008; human 87%)', 0.85, 0.9),
   };
   const deep = (o) => { Object.values(o).forEach((x) => x && typeof x === 'object' && deep(x)); return Object.freeze(o); };

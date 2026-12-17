@@ -77,7 +77,7 @@ function updateForest() {
     for (let i = 0; i < n; i++) {
       if (!tcap[i]) continue;
       const target = tcap[i] * clamp(0.3 + MOIST[i] * 2.2, 0, 1);
-      tree[i] += (target - tree[i]) * (target > tree[i] ? 0.003 : 0.006) * (SOC.weatherYear ? 288 / TY : 1); // --weather-year (entry 229): these rates were set for a 288-step year; in a 35,040-step year the same numbers made forest regrow in a month and thin in a fortnight
+      tree[i] += (target - tree[i]) * (SOC.laws ? plantStep(target > tree[i] ? LV(LAWS.rate.treeRiseDays) : LV(LAWS.rate.treeFallDays), 8) : (target > tree[i] ? 0.003 : 0.006) * (SOC.weatherYear ? 288 / TY : 1)); // --laws (entry 289): the plant growth law (plants.js) // --weather-year (entry 229): these rates were set for a 288-step year; in a 35,040-step year the same numbers made forest regrow in a month and thin in a fortnight
       if (tree[i] < 0.02) tree[i] = 0;
     }
   // fruit ripens on trees in the warm, growing part of the year, and slowly rots away.
@@ -153,7 +153,7 @@ function updateDiet() {
   for (let i = 0; i < n; i++) {
     if (YL && SOC.youngLeaves && tree[i] > 0.05) {
       const target = tree[i] * (0.15 + 0.85 * (SOC.leafCal ? Math.max(clamp(MOIST[i], 0, 1), LEAFCUE) : clamp(MOIST[i], 0, 1)));
-      YL[i] += (target - YL[i]) * (SOC.clkLeaf ? (target > YL[i] ? 1 / (30 * DAY) : 1 / (15 * DAY)) : target > YL[i] ? SOC.ylRate : 0.05); // --env-clock (entry 233): young leaves follow the rains over weeks (30 days to regrow, 15 to drop: my assumption, no figure found)
+      YL[i] += (target - YL[i]) * (SOC.laws ? plantStep(target > YL[i] ? LV(LAWS.rate.leafRiseDays) : LV(LAWS.rate.leafFallDays)) : SOC.clkLeaf ? (target > YL[i] ? 1 / (30 * DAY) : 1 / (15 * DAY)) : target > YL[i] ? SOC.ylRate : 0.05); // --env-clock (entry 233): young leaves follow the rains over weeks (30 days to regrow, 15 to drop: my assumption, no figure found)
     }
     if (TERM && SOC.termites && TERMCAP[i] > 0 && TERM[i] < TERMCAP[i]) TERM[i] = Math.min(TERMCAP[i], TERM[i] + SOC.termRate * TERMCAP[i]);
   }
