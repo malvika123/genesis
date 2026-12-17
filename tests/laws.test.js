@@ -77,3 +77,11 @@ test('foods are substances: their water a kcal and stool a kcal follow from ener
   }
   assert.strictEqual(S.stone.kcalPerG.v, 0, 'a stone is not food (base default)');
 });
+
+test('species are a family tree: every species inherits the body laws of Animal and Mammal', () => {
+  for (const sp of LAWS.species) assert.ok('metabolicExp' in sp && 'bodyWater' in sp, sp.name);
+  const [hom, ung, car, fish] = LAWS.species;
+  assert.strictEqual(hom.coreT.v, 37, 'a hominin inherits mammal core temperature');
+  assert.ok(hom.hearing && ung.hearing && car.hearing && fish.hearing === null, 'fish do not hear in air');
+  assert.ok(car.hearing.hi.v > hom.hearing.hi.v, 'cats hear higher pitches than people');
+});

@@ -73,7 +73,8 @@ const EARS = [
   null,
 ];
 function hearThr(sp, f) {
-  const E = EARS[sp];
+  const H = SOC.laws && LAWS.species[sp] ? LAWS.species[sp].hearing : undefined, // --laws (entry 291): from the species tree (laws.js)
+    E = SOC.laws ? (H ? { lo: H.lo.v, hi: H.hi.v, fb: H.fb.v, tb: H.tb.v } : null) : EARS[sp];
   if (!E) return 999;
   const u = Math.log(f / E.fb) / Math.log((f < E.fb ? E.lo : E.hi) / E.fb);
   return E.tb + (60 - E.tb) * u * u;

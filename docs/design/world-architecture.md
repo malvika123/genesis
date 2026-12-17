@@ -98,7 +98,7 @@ show no leaks and no broken numbers; tests cover it.
 | 9 | Plants: growth, fruiting, leaf flush and drying, roots, grass, by one plant law on soil water, heat and season | done for paces: trees, young leaves, roots and grass grow by one law at paces in real days (plants.js), equal to the old rates; fruiting keeps its calendar |
 | 10 | Fire as chemistry: fuel by substance (dryness, energy a gram), ignition, spread, burning out | partly: fire's loads, burn rates and spread in the laws (same values); heat of combustion on grass, wood, leaves; fuel moisture of extinction and heat-driven spread still to do |
 | 11 | Sound: sources and hearing curves in the laws (mostly done, entries 265-270) | partly |
-| 12 | Species as a family tree too (mammal -> primate -> hominin; carnivore; grazer), inheriting body laws | to do |
+| 12 | Species as a family tree too (mammal -> primate -> hominin; carnivore; grazer), inheriting body laws | begun: Animal -> Mammal -> Primate -> Hominin, Ungulate, Carnivore; Fish; hearing curves, metabolic exponent and body water from the tree (talk.js, body.js); body sizes and life histories still in config.js |
 | 13 | Mass ledger (food in, stool and body change out) | to do |
 | 14 | Old one-off rules retired, each checked against its replacement | to do |
 | 15 | Full-year comparison on 8 worlds, page check in Chrome, then switch-over: `--laws` on by default, old paths removed | to do |
