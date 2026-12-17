@@ -77,3 +77,28 @@ A **ledger** after each step checks that water, energy and mass add up (as in th
 - Squares stay 250 m and steps 15 minutes; amounts are per body, per hand and per square, not grains or droplets.
 - Many substance properties were never measured; but each is one number used everywhere, registered with its range.
 - Speed: the processes must stay light; a slower year is a real cost and will be measured at each step.
+
+## Migration plan and switch-over (owner, 18 Dec 2026)
+
+The owner approved the design: build it fully on the `world-architecture` branch (all behind `--laws`), then switch over once.
+Each item below is done only when: its numbers live in `src/laws.js` with sources and ranges; one process acts on properties (no
+one-off rule per substance or species); `--laws` off gives byte-identical results to the main branch; with `--laws` on the ledgers
+show no leaks and no broken numbers; tests cover it.
+
+| # | Area | Status |
+|---|---|---|
+| 1 | Laws registry: substance family tree, inherited properties, real-time rates, generated LAWS.md | done |
+| 2 | Coat: washing, drying, grooming, wiping by properties | done |
+| 3 | Tools by property: digging, cracking, cutting, wear, dulling | done |
+| 4 | Liquids on the ground by viscosity (urine, blood); buoyancy of dropped things | done |
+| 5 | Water and energy ledgers (all changes recorded; leaks flagged) | done |
+| 6 | Body heat and water: sweat and evaporation from latent heat and humidity; thirst drain from real losses (urine, breath, skin, stool) as one water budget | to do |
+| 7 | Food as substances: every food (fruit, leaf, root, meat, marrow, nut, termites) with energy, water, fibre, protein a gram; eating, the stomach, stool from the same records | to do |
+| 8 | Water on the land as one process: river, pans, soil water, sand beds, tree holes, springs with one storage-and-flow law | to do |
+| 9 | Plants: growth, fruiting, leaf flush and drying, roots, grass, by one plant law on soil water, heat and season | to do |
+| 10 | Fire as chemistry: fuel by substance (dryness, energy a gram), ignition, spread, burning out | to do |
+| 11 | Sound: sources and hearing curves in the laws (mostly done, entries 265-270) | partly |
+| 12 | Species as a family tree too (mammal -> primate -> hominin; carnivore; grazer), inheriting body laws | to do |
+| 13 | Mass ledger (food in, stool and body change out) | to do |
+| 14 | Old one-off rules retired, each checked against its replacement | to do |
+| 15 | Full-year comparison on 8 worlds, page check in Chrome, then switch-over: `--laws` on by default, old paths removed | to do |
