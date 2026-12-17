@@ -230,7 +230,7 @@ function updateWeather() {
     for (; lam > 0; lam -= 1)
       if (lam >= 1 || rnd() < lam) {
         const sx = (rnd() * W) | 0, sy = (rnd() * H) | 0;
-        STRIKESND.push({ x: sx, y: sy, a: null, L: 160, f: 100, k: 'thunder' });
+        STRIKESND.push({ x: sx, y: sy, a: null, L: SOC.laws ? LV(LAWS.rate.thunderDb1m) : 160, f: 100, k: 'thunder' });
         if (SOC.lightningReal) STRIKES.push({ x: sx, y: sy, t: tick, real: true }); // --lightning-real (entry 272): it also hits the ground
         if (globalThis.__SS) globalThis.__SS.lightning = (globalThis.__SS.lightning || 0) + 1;
       }

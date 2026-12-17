@@ -3030,11 +3030,11 @@ function hearAll(a) {
   for (const c of STRIKEHEARD) {
     if (c.a === a) continue;
     const dx = dxw(c.x - a.x), dy = c.y - a.y, dKm = Math.hypot(dx, dy) * K;
-    if (c.k === 'thunder' ? dKm > (night ? 25 : 16) : c.L - 20 * Math.log10(Math.max(1, dKm * 1000)) < -10) continue; // shadow; or too faint even for the best ear
+    if (c.k === 'thunder' ? dKm > (night ? (SOC.laws ? LV(LAWS.rate.thunderNightKm) : 25) : SOC.laws ? LV(LAWS.rate.thunderDayKm) : 16) : c.L - 20 * Math.log10(Math.max(1, dKm * 1000)) < -10) continue; // shadow; or too faint even for the best ear
     const L = received(c, a.x, a.y), over = L - hearFloor(a.sp, j, c.f);
     if (over <= 0) continue;
     if (globalThis.__SS) { const Q = globalThis.__SS, p = a.sp ? 'sp' + a.sp + '_' : ''; Q[p + 'heard'] = (Q[p + 'heard'] || 0) + 1; Q[p + 'heard_' + c.k] = (Q[p + 'heard_' + c.k] || 0) + 1; }
-    if (!startled && L > 85) {
+    if (!startled && L > (SOC.laws ? LV(LAWS.rate.startleDb) : 85)) {
       startled = true;
       a.fear = Math.min(1, (a.fear || 0) + 0.3);
       if (a.asleep) a.asleep = false;

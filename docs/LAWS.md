@@ -407,4 +407,10 @@ Constants of physics, the properties of substances and the rates of the processe
 | fireTreeBurn | 0.005 | 0.001 - 0.02 | share of tree cover lost a step at full fire (most savanna trees survive a grass fire: Laikipia) |
 | fireFollow | 0.7 | 0.5 - 0.9 | share of the gap to what its fuel can carry a square's fire closes in a step |
 | fireSpread | 0.25 | 0.1 - 0.4 | chance a step a full fire lights a full, dry neighbour (before wind and slope) |
+| ambientQuietDb | 25 | 20 - 35 | dB, background of quiet wild country (rural night about 20-30 dB) |
+| ambientRainAddDb | 15 | 10 - 25 | dB added by rain on vegetation (rain noise about 40-50 dB) |
+| startleDb | 85 | 80 - 90 | dB at the ear that startles (humans about 80-90 dB: Davis 1984) |
+| thunderDb1m | 160 | 150 - 170 | dB at 1 m equivalent (about 120 dB at 100 m; 165-180 dB near the channel) |
+| thunderDayKm | 16 | 10 - 20 | km, thunder heard by day before the acoustic shadow (NOAA: usually about 16 km) |
+| thunderNightKm | 25 | 20 - 30 | km on a still night (rarely beyond 20-25 km: Met Office) |
 | milkWater | 0.87 | 0.85 - 0.9 | share of water in primate milk (great ape milk about 87-89% water: Milligan 2008; human 87%) |

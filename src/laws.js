@@ -125,6 +125,13 @@ const LAWS = (() => {
     fireTreeBurn: v(0.005, 'share of tree cover lost a step at full fire (most savanna trees survive a grass fire: Laikipia)', 0.001, 0.02),
     fireFollow: v(0.7, 'share of the gap to what its fuel can carry a square\'s fire closes in a step', 0.5, 0.9),
     fireSpread: v(0.25, 'chance a step a full fire lights a full, dry neighbour (before wind and slope)', 0.1, 0.4),
+    // Sound (entries 238, 265, 270): background levels, the startle threshold and thunder.
+    ambientQuietDb: v(25, 'dB, background of quiet wild country (rural night about 20-30 dB)', 20, 35),
+    ambientRainAddDb: v(15, 'dB added by rain on vegetation (rain noise about 40-50 dB)', 10, 25),
+    startleDb: v(85, 'dB at the ear that startles (humans about 80-90 dB: Davis 1984)', 80, 90),
+    thunderDb1m: v(160, 'dB at 1 m equivalent (about 120 dB at 100 m; 165-180 dB near the channel)', 150, 170),
+    thunderDayKm: v(16, 'km, thunder heard by day before the acoustic shadow (NOAA: usually about 16 km)', 10, 20),
+    thunderNightKm: v(25, 'km on a still night (rarely beyond 20-25 km: Met Office)', 20, 30),
     milkWater: v(0.87, 'share of water in primate milk (great ape milk about 87-89% water: Milligan 2008; human 87%)', 0.85, 0.9),
   };
   const deep = (o) => { Object.values(o).forEach((x) => x && typeof x === 'object' && deep(x)); return Object.freeze(o); };

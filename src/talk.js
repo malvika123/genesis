@@ -110,7 +110,7 @@ function received(c, lx, ly) {
   return L;
 }
 // background noise where the listener is: quiet wild country, louder in rain
-const ambient = (j) => 25 + (RAIN[j] > 0.002 ? 15 : 0);
+const ambient = (j) => (SOC.laws ? LV(LAWS.rate.ambientQuietDb) : 25) + (RAIN[j] > 0.002 ? (SOC.laws ? LV(LAWS.rate.ambientRainAddDb) : 15) : 0); // --laws: from the laws
 const CTX = ['pred', 'food', 'kin', 'alone', 'hungry', 'hurt'];
 function initTalk() {
   CALLS = [];
