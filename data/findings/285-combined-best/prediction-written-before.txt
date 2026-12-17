@@ -1,0 +1,8 @@
+Entry 285 prediction, written 18 Dec 2026 ~00:45 before any run. The fixes that helped, together: RC (WMEM + recall 2.5) + follow 3 (entry 273:
+196 of 260) + sand streams 400 (entry 276: 195 of 257) + water lasting (entry 268: 382 of 509 over 8 worlds). Seeds 1-8, 365 days.
+Comparisons: RC seeds 1-4 (entry 267) 173 of 255; RC seeds 5-8 rerun here.
+Real target: a band loses 2-8% a year (alive 92-98%).
+Guesses:
+ - BEST alive above RC on both seed sets - 75%.
+ - BEST alive at least 80% over 8 worlds - 40%; at least 90% - 10%.
+ - BEST thirst deaths under 15 over 8 worlds - 35%.
