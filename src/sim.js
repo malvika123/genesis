@@ -47,6 +47,7 @@ function sim() {
   passCalls();
   passStrikes(); // --strike-sound (entry 265)
   updateDung(); // --feces (entry 266)
+  if (SOC.laws) spillStep(); // --laws (entry 284): liquids on the ground (spills.js)
   updateFire();
   if (SOC.openValley && tick % DAY === 0) maybeShiftWindow(); // the open valley: the 250 m window follows the band (openvalley.js)
   if (SOC.realDens && tick % DAY === 0) realDensities(); // hunters at real densities near people (creatures.js)
@@ -122,6 +123,7 @@ function sim() {
     if (a.dead) continue;
     LOGWHO = a; // news from this creature's turn is about it
     wlCheck(a); // the water ledger (ledger.js): recording only
+    elCheck(a); // the energy ledger (ledger.js): recording only
     if (a.pendingUse) { const r = toolUse(a, a.pendingUse === 2); a.pendingUse = 0; if (r && a.sp === 0) a.ev[1] = r + ' on day ' + dn; } // --laws: tool wear (tools.js)
     if (globalThis.__NAN && (Number.isNaN(a.e) || Number.isNaN(a.w) || Number.isNaN(a.hp) || Number.isNaN(a.painA))) globalThis.__NAN.n = (globalThis.__NAN.n || 0) + 1; // a broken number is a bug, counted
     if (globalThis.__EW && a.sp === 0 && tick % DAY === 0) { const Q = globalThis.__EW, dd = Math.floor(tick / DAY) % 365; const K = Q[dd] || (Q[dd] = { n: 0, e: 0, w: 0, still: 0 }); K.n++; K.e += a.e; K.w += a.w; if (a.act === A_STAY) K.still++; } // diagnostics only
@@ -134,7 +136,7 @@ function sim() {
     if (a.preg) pregnancy(a, kids);
     if (a.milk) {
       // nursing costs the mother while her young is alive and still small
-      if (a.kid && !a.kid.gone && !a.kid.dead && a.kid.mom === a && a.milk.left > 0) { a.e -= a.milk.cost / a.S.cd; if (globalThis.__LED && a.sp === 0) { const O = a._ot || (a._ot = {}); O['nurse'] = (O['nurse'] || 0) + a.milk.cost / a.S.cd; } } // diagnostics only (entry 226b)
+      if (a.kid && !a.kid.gone && !a.kid.dead && a.kid.mom === a && a.milk.left > 0) { { const e0_ = a.e; a.e -= a.milk.cost / a.S.cd; el(a.e, a.e - e0_, 138); } if (globalThis.__LED && a.sp === 0) { const O = a._ot || (a._ot = {}); O['nurse'] = (O['nurse'] || 0) + a.milk.cost / a.S.cd; } } // diagnostics only (entry 226b)
       // A baby lost while still nursing: suckling stops, and with it the hormones that hold back ovulation, so
       // the mother can conceive again within weeks to months instead of years (chimpanzees: 26.6 months from
       // birth to birth after a lost baby against 68.9 after a surviving one, Emery Thompson et al. 2007; women
@@ -157,11 +159,11 @@ function sim() {
     // a baby nurses at its mother's breast: in her own square when infants are carried (realism audit, gap 8); the old rule
     // let it nurse from up to 6 squares (about 18 km) away
     if (baby && mom && (SOC.carry && ERA === 'hominin' && a.sp === 0 ? mom.x === a.x && mom.y === a.y : dxw(mom.x - a.x) ** 2 + (mom.y - a.y) ** 2 <= 36)) {
-      a.e = Math.min(100, a.e + 0.12);
+      { const e0_ = a.e; a.e = Math.min(100, a.e + 0.12); el(a.e, a.e - e0_, 161); }
       { const w0 = a.w; a.w = Math.min(100, a.w + 0.2); wl(a, a.w - w0, 'milk'); }
       // --laws (entry 279): the milk's water comes out of the mother (primate milk about 87% water); before, it came from nowhere
       if (SOC.laws && mom.sp === 0) { const L = 0.2 * 0.0009 * (bodyKg(a) || 3); const w0 = mom.w; mom.w -= L / (0.0009 * (bodyKg(mom) || 35)); wl(mom, mom.w - w0, 'milkGiven'); }
-      mom.e -= 0.03; if (globalThis.__LED && mom.sp === 0) { const O = mom._ot || (mom._ot = {}); O['suckle'] = (O['suckle'] || 0) + 0.03; } // diagnostics only (entry 244)
+      { const e0_ = mom.e; mom.e -= 0.03; el(mom.e, mom.e - e0_, 165); } if (globalThis.__LED && mom.sp === 0) { const O = mom._ot || (mom._ot = {}); O['suckle'] = (O['suckle'] || 0) + 0.03; } // diagnostics only (entry 244)
     } else {
       // a big brain is costly to run: a grown human brain burns a large share of the body's energy
       // the brain's share of the energy (realism audit, gap 13): 8-10% of resting metabolism in other primates, 20-25% in
@@ -172,11 +174,11 @@ function sim() {
         a.sp !== 0 ? 1 : SOC.brainCost && ERA === 'hominin' ? 1 - SOC.brainF + (SOC.brainF * a.nh) / 20 : 1 + (0.1 * (a.nh - S.nh)) / Math.max(1, S.hmax - S.nh);
       // --pal-rest P (entry 244, off = 0): the steady drain is the day's need without travel (P x resting), since walking and climbing are charged step by step; off, travel was charged twice
       // --starve-slow F (entry 249): a starving body burns up to F less (15-25% in long fasts: Elia 1999; Keys 1950), rising as the store falls below half (an assumption)
-      { const bu = (S.dE / DAY) * a.g.m * (0.8 + 0.2 * a.g.s + 0.04 * a.g.v) * df * brain * BURN(a) * (SOC.palRest > 0 && a.sp === 0 ? SOC.palRest / SOC.pal : 1) * (SOC.starveSlow > 0 && a.sp === 0 ? 1 - SOC.starveSlow * clamp((50 - a.e) / 50, 0, 1) : 1); a.e -= bu; if (globalThis.__LED && a.sp === 0) a._bb = (a._bb || 0) + bu; } // (a._bb: diagnostics only, entry 226)
+      { const bu = (S.dE / DAY) * a.g.m * (0.8 + 0.2 * a.g.s + 0.04 * a.g.v) * df * brain * BURN(a) * (SOC.palRest > 0 && a.sp === 0 ? SOC.palRest / SOC.pal : 1) * (SOC.starveSlow > 0 && a.sp === 0 ? 1 - SOC.starveSlow * clamp((50 - a.e) / 50, 0, 1) : 1); { const e0_ = a.e; a.e -= bu; el(a.e, a.e - e0_, 176); } if (globalThis.__LED && a.sp === 0) a._bb = (a._bb || 0) + bu; } // (a._bb: diagnostics only, entry 226)
       if (a.gut > 0 && gutOn(a)) {
         const d = Math.min(a.gut, gutCap(a) / (SOC.digestH * 4)); // digestion: a full stomach empties in SOC.digestH hours
         a.gut -= d;
-        a.e = Math.min(100, a.e + d * eKg(a));
+        { const e0_ = a.e; a.e = Math.min(100, a.e + d * eKg(a)); el(a.e, a.e - e0_, 180); }
       }
       if (SOC.feces > 0 && a.sp === 0) bowel(a);
       if (SOC.urine && a.sp === 0) bladder(a);
@@ -212,7 +214,7 @@ function sim() {
         const d = Math.min(a.gutE / (SOC.homGut * 4), Math.max(0, 100 - a.e)); // digestion (--hom-gut): waits while the body's store is full
         a.gk = a.gk * (1 - d / a.gutE);
         a.gutE -= d;
-        a.e += d;
+        { const e0_ = a.e; a.e += d; el(a.e, a.e - e0_, 216); }
       }
       // --feces (entry 271 fix): the thirst-days drain was set from human losses without drinking, which already hold about 150 mL a day of
       // stool water at 70 kg (100-200 mL: US National Academies DRI; Brandis, Fluid Physiology); with --feces the stool's water is lost when it
@@ -238,7 +240,7 @@ function sim() {
     if (inW) {
       a.hp -= 3 * (1 - 0.92 * swim);
       a.painW = Math.min(1, a.painW + 0.35 * (1 - swim));
-      { const w = 0.15 + 0.1 * swim; a.e -= w; ledgerWork(a, w); } // swimming is hard work
+      { const w = 0.15 + 0.1 * swim; { const e0_ = a.e; a.e -= w; el(a.e, a.e - e0_, 242); } ledgerWork(a, w); } // swimming is hard work
       if (!a.wasW && swim < 0.5) a.ev[1] = 'it nearly drowned on day ' + dn;
     }
     if (a.sp === 0 && (inW || wade) && !a.asleep) {
@@ -271,7 +273,7 @@ function sim() {
           if (l && l.some((o) => o !== a && o.sp === a.sp && !o.dead)) hud = true;
         }
       if (hud) a.cold *= 0.6;
-      a.e -= 0.05 * a.cold;
+      { const e0_ = a.e; a.e -= 0.05 * a.cold; el(a.e, a.e - e0_, 275); }
       if (globalThis.__LED && a.sp === 0) { const O = a._ot || (a._ot = {}); O['cold'] = (O['cold'] || 0) + 0.05 * a.cold; } // diagnostics only (entry 226b)
       if (a.cold > 0.7) a.hp -= (0.12 * (a.cold - 0.7)) / 0.3;
       if (a.cold > 0.6 && !a.wasCold) a.ev[8] = 'it was freezing on day ' + dn;
@@ -327,7 +329,7 @@ function sim() {
     a.painA *= 0.97;
     a.painW *= 0.85;
     if (care) {
-      a.e = Math.max(a.e, 35);
+      { const e0_ = a.e; a.e = Math.max(a.e, 35); el(a.e, a.e - e0_, 331); }
       { const w0 = a.w; a.w = Math.max(a.w, 35); wl(a, a.w - w0, 'giftMotherless'); }
       a.hp = Math.max(a.hp, 30);
     }
@@ -1037,7 +1039,7 @@ function sim() {
       a.said = k;
       a.saidT = tick;
       a.word = word;
-      a.e -= SOC.actPhys && a.sp === 0 ? actCost(a, 1, 10) : 0.02; if (globalThis.__LED && a.sp === 0) { const O = a._ot || (a._ot = {}); O['call'] = (O['call'] || 0) + (SOC.actPhys ? actCost(a, 1, 10) : 0.02); O.calls = (O.calls || 0) + 1; } // diagnostics only (entry 244)
+      { const e0_ = a.e; a.e -= SOC.actPhys && a.sp === 0 ? actCost(a, 1, 10) : 0.02; el(a.e, a.e - e0_, 1041); } if (globalThis.__LED && a.sp === 0) { const O = a._ot || (a._ot = {}); O['call'] = (O['call'] || 0) + (SOC.actPhys ? actCost(a, 1, 10) : 0.02); O.calls = (O.calls || 0) + 1; } // diagnostics only (entry 244)
       CALLS.push({ x: a.x, y: a.y, k, a, t: tick, L: SND.voice[k].L, f: SND.voice[k].f, w, word, p: pitchOf(a) });
       let st = k < 2 ? SNDSTAT[k] : WSTAT.get(word);
       if (!st) {
@@ -1089,7 +1091,7 @@ function sim() {
       else if (act === A_CLIMB) {
         if (!a.up && tree[here] >= SOC.treeMin) {
           a.up = true;
-          { const c = SOC.climbPhys && a.sp === 0 ? climbCost(a) : 0.2; a.e -= c; ledgerWork(a, c); if (SOC.workHeat > 0 || SOC.bodyHeat) a.wk = (a.wk || 0) + c; } // climbing is work (--climb-physics, entry 237: lifting the body to a nest, from physics)
+          { const c = SOC.climbPhys && a.sp === 0 ? climbCost(a) : 0.2; { const e0_ = a.e; a.e -= c; el(a.e, a.e - e0_, 1093); } ledgerWork(a, c); if (SOC.workHeat > 0 || SOC.bodyHeat) a.wk = (a.wk || 0) + c; } // climbing is work (--climb-physics, entry 237: lifting the body to a nest, from physics)
           did(a, 'tree');
           if (!firsts.tree) {
             firsts.tree = 1;
@@ -1149,14 +1151,14 @@ function sim() {
           // climbing is hard work, and steep slopes slow you down
           const climb = fish ? 0 : Math.max(0, alt[idx(X, Y)]) - Math.max(0, alt[idx(a.x, a.y)]);
           if (climb > 0) {
-            a.e -= 1.5 * climb;
+            { const e0_ = a.e; a.e -= 1.5 * climb; el(a.e, a.e - e0_, 1153); }
             if (globalThis.__LED && a.sp === 0) { const O = a._ot || (a._ot = {}); O['slope'] = (O['slope'] || 0) + 1.5 * climb; } // diagnostics only (entry 226b)
             a.acc -= Math.min(1, climb);
           }
           // thick forest is slow going
           if (!fish) a.acc -= 0.25 * cover(idx(X, Y));
           // walking costs energy (realism audit, gap 8): a hominin pays for the distance it walks
-          if (a.sp === 0 && SOC.walkE && ERA === 'hominin') { const w = walkCost(a) * Math.hypot(MV[act][0], MV[act][1]); a.e -= w; ledgerWork(a, w); if (SOC.workHeat > 0 || SOC.bodyHeat) a.wk = (a.wk || 0) + w; }
+          if (a.sp === 0 && SOC.walkE && ERA === 'hominin') { const w = walkCost(a) * Math.hypot(MV[act][0], MV[act][1]); { const e0_ = a.e; a.e -= w; el(a.e, a.e - e0_, 1160); } ledgerWork(a, w); if (SOC.workHeat > 0 || SOC.bodyHeat) a.wk = (a.wk || 0) + w; }
           a.x = X;
           a.y = Y;
           // her infant clings to her and comes along (the infant's grasp reflex)
@@ -1185,7 +1187,7 @@ function sim() {
         f = food[i];
       if (f > 0.05) {
         const b = Math.min(f, 0.25);
-        a.e = Math.min(100, a.e + b * 25);
+        { const e0_ = a.e; a.e = Math.min(100, a.e + b * 25); el(a.e, a.e - e0_, 1189); }
         food[i] -= b;
         if (hu > 0.5) a.ev[2] = 'it ate after going hungry on day ' + dn;
       }
@@ -1205,7 +1207,7 @@ function sim() {
         const b = Math.min(m.meat, 0.3);
         m.meat -= b;
         a.fd += b;
-        a.e = Math.min(100, a.e + b * 120);
+        { const e0_ = a.e; a.e = Math.min(100, a.e + b * 120); el(a.e, a.e - e0_, 1209); }
         if (hu > 0.5) a.ev[2] = 'it ate from a carcass on day ' + dn;
       }
     } else if (act === A_EAT && (a.sp < 2 || a.S.omni) && !wade) {
@@ -1219,7 +1221,7 @@ function sim() {
         // food cooked by fire: soft, easy to chew, and it gives more energy than raw
         const b = Math.min(COOK[i], 0.3);
         COOK[i] -= b;
-        a.e = Math.min(100, a.e + b * 120 * MEAL(a));
+        { const e0_ = a.e; a.e = Math.min(100, a.e + b * 120 * MEAL(a)); el(a.e, a.e - e0_, 1223); }
         if (hu > 0.5) a.ev[2] = 'it ate food cooked by fire after going hungry on day ' + dn;
         did(a, 'cooked');
         if (a.sp === 0 && !firsts.cooked) {
@@ -1234,7 +1236,7 @@ function sim() {
         a.poisonT = tick;
         const b = Math.min(f, 0.3);
         food[i] -= b;
-        a.e = Math.min(100, a.e + b * 10 * MEAL(a));
+        { const e0_ = a.e; a.e = Math.min(100, a.e + b * 10 * MEAL(a)); el(a.e, a.e - e0_, 1238); }
         a.hp -= 22;
         a.painA = Math.min(1, a.painA + 0.8);
         ouch(a, 0.8, 'berries');
@@ -1270,7 +1272,7 @@ function sim() {
         if (cutHere > 0.01) m.cut = cutHere - b * m.kgU;
         m.meat -= b;
         if (a.sp === 0 && m.kgU) eatKg.Person = (eatKg.Person || 0) + b * m.kgU; // the record (the ledger; changes nothing)
-        { const u = kgMode ? b * m.kgU * homKgE(a) : b * 110 * MEAL(a), got = Math.min(u, Math.max(0, 100 - a.e)); a.e = Math.min(100, a.e + u); ledgerEat(a, got, 'meat'); }
+        { const u = kgMode ? b * m.kgU * homKgE(a) : b * 110 * MEAL(a), got = Math.min(u, Math.max(0, 100 - a.e)); { const e0_ = a.e; a.e = Math.min(100, a.e + u); el(a.e, a.e - e0_, 1274); } ledgerEat(a, got, 'meat'); }
         // rotting meat makes you sick: a chance by the amount eaten (B27, entry 76): 0.35 for every 7 kg — the old bare-handed bite of an
         // antelope, so the risk per kg is what it was — not 0.35 at every 15-minute bite, which made small bites (entry 74) far riskier
         if (rot && rnd() < (kgMode && SOC.rotByKg ? 1 - 0.65 ** ((b * m.kgU) / 7) : 0.35)) {
@@ -1297,7 +1299,7 @@ function sim() {
       } else if ((a.sp === 0 || a.S.omni) && fruit[i] > 0.05) {
         // fruit from the trees: more filling than leaves and roots
         let b = Math.min(fruit[i], 0.4);
-        { const u0 = b * 70 * MEAL(a), u = eatCap(a, u0, SOC.rateFruit); b *= u0 > 0 ? u / u0 : 1; fruit[i] -= b; const got = Math.min(u, Math.max(0, 100 - a.e)); a.e = Math.min(100, a.e + u); ledgerEat(a, got, 'fruit'); }
+        { const u0 = b * 70 * MEAL(a), u = eatCap(a, u0, SOC.rateFruit); b *= u0 > 0 ? u / u0 : 1; fruit[i] -= b; const got = Math.min(u, Math.max(0, 100 - a.e)); { const e0_ = a.e; a.e = Math.min(100, a.e + u); el(a.e, a.e - e0_, 1301); } ledgerEat(a, got, 'fruit'); }
         if (hu > 0.5) a.ev[2] = 'it ate fruit after going hungry on day ' + dn;
         did(a, 'fruit');
         if (a.sp === 0 && !firsts.fruit) {
@@ -1322,7 +1324,7 @@ function sim() {
         // strike with a stick, flake or stone on the ground, below). --tool-in-hand-digs: the old rule
         const dugHere = SOC.digAct && DUG[i] > 0.02,
           pd = dugHere ? 1 : SOC.digAct ? SOC.digBare : a.hand === 2 ? SOC.digStick : a.hand === 3 ? SOC.digFlake * dexOf(a) : a.hand === 1 ? SOC.digStone : SOC.digBare;
-        if (!dugHere) { a.e -= 0.15; ledgerWork(a, 0.15); }
+        if (!dugHere) { { const e0_ = a.e; a.e -= 0.15; el(a.e, a.e - e0_, 1326); } ledgerWork(a, 0.15); }
         // entry 227 (--dig-soil D, off = 0): bare hands dig wet soil and fail on dry, hard ground (savanna chimpanzees dig only in the rainy season; Hernandez-Aguilar et al. 2007): the chance is dig-bare on soaked ground and (1 - D) times that on bone-dry ground, by this square's own soil moisture (the map that grows the plants). Tools are not changed.
         const soilF = SOC.digSoil > 0 && !dugHere && (SOC.digAct || !(a.hand >= 1 && a.hand <= 3)) ? 1 - SOC.digSoil * (1 - clamp(MOIST[i], 0, 1)) : 1;
         if (globalThis.__HUN && soilF < 1) { globalThis.__HUN.soilN = (globalThis.__HUN.soilN || 0) + 1; globalThis.__HUN.soilSum = (globalThis.__HUN.soilSum || 0) + soilF; } // diagnostics only (entry 227): dig tries and their mean soil factor
@@ -1332,7 +1334,7 @@ function sim() {
           b *= u0 > 0 ? uc / u0 : 1;
           if (dugHere) DUG[i] -= b;
           else ROOT[i] -= b;
-          { const u = uc, got = Math.min(u, Math.max(0, 100 - a.e)); a.e = Math.min(100, a.e + u); ledgerEat(a, got, 'root'); } // roots and tubers (SOC.rootVal: an assumption, tested lower)
+          { const u = uc, got = Math.min(u, Math.max(0, 100 - a.e)); { const e0_ = a.e; a.e = Math.min(100, a.e + u); el(a.e, a.e - e0_, 1336); } ledgerEat(a, got, 'root'); } // roots and tubers (SOC.rootVal: an assumption, tested lower)
           if (hu > 0.5) a.ev[2] = 'it dug up roots after going hungry on day ' + dn;
           did(a, 'root');
           if (!firsts.root) {
@@ -1354,7 +1356,7 @@ function sim() {
         const u0 = b * 70 * a.S.leaf * MEAL(a), uc = eatCap(a, u0, SOC.rateLeaf);
         b *= u0 > 0 ? uc / u0 : 1;
         if (SOC.youngLeaves) YL[i] -= b;
-        { const u = uc, got = Math.min(u, Math.max(0, 100 - a.e)); a.e = Math.min(100, a.e + u); ledgerEat(a, got, 'leaf'); }
+        { const u = uc, got = Math.min(u, Math.max(0, 100 - a.e)); { const e0_ = a.e; a.e = Math.min(100, a.e + u); el(a.e, a.e - e0_, 1358); } ledgerEat(a, got, 'leaf'); }
         if (hu > 0.5) a.ev[2] = 'it ate leaves after going hungry on day ' + dn;
         did(a, 'leaves');
         if (!firsts.leaves) {
@@ -1367,7 +1369,7 @@ function sim() {
         const u0 = b * SOC.termVal * MEAL(a), uc = eatCap(a, u0, SOC.rateInsect);
         b *= u0 > 0 ? uc / u0 : 1;
         TERM[i] -= b;
-        { const u = uc, got = Math.min(u, Math.max(0, 100 - a.e)); a.e = Math.min(100, a.e + u); ledgerEat(a, got, 'insect'); }
+        { const u = uc, got = Math.min(u, Math.max(0, 100 - a.e)); { const e0_ = a.e; a.e = Math.min(100, a.e + u); el(a.e, a.e - e0_, 1371); } ledgerEat(a, got, 'insect'); }
         if (hu > 0.5) a.ev[2] = 'it ate termites after going hungry on day ' + dn;
         did(a, 'termites');
         if (!firsts.termites) {
@@ -1377,11 +1379,11 @@ function sim() {
       } else if (a.sp === 0 && f > 0.05) {
         // people cannot digest grass: chewing it gives almost nothing
         const b = Math.min(f, 0.2);
-        a.e = Math.min(100, a.e + b * 1 * MEAL(a));
+        { const e0_ = a.e; a.e = Math.min(100, a.e + b * 1 * MEAL(a)); el(a.e, a.e - e0_, 1381); }
         food[i] -= b * 0.3;
       } else if (a.S.omni && f > 0.05) {
         const b = Math.min(f, 0.5);
-        a.e = Math.min(100, a.e + b * 50);
+        { const e0_ = a.e; a.e = Math.min(100, a.e + b * 50); el(a.e, a.e - e0_, 1385); }
         food[i] -= b;
         if (hu > 0.5) a.ev[2] = 'it ate after going hungry on day ' + dn;
         if (f > 0.4) followed(a, 'food', 'found the good food');
@@ -1390,13 +1392,13 @@ function sim() {
         // slowly thins the trees
         const b = Math.min(S.bite / 2, S.hcap - a.fd);
         a.fd += b;
-        a.e = Math.min(100, a.e + b * S.hg * 0.7);
+        { const e0_ = a.e; a.e = Math.min(100, a.e + b * S.hg * 0.7); el(a.e, a.e - e0_, 1394); }
         tree[i] = Math.max(0, tree[i] - b * 0.04);
         if (hu > 0.5) a.ev[2] = 'it ate after going hungry on day ' + dn;
       } else if (a.sp === 1 && f > 0.05 && a.fd < S.hcap) {
         const b = Math.min(f, S.bite, S.hcap - a.fd);
         a.fd += b;
-        a.e = Math.min(100, a.e + b * S.hg);
+        { const e0_ = a.e; a.e = Math.min(100, a.e + b * S.hg); el(a.e, a.e - e0_, 1400); }
         food[i] -= b;
         soil[i] = Math.min(4, soil[i] + 0.01 * b); // most of what grazers eat goes back as dung
         if (hu > 0.5) a.ev[2] = 'it ate after going hungry on day ' + dn;
@@ -1516,9 +1518,9 @@ function sim() {
         const need = 1 - t.e / 100;
         const gk = SOC.giveHandful ? SOC.rateFruit * 15 : 0; // --give-handful (entry 249): a gift is one handful, what one 15-minute step of fruit feeding brings in (12.2 kcal a minute); off: 12 store units (about 1.7 days of food)
         const gv = SOC.giveHandful ? (gk * a.S.dE * BURN(a)) / (SOC.pal * 70 * bodyKg(a) ** 0.75) : 12;
-        a.e -= gv;
+        { const e0_ = a.e; a.e -= gv; el(a.e, a.e - e0_, 1520); }
         if (globalThis.__LED && a.sp === 0) { const O = a._ot || (a._ot = {}); O['give'] = (O['give'] || 0) + gv; } // diagnostics only (entry 226b)
-        t.e = Math.min(100, t.e + (SOC.giveHandful ? (gk * t.S.dE * BURN(t)) / (SOC.pal * 70 * bodyKg(t) ** 0.75) : SOC.giveFair ? (12 * MEAL(t)) / MEAL(a) : 12)); // --give-fair (entry 235): the food a mother hands over is worth 12 to her body; to a smaller body the same food is worth more (units are per body size), so the child gets 12 x MEAL(child)/MEAL(mother). Off: 12 either way, which threw most of the food away
+        { const e0_ = t.e; t.e = Math.min(100, t.e + (SOC.giveHandful ? (gk * t.S.dE * BURN(t)) / (SOC.pal * 70 * bodyKg(t) ** 0.75) : SOC.giveFair ? (12 * MEAL(t)) / MEAL(a) : 12)); el(t.e, t.e - e0_, 1522); } // --give-fair (entry 235): the food a mother hands over is worth 12 to her body; to a smaller body the same food is worth more (units are per body size), so the child gets 12 x MEAL(child)/MEAL(mother). Off: 12 either way, which threw most of the food away
         a.bonus[7] += 0.6 * need * Math.max(0.3, tc);
         a.ev[7] = (tc >= 1 ? 'it fed its hungry child on day ' : 'it fed a hungry child of the band on day ') + dn;
         a.shared++;
@@ -1550,7 +1552,7 @@ function sim() {
       }
     } else if (act === A_TAKE && a.sp === 0 && !a.asleep) {
       if (pickUp(a)) {
-        a.e -= 0.02; if (globalThis.__LED && a.sp === 0) { const O = a._ot || (a._ot = {}); O['take'] = (O['take'] || 0) + 0.02; } // diagnostics only (entry 244)
+        { const e0_ = a.e; a.e -= 0.02; el(a.e, a.e - e0_, 1554); } if (globalThis.__LED && a.sp === 0) { const O = a._ot || (a._ot = {}); O['take'] = (O['take'] || 0) + 0.02; } // diagnostics only (entry 244)
         did(a, 'take');
         if (!firsts.take) {
           firsts.take = 1;
@@ -1620,7 +1622,7 @@ function sim() {
       // struck on another stone can knock a sharp flake off it; a stick or a flake just hits the ground.
       const i = idx(a.x, a.y);
       if (SOC.laws) a.pendingUse = 1; // --laws (entry 280): the blow wears the tool (tools.js), applied at its next turn
-      { a.e -= 0.05; ledgerWork(a, 0.05); }
+      { { const e0_ = a.e; a.e -= 0.05; el(a.e, a.e - e0_, 1624); } ledgerWork(a, 0.05); }
       // for the page (entry-free, drawing only: no random numbers, nothing reads it but the drawing): what this blow hit (a.stk), when (a.stkT)
       // and when it did what it was for (a.stkOk): a nut cracked, a root loosened, a bone broken, a flake knocked off, meat cut, a stick caught
       a.stk = a.hand === 1 && stone[i] > 0 ? 'stone' : 'hit';
@@ -1676,7 +1678,7 @@ function sim() {
         a.stkOk = tick;
         const b = Math.min(nut[i], 0.25);
         nut[i] -= b;
-        { const u = b * 110 * MEAL(a), got = Math.min(u, Math.max(0, 100 - a.e)); a.e = Math.min(100, a.e + u); ledgerEat(a, got, 'nut'); }
+        { const u = b * 110 * MEAL(a), got = Math.min(u, Math.max(0, 100 - a.e)); { const e0_ = a.e; a.e = Math.min(100, a.e + u); el(a.e, a.e - e0_, 1680); } ledgerEat(a, got, 'nut'); }
         a.nuts++;
         if (hu > 0.5) a.ev[2] = 'it cracked a nut open with a stone after going hungry on day ' + dn;
         did(a, 'nut');
@@ -1701,7 +1703,7 @@ function sim() {
           a.stkOk = tick;
           const b = Math.min(nut[i], 0.25);
           nut[i] -= b;
-          { const u = b * 110 * MEAL(a), got = Math.min(u, Math.max(0, 100 - a.e)); a.e = Math.min(100, a.e + u); ledgerEat(a, got, 'nut'); }
+          { const u = b * 110 * MEAL(a), got = Math.min(u, Math.max(0, 100 - a.e)); { const e0_ = a.e; a.e = Math.min(100, a.e + u); el(a.e, a.e - e0_, 1705); } ledgerEat(a, got, 'nut'); }
           a.nuts++;
           if (hu > 0.5) a.ev[2] = 'it cracked a nut open with a stone after going hungry on day ' + dn;
           did(a, 'nut');
@@ -1713,7 +1715,7 @@ function sim() {
       } else if (SOC.digAct && (a.hand === 1 || a.hand === 2 || a.hand === 3) && ROOT[i] > 0.05 && !(a.hand === 3 && meatAt(a.x, a.y, 0)) && !(a.hand === 1 && (nut[i] > 0.05 || stone[i] > 0 || marrowAt(a.x, a.y)))) {
         // digging with a tool is an act (entry 85): a strike with a stick, flake or stone into the ground where roots are loosens them
         // with the tool's chance (SOC.digStick, digFlake, digStone, as before), leaving them dug up and lying ready to eat
-        { a.e -= 0.15; ledgerWork(a, 0.15); }
+        { { const e0_ = a.e; a.e -= 0.15; el(a.e, a.e - e0_, 1717); } ledgerWork(a, 0.15); }
         a.stk = 'dig';
         const pd = SOC.laws ? toolDig(a) * (a.hand === 3 ? dexOf(a) : 1) : a.hand === 2 ? SOC.digStick : a.hand === 3 ? SOC.digFlake * dexOf(a) : SOC.digStone; // --laws: by the tool's properties (tools.js)
         if (rnd() < pd) {
@@ -1755,7 +1757,7 @@ function sim() {
         a.stkOk = tick;
         mb.marrow -= b;
         if (kgM) eatKg.Marrow = (eatKg.Marrow || 0) + b; // the record (changes nothing)
-        { const u = kgM ? (b * homKgE(a) * SOC.marrowKcal) / SOC.meatKcal : b * SOC.marrowVal * MEAL(a), got = Math.min(u, Math.max(0, 100 - a.e)); a.e = Math.min(100, a.e + u); ledgerEat(a, got, 'marrow'); }
+        { const u = kgM ? (b * homKgE(a) * SOC.marrowKcal) / SOC.meatKcal : b * SOC.marrowVal * MEAL(a), got = Math.min(u, Math.max(0, 100 - a.e)); { const e0_ = a.e; a.e = Math.min(100, a.e + u); el(a.e, a.e - e0_, 1759); } ledgerEat(a, got, 'marrow'); }
         did(a, 'marrow');
         if (!firsts.marrow) {
           firsts.marrow = 1;
@@ -1922,7 +1924,7 @@ function sim() {
                     if (o !== a && o.k === a.k && !o.dead && (o.age < o.S.mat || (T.size || 1) > 1.5)) {
                       if (SOC.meatMemory) ((o.mf = { x: t.x, y: t.y }), (o.mfT = tick)); // where it ate (A38)
                       if (gutOn(o) && meatKg) t.eaten = Math.min(1, (t.eaten || 0) + gulp(o, meatKg * (1 - (t.eaten || 0))) / meatKg);
-                      else o.e = Math.min(100, o.e + 35 * Math.min(1.5, T.size || 1) * MEAL(o));
+                      else { const e0_ = o.e; o.e = Math.min(100, o.e + 35 * Math.min(1.5, T.size || 1) * MEAL(o)); el(o.e, o.e - e0_, 1926); }
                       o.ev[2] = 'it shared a kill on day ' + dn;
                     }
               }
@@ -1970,6 +1972,7 @@ function sim() {
             t.cause = 'killed by a predator';
             // --noises (entry 266): a kill is loud - the victim's screams and the killer's growls (100 dB at 1 m, about 800 Hz: an assumption;
             // hyenas and lions find kills by such sounds from far off: Kruuk 1972)
+            if (SOC.laws) spillAdd(idx(t.x, t.y), 'blood', LV(LAWS.rate.bloodShed) * (t.drawKg || (t.S && t.S.mass) || 40) * 1000); // --laws: blood shed where it died (mL)
             if (SOC.noises) { STRIKESND.push({ x: t.x, y: t.y, a, L: 100, f: 800, k: 'kill' }); if (globalThis.__SS) globalThis.__SS.killMade = (globalThis.__SS.killMade || 0) + 1; }
             t.killedBy = a.S.n + ' (wounds)';
             kills[t.sp]++;
@@ -1981,7 +1984,7 @@ function sim() {
       }
     }
     if (SOC.traces && a.sp === 0 && act === A_EAT && a.e > eAct) traceGain(a, a.e - eAct);
-    if (SOC.emptyEat > 0 && a.sp === 0 && act === A_EAT && eAct < 99.5 && a.e <= eAct) a.e = Math.max(0, a.e - (a.S.dE / DAY) * SOC.emptyEat * BURN(a)); // entry 220 (off = 0): an eat step that raised nothing, with room to eat, costs this many extra steps' worth of resting burn (reaching, digging, searching); nothing forbids it
+    if (SOC.emptyEat > 0 && a.sp === 0 && act === A_EAT && eAct < 99.5 && a.e <= eAct) { const e0_ = a.e; a.e = Math.max(0, a.e - (a.S.dE / DAY) * SOC.emptyEat * BURN(a)); el(a.e, a.e - e0_, 1986); } // entry 220 (off = 0): an eat step that raised nothing, with room to eat, costs this many extra steps' worth of resting burn (reaching, digging, searching); nothing forbids it
     if (a.sp === 0 && act === A_EAT && a.e > eAct) a.ateT = tick; // (honest watching) it visibly ate: no random numbers, nothing else reads it
     if (globalThis.__HUN && a.sp === 0 && act === A_EAT && a.age >= a.S.mat && eAct < 50) { const M = globalThis.__HUN, q = a.sex ? 'f' : 'm'; if (a.e > eAct) M[q + 'EatOk'] = (M[q + 'EatOk'] || 0) + 1; } // diagnostics only (entry 215)
     if (globalThis.__HUN && a.sp === 0 && act === A_EAT && a._ce !== undefined) { const M = globalThis.__HUN, q = (a.e < 50 || eAct < 50 ? 'H' : 'W') + (a._ce ? 'food' : 'none') + (a.e > eAct ? 'Gain' : 'NoGain'); M[q] = (M[q] || 0) + 1; M[(eAct >= 99.5 ? 'full' : 'notfull') + (a._ce ? 'Food' : 'None')] = (M[(eAct >= 99.5 ? 'full' : 'notfull') + (a._ce ? 'Food' : 'None')] || 0) + 1; } // diagnostics only (entry 217): eat steps by hungry/well-fed, food under foot or not, energy gained or not, and whether the store was already full
@@ -2002,7 +2005,7 @@ function sim() {
       a.dead = false;
       a.cause = '';
       a.hp = Math.max(a.hp, 1);
-      a.e = Math.max(a.e, 1);
+      { const e0_ = a.e; a.e = Math.max(a.e, 1); el(a.e, a.e - e0_, 2007); }
       { const w0 = a.w; a.w = Math.max(a.w, 1); wl(a, a.w - w0, 'giftPractice'); }
       if (a.age > a.lf) a.age = a.lf;
     }
@@ -2020,8 +2023,8 @@ function sim() {
         rMax = Math.max(0, (0.89 * SOC.bodyReserve * kg * 9400 + 0.3 * (1 - SOC.bodyReserve) * kg * 1800 - 100 * ks) / ks);
       if (a.res === undefined) a.res = rMax;
       a.res = Math.min(a.res, rMax);
-      if (a.e < 1 && a.res > 0) { a.res -= 1 - a.e; a.e = a.res > 0 ? 1 : 0; if (globalThis.__LED) a._lean = (a._lean || 0) + 1; }
-      else if (a.e > 50 && a.res < rMax) { const g = Math.min(rMax - a.res, rMax / (60 * DAY), a.e - 50); a.res += g; a.e -= g; }
+      if (a.e < 1 && a.res > 0) { a.res -= 1 - a.e; { const e0_ = a.e; a.e = a.res > 0 ? 1 : 0; el(a.e, a.e - e0_, 2025); } if (globalThis.__LED) a._lean = (a._lean || 0) + 1; }
+      else if (a.e > 50 && a.res < rMax) { const g = Math.min(rMax - a.res, rMax / (60 * DAY), a.e - 50); a.res += g; { const e0_ = a.e; a.e -= g; el(a.e, a.e - e0_, 2026); } }
     }
   ag = ag.filter((a) => {
     let c = a.dead
@@ -2271,7 +2274,7 @@ function ledgerEat(a, units, cls) {
       kg = (units * ks) / (1000 * (HOMKPG[cls] || 1)),
       room = Math.max(0, homGutKg(a) - (a.gk || 0)),
       fit = kg > room ? room / kg : 1;
-    a.e -= units; // the energy is not in the body yet: it waits in the stomach
+    { const e0_ = a.e; a.e -= units; el(a.e, a.e - e0_, 2276); } // the energy is not in the body yet: it waits in the stomach
     units *= fit;
     a.gk = (a.gk || 0) + kg * fit;
     a.gutE = (a.gutE || 0) + units;
@@ -2893,8 +2896,8 @@ function expecting(k) {
 function pregnancy(a, kids) {
   const P = a.preg,
     S = a.S;
-  if (SOC.pregReal && a.sp === 0) { const pc = (SOC.pregReal * S.dE * BURN(a)) / DAY; a.e -= pc; if (globalThis.__LED) { const O = a._ot || (a._ot = {}); O['preg'] = (O['preg'] || 0) + pc; } } // --preg-real F (entry 237): gestation raises the daily need by F (primates about 0.25: Key & Ross 1999)
-  else a.e -= (0.4 * P.cost) / Math.max(1, S.gest); // growing them: the smaller part of the cost
+  if (SOC.pregReal && a.sp === 0) { const pc = (SOC.pregReal * S.dE * BURN(a)) / DAY; { const e0_ = a.e; a.e -= pc; el(a.e, a.e - e0_, 2898); } if (globalThis.__LED) { const O = a._ot || (a._ot = {}); O['preg'] = (O['preg'] || 0) + pc; } } // --preg-real F (entry 237): gestation raises the daily need by F (primates about 0.25: Key & Ross 1999)
+  else { const e0_ = a.e; a.e -= (0.4 * P.cost) / Math.max(1, S.gest); el(a.e, a.e - e0_, 2899); } // growing them: the smaller part of the cost
   if (globalThis.__LED && a.sp === 0) { const O = a._ot || (a._ot = {}); O['preg'] = (O['preg'] || 0) + (0.4 * P.cost) / Math.max(1, S.gest); } // diagnostics only (entry 226b)
   if (a.e < 3) {
     a.preg = null;
@@ -2908,7 +2911,7 @@ function pregnancy(a, kids) {
     const c = mk(a.sp, a.x, a.y, y.sex, y.g, P.gen, 0, a.k);
     c.bond = 0.6;
     c.metAny = true;
-    c.e = 60;
+    { const e0_ = c.e; c.e = 60; el(c.e, c.e - e0_, 2913); }
     c.w = 100;
     c.mom = a;
     a.borne = (a.borne || 0) + 1; // how many young she has borne (--infant-pull: mothers lose the pull to others' infants)
@@ -2925,7 +2928,7 @@ function pregnancy(a, kids) {
   }
   if (a.sp !== 3) {
     a.painA = Math.min(1, a.painA + (a.sp === 0 ? 0.6 : 0.3)); // labour hurts
-    a.e -= 5;
+    { const e0_ = a.e; a.e -= 5; el(a.e, a.e - e0_, 2930); }
   } if (globalThis.__LED && a.sp === 0) { const O = a._ot || (a._ot = {}); O['birth'] = (O['birth'] || 0) + 5; } // diagnostics only (entry 244)
   a.cd = S.cd; // nursing: not ready to conceive again for a while
   a.milk = { cost: 0.6 * P.cost, left: S.cd }; // and feeding them milk: the larger part, paid while they live
@@ -3094,7 +3097,8 @@ function bladder(a) {
   const still = a.act === undefined || a.act >= 8;
   if ((still && !a.asleep) || u >= 1) { // once full it is passed anyway: a pause of seconds fits inside a 15-minute step (entry 275 check: 46% forced)
     if (!URINE || URINE.length !== W * H) URINE = new Float32Array(W * H);
-    URINE[idx(a.x, a.y)] += a.bl;
+    if (SOC.laws) spillAdd(idx(a.x, a.y), 'urine', a.bl); // --laws (entry 284): urine on the ground soaks in and dries by its properties (spills.js)
+    else URINE[idx(a.x, a.y)] += a.bl;
     if (globalThis.__UR) { const Q = globalThis.__UR; Q.passed = (Q.passed || 0) + 1; Q.mL = (Q.mL || 0) + a.bl; if (u >= 1) Q.full = (Q.full || 0) + 1; }
     if (SOC.laws) coatAdd(a, 'urine', 3); // --laws: a few mL splash the legs (an assumption); it dries like water, being mostly water
     a.bl = 0;
@@ -3122,7 +3126,7 @@ function parasites(a) {
   if (l) for (const o of l) if (o !== a && o.sp === 0 && !o.dead && o.lice > a.lice) a.lice = Math.min(1, a.lice + 0.02 * d * o.lice); // lice pass by contact
   a.itch = clamp(a.lice + a.tick, 0, 1);
   a.painA = Math.min(1, a.painA + 0.002 * a.itch); // the itch: a mild, steady discomfort
-  a.e -= 1 * a.tick * d; // ticks feed on blood (about 1% of a day's energy at a heavy load: an assumption)
+  { const e0_ = a.e; a.e -= 1 * a.tick * d; el(a.e, a.e - e0_, 3128); } // ticks feed on blood (about 1% of a day's energy at a heavy load: an assumption)
   if (a.act === A_STAY && !a.asleep) {
     let t = null;
     if (l) for (const o of l) if (o !== a && o.sp === 0 && !o.dead && (!t || (o.itch || 0) > (t.itch || 0))) t = o;

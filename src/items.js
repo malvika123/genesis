@@ -256,6 +256,15 @@ function pickUp(a) {
   return a.hand;
 }
 function putDown(a) {
+  // --laws (entry 284): dropped into a river or lake, a thing floats away or sinks by its density (Archimedes, laws.js); what sinks lies
+  // on the bed where it fell and can be picked up again; what floats is carried off
+  if (SOC.laws && typeof FORMS !== 'undefined' && FORMS[a.hand] && water[idx(a.x, a.y)]) {
+    const i = idx(a.x, a.y), F = FORMS[a.hand];
+    if (!floats(F.sub)) { if (F.sub === 'stone') (F.edge ? flake : stone)[i] = Math.min(6, (F.edge ? flake : stone)[i] + 1); else if (F.sub === 'pyrite') pyrite[i] = Math.min(6, pyrite[i] + 1); }
+    if (globalThis.__TL) globalThis.__TL[floats(F.sub) ? 'floatedAway' : 'sank'] = (globalThis.__TL[floats(F.sub) ? 'floatedAway' : 'sank'] || 0) + 1;
+    a.hand = 0;
+    return;
+  }
   if (a.hand >= 6) { a.hand = 0; return; } // leaves and grass just fall and scatter
   const i = idx(a.x, a.y),
     L = a.hand === 1 ? stone : a.hand === 2 || a.hand === 4 ? stick : a.hand === 5 ? pyrite : flake;

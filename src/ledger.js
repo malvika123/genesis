@@ -18,3 +18,20 @@ function wlCheck(a) {
   a._wp = a.w;
   a._wr = 0;
 }
+// The energy ledger: the same for a body's energy store. Every change goes through el(a, delta, line), recorded by the source line
+// that made it (sim.js); at each turn the change since last time must equal what was recorded.
+function el(a, delta, line) {
+  if (!globalThis.__EL || a.sp !== 0 || !delta) return;
+  const Q = globalThis.__EL, k = 'L' + line;
+  Q[k] = (Q[k] || 0) + delta;
+  a._er = (a._er || 0) + delta;
+}
+function elCheck(a) {
+  if (!globalThis.__EL || a.sp !== 0) return;
+  if (a._ep !== undefined) {
+    const u = a.e - a._ep - (a._er || 0);
+    if (Math.abs(u) > 1e-9) { const Q = globalThis.__EL; Q.unrecorded = (Q.unrecorded || 0) + u; Q.leakSteps = (Q.leakSteps || 0) + 1; }
+  }
+  a._ep = a.e;
+  a._er = 0;
+}

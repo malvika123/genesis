@@ -22,16 +22,17 @@ const LAWS = (() => {
   // absorb mL a gram it soaks up; irritant 0-1 (on skin); pathogen 0-1 (carries gut infection); hard 0-1 (Mohs-like / 10).
   // toughness: how many standard uses (a rub, a blow, a dig of one 15-minute step) a piece takes before it tears, dulls or breaks.
   // edgeLife: standard uses (15-minute steps of cutting) a sharp edge of this substance stays sharp.
-  const Substance = { edgeLife: v(0, 'base default: holds no edge'), toughness: v(1000, 'base default: effectively lasting'), state: 'solid', density: v(1000, 'base default'), water: v(0, 'base default'), stick: v(0, 'base default'), loosen: v(0, 'base default'), absorb: v(0, 'base default'), irritant: v(0, 'base default'), pathogen: v(0, 'base default'), hard: v(0, 'base default') };
+  // viscosity: mPa.s at body or air temperature; it slows flowing and soaking into soil (both go as 1 / viscosity: Darcy's law).
+  const Substance = { viscosity: v(1e12, 'base default: a solid does not flow'), edgeLife: v(0, 'base default: holds no edge'), toughness: v(1000, 'base default: effectively lasting'), state: 'solid', density: v(1000, 'base default'), water: v(0, 'base default'), stick: v(0, 'base default'), loosen: v(0, 'base default'), absorb: v(0, 'base default'), irritant: v(0, 'base default'), pathogen: v(0, 'base default'), hard: v(0, 'base default') };
   const kind = (parent, own) => Object.assign(Object.create(null), parent, own, { parent: own.name || parent.name });
-  const Liquid = kind(Substance, { name: 'Liquid', state: 'liquid', stick: v(0.05, 'assumption: liquids leave a thin film on skin and hair', 0, 0.2), loosen: v(1, 'a liquid mixes with water') });
+  const Liquid = kind(Substance, { name: 'Liquid', state: 'liquid', viscosity: v(1, 'family default: like water'), stick: v(0.05, 'assumption: liquids leave a thin film on skin and hair', 0, 0.2), loosen: v(1, 'a liquid mixes with water') });
   const Paste = kind(Substance, { name: 'Paste', state: 'paste', stick: v(0.5, 'assumption: a paste clings to hair', 0.3, 0.9) });
   const Solid = kind(Substance, { name: 'Solid', state: 'solid' });
   const subst = {
-    water: kind(Liquid, { density: v(1000, 'kg/m3'), water: v(1, 'pure') }),
-    urine: kind(Liquid, { density: v(1020, 'kg/m3, specific gravity 1.005-1.030 (clinical urinalysis)', 1005, 1030), water: v(0.95, 'about 95% water (urinalysis references)', 0.91, 0.97), irritant: v(0.2, 'assumption: urea breaks down to ammonia on skin (diaper dermatitis literature)', 0, 0.5), pathogen: v(0.05, 'assumption: fresh urine nearly sterile', 0, 0.2) }),
+    water: kind(Liquid, { viscosity: v(0.9, 'mPa.s, water at 25 C (1.0 at 20 C, 0.7 at 37 C)', 0.7, 1.0), density: v(1000, 'kg/m3'), water: v(1, 'pure') }),
+    urine: kind(Liquid, { viscosity: v(1, 'mPa.s, close to water (urine about 0.8-1.1: Inman et al. 2013)', 0.8, 1.1), density: v(1020, 'kg/m3, specific gravity 1.005-1.030 (clinical urinalysis)', 1005, 1030), water: v(0.95, 'about 95% water (urinalysis references)', 0.91, 0.97), irritant: v(0.2, 'assumption: urea breaks down to ammonia on skin (diaper dermatitis literature)', 0, 0.5), pathogen: v(0.05, 'assumption: fresh urine nearly sterile', 0, 0.2) }),
     sweat: kind(Liquid, { density: v(1000, 'kg/m3'), water: v(0.99, 'about 99% water (sweat composition reviews)'), irritant: v(0.05, 'assumption: salt as it dries', 0, 0.2) }),
-    blood: kind(Liquid, { density: v(1060, 'kg/m3 (whole blood 1043-1060)', 1043, 1060), water: v(0.8, 'about 80% water (whole blood)', 0.78, 0.83), stick: v(0.6, 'assumption: clots and dries onto hair', 0.4, 0.8), loosen: v(0.6, 'assumption: fresh blood rinses, dried less', 0.3, 0.9), irritant: v(0.05, 'assumption', 0, 0.2), pathogen: v(0.2, 'assumption: carcass blood carries microbes', 0, 0.5) }),
+    blood: kind(Liquid, { viscosity: v(4, 'mPa.s, whole blood at 37 C about 3-5.5 (haematology references)', 3, 5.5), density: v(1060, 'kg/m3 (whole blood 1043-1060)', 1043, 1060), water: v(0.8, 'about 80% water (whole blood)', 0.78, 0.83), stick: v(0.6, 'assumption: clots and dries onto hair', 0.4, 0.8), loosen: v(0.6, 'assumption: fresh blood rinses, dried less', 0.3, 0.9), irritant: v(0.05, 'assumption', 0, 0.2), pathogen: v(0.2, 'assumption: carcass blood carries microbes', 0, 0.5) }),
     dung: kind(Paste, { density: v(1060, 'assumption: about the density of soft tissue; stool both floats and sinks', 1000, 1100), water: v(0.7, 'wild chimpanzee scats 26-35% dry matter (Phillips et al. 2017)', 0.65, 0.74), stick: v(0.7, 'assumption: a fibrous paste that clings to hair', 0.5, 0.9), loosen: v(0.5, 'assumption: fibre and mucus soften in water slowly', 0.3, 0.8), irritant: v(0.5, 'assumption: smell and skin irritation', 0.3, 0.8), pathogen: v(1, 'faecal-oral route: the reference substance') }),
     mud: kind(Paste, { density: v(1700, 'kg/m3, wet clay-silt mud (1500-1900)', 1500, 1900), water: v(0.35, 'assumption: wet mud', 0.25, 0.5), loosen: v(0.9, 'clay and silt disperse in water', 0.7, 1), irritant: v(0.05, 'assumption', 0, 0.2), pathogen: v(0.1, 'assumption', 0, 0.3) }),
     fat: kind(Paste, { density: v(900, 'kg/m3, animal fat floats', 880, 920), water: v(0.1, 'adipose tissue about 10-20% water', 0.05, 0.2), stick: v(0.6, 'assumption: greasy', 0.4, 0.8), loosen: v(0.2, 'grease resists plain water', 0.1, 0.3), pathogen: v(0.1, 'assumption', 0, 0.3) }),
@@ -61,6 +62,11 @@ const LAWS = (() => {
     digPry: v(0.4, 'from the registered stick chance (0.55 - 0.15 bare)', 0.2, 0.6),
     digEdge: v(0.25, 'from the registered flake chance (0.40 - 0.15)', 0.1, 0.4),
     digMass: v(0.15, 'from the registered stone chance (0.30 - 0.15)', 0.05, 0.3),
+    // Liquids spilled on the ground (spills.js): a small spill soaks into dry soil and dries in the air; at 250 m squares a spill of
+    // litres does not run to the next square, so only soaking and drying act on it. Both read the liquid's own properties.
+    soakWaterHalfMin: v(10, 'assumption: a small spill of water soaks into dry savanna soil in minutes (infiltration of sandy loam about 10-30 mm an hour)', 3, 60),
+    groundDryHalfMin: v(120, 'assumption: what stays on the surface dries in a couple of hours in warm air', 30, 600),
+    bloodShed: v(0.012, 'assumption: share of body weight shed as blood on the ground at a kill (blood is about 7% of body weight; part spills)', 0.005, 0.03),
     milkWater: v(0.87, 'share of water in primate milk (great ape milk about 87-89% water: Milligan 2008; human 87%)', 0.85, 0.9),
   };
   const deep = (o) => { Object.values(o).forEach((x) => x && typeof x === 'object' && deep(x)); return Object.freeze(o); };
@@ -71,5 +77,7 @@ const STEP_MIN = () => (24 * 60) / DAY; // minutes in one model step
 const halfStep = (halfMin) => 1 - Math.pow(0.5, STEP_MIN() / halfMin); // share removed in one step, from a half-life in minutes
 // the wear law, the same for every solid: each use wears a piece by 1 / toughness; at 1 it has torn, dulled or broken
 const wearOf = (sub, uses) => Math.min(1, uses / LV(LAWS.subst[sub].toughness));
+// the buoyancy law, the same for every substance: lighter than water floats, heavier sinks (Archimedes)
+const floats = (sub) => LV(LAWS.subst[sub].density) < LV(LAWS.phys.waterDensity);
 const perStep = (perHour) => (perHour * STEP_MIN()) / 60; // an amount or chance per step, from one per hour
 if (typeof module === 'object' && module.exports) module.exports = { LAWS };

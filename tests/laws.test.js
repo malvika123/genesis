@@ -58,3 +58,14 @@ test('wear: one law for every solid, by its toughness (leaves tear long before s
   assert.strictEqual(bark.absorb.v, 0, 'inherits the rest');
   assert.ok(bark.toughness.v > T('leaf') && bark.toughness.v < T('wood'), 'a new solid wears by its own value');
 });
+
+test('one buoyancy law: lighter than water floats, heavier sinks, for every substance', () => {
+  const W = LAWS.phys.waterDensity.v;
+  for (const [k, P] of Object.entries(LAWS.subst)) assert.strictEqual(P.density.v < W, ['wood', 'fat', 'leaf', 'grass'].includes(k), k);
+});
+test('viscosity: a liquid family property; blood is thicker than water and urine', () => {
+  const S = LAWS.subst;
+  for (const k of ['water', 'urine', 'sweat', 'blood']) assert.ok(S[k].viscosity.v < 100, k + ' flows');
+  assert.ok(S.stone.viscosity.v > 1e9, 'a solid does not flow');
+  assert.ok(S.blood.viscosity.v > 3 * S.water.viscosity.v && Math.abs(S.urine.viscosity.v - S.water.viscosity.v) < 0.3);
+});
