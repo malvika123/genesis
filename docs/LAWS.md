@@ -16,6 +16,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 0 | - | base default: not food |
 | residue | 0 | - | base default: nothing left undigested |
 | viscosity | 0.9 | 0.7 - 1 | mPa.s, water at 25 C (1.0 at 20 C, 0.7 at 37 C) |
@@ -34,6 +35,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 0 | - | base default: not food |
 | residue | 0 | - | base default: nothing left undigested |
 | viscosity | 1 | 0.8 - 1.1 | mPa.s, close to water (urine about 0.8-1.1: Inman et al. 2013) |
@@ -52,6 +54,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 0 | - | base default: not food |
 | residue | 0 | - | base default: nothing left undigested |
 | viscosity | 1 | - | family default: like water |
@@ -70,6 +73,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 0 | - | base default: not food |
 | residue | 0 | - | base default: nothing left undigested |
 | viscosity | 4 | 3 - 5.5 | mPa.s, whole blood at 37 C about 3-5.5 (haematology references) |
@@ -88,6 +92,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 0 | - | base default: not food |
 | residue | 0 | - | base default: nothing left undigested |
 | viscosity | 1000000000000 | - | base default: a solid does not flow |
@@ -106,6 +111,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 0 | - | base default: not food |
 | residue | 0 | - | base default: nothing left undigested |
 | viscosity | 1000000000000 | - | base default: a solid does not flow |
@@ -124,6 +130,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 0 | - | base default: not food |
 | residue | 0 | - | base default: nothing left undigested |
 | viscosity | 1000000000000 | - | base default: a solid does not flow |
@@ -142,6 +149,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| heatMJkg | 18 | 16 - 20 | MJ/kg dry leaves (about 17-19) |
 | kcalPerG | 0.3 | 0.2 - 0.6 | kcal a gram of young leaves as eaten (assumption from food composition; entry 263) |
 | residue | 0.105 | 0.05 - 0.2 | g undigested dry matter a gram (0.35 g a kcal; entry 266, assumption) |
 | viscosity | 1000000000000 | - | base default: a solid does not flow |
@@ -160,6 +168,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| heatMJkg | 18 | 16 - 20 | MJ/kg dry grass (savanna grasses about 17-19) |
 | kcalPerG | 0 | - | base default: not food |
 | residue | 0 | - | base default: nothing left undigested |
 | viscosity | 1000000000000 | - | base default: a solid does not flow |
@@ -178,6 +187,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| heatMJkg | 19 | 18 - 20 | MJ/kg dry wood (about 18-20) |
 | kcalPerG | 0 | - | base default: not food |
 | residue | 0 | - | base default: nothing left undigested |
 | viscosity | 1000000000000 | - | base default: a solid does not flow |
@@ -196,6 +206,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 0 | - | base default: not food |
 | residue | 0 | - | base default: nothing left undigested |
 | viscosity | 1000000000000 | - | base default: a solid does not flow |
@@ -214,6 +225,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 0.5 | 0.4 - 0.9 | kcal a gram of wild fruit (high fibre; wild fruit about 0.4-0.9) |
 | residue | 0.08 | 0.04 - 0.15 | g undigested dry matter a gram (0.16 g a kcal: entry 266, assumption) |
 | viscosity | 1000000000000 | - | base default: a solid does not flow |
@@ -232,6 +244,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 0.9 | 0.7 - 1.2 | kcal a gram of wild tubers and corms (about 0.7-1.2) |
 | residue | 0.072 | 0.03 - 0.15 | g a gram (0.08 g a kcal: entry 266, assumption) |
 | viscosity | 1000000000000 | - | base default: a solid does not flow |
@@ -250,6 +263,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 1.14 | 1 - 1.5 | kcal a gram of lean wild ungulate meat (USDA game meats about 1.1-1.5) |
 | residue | 0.0114 | 0 - 0.03 | g a gram (0.01 g a kcal: entry 266) |
 | viscosity | 1000000000000 | - | base default: a solid does not flow |
@@ -268,6 +282,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 7.9 | 7 - 8.5 | kcal a gram (USDA raw caribou marrow 786 kcal per 100 g; entry 79) |
 | residue | 0 | - | all digested |
 | viscosity | 1000000000000 | - | base default: a solid does not flow |
@@ -286,6 +301,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 6 | 5.5 - 6.5 | kcal a gram of nut kernel (about 5.5-6.5) |
 | residue | 0.12 | 0.05 - 0.2 | g a gram (0.02 g a kcal: entry 266) |
 | viscosity | 1000000000000 | - | base default: a solid does not flow |
@@ -304,6 +320,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 1.5 | 1.1 - 1.9 | kcal a gram of termites as eaten (about 1.1-1.9) |
 | residue | 0.075 | 0.03 - 0.12 | g a gram (chitin; 0.05 g a kcal: entry 266) |
 | viscosity | 1000000000000 | - | base default: a solid does not flow |
@@ -322,6 +339,7 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 0 | - | base default: not food |
 | residue | 0 | - | base default: nothing left undigested |
 | viscosity | 1000000000000 | - | base default: a solid does not flow |
@@ -382,4 +400,11 @@ Constants of physics, the properties of substances and the rates of the processe
 | leafFallDays | 15 | 5 - 40 | days for young leaves to harden or drop as the soil dries |
 | rootRegrowDays | 792 | 365 - 1500 | days for a dug-out patch of roots and tubers to regrow fully (about 2 years; entry 233) |
 | grassGrowPerDay | 0.0339 | 0.015 - 0.06 | share a day grass spreads from what is left, in full growing weather (about 12 weeks to recover: entry 233) |
+| fireGrassLoad | 0.7 | 0.5 - 1 | fire a full grass cover carries (grass carries savanna surface fires) |
+| fireTreeLoad | 0.2 | 0.05 - 0.5 | fire full tree cover adds (crown fires are rare in savanna: entry 232) |
+| fireStickLoad | 0.08 | - | fire a fallen branch adds |
+| fireGrassBurn | 0.5 | 0.3 - 0.8 | share of grass burned a step at full fire (a 250 m square burns out in about two steps; spread 0.12-0.14 m/s, Lamto) |
+| fireTreeBurn | 0.005 | 0.001 - 0.02 | share of tree cover lost a step at full fire (most savanna trees survive a grass fire: Laikipia) |
+| fireFollow | 0.7 | 0.5 - 0.9 | share of the gap to what its fuel can carry a square's fire closes in a step |
+| fireSpread | 0.25 | 0.1 - 0.4 | chance a step a full fire lights a full, dry neighbour (before wind and slope) |
 | milkWater | 0.87 | 0.85 - 0.9 | share of water in primate milk (great ape milk about 87-89% water: Milligan 2008; human 87%) |

@@ -40,7 +40,8 @@ function initFire() {
 }
 
 // how much there is to burn in a square
-const fuelOf = (i) => (water[i] || rock[i] ? 0 : 0.7 * food[i] + (SOC.fireClock ? 0.2 : 1.2) * tree[i] + 0.08 * stick[i]);
+const FL = (k, old) => (SOC.laws ? LV(LAWS.rate[k]) : old); // --laws (entry 290): fire's numbers from the laws
+const fuelOf = (i) => (water[i] || rock[i] ? 0 : FL('fireGrassLoad', 0.7) * food[i] + (SOC.fireClock ? FL('fireTreeLoad', 0.2) : 1.2) * tree[i] + FL('fireStickLoad', 0.08) * stick[i]);
 // how dry its grass and wood are, 0 (soaked) … 1 (tinder-dry)
 function dryness(i) {
   if (water[i] || RAIN[i] > 0.002) return 0;
@@ -118,17 +119,17 @@ function updateFire() {
   for (const i of cur) {
     let f = FIRE[i];
     if (!f) continue;
-    const fuel = SOC.fireClock ? 0.7 * food[i] + 0.08 * stick[i] : fuelOf(i), // --fire-clock: a surface fire lives on grass and litter; with the grass gone a tree square does not smoulder on
-      grassWood = 0.7 * food[i] + (SOC.fireClock ? 0.2 : 1.2) * tree[i], // --fire-clock: a savanna surface fire is carried by grass; trees add little fuel (crown fires are rare)
+    const fuel = SOC.fireClock ? FL('fireGrassLoad', 0.7) * food[i] + FL('fireStickLoad', 0.08) * stick[i] : fuelOf(i), // --fire-clock: a surface fire lives on grass and litter; with the grass gone a tree square does not smoulder on
+      grassWood = FL('fireGrassLoad', 0.7) * food[i] + (SOC.fireClock ? FL('fireTreeLoad', 0.2) : 1.2) * tree[i], // --fire-clock: a savanna surface fire is carried by grass; trees add little fuel (crown fires are rare)
       d = dryness(i),
       // the fire a square's fuel can carry: grass and trees by how dry they are, sticks almost always
-      can = Math.min(1, grassWood * d + 0.08 * stick[i] * stickDry(i));
-    f += (SOC.fireClock ? 0.7 : 0.2) * (can - f); // --fire-clock (entry 232): a square's fire follows its fuel within a step or two, as a passing front does
+      can = Math.min(1, grassWood * d + FL('fireStickLoad', 0.08) * stick[i] * stickDry(i));
+    f += (SOC.fireClock ? FL('fireFollow', 0.7) : 0.2) * (can - f); // --fire-clock (entry 232): a square's fire follows its fuel within a step or two, as a passing front does
     if (RAIN[i] > 0.004) f -= 0.4;
     else if (RAIN[i] > 0.002) f -= 0.15;
     // it burns what is there: grass fast, trees slowly, sticks one by one
-    food[i] = Math.max(0, food[i] - (SOC.fireClock ? 0.5 : 0.08) * f); // --fire-clock: grass in a 250 m square burns out in about two 15-minute steps (spread 0.12-0.14 m/s: Lamto savanna, Ivory Coast)
-    tree[i] = Math.max(0, tree[i] - (SOC.fireClock ? 0.005 : 0.02) * f); // --fire-clock: most savanna trees survive a grass fire: top-killed, then resprout (Laikipia, Kenya); the cover lost here is the smaller trees
+    food[i] = Math.max(0, food[i] - (SOC.fireClock ? FL('fireGrassBurn', 0.5) : 0.08) * f); // --fire-clock: grass in a 250 m square burns out in about two 15-minute steps (spread 0.12-0.14 m/s: Lamto savanna, Ivory Coast)
+    tree[i] = Math.max(0, tree[i] - (SOC.fireClock ? FL('fireTreeBurn', 0.005) : 0.02) * f); // --fire-clock: most savanna trees survive a grass fire: top-killed, then resprout (Laikipia, Kenya); the cover lost here is the smaller trees
     if (stick[i] && rnd() < 0.12 * f) stick[i]--;
     // fruit burns; nuts on the ground roast in it
     fruit[i] = 0;
@@ -153,12 +154,12 @@ function updateFire() {
       if (Y < 0 || Y >= H) continue;
       const j = idx(x + dx, Y);
       if (FIRE[j] || water[j] || rock[j]) continue;
-      const fj = Math.min(1, 0.7 * food[j] + (SOC.fireClock ? 0.2 : 1.2) * tree[j]),
+      const fj = Math.min(1, FL('fireGrassLoad', 0.7) * food[j] + (SOC.fireClock ? FL('fireTreeLoad', 0.2) : 1.2) * tree[j]),
         L = Math.hypot(dx, dy),
         along = (u * dx + v * dy) / (ws * L), // +1 straight downwind
         windF = 1 + 2 * Math.max(-0.4, along) * Math.min(1, ws / 0.25),
         slopeF = 1 + clamp((alt[j] - alt[i]) * 3, -0.5, 1.5),
-        p = (SOC.fireClock ? 0.25 : 0.12) * f * fj * dryness(j) * windF * slopeF; // --fire-clock: with squares burning for two steps instead of thirty, the chance per step to light a neighbour is raised so the front still travels about half a square a step downwind
+        p = (SOC.fireClock ? FL('fireSpread', 0.25) : 0.12) * f * fj * dryness(j) * windF * slopeF; // --fire-clock: with squares burning for two steps instead of thirty, the chance per step to light a neighbour is raised so the front still travels about half a square a step downwind
       if (rnd() < p) ignite(j, 0.1);
     }
   }
