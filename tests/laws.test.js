@@ -61,11 +61,19 @@ test('wear: one law for every solid, by its toughness (leaves tear long before s
 
 test('one buoyancy law: lighter than water floats, heavier sinks, for every substance', () => {
   const W = LAWS.phys.waterDensity.v;
-  for (const [k, P] of Object.entries(LAWS.subst)) assert.strictEqual(P.density.v < W, ['wood', 'fat', 'leaf', 'grass'].includes(k), k);
+  for (const [k, P] of Object.entries(LAWS.subst)) assert.strictEqual(P.density.v < W, ['wood', 'fat', 'leaf', 'grass', 'fruit', 'marrow'].includes(k), k);
 });
 test('viscosity: a liquid family property; blood is thicker than water and urine', () => {
   const S = LAWS.subst;
   for (const k of ['water', 'urine', 'sweat', 'blood']) assert.ok(S[k].viscosity.v < 100, k + ' flows');
   assert.ok(S.stone.viscosity.v > 1e9, 'a solid does not flow');
   assert.ok(S.blood.viscosity.v > 3 * S.water.viscosity.v && Math.abs(S.urine.viscosity.v - S.water.viscosity.v) < 0.3);
+});
+test('foods are substances: their water a kcal and stool a kcal follow from energy, water and residue a gram', () => {
+  const S = LAWS.subst, old = { fruit: [1.6, 0.16], leaf: [2.5, 0.35], root: [0.8, 0.08], meat: [0.6, 0.01], insect: [0.4, 0.05], nut: [0, 0.02], marrow: [0, 0] };
+  for (const [f, [w, r]] of Object.entries(old)) {
+    assert.ok(Math.abs(S[f].water.v / S[f].kcalPerG.v - w) < 1e-9, f + ' water a kcal');
+    assert.ok(Math.abs(S[f].residue.v / S[f].kcalPerG.v - r) < 1e-9, f + ' residue a kcal');
+  }
+  assert.strictEqual(S.stone.kcalPerG.v, 0, 'a stone is not food (base default)');
 });

@@ -2272,7 +2272,7 @@ function crocTry(a) {
 function ledgerEat(a, units, cls) {
   if (homGutOn(a) && units > 0) {
     const ks = kcalOfStore(a),
-      kg = (units * ks) / (1000 * (HOMKPG[cls] || 1)),
+      kg = (units * ks) / (1000 * ((SOC.laws && LAWS.subst[cls] ? LV(LAWS.subst[cls].kcalPerG) : HOMKPG[cls]) || 1)),
       room = Math.max(0, homGutKg(a) - (a.gk || 0)),
       fit = kg > room ? room / kg : 1;
     { const e0_ = a.e; a.e -= units; el(a, a.e - e0_, 2276); } // the energy is not in the body yet: it waits in the stomach
@@ -2284,7 +2284,7 @@ function ledgerEat(a, units, cls) {
   // (wild chimpanzee diet 2.54 mL per kcal against a turnover of 2.79: R about 0.9, Pontzer et al. 2021; the Hadza diet 0.38 mL per kcal: R
   // about 0.15-0.25). Meat and insects about 0.6 mL per kcal (70% water, 1.14 kcal a gram): 0.22. Nuts and marrow: dry, none.
   // Eating a whole day's energy gives R of a whole day's water (the day's water drain is 100 / thirst-days units).
-  if (SOC.feces > 0 && a.sp === 0 && units > 0) a.col = (a.col || 0) + (units * kcalOfStore(a) * (STOOLDRY[cls] ?? 0.05)) / 0.3; // --feces: wet stool (g), 30% dry matter
+  if (SOC.feces > 0 && a.sp === 0 && units > 0) a.col = (a.col || 0) + (units * kcalOfStore(a) * ((SOC.laws ? foodResiduePerKcal(cls) : STOOLDRY[cls]) ?? 0.05)) / 0.3; // --feces: wet stool (g), 30% dry matter
   if (SOC.feces > 0 && a.sp === 0 && units > 0) dungInfect(a); // eating on fouled ground
   if (SOC.foodWater > 0 && a.sp === 0 && units > 0) {
     // --food-water-kind (entry 263, off): each food its own water, as mL of water per kcal against the apes' water turnover of about 2.8 mL
@@ -2304,7 +2304,8 @@ function ledgerEat(a, units, cls) {
       // at about 0.3 kcal a gram: 3 mL a kcal (assumptions; no measured water content found). Which squares is fixed for the world.
       wr = cls === 'root' && SOC.waterRoots > 0 && (((Math.imul(wx(a.x) | 0, 73856093) ^ Math.imul(((a.y + (typeof OY !== 'undefined' ? OY : 0)) | 0), 19349663)) >>> 0) % 1000) / 1000 < SOC.waterRoots,
       lw = cls === 'leaf' && SOC.leafSeason && MOIST ? 0.55 + 0.23 * clamp(MOIST[idx(a.x, a.y)] / 0.5, 0, 1) : 0,
-      r = wr ? (3 + 0.12) / 2.8 : lw ? (lw / ((1 - lw) * 1.36) + 0.12) / 2.8 : SOC.foodWaterKind ? ((FWK[cls] ?? 0) + 0.12) / 2.8 : cls === 'fruit' || cls === 'leaf' || cls === 'root' ? SOC.foodWater : cls === 'meat' || cls === 'insect' ? 0.22 : 0,
+      // --laws (entry 287): food brings the water it holds (its substance), no more: the water made by burning it is in the body's budget (body.js)
+      r = wr ? (3 + 0.12) / 2.8 : lw ? (lw / ((1 - lw) * 1.36) + 0.12) / 2.8 : SOC.laws && SOC.foodWater > 0 ? foodWaterPerKcal(cls) / LV(LAWS.rate.apeTurnoverMlPerKcal) : SOC.foodWaterKind ? (((SOC.laws ? foodWaterPerKcal(cls) : FWK[cls]) ?? 0) + 0.12) / 2.8 : cls === 'fruit' || cls === 'leaf' || cls === 'root' ? SOC.foodWater : cls === 'meat' || cls === 'insect' ? 0.22 : 0,
       dayW = SOC.thirstDays > 0 ? 100 / SOC.thirstDays : a.S.dW;
     if (r > 0) { const w0 = a.w; a.w = Math.min(100, a.w + (units / (a.S.dE * BURN(a))) * dayW * r); wl(a, a.w - w0, 'food'); }
   }
@@ -2431,7 +2432,7 @@ const marrowAt = (x, y) => BODIES.find((b) => b.x === x && b.y === y && b.marrow
 // R degrees between them, around the day-night mean), and the sun's heating of open ground follows the sun's height (zero at night).
 // Without it every daytime step had the same temperature and night was only 4 C cooler. R: savanna and Afar lowlands about 10-15 C
 // between mean daily maximum and minimum (station climatologies; an assumption until a measured Gona-area series is found).
-const HBT = { h: 9, skin: 35, shadeCut: 0.6, eMax: 130, lethal: 42.5, harm: 40 };
+const HBT = { h: LV(LAWS.rate.heatH), skin: LV(LAWS.rate.heatSkin), shadeCut: LV(LAWS.rate.heatShadeCut), eMax: LV(LAWS.rate.heatEMax), lethal: LV(LAWS.rate.heatLethal), harm: LV(LAWS.rate.heatHarm) }; // from the laws (laws.js); same values as before
 function bodyHeat(a, night, S) {
   const i = idx(a.x, a.y),
     kg = bodyKg(a),

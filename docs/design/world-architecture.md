@@ -92,8 +92,8 @@ show no leaks and no broken numbers; tests cover it.
 | 3 | Tools by property: digging, cracking, cutting, wear, dulling | done |
 | 4 | Liquids on the ground by viscosity (urine, blood); buoyancy of dropped things | done |
 | 5 | Water and energy ledgers (all changes recorded; leaks flagged) | done |
-| 6 | Body heat and water: sweat and evaporation from latent heat and humidity; thirst drain from real losses (urine, breath, skin, stool) as one water budget | water budget done (body.js; adds up to the old drain at 40 kg); heat-balance constants still to move into the laws |
-| 7 | Food as substances: every food (fruit, leaf, root, meat, marrow, nut, termites) with energy, water, fibre, protein a gram; eating, the stomach, stool from the same records | to do |
+| 6 | Body heat and water: sweat and evaporation from latent heat and humidity; thirst drain from real losses (urine, breath, skin, stool) as one water budget | done: water budget by its parts (body.js; adds up to the old drain at 40 kg); heat-balance constants in the laws |
+| 7 | Food as substances: every food (fruit, leaf, root, meat, marrow, nut, termites) with energy, water, fibre, protein a gram; eating, the stomach, stool from the same records | done for energy, water and residue (food water, stomach kg and stool all derived; identical to the old tables); protein still separate |
 | 8 | Water on the land as one process: river, pans, soil water, sand beds, tree holes, springs with one storage-and-flow law | to do |
 | 9 | Plants: growth, fruiting, leaf flush and drying, roots, grass, by one plant law on soil water, heat and season | to do |
 | 10 | Fire as chemistry: fuel by substance (dryness, energy a gram), ignition, spread, burning out | to do |

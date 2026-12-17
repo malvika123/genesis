@@ -16,6 +16,8 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| kcalPerG | 0 | - | base default: not food |
+| residue | 0 | - | base default: nothing left undigested |
 | viscosity | 0.9 | 0.7 - 1 | mPa.s, water at 25 C (1.0 at 20 C, 0.7 at 37 C) |
 | edgeLife | 0 | - | base default: holds no edge |
 | toughness | 1000 | - | base default: effectively lasting |
@@ -32,6 +34,8 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| kcalPerG | 0 | - | base default: not food |
+| residue | 0 | - | base default: nothing left undigested |
 | viscosity | 1 | 0.8 - 1.1 | mPa.s, close to water (urine about 0.8-1.1: Inman et al. 2013) |
 | edgeLife | 0 | - | base default: holds no edge |
 | toughness | 1000 | - | base default: effectively lasting |
@@ -48,6 +52,8 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| kcalPerG | 0 | - | base default: not food |
+| residue | 0 | - | base default: nothing left undigested |
 | viscosity | 1 | - | family default: like water |
 | edgeLife | 0 | - | base default: holds no edge |
 | toughness | 1000 | - | base default: effectively lasting |
@@ -64,6 +70,8 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| kcalPerG | 0 | - | base default: not food |
+| residue | 0 | - | base default: nothing left undigested |
 | viscosity | 4 | 3 - 5.5 | mPa.s, whole blood at 37 C about 3-5.5 (haematology references) |
 | edgeLife | 0 | - | base default: holds no edge |
 | toughness | 1000 | - | base default: effectively lasting |
@@ -80,6 +88,8 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| kcalPerG | 0 | - | base default: not food |
+| residue | 0 | - | base default: nothing left undigested |
 | viscosity | 1000000000000 | - | base default: a solid does not flow |
 | edgeLife | 0 | - | base default: holds no edge |
 | toughness | 1000 | - | base default: effectively lasting |
@@ -96,6 +106,8 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| kcalPerG | 0 | - | base default: not food |
+| residue | 0 | - | base default: nothing left undigested |
 | viscosity | 1000000000000 | - | base default: a solid does not flow |
 | edgeLife | 0 | - | base default: holds no edge |
 | toughness | 1000 | - | base default: effectively lasting |
@@ -112,6 +124,8 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| kcalPerG | 0 | - | base default: not food |
+| residue | 0 | - | base default: nothing left undigested |
 | viscosity | 1000000000000 | - | base default: a solid does not flow |
 | edgeLife | 0 | - | base default: holds no edge |
 | toughness | 1000 | - | base default: effectively lasting |
@@ -128,11 +142,13 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| kcalPerG | 0.3 | 0.2 - 0.6 | kcal a gram of young leaves as eaten (assumption from food composition; entry 263) |
+| residue | 0.105 | 0.05 - 0.2 | g undigested dry matter a gram (0.35 g a kcal; entry 266, assumption) |
 | viscosity | 1000000000000 | - | base default: a solid does not flow |
 | edgeLife | 0 | - | base default: holds no edge |
 | toughness | 3 | 1 - 10 | assumption: a crumpled handful of leaves tears apart after a few rubs |
 | density | 600 | 400 - 900 | assumption: fresh leaves with air spaces float |
-| water | 0.7 | 0.45 - 0.85 | fresh leaves about 60-85% water (see leaf-season, entry 272) |
+| water | 0.75 | 0.45 - 0.85 | fresh young leaves about 75-80% water; older and drier leaves down to about 45% (entry 272) |
 | stick | 0 | - | base default |
 | loosen | 0 | - | base default |
 | absorb | 0.6 | 0.3 - 1.5 | assumption: a crumpled handful soaks up about 30 mL per 50 g; chimpanzee leaf sponges |
@@ -144,6 +160,8 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| kcalPerG | 0 | - | base default: not food |
+| residue | 0 | - | base default: nothing left undigested |
 | viscosity | 1000000000000 | - | base default: a solid does not flow |
 | edgeLife | 0 | - | base default: holds no edge |
 | toughness | 5 | 2 - 15 | assumption: a grass wad frays after a few rubs |
@@ -160,6 +178,8 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| kcalPerG | 0 | - | base default: not food |
+| residue | 0 | - | base default: nothing left undigested |
 | viscosity | 1000000000000 | - | base default: a solid does not flow |
 | edgeLife | 0 | - | base default: holds no edge |
 | toughness | 200 | 50 - 1000 | assumption: a digging stick frays and splinters over days of use |
@@ -176,6 +196,8 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| kcalPerG | 0 | - | base default: not food |
+| residue | 0 | - | base default: nothing left undigested |
 | viscosity | 1000000000000 | - | base default: a solid does not flow |
 | edgeLife | 12 | 4 - 40 | assumption: a basalt or quartz flake edge dulls after about 3 hours of cutting (use-wear on Oldowan flakes is common; no measured duration found) |
 | toughness | 5000 | 1000 - 20000 | assumption: a hammerstone lasts very long but can crack |
@@ -188,10 +210,120 @@ Constants of physics, the properties of substances and the rates of the processe
 | pathogen | 0 | - | base default |
 | hard | 0.65 | 0.6 - 0.7 | Mohs about 6-7 (quartz 7, basalt 6) / 10 |
 
+## fruit (solid; family Solid)
+
+| Property | Value | Range | Source |
+|---|---|---|---|
+| kcalPerG | 0.5 | 0.4 - 0.9 | kcal a gram of wild fruit (high fibre; wild fruit about 0.4-0.9) |
+| residue | 0.08 | 0.04 - 0.15 | g undigested dry matter a gram (0.16 g a kcal: entry 266, assumption) |
+| viscosity | 1000000000000 | - | base default: a solid does not flow |
+| edgeLife | 0 | - | base default: holds no edge |
+| toughness | 1000 | - | base default: effectively lasting |
+| density | 950 | 800 - 1100 | assumption: fresh fruit near water |
+| water | 0.8 | 0.7 - 0.88 | wild fruit about 75-85% water |
+| stick | 0 | - | base default |
+| loosen | 0 | - | base default |
+| absorb | 0 | - | base default |
+| irritant | 0 | - | base default |
+| pathogen | 0 | - | base default |
+| hard | 0.05 | - | soft |
+
+## root (solid; family Solid)
+
+| Property | Value | Range | Source |
+|---|---|---|---|
+| kcalPerG | 0.9 | 0.7 - 1.2 | kcal a gram of wild tubers and corms (about 0.7-1.2) |
+| residue | 0.072 | 0.03 - 0.15 | g a gram (0.08 g a kcal: entry 266, assumption) |
+| viscosity | 1000000000000 | - | base default: a solid does not flow |
+| edgeLife | 0 | - | base default: holds no edge |
+| toughness | 1000 | - | base default: effectively lasting |
+| density | 1050 | 1000 - 1150 | assumption: tubers sink |
+| water | 0.72 | 0.6 - 0.8 | wild tubers about 65-80% water |
+| stick | 0 | - | base default |
+| loosen | 0 | - | base default |
+| absorb | 0 | - | base default |
+| irritant | 0 | - | base default |
+| pathogen | 0 | - | base default |
+| hard | 0.15 | - | firm |
+
+## meat (solid; family Solid)
+
+| Property | Value | Range | Source |
+|---|---|---|---|
+| kcalPerG | 1.14 | 1 - 1.5 | kcal a gram of lean wild ungulate meat (USDA game meats about 1.1-1.5) |
+| residue | 0.0114 | 0 - 0.03 | g a gram (0.01 g a kcal: entry 266) |
+| viscosity | 1000000000000 | - | base default: a solid does not flow |
+| edgeLife | 0 | - | base default: holds no edge |
+| toughness | 1000 | - | base default: effectively lasting |
+| density | 1050 | 1040 - 1090 | muscle about 1,060 kg/m3 |
+| water | 0.684 | 0.65 - 0.76 | lean meat about 68-75% water |
+| stick | 0 | - | base default |
+| loosen | 0 | - | base default |
+| absorb | 0 | - | base default |
+| irritant | 0 | - | base default |
+| pathogen | 0 | - | base default |
+| hard | 0.05 | - | soft |
+
+## marrow (solid; family Solid)
+
+| Property | Value | Range | Source |
+|---|---|---|---|
+| kcalPerG | 7.9 | 7 - 8.5 | kcal a gram (USDA raw caribou marrow 786 kcal per 100 g; entry 79) |
+| residue | 0 | - | all digested |
+| viscosity | 1000000000000 | - | base default: a solid does not flow |
+| edgeLife | 0 | - | base default: holds no edge |
+| toughness | 1000 | - | base default: effectively lasting |
+| density | 920 | 900 - 950 | fatty: floats |
+| water | 0 | - | mostly fat (water a few %: taken as none) |
+| stick | 0 | - | base default |
+| loosen | 0 | - | base default |
+| absorb | 0 | - | base default |
+| irritant | 0 | - | base default |
+| pathogen | 0 | - | base default |
+| hard | 0 | - | base default |
+
+## nut (solid; family Solid)
+
+| Property | Value | Range | Source |
+|---|---|---|---|
+| kcalPerG | 6 | 5.5 - 6.5 | kcal a gram of nut kernel (about 5.5-6.5) |
+| residue | 0.12 | 0.05 - 0.2 | g a gram (0.02 g a kcal: entry 266) |
+| viscosity | 1000000000000 | - | base default: a solid does not flow |
+| edgeLife | 0 | - | base default: holds no edge |
+| toughness | 1000 | - | base default: effectively lasting |
+| density | 1050 | 900 - 1200 | assumption |
+| water | 0 | - | dry (a few %: taken as none) |
+| stick | 0 | - | base default |
+| loosen | 0 | - | base default |
+| absorb | 0 | - | base default |
+| irritant | 0 | - | base default |
+| pathogen | 0 | - | base default |
+| hard | 0.3 | - | the kernel; the shell is far harder |
+
+## insect (solid; family Solid)
+
+| Property | Value | Range | Source |
+|---|---|---|---|
+| kcalPerG | 1.5 | 1.1 - 1.9 | kcal a gram of termites as eaten (about 1.1-1.9) |
+| residue | 0.075 | 0.03 - 0.12 | g a gram (chitin; 0.05 g a kcal: entry 266) |
+| viscosity | 1000000000000 | - | base default: a solid does not flow |
+| edgeLife | 0 | - | base default: holds no edge |
+| toughness | 1000 | - | base default: effectively lasting |
+| density | 1050 | - | assumption |
+| water | 0.6 | 0.5 - 0.7 | termites about 55-70% water |
+| stick | 0 | - | base default |
+| loosen | 0 | - | base default |
+| absorb | 0 | - | base default |
+| irritant | 0 | - | base default |
+| pathogen | 0 | - | base default |
+| hard | 0.05 | - | soft |
+
 ## pyrite (solid; family Solid)
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| kcalPerG | 0 | - | base default: not food |
+| residue | 0 | - | base default: nothing left undigested |
 | viscosity | 1000000000000 | - | base default: a solid does not flow |
 | edgeLife | 0 | - | base default: holds no edge |
 | toughness | 3000 | 1000 - 10000 | assumption: brittle but heavy |
@@ -226,4 +358,11 @@ Constants of physics, the properties of substances and the rates of the processe
 | urineMinL70 | 0.5 | 0.4 - 0.6 | L a day, the least urine that carries off the day's wastes at 70 kg (Brandis, Fluid Physiology; DRI) |
 | stoolWaterL70 | 0.15 | 0.1 - 0.2 | L a day of water in stool at 70 kg (DRI: 100-200 mL) |
 | metabolicWaterPerKcal | 0.12 | 0.11 - 0.13 | mL of water made a kcal burned (oxidation of a mixed diet: about 0.11-0.13) |
+| heatH | 9 | 6 - 12 | W/m2 a degree, combined convection and radiation (textbook) |
+| heatSkin | 35 | - | C, skin temperature |
+| heatShadeCut | 0.6 | 0.45 - 0.8 | share of the sun's heating cut by tree cover (canopies cut sunlight 45-80%) |
+| heatEMax | 130 | 107 - 160 | W, the most a haired body sheds by sweating and panting (107-160: Ruxton & Wilkinson, re-run by David-Barrett & Dunbar 2016) |
+| heatLethal | 42.5 | 41.6 - 43.8 | C core, heatstroke death (people about 41.6-42; monkeys all died at 43.8) |
+| heatHarm | 40 | - | C core, damage begins |
+| apeTurnoverMlPerKcal | 2.8 | 2.6 - 3 | mL of water turned over a kcal spent, great apes (Pontzer et al. 2021: about 2.79) |
 | milkWater | 0.87 | 0.85 - 0.9 | share of water in primate milk (great ape milk about 87-89% water: Milligan 2008; human 87%) |
