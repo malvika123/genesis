@@ -3406,6 +3406,25 @@ Predictions (written before): thirst within 12 of 45 (60%) right, just (11 fewer
 **Strength** Weak to moderate; one seed set.
 **Lesson** Keep it as a realism fix in the combined world; judge its size only in a repeated run.
 
+### 273-275. Staying with the band helps every cause of death (196 of 260 alive against 173; thirst 20, predators 24, hunger 20); small parties do not (172); the pull toward infants never triggered (the band scatters); peeing about 5.5 times a day, survival unchanged — Dec 2026
+
+**Version** survival-fixes branch; `--follow` and `--follow-cap` (entries 161, 163), `--infant-pull` (new), `--urine` (new); all off by default. **Data** `data/findings/273-follow`, `274-infant-pull`, `275-urine` (predictions written before).
+**Result** (seeds 1-4, 365 days)
+
+| Arm | Base | Alive | Hunger | Thirst | Predator |
+|---|---|---|---|---|---|
+| RC (267) | - | 173 of 255 | 24 | 26 | 32 |
+| F3: follow 3 | RC | 196 of 260 | 20 | 20 | 24 |
+| F3C: follow 3, cap 3 | RC | 172 of 260 | 25 | 37 | 24 |
+| IP1, IP3: infant pull 1, 3 | RC | 173 of 255 (identical to RC) | 24 | 26 | 32 |
+| WMEM (261) | - | 170 of 254 | 25 | 45 | 14 |
+| UR: urine | WMEM | 171 of 256 | 11 | 58 | 16 |
+
+Infant pull: eligible young-female steps 200,934 a world, none with an unweaned infant within 3 squares, so the pull never acted. Urine: 119,000-162,000 passes a world (about 5.5 a person a day), 1.8 L a person a day (high for 40 kg: drinking when already full sends the excess to the bladder).
+Predictions: F3 fewer predator deaths (65%) right; fewer thirst deaths (45%) right; more hunger (55%) wrong; at least 10 more alive (35%) right; F3C between RC and F3 on every cause (40%) wrong. IP: more time beside infants in IP3 (85%) wrong (none); alive within 15 (70%) right; fewer juvenile predator deaths (40%) wrong. UR: 3-10 passes a day (70%) right; alive within 15 (75%) right.
+**Interpretation** Real primates are born social; a band that stays together is safer and finds water together. Without that pull the band scatters so far that young females never meet infants. Staying together is the strongest single fix so far, on one seed set; repeat queued (entry 280), and the infant pull retested with it (entry 282).
+**Strength** F3 moderate (large on every cause, one seed set). **Lesson** Social cohesion is a precondition for the social behaviours (care, copying, traditions) the project hopes to see.
+
 ### 272. Five realism fixes: drier leaves in the dry season raise thirst deaths (37 against 26) as predicted; every animal hearing plus real lightning: nobody struck in 6,800 strikes a world, hunters startled about 10,000 times, predator deaths 18 against 32 (not shown to be caused); tree holes with a volume gave exactly the same result as without - the volume never took effect (a fault, not found yet) — Dec 2026
 
 **Version** survival-fixes branch, `--leaf-season`, `--tree-hole-litres`, `--ears-all`, `--lightning-real` (off by default; numbers in docs/ASSUMPTIONS.md; audit docs/reviews/2026-12-16-realism-audit.md). **Data** `data/findings/272-realism-fixes` (prediction written before).
