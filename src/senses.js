@@ -310,10 +310,27 @@ function sense(a, x, night) {
       for (const o of l) {
         if (o === a || o.dead) continue;
         // anyone among thick trees is harder to spot
-        const hid = 1 - 0.6 * cover(i),
-          c = o.sp === 3 ? 8 : o.sp === 1 ? 3 : o.sp === 0 ? 4 : 5,
+        const hid = 1 - 0.6 * cover(i);
+        if (LW('perceive')) {
+          // --laws perception (entry 296): another creature is seen by what the eye takes in, not by its kind: one's own kind (bodies and
+          // faces of one's own species are recognised: input 4); an animal in the water (8); otherwise by its eyes and its movement - front-
+          // facing eyes (hunters judge distance with them) or coming closer (the looming signal, reacted to without learning) fill input 5;
+          // a large animal with eyes on the sides fills input 3. Whether it is dangerous or good to eat is left to learning.
+          const own = o.k === a.k && o.sp === a.sp, SPo = LAWS.species[o.sp] || LAWS.species[0];
+          if (own) { const q = cl * hid; if (x[b + 4] < q) x[b + 4] = q; }
+          else if (water[i] || o.sp === 3) { const q = cl * (a.sp === 0 ? nwE : 1) * hid; if (x[b + 8] < q) x[b + 8] = q; }
+          else {
+            const dNow = Math.hypot(dxw(o.x - a.x), o.y - a.y), dPrev = o._px !== undefined ? Math.hypot(dxw(o._px - a.x), o._py - a.y) : dNow,
+              closer = dPrev - dNow > 0.2 ? 1 : 0, fwd = LV(SPo.eyesForward), big = clamp(((o.S && o.S.mass) || bodyKg(o) || 20) / 40, 0.3, 1);
+            const q5 = cl * hid * Math.max(fwd * big, closer), q3 = cl * hid * (1 - fwd) * big * (a.sp === 2 ? nwE : 1);
+            if (q5 > 0 && x[b + 5] < q5) x[b + 5] = q5;
+            if (q3 > 0 && x[b + 3] < q3) x[b + 3] = q3;
+          }
+        } else {
+        const c = o.sp === 3 ? 8 : o.sp === 1 ? 3 : o.sp === 0 ? 4 : 5,
           q = ((a.sp === 2 && c !== 5) || (a.sp === 0 && c === 8) ? cl * nwE : cl) * hid;
         if (x[b + c] < q) x[b + c] = q;
+        }
         if (o.k === a.k && o.sex !== a.sex && o.rd && a.rd && x[b + 6] < cl) x[b + 6] = cl;
         if ((o === a.kid || o === a.mom || o.mom === a) && x[b + 7] < cl) x[b + 7] = cl;
         if (o.hand === 4 && x[b + 15] < cl * 0.6) x[b + 15] = cl * 0.6; // someone carrying fire

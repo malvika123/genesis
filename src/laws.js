@@ -149,11 +149,11 @@ const LAWS = (() => {
   const hear = (lo, hi, fb, tb, src) => ({ lo: v(lo, src), hi: v(hi, src), fb: v(fb, src), tb: v(tb, src) });
   const Animal = { name: 'Animal', metabolicExp: v(0.75, 'Kleiber: metabolic rate scales as body mass^0.75'), bodyWater: v(0.6, 'share of body weight that is water, mammals about 55-65%', 0.55, 0.65), hearing: null };
   const Mammal = kind(Animal, { name: 'Mammal', coreT: v(37, 'C, typical mammal core temperature', 36, 39) });
-  const Primate = kind(Mammal, { name: 'Primate' });
+  const Primate = kind(Mammal, { name: 'Primate', eyesForward: v(1, 'primates have front-facing eyes (stereoscopic vision)') });
   const Hominin = kind(Primate, { name: 'Hominin', putridAversion: v(3, 'inborn aversion to decay smells (pathogen avoidance; innate in fish and mice: Hussain et al. 2013; chimpanzees and bonobos avoid faeces: Sarabian et al. 2017); strength as entry 266 (an assumption)', 1, 6), hearing: hear(31, 17600, 4000, -10, 'human hearing: Heffner 2004; chimpanzee close (Sci Rep 2023)') });
-  const Herbivore = kind(Mammal, { name: 'Herbivore', hearing: hear(23, 35000, 8000, 0, 'plant-eaters, from cattle 23 Hz-35 kHz at 60 dB (Heffner & Heffner 1983); best level an assumption; a hare would hear higher (rabbits about 96 Hz-49 kHz), not yet split') });
-  const Carnivore = kind(Mammal, { name: 'Carnivore', hearing: hear(48, 40000, 4000, -5, 'cat low limit 48 Hz (Heffner & Heffner 1985); top lowered as in tigers; best level an assumption') });
-  const Fish = kind(Animal, { name: 'Fish', hearing: null });
+  const Herbivore = kind(Mammal, { name: 'Herbivore', eyesForward: v(0, 'grazers and browsers have eyes on the sides of the head (wide view for watching)'), hearing: hear(23, 35000, 8000, 0, 'plant-eaters, from cattle 23 Hz-35 kHz at 60 dB (Heffner & Heffner 1983); best level an assumption; a hare would hear higher (rabbits about 96 Hz-49 kHz), not yet split') });
+  const Carnivore = kind(Mammal, { name: 'Carnivore', eyesForward: v(1, 'hunters have front-facing eyes (judging distance to prey)'), hearing: hear(48, 40000, 4000, -5, 'cat low limit 48 Hz (Heffner & Heffner 1985); top lowered as in tigers; best level an assumption') });
+  const Fish = kind(Animal, { name: 'Fish', hearing: null, eyesForward: v(0, 'eyes on the sides') });
   const species = [Hominin, Herbivore, Carnivore, Fish]; // by role: 0 hominins, 1 grazers, 2 hunters, 3 fish
   // Every animal kind of the hominin world (config.js HKINDS, HOMININ) joins the tree under its family and inherits the family's laws;
   // its own numbers (body size, life history, comfort range) come with it, sourced in config.js.
@@ -170,9 +170,9 @@ const LAWS = (() => {
 })();
 const LV = (o) => o.v; // the value of a law entry
 // which areas run under the laws (--laws, and --laws-mask to switch areas one at a time for attribution tests): body 1, food 2,
-// water on the land 4, plants 8, fire 16, tools 32, coat and spills 64, sound 128, senses 256 (default 511: all)
-const LAWBITS = { body: 1, food: 2, hydro: 4, plants: 8, fire: 16, tools: 32, coat: 64, sound: 128, senses: 256 };
-const LW = (part) => !!SOC.laws && ((SOC.lawsMask ?? 511) & LAWBITS[part]) !== 0;
+// water on the land 4, plants 8, fire 16, tools 32, coat and spills 64, sound 128, senses 256, perception 512 (default 1023: all)
+const LAWBITS = { body: 1, food: 2, hydro: 4, plants: 8, fire: 16, tools: 32, coat: 64, sound: 128, senses: 256, perceive: 512 };
+const LW = (part) => !!SOC.laws && ((SOC.lawsMask ?? 1023) & LAWBITS[part]) !== 0;
 const STEP_MIN = () => (24 * 60) / DAY; // minutes in one model step
 const halfStep = (halfMin) => 1 - Math.pow(0.5, STEP_MIN() / halfMin); // share removed in one step, from a half-life in minutes
 // the wear law, the same for every solid: each use wears a piece by 1 / toughness; at 1 it has torn, dulled or broken
