@@ -402,6 +402,8 @@ Constants of physics, the properties of substances and the rates of the processe
 | leafFallDays | 15 | 5 - 40 | days for young leaves to harden or drop as the soil dries |
 | rootRegrowDays | 792 | 365 - 1500 | days for a dug-out patch of roots and tubers to regrow fully (about 2 years; entry 233) |
 | grassGrowPerDay | 0.0339 | 0.015 - 0.06 | share a day grass spreads from what is left, in full growing weather (about 12 weeks to recover: entry 233) |
+| fireMx | 0.25 | 0.12 - 0.4 | moisture of extinction of tall grass fuel (Rothermel 1972 fuel model 3: 25%; short grass 12%, some savanna grasses up to 40%) |
+| liveGrassMoisture | 1.5 | 1 - 2.5 | moisture content of green grass, g water a g dry (live herbaceous fuel about 100-250%) |
 | fireGrassLoad | 0.7 | 0.5 - 1 | fire a full grass cover carries (grass carries savanna surface fires) |
 | fireTreeLoad | 0.2 | 0.05 - 0.5 | fire full tree cover adds (crown fires are rare in savanna: entry 232) |
 | fireStickLoad | 0.08 | - | fire a fallen branch adds |

@@ -120,6 +120,8 @@ const LAWS = (() => {
     grassGrowPerDay: v(0.0339, 'share a day grass spreads from what is left, in full growing weather (about 12 weeks to recover: entry 233)', 0.015, 0.06),
     // Fire (entry 290; fire.js with --fire-clock): how much a square's grass, trees and sticks carry a fire, how fast each burns, and how
     // readily a burning square lights its neighbours. Same values as the --fire-clock rules (entry 232), now in one place.
+    fireMx: v(0.25, 'moisture of extinction of tall grass fuel (Rothermel 1972 fuel model 3: 25%; short grass 12%, some savanna grasses up to 40%)', 0.12, 0.4),
+    liveGrassMoisture: v(1.5, 'moisture content of green grass, g water a g dry (live herbaceous fuel about 100-250%)', 1, 2.5),
     fireGrassLoad: v(0.7, 'fire a full grass cover carries (grass carries savanna surface fires)', 0.5, 1),
     fireTreeLoad: v(0.2, 'fire full tree cover adds (crown fires are rare in savanna: entry 232)', 0.05, 0.5),
     fireStickLoad: v(0.08, 'fire a fallen branch adds'),

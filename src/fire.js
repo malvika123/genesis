@@ -43,7 +43,25 @@ function initFire() {
 const FL = (k, old) => (SOC.laws ? LV(LAWS.rate[k]) : old); // --laws (entry 290): fire's numbers from the laws
 const fuelOf = (i) => (water[i] || rock[i] ? 0 : FL('fireGrassLoad', 0.7) * food[i] + (SOC.fireClock ? FL('fireTreeLoad', 0.2) : 1.2) * tree[i] + FL('fireStickLoad', 0.08) * stick[i]);
 // how dry its grass and wood are, 0 (soaked) … 1 (tinder-dry)
+// --laws (entry 293): fuel moisture and its damping of fire, by the standard fire physics. Dead grass settles toward an equilibrium moisture
+// set by air humidity and temperature (Simard 1968, as in the US fire-danger rating system); the cured share of the grass rises as the soil
+// dries; green blades hold far more water. Fire is damped as fuel moisture nears the moisture of extinction (Rothermel 1972:
+// 1 - 2.59 r + 5.11 r^2 - 3.52 r^3, r = moisture / extinction moisture), and goes out at it.
+function emcDead(rh, T) {
+  const H = rh * 100;
+  const e = H < 10 ? 0.03229 + 0.281073 * H - 0.000578 * H * T : H < 50 ? 2.22749 + 0.160107 * H - 0.01478 * T : 21.0606 + 0.005565 * H * H - 0.00035 * H * T - 0.483199 * H;
+  return Math.max(0.01, e / 100);
+}
+function fuelDamp(i) {
+  if (water[i] || RAIN[i] > 0.002) return 0;
+  const T = cellT(i), rh = clamp(HUM[i] / capacity(T), 0, 1),
+    cured = clamp((0.42 - MOIST[i]) / 0.22, 0, 1),
+    m = cured * emcDead(rh, T) + (1 - cured) * LV(LAWS.rate.liveGrassMoisture),
+    r = Math.min(1, m / LV(LAWS.rate.fireMx));
+  return r >= 1 ? 0 : clamp(1 - 2.59 * r + 5.11 * r * r - 3.52 * r * r * r, 0, 1);
+}
 function dryness(i) {
+  if (SOC.laws) return fuelDamp(i);
   if (water[i] || RAIN[i] > 0.002) return 0;
   let d = clamp((0.42 - MOIST[i]) / 0.22, 0, 1);
   const rh = HUM[i] / capacity(cellT(i));
