@@ -85,3 +85,8 @@ test('species are a family tree: every species inherits the body laws of Animal 
   assert.ok(hom.hearing && ung.hearing && car.hearing && fish.hearing === null, 'fish do not hear in air');
   assert.ok(car.hearing.hi.v > hom.hearing.hi.v, 'cats hear higher pitches than people');
 });
+
+test('food protein a gram gives the old grams per 100 kcal', () => {
+  const S = LAWS.subst, old = { fruit: 1.4, leaf: 6.2, root: 1.2, nut: 2.7, meat: 17.5, marrow: 1.0, insect: 10 };
+  for (const [f, g] of Object.entries(old)) assert.ok(Math.abs((100 * S[f].protein.v) / S[f].kcalPerG.v - g) < 0.01, f);
+});

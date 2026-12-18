@@ -2327,10 +2327,10 @@ function ledgerEat(a, units, cls) {
   a.feedN = a.feedN || {};
   a.feedN[cls] = (a.feedN[cls] || 0) + 1;
   const kcal = units * kcalOfStore(a);
-  a.protD = (a.protD || 0) + (kcal * PROT[cls]) / 100;
+  a.protD = (a.protD || 0) + (kcal * (SOC.laws ? foodProteinPer100Kcal(cls) : PROT[cls])) / 100;
   a.kcalD = (a.kcalD || 0) + kcal;
   a.protBy = a.protBy || {};
-  a.protBy[cls] = (a.protBy[cls] || 0) + (kcal * PROT[cls]) / 100;
+  a.protBy[cls] = (a.protBy[cls] || 0) + (kcal * (SOC.laws ? foodProteinPer100Kcal(cls) : PROT[cls])) / 100;
 }
 function ledgerWork(a, units) {
   if (globalThis.__LED && a.sp === 0) a._wk = (a._wk || 0) + units; // diagnostics only (entry 226): effort spent
