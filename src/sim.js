@@ -246,7 +246,7 @@ function sim() {
       if (!a.wasW && swim < 0.5) a.ev[1] = 'it nearly drowned on day ' + dn;
     }
     if (a.sp === 0 && (inW || wade) && !a.asleep) {
-      if (act !== A_DRINK) crocTry(a); // wading or swimming in a river or lake (--croc)
+      if (a.act !== A_DRINK) crocTry(a); // wading or swimming in a river or lake (--croc); a.act: the act it is doing (act is chosen later in this step: reading it here crashed the globe, found 18 Dec 2026)
       // practice: a little in the shallows, more in deep water; children learn fastest
       const before = a.swim || 0;
       // apes avoid deep water and drown in it, but captive apes raised by people learned to swim (Bender & Bender 2013);
