@@ -1,0 +1,13 @@
+Entry 293 prediction, written 19 Dec 2026 ~00:40 before any run. Owner: "do they fight among themselves, steal food, steal partners?" -
+they could not. New switch --social-conflict (off): a hominin may go at another beside it (strike physics; the loser is hurt and afraid and
+flees by its own fear; never at its own mother or young); snatch what another holds (bigger body wins more often); rank recorded (Elo).
+Nothing tells anyone to fight; theft of food and of mates can only emerge from fights. Evidence and numbers in docs/ASSUMPTIONS.md.
+Arms: F3 (RC + follow 3, nursing fixed) and F3SC (+ social conflict), seeds 1-4, 365 days.
+Real targets: within-group killing rare (about 30 per 100,000 a year: Wilson et al. 2014); most aggression male to male, mostly without injury.
+Guesses:
+ - Fights happen in every world - 90%.
+ - Deaths from fights between hominins: 0-2 in 4 worlds - 70%.
+ - Most fights end with no blow landed (injuries below fights) - 75%.
+ - A larger share of fights at food or near receptive females than chance (more than a quarter) - 50%.
+ - Snatches succeed at least once a world - 70%.
+ - F3SC alive within +-15 of F3 - 60%.

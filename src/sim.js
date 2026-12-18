@@ -1547,8 +1547,11 @@ function sim() {
       // --groom-act (entry 291): with empty hands and nothing on the ground to pick up, reaching for the one beside it is grooming them
       // (the one who itches most). Nothing rewards the groomer but company; the groomed one's itch eases. Learning check: is the one
       // groomed itching badly (0.5+) or not, by month.
-      const groomT = SOC.groomAct && SOC.parasites && !a.hand && !groundTake(idx(a.x, a.y)) ? (() => { let t = null; const l = G[idx(a.x, a.y)]; if (l) for (const o of l) if (o !== a && o.sp === 0 && !o.dead && (!t || (o.itch || 0) > (t.itch || 0))) t = o; return t; })() : null;
-      if (groomT) {
+      const snatched = SOC.socialConflict && !a.hand && !groundTake(idx(a.x, a.y)) && trySnatch(a); // --social-conflict: reaching for what another holds
+      const groomT = !snatched && SOC.groomAct && SOC.parasites && !a.hand && !groundTake(idx(a.x, a.y)) ? (() => { let t = null; const l = G[idx(a.x, a.y)]; if (l) for (const o of l) if (o !== a && o.sp === 0 && !o.dead && (!t || (o.itch || 0) > (t.itch || 0))) t = o; return t; })() : null;
+      if (snatched) {
+        did(a, 'snatch');
+      } else if (groomT) {
         if (globalThis.__PA) { const Q = globalThis.__PA, mo = Math.floor(((tick % TY) / TY) * 12), M = Q.byMonth || (Q.byMonth = {}), K = M[mo] || (M[mo] = { itchy: 0, notItchy: 0 }); if ((groomT.itch || 0) >= 0.5) K.itchy++; else K.notItchy++; }
         groomOn(a, groomT);
         if (!firsts.groom) { firsts.groom = 1; log(a.name + ' groomed another for the first time.'); }
@@ -1827,6 +1830,21 @@ function sim() {
           }
           globalThis.__CONF = (globalThis.__CONF || 0) + 1; // diagnostics only: how often it happened
         }
+      }
+      // --social-conflict (entry 293, off): a hominin can go at another hominin beside it, as chimpanzees and baboons fight within the group
+      // (displays, chases and blows over rank, food and mates: Muller & Wrangham; most fights end in no or minor injury, killing within a
+      // group is rare: Wilson et al. 2014). No pull to fight is added: the brain chooses A_ATK. The blow uses the same physics as any strike
+      // (harm by the striker's weight against the target's, more with a hard thing in the hand); the one hit may hit back. The loser is
+      // hurt and afraid, and flees by its own fear; so food, place and mates change hands without any rule for theft or guarding. Rank is
+      // only a record of who wins (Elo), for the page and the statistics. Never at one's own mother or young.
+      if (!t && SOC.socialConflict && a.sp === 0 && a.age >= a.S.mat * 0.8) {
+        let o = null;
+        for (let yy = -1; yy <= 1 && !o; yy++)
+          for (let xx = -1; xx <= 1 && !o; xx++) {
+            const l = G[idx(a.x + xx, clamp(a.y + yy, 0, H - 1))];
+            if (l) o = l.find((q) => q !== a && q.sp === 0 && !q.dead && q.age >= q.S.mat * 0.5 && q !== a.mom && q.mom !== a && !carried(q)) || null;
+          }
+        if (o) socialFight(a, o);
       }
       // Hunters take primates less than their share of the available prey (Hayward et al. prey-preference papers: leopard 2.8% of kills against 5.1% of prey, ratio 0.55; spotted hyena 0.75% against 26.1%, ratio 0.03): a try at a hominin is dropped with chance 1 - homAvoid (--hom-avoid)
       // --hom-try X (entry 151): of the tries at a hominin that remain, only this share go ahead (a calibration of an unknown, the hunters' stalking, against the real attack rate on chimpanzees)
@@ -3107,6 +3125,38 @@ function bladder(a) {
 // put beside another picks parasites off the one beside it with the heaviest load (two hands, which clean far better: Zamma 2011);
 // alone, it scratches and picks at itself, much less well. Being groomed eases loneliness for both (social comfort). Rates are assumptions.
 // one 15-minute step of a grooming another: two hands pick out lice, ticks and dried dirt; both feel less alone
+// --social-conflict (entry 293): one fight between two hominins. Rates and harm are the strike rules' (assumptions there); ranks are Elo.
+function socialFight(a, o) {
+  a.kcd = 4;
+  const ak = bodyKg(a) || 40, ok = bodyKg(o) || 40, Q = globalThis.__SC || (globalThis.__SC = {});
+  Q.fights = (Q.fights || 0) + 1;
+  const i = idx(o.x, o.y);
+  if (fruit[i] > 0.05 || ROOT[i] > 0.05 || meatAt(o.x, o.y, 0)) Q.atFood = (Q.atFood || 0) + 1;
+  if (!a.sex && G[i] && G[i].some((q) => q.sp === 0 && q.sex && !q.dead && q.age >= q.S.mat && !q.preg && receptive(q))) Q.nearReceptive = (Q.nearReceptive || 0) + 1;
+  const weapon = (h) => (h === 1 || h === 5 ? 2 : h === 2 ? 1.5 : h === 3 ? 1.5 : 1);
+  let hitA = 0, hitO = 0;
+  if (rnd() < (o.asleep ? 0.8 : 0.35)) { hitO = 8 * Math.min(2, ak / ok) * weapon(a.hand); o.hp -= hitO; o.painA = Math.min(1, o.painA + 0.6); o.fear = Math.min(1, o.fear + 0.5); o.rage = 1; ouch(o, 0.6, 'hominin'); o.ev[0] = a.name + ' went at it on day ' + dn; }
+  if (!o.asleep && rnd() < 0.3 * Math.min(2, ok / ak)) { hitA = 8 * Math.min(2, ok / ak) * weapon(o.hand); a.hp -= hitA; a.painA = Math.min(1, a.painA + 0.6); a.fear = Math.min(1, a.fear + 0.3); ouch(a, 0.6, 'hominin'); a.ev[0] = 'it fought ' + o.name + ' on day ' + dn; }
+  if (hitO || hitA) Q.injuries = (Q.injuries || 0) + (hitO ? 1 : 0) + (hitA ? 1 : 0);
+  // rank: the one who came off better wins (no change when neither was hit)
+  if (hitO !== hitA) {
+    const w = hitO > hitA ? a : o, l = w === a ? o : a, ew = 1 / (1 + Math.pow(10, ((l.rank ?? 1000) - (w.rank ?? 1000)) / 400));
+    w.rank = (w.rank ?? 1000) + 32 * (1 - ew); l.rank = (l.rank ?? 1000) - 32 * (1 - ew);
+  }
+  for (const [x, by] of [[o, a], [a, o]]) if (x.hp <= 0 && !x.dead) { x.dead = true; x.cause = 'killed by another hominin'; Q.deaths = (Q.deaths || 0) + 1; log(x.name + ' was killed in a fight with ' + by.name + '.'); }
+  if (!firsts.fight) { firsts.fight = 1; log(a.name + ' fought ' + o.name + ', the first fight between hominins.'); }
+}
+// --social-conflict: reaching for what another holds - a snatch; the bigger body wins more often (a.k / (a.k + o.k))
+function trySnatch(a) {
+  const l = G[idx(a.x, a.y)];
+  const o = l && l.find((q) => q !== a && q.sp === 0 && !q.dead && q.hand && q.hand !== 4);
+  if (!o) return false;
+  const Q = globalThis.__SC || (globalThis.__SC = {}), ak = bodyKg(a) || 40, ok = bodyKg(o) || 40;
+  Q.snatchTries = (Q.snatchTries || 0) + 1;
+  o.rage = 1;
+  if (rnd() < ak / (ak + ok)) { a.hand = o.hand; a.wearU = o.wearU || 0; a.edgeU = o.edgeU || 0; o.hand = 0; Q.snatched = (Q.snatched || 0) + 1; o.ev[0] = a.name + ' snatched what it held on day ' + dn; }
+  return true;
+}
 function groomOn(a, t) {
   parasInit(t); // the one groomed may not have had its own turn yet (entry 277 fault: its load was undefined, so NaN spread)
   t.lice *= 1 - 0.08; t.tick *= 1 - 0.08; // picked off by another's two hands

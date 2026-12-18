@@ -287,6 +287,7 @@ function buildWorld(cfg) {
   SOC.sweatFelt = !!cfg.sweatFelt; // --sweat-felt (entry 290)
   SOC.groomAct = !!cfg.groomAct; // --groom-act (entry 291)
   SOC.groomerComfort = +(cfg.groomerComfort ?? 0) || 0; // --groomer-comfort (entry 292)
+  SOC.socialConflict = !!cfg.socialConflict; // --social-conflict (entry 293)
   SOC.parasites = !!cfg.parasites;
   SOC.materials = !!cfg.materials;
   SOC.soiling = !!cfg.soiling;
