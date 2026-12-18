@@ -2444,7 +2444,11 @@ function bodyHeat(a, night, S) {
   const litres = (E * dt) / 2.43e6;
   a.w -= (litres * 100) / (0.09 * kg);
   a.sweatL = (a.sweatL || 0) + litres; // diagnostics only
-  a.heat = clamp((a.tb - 37) / 3 + Math.max(0, To - HBT.skin) / 30, 0, 1);
+  // --sweat-felt (entry 290, off): warm discomfort follows how wet the skin is with sweat (skin wettedness = sweat needed / the most that can
+  // evaporate), not only the core (Gagge, Stolwijk & Hardy 1967; discomfort begins at a wettedness of about 0.2 and is strong by about 0.8).
+  // Before, heat was felt only when the core passed 37 C or the surroundings 35 C, so a sweating body in 28 C air felt nothing and had no
+  // reason to learn that shade saves water (entry 276: shade use fell in the hot months).
+  a.heat = clamp(Math.max((a.tb - 37) / 3 + Math.max(0, To - HBT.skin) / 30, SOC.sweatFelt ? (E / eMax - 0.2) / 0.6 : 0), 0, 1);
   if (a.tb > HBT.harm) a.hp -= 1.5 * (a.tb - HBT.harm);
   if (a.tb >= HBT.lethal && !a.dead) { a.dead = true; a.cause = 'heatstroke'; }
   if (a.heat > 0.6 && !a.wasHot) a.ev[8] = 'it was overheating on day ' + dayN();
