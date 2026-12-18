@@ -3406,6 +3406,29 @@ Predictions (written before): thirst within 12 of 45 (60%) right, just (11 fewer
 **Strength** Weak to moderate; one seed set.
 **Lesson** Keep it as a realism fix in the combined world; judge its size only in a repeated run.
 
+### 282-287. Itching rerun after the NaN fix: harmless (180 of 261 alive); new design over a year: 159 against 130 alive, no leaks (part of the gain was a bug: dull flakes became hammerstones); the fixes that helped alone do not add on top of staying with the band (8 worlds: follow 390, + sand 384, + lasting 381, + both 378 of about 513); the infant pull never acted because a duplicate setting had switched nursing off since entry 251 — Dec 2026
+
+**Version** survival-fixes and world-architecture branches. **Data** `data/findings/282-infant-follow` to `287-best-pairs` (predictions written before).
+**Result** (365 days)
+
+| Entry | Arm | Seeds | Alive | Hunger | Thirst | Predator |
+|---|---|---|---|---|---|---|
+| 283 | PAR parasites (NaN fixed) | 1-4 | 180 of 261 | 24 | 32 | 25 |
+| 284 | laws OFF (architecture world) | 1-4 | 130 of 250 | 35 | 61 | 24 |
+| 284 | laws ON | 1-4 | 159 of 247 | 15 | 52 | 21 |
+| 285 | BEST follow + sand + lasting | 1-8 | 378 of 513 | 51 | 43 | 37 |
+| 285 | RC | 5-8 | 182 of 257 | 29 | 25 | 21 |
+| 286 | BI follow + band infants; BII + infant pull (identical) | 1-4 | 181 of 258 | 16 | 27 | 33 |
+| 287 | FS follow + sand | 1-8 | 384 of 515 | 42 | 43 | 44 |
+| 287 | FL follow + lasting | 1-8 | 381 of 514 | 53 | 39 | 37 |
+
+Follow alone (273 + 280): 196 of 260 (seeds 1-4) + 194 of 253 (5-8) = 390 of 513.
+284: no water or energy leaks, no broken numbers; flakes dulled 19-35 times a world. The energy books showed nut-cracking energy at 170k against 60k: a dull flake had been turned into a full 0.5 kg cobble, handing out hammerstones (fixed: a blunt flake of the same weight). Attribution by area queued (288).
+282/286: the infant pull never acted. Cause found: tools/experiment-core.js had two settings with the key `nursingYears`; the second (entry 251, default 0) overwrote the first, so in every runner test since entry 251 the weaning age was 0 (no infant ever nursed) and mothers had no pause after a birth. Fixed (renamed `cycleWaitYears`; a test forbids shared keys and flags). Comparisons between arms since 251 stay fair; absolute levels were measured without nursing. Re-baseline queued (289).
+Predictions: 283 alive within 15 (70%) right; no NaN (90%) right. 284 OFF identical to main (90%) right; no leaks (80%) right; no NaN (90%) right; ON within 20 of OFF (60%) wrong (+29); flakes dull at least once a world (50%) right. 285 BEST above RC on both sets (75%) right; at least 80% alive (40%) wrong (74%). 286 infant pull acts (85%) wrong (fault). 287 FS above follow alone (45%) wrong; FL above (40%) wrong; at least one below (65%) right.
+**Interpretation** Once the band stays together, water fixes add nothing measurable. The new design's gain must be explained area by area before it is trusted (288). The nursing clash is the most serious fault found so far: four days of runs without nursing.
+**Lesson** A setting must have one name; tests now check it.
+
 ### 276-281. Sand wells discovered in every world (195 of 257 alive against 173; predators 17 against 32); water roots no help (166); midday shade falls in the hot months (76% to about 45-50% of the awake in shade) - the wrong way; staying with the band repeats on new worlds (194 of 253 against 182) and helps at every strength (194, 196, 200); real lightning kills no one in 4 worlds (2 hurt); tree holes with a volume raise thirst deaths (42 against 19); the parasites and wiping results were confounded by faults (277: NaN; rerun as 283) — Dec 2026
 
 **Version** survival-fixes branch; `--sand-streams`, `--water-roots`, `--midday-log` (276), `--parasites` (277), `--materials` and `--soiling` (278), `--follow` 1, 3, 6 (280), `--tree-hole-litres` 5 and `--lightning-real` rerun after the settings-line fault (281). **Data** `data/findings/276-dry-season` to `281-rerun-272` (predictions written before).
