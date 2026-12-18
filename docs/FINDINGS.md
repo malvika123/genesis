@@ -3406,6 +3406,14 @@ Predictions (written before): thirst within 12 of 45 (60%) right, just (11 fewer
 **Strength** Weak to moderate; one seed set.
 **Lesson** Keep it as a realism fix in the combined world; judge its size only in a repeated run.
 
+### 291. Grooming as a chosen act: it happens, but rarely (4,960 grooming steps in 4 worlds against 89,392 when sitting together groomed automatically, about 20 a hominin a year); itch stays near its ceiling (0.94 against 0.76); survival within chance (186 of 252 against 194 of 257) — Dec 2026
+
+**Version** survival-fixes branch, `--groom-act` (off by default; switched-off check identical). **Data** `data/findings/291-groom-act` (prediction written before). **Test** RC + follow 3 + parasites, nursing fixed, seeds 1-4, 365 days. GAUTO = the old automatic grooming; GACT = grooming only by reaching for the one beside it with empty hands.
+**Result** GACT 186 of 252 alive (hunger 24, thirst 20, predators 22); GAUTO 194 of 257 (18, 16, 25). Grooming steps 4,960 vs 89,392; self-scratching about 105,000 in both; mean itch 0.94 vs 0.76; of those groomed in GACT, 4,502 were itching badly (0.5+) and 458 not - but nearly everyone itches badly, so this says nothing about targeting.
+Predictions: grooming in every world (80%) right; under a third of GAUTO (70%) right; higher itch (75%) right; a rising share of badly itching groomed (30%) not testable (itch near ceiling); alive within 15 (70%) right.
+**Interpretation** When grooming must be chosen, the brains seldom choose it: in this model only the groomed one gains (its itch eases), the groomer gains only a little company. Real primates groom daily; grooming is thought to be rewarding to both partners. Next: check the evidence on what grooming does for the groomer, and add only what is measured. If grooming then rises, itch should fall on its own.
+**Strength** Moderate; one seed set.
+
 ### 282-287. Itching rerun after the NaN fix: harmless (180 of 261 alive); new design over a year: 159 against 130 alive, no leaks (part of the gain was a bug: dull flakes became hammerstones); the fixes that helped alone do not add on top of staying with the band (8 worlds: follow 390, + sand 384, + lasting 381, + both 378 of about 513); the infant pull never acted because a duplicate setting had switched nursing off since entry 251 — Dec 2026
 
 **Version** survival-fixes and world-architecture branches. **Data** `data/findings/282-infant-follow` to `287-best-pairs` (predictions written before).
