@@ -20,3 +20,8 @@ test('the stores empty at about the old rates at the reference weather', () => {
   assert.ok(Math.abs(holeDays - 30) < 3, 'tree hole ' + holeDays.toFixed(0) + ' days (old 30)');
   assert.ok(Math.abs(panMm - 10) < 0.5, 'pan ' + panMm.toFixed(1) + ' mm a day (old 10)');
 });
+
+test('the stores fill by one rule: rain x catchment / depth (sand full after 20 mm, a tree hole after 10 mm, as before)', () => {
+  assert.ok(Math.abs(R('sandStoreMm') / R('sandCatch') - 20) < 1e-9);
+  assert.ok(Math.abs(R('holeDepthMm') / R('holeCatch') - 10) < 1e-9);
+});

@@ -105,6 +105,8 @@ const LAWS = (() => {
     sandShield: v(0.1, 'assumption: a dry sand surface cuts evaporation from water beneath by about 90% (water lies protected in sand: Tsavo Trust)', 0.03, 0.3),
     seepClayMmDay: v(4.5, 'assumption: seepage through a clay pan floor (1-10 mm a day)', 1, 10),
     seepSandMmDay: v(2, 'assumption: water drains along a sand bed (downstream) a day', 0.5, 5),
+    sandCatch: v(15, 'assumption: a sand bed takes the run-off of about 15 times its own area (so about 20 mm of rain fills it)', 5, 40),
+    holeCatch: v(15, 'assumption: a tree hole takes the rain running down about 15 times its opening (stemflow; about 10 mm fills it)', 5, 40),
     sandStoreMm: v(300, 'assumption: water a full sand bed holds (porosity about 0.3 over about 1 m)', 100, 600),
     holeDepthMm: v(150, 'assumption: water depth of a full tree hole', 50, 400),
     holeShade: v(0.9, 'assumption: a hole in a trunk is a little shaded', 0.5, 1),

@@ -322,9 +322,9 @@ function updateWeather() {
       // --sand-streams (entry 276): a seasonal sandy stream bed fills from the rain its catchment sheds (about 20 mm of rain fills it, an
       // assumption) and its sand holds the water, emptying over SOC.sandDays days (seasonal rivers flow a few weeks a year but water seeps
       // through the sand well into the dry season: Sheldrick Trust, Tiva River; Tsavo Trust; no measured duration found)
-      if (SAND !== null && SAND[i]) SUB[i] = clamp(SUB[i] + (r * 1.2 * SOC.soilCapMm) / 20 - (SOC.laws ? (pet * LV(LAWS.rate.sandShield) + LV(LAWS.rate.seepSandMmDay) / DAY) / LV(LAWS.rate.sandStoreMm) : 1 / (SOC.sandDays * DAY)), 0, 1);
+      if (SAND !== null && SAND[i]) SUB[i] = clamp(SUB[i] + (r * 1.2 * SOC.soilCapMm) * (SOC.laws ? LV(LAWS.rate.sandCatch) / LV(LAWS.rate.sandStoreMm) : 1 / 20) - (SOC.laws ? (pet * LV(LAWS.rate.sandShield) + LV(LAWS.rate.seepSandMmDay) / DAY) / LV(LAWS.rate.sandStoreMm) : 1 / (SOC.sandDays * DAY)), 0, 1);
       if (SEEP !== null && SEEP[i] > 0) SEEP[i]--;
-      if (TH !== null && tree && tree[i] > 0.3) TH[i] = clamp(TH[i] + (r * 1.2 * SOC.soilCapMm) / 10 - (SOC.laws ? (pet * LV(LAWS.rate.holeShade)) / LV(LAWS.rate.holeDepthMm) : 1 / (SOC.treeHoles * DAY)), 0, 1); // about 10 mm of rain fills a hole (an assumption)
+      if (TH !== null && tree && tree[i] > 0.3) TH[i] = clamp(TH[i] + (r * 1.2 * SOC.soilCapMm) * (SOC.laws ? LV(LAWS.rate.holeCatch) / LV(LAWS.rate.holeDepthMm) : 1 / 10) - (SOC.laws ? (pet * LV(LAWS.rate.holeShade)) / LV(LAWS.rate.holeDepthMm) : 1 / (SOC.treeHoles * DAY)), 0, 1); // about 10 mm of rain fills a hole (an assumption)
     }
   }
   STRIKES = STRIKES.filter((b) => tick - b.t < 6);
