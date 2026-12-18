@@ -104,7 +104,7 @@ function buildWorld(cfg) {
       }
   }
   if (ERA === 'hominin' && cfg.humanFertility) KBIO[0].fert = PERSON_BIO.fert; // the old rule, for comparison: fertility ends at 60% of life, as in people
-  if (ERA === 'hominin' && cfg.nursingYears) KBIO[0].cd = Number(cfg.nursingYears) * TY; // entry 251 (off): the wait after a birth in years; chimpanzee mothers do not cycle for 3.9 years at Gombe and 4.6 at Mahale (Deschner et al. 2007); model default 2.25
+  if (ERA === 'hominin' && cfg.cycleWaitYears) KBIO[0].cd = Number(cfg.cycleWaitYears) * TY; // (renamed 18 Dec 2026: it shared the key nursingYears with the nursing setting below, so the runner's default 0 switched nursing off in every run since entry 251) entry 251 (off): the wait after a birth in years; chimpanzee mothers do not cycle for 3.9 years at Gombe and 4.6 at Mahale (Deschner et al. 2007); model default 2.25
   if (ERA === 'hominin' && cfg.fertMax !== undefined) KBIO[0].fertMax = Number(cfg.fertMax) * TY; // test the ends of its range (years)
   // Pair bonds (realism audit, gap 3): contested for 2.5 Ma hominins — body-size dimorphism read as human-like and pair-bonded
   // (Reno et al. 2003; Reno & Lovejoy 2015) or as ape-like (Gordon et al. 2008; Plavcan); females, not males, left their birth
