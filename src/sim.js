@@ -10,7 +10,7 @@ function growGrass() {
     // grass spreads from what is left above ground, and grazed grass also grows back from its roots,
     // which is why grasslands survive big herds; bare ground only greens again slowly, from seed
     if (food[i] < 1)
-      food[i] += (SOC.laws ? (LV(LAWS.rate.grassGrowPerDay) / DAY / 0.006) * (0.006 * food[i] * (1 - food[i]) + 0.0004 + 0.003 * Math.max(0, 0.6 - food[i])) : (0.006 * food[i] * (1 - food[i]) + 0.0004 + 0.003 * Math.max(0, 0.6 - food[i])) * (SOC.clkGrass ? 1 / 17 : 1)) * tf * Math.sqrt(soil[i]); // --laws: grass pace in real days // --env-clock (entry 233): grass regrows over about 12 weeks after fire, not about two days (UF/IFAS wiregrass: regrowth levels off about 12 weeks after fire; Serengeti: recovery follows rainfall)
+      food[i] += (LW('plants') ? (LV(LAWS.rate.grassGrowPerDay) / DAY / 0.006) * (0.006 * food[i] * (1 - food[i]) + 0.0004 + 0.003 * Math.max(0, 0.6 - food[i])) : (0.006 * food[i] * (1 - food[i]) + 0.0004 + 0.003 * Math.max(0, 0.6 - food[i])) * (SOC.clkGrass ? 1 / 17 : 1)) * tf * Math.sqrt(soil[i]); // --laws: grass pace in real days // --env-clock (entry 233): grass regrows over about 12 weeks after fire, not about two days (UF/IFAS wiregrass: regrowth levels off about 12 weeks after fire; Serengeti: recovery follows rainfall)
     if (soil[i] !== 1) soil[i] += (1 - soil[i]) * 0.0002; // settles back slowly, over months
   }
 }
@@ -47,7 +47,7 @@ function sim() {
   passCalls();
   passStrikes(); // --strike-sound (entry 265)
   updateDung(); // --feces (entry 266)
-  if (SOC.laws) spillStep(); // --laws (entry 284): liquids on the ground (spills.js)
+  if (LW('coat')) spillStep(); // --laws (entry 284): liquids on the ground (spills.js)
   if (globalThis.__ML && tick % DAY === 0) globalThis.__MLGAP = matterCheck(ag); // the matter ledger's daily check (recording only)
   updateFire();
   if (SOC.openValley && tick % DAY === 0) maybeShiftWindow(); // the open valley: the 250 m window follows the band (openvalley.js)
@@ -163,7 +163,7 @@ function sim() {
       { const e0_ = a.e; a.e = Math.min(100, a.e + 0.12); el(a, a.e - e0_, 161); }
       { const w0 = a.w; a.w = Math.min(100, a.w + 0.2); wl(a, a.w - w0, 'milk'); }
       // --laws (entry 279): the milk's water comes out of the mother (primate milk about 87% water); before, it came from nowhere
-      if (SOC.laws && mom.sp === 0) { const L = 0.2 * 0.0009 * (bodyKg(a) || 3); const w0 = mom.w; mom.w -= L / (0.0009 * (bodyKg(mom) || 35)); wl(mom, mom.w - w0, 'milkGiven'); }
+      if (LW('body') && mom.sp === 0) { const L = 0.2 * 0.0009 * (bodyKg(a) || 3); const w0 = mom.w; mom.w -= L / (0.0009 * (bodyKg(mom) || 35)); wl(mom, mom.w - w0, 'milkGiven'); }
       { const e0_ = mom.e; mom.e -= 0.03; el(mom, mom.e - e0_, 165); } if (globalThis.__LED && mom.sp === 0) { const O = mom._ot || (mom._ot = {}); O['suckle'] = (O['suckle'] || 0) + 0.03; } // diagnostics only (entry 244)
     } else {
       // a big brain is costly to run: a grown human brain burns a large share of the body's energy
@@ -186,7 +186,7 @@ function sim() {
       if (SOC.parasites && a.sp === 0) parasites(a);
       // --soiling (entry 278, off; with --feces): dirt on the body is unpleasant (irritation, smell) and, carried to the mouth, can bring
       // a gut upset (faecal-oral); rain washes it off, grooming picks it off, and whatever soaks it up wipes it off. Rates are assumptions.
-      if (SOC.laws && a.sp === 0 && a.coat) coatStep(a); // --laws (entry 279): the coat under the laws (coat.js) replaces the soiling rules below
+      if (LW('coat') && a.sp === 0 && a.coat) coatStep(a); // --laws (entry 279): the coat under the laws (coat.js) replaces the soiling rules below
       else if (SOC.soiling && a.sp === 0 && a.dirt > 0) {
         a.painA = Math.min(1, a.painA + 0.003 * a.dirt);
         if (liquid(idx(a.x, a.y)) || (PUD && PUD[idx(a.x, a.y)] === 1 && a.act === A_DRINK)) a.dirt *= 0.85; // in a river, lake or pan, water washes it off (wading, swimming; or scooping water at a pan)
@@ -220,7 +220,7 @@ function sim() {
       // --feces (entry 271 fix): the thirst-days drain was set from human losses without drinking, which already hold about 150 mL a day of
       // stool water at 70 kg (100-200 mL: US National Academies DRI; Brandis, Fluid Physiology); with --feces the stool's water is lost when it
       // is passed, so that human share (0.15 L / (0.0009 x 70 kg) = 2.4 units a day at any body size) is taken out of the drain here.
-      if (SOC.laws && a.sp === 0) bodyWaterStep(a, df); // --laws (entry 286): the water budget by its parts (body.js)
+      if (LW('body') && a.sp === 0) bodyWaterStep(a, df); // --laws (entry 286): the water budget by its parts (body.js)
       else { const w0 = a.w; a.w -= (((SOC.thirstDays > 0 && a.sp === 0 ? 100 / SOC.thirstDays : S.dW) - (SOC.feces > 0 && SOC.fecesNet && a.sp === 0 ? 0.15 / (0.0009 * 70) : 0)) / DAY) * df; wl(a, a.w - w0, 'drain'); } // --thirst-days D (entry 237, off = 0): a full body empties in D days without drinking (people: about a week in comfort, about 3 days in heat with the heat drain below; Tipton 2025); off, 4 a day = 25 days
     }
     const fish = a.sp === 3,
@@ -1598,7 +1598,7 @@ function sim() {
       // --materials (entry 278): a soft handful is not a hammer: a blow with it rubs it on the body. Whatever soaks into it comes off: dirt
       // (--soiling) up to what it can hold; then it is spent and dropped. Nothing tells anyone to do this, or when.
       const m = MAT[a.hand], dirt0 = a.dirt || 0; // dirt before the rub (for the learning check)
-      if (SOC.laws && a.coat) {
+      if (LW('coat') && a.coat) {
         const took = coatWipe(a, a.hand === 6 ? 'leaf' : 'grass', 50); // a 50 g handful (an assumption)
         a.wipeT = tick;
         if (globalThis.__SO) { const Q = globalThis.__SO; Q.wipes = (Q.wipes || 0) + 1; Q.wiped = (Q.wiped || 0) + took; }
@@ -1617,13 +1617,13 @@ function sim() {
         Q.rubs = (Q.rubs || 0) + 1;
         if (dirt0 >= 0.1) K.soiled++; else K.clean++;
       }
-      if (SOC.laws) a.pendingUse = 1; // --laws: the handful wears by its toughness (a few rubs) instead of being spent at once
+      if (LW('tools')) a.pendingUse = 1; // --laws: the handful wears by its toughness (a few rubs) instead of being spent at once
       else a.hand = 0;
     } else if (act === A_STRIKE && a.sp === 0 && a.hand && !a.asleep) {
       // What a blow does is up to the world, not the creature: a stone breaks a nut's shell; a stone
       // struck on another stone can knock a sharp flake off it; a stick or a flake just hits the ground.
       const i = idx(a.x, a.y);
-      if (SOC.laws) a.pendingUse = 1; // --laws (entry 280): the blow wears the tool (tools.js), applied at its next turn
+      if (LW('tools')) a.pendingUse = 1; // --laws (entry 280): the blow wears the tool (tools.js), applied at its next turn
       { { const e0_ = a.e; a.e -= 0.05; el(a, a.e - e0_, 1624); } ledgerWork(a, 0.05); }
       // for the page (entry-free, drawing only: no random numbers, nothing reads it but the drawing): what this blow hit (a.stk), when (a.stkT)
       // and when it did what it was for (a.stkOk): a nut cracked, a root loosened, a bone broken, a flake knocked off, meat cut, a stick caught
@@ -1674,7 +1674,7 @@ function sim() {
         if (sk > 0.15 && rnd() < sk) a.bonus[6] += 0.02 * (1 - sk); // smoke rising from the wood
         if (rnd() < (a.rub >= 4 ? 0.0004 : 0) + 0.6 * sk * sk && SOC.fireMaking && ignite(i, 0.08)) fireMade(a, 'rub');
         else if (a.rub >= 2) firePractice(a, 0.004); // only steady, sustained rubbing teaches anything
-      } else if ((SOC.laws ? toolHammer(a) : a.hand === 1) && nut[i] > 0.05 && !SOC.hardNuts) {
+      } else if ((LW('tools') ? toolHammer(a) : a.hand === 1) && nut[i] > 0.05 && !SOC.hardNuts) {
         // the old rule (--easy-nuts): every strike on a nut opens it
         a.stk = 'nut';
         a.stkOk = tick;
@@ -1688,7 +1688,7 @@ function sim() {
           firsts.nut = 1;
           log(a.name + ' cracked a nut open with a stone. Nobody showed them how.');
         }
-      } else if ((SOC.laws ? toolHammer(a) : a.hand === 1) && nut[i] > 0.05) {
+      } else if ((LW('tools') ? toolHammer(a) : a.hand === 1) && nut[i] > 0.05) {
         // Cracking a nut is hard (backlog A26; docs/design/nut-cracking-hard.md). Experienced Bossou chimpanzees open a
         // whole kernel in 83% of bouts (Berdugo et al. 2024); young ones start at about 3.5 years and take years to learn
         // (Inoue-Nakamura & Matsuzawa 1997; Biro et al. 2003); naive wild chimpanzees given nuts and stones never cracked
@@ -1719,7 +1719,7 @@ function sim() {
         // with the tool's chance (SOC.digStick, digFlake, digStone, as before), leaving them dug up and lying ready to eat
         { { const e0_ = a.e; a.e -= 0.15; el(a, a.e - e0_, 1717); } ledgerWork(a, 0.15); }
         a.stk = 'dig';
-        const pd = SOC.laws ? toolDig(a) * (a.hand === 3 ? dexOf(a) : 1) : a.hand === 2 ? SOC.digStick : a.hand === 3 ? SOC.digFlake * dexOf(a) : SOC.digStone; // --laws: by the tool's properties (tools.js)
+        const pd = LW('tools') ? toolDig(a) * (a.hand === 3 ? dexOf(a) : 1) : a.hand === 2 ? SOC.digStick : a.hand === 3 ? SOC.digFlake * dexOf(a) : SOC.digStone; // --laws: by the tool's properties (tools.js)
         if (rnd() < pd) {
           a.stkOk = tick;
           const b = Math.min(ROOT[i], 0.3);
@@ -1739,15 +1739,15 @@ function sim() {
         a.stk = 'cut';
         if (m.kgU > 0 && free > 0.01) {
           a.stkOk = tick;
-          m.cut = (m.cut || 0) + Math.min(free, SOC.cutKg * (SOC.laws ? toolEdge(a) : 1)); // --laws: a duller edge cuts less
-          if (SOC.laws) a.pendingUse = 2; // an edge use: dulls the flake
+          m.cut = (m.cut || 0) + Math.min(free, SOC.cutKg * (LW('tools') ? toolEdge(a) : 1)); // --laws: a duller edge cuts less
+          if (LW('tools')) a.pendingUse = 2; // an edge use: dulls the flake
           did(a, 'butcher');
           if (!firsts.butcher) {
             firsts.butcher = 1;
             log(a.name + ' cut meat from a body with a sharp stone.');
           }
         }
-      } else if ((SOC.laws ? toolHammer(a) : a.hand === 1) && SOC.marrow && marrowAt(a.x, a.y)) {
+      } else if ((LW('tools') ? toolHammer(a) : a.hand === 1) && SOC.marrow && marrowAt(a.x, a.y)) {
         // a bone cracked open with a stone: the marrow inside, rich in fat (the earliest known percussion marks on bones,
         // Bouri, 2.5 Ma: de Heinzelin et al. 1999). Birds and insects cannot reach it (realism audit, gap 5; --no-marrow)
         const mb = marrowAt(a.x, a.y),
@@ -1974,7 +1974,7 @@ function sim() {
             t.cause = 'killed by a predator';
             // --noises (entry 266): a kill is loud - the victim's screams and the killer's growls (100 dB at 1 m, about 800 Hz: an assumption;
             // hyenas and lions find kills by such sounds from far off: Kruuk 1972)
-            if (SOC.laws) spillAdd(idx(t.x, t.y), 'blood', LV(LAWS.rate.bloodShed) * (t.drawKg || (t.S && t.S.mass) || 40) * 1000); // --laws: blood shed where it died (mL)
+            if (LW('coat')) spillAdd(idx(t.x, t.y), 'blood', LV(LAWS.rate.bloodShed) * (t.drawKg || (t.S && t.S.mass) || 40) * 1000); // --laws: blood shed where it died (mL)
             if (SOC.noises) { STRIKESND.push({ x: t.x, y: t.y, a, L: 100, f: 800, k: 'kill' }); if (globalThis.__SS) globalThis.__SS.killMade = (globalThis.__SS.killMade || 0) + 1; }
             t.killedBy = a.S.n + ' (wounds)';
             kills[t.sp]++;
@@ -2273,7 +2273,7 @@ function crocTry(a) {
 function ledgerEat(a, units, cls) {
   if (homGutOn(a) && units > 0) {
     const ks = kcalOfStore(a),
-      kg = (units * ks) / (1000 * ((SOC.laws && LAWS.subst[cls] ? LV(LAWS.subst[cls].kcalPerG) : HOMKPG[cls]) || 1)),
+      kg = (units * ks) / (1000 * ((LW('food') && LAWS.subst[cls] ? LV(LAWS.subst[cls].kcalPerG) : HOMKPG[cls]) || 1)),
       room = Math.max(0, homGutKg(a) - (a.gk || 0)),
       fit = kg > room ? room / kg : 1;
     { const e0_ = a.e; a.e -= units; el(a, a.e - e0_, 2276); } // the energy is not in the body yet: it waits in the stomach
@@ -2285,7 +2285,7 @@ function ledgerEat(a, units, cls) {
   // (wild chimpanzee diet 2.54 mL per kcal against a turnover of 2.79: R about 0.9, Pontzer et al. 2021; the Hadza diet 0.38 mL per kcal: R
   // about 0.15-0.25). Meat and insects about 0.6 mL per kcal (70% water, 1.14 kcal a gram): 0.22. Nuts and marrow: dry, none.
   // Eating a whole day's energy gives R of a whole day's water (the day's water drain is 100 / thirst-days units).
-  if (SOC.feces > 0 && a.sp === 0 && units > 0) { const g = (units * kcalOfStore(a) * ((SOC.laws ? foodResiduePerKcal(cls) : STOOLDRY[cls]) ?? 0.05)) / 0.3; a.col = (a.col || 0) + g; ml('dung', g, 'madeInGut'); } // --feces: wet stool (g), 30% dry matter
+  if (SOC.feces > 0 && a.sp === 0 && units > 0) { const g = (units * kcalOfStore(a) * ((LW('food') ? foodResiduePerKcal(cls) : STOOLDRY[cls]) ?? 0.05)) / 0.3; a.col = (a.col || 0) + g; ml('dung', g, 'madeInGut'); } // --feces: wet stool (g), 30% dry matter
   if (SOC.feces > 0 && a.sp === 0 && units > 0) dungInfect(a); // eating on fouled ground
   if (SOC.foodWater > 0 && a.sp === 0 && units > 0) {
     // --food-water-kind (entry 263, off): each food its own water, as mL of water per kcal against the apes' water turnover of about 2.8 mL
@@ -2306,7 +2306,7 @@ function ledgerEat(a, units, cls) {
       wr = cls === 'root' && SOC.waterRoots > 0 && (((Math.imul(wx(a.x) | 0, 73856093) ^ Math.imul(((a.y + (typeof OY !== 'undefined' ? OY : 0)) | 0), 19349663)) >>> 0) % 1000) / 1000 < SOC.waterRoots,
       lw = cls === 'leaf' && SOC.leafSeason && MOIST ? 0.55 + 0.23 * clamp(MOIST[idx(a.x, a.y)] / 0.5, 0, 1) : 0,
       // --laws (entry 287): food brings the water it holds (its substance), no more: the water made by burning it is in the body's budget (body.js)
-      r = wr ? (3 + 0.12) / 2.8 : lw ? (lw / ((1 - lw) * 1.36) + 0.12) / 2.8 : SOC.laws && SOC.foodWater > 0 ? foodWaterPerKcal(cls) / LV(LAWS.rate.apeTurnoverMlPerKcal) : SOC.foodWaterKind ? (((SOC.laws ? foodWaterPerKcal(cls) : FWK[cls]) ?? 0) + 0.12) / 2.8 : cls === 'fruit' || cls === 'leaf' || cls === 'root' ? SOC.foodWater : cls === 'meat' || cls === 'insect' ? 0.22 : 0,
+      r = wr ? (3 + 0.12) / 2.8 : lw ? (lw / ((1 - lw) * 1.36) + 0.12) / 2.8 : LW('food') && SOC.foodWater > 0 ? foodWaterPerKcal(cls) / LV(LAWS.rate.apeTurnoverMlPerKcal) : SOC.foodWaterKind ? (((LW('food') ? foodWaterPerKcal(cls) : FWK[cls]) ?? 0) + 0.12) / 2.8 : cls === 'fruit' || cls === 'leaf' || cls === 'root' ? SOC.foodWater : cls === 'meat' || cls === 'insect' ? 0.22 : 0,
       dayW = SOC.thirstDays > 0 ? 100 / SOC.thirstDays : a.S.dW;
     if (r > 0) { const w0 = a.w; a.w = Math.min(100, a.w + (units / (a.S.dE * BURN(a))) * dayW * r); wl(a, a.w - w0, 'food'); }
   }
@@ -2327,10 +2327,10 @@ function ledgerEat(a, units, cls) {
   a.feedN = a.feedN || {};
   a.feedN[cls] = (a.feedN[cls] || 0) + 1;
   const kcal = units * kcalOfStore(a);
-  a.protD = (a.protD || 0) + (kcal * (SOC.laws ? foodProteinPer100Kcal(cls) : PROT[cls])) / 100;
+  a.protD = (a.protD || 0) + (kcal * (LW('food') ? foodProteinPer100Kcal(cls) : PROT[cls])) / 100;
   a.kcalD = (a.kcalD || 0) + kcal;
   a.protBy = a.protBy || {};
-  a.protBy[cls] = (a.protBy[cls] || 0) + (kcal * (SOC.laws ? foodProteinPer100Kcal(cls) : PROT[cls])) / 100;
+  a.protBy[cls] = (a.protBy[cls] || 0) + (kcal * (LW('food') ? foodProteinPer100Kcal(cls) : PROT[cls])) / 100;
 }
 function ledgerWork(a, units) {
   if (globalThis.__LED && a.sp === 0) a._wk = (a._wk || 0) + units; // diagnostics only (entry 226): effort spent
@@ -2623,7 +2623,7 @@ function fixedHabit(a) {
 function d1(x, y, cx, cy) { return Math.abs(x - cx) <= 1 && Math.abs(y - cy) <= 1; }
 const leafy = (a, i) => a.sp === 0 && SOC.leaves && a.S.leaf > 0 && tree[i] > (SOC.coverCut > 0 ? SOC.coverCut : 0.3) && !water[i] && (!SOC.youngLeaves || YL[i] > 0.05);
 // treeMin: the cover a square needs to have a tree to sleep up (0.4 was set for the globe's 3 km squares, where it means a forest); nestPull: how strongly dusk pulls an ape up it (both: docs/design/tree-nests.md)
-const SOC = { laws: false, materials: false, soiling: false, parasites: false, sandStreams: 0, sandDays: 120, waterRoots: 0, middayLog: false, urine: false, infantPull: 0, lightningReal: false, lightIgn: 0.01, earsAll: false, treeHoleL: 0, leafSeason: false, fecesNet: false, cgDensity: 2, ears: false, waterStrength: 0, waterLasting: false, waterTrust: 0, waterRecall: 0, feces: 0, noises: false, strikeSound: false, homGut: 0, homGutShare: 0.05, foodWaterKind: false, springs: 0, treeHoles: 0, waterPlaces: 0, waterMemDays: 0, waterHear: 0, croc: 0, crocShare: 0, crocSeed: 0, sedgeRate: 0, oneVoice: false, mateReady: 0, bodyReserve: 0, founderNursing: false, coverCut: 0, digNet: false, drinkLitres: false, diurnal: 0, passFix: false, mateHunger: false, mateCredit: false, giveHandful: false, starveSlow: 0, adaptiveReward: false, smallPreySense: false, bodyHeat: false, sunHeat: 0, waterCool: 6, actPhys: false, palRest: 0, meatSame: false, foodWater: 0, workHeat: 0, confront: false, aversionDays: 0, passCd: 4, homTry: 1, valleyPrey: false, kidPull: 1, noBigAtk: false, treeMin: 0.4, nestPull: 1, valleySpeed: 1, openValley: false, dexterity: false, dexMean: 0.75, homAvoid: false, atkHom: 0.6, atkHomEasy: 0.9, realDens: false, densMul: 1, densZone: 1, densTau: 5, extraN: 2, extraHerdN: 2, youngLeaves: false, ylRate: 0.03, ylRed: 0.6, colourEye: false, tasteK: 0, termites: false, moundDens: 1, termRate: 0.05, termVal: 120, bodyModel: false, bodySpread: 0.08, growFloor: 0.2, catchUp: 0.3, growEnd: 16, protW: 1, effRef: 400, musShareF: 0.37, musShareM: 0.45, musGain: 0.0007, musLoss: 0.003, ledger: false, fullBrakeOn: true, fullBrake: 12, atkP: 0.6, atkEasy: 0.9, fruitCal: true, fruitHang: 1 / 12, mutP: 0.2, mutStep: 0.3, wireMutP: 0.03, wireMutSd: 0.4, digAct: true, preyFlight: true, campFix: true, cutAct: true, cutKg: 0.75, fleshOnly: true, fleshShare: 0.5, rotBySize: true, marrowKg: true, marrowFrac: 0.0025, marrowKcal: 7860, stickHumid: true, brandByDry: true, fireNatural: true, rotByKg: true, homMeatKg: true, biteBareKg: 0.25, biteFlakeKg: 0.75, meatKcal: 1140, herdYoung: true, youngShare: 0.25, forestPrey: 1000, meatMemory: true, keepKill: true, homStrikeKg: true, huntPull: true, atkFixed: 0.25, gut: true, gutShare: 0.25, digestH: 24, mealSleep: 2, preyMap: false, preyLevel: 5000, buffShare: 0.5, preyRegrow: 0.3, preyZone: 1, preyRule: 'soft', bigK: 2, preyMaxX: 1, smallPrey: true, maxPreyKg: 15, marrow: true, marrowShare: 0.15, marrowVal: 110, digStick: 0.55, digFlake: 0.4, digStone: 0.3, digBare: 0.15, sedges: true, sedgeCap: 0.5, africanNuts: true, rootVal: 80, voiceGenes: true, fireMaking: true, founderElders: 0.12, brainCost: true, brainF: 0.1, carry: true, carryAge: 2, walkE: true, walkJ: 4, pal: 1.7, growBodies: true, massF: 30, massM: 42, swimLearn: true, swimDeep: 0.02, swimShallow: 0.004, swimWatch: false, homFish: false, huntP: 0.25, flakeP: 0.05, cutFlake: 0.35, cutBare: 0.12, hairy: true, hardNuts: true, nutP0: 0.02, nutCeil: 0.83, nutG: 1 - Math.pow(0.2, 1 / 500), copyNuts: true, fireWatch: false, copying: true, copyByResult: true, copySeq: true, copyClose: true, copyWorked: true, backReplay: true, calmValue: true, grassPull: false, disease: true, diseaseRate: 1 / 7, cycleChance: true, conceive: 0.2, nearPrey: true, preyRadius: 8, rescue: true, rescueRate: 1, rescueBelow: 4, newMating: true, maleWaitH: 1, vicarGene: true, peopleCap: false, apeCare: true, refeed: true, refeedAt: 20, momPull: true, needEye: false, babyNoAttack: true, watchWho: false, watchWhat: false, noPathCopy: false, noVoiceCopy: false, honestHurt: false, watchSuccess: false, watchSteps: 2, peerHi: 0.5, peerLo: 0.19, peerTool: 3, peerMom: 3, copyThin: 0, cycle: true, mood: true, oneMove: true, temper: true, pcare: true, hungerFirst: true, hungerK: 6, practice: false, flight: true, kleiber: true, grassEye: false, loss: true, resume: 74 / 365, lust: 2, leaves: true, vic: true, pick: true, sound: true, calls: true, modern: false, home: true, earth: false, care: true, shelter: true, shield: false, trees: true },
+const SOC = { lawsMask: 255, laws: false, materials: false, soiling: false, parasites: false, sandStreams: 0, sandDays: 120, waterRoots: 0, middayLog: false, urine: false, infantPull: 0, lightningReal: false, lightIgn: 0.01, earsAll: false, treeHoleL: 0, leafSeason: false, fecesNet: false, cgDensity: 2, ears: false, waterStrength: 0, waterLasting: false, waterTrust: 0, waterRecall: 0, feces: 0, noises: false, strikeSound: false, homGut: 0, homGutShare: 0.05, foodWaterKind: false, springs: 0, treeHoles: 0, waterPlaces: 0, waterMemDays: 0, waterHear: 0, croc: 0, crocShare: 0, crocSeed: 0, sedgeRate: 0, oneVoice: false, mateReady: 0, bodyReserve: 0, founderNursing: false, coverCut: 0, digNet: false, drinkLitres: false, diurnal: 0, passFix: false, mateHunger: false, mateCredit: false, giveHandful: false, starveSlow: 0, adaptiveReward: false, smallPreySense: false, bodyHeat: false, sunHeat: 0, waterCool: 6, actPhys: false, palRest: 0, meatSame: false, foodWater: 0, workHeat: 0, confront: false, aversionDays: 0, passCd: 4, homTry: 1, valleyPrey: false, kidPull: 1, noBigAtk: false, treeMin: 0.4, nestPull: 1, valleySpeed: 1, openValley: false, dexterity: false, dexMean: 0.75, homAvoid: false, atkHom: 0.6, atkHomEasy: 0.9, realDens: false, densMul: 1, densZone: 1, densTau: 5, extraN: 2, extraHerdN: 2, youngLeaves: false, ylRate: 0.03, ylRed: 0.6, colourEye: false, tasteK: 0, termites: false, moundDens: 1, termRate: 0.05, termVal: 120, bodyModel: false, bodySpread: 0.08, growFloor: 0.2, catchUp: 0.3, growEnd: 16, protW: 1, effRef: 400, musShareF: 0.37, musShareM: 0.45, musGain: 0.0007, musLoss: 0.003, ledger: false, fullBrakeOn: true, fullBrake: 12, atkP: 0.6, atkEasy: 0.9, fruitCal: true, fruitHang: 1 / 12, mutP: 0.2, mutStep: 0.3, wireMutP: 0.03, wireMutSd: 0.4, digAct: true, preyFlight: true, campFix: true, cutAct: true, cutKg: 0.75, fleshOnly: true, fleshShare: 0.5, rotBySize: true, marrowKg: true, marrowFrac: 0.0025, marrowKcal: 7860, stickHumid: true, brandByDry: true, fireNatural: true, rotByKg: true, homMeatKg: true, biteBareKg: 0.25, biteFlakeKg: 0.75, meatKcal: 1140, herdYoung: true, youngShare: 0.25, forestPrey: 1000, meatMemory: true, keepKill: true, homStrikeKg: true, huntPull: true, atkFixed: 0.25, gut: true, gutShare: 0.25, digestH: 24, mealSleep: 2, preyMap: false, preyLevel: 5000, buffShare: 0.5, preyRegrow: 0.3, preyZone: 1, preyRule: 'soft', bigK: 2, preyMaxX: 1, smallPrey: true, maxPreyKg: 15, marrow: true, marrowShare: 0.15, marrowVal: 110, digStick: 0.55, digFlake: 0.4, digStone: 0.3, digBare: 0.15, sedges: true, sedgeCap: 0.5, africanNuts: true, rootVal: 80, voiceGenes: true, fireMaking: true, founderElders: 0.12, brainCost: true, brainF: 0.1, carry: true, carryAge: 2, walkE: true, walkJ: 4, pal: 1.7, growBodies: true, massF: 30, massM: 42, swimLearn: true, swimDeep: 0.02, swimShallow: 0.004, swimWatch: false, homFish: false, huntP: 0.25, flakeP: 0.05, cutFlake: 0.35, cutBare: 0.12, hairy: true, hardNuts: true, nutP0: 0.02, nutCeil: 0.83, nutG: 1 - Math.pow(0.2, 1 / 500), copyNuts: true, fireWatch: false, copying: true, copyByResult: true, copySeq: true, copyClose: true, copyWorked: true, backReplay: true, calmValue: true, grassPull: false, disease: true, diseaseRate: 1 / 7, cycleChance: true, conceive: 0.2, nearPrey: true, preyRadius: 8, rescue: true, rescueRate: 1, rescueBelow: 4, newMating: true, maleWaitH: 1, vicarGene: true, peopleCap: false, apeCare: true, refeed: true, refeedAt: 20, momPull: true, needEye: false, babyNoAttack: true, watchWho: false, watchWhat: false, noPathCopy: false, noVoiceCopy: false, honestHurt: false, watchSuccess: false, watchSteps: 2, peerHi: 0.5, peerLo: 0.19, peerTool: 3, peerMom: 3, copyThin: 0, cycle: true, mood: true, oneMove: true, temper: true, pcare: true, hungerFirst: true, hungerK: 6, practice: false, flight: true, kleiber: true, grassEye: false, loss: true, resume: 74 / 365, lust: 2, leaves: true, vic: true, pick: true, sound: true, calls: true, modern: false, home: true, earth: false, care: true, shelter: true, shield: false, trees: true },
   OUCH = [],
   PREPARED = { bitten: 1, killed: 1, prey: 0.9, fire: 1, fall: 1, drowned: 1, berries: 1, meat: 1, lightning: 0.6, wounds: 0.5 },
   OUCHW = {
@@ -3030,11 +3030,11 @@ function hearAll(a) {
   for (const c of STRIKEHEARD) {
     if (c.a === a) continue;
     const dx = dxw(c.x - a.x), dy = c.y - a.y, dKm = Math.hypot(dx, dy) * K;
-    if (c.k === 'thunder' ? dKm > (night ? (SOC.laws ? LV(LAWS.rate.thunderNightKm) : 25) : SOC.laws ? LV(LAWS.rate.thunderDayKm) : 16) : c.L - 20 * Math.log10(Math.max(1, dKm * 1000)) < -10) continue; // shadow; or too faint even for the best ear
+    if (c.k === 'thunder' ? dKm > (night ? (LW('sound') ? LV(LAWS.rate.thunderNightKm) : 25) : LW('sound') ? LV(LAWS.rate.thunderDayKm) : 16) : c.L - 20 * Math.log10(Math.max(1, dKm * 1000)) < -10) continue; // shadow; or too faint even for the best ear
     const L = received(c, a.x, a.y), over = L - hearFloor(a.sp, j, c.f);
     if (over <= 0) continue;
     if (globalThis.__SS) { const Q = globalThis.__SS, p = a.sp ? 'sp' + a.sp + '_' : ''; Q[p + 'heard'] = (Q[p + 'heard'] || 0) + 1; Q[p + 'heard_' + c.k] = (Q[p + 'heard_' + c.k] || 0) + 1; }
-    if (!startled && L > (SOC.laws ? LV(LAWS.rate.startleDb) : 85)) {
+    if (!startled && L > (LW('sound') ? LV(LAWS.rate.startleDb) : 85)) {
       startled = true;
       a.fear = Math.min(1, (a.fear || 0) + 0.3);
       if (a.asleep) a.asleep = false;
@@ -3076,13 +3076,13 @@ function bowel(a) {
       L = (g * 0.7) / 1000; // litres of water in it
     { const w0 = a.w; a.w -= L / (0.0009 * (bodyKg(a) || 40)); wl(a, a.w - w0, 'stool'); } // 100 water units = 15% of body water (60% of the body)
     if (!DUNG || DUNG.length !== W * H) DUNG = new Float32Array(W * H);
-    if (SOC.laws) { // --laws: the grams that soil the coat come out of the stool itself (before, they were added from nothing)
+    if (LW('coat')) { // --laws: the grams that soil the coat come out of the stool itself (before, they were added from nothing)
       const onCoat = Math.min(g, a.diar > 0 ? 9 : 1); // 0.03 and 0.3 of a 30 g heavy soiling, as --soiling
       DUNG[idx(a.x, a.y)] += g - onCoat;
       coatAdd(a, 'dung', onCoat);
       ml('dung', -onCoat, 'stoolToCoat');
     } else DUNG[idx(a.x, a.y)] += g;
-    if (!SOC.laws && SOC.soiling) a.dirt = Math.min(1, (a.dirt || 0) + (a.diar > 0 ? 0.3 : 0.03)); // --soiling: a little stays on the body; much with diarrhoea (assumptions)
+    if (!LW('coat') && SOC.soiling) a.dirt = Math.min(1, (a.dirt || 0) + (a.diar > 0 ? 0.3 : 0.03)); // --soiling: a little stays on the body; much with diarrhoea (assumptions)
     a.rect = 0;
     if (globalThis.__FC) { const Q = globalThis.__FC; Q.passed = (Q.passed || 0) + 1; Q.g = (Q.g || 0) + g; Q.L = (Q.L || 0) + L; if (u >= 1.6) Q.forced = (Q.forced || 0) + 1; }
     return;
@@ -3098,16 +3098,16 @@ function bowel(a) {
 let URINE = null;
 const bladderCap = (a) => (450 * (bodyKg(a) || 40)) / 70;
 function bladder(a) {
-  a.bl = (a.bl || 0) + (SOC.laws && a._urineStep !== undefined ? a._urineStep : (500 * (bodyKg(a) || 40)) / 70 / DAY); // --laws: the budget's urine
+  a.bl = (a.bl || 0) + (LW('body') && a._urineStep !== undefined ? a._urineStep : (500 * (bodyKg(a) || 40)) / 70 / DAY); // --laws: the budget's urine
   const u = a.bl / bladderCap(a);
   if (u <= 0.6) return;
   const still = a.act === undefined || a.act >= 8;
   if ((still && !a.asleep) || u >= 1) { // once full it is passed anyway: a pause of seconds fits inside a 15-minute step (entry 275 check: 46% forced)
     if (!URINE || URINE.length !== W * H) URINE = new Float32Array(W * H);
-    if (SOC.laws) spillAdd(idx(a.x, a.y), 'urine', a.bl); // --laws (entry 284): urine on the ground soaks in and dries by its properties (spills.js)
+    if (LW('coat')) spillAdd(idx(a.x, a.y), 'urine', a.bl); // --laws (entry 284): urine on the ground soaks in and dries by its properties (spills.js)
     else URINE[idx(a.x, a.y)] += a.bl;
     if (globalThis.__UR) { const Q = globalThis.__UR; Q.passed = (Q.passed || 0) + 1; Q.mL = (Q.mL || 0) + a.bl; if (u >= 1) Q.full = (Q.full || 0) + 1; }
-    if (SOC.laws) coatAdd(a, 'urine', 3); // --laws: a few mL splash the legs (an assumption); it dries like water, being mostly water
+    if (LW('coat')) coatAdd(a, 'urine', 3); // --laws: a few mL splash the legs (an assumption); it dries like water, being mostly water
     a.bl = 0;
     a.peeT = tick;
     return;
@@ -3140,7 +3140,7 @@ function parasites(a) {
     if (t) {
       parasInit(t); // the one groomed may not have had its own turn yet (entry 277 fault: its load was undefined, so NaN spread)
       t.lice *= 1 - 0.08; t.tick *= 1 - 0.08; // picked off by another's two hands
-      if (SOC.laws) coatGroom(t);
+      if (LW('coat')) coatGroom(t);
       else if (t.dirt > 0) t.dirt *= 1 - 0.05; // and dried dirt picked out of the hair
       t.lo = Math.max(0, (t.lo || 0) - 0.01); a.lo = Math.max(0, (a.lo || 0) - 0.005);
       a.grT = tick; t.grdT = tick;

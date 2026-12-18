@@ -73,8 +73,8 @@ const EARS = [
   null,
 ];
 function hearThr(sp, f) {
-  const H = SOC.laws && LAWS.species[sp] ? LAWS.species[sp].hearing : undefined, // --laws (entry 291): from the species tree (laws.js)
-    E = SOC.laws ? (H ? { lo: H.lo.v, hi: H.hi.v, fb: H.fb.v, tb: H.tb.v } : null) : EARS[sp];
+  const H = LW('sound') && LAWS.species[sp] ? LAWS.species[sp].hearing : undefined, // --laws (entry 291): from the species tree (laws.js)
+    E = LW('sound') ? (H ? { lo: H.lo.v, hi: H.hi.v, fb: H.fb.v, tb: H.tb.v } : null) : EARS[sp];
   if (!E) return 999;
   const u = Math.log(f / E.fb) / Math.log((f < E.fb ? E.lo : E.hi) / E.fb);
   return E.tb + (60 - E.tb) * u * u;
@@ -110,7 +110,7 @@ function received(c, lx, ly) {
   return L;
 }
 // background noise where the listener is: quiet wild country, louder in rain
-const ambient = (j) => (SOC.laws ? LV(LAWS.rate.ambientQuietDb) : 25) + (RAIN[j] > 0.002 ? (SOC.laws ? LV(LAWS.rate.ambientRainAddDb) : 15) : 0); // --laws: from the laws
+const ambient = (j) => (LW('sound') ? LV(LAWS.rate.ambientQuietDb) : 25) + (RAIN[j] > 0.002 ? (LW('sound') ? LV(LAWS.rate.ambientRainAddDb) : 15) : 0); // --laws: from the laws
 const CTX = ['pred', 'food', 'kin', 'alone', 'hungry', 'hurt'];
 function initTalk() {
   CALLS = [];

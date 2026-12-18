@@ -257,6 +257,7 @@
     { key: 'sandDays', kind: 'num', def: undefined, min: 1, max: 3650, flag: 'sand-days', label: 'Days a full sandy stream bed takes to empty (default 120)', cfg: true },
     { key: 'waterRoots', kind: 'num', def: undefined, min: 0, max: 1, flag: 'water-roots', label: 'Share of squares whose roots are water roots, about 90% water (off = 0)', cfg: true },
     { key: 'middayLog', kind: 'on', def: false, flag: 'midday-log', label: 'Diagnostics: where awake people spend midday, by month (changes nothing)', cfg: true },
+    { key: 'lawsMask', kind: 'num', def: undefined, min: 0, max: 255, flag: 'laws-mask', label: 'With --laws: which areas run under the laws (body 1, food 2, water on land 4, plants 8, fire 16, tools 32, coat 64, sound 128; default 255 all)', cfg: true },
     { key: 'laws', kind: 'on', def: false, flag: 'laws', label: 'Substances and the coat under one set of laws (src/laws.js, src/coat.js): washing, drying, wiping, grooming by substance properties (off)', cfg: true },
     { key: 'materials', kind: 'on', def: false, flag: 'materials', label: 'Held things have properties (weight, hardness, length, sharpness, soaking up); leaves and grass can be picked up; a soft handful rubs instead of hitting (off)', cfg: true },
     { key: 'soiling', kind: 'on', def: false, flag: 'soiling', label: 'With --feces: dirt stays on the body after passing stool (much with diarrhoea); unpleasant, can make ill, washed by rain, groomed or wiped off (off)', cfg: true },

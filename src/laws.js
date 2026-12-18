@@ -165,6 +165,10 @@ const LAWS = (() => {
   return deep({ phys, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, species, kinds });
 })();
 const LV = (o) => o.v; // the value of a law entry
+// which areas run under the laws (--laws, and --laws-mask to switch areas one at a time for attribution tests): body 1, food 2,
+// water on the land 4, plants 8, fire 16, tools 32, coat and spills 64, sound 128 (default 255: all)
+const LAWBITS = { body: 1, food: 2, hydro: 4, plants: 8, fire: 16, tools: 32, coat: 64, sound: 128 };
+const LW = (part) => !!SOC.laws && ((SOC.lawsMask ?? 255) & LAWBITS[part]) !== 0;
 const STEP_MIN = () => (24 * 60) / DAY; // minutes in one model step
 const halfStep = (halfMin) => 1 - Math.pow(0.5, STEP_MIN() / halfMin); // share removed in one step, from a half-life in minutes
 // the wear law, the same for every solid: each use wears a piece by 1 / toughness; at 1 it has torn, dulled or broken

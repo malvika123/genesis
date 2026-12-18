@@ -40,7 +40,7 @@ function initFire() {
 }
 
 // how much there is to burn in a square
-const FL = (k, old) => (SOC.laws ? LV(LAWS.rate[k]) : old); // --laws (entry 290): fire's numbers from the laws
+const FL = (k, old) => (LW('fire') ? LV(LAWS.rate[k]) : old); // --laws (entry 290): fire's numbers from the laws
 const fuelOf = (i) => (water[i] || rock[i] ? 0 : FL('fireGrassLoad', 0.7) * food[i] + (SOC.fireClock ? FL('fireTreeLoad', 0.2) : 1.2) * tree[i] + FL('fireStickLoad', 0.08) * stick[i]);
 // how dry its grass and wood are, 0 (soaked) … 1 (tinder-dry)
 // --laws (entry 293): fuel moisture and its damping of fire, by the standard fire physics. Dead grass settles toward an equilibrium moisture
@@ -61,7 +61,7 @@ function fuelDamp(i) {
   return r >= 1 ? 0 : clamp(1 - 2.59 * r + 5.11 * r * r - 3.52 * r * r * r, 0, 1);
 }
 function dryness(i) {
-  if (SOC.laws) return fuelDamp(i);
+  if (LW('fire')) return fuelDamp(i);
   if (water[i] || RAIN[i] > 0.002) return 0;
   let d = clamp((0.42 - MOIST[i]) / 0.22, 0, 1);
   const rh = HUM[i] / capacity(cellT(i));

@@ -122,7 +122,7 @@ function updateItems() {
     // roots grow back slowly in the growing season
     if (tick % 4 === 0) {
       const rc = rootCap(i);
-      ROOT[i] = Math.min(rc, ROOT[i] + (SOC.laws ? rc / (LV(LAWS.rate.rootRegrowDays) * DAY) : 0.0016 * rc * (SOC.clkRoot ? 288 / TY : 1)) * Math.max(0, growthAt(i))); // --laws: regrowth in real days (plants.js) // --env-clock (entry 233): set for a 288-step year; stretched to the valley year, regrowth after eating takes about two years (Cape geophytes: edible biomass fell only after three years of full harvest, Botha et al. 2022; Noongar tuber weight below pre-harvest after two years, Lullfitz et al. 2020)
+      ROOT[i] = Math.min(rc, ROOT[i] + (LW('plants') ? rc / (LV(LAWS.rate.rootRegrowDays) * DAY) : 0.0016 * rc * (SOC.clkRoot ? 288 / TY : 1)) * Math.max(0, growthAt(i))); // --laws: regrowth in real days (plants.js) // --env-clock (entry 233): set for a 288-step year; stretched to the valley year, regrowth after eating takes about two years (Cape geophytes: edible biomass fell only after three years of full harvest, Botha et al. 2022; Noongar tuber weight below pre-harvest after two years, Lullfitz et al. 2020)
     }
     const c = nutCap(i);
     if (!c) {
@@ -259,7 +259,7 @@ function pickUp(a) {
 function putDown(a) {
   // --laws (entry 284): dropped into a river or lake, a thing floats away or sinks by its density (Archimedes, laws.js); what sinks lies
   // on the bed where it fell and can be picked up again; what floats is carried off
-  if (SOC.laws && typeof FORMS !== 'undefined' && FORMS[a.hand] && water[idx(a.x, a.y)]) {
+  if (LW('tools') && typeof FORMS !== 'undefined' && FORMS[a.hand] && water[idx(a.x, a.y)]) {
     const i = idx(a.x, a.y), F = FORMS[a.hand];
     if (!floats(F.sub)) { if (F.sub === 'stone') (F.edge ? flake : stone)[i] = Math.min(6, (F.edge ? flake : stone)[i] + 1); else if (F.sub === 'pyrite') pyrite[i] = Math.min(6, pyrite[i] + 1); }
     if (globalThis.__TL) globalThis.__TL[floats(F.sub) ? 'floatedAway' : 'sank'] = (globalThis.__TL[floats(F.sub) ? 'floatedAway' : 'sank'] || 0) + 1;

@@ -286,6 +286,7 @@ function buildWorld(cfg) {
   SOC.parasites = !!cfg.parasites;
   SOC.materials = !!cfg.materials;
   SOC.laws = !!cfg.laws;
+  SOC.lawsMask = cfg.lawsMask === undefined ? 255 : +cfg.lawsMask; // --laws-mask (entry 294): areas under the laws
   SOC.soiling = !!cfg.soiling;
   SOC.sandStreams = +(cfg.sandStreams ?? 0) || 0;
   SOC.sandDays = +(cfg.sandDays ?? 120) || 120;
