@@ -45,7 +45,11 @@ function ml(sub, delta, kind) {
 }
 function matterCheck(people) {
   const stock = {};
-  for (const a of people) if (a.coat) for (const s in a.coat) stock[s] = (stock[s] || 0) + a.coat[s];
+  for (const a of people) {
+    if (a.coat) for (const s in a.coat) stock[s] = (stock[s] || 0) + a.coat[s];
+    if (a.col || a.rect) stock.dung = (stock.dung || 0) + (a.col || 0) + (a.rect || 0); // stool still in the gut
+  }
+  if (typeof DUNG !== 'undefined' && DUNG) { let t = 0; for (const x of DUNG) t += x; stock.dung = (stock.dung || 0) + t; } // on the ground
   if (typeof SPILL !== 'undefined' && SPILL) for (const s in SPILL) { let t = 0; for (const x of SPILL[s]) t += x; stock[s] = (stock[s] || 0) + t; }
   const gap = {};
   for (const s of new Set([...Object.keys(stock), ...Object.keys(globalThis.__ML || {})])) {

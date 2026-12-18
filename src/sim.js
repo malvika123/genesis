@@ -2285,7 +2285,7 @@ function ledgerEat(a, units, cls) {
   // (wild chimpanzee diet 2.54 mL per kcal against a turnover of 2.79: R about 0.9, Pontzer et al. 2021; the Hadza diet 0.38 mL per kcal: R
   // about 0.15-0.25). Meat and insects about 0.6 mL per kcal (70% water, 1.14 kcal a gram): 0.22. Nuts and marrow: dry, none.
   // Eating a whole day's energy gives R of a whole day's water (the day's water drain is 100 / thirst-days units).
-  if (SOC.feces > 0 && a.sp === 0 && units > 0) a.col = (a.col || 0) + (units * kcalOfStore(a) * ((SOC.laws ? foodResiduePerKcal(cls) : STOOLDRY[cls]) ?? 0.05)) / 0.3; // --feces: wet stool (g), 30% dry matter
+  if (SOC.feces > 0 && a.sp === 0 && units > 0) { const g = (units * kcalOfStore(a) * ((SOC.laws ? foodResiduePerKcal(cls) : STOOLDRY[cls]) ?? 0.05)) / 0.3; a.col = (a.col || 0) + g; ml('dung', g, 'madeInGut'); } // --feces: wet stool (g), 30% dry matter
   if (SOC.feces > 0 && a.sp === 0 && units > 0) dungInfect(a); // eating on fouled ground
   if (SOC.foodWater > 0 && a.sp === 0 && units > 0) {
     // --food-water-kind (entry 263, off): each food its own water, as mL of water per kcal against the apes' water turnover of about 2.8 mL
@@ -3076,9 +3076,13 @@ function bowel(a) {
       L = (g * 0.7) / 1000; // litres of water in it
     { const w0 = a.w; a.w -= L / (0.0009 * (bodyKg(a) || 40)); wl(a, a.w - w0, 'stool'); } // 100 water units = 15% of body water (60% of the body)
     if (!DUNG || DUNG.length !== W * H) DUNG = new Float32Array(W * H);
-    DUNG[idx(a.x, a.y)] += g;
-    if (SOC.laws) coatAdd(a, 'dung', a.diar > 0 ? 9 : 1); // --laws: grams left on the coat (0.03 and 0.3 of a 30 g heavy soiling, as --soiling)
-    else if (SOC.soiling) a.dirt = Math.min(1, (a.dirt || 0) + (a.diar > 0 ? 0.3 : 0.03)); // --soiling: a little stays on the body; much with diarrhoea (assumptions)
+    if (SOC.laws) { // --laws: the grams that soil the coat come out of the stool itself (before, they were added from nothing)
+      const onCoat = Math.min(g, a.diar > 0 ? 9 : 1); // 0.03 and 0.3 of a 30 g heavy soiling, as --soiling
+      DUNG[idx(a.x, a.y)] += g - onCoat;
+      coatAdd(a, 'dung', onCoat);
+      ml('dung', -onCoat, 'stoolToCoat');
+    } else DUNG[idx(a.x, a.y)] += g;
+    if (!SOC.laws && SOC.soiling) a.dirt = Math.min(1, (a.dirt || 0) + (a.diar > 0 ? 0.3 : 0.03)); // --soiling: a little stays on the body; much with diarrhoea (assumptions)
     a.rect = 0;
     if (globalThis.__FC) { const Q = globalThis.__FC; Q.passed = (Q.passed || 0) + 1; Q.g = (Q.g || 0) + g; Q.L = (Q.L || 0) + L; if (u >= 1.6) Q.forced = (Q.forced || 0) + 1; }
     return;
@@ -3152,7 +3156,9 @@ function updateDung() {
   if (SOC.urine && URINE) { const k = Math.pow(0.5, 1 / (DAY / 2)); for (let i = 0; i < URINE.length; i++) if (URINE[i] > 0) URINE[i] = URINE[i] < 1 ? 0 : URINE[i] * k; }
   if (!SOC.feces || !DUNG) return;
   const k = Math.pow(0.5, 1 / (2 * DAY));
-  for (let i = 0; i < DUNG.length; i++) if (DUNG[i] > 0) DUNG[i] = DUNG[i] < 1 ? 0 : DUNG[i] * k;
+  let dd = 0;
+  for (let i = 0; i < DUNG.length; i++) if (DUNG[i] > 0) { const d0 = DUNG[i]; DUNG[i] = DUNG[i] < 1 ? 0 : DUNG[i] * k; dd += DUNG[i] - d0; }
+  ml('dung', dd, 'brokenDown'); // dung beetles and drying (the matter ledger)
 }
 function dungInfect(a) {
   if (!SOC.feces || !DUNG || a.sp !== 0) return;
