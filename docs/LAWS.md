@@ -16,6 +16,10 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| putrid | 0 | - | base default: no decay chemicals |
+| volatility | 0 | - | base default: gives off no smell |
+| sweet | 0 | - | base default |
+| bitter | 0 | - | base default |
 | protein | 0 | - | base default: no protein |
 | heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 0 | - | base default: not food |
@@ -36,6 +40,10 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| putrid | 0.1 | 0 - 0.3 | assumption: stale urine gives off ammonia, faintly decay-like |
+| volatility | 0.5 | 0.2 - 1 | assumption |
+| sweet | 0 | - | base default |
+| bitter | 0 | - | base default |
 | protein | 0 | - | base default: no protein |
 | heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 0 | - | base default: not food |
@@ -56,6 +64,10 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| putrid | 0 | - | base default: no decay chemicals |
+| volatility | 0 | - | base default: gives off no smell |
+| sweet | 0 | - | base default |
+| bitter | 0 | - | base default |
 | protein | 0 | - | base default: no protein |
 | heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 0 | - | base default: not food |
@@ -76,6 +88,10 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| putrid | 0.3 | 0.1 - 0.6 | assumption: spilled blood soon smells of decay (bacterial breakdown) |
+| volatility | 0.5 | 0.2 - 1 | assumption |
+| sweet | 0 | - | base default |
+| bitter | 0 | - | base default |
 | protein | 0 | - | base default: no protein |
 | heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 0 | - | base default: not food |
@@ -96,6 +112,10 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| putrid | 1 | - | faeces carry skatole, indole and sulphur compounds: the reference decay smell |
+| volatility | 0.5 | 0.2 - 1 | assumption: a paste gives off smell for days |
+| sweet | 0 | - | base default |
+| bitter | 0 | - | base default |
 | protein | 0 | - | base default: no protein |
 | heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 0 | - | base default: not food |
@@ -116,6 +136,10 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| putrid | 0 | - | base default: no decay chemicals |
+| volatility | 0 | - | base default: gives off no smell |
+| sweet | 0 | - | base default |
+| bitter | 0 | - | base default |
 | protein | 0 | - | base default: no protein |
 | heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 0 | - | base default: not food |
@@ -136,6 +160,10 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| putrid | 0 | - | base default: no decay chemicals |
+| volatility | 0 | - | base default: gives off no smell |
+| sweet | 0 | - | base default |
+| bitter | 0 | - | base default |
 | protein | 0 | - | base default: no protein |
 | heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 0 | - | base default: not food |
@@ -156,6 +184,10 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| putrid | 0 | - | base default: no decay chemicals |
+| volatility | 0 | - | base default: gives off no smell |
+| sweet | 0 | - | base default |
+| bitter | 0.3 | 0.1 - 0.6 | leaves carry bitter tannins and alkaloids (newborns reject bitter innately: Steiner 1979) |
 | protein | 0.0186 | 0.01 - 0.035 | g a gram: about 2% (young leaves 15-25% of dry weight: entry 123) |
 | heatMJkg | 18 | 16 - 20 | MJ/kg dry leaves (about 17-19) |
 | kcalPerG | 0.3 | 0.2 - 0.6 | kcal a gram of young leaves as eaten (assumption from food composition; entry 263) |
@@ -176,6 +208,10 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| putrid | 0 | - | base default: no decay chemicals |
+| volatility | 0 | - | base default: gives off no smell |
+| sweet | 0 | - | base default |
+| bitter | 0 | - | base default |
 | protein | 0 | - | base default: no protein |
 | heatMJkg | 18 | 16 - 20 | MJ/kg dry grass (savanna grasses about 17-19) |
 | kcalPerG | 0 | - | base default: not food |
@@ -196,6 +232,10 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| putrid | 0 | - | base default: no decay chemicals |
+| volatility | 0 | - | base default: gives off no smell |
+| sweet | 0 | - | base default |
+| bitter | 0 | - | base default |
 | protein | 0 | - | base default: no protein |
 | heatMJkg | 19 | 18 - 20 | MJ/kg dry wood (about 18-20) |
 | kcalPerG | 0 | - | base default: not food |
@@ -216,6 +256,10 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| putrid | 0 | - | base default: no decay chemicals |
+| volatility | 0 | - | base default: gives off no smell |
+| sweet | 0 | - | base default |
+| bitter | 0 | - | base default |
 | protein | 0 | - | base default: no protein |
 | heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 0 | - | base default: not food |
@@ -236,6 +280,10 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| putrid | 0 | - | base default: no decay chemicals |
+| volatility | 0 | - | base default: gives off no smell |
+| sweet | 0.6 | 0.3 - 0.9 | ripe fruit sugars (newborns prefer sweet innately: Steiner 1979) |
+| bitter | 0 | - | base default |
 | protein | 0.007 | 0.003 - 0.015 | g a gram: about 0.7% (fruit 3-8% of dry weight: entry 123, remembered conversions) |
 | heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 0.5 | 0.4 - 0.9 | kcal a gram of wild fruit (high fibre; wild fruit about 0.4-0.9) |
@@ -256,6 +304,10 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| putrid | 0 | - | base default: no decay chemicals |
+| volatility | 0 | - | base default: gives off no smell |
+| sweet | 0 | - | base default |
+| bitter | 0 | - | base default |
 | protein | 0.0108 | 0.005 - 0.025 | g a gram: about 1% (wild tubers: entry 123) |
 | heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 0.9 | 0.7 - 1.2 | kcal a gram of wild tubers and corms (about 0.7-1.2) |
@@ -276,6 +328,10 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| putrid | 1 | 0.8 - 1 | rotting flesh gives off cadaverine and putrescine (the death smell; innate aversion in fish and mice: Hussain et al. 2013); scaled by how far it has rotted |
+| volatility | 0.7 | 0.4 - 1 | assumption: a carcass smells from far off |
+| sweet | 0 | - | base default |
+| bitter | 0 | - | base default |
 | protein | 0.1995 | 0.18 - 0.23 | g a gram: about 20% (lean meat 19-23%) |
 | heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 1.14 | 1 - 1.5 | kcal a gram of lean wild ungulate meat (USDA game meats about 1.1-1.5) |
@@ -296,6 +352,10 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| putrid | 0 | - | base default: no decay chemicals |
+| volatility | 0 | - | base default: gives off no smell |
+| sweet | 0 | - | base default |
+| bitter | 0 | - | base default |
 | protein | 0.079 | 0.03 - 0.12 | g a gram: about 8% (marrow is mostly fat: entry 123) |
 | heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 7.9 | 7 - 8.5 | kcal a gram (USDA raw caribou marrow 786 kcal per 100 g; entry 79) |
@@ -316,6 +376,10 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| putrid | 0 | - | base default: no decay chemicals |
+| volatility | 0 | - | base default: gives off no smell |
+| sweet | 0 | - | base default |
+| bitter | 0 | - | base default |
 | protein | 0.162 | 0.1 - 0.25 | g a gram: about 16% (nut kernels 10-25%: entry 123) |
 | heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 6 | 5.5 - 6.5 | kcal a gram of nut kernel (about 5.5-6.5) |
@@ -336,6 +400,10 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| putrid | 0 | - | base default: no decay chemicals |
+| volatility | 0 | - | base default: gives off no smell |
+| sweet | 0 | - | base default |
+| bitter | 0 | - | base default |
 | protein | 0.15 | 0.1 - 0.2 | g a gram: about 15% fresh (termites 50-60% of dry weight) |
 | heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 1.5 | 1.1 - 1.9 | kcal a gram of termites as eaten (about 1.1-1.9) |
@@ -356,6 +424,10 @@ Constants of physics, the properties of substances and the rates of the processe
 
 | Property | Value | Range | Source |
 |---|---|---|---|
+| putrid | 0 | - | base default: no decay chemicals |
+| volatility | 0 | - | base default: gives off no smell |
+| sweet | 0 | - | base default |
+| bitter | 0 | - | base default |
 | protein | 0 | - | base default: no protein |
 | heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 0 | - | base default: not food |
