@@ -3406,6 +3406,32 @@ Predictions (written before): thirst within 12 of 45 (60%) right, just (11 fewer
 **Strength** Weak to moderate; one seed set.
 **Lesson** Keep it as a realism fix in the combined world; judge its size only in a repeated run.
 
+### 276-281. Sand wells discovered in every world (195 of 257 alive against 173; predators 17 against 32); water roots no help (166); midday shade falls in the hot months (76% to about 45-50% of the awake in shade) - the wrong way; staying with the band repeats on new worlds (194 of 253 against 182) and helps at every strength (194, 196, 200); real lightning kills no one in 4 worlds (2 hurt); tree holes with a volume raise thirst deaths (42 against 19); the parasites and wiping results were confounded by faults (277: NaN; rerun as 283) — Dec 2026
+
+**Version** survival-fixes branch; `--sand-streams`, `--water-roots`, `--midday-log` (276), `--parasites` (277), `--materials` and `--soiling` (278), `--follow` 1, 3, 6 (280), `--tree-hole-litres` 5 and `--lightning-real` rerun after the settings-line fault (281). **Data** `data/findings/276-dry-season` to `281-rerun-272` (predictions written before).
+**Result** (365 days)
+
+| Entry | Arm | Seeds | Alive | Hunger | Thirst | Predator |
+|---|---|---|---|---|---|---|
+| 267 | RC | 1-4 | 173 of 255 | 24 | 26 | 32 |
+| 268 | RC | 5-8 | 182 of 257 | 29 | 25 | 21 |
+| 276 | SAND sand beds 400 | 1-4 | 195 of 257 | 24 | 21 | 17 |
+| 276 | WR water roots 0.1 | 1-4 | 166 of 252 | 20 | 29 | 32 |
+| 277 | PAR parasites (NaN fault) | 1-4 | 110 of 251 | 8 | 116 | 16 |
+| 278 | SOIL soiling | 1-4 | 140 of 251 | 20 | 73 | 16 |
+| 278 | SOILM soiling + materials | 1-4 | 139 of 249 | 35 | 49 | 26 |
+| 280 | F3 follow 3 | 5-8 | 194 of 253 | 17 | 19 | 21 |
+| 280 | F1 follow 1 | 1-4 | 194 of 257 | 20 | 27 | 15 |
+| 280 | F6 follow 6 | 1-4 | 200 of 257 | 20 | 15 | 18 |
+| 281 | TH5 tree holes 5 L (TH0 in 272: 169, thirst 19) | 1-4 | 158 of 252 | 33 | 42 | 18 |
+| 281 | SND ears for all + real lightning | 1-4 | 171 of 254 | 20 | 28 | 30 |
+
+Sand wells opened 17, 25, 9 and 266 times in the four worlds (dug into dry sand 23, 33, 11, 366 times). Midday (11-15 h, RCM): about 60% asleep every month; of the awake, in shade 76% in month 1, falling to 44-54% in months 7-12. 278 rubs with leaves or grass: soiled share rises from about 40% early to over 60% in the last months in three worlds (not yet corrected for how often they are soiled). 281: lightning killed no one; 2 hurt nearby; tree holes drunk from 34,000-74,000 times a world.
+Predictions: 276 someone opens a sand well (70%) right; 100+ a world (35%) right in one world; fewer thirst deaths (40%) right; water roots fewer thirst deaths (50%) wrong; shade no higher in hot months (55%) right (lower). 280 F3 on 5-8 above RC (70%) right; 10+ more (50%) right; F1 between RC and F3 (50%) right (194 vs 196); F6 more hunger than F3 (50%) wrong; F6 more alive (35%) right. 281 TH5 more thirst (70%) right; lightning 0-2 deaths (80%) right.
+**Interpretation** Hand-dug wells in sand beds are discovered without teaching and are used very unequally between worlds - the kind of difference a tradition grows from. Staying with the band is now repeated and robust to its strength. Midday shade use falling in the hot months is opposite to real primates: to examine (is the heat felt, or does dry-season shade vanish?). Finite tree holes are more realistic and cost water. Lightning kills as rarely as in life.
+**Strength** Sand and follow moderate to good (follow repeated); others one seed set.
+**Lesson** The two strongest gains (staying together, sand wells) are both about access to water and company, not memory.
+
 ### 273-275. Staying with the band helps every cause of death (196 of 260 alive against 173; thirst 20, predators 24, hunger 20); small parties do not (172); the pull toward infants never triggered (the band scatters); peeing about 5.5 times a day, survival unchanged — Dec 2026
 
 **Version** survival-fixes branch; `--follow` and `--follow-cap` (entries 161, 163), `--infant-pull` (new), `--urine` (new); all off by default. **Data** `data/findings/273-follow`, `274-infant-pull`, `275-urine` (predictions written before).
