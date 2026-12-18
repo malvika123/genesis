@@ -1,0 +1,9 @@
+Entry 289 prediction, written 18 Dec 2026 ~18:20 before any run. Found today: two runner settings shared the key nursingYears, so in every
+runner test since entry 251 the nursing setting was 0: weaning age 0 (no infant ever nursed) and no pause after a birth. Fixed (the second
+renamed cycleWaitYears). Re-baseline with nursing working (4 years, the registered default), seeds 1-4, 365 days:
+RC (WMEM + recall 2.5; 267 with the fault: 173 of 255); F3 = RC + follow 3 (273 with the fault: 196 of 260); F3BI = F3 + band-infants + infant-pull 3.
+Guesses:
+ - RC alive differs from 173 by more than 10 (nursing changes infant survival and mothers' costs) - 70%.
+ - Fewer juvenile hunger deaths than with the fault (infants now get milk) - 65%.
+ - F3 still above RC - 80%.
+ - F3BI: young females now spend time beside others' infants (counter above 0 in every world) - 85%.
