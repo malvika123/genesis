@@ -372,6 +372,18 @@ Constants of physics, the properties of substances and the rates of the processe
 | pathogen | 0 | - | base default |
 | hard | 0.63 | 0.6 - 0.65 | Mohs 6-6.5 / 10 |
 
+## Species (family tree; each inherits its family's laws)
+
+| Species | Family | Body kg | Maturity (years) | Lifespan (years) | Hearing low-high Hz |
+|---|---|---|---|---|---|
+| Antelope | Herbivore | 50 | 1.5 | 15 | 23-35000 |
+| Hare | Herbivore | 2 | 0.5 | 5 | 23-35000 |
+| Buffalo | Herbivore | 600 | 4 | 20 | 23-35000 |
+| Hyena | Carnivore | 60 | 2 | 20 | 48-40000 |
+| Leopard | Carnivore | 45 | 2 | 15 | 48-40000 |
+| Sabre-tooth | Carnivore | 110 | 2.5 | 15 | 48-40000 |
+| Hominin | Hominin | - | 10 | 60 | 31-17600 |
+
 ## Process rates
 
 | Rate | Value | Range | Source |

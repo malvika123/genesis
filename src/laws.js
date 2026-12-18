@@ -26,8 +26,8 @@ const LAWS = (() => {
   // kcalPerG: food energy a gram as eaten; residue: undigested dry matter a gram (what becomes stool). Not food: 0.
   // burns: heat of combustion, MJ a kg dry (0 = does not burn).
   // protein: g a gram as eaten.
-  const Substance = { protein: v(0, 'base default: no protein'), heatMJkg: v(0, 'base default: does not burn'), kcalPerG: v(0, 'base default: not food'), residue: v(0, 'base default: nothing left undigested'), viscosity: v(1e12, 'base default: a solid does not flow'), edgeLife: v(0, 'base default: holds no edge'), toughness: v(1000, 'base default: effectively lasting'), state: 'solid', density: v(1000, 'base default'), water: v(0, 'base default'), stick: v(0, 'base default'), loosen: v(0, 'base default'), absorb: v(0, 'base default'), irritant: v(0, 'base default'), pathogen: v(0, 'base default'), hard: v(0, 'base default') };
-  const kind = (parent, own) => Object.assign(Object.create(null), parent, own, { parent: own.name || parent.name });
+  const Substance = { name: 'Substance', protein: v(0, 'base default: no protein'), heatMJkg: v(0, 'base default: does not burn'), kcalPerG: v(0, 'base default: not food'), residue: v(0, 'base default: nothing left undigested'), viscosity: v(1e12, 'base default: a solid does not flow'), edgeLife: v(0, 'base default: holds no edge'), toughness: v(1000, 'base default: effectively lasting'), state: 'solid', density: v(1000, 'base default'), water: v(0, 'base default'), stick: v(0, 'base default'), loosen: v(0, 'base default'), absorb: v(0, 'base default'), irritant: v(0, 'base default'), pathogen: v(0, 'base default'), hard: v(0, 'base default') };
+  const kind = (parent, own) => Object.assign(Object.create(null), parent, own, { parent: parent.name || 'Substance' });
   const Liquid = kind(Substance, { name: 'Liquid', state: 'liquid', viscosity: v(1, 'family default: like water'), stick: v(0.05, 'assumption: liquids leave a thin film on skin and hair', 0, 0.2), loosen: v(1, 'a liquid mixes with water') });
   const Paste = kind(Substance, { name: 'Paste', state: 'paste', stick: v(0.5, 'assumption: a paste clings to hair', 0.3, 0.9) });
   const Solid = kind(Substance, { name: 'Solid', state: 'solid' });
@@ -147,11 +147,22 @@ const LAWS = (() => {
   const Mammal = kind(Animal, { name: 'Mammal', coreT: v(37, 'C, typical mammal core temperature', 36, 39) });
   const Primate = kind(Mammal, { name: 'Primate' });
   const Hominin = kind(Primate, { name: 'Hominin', hearing: hear(31, 17600, 4000, -10, 'human hearing: Heffner 2004; chimpanzee close (Sci Rep 2023)') });
-  const Ungulate = kind(Mammal, { name: 'Ungulate', hearing: hear(23, 35000, 8000, 0, 'cattle 23 Hz-35 kHz at 60 dB (Heffner & Heffner 1983); best level an assumption') });
+  const Herbivore = kind(Mammal, { name: 'Herbivore', hearing: hear(23, 35000, 8000, 0, 'plant-eaters, from cattle 23 Hz-35 kHz at 60 dB (Heffner & Heffner 1983); best level an assumption; a hare would hear higher (rabbits about 96 Hz-49 kHz), not yet split') });
   const Carnivore = kind(Mammal, { name: 'Carnivore', hearing: hear(48, 40000, 4000, -5, 'cat low limit 48 Hz (Heffner & Heffner 1985); top lowered as in tigers; best level an assumption') });
   const Fish = kind(Animal, { name: 'Fish', hearing: null });
-  const species = [Hominin, Ungulate, Carnivore, Fish]; // by role: 0 hominins, 1 grazers, 2 hunters, 3 fish
-  return deep({ phys, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, species });
+  const species = [Hominin, Herbivore, Carnivore, Fish]; // by role: 0 hominins, 1 grazers, 2 hunters, 3 fish
+  // Every animal kind of the hominin world (config.js HKINDS, HOMININ) joins the tree under its family and inherits the family's laws;
+  // its own numbers (body size, life history, comfort range) come with it, sourced in config.js.
+  const kinds = {};
+  const yr = typeof TY !== 'undefined' ? TY : 1, own = (K) => {
+    const o = { name: K.n || 'Hominin' };
+    for (const [k, src] of [['mass', 'kg'], ['mat', 'years to maturity'], ['life', 'years lifespan'], ['gest', 'years gestation'], ['cold', 'C, feels cold below'], ['hot', 'C, overheats above']])
+      if (typeof K[k] === 'number') o[k] = v(['mat', 'life', 'gest'].includes(k) ? +(K[k] / yr).toFixed(3) : K[k], src + ' (config.js, sources there)');
+    return o;
+  };
+  if (typeof HKINDS !== 'undefined') for (const K of Object.values(HKINDS)) if (K && K.n) kinds[K.n] = kind(species[K.sp] || Animal, own(K));
+  if (typeof HOMININ !== 'undefined') kinds.Hominin = kind(Hominin, own(HOMININ));
+  return deep({ phys, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, species, kinds });
 })();
 const LV = (o) => o.v; // the value of a law entry
 const STEP_MIN = () => (24 * 60) / DAY; // minutes in one model step
