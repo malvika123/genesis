@@ -1,0 +1,6 @@
+Entry 292 prediction, written 18 Dec 2026 ~23:20 before any run. Entry 291: chosen grooming was rare (4,960 steps in 4 worlds, itch 0.94):
+the groomer gained only 0.005 loneliness eased a step against the groomed one's 0.01. Evidence on the groomer's gain is mixed, so it is
+tested at both ends: 291's GACT is the low end (0.005); GC10 = the high end (0.01, as much as the groomed). Same world as 291, seeds 1-4.
+Guesses:
+ - GC10: more grooming than GACT (4,960) - 65%; at least twice as much - 35%.
+ - GC10: mean itch lower than GACT's 0.94 - 50%.

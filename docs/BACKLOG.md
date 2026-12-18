@@ -564,3 +564,6 @@ The owner: "what they do, body and brain evolve like that, it happens itself". R
 
 ## Nursing was off in runner tests since entry 251 (found 18 Dec 2026)
 - Two settings in tools/experiment-core.js shared the key `nursingYears` (entry 251 added a second, default 0), so every test run through the runner since then set weaning age 0 and no pause after a birth. Fixed by renaming the second `cycleWaitYears`; a test now forbids shared keys and flags. Entries 251-288 compare arms fairly against each other, but their absolute survival was measured with no nursing. Re-baseline queued (entry 289). Write this into FINDINGS when 289 is in.
+
+## Friendships (from entry 291, 18 Dec 2026)
+- Grooming in real primates builds lasting bonds with chosen partners, who support each other and share; bonded baboon females raise more surviving infants (Silk et al. 2003, 2010). The model has only mating bonds. Build friendship bonds (grown by grooming and time together, fading apart) and let them matter (staying near, help), behind a switch, after the switch-over.

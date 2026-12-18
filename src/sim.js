@@ -3111,7 +3111,10 @@ function groomOn(a, t) {
   parasInit(t); // the one groomed may not have had its own turn yet (entry 277 fault: its load was undefined, so NaN spread)
   t.lice *= 1 - 0.08; t.tick *= 1 - 0.08; // picked off by another's two hands
   if (t.dirt > 0) t.dirt *= 1 - 0.05; // and dried dirt picked out of the hair
-  t.lo = Math.max(0, (t.lo || 0) - 0.01); a.lo = Math.max(0, (a.lo || 0) - 0.005);
+  // --groomer-comfort K (entry 292): how much the groomer's own loneliness eases a step (0.005 before; the groomed one 0.01). Evidence
+  // on what grooming gives the groomer is mixed (Barbary macaques: giving grooming lowers stress, Shutt et al. 2007; wild baboons: higher
+  // stress after grooming more; chimpanzees: oxytocin in both partners with bond partners, Crockford et al. 2013): tested at both ends.
+  t.lo = Math.max(0, (t.lo || 0) - 0.01); a.lo = Math.max(0, (a.lo || 0) - (SOC.groomerComfort > 0 ? SOC.groomerComfort : 0.005));
   a.grT = tick; t.grdT = tick;
   if (globalThis.__PA) globalThis.__PA.groom = (globalThis.__PA.groom || 0) + 1;
 }
