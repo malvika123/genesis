@@ -1594,7 +1594,7 @@ function sim() {
           log(a.name + ' kept a fire going for hours, feeding it again and again. Day ' + (((tick / DAY) | 0) + 1) + '.');
         }
       }
-    } else if (act === A_STRIKE && a.sp === 0 && a.hand >= 6 && !a.asleep) {
+    } else if (act === A_STRIKE && a.sp === 0 && (a.hand === 6 || a.hand === 7) && !a.asleep) {
       // --materials (entry 278): a soft handful is not a hammer: a blow with it rubs it on the body. Whatever soaks into it comes off: dirt
       // (--soiling) up to what it can hold; then it is spent and dropped. Nothing tells anyone to do this, or when.
       const m = MAT[a.hand], dirt0 = a.dirt || 0; // dirt before the rub (for the learning check)

@@ -77,7 +77,7 @@ function doingWord(a, k) {
               ? 'cracking a nut with a stone'
               : a.hand === 1 && stone[i]
                 ? 'knocking two stones together'
-                : a.hand >= 6
+                : a.hand === 6 || a.hand === 7
                   ? 'rubbing itself with ' + HAND[a.hand]
                   : 'banging ' + HAND[a.hand] + ' on the ground';
   }

@@ -11,6 +11,7 @@ const FORMS = [
   { sub: 'pyrite', form: 'cobble', kg: 0.5, len: 0.1, edge: 0 },
   { sub: 'leaf', form: 'handful', kg: 0.05, len: 0.2, edge: 0 },
   { sub: 'grass', form: 'handful', kg: 0.05, len: 0.3, edge: 0 },
+  { sub: 'stone', form: 'blunt flake', kg: 0.2, len: 0.1, edge: 0 },
 ];
 const toolSub = (a) => (FORMS[a.hand] ? LAWS.subst[FORMS[a.hand].sub] : null);
 // how sharp the edge in the hand is now (0-1): its form's edge, worn down by use against the substance's edge life
@@ -47,7 +48,7 @@ function toolUse(a, edgeUse) {
     return was + ' wore out';
   }
   if (F.edge && toolEdge(a) <= 0) {
-    a.hand = 1; a.edgeU = 0; // a dulled flake is just a small stone now
+    a.hand = 8; a.edgeU = 0; // a dulled flake is a small blunt stone: same weight, no edge (before: it became a full 0.5 kg cobble - an inconsistency, found 18 Dec)
     if (globalThis.__TL) globalThis.__TL.dulled = (globalThis.__TL.dulled || 0) + 1;
     return 'the sharp edge went dull';
   }

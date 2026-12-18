@@ -29,7 +29,7 @@ let stone, // loose stones on the ground, a few in each cell
   nut, // nuts under the trees: energy-rich, but locked in a hard shell
   pyrite, // shiny, brassy stones (fool's gold) found in rocky hills: struck with a stone, they throw hot sparks
   SEDGE; // land at the edge of fresh water or along a river, where sedges grow (realism audit, gap 6)
-const HAND = ['nothing', 'a stone', 'a stick', 'a sharp stone', 'a burning stick', 'a shiny yellow stone', 'a handful of leaves', 'a handful of grass'];
+const HAND = ['nothing', 'a stone', 'a stick', 'a sharp stone', 'a burning stick', 'a shiny yellow stone', 'a handful of leaves', 'a handful of grass', 'a blunt flake'];
 // --materials (entry 278, off): what a held thing is made of, by measured kinds of property rather than by name, so that what it can do
 // follows from what it is: weight (kg), hardness (0-1), length (0-1, a stick's reach = 1), sharpness (0-1) and how much liquid it soaks
 // up (mL). A handful of leaves or grass is soft and soaks up liquid (chimpanzees wipe dirt off with leaf napkins and sponge water with
@@ -44,6 +44,7 @@ const MAT = [
   { kg: 0.5, hard: 1, len: 0.1, sharp: 0, absorb: 0 },
   { kg: 0.05, hard: 0.05, len: 0.2, sharp: 0, absorb: 30 },
   { kg: 0.05, hard: 0.1, len: 0.3, sharp: 0, absorb: 20 },
+  { kg: 0.2, hard: 1, len: 0.1, sharp: 0, absorb: 0 }, // a flake worn blunt (--laws): still a small stone
 ];
 
 function initItems() {
@@ -265,6 +266,7 @@ function putDown(a) {
     a.hand = 0;
     return;
   }
+  if (a.hand === 8) { const i = idx(a.x, a.y); if (!water[i]) stone[i] = Math.min(6, stone[i] + 1); a.hand = 0; return; } // a blunt flake lies as a small stone (the ground keeps counts only)
   if (a.hand >= 6) { a.hand = 0; return; } // leaves and grass just fall and scatter
   const i = idx(a.x, a.y),
     L = a.hand === 1 ? stone : a.hand === 2 || a.hand === 4 ? stick : a.hand === 5 ? pyrite : flake;

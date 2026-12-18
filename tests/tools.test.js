@@ -1,7 +1,7 @@
 // Tools by property: the tool laws give the registered chances for the four tools in the world, and any new tool follows from
 // its properties alone; edges dull with use; every tool wears by its toughness.
 const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), vm = require('vm'), path = require('path');
-const ctx = { SOC: { digBare: 0.15 }, HAND: ['nothing', 'a stone', 'a stick', 'a sharp stone', 'a burning stick', 'a shiny yellow stone', 'a handful of leaves', 'a handful of grass'], clamp: (x, a, b) => Math.min(b, Math.max(a, x)), globalThis: {}, module: undefined };
+const ctx = { SOC: { digBare: 0.15 }, HAND: ['nothing', 'a stone', 'a stick', 'a sharp stone', 'a burning stick', 'a shiny yellow stone', 'a handful of leaves', 'a handful of grass', 'a blunt flake'], clamp: (x, a, b) => Math.min(b, Math.max(a, x)), globalThis: {}, module: undefined };
 vm.createContext(ctx);
 for (const f of ['laws', 'tools']) vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'src', f + '.js'), 'utf8').replace(/^const /gm, 'var '), ctx);
 const dig = (hand) => vm.runInContext(`toolDig({ hand: ${hand} })`, ctx);
@@ -16,10 +16,11 @@ test('a new tool needs only data: a bone digs by its own properties', () => {
   const p = vm.runInContext(`FORMS.push({ sub: 'wood', form: 'bone-like', kg: 0.3, len: 0.6, edge: 0 }); toolDig({ hand: FORMS.length - 1 })`, ctx);
   assert.ok(p > 0.15 && p < 0.55, 'between a bare hand and a stick: ' + p);
 });
-test('an edge dulls with use, and a dull flake becomes a plain stone', () => {
+test('an edge dulls with use, and a dull flake becomes a blunt flake of the same weight', () => {
   const r = vm.runInContext(`(() => { const a = { hand: 3, edgeU: 0, wearU: 0 }; const e0 = toolEdge(a); let n = 0; while (a.hand === 3 && n < 100) { toolUse(a, true); n++; } return [e0, a.hand, n]; })()`, ctx);
   assert.strictEqual(r[0], 1);
-  assert.strictEqual(r[1], 1, 'became a stone');
+  assert.strictEqual(r[1], 8, 'became a blunt flake');
+  assert.ok(!vm.runInContext('toolHammer({ hand: 8 })', ctx), 'too light to crack hard shells');
   assert.strictEqual(r[2], vm.runInContext('LAWS.subst.stone.edgeLife.v', ctx), 'after its edge life');
 });
 test('every tool wears by its toughness: leaves tear in a few uses, a stick lasts far longer', () => {
