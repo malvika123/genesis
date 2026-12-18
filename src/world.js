@@ -283,6 +283,7 @@ function buildWorld(cfg) {
   SOC.earsAll = !!cfg.earsAll;
   SOC.infantPull = +(cfg.infantPull ?? 0) || 0;
   SOC.urine = !!cfg.urine;
+  SOC.bandInfants = !!cfg.bandInfants; // --band-infants (entry 286)
   SOC.parasites = !!cfg.parasites;
   SOC.materials = !!cfg.materials;
   SOC.soiling = !!cfg.soiling;
@@ -576,7 +577,7 @@ function makeBand(ppl = ag.filter((a) => a.sp === 0)) {
       j < nE
         ? Math.round((45 + rnd() * 15) * yr)
         : j < nE + nC
-          ? Math.round((1 + rnd() * 10.5) * yr)
+          ? Math.round((SOC.bandInfants ? rnd() * 11.5 : 1 + rnd() * 10.5) * yr) // --band-infants (entry 286): children from newborn up, as a real band has (before: from about 1 year)
           : j < nE + nC + nT
             ? Math.round((12 + rnd() * 5) * yr)
             : Math.round((18 + rnd() * 22) * yr);

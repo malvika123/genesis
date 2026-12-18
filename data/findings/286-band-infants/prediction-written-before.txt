@@ -1,0 +1,9 @@
+Entry 286 prediction, written 18 Dec 2026 ~11:45 before any run. Entries 274 and 282: --infant-pull never acted, because the founding band
+had almost no unweaned infants (children 1-11.5 modern-forager years, scaled; a 200-day probe found none) and new infants come only after
+about 8 months of pregnancy. New switch --band-infants (off): children's ages from newborn up (0-11.5).
+Arms (seeds 1-4, 365 days; both with follow 3 so the band stays together): BI = follow 3 + band-infants; BII = BI + infant-pull 3.
+Compare F3 (273: 196 of 260 alive).
+Guesses:
+ - BII: young females spend time beside others' infants (counter above 0 in every world) - 85%.
+ - BI alive within +-15 of F3 (more infants, who die more easily) - 60%; more infant/juvenile deaths than F3 - 55%.
+ - BII alive within +-10 of BI - 70%.
