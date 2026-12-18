@@ -285,6 +285,7 @@ function buildWorld(cfg) {
   SOC.urine = !!cfg.urine;
   SOC.bandInfants = !!cfg.bandInfants; // --band-infants (entry 286)
   SOC.sweatFelt = !!cfg.sweatFelt; // --sweat-felt (entry 290)
+  SOC.groomAct = !!cfg.groomAct; // --groom-act (entry 291)
   SOC.parasites = !!cfg.parasites;
   SOC.materials = !!cfg.materials;
   SOC.soiling = !!cfg.soiling;

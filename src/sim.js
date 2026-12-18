@@ -1544,7 +1544,15 @@ function sim() {
         log(a.name + ' grabbed a burning stick out of a fire, and was burned.');
       }
     } else if (act === A_TAKE && a.sp === 0 && !a.asleep) {
-      if (pickUp(a)) {
+      // --groom-act (entry 291): with empty hands and nothing on the ground to pick up, reaching for the one beside it is grooming them
+      // (the one who itches most). Nothing rewards the groomer but company; the groomed one's itch eases. Learning check: is the one
+      // groomed itching badly (0.5+) or not, by month.
+      const groomT = SOC.groomAct && SOC.parasites && !a.hand && !groundTake(idx(a.x, a.y)) ? (() => { let t = null; const l = G[idx(a.x, a.y)]; if (l) for (const o of l) if (o !== a && o.sp === 0 && !o.dead && (!t || (o.itch || 0) > (t.itch || 0))) t = o; return t; })() : null;
+      if (groomT) {
+        if (globalThis.__PA) { const Q = globalThis.__PA, mo = Math.floor(((tick % TY) / TY) * 12), M = Q.byMonth || (Q.byMonth = {}), K = M[mo] || (M[mo] = { itchy: 0, notItchy: 0 }); if ((groomT.itch || 0) >= 0.5) K.itchy++; else K.notItchy++; }
+        groomOn(a, groomT);
+        if (!firsts.groom) { firsts.groom = 1; log(a.name + ' groomed another for the first time.'); }
+      } else if (pickUp(a)) {
         a.e -= 0.02; if (globalThis.__LED && a.sp === 0) { const O = a._ot || (a._ot = {}); O['take'] = (O['take'] || 0) + 0.02; } // diagnostics only (entry 244)
         did(a, 'take');
         if (!firsts.take) {
@@ -3098,6 +3106,15 @@ function bladder(a) {
 // ticks and have more red blood cells (Akinyi et al. 2013, Amboseli). Itch is felt as a mild discomfort. Grooming: an awake person staying
 // put beside another picks parasites off the one beside it with the heaviest load (two hands, which clean far better: Zamma 2011);
 // alone, it scratches and picks at itself, much less well. Being groomed eases loneliness for both (social comfort). Rates are assumptions.
+// one 15-minute step of a grooming another: two hands pick out lice, ticks and dried dirt; both feel less alone
+function groomOn(a, t) {
+  parasInit(t); // the one groomed may not have had its own turn yet (entry 277 fault: its load was undefined, so NaN spread)
+  t.lice *= 1 - 0.08; t.tick *= 1 - 0.08; // picked off by another's two hands
+  if (t.dirt > 0) t.dirt *= 1 - 0.05; // and dried dirt picked out of the hair
+  t.lo = Math.max(0, (t.lo || 0) - 0.01); a.lo = Math.max(0, (a.lo || 0) - 0.005);
+  a.grT = tick; t.grdT = tick;
+  if (globalThis.__PA) globalThis.__PA.groom = (globalThis.__PA.groom || 0) + 1;
+}
 function parasInit(o) {
   if (o.lice === undefined) { o.lice = 0.1 + 0.2 * rnd(); o.tick = 0; o.itch = 0; }
 }
@@ -3114,15 +3131,11 @@ function parasites(a) {
   a.e -= 1 * a.tick * d; // ticks feed on blood (about 1% of a day's energy at a heavy load: an assumption)
   if (a.act === A_STAY && !a.asleep) {
     let t = null;
-    if (l) for (const o of l) if (o !== a && o.sp === 0 && !o.dead && (!t || (o.itch || 0) > (t.itch || 0))) t = o;
-    if (t) {
-      parasInit(t); // the one groomed may not have had its own turn yet (entry 277 fault: its load was undefined, so NaN spread)
-      t.lice *= 1 - 0.08; t.tick *= 1 - 0.08; // picked off by another's two hands
-      if (t.dirt > 0) t.dirt *= 1 - 0.05; // and dried dirt picked out of the hair
-      t.lo = Math.max(0, (t.lo || 0) - 0.01); a.lo = Math.max(0, (a.lo || 0) - 0.005);
-      a.grT = tick; t.grdT = tick;
-      if (globalThis.__PA) globalThis.__PA.groom = (globalThis.__PA.groom || 0) + 1;
-    } else {
+    // --groom-act (entry 291): grooming is a deliberate act (reaching for someone: see A_TAKE), so merely staying beside someone does not
+    // groom them; staying alone or beside others, it only scratches itself
+    if (l && !SOC.groomAct) for (const o of l) if (o !== a && o.sp === 0 && !o.dead && (!t || (o.itch || 0) > (t.itch || 0))) t = o;
+    if (t) groomOn(a, t);
+    else {
       a.lice *= 1 - 0.02; a.tick *= 1 - 0.03; // scratching and picking at itself
       if (globalThis.__PA) globalThis.__PA.self = (globalThis.__PA.self || 0) + 1;
     }
