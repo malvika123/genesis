@@ -1,0 +1,9 @@
+Entry 291 prediction, written 18 Dec 2026 ~21:35 before any run. Owner: "then it's not grooming" - in --parasites, staying beside someone
+groomed them automatically. New switch --groom-act (off): grooming happens only when an empty-handed hominin reaches for the one beside it (the
+take act with nothing on the ground); staying put only scratches oneself. Both arms: RC + follow 3 + parasites, nursing fixed, seeds 1-4, 365 days.
+Arms: GAUTO (the old automatic grooming); GACT (grooming as an act).
+Guesses:
+ - GACT: grooming happens at all in every world - 80%; far less often than GAUTO (under a third) - 70%.
+ - GACT: mean itch higher than GAUTO - 75%.
+ - GACT: grooming of a badly itching neighbour (0.5+) rises as a share over the year (a learned habit) - 30%.
+ - Alive within +-15 between arms - 70%.

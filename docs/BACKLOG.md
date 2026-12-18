@@ -558,3 +558,9 @@ The owner: "what they do, body and brain evolve like that, it happens itself". R
 - Old age: interest in new objects gone by early adulthood (already: curiosity fades from 2 to 8 years); the oldest stay interested in others but keep fewer companions (Almeling et al. 2016, Barbary macaques). Not built.
 
 - Prey-map herd deaths (away from hominins) make no kill sound; only drawn herds do (entry 270: 15-31 kill sounds a world a year).
+
+## Founding band age structure (found 18 Dec 2026, entries 274 and 282)
+- The founding band has almost no unweaned infants: children's ages are spread evenly from about 1 to 10 years (modern-forager ages scaled), so few fall under weaning (0.4 of maturity, about 4 years); a 200-day probe of entry 282's world found none at all. With about 8 months of pregnancy, new infants appear only late in a one-year run. So --infant-pull had nothing to act on. Fix: build the founding band from a real age structure (wild chimpanzee community and forager demography: infants and toddlers a sizeable share), behind a switch; then retest --infant-pull.
+
+## Nursing was off in runner tests since entry 251 (found 18 Dec 2026)
+- Two settings in tools/experiment-core.js shared the key `nursingYears` (entry 251 added a second, default 0), so every test run through the runner since then set weaning age 0 and no pause after a birth. Fixed by renaming the second `cycleWaitYears`; a test now forbids shared keys and flags. Entries 251-288 compare arms fairly against each other, but their absolute survival was measured with no nursing. Re-baseline queued (entry 289). Write this into FINDINGS when 289 is in.

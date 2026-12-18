@@ -243,6 +243,8 @@ function meatAt(x, y, notSp = -1) {
 }
 // the ground at a cell, as the hands meet it
 const lying = (i) => stone[i] + stick[i] + flake[i] + pyrite[i];
+// is there anything on this square a hand could pick up (for --groom-act: an empty-handed reach with nothing to take is toward a body)
+const groundTake = (i) => pyrite[i] > 0 || stone[i] > 0 || stick[i] > 0 || flake[i] > 0 || (SOC.materials && ((tree && tree[i] > 0.2) || food[i] > 0.3));
 function pickUp(a) {
   const i = idx(a.x, a.y);
   if (a.hand) return 0;

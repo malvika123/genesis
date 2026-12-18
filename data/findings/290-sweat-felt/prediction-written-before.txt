@@ -1,0 +1,9 @@
+Entry 290 prediction, written 18 Dec 2026 ~18:40 before any run. Entry 276: of the awake at midday, 76% were in shade in month 1 but only
+44-54% in the hot dry months - the opposite of real primates. Cause found: felt heat rose only when the core passed 37 C or the surroundings
+35 C; a body sweating in 28 C air felt nothing. New switch --sweat-felt (off): warm discomfort also rises with skin wettedness
+(Gagge, Stolwijk & Hardy 1967). Both arms: RC + follow 3 + midday log, nursing fixed (entry 289), seeds 1-4, 365 days.
+Arms: F3M (log only); F3SF (+ sweat-felt).
+Guesses:
+ - F3SF: awake-in-shade share at midday in the hot months (7-12) higher than F3M's - 60%.
+ - F3SF: fewer thirst deaths than F3M (shade saves sweat) - 45%.
+ - F3SF alive within +-15 of F3M - 65%.

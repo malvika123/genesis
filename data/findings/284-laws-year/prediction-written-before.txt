@@ -1,0 +1,9 @@
+Entry 284 prediction, written 18 Dec 2026 ~00:40 before any run. The world architecture (world-architecture branch: laws registry, coat,
+tools by property, ground spills by viscosity, buoyancy, water and energy ledgers) over a full year, laws on against off, same worlds.
+Base: RC (WMEM + recall 2.5) + feces 36 + feces-net + soiling + materials + urine, seeds 1-4, 365 days, run from the architecture branch.
+Guesses:
+ - OFF matches the main-branch code exactly (checked separately over 2 days; a year run is the full check) - 90%.
+ - ON: no water or energy leaks (unrecorded = 0) in any world - 80%.
+ - ON: no broken numbers (NaN) - 90%.
+ - ON alive within +-20 of OFF (the laws reproduce the old tool chances; wear, spills and real washing are new) - 60%.
+ - ON: flakes go dull at least once a world - 50%.

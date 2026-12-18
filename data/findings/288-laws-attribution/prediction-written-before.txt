@@ -1,0 +1,11 @@
+Entry 288 prediction, written 18 Dec 2026 ~17:50 before any run. Entry 284 (laws on vs off, a year): 159 of 247 alive against 130 of 250;
+hunger 15 vs 35. Owner: "what if the new design is too good to be true?" Found already: a dull flake became a full 0.5 kg cobble, handing out
+hammerstones (nut-cracking energy 60k -> 170k); fixed (blunt flake). Now each area is switched on alone (--laws-mask) to attribute the rest.
+Same world as 284 (RC + feces + feces-net + soiling + materials + urine; architecture branch), seeds 1-4, 365 days.
+Arms: OFF; ALL (all areas, with the flake fix); BODY, FOOD, HYDRO, PLANTS, FIRE, TOOLS, COAT, SOUND (one area each).
+Every difference from OFF must end as either justified (more real, evidence says so) or a bug (fixed).
+Guesses:
+ - ALL alive closer to OFF than in 284 (gap under 29) after the flake fix - 70%.
+ - TOOLS still differs most from OFF among single areas (pyrite hammers, wear) - 40%.
+ - BODY has more thirst deaths than OFF (its losses are about 15% larger for children) - 60%.
+ - PLANTS, SOUND and HYDRO each within +-10 alive of OFF (same rates at reference) - 60%.
