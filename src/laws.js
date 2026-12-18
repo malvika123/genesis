@@ -106,6 +106,8 @@ const LAWS = (() => {
     sandShield: v(0.1, 'assumption: a dry sand surface cuts evaporation from water beneath by about 90% (water lies protected in sand: Tsavo Trust)', 0.03, 0.3),
     seepClayMmDay: v(4.5, 'assumption: seepage through a clay pan floor (1-10 mm a day)', 1, 10),
     seepSandMmDay: v(2, 'assumption: water drains along a sand bed (downstream) a day', 0.5, 5),
+    panCatch: v(10, 'squares of land whose run-off a pan collects (entry 240: an assumption; low spots gather the run-off around them)', 3, 30),
+    panMaxMm: v(1000, 'mm, the deepest pans (entry 240: up to about 1 m; seasonal pans and waterholes)', 300, 2000),
     sandCatch: v(15, 'assumption: a sand bed takes the run-off of about 15 times its own area (so about 20 mm of rain fills it)', 5, 40),
     holeCatch: v(15, 'assumption: a tree hole takes the rain running down about 15 times its opening (stemflow; about 10 mm fills it)', 5, 40),
     sandStoreMm: v(300, 'assumption: water a full sand bed holds (porosity about 0.3 over about 1 m)', 100, 600),

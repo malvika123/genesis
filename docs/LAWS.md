@@ -421,6 +421,8 @@ Constants of physics, the properties of substances and the rates of the processe
 | sandShield | 0.1 | 0.03 - 0.3 | assumption: a dry sand surface cuts evaporation from water beneath by about 90% (water lies protected in sand: Tsavo Trust) |
 | seepClayMmDay | 4.5 | 1 - 10 | assumption: seepage through a clay pan floor (1-10 mm a day) |
 | seepSandMmDay | 2 | 0.5 - 5 | assumption: water drains along a sand bed (downstream) a day |
+| panCatch | 10 | 3 - 30 | squares of land whose run-off a pan collects (entry 240: an assumption; low spots gather the run-off around them) |
+| panMaxMm | 1000 | 300 - 2000 | mm, the deepest pans (entry 240: up to about 1 m; seasonal pans and waterholes) |
 | sandCatch | 15 | 5 - 40 | assumption: a sand bed takes the run-off of about 15 times its own area (so about 20 mm of rain fills it) |
 | holeCatch | 15 | 5 - 40 | assumption: a tree hole takes the rain running down about 15 times its opening (stemflow; about 10 mm fills it) |
 | sandStoreMm | 300 | 100 - 600 | assumption: water a full sand bed holds (porosity about 0.3 over about 1 m) |

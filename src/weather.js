@@ -312,7 +312,7 @@ function updateWeather() {
           // --pans (entry 240): only low spots hold water; each takes the run-off of SOC.panCatch squares around it, and loses
           // SOC.panLossMm a day (open-water evaporation about 5.5 mm a day at a potential evaporation of 2000 mm a year, plus seepage:
           // an assumption) up to SOC.panMaxMm deep
-          PW[i] = PANS[i] ? clamp(PW[i] + Math.max(0, m - 1) * SOC.panCatch - (LW('hydro') ? (pet * LV(LAWS.rate.openWaterFactor) + LV(LAWS.rate.seepClayMmDay) / DAY) / SOC.soilCapMm : SOC.panLossMm / SOC.soilCapMm / DAY), 0, (SOC.panMaxMm * PANS[i]) / 255 / SOC.soilCapMm) : 0; // deepest pans up to SOC.panMaxMm, the shallowest a few mm
+          PW[i] = PANS[i] ? clamp(PW[i] + Math.max(0, m - 1) * (LW('hydro') ? LV(LAWS.rate.panCatch) : SOC.panCatch) - (LW('hydro') ? (pet * LV(LAWS.rate.openWaterFactor) + LV(LAWS.rate.seepClayMmDay) / DAY) / SOC.soilCapMm : SOC.panLossMm / SOC.soilCapMm / DAY), 0, ((LW('hydro') ? LV(LAWS.rate.panMaxMm) : SOC.panMaxMm) * PANS[i]) / 255 / SOC.soilCapMm) : 0; // deepest pans up to SOC.panMaxMm, the shallowest a few mm
         } else PW[i] = Math.max(0, PW[i] + Math.max(0, m - 1) - 0.006 - 0.008 * warm);
         PUD[i] = PW[i] > 0.1 ? 1 : 0;
       }
