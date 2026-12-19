@@ -223,15 +223,19 @@ function updateWeather() {
   // follows the rain: cloud-to-ground strikes spread over the year in proportion to the rain falling, SOC.cgDensity strikes a km2 a year
   // (2: an assumption; satellite counts give about 10-30 flashes a km2 a year over much of East Africa, over 150 at the rift lakes, with
   // about a quarter reaching the ground; NASA LIS; Albrecht et al. 2016). Sound only: these strikes do not hurt or start fires (not yet tested).
-  if (SOC.ears && SOC.valley && VRAIN > 0 && typeof STRIKESND !== 'undefined' && !(typeof SPINUP !== 'undefined' && SPINUP)) {
+  // --laws fire (entry 298): lightning is part of the weather, heard or not: before people, lightning lit the savanna's fires (natural fire
+  // regime), mostly where the first storms meet dry grass. So with the fire laws on, strikes happen in the valley (also during the settling
+  // year: the landscape's past fires), hit the ground (harm and fire by the strike rules) and are heard only with --ears.
+  const lwF = LW('fire'), spinning = typeof SPINUP !== 'undefined' && SPINUP;
+  if ((SOC.ears || lwF) && SOC.valley && VRAIN > 0 && typeof STRIKESND !== 'undefined' && (!spinning || lwF)) {
     const rec = VALLEY_FORCE[SOC.valleySeed % VALLEY_FORCE.length];
     if (!VLT || VLT.rec !== rec) { let m = 0; for (const v of rec.rain) m += v; VLT = { rec, m: m / rec.rain.length }; }
     let lam = (SOC.cgDensity * W * H * 0.0625 * VRAIN) / (VLT.m * SOC.valleyRainScale * vfRainK(rec) * TY);
     for (; lam > 0; lam -= 1)
       if (lam >= 1 || rnd() < lam) {
         const sx = (rnd() * W) | 0, sy = (rnd() * H) | 0;
-        STRIKESND.push({ x: sx, y: sy, a: null, L: LW('sound') ? LV(LAWS.rate.thunderDb1m) : 160, f: 100, k: 'thunder' });
-        if (SOC.lightningReal) STRIKES.push({ x: sx, y: sy, t: tick, real: true }); // --lightning-real (entry 272): it also hits the ground
+        if (SOC.ears && !spinning) STRIKESND.push({ x: sx, y: sy, a: null, L: LW('sound') ? LV(LAWS.rate.thunderDb1m) : 160, f: 100, k: 'thunder' });
+        if (SOC.lightningReal || lwF) STRIKES.push({ x: sx, y: sy, t: tick, real: true }); // --lightning-real (entry 272) or the fire laws: it hits the ground
         if (globalThis.__SS) globalThis.__SS.lightning = (globalThis.__SS.lightning || 0) + 1;
       }
   }

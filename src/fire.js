@@ -102,7 +102,7 @@ function updateFire() {
     // assumption; no per-strike figure for African savanna found; lightning lights about a third of southern African wildfires, people
     // the rest today, and lightning fires come when the lightning peak meets dry fuel: Nature Geoscience 2023)
     const d = dryness(i),
-      p = (b.real ? SOC.lightIgn : 0.6) * d * (RAIN[i] > 0.008 ? 0.3 : 1);
+      p = (b.real ? (LW('fire') ? LV(LAWS.rate.lightIgnition) : SOC.lightIgn) : 0.6) * d * (RAIN[i] > 0.008 ? 0.3 : 1);
     if (rnd() < p) {
       if (d > 0.4) ignite(i, 0.15);
       else SMOL[i] = DAY;
