@@ -312,6 +312,12 @@ function buildWorld(cfg) {
   SOC.bandInfants = !!cfg.bandInfants; // --band-infants (entry 286)
   SOC.sweatFelt = !!cfg.sweatFelt; // --sweat-felt (entry 290)
   SOC.groomAct = !!cfg.groomAct; // --groom-act (entry 291)
+  SOC.malaria = !!cfg.malaria; // --malaria (entry 303, illness.js)
+  SOC.helminths = !!cfg.helminths; // --helminths (entry 303)
+  SOC.snakes = !!cfg.snakes; // --snakes (entry 303)
+  SOC.carcassDisease = !!cfg.carcassDisease; // --carcass-disease (entry 303)
+  SOC.diseaseSeason = !!cfg.diseaseSeason; // --disease-season (entry 303)
+  SOC.fallsReal = !!cfg.fallsReal; // --falls-real (entry 303)
   SOC.parasites = !!cfg.parasites;
   SOC.materials = !!cfg.materials;
   SOC.laws = !!cfg.laws;

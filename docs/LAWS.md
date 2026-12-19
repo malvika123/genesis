@@ -574,3 +574,25 @@ Constants of physics, the properties of substances and the rates of the processe
 | thunderDayKm | 16 | 10 - 20 | km, thunder heard by day before the acoustic shadow (NOAA: usually about 16 km) |
 | thunderNightKm | 25 | 20 - 30 | km on a still night (rarely beyond 20-25 km: Met Office) |
 | milkWater | 0.87 | 0.85 - 0.9 | share of water in primate milk (great ape milk about 87-89% water: Milligan 2008; human 87%) |
+
+## Illnesses (entry 303; each behind its own switch)
+
+| Number | Value | Range | Source |
+|---|---|---|---|
+| malariaDaily | 0.03 | 0.01 - 0.08 | assumption: daily chance of a new bout at the warmth optimum, wet ground, no immunity; gives about 30-50% of the young infected at a time with 30-day bouts (wild chimpanzees 30-50% infected: faecal surveys, PMC9515101) |
+| malariaDays | 30 | 10 - 90 | assumption: a bout lasts about a month (chronic, low-grade in apes) |
+| malariaOptT | 24.5 | 23 - 26 | C: infection probability in wild chimpanzees peaks near 24.5 C (Nature Comms Biol 2022, s42003-022-03962-0) |
+| malariaWidthT | 5 | 3 - 8 | assumption: C either side of the optimum where transmission falls to about a third |
+| malariaImmuneBouts | 3 | 1 - 6 | assumption: after a few bouts adults are largely protected (Taï: detection falls with age, adults immune) |
+| malariaCost | 0.08 | 0.02 - 0.2 | assumption: a fever adds about 8% to the day's energy use (human fever: about 10-13% a degree C; ape malaria is mild) |
+| wormHalfDays | 180 | 60 - 400 | assumption: half the worm load is lost in about 6 months without new infection (nodular worms live months to years) |
+| wormUptakePerHour | 0.004 | 0.001 - 0.02 | assumption: load picked up an hour of eating where dung lies, in wet weather |
+| wormCost | 0.05 | 0.01 - 0.15 | assumption: a full worm load costs about 5% of the day's energy (hosts reallocate energy to fight helminths: baboons, PMC7540947) |
+| biteRatePerYear | 0.0044 | 0.002 - 0.02 | snakebites a person a year on the ground: Samburu nomads, Kenya, 2.2% bitten in 5 years (research.rug.nl, snakebite prevalence) |
+| biteDeath | 0.1 | 0.05 - 0.25 | assumption: share of untreated bites that kill (Samburu with some treatment: about 6% of bites; untreated puff adder and cobra bites more) |
+| carcassShare | 0.05 | 0.01 - 0.2 | assumption: share of plant-eaters dying of something other than hunters whose carcass carries a deadly germ (anthrax kills grazers in savannas, mostly late in the dry season; no share found) |
+| carcassCatch | 0.3 | 0.1 - 0.8 | assumption: chance that eating from such a carcass makes one ill |
+| carcassDays | 4 | 2 - 7 | assumption: days from the meal to the crisis |
+| carcassDeath | 0.4 | 0.2 - 0.7 | assumption: share of the ill who die (untreated gut anthrax in people is often fatal; uncertain) |
+| outbreakWetFactor | 2 | 1 - 4 | assumption: outbreaks start this many times more often in the rains than in the dry months, the same number a year (illness and some gut parasites rise in wet seasons in chimpanzees; not all studies agree: PMC6053983) |
+| fallPerNight | 0.0003 | 0.0001 - 0.002 | assumption: chance a night of a fall from the sleeping tree: about one in 9 years (Taï: 12 falls observed in 17 years in one community, an undercount; Kibale: 10% of found corpses died of falls: PMC10550937) |

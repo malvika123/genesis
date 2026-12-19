@@ -150,6 +150,7 @@ function leaveBody(a, cause) {
     owner: a.killer && a.killer.sp === 2 ? a.killer : null, // the hunter that made the kill (A35)
     t: tick,
     cause,
+    germ: typeof carcassGerm === 'function' ? carcassGerm(cause, a.sp) : false, // entry 303: --carcass-disease
     size: sz,
     w: !!water[idx(a.x, a.y)],
     // meat on it: what a hunter already ate is gone; bodies in the water are out of reach

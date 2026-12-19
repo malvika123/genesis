@@ -176,7 +176,27 @@ const LAWS = (() => {
   };
   if (typeof HKINDS !== 'undefined') for (const K of Object.values(HKINDS)) if (K && K.n) kinds[K.n] = kind(species[K.sp] || Animal, own(K));
   if (typeof HOMININ !== 'undefined') kinds.Hominin = kind(Hominin, own(HOMININ));
-  return deep({ phys, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, species, kinds });
+  // Illnesses of the time (entry 303, illness.js), each behind its own switch
+  const illness = {
+    malariaDaily: v(0.03, 'assumption: daily chance of a new bout at the warmth optimum, wet ground, no immunity; gives about 30-50% of the young infected at a time with 30-day bouts (wild chimpanzees 30-50% infected: faecal surveys, PMC9515101)', 0.01, 0.08),
+    malariaDays: v(30, 'assumption: a bout lasts about a month (chronic, low-grade in apes)', 10, 90),
+    malariaOptT: v(24.5, 'C: infection probability in wild chimpanzees peaks near 24.5 C (Nature Comms Biol 2022, s42003-022-03962-0)', 23, 26),
+    malariaWidthT: v(5, 'assumption: C either side of the optimum where transmission falls to about a third', 3, 8),
+    malariaImmuneBouts: v(3, 'assumption: after a few bouts adults are largely protected (Taï: detection falls with age, adults immune)', 1, 6),
+    malariaCost: v(0.08, 'assumption: a fever adds about 8% to the day\'s energy use (human fever: about 10-13% a degree C; ape malaria is mild)', 0.02, 0.2),
+    wormHalfDays: v(180, 'assumption: half the worm load is lost in about 6 months without new infection (nodular worms live months to years)', 60, 400),
+    wormUptakePerHour: v(0.004, 'assumption: load picked up an hour of eating where dung lies, in wet weather', 0.001, 0.02),
+    wormCost: v(0.05, 'assumption: a full worm load costs about 5% of the day\'s energy (hosts reallocate energy to fight helminths: baboons, PMC7540947)', 0.01, 0.15),
+    biteRatePerYear: v(0.0044, 'snakebites a person a year on the ground: Samburu nomads, Kenya, 2.2% bitten in 5 years (research.rug.nl, snakebite prevalence)', 0.002, 0.02),
+    biteDeath: v(0.1, 'assumption: share of untreated bites that kill (Samburu with some treatment: about 6% of bites; untreated puff adder and cobra bites more)', 0.05, 0.25),
+    carcassShare: v(0.05, 'assumption: share of plant-eaters dying of something other than hunters whose carcass carries a deadly germ (anthrax kills grazers in savannas, mostly late in the dry season; no share found)', 0.01, 0.2),
+    carcassCatch: v(0.3, 'assumption: chance that eating from such a carcass makes one ill', 0.1, 0.8),
+    carcassDays: v(4, 'assumption: days from the meal to the crisis', 2, 7),
+    carcassDeath: v(0.4, 'assumption: share of the ill who die (untreated gut anthrax in people is often fatal; uncertain)', 0.2, 0.7),
+    outbreakWetFactor: v(2, 'assumption: outbreaks start this many times more often in the rains than in the dry months, the same number a year (illness and some gut parasites rise in wet seasons in chimpanzees; not all studies agree: PMC6053983)', 1, 4),
+    fallPerNight: v(0.0003, 'assumption: chance a night of a fall from the sleeping tree: about one in 9 years (Taï: 12 falls observed in 17 years in one community, an undercount; Kibale: 10% of found corpses died of falls: PMC10550937)', 0.0001, 0.002),
+  };
+  return deep({ phys, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, species, kinds, illness });
 })();
 const LV = (o) => o.v; // the value of a law entry
 // which areas run under the laws (--laws, and --laws-mask to switch areas one at a time for attribution tests): body 1, food 2,

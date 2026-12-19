@@ -464,7 +464,15 @@ function disease() {
     const sick = H.filter((a) => a.sick > 0);
     if (!sick.length) {
       OUTBREAK = 0;
-      if (tick % DAY === 0 && rnd() < (SOC.diseaseRate * DAY) / TY) {
+      // --disease-season (entry 303): more outbreaks start in the rains, the same number a year (the wet factor over the year's mean)
+      let sf = 1;
+      if (SOC.diseaseSeason && SOC.valley && typeof VALLEY_FORCE !== 'undefined') {
+        const rec = VALLEY_FORCE[SOC.valleySeed % VALLEY_FORCE.length];
+        let wetN = 0; for (const v of rec.rain) if (v > 0) wetN++;
+        const wet = rec.rain[vfIdx(rec.rain.length)] > 0, K = LV(LAWS.illness.outbreakWetFactor), share = wetN / rec.rain.length;
+        sf = (wet ? K : 1) / (share * K + (1 - share));
+      }
+      if (tick % DAY === 0 && rnd() < (SOC.diseaseRate * DAY * sf) / TY) {
         OUTBREAK = ++OUTBREAKS;
         const p = H[(rnd() * H.length) | 0];
         p.sick = DIS.days * DAY;

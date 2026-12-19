@@ -23,6 +23,7 @@ return {
   talk: () => ({ received, absorb, SND, ambient, WSTAT, acoustics, hearWord, heardAs, spell, wordOf, choicesFor, SNDSTAT, BASE, GENSTAT, meaning, SAYN, HEARD, CALLS }),
   fire: () => ({ FIRE, SMOL, BURNT, COOK, fireStats, BURNING, dryness, fuelOf, ignite, pyrite }),
   alt: () => alt,
+  illness: () => ILL,
   startLog: () => { HUNTLOG = []; }, huntLog: () => HUNTLOG,
   prey: () => ({ PREY, PCAP, PARK, PREYSTAT, preyTotal: () => preyTotal() }),
   social: () => ({ ouch, watchOthers, imitate, imitateVoice }),

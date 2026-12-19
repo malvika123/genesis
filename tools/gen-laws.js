@@ -19,5 +19,9 @@ for (const [s, P] of Object.entries(LAWS.subst)) {
 }
 md += '\n## Process rates\n\n| Rate | Value | Range | Source |\n|---|---|---|---|\n';
 for (const [k, e] of Object.entries(LAWS.rate)) md += row(k, e) + '\n';
+if (LAWS.illness) {
+  md += '\n## Illnesses (entry 303; each behind its own switch)\n\n| Number | Value | Range | Source |\n|---|---|---|---|\n';
+  for (const [k, e] of Object.entries(LAWS.illness)) md += row(k, e) + '\n';
+}
 fs.writeFileSync(path.join(__dirname, '..', 'docs', 'LAWS.md'), md);
 console.log('docs/LAWS.md written');
