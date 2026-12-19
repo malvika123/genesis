@@ -41,7 +41,33 @@ function reset(cfg = {}) {
     return;
   }
   buildWorld(cfg);
-  if (spin > 0) envSpinup(spin); // entry 235: the landscape's past before the band arrives
+  if (spin > 0) {
+    // entry 297: a settled world seen before (same seed, settling days and settings) is restored from the host's cache, not re-run
+    const C = typeof globalThis !== 'undefined' && globalThis.__SPINCACHE && typeof __snapAll === 'function' ? globalThis.__SPINCACHE : null,
+      key = C ? C.key(seed, spin, cfg) : null,
+      got = C ? C.get(key) : null;
+    if (got) __restoreAll(got);
+    else {
+      const pre = C ? __snapAll() : null;
+      envSpinup(spin); // entry 235: the landscape's past before the band arrives
+      if (C) { // keep only what the settling year changed: settings and everything fixed when the world was built stay untouched on restore
+        const post = __snapAll(), diff = { __skipped: post.__skipped };
+        for (const k in post) if (k !== '__skipped' && !snapEq(pre[k], post[k])) diff[k] = post[k];
+        C.set(key, diff);
+      }
+    }
+  }
+}
+// deep equality for snapshot values (numbers, typed arrays, arrays, plain objects, Maps and Sets)
+function snapEq(x, y) {
+  if (x === y) return true;
+  if (typeof x !== typeof y || x === null || y === null || typeof x !== 'object') return Number.isNaN(x) && Number.isNaN(y);
+  if (ArrayBuffer.isView(x)) { if (!ArrayBuffer.isView(y) || x.length !== y.length) return false; for (let i = 0; i < x.length; i++) if (x[i] !== y[i] && !(x[i] !== x[i] && y[i] !== y[i])) return false; return true; }
+  if (x instanceof Map || x instanceof Set) return JSON.stringify([...x]) === JSON.stringify([...y]);
+  const kx = Object.keys(x), ky = Object.keys(y);
+  if (kx.length !== ky.length) return false;
+  for (const k of kx) if (!snapEq(x[k], y[k])) return false;
+  return true;
 }
 function buildWorld(cfg) {
   SEED2 = (SEED ^ 0x9e3779b9) | 0; // the separate stream for later traits (state.js)

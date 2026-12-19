@@ -73,13 +73,16 @@ function updateForest() {
   const n = W * H;
   if (SOC.youngLeaves || SOC.termites) updateDiet();
   // slow change: every few steps, each forest moves toward what the climate and the soil allow
-  if (tick % 8 === 0)
+  if (tick % 8 === 0) {
+    const lwP = LW('plants'), wyF = SOC.weatherYear ? 288 / TY : 1, // the same for every square: once (speed, entry 297)
+      upT = lwP ? plantStep(LV(LAWS.rate.treeRiseDays), 8) : 0.003 * wyF, downT = lwP ? plantStep(LV(LAWS.rate.treeFallDays), 8) : 0.006 * wyF;
     for (let i = 0; i < n; i++) {
       if (!tcap[i]) continue;
       const target = tcap[i] * clamp(0.3 + MOIST[i] * 2.2, 0, 1);
-      tree[i] += (target - tree[i]) * (LW('plants') ? plantStep(target > tree[i] ? LV(LAWS.rate.treeRiseDays) : LV(LAWS.rate.treeFallDays), 8) : (target > tree[i] ? 0.003 : 0.006) * (SOC.weatherYear ? 288 / TY : 1)); // --laws (entry 289): the plant growth law (plants.js) // --weather-year (entry 229): these rates were set for a 288-step year; in a 35,040-step year the same numbers made forest regrow in a month and thin in a fortnight
+      tree[i] += (target - tree[i]) * (target > tree[i] ? upT : downT); // --laws (entry 289): the plant growth law (plants.js) // --weather-year (entry 229): these rates were set for a 288-step year; in a 35,040-step year the same numbers made forest regrow in a month and thin in a fortnight
       if (tree[i] < 0.02) tree[i] = 0;
     }
+  }
   // fruit ripens on trees in the warm, growing part of the year, and slowly rots away.
   // The fruit calendar (entry 89; --fruit-follows-warmth: the old rule): in savanna woodland, fruit is most plentiful when the rains
   // stop and scarcest late in the rains (Issa: Piel et al. 2017). Ripening follows the dryness of each month of a real station's year
@@ -149,11 +152,15 @@ function initDiet() {
   }
 }
 function updateDiet() {
-  const n = W * H;
+  const n = W * H,
+    // the same for every square this step: worked out once (speed, entry 297; the numbers are exactly as before)
+    doYL = !!(YL && SOC.youngLeaves), lw = LW('plants'), cal = SOC.leafCal,
+    upK = lw ? plantStep(LV(LAWS.rate.leafRiseDays)) : SOC.clkLeaf ? 1 / (30 * DAY) : SOC.ylRate,
+    downK = lw ? plantStep(LV(LAWS.rate.leafFallDays)) : SOC.clkLeaf ? 1 / (15 * DAY) : 0.05;
   for (let i = 0; i < n; i++) {
-    if (YL && SOC.youngLeaves && tree[i] > 0.05) {
-      const target = tree[i] * (0.15 + 0.85 * (SOC.leafCal ? Math.max(clamp(MOIST[i], 0, 1), LEAFCUE) : clamp(MOIST[i], 0, 1)));
-      YL[i] += (target - YL[i]) * (LW('plants') ? plantStep(target > YL[i] ? LV(LAWS.rate.leafRiseDays) : LV(LAWS.rate.leafFallDays)) : SOC.clkLeaf ? (target > YL[i] ? 1 / (30 * DAY) : 1 / (15 * DAY)) : target > YL[i] ? SOC.ylRate : 0.05); // --env-clock (entry 233): young leaves follow the rains over weeks (30 days to regrow, 15 to drop: my assumption, no figure found)
+    if (doYL && tree[i] > 0.05) {
+      const target = tree[i] * (0.15 + 0.85 * (cal ? Math.max(clamp(MOIST[i], 0, 1), LEAFCUE) : clamp(MOIST[i], 0, 1)));
+      YL[i] += (target - YL[i]) * (target > YL[i] ? upK : downK); // --env-clock (entry 233): young leaves follow the rains over weeks (30 days to regrow, 15 to drop: my assumption, no figure found)
     }
     if (TERM && SOC.termites && TERMCAP[i] > 0 && TERM[i] < TERMCAP[i]) TERM[i] = Math.min(TERMCAP[i], TERM[i] + SOC.termRate * TERMCAP[i]);
   }

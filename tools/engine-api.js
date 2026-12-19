@@ -45,8 +45,39 @@ return {
     swap('const latOfRow = (y) => 80 * (1 - (2 * (y + 0.5)) / H);', 'const latOfRow = (y) => ' + (-v.lat * 90) + ';');
     return src;
   }
+  // The settled world's snapshot (entry 297): every top-level variable of the engine, collected from the source itself, so nothing that
+  // the settling year changes can be missed; the creatures (ag) and anything holding them are left out (the settling year never touches
+  // them). With a cache from the host (globalThis.__SPINCACHE), a world whose seed, settling days and settings were seen before restores
+  // its settled state instead of re-running the year. Results must be byte-identical (tests/spincache.test.js).
+  function topLets(src) {
+    const names = [], L = src.split('\n');
+    const code = (l) => { const i = l.indexOf('//'); return (i >= 0 ? l.slice(0, i) : l).replace(/\s+$/, ''); };
+    for (let k = 0; k < L.length; k++) {
+      if (!/^let\s/.test(L[k])) continue;
+      let stmt = code(L[k]).slice(4);
+      while (/,$/.test(stmt) && k + 1 < L.length) { k++; stmt += ' ' + code(L[k]).trim(); }
+      let depth = 0, cur = '';
+      const parts = [];
+      for (const ch of stmt) {
+        if ('([{'.includes(ch)) depth++;
+        else if (')]}'.includes(ch)) depth--;
+        if (ch === ',' && depth === 0) { parts.push(cur); cur = ''; } else cur += ch;
+      }
+      parts.push(cur);
+      for (const p of parts) { const m = p.trim().match(/^([A-Za-z_$][\w$]*)/); if (m) names.push(m[1]); }
+    }
+    return [...new Set(names)];
+  }
+  const SNAP_SKIP = new Set(['ag', 'G', 'events', 'LOGWHO', 'sel', 'HUNTLOG']);
+  function snapCode(src) {
+    const names = topLets(src).filter((n) => !SNAP_SKIP.has(n));
+    const take = names.map((n) => `try { s[${JSON.stringify(n)}] = structuredClone(${n}); } catch (e) { s.__skipped.push(${JSON.stringify(n)}); }`).join('\n');
+    const put = names.map((n) => `if (${JSON.stringify(n)} in s) ${n} = s[${JSON.stringify(n)}];`).join('\n');
+    return `\nfunction __snapAll() { const s = { __skipped: [] };\n${take}\nreturn s; }\nfunction __restoreAll(s) {\n${put}\n}\n`;
+  }
   function build(src, opts = {}) {
     if (opts.valley) src = valleySource(src, opts.valley);
+    src += snapCode(src);
     // opts.yearDays: how many days a year lasts (BACKLOG B6; default 3 = 288 steps; 365 = the real year). Ageing, nursing, pregnancy, the seasons and the cycle all run on this year
     if (opts.yearDays) src = src.replace('TY = 288,', 'TY = ' + Math.round(96 * opts.yearDays) + ',');
     // opts.gam: the learning's discount per step (default 0.97: a reward is credited to choices about 30 steps back); a test lever, entry 180

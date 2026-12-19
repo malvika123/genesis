@@ -246,6 +246,7 @@ function updateWeather() {
             Math.sin((6.283 * 3 * x) / W + tick / 70 + y * 0.4) *
             Math.sin((6.283 * 2 * x) / W - tick / 110);
   }
+  const lwH = LW('hydro'); // the water law's switch, the same for every square: once a step (speed, entry 297)
   for (let i = 0; i < n; i++) {
     const y = (i / W) | 0,
       night = NIGHT[i % W],
@@ -302,8 +303,8 @@ function updateWeather() {
     if (!water[i]) {
       // rain soaks in; water also slowly drains away deeper into the ground
       // --weather-year (entry 229): the old loss (0.0006 plus the evaporation above, set for a 288-step year) took about 21 times the soil's whole store a year at 35,040 steps, so rain could never build up. Now a bucket in real units: potential evaporation SOC.petMm a year (central Afar about 2000 mm, Copernicus 2024) taken from the store in proportion to how full it is, less under trees (0.4, as before); the store is SOC.soilCapMm mm; drainage only above 0.8 full, 20% of the excess a day (an assumption).
-      const pet = LW('hydro') ? petStep(i) : 0; // --laws (entry 288): the weather's evaporation, the same for every store (hydro.js)
-      const loss = LW('hydro') && SOC.valley && SOC.weatherYear ? (pet / SOC.soilCapMm) * MOIST[i] * (1 - 0.4 * (tree ? tree[i] : 0)) + (0.2 / DAY) * Math.max(0, MOIST[i] - 0.8) : SOC.valley && SOC.weatherYear ? (SOC.petMm / (SOC.soilCapMm * TY)) * MOIST[i] * (1 - 0.4 * (tree ? tree[i] : 0)) + (0.2 / DAY) * Math.max(0, MOIST[i] - 0.8) : 0.0006;
+      const pet = lwH ? petStep(i) : 0; // --laws (entry 288): the weather's evaporation, the same for every store (hydro.js)
+      const loss = lwH && SOC.valley && SOC.weatherYear ? (pet / SOC.soilCapMm) * MOIST[i] * (1 - 0.4 * (tree ? tree[i] : 0)) + (0.2 / DAY) * Math.max(0, MOIST[i] - 0.8) : SOC.valley && SOC.weatherYear ? (SOC.petMm / (SOC.soilCapMm * TY)) * MOIST[i] * (1 - 0.4 * (tree ? tree[i] : 0)) + (0.2 / DAY) * Math.max(0, MOIST[i] - 0.8) : 0.0006;
       const m = MOIST[i] + r * 1.2 - loss;
       MOIST[i] = clamp(m, 0, 1);
       // rain that the soaked ground can't take pools into a puddle, which seeps away and evaporates
@@ -312,7 +313,7 @@ function updateWeather() {
           // --pans (entry 240): only low spots hold water; each takes the run-off of SOC.panCatch squares around it, and loses
           // SOC.panLossMm a day (open-water evaporation about 5.5 mm a day at a potential evaporation of 2000 mm a year, plus seepage:
           // an assumption) up to SOC.panMaxMm deep
-          PW[i] = PANS[i] ? clamp(PW[i] + Math.max(0, m - 1) * (LW('hydro') ? LV(LAWS.rate.panCatch) : SOC.panCatch) - (LW('hydro') ? (pet * LV(LAWS.rate.openWaterFactor) + LV(LAWS.rate.seepClayMmDay) / DAY) / SOC.soilCapMm : SOC.panLossMm / SOC.soilCapMm / DAY), 0, ((LW('hydro') ? LV(LAWS.rate.panMaxMm) : SOC.panMaxMm) * PANS[i]) / 255 / SOC.soilCapMm) : 0; // deepest pans up to SOC.panMaxMm, the shallowest a few mm
+          PW[i] = PANS[i] ? clamp(PW[i] + Math.max(0, m - 1) * (lwH ? LV(LAWS.rate.panCatch) : SOC.panCatch) - (lwH ? (pet * LV(LAWS.rate.openWaterFactor) + LV(LAWS.rate.seepClayMmDay) / DAY) / SOC.soilCapMm : SOC.panLossMm / SOC.soilCapMm / DAY), 0, ((lwH ? LV(LAWS.rate.panMaxMm) : SOC.panMaxMm) * PANS[i]) / 255 / SOC.soilCapMm) : 0; // deepest pans up to SOC.panMaxMm, the shallowest a few mm
         } else PW[i] = Math.max(0, PW[i] + Math.max(0, m - 1) - 0.006 - 0.008 * warm);
         PUD[i] = PW[i] > 0.1 ? 1 : 0;
       }
@@ -322,9 +323,9 @@ function updateWeather() {
       // --sand-streams (entry 276): a seasonal sandy stream bed fills from the rain its catchment sheds (about 20 mm of rain fills it, an
       // assumption) and its sand holds the water, emptying over SOC.sandDays days (seasonal rivers flow a few weeks a year but water seeps
       // through the sand well into the dry season: Sheldrick Trust, Tiva River; Tsavo Trust; no measured duration found)
-      if (SAND !== null && SAND[i]) SUB[i] = clamp(SUB[i] + (r * 1.2 * SOC.soilCapMm) * (LW('hydro') ? LV(LAWS.rate.sandCatch) / LV(LAWS.rate.sandStoreMm) : 1 / 20) - (LW('hydro') ? (pet * LV(LAWS.rate.sandShield) + LV(LAWS.rate.seepSandMmDay) / DAY) / LV(LAWS.rate.sandStoreMm) : 1 / (SOC.sandDays * DAY)), 0, 1);
+      if (SAND !== null && SAND[i]) SUB[i] = clamp(SUB[i] + (r * 1.2 * SOC.soilCapMm) * (lwH ? LV(LAWS.rate.sandCatch) / LV(LAWS.rate.sandStoreMm) : 1 / 20) - (lwH ? (pet * LV(LAWS.rate.sandShield) + LV(LAWS.rate.seepSandMmDay) / DAY) / LV(LAWS.rate.sandStoreMm) : 1 / (SOC.sandDays * DAY)), 0, 1);
       if (SEEP !== null && SEEP[i] > 0) SEEP[i]--;
-      if (TH !== null && tree && tree[i] > 0.3) TH[i] = clamp(TH[i] + (r * 1.2 * SOC.soilCapMm) * (LW('hydro') ? LV(LAWS.rate.holeCatch) / LV(LAWS.rate.holeDepthMm) : 1 / 10) - (LW('hydro') ? (pet * LV(LAWS.rate.holeShade)) / LV(LAWS.rate.holeDepthMm) : 1 / (SOC.treeHoles * DAY)), 0, 1); // about 10 mm of rain fills a hole (an assumption)
+      if (TH !== null && tree && tree[i] > 0.3) TH[i] = clamp(TH[i] + (r * 1.2 * SOC.soilCapMm) * (lwH ? LV(LAWS.rate.holeCatch) / LV(LAWS.rate.holeDepthMm) : 1 / 10) - (lwH ? (pet * LV(LAWS.rate.holeShade)) / LV(LAWS.rate.holeDepthMm) : 1 / (SOC.treeHoles * DAY)), 0, 1); // about 10 mm of rain fills a hole (an assumption)
     }
   }
   STRIKES = STRIKES.filter((b) => tick - b.t < 6);
