@@ -327,6 +327,25 @@ function sim() {
     }
     // feelings fade: grief over days, anger within hours
     a.grief *= 0.998;
+    // --kin-distress (entry 307): great apes comfort a distressed group member, and it lowers that one's stress; it is given mainly by those
+    // socially close to the sufferer (Romero, Castellanos & de Waal 2010, PNAS; seen in chimpanzees, bonobos and gorillas, not in monkeys).
+    // So a hominin feels a share of distress it HEARS from someone it cares for - never the other's hidden state, only a call it can hear -
+    // weighted by how much it cares (careFor) and by its own inborn feeling for others. Because discomfort is felt as a change, the sufferer's
+    // relief is felt as relief by the hearer too: that is the only payoff in the world for making a call that brings help.
+    if (SOC.kinDistress && a.sp === 0 && !a.asleep) {
+      let d = 0;
+      const flr = LV(LAWS.illness.kinDistressFloor);
+      for (const c of HEARD) {
+        const o = c.a;
+        if (!o || o === a || o.dead || o.sp !== 0) continue;
+        const care = careFor(a, o);
+        if (care <= 0) continue;
+        if (received(c, a.x, a.y) - hearFloor(a.sp, idx(a.x, a.y), c.f) <= 0) continue; // not heard at all
+        const bad = Math.max(1 - o.e / 100, 1 - o.w / 100, o.painA || 0);
+        if (bad > flr) d = Math.max(d, care * feelsOthers(a) * (bad - flr) / (1 - flr));
+      }
+      a.kinD = LV(LAWS.illness.kinDistressWeight) * d;
+    } else a.kinD = 0;
     a.rage *= 0.97;
     a.play *= 0.9;
     if (!a.asleep && a.e > 60 && a.w > 60) a.bored = Math.min(1, a.bored + 0.002);
@@ -411,7 +430,7 @@ function sim() {
         0.5 * a.sl * a.sl,
         0,
         0,
-        S.social * a.g.so * a.lo + 0.8 * a.grief + 0.5 * (a.miss || 0),
+        S.social * a.g.so * a.lo + 0.8 * a.grief + 0.5 * (a.miss || 0) + (a.kinD || 0),
         1.5 * (a.cold * a.cold + a.heat * a.heat),
       ];
     let r = 0;

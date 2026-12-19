@@ -318,6 +318,7 @@ function buildWorld(cfg) {
   SOC.carcassDisease = !!cfg.carcassDisease; // --carcass-disease (entry 303)
   SOC.diseaseSeason = !!cfg.diseaseSeason; // --disease-season (entry 303)
   SOC.fallsReal = !!cfg.fallsReal; // --falls-real (entry 303)
+  SOC.kinDistress = !!cfg.kinDistress; // --kin-distress (entry 307): heard distress of someone cared for is felt
   SOC.effortCounts = !!cfg.effortCounts; // --effort-counts (entry 306): effort at a place accumulates instead of each try being a fresh lottery
   SOC.cancer = !!cfg.cancer; // --cancer (entry 305, illness.js)
   SOC.shadeOnly = !!cfg.shadeOnly; // --shade-only (entry 304): the heat pull draws to shade only, not to water

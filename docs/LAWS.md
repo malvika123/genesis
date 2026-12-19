@@ -595,6 +595,11 @@ Constants of physics, the properties of substances and the rates of the processe
 | carcassDays | 4 | 2 - 7 | assumption: days from the meal to the crisis |
 | carcassDeath | 0.4 | 0.2 - 0.7 | assumption: share of the ill who die (untreated gut anthrax in people is often fatal; uncertain) |
 | outbreakWetFactor | 2 | 1 - 4 | assumption: outbreaks start this many times more often in the rains than in the dry months, the same number a year (illness and some gut parasites rise in wet seasons in chimpanzees; not all studies agree: PMC6053983) |
+| kinDistressWeight | 0.5 | 0.1 - 1.2 | assumption: how heavily the heard distress of someone close weighs in the hearer's own discomfort, beside grief (0.8) and missing someone (0.5); no figure exists, and it is scaled by closeness and by the hearer's inborn feeling for others |
+| kinDistressFloor | 0.5 | 0.3 - 0.8 | assumption: how bad hunger, thirst or pain must be (0-1) before a call carries distress a hearer can feel |
+| wellSlumpDays | 3 | 1 - 10 | assumption: days for a scoop hole dug in a dry sand bed to slump back in (no figure found; chimpanzees and elephants reuse wells for days) |
+| shellKeepDays | 2 | 0.5 - 7 | assumption: days a struck, cracked nut stays cracked where it lies before it is eaten, taken or rots |
+| loosenKeepDays | 2 | 0.5 - 7 | assumption: days loosened soil at a dig stays loose before rain and drying pack it again |
 | cancerYearlyAt40 | 0.004 | 0.001 - 0.02 | assumption: chance a year that a cancer starts in a 40-year-old; no incidence figure for wild apes or foragers exists. Set so that cancer is virtually absent before 40, as among wild Ache (cancer is virtually unknown in non-elderly subjects; only older individuals die of it: PubMed 24228924), and kills a few percent of the few who grow old |
 | cancerAgePower | 5 | 3 - 6 | cancer incidence rises steeply with age, roughly as the fifth power (the Armitage-Doll multistage model, a textbook result; cited from knowledge, not from a page read here) |
 | cancerMonths | 6 | 2 - 18 | assumption: months from a cancer starting to death, with wasting throughout (no figure for untreated wild animals) |

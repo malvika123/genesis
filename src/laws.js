@@ -194,6 +194,8 @@ const LAWS = (() => {
     carcassDays: v(4, 'assumption: days from the meal to the crisis', 2, 7),
     carcassDeath: v(0.4, 'assumption: share of the ill who die (untreated gut anthrax in people is often fatal; uncertain)', 0.2, 0.7),
     outbreakWetFactor: v(2, 'assumption: outbreaks start this many times more often in the rains than in the dry months, the same number a year (illness and some gut parasites rise in wet seasons in chimpanzees; not all studies agree: PMC6053983)', 1, 4),
+    kinDistressWeight: v(0.5, 'assumption: how heavily the heard distress of someone close weighs in the hearer\'s own discomfort, beside grief (0.8) and missing someone (0.5); no figure exists, and it is scaled by closeness and by the hearer\'s inborn feeling for others', 0.1, 1.2),
+    kinDistressFloor: v(0.5, 'assumption: how bad hunger, thirst or pain must be (0-1) before a call carries distress a hearer can feel', 0.3, 0.8),
     wellSlumpDays: v(3, 'assumption: days for a scoop hole dug in a dry sand bed to slump back in (no figure found; chimpanzees and elephants reuse wells for days)', 1, 10),
     shellKeepDays: v(2, 'assumption: days a struck, cracked nut stays cracked where it lies before it is eaten, taken or rots', 0.5, 7),
     loosenKeepDays: v(2, 'assumption: days loosened soil at a dig stays loose before rain and drying pack it again', 0.5, 7),
