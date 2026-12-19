@@ -1335,7 +1335,16 @@ function sim() {
         // then the scoop hole holds water for about a day (an assumption). Nothing tells anyone water is there: only digging shows it.
         a.wdig = (a.wdig || 0) + 1;
         if (globalThis.__WS) globalThis.__WS.sandDig = (globalThis.__WS.sandDig || 0) + 1;
-        if (rnd() < SUB[i]) {
+        // --effort-counts (entry 306): a hole you have dug stays dug. Before, every dig was a fresh lottery and a failed one left nothing,
+        // so no amount of digging brought water nearer. Now each dig adds to the hole's depth (WDEEP) by the same chance as before, and water
+        // comes when it is deep enough: the average number of digs is unchanged, but steady work now pays instead of being a gamble. The hole
+        // slumps back in over days (LAWS.illness.wellSlumpDays).
+        if (SOC.effortCounts) {
+          WDEEP[i] = Math.min(1, (WDEEP[i] || 0) + SUB[i]);
+          WDEEPT[i] = tick;
+        }
+        if (SOC.effortCounts ? WDEEP[i] >= 1 : rnd() < SUB[i]) {
+          if (SOC.effortCounts) WDEEP[i] = 0;
           SEEP[i] = DAY;
           a.ev[2] = 'it dug into dry sand and water seeped in on day ' + dn;
           if (globalThis.__WS) globalThis.__WS.seepsOpened = (globalThis.__WS.seepsOpened || 0) + 1;
@@ -1730,7 +1739,13 @@ function sim() {
         const sk = a.nsk || 0,
           p = a.age >= 3.5 * TY ? SOC.nutP0 + (SOC.nutCeil - SOC.nutP0) * sk : 0;
         a.nsk = sk + SOC.nutG * (1 - sk);
-        if (rnd() < p) {
+        // --effort-counts (entry 306): a struck shell stays cracked. Before, a failed blow left the nut untouched, so cracking was an
+        // all-or-nothing lottery with no path from bad to good. Now each blow adds its chance to the shell's damage here (SHELL) and the
+        // kernel comes open when the damage is complete: the average number of blows is unchanged. Experienced chimpanzees open a WHOLE
+        // kernel in 83% of bouts (Berdugo et al. 2024), so the other bouts leave a part-opened nut, not an untouched one.
+        if (SOC.effortCounts && p > 0) { SHELL[i] = Math.min(1, (SHELL[i] || 0) + p); SHELLT[i] = tick; }
+        if (SOC.effortCounts ? p > 0 && SHELL[i] >= 1 : rnd() < p) {
+          if (SOC.effortCounts) SHELL[i] = 0;
           a.stkOk = tick;
           const b = Math.min(nut[i], 0.25);
           nut[i] -= b;
@@ -1749,7 +1764,11 @@ function sim() {
         { { const e0_ = a.e; a.e -= 0.15; el(a, a.e - e0_, 1717); } ledgerWork(a, 0.15); }
         a.stk = 'dig';
         const pd = LW('tools') ? toolDig(a) * (a.hand === 3 ? dexOf(a) : 1) : a.hand === 2 ? SOC.digStick : a.hand === 3 ? SOC.digFlake * dexOf(a) : SOC.digStone; // --laws: by the tool's properties (tools.js)
-        if (rnd() < pd) {
+        // --effort-counts (entry 306): soil you have broken stays broken. Each thrust adds its chance to the loosening here (LOOSE); the roots
+        // come free when it is complete. The average number of thrusts is unchanged; it packs down again over days.
+        if (SOC.effortCounts) { LOOSE[i] = Math.min(1, (LOOSE[i] || 0) + pd); LOOSET[i] = tick; }
+        if (SOC.effortCounts ? LOOSE[i] >= 1 : rnd() < pd) {
+          if (SOC.effortCounts) LOOSE[i] = 0;
           a.stkOk = tick;
           const b = Math.min(ROOT[i], 0.3);
           ROOT[i] -= b;

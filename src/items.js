@@ -124,6 +124,12 @@ function updateItems() {
       const rc = rootCap(i);
       ROOT[i] = Math.min(rc, ROOT[i] + (LW('plants') ? rc / (LV(LAWS.rate.rootRegrowDays) * DAY) : 0.0016 * rc * (SOC.clkRoot ? 288 / TY : 1)) * Math.max(0, growthAt(i))); // --laws: regrowth in real days (plants.js) // --env-clock (entry 233): set for a 288-step year; stretched to the valley year, regrowth after eating takes about two years (Cape geophytes: edible biomass fell only after three years of full harvest, Botha et al. 2022; Noongar tuber weight below pre-harvest after two years, Lullfitz et al. 2020)
     }
+    // --effort-counts (entry 306): part-done work at a place fades: a scoop hole slumps in, a cracked shell is eaten or rots, broken soil packs down
+    if (SOC.effortCounts && typeof WDEEP !== 'undefined' && WDEEP) {
+      if (WDEEP[i] > 0 && tick - WDEEPT[i] > LV(LAWS.illness.wellSlumpDays) * DAY) WDEEP[i] = 0;
+      if (SHELL[i] > 0 && tick - SHELLT[i] > LV(LAWS.illness.shellKeepDays) * DAY) SHELL[i] = 0;
+      if (LOOSE[i] > 0 && tick - LOOSET[i] > LV(LAWS.illness.loosenKeepDays) * DAY) LOOSE[i] = 0;
+    }
     const c = nutCap(i);
     if (!c) {
       nut[i] = 0;

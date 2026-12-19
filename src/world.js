@@ -318,6 +318,7 @@ function buildWorld(cfg) {
   SOC.carcassDisease = !!cfg.carcassDisease; // --carcass-disease (entry 303)
   SOC.diseaseSeason = !!cfg.diseaseSeason; // --disease-season (entry 303)
   SOC.fallsReal = !!cfg.fallsReal; // --falls-real (entry 303)
+  SOC.effortCounts = !!cfg.effortCounts; // --effort-counts (entry 306): effort at a place accumulates instead of each try being a fresh lottery
   SOC.cancer = !!cfg.cancer; // --cancer (entry 305, illness.js)
   SOC.shadeOnly = !!cfg.shadeOnly; // --shade-only (entry 304): the heat pull draws to shade only, not to water
   SOC.heatPullStart = cfg.heatPullStart ?? 0; // --heat-pull-start (entry 304, 0 = the registered law value)
@@ -512,6 +513,7 @@ function buildWorld(cfg) {
       if (lo >= 0) acc[lo] += acc[i];
     }
     SAND = new Uint8Array(n); SUB = new Float32Array(n); SEEP = new Uint16Array(n);
+    WDEEP = new Float32Array(n); WDEEPT = new Int32Array(n); SHELL = new Float32Array(n); SHELLT = new Int32Array(n); LOOSE = new Float32Array(n); LOOSET = new Int32Array(n); // entry 306
     let k = 0;
     for (const i of ord) if (acc[i] >= SOC.sandStreams && !rock[i]) { SAND[i] = 1; k++; }
     if (globalThis.__WS) globalThis.__WS.sandSquares = k; // diagnostic only

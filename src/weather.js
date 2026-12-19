@@ -19,6 +19,9 @@ let HUM, // water vapour in the air
   SAND = null, // --sand-streams (entry 276): 1 on a seasonal sandy stream bed
   SUB = null, // water held in the sand of a stream bed, 0-1
   SEEP = null, // steps left of a dug scoop hole holding water
+  WDEEP = null, WDEEPT = null, // --effort-counts (entry 306): how deep a scoop hole has been dug in a sand bed, and when it was last worked
+  SHELL = null, SHELLT = null, // damage to the nuts lying here, and when last struck
+  LOOSE = null, LOOSET = null, // how far the soil here has been broken for roots, and when last dug
   TOPS = null, // --laws fire (entry 302): water in the top soil where grass roots are (0 … 1 of its own small store)
   CURE = null, // share of the grass that is cured (dead and dry), 0 … 1
   TH = null, // --tree-holes (entry 261): rainwater held in tree holes on this square (0 … 1)
