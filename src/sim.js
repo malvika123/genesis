@@ -531,7 +531,15 @@ function sim() {
       const h = idx(a.x, a.y),
         m = meatAt(a.x, a.y, 0),
         taste = Math.max(fruit[h], COOK[h], m && !rotten(m) ? m.meat : 0);
-      RF[A_EAT] = taste > 0.05 && !water[h] ? 8 * hu : 0;
+      if (LW('senses')) {
+        // --laws senses (entry 300): taste by property. Sweetness and savouriness of what is in reach, times how much, pull the mouth; bitterness
+        // makes it cautious. The same law for every food: a new food tastes as its substance says (laws.js); the brain learns the rest.
+        const S = LAWS.subst, Hm = LAWS.species[0],
+          good = Math.max(fruit[h] * LV(S.fruit.sweet), COOK[h] * LV(S.nut.umami), m && !rotten(m) ? Math.min(1, m.meat) * LV(S.meat.umami) : 0),
+          bit = Math.max(poison[h] && food[h] > 0.05 ? food[h] * LV(S.berry.bitter) : 0, leafy(a, h) ? (YL ? YL[h] : tree[h]) * LV(S.leaf.bitter) : 0, ROOT[h] * LV(S.root.bitter));
+        RF[A_EAT] = !water[h] ? LV(Hm.sweetPull) * hu * Math.min(1, good / LV(Hm.tasteFull)) : 0;
+        a._bitter = bit;
+      } else RF[A_EAT] = taste > 0.05 && !water[h] ? 8 * hu : 0;
       // and hunger alone makes any primate try putting plants in its mouth: a weaker pull, which the
       // gut then rewards or not
       // — but only on plants it could get something from: hominins cannot digest grass (entry 22), so the pull no longer fires
@@ -598,6 +606,7 @@ function sim() {
     // --laws senses (entry 295): disgust comes from the smell of decay, whatever gives it off (dung, rotting meat, stale blood or urine), not
     // from a list of things: an inborn aversion to putrid smells puts the hominin off eating there (senses.js; strength in the species tree)
     if (LW('senses') && a.sp === 0 && !a.asleep) { const pu = putridAt(idx(a.x, a.y), a.x, a.y); if (pu > 5) RF[A_EAT] -= LV(LAWS.species[0].putridAversion) * Math.min(1, pu / 200); }
+    if (LW('senses') && a.sp === 0 && a._bitter > 0) RF[A_EAT] -= LV(LAWS.species[0].bitterCaution) * a._bitter; // entry 300: bitter makes the mouth cautious
     // --berry-aversion (entry 156): a person who refuses the red berries is not drawn to eat on that square (else it stood there choosing to eat and starved)
     if (SOC.aversionDays > 0 && a.sp === 0 && a.poisonT !== undefined && tick - a.poisonT < SOC.aversionDays * DAY && poison[idx(a.x, a.y)]) RF[A_EAT] = 0;
     // --starve K (entry 173): a person below SOC.starveAt % energy stops everything but finding and eating food: a strong pull to eat anything edible where it stands, and none to mate, give food away or stand still (hunger overrides the other urges; fasting animals turn sharply to feeding, Koubi et al. 1991; mice: Burnett et al. 2016). A pull, not a command; sleep stays.
