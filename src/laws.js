@@ -194,6 +194,8 @@ const LAWS = (() => {
     carcassDays: v(4, 'assumption: days from the meal to the crisis', 2, 7),
     carcassDeath: v(0.4, 'assumption: share of the ill who die (untreated gut anthrax in people is often fatal; uncertain)', 0.2, 0.7),
     outbreakWetFactor: v(2, 'assumption: outbreaks start this many times more often in the rains than in the dry months, the same number a year (illness and some gut parasites rise in wet seasons in chimpanzees; not all studies agree: PMC6053983)', 1, 4),
+    heatPullStart: v(0.3, 'assumption: felt heat (0-1) above which the inborn pull to cool shade begins; moving to a comfortable temperature is an innate behaviour in warm-blooded animals (PMC5503995), and the heat-sensing cells are responsive from birth (PMC1280572), but no threshold figure exists', 0.15, 0.5),
+    heatPullStrength: v(3, 'assumption: how strongly that pull weighs against hunger, thirst and fear (the old, unregistered value); tested at both ends', 1, 6),
     fallPerNight: v(0.0003, 'assumption: chance a night of a fall from the sleeping tree: about one in 9 years (Taï: 12 falls observed in 17 years in one community, an undercount; Kibale: 10% of found corpses died of falls: PMC10550937)', 0.0001, 0.002),
   };
   return deep({ phys, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, species, kinds, illness });

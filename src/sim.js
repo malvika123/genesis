@@ -777,8 +777,13 @@ function sim() {
       }
     if (a.sp !== 3 && FIRE[idx(a.x, a.y)] > 0.03) RF[A_STAY] -= 4; // standing in fire: move!
     // When too hot, land animals instinctively seek shade and water.
-    if (a.sp !== 3 && a.heat > 0.3)
-      for (let s = 0; s < 8; s++) RF[s] += (a.heat - 0.3) * 3 * (1.5 * x[s * NCH + 12] + x[s * NCH]);
+    // --shade-only (entry 304): when too hot, land animals have an inborn pull to a comfortable temperature (an innate behaviour in warm-
+    // blooded animals: PMC5503995; the heat-sensing cells respond from birth: PMC1280572). The old rule pulled them toward water as well as
+    // shade, but primates do not wallow to cool down: their extra need for water when hot comes through thirst from sweating, already modelled.
+    // So with --shade-only only cover pulls. Threshold and strength are registered assumptions (LAWS.illness.heatPull*), tested at both ends.
+    { const st = SOC.shadeOnly ? LV(LAWS.illness.heatPullStart) : 0.3, k = SOC.shadeOnly ? LV(LAWS.illness.heatPullStrength) : 3;
+      if (a.sp !== 3 && a.heat > st)
+        for (let s = 0; s < 8; s++) RF[s] += (a.heat - st) * k * (1.5 * x[s * NCH + 12] + (SOC.shadeOnly ? 0 : x[s * NCH])); }
     // the brain grows through childhood, and prunes unused connections from then until fully adult
     a.nh = grownUnits(a);
     if (!a.found && a.age % DAY === a.id % DAY && a.age >= S.mat && a.age < S.mat * 1.6) a.pruned += prune(a);

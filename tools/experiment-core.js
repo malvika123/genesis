@@ -262,6 +262,7 @@
     { key: 'materials', kind: 'on', def: false, flag: 'materials', label: 'Held things have properties (weight, hardness, length, sharpness, soaking up); leaves and grass can be picked up; a soft handful rubs instead of hitting (off)', cfg: true },
     { key: 'soiling', kind: 'on', def: false, flag: 'soiling', label: 'With --feces: dirt stays on the body after passing stool (much with diarrhoea); unpleasant, can make ill, washed by rain, groomed or wiped off (off)', cfg: true },
     { key: 'parasites', kind: 'on', def: false, flag: 'parasites', label: 'Lice and ticks: they breed or are picked up in grass, itch, ticks drain a little energy; staying beside someone grooms them, alone it scratches itself (off)', cfg: true },
+    { key: 'shadeOnly', kind: 'on', def: false, flag: 'shade-only', label: 'When too hot, the inborn pull draws only to shade, not to water as well (primates do not wallow to cool down; their need for water when hot comes through thirst) (off)', cfg: true },
     { key: 'malaria', kind: 'on', def: false, flag: 'malaria', label: 'Ape malaria: bouts by warmth and wet ground, immunity with each bout, a fever\'s energy cost, no death of its own (off)', cfg: true },
     { key: 'helminths', kind: 'on', def: false, flag: 'helminths', label: 'Gut worms: picked up eating where dung lies, more in the wet; the load costs energy (off)', cfg: true },
     { key: 'snakes', kind: 'on', def: false, flag: 'snakes', label: 'Snakebite on the ground in grass or bush, more at night; some bites kill (off)', cfg: true },

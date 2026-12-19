@@ -595,4 +595,6 @@ Constants of physics, the properties of substances and the rates of the processe
 | carcassDays | 4 | 2 - 7 | assumption: days from the meal to the crisis |
 | carcassDeath | 0.4 | 0.2 - 0.7 | assumption: share of the ill who die (untreated gut anthrax in people is often fatal; uncertain) |
 | outbreakWetFactor | 2 | 1 - 4 | assumption: outbreaks start this many times more often in the rains than in the dry months, the same number a year (illness and some gut parasites rise in wet seasons in chimpanzees; not all studies agree: PMC6053983) |
+| heatPullStart | 0.3 | 0.15 - 0.5 | assumption: felt heat (0-1) above which the inborn pull to cool shade begins; moving to a comfortable temperature is an innate behaviour in warm-blooded animals (PMC5503995), and the heat-sensing cells are responsive from birth (PMC1280572), but no threshold figure exists |
+| heatPullStrength | 3 | 1 - 6 | assumption: how strongly that pull weighs against hunger, thirst and fear (the old, unregistered value); tested at both ends |
 | fallPerNight | 0.0003 | 0.0001 - 0.002 | assumption: chance a night of a fall from the sleeping tree: about one in 9 years (Taï: 12 falls observed in 17 years in one community, an undercount; Kibale: 10% of found corpses died of falls: PMC10550937) |

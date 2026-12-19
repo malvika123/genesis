@@ -318,6 +318,7 @@ function buildWorld(cfg) {
   SOC.carcassDisease = !!cfg.carcassDisease; // --carcass-disease (entry 303)
   SOC.diseaseSeason = !!cfg.diseaseSeason; // --disease-season (entry 303)
   SOC.fallsReal = !!cfg.fallsReal; // --falls-real (entry 303)
+  SOC.shadeOnly = !!cfg.shadeOnly; // --shade-only (entry 304): the heat pull draws to shade only, not to water
   SOC.parasites = !!cfg.parasites;
   SOC.materials = !!cfg.materials;
   SOC.laws = !!cfg.laws;
