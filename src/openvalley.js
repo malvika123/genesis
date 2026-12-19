@@ -124,7 +124,7 @@ const OVMARGIN = 30; // squares (7.5 km)
 let OVSHIFTS = 0; // how many times the window has moved
 // every layer that holds one number per square (found by running a valley world and testing each name), as the engine keeps them
 const windowArrays = () =>
-  [alt, BURNT, cave, CLD, CONV, COOK, CT, deep, DUG, FIRE, fkind, flake, food, fruit, HUM, MOIST, nut, OLIFT, pit, poison, PUD, PW, pyrite, RAIN, river, rock, ROOT, salt, SEDGE, SLIFT, SMOL, soil, stick, stone, tcap, ter, TERM, TERMCAP, THUNDER, tree, water, YL, SPRING, TH, SAND, SUB, SEEP, ...(PREY || []), ...(PCAP || [])].filter(
+  [alt, BURNT, cave, CLD, CONV, COOK, CT, deep, DUG, FIRE, fkind, flake, food, fruit, HUM, MOIST, nut, OLIFT, pit, poison, PUD, PW, pyrite, RAIN, river, rock, ROOT, salt, SEDGE, SLIFT, SMOL, soil, stick, stone, tcap, ter, TERM, TERMCAP, THUNDER, tree, water, YL, SPRING, TH, SAND, SUB, SEEP, TOPS, CURE, ...(PREY || []), ...(PCAP || [])].filter(
     (a) => a && a.length === W * H
   );
 function shiftWindow(dx, dy) {

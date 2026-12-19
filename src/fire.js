@@ -52,11 +52,20 @@ function emcDead(rh, T) {
   const e = H < 10 ? 0.03229 + 0.281073 * H - 0.000578 * H * T : H < 50 ? 2.22749 + 0.160107 * H - 0.01478 * T : 21.0606 + 0.005565 * H * H - 0.00035 * H * T - 0.483199 * H;
   return Math.max(0.01, e / 100);
 }
-function fuelDamp(i) {
-  if (water[i] || RAIN[i] > 0.002) return 0;
+function fuelDamp(i, struck) {
+  if (water[i] || (RAIN[i] > 0.002 && !struck)) return 0; // entry 302: a lightning strike meets the fuel as it was before the shower (below)
   const T = cellT(i), rh = clamp(HUM[i] / capacity(T), 0, 1),
-    cured = clamp((0.42 - MOIST[i]) / 0.22, 0, 1),
-    m = cured * emcDead(rh, T) + (1 - cured) * LV(LAWS.rate.liveGrassMoisture),
+    cured = typeof CURE !== 'undefined' && CURE && SOC.valley && SOC.weatherYear ? CURE[i] : clamp((0.42 - MOIST[i]) / 0.22, 0, 1), // entry 302: the grass's own curing
+    cc = typeof CURE !== 'undefined' && CURE && SOC.valley && SOC.weatherYear;
+  if (cc) {
+    // entry 302: the dead grass's moisture (Simard) damps it by Rothermel, and the cured share scales it by the grassland curing coefficient
+    // fitted to field fires (Cruz et al. 2015: 1.036 / (1 + 103.99 exp(-0.0996 (C - 20))), C in %): almost no spread below about 30%
+    // cured, about a sixth at 50%, most of it from about 80%. Averaging green and dead moisture by weight (below) left grass unburnable
+    // until it was more than about 93% cured.
+    const r = Math.min(1, emcDead(rh, T) / LV(LAWS.rate.fireMx)), C = cured * 100;
+    return r >= 1 ? 0 : clamp(1 - 2.59 * r + 5.11 * r * r - 3.52 * r * r * r, 0, 1) * clamp(1.036 / (1 + 103.99 * Math.exp(-0.0996 * (C - 20))), 0, 1);
+  }
+  const m = cured * emcDead(rh, T) + (1 - cured) * LV(LAWS.rate.liveGrassMoisture),
     r = Math.min(1, m / LV(LAWS.rate.fireMx));
   return r >= 1 ? 0 : clamp(1 - 2.59 * r + 5.11 * r * r - 3.52 * r * r * r, 0, 1);
 }
@@ -101,7 +110,11 @@ function updateFire() {
     // --lightning-real (entry 272): one real strike, not a storm's worth: it lights dry fuel with chance SOC.lightIgn x dryness (0.01: an
     // assumption; no per-strike figure for African savanna found; lightning lights about a third of southern African wildfires, people
     // the rest today, and lightning fires come when the lightning peak meets dry fuel: Nature Geoscience 2023)
-    const d = dryness(i),
+    // --laws fire (entry 302): in the valley the station's rain falls on every square at once, so every strike lands in rain and the rule
+    // 'raining: nothing burns' let no strike ever catch. Storms are patchy and much lightning strikes outside the rain core; dead grass takes
+    // up water over about an hour (1-hour fuels). So a strike meets the fuel as it was before the shower; rain still cuts the chance (x0.3)
+    // and the smoulder rule below lets a damp strike flare up later in dry weather.
+    const d = LW('fire') && b.real ? fuelDamp(i, true) : dryness(i),
       p = (b.real ? (LW('fire') ? LV(LAWS.rate.lightIgnition) : SOC.lightIgn) : 0.6) * d * (RAIN[i] > 0.008 ? 0.3 : 1);
     if (rnd() < p) {
       if (d > 0.4) ignite(i, 0.15);

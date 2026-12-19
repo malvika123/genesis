@@ -550,6 +550,11 @@ Constants of physics, the properties of substances and the rates of the processe
 | rootRegrowDays | 792 | 365 - 1500 | days for a dug-out patch of roots and tubers to regrow fully (about 2 years; entry 233) |
 | grassGrowPerDay | 0.0339 | 0.015 - 0.06 | share a day grass spreads from what is left, in full growing weather (about 12 weeks to recover: entry 233) |
 | lightIgnition | 0.01 | 0.002 - 0.05 | chance one ground strike lights fully dry fuel (no per-strike figure for African savanna found; lightning lights about a third of southern African wildfires today, where people light the rest; lightning fires come when the lightning peak meets dry fuel: Nature Geoscience 2023) |
+| topSoilMm | 50 | 25 - 100 | assumption: plant-available water in the top 30 cm where most grass roots are (about 40-60 mm in sandy loam) |
+| cureBelow | 0.3 | 0.15 - 0.45 | assumption: below this share of the top soil store the grass stops growing and cures |
+| greenAbove | 0.6 | 0.4 - 0.8 | assumption: above this share the grass greens up again |
+| cureHalfDays | 14 | 7 - 28 | half of the green grass cures in about 2 weeks of dry top soil, so it is nearly all cured in 6-10 weeks (CFA grassland curing guide: 6-10 weeks) |
+| greenHalfDays | 4 | 2 - 10 | assumption: after soaking rain half the grass is green again in about 4 days (savanna green flush within 1-2 weeks of the first rains) |
 | fireMx | 0.25 | 0.12 - 0.4 | moisture of extinction of tall grass fuel (Rothermel 1972 fuel model 3: 25%; short grass 12%, some savanna grasses up to 40%) |
 | liveGrassMoisture | 1.5 | 1 - 2.5 | moisture content of green grass, g water a g dry (live herbaceous fuel about 100-250%) |
 | fireGrassLoad | 0.7 | 0.5 - 1 | fire a full grass cover carries (grass carries savanna surface fires) |

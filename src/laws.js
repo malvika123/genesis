@@ -127,6 +127,11 @@ const LAWS = (() => {
     // Fire (entry 290; fire.js with --fire-clock): how much a square's grass, trees and sticks carry a fire, how fast each burns, and how
     // readily a burning square lights its neighbours. Same values as the --fire-clock rules (entry 232), now in one place.
     lightIgnition: v(0.01, 'chance one ground strike lights fully dry fuel (no per-strike figure for African savanna found; lightning lights about a third of southern African wildfires today, where people light the rest; lightning fires come when the lightning peak meets dry fuel: Nature Geoscience 2023)', 0.002, 0.05),
+    topSoilMm: v(50, 'assumption: plant-available water in the top 30 cm where most grass roots are (about 40-60 mm in sandy loam)', 25, 100),
+    cureBelow: v(0.3, 'assumption: below this share of the top soil store the grass stops growing and cures', 0.15, 0.45),
+    greenAbove: v(0.6, 'assumption: above this share the grass greens up again', 0.4, 0.8),
+    cureHalfDays: v(14, 'half of the green grass cures in about 2 weeks of dry top soil, so it is nearly all cured in 6-10 weeks (CFA grassland curing guide: 6-10 weeks)', 7, 28),
+    greenHalfDays: v(4, 'assumption: after soaking rain half the grass is green again in about 4 days (savanna green flush within 1-2 weeks of the first rains)', 2, 10),
     fireMx: v(0.25, 'moisture of extinction of tall grass fuel (Rothermel 1972 fuel model 3: 25%; short grass 12%, some savanna grasses up to 40%)', 0.12, 0.4),
     liveGrassMoisture: v(1.5, 'moisture content of green grass, g water a g dry (live herbaceous fuel about 100-250%)', 1, 2.5),
     fireGrassLoad: v(0.7, 'fire a full grass cover carries (grass carries savanna surface fires)', 0.5, 1),

@@ -19,6 +19,8 @@ let HUM, // water vapour in the air
   SAND = null, // --sand-streams (entry 276): 1 on a seasonal sandy stream bed
   SUB = null, // water held in the sand of a stream bed, 0-1
   SEEP = null, // steps left of a dug scoop hole holding water
+  TOPS = null, // --laws fire (entry 302): water in the top soil where grass roots are (0 … 1 of its own small store)
+  CURE = null, // share of the grass that is cured (dead and dry), 0 … 1
   TH = null, // --tree-holes (entry 261): rainwater held in tree holes on this square (0 … 1)
   CONV, // convection: warm, moist air rising off sun-heated ground (0 … 1.5)
   THUNDER; // a thunderstorm overhead
@@ -250,6 +252,9 @@ function updateWeather() {
             Math.sin((6.283 * 3 * x) / W + tick / 70 + y * 0.4) *
             Math.sin((6.283 * 2 * x) / W - tick / 110);
   }
+  const lwF2 = LW('fire') && SOC.valley && SOC.weatherYear; // entry 302: grass curing from the top soil
+  if (lwF2 && (!TOPS || TOPS.length !== n)) { TOPS = new Float32Array(n); CURE = new Float32Array(n); for (let i = 0; i < n; i++) { TOPS[i] = MOIST[i]; CURE[i] = MOIST[i] < 0.42 ? 0.5 : 0; } }
+  const topK = lwF2 ? SOC.soilCapMm / LV(LAWS.rate.topSoilMm) : 0, cureUp = lwF2 ? halfStep(LV(LAWS.rate.cureHalfDays) * 24 * 60) : 0, greenUp = lwF2 ? halfStep(LV(LAWS.rate.greenHalfDays) * 24 * 60) : 0;
   const lwH = LW('hydro'); // the water law's switch, the same for every square: once a step (speed, entry 297)
   for (let i = 0; i < n; i++) {
     const y = (i / W) | 0,
@@ -311,6 +316,14 @@ function updateWeather() {
       const loss = lwH && SOC.valley && SOC.weatherYear ? (pet / SOC.soilCapMm) * MOIST[i] * (1 - 0.4 * (tree ? tree[i] : 0)) + (0.2 / DAY) * Math.max(0, MOIST[i] - 0.8) : SOC.valley && SOC.weatherYear ? (SOC.petMm / (SOC.soilCapMm * TY)) * MOIST[i] * (1 - 0.4 * (tree ? tree[i] : 0)) + (0.2 / DAY) * Math.max(0, MOIST[i] - 0.8) : 0.0006;
       const m = MOIST[i] + r * 1.2 - loss;
       MOIST[i] = clamp(m, 0, 1);
+      if (lwF2) {
+        // --laws fire (entry 302): the grass's own top soil (a small store: the same rain, the weather's evaporation) and its curing: dry top
+        // soil and the grass cures toward fully dead over weeks (6-10 weeks from seed set to fully cured: CFA grassland curing guide); soaked
+        // top soil and it greens up again within days. Fire reads the cured share (fire.js), not the deep root-zone store.
+        TOPS[i] = clamp(TOPS[i] + r * 1.2 * topK - (lwH ? pet : SOC.petMm / TY) / LV(LAWS.rate.topSoilMm) * TOPS[i], 0, 1);
+        const tgt = TOPS[i] < LV(LAWS.rate.cureBelow) ? 1 : TOPS[i] > LV(LAWS.rate.greenAbove) ? 0 : CURE[i];
+        CURE[i] += (tgt - CURE[i]) * (tgt > CURE[i] ? cureUp : greenUp);
+      }
       // rain that the soaked ground can't take pools into a puddle, which seeps away and evaporates
       if (!rock[i] && !pit[i]) {
         if (PANSON) {
