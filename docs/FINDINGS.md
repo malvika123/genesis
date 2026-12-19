@@ -3406,6 +3406,56 @@ Predictions (written before): thirst within 12 of 45 (60%) right, just (11 fewer
 **Strength** Weak to moderate; one seed set.
 **Lesson** Keep it as a realism fix in the combined world; judge its size only in a repeated run.
 
+### 288-293, 303-304. A night of tests, 19-20 Dec: the new design's areas one at a time, nursing re-based, felt sweat, groomer comfort, conflict, the illnesses of the time, and the heat pull
+
+**Version.** main da17c8a (survival-fixes), new design 9bc10a2 (world-architecture). **Data.** `data/findings/288-laws-attribution`, `289-nursing-fixed`, `290-sweat-felt`, `292-groomer-comfort`, `293-social-conflict`, `303-illnesses`, `304-shade-pull`; predictions written before each run are in each folder.
+
+**288. Which area of the new design carries the difference?** 10 arms x 4 worlds x 365 days, laws on one area at a time (`--laws-mask`).
+
+| arm | alive | thirst deaths |
+|---|---|---|
+| laws off | 145 of 255 | 62 |
+| all laws on | 161 of 254 | 38 |
+| body water | 155 of 251 | 40 |
+| tools by property | 155 of 250 | 46 |
+| food as substances | 151 of 255 | 43 |
+| water on the land | 148 of 254 | 45 |
+| coat | 144 of 249 | 46 |
+| plants | 141 of 249 | 48 |
+| fire | 145 of 255 (identical to off) | 62 |
+| sound | 145 of 255 (identical to off) | 62 |
+
+**Interpretation.** Every area moves thirst deaths into the 40s, which with 4 worlds (about +-15 of swing) means part of the gain is simply "any change at all". The clearest effects are the body water budget and food as substances, both with physical reasons already checked. **Fire and sound were byte-identical to laws off** - they never acted: with hearing off the valley had no lightning at all, so the fire laws had nothing to work on. That led to entries 298-302 (natural fire). Coat produced 5 deaths and plants 2 from illness outbreaks, which laws off happened not to have: chance, not a new kind of death.
+
+**289. Nursing re-baselined** after the duplicate-key fault (one setting had switched nursing off in every runner test since entry 251). 3 arms x 4 worlds. Water memory 178 of 258; + staying with the band 187 of 256; + young females drawn to infants 178 of 252. **Predictions: 2 of 4 held.** Wrong: survival changed by only 5 with nursing working (I guessed more than 10), and juvenile hunger deaths could not fall because there were already almost none (0-1). Held: the band still carries the most, and the infant pull finally acts - 104,000-125,000 steps a world beside others' infants, against 0 before, because there had been no infants to sit beside. It costs a little and gains nothing, because becoming a better mother by practice is not modelled (Fairbanks 1990 is the target; backlog).
+
+**290. Felt sweat heat** (`--sweat-felt`): warm discomfort now rises with how wet the skin is (Gagge et al. 1967), after entry 276 found midday shade falling in the hot months. 2 arms x 4 worlds. Awake in shade at midday in the hot months rose 51% -> 63%, but alive fell 187 -> 169, thirst 23 -> 33, hunger 17 -> 30. **Prediction: 1 of 3 held.** They now rest in shade like real primates but do not shift feeding to the cool hours to make up for it, so they simply lose foraging and drinking time.
+
+**292. Comfort for the groomer** (`--groomer-comfort`, 0.01 against the old 0.005): 181 of 253 against 187 of 256 - within chance. Keep the registered value; no evidence to prefer either.
+
+**293. Fights, food theft and partner competition** (`--social-conflict`): 164 of 259 against 187 of 256. Per world about 1,000 fights, 450 attempted thefts (about half succeeded), 680 injuries, 1-3 killings. Predator deaths rose 28 -> 36: the cost is mostly indirect, through injured hominins being caught. **Open question: 1,000 fights a year in a band of 60 is about 17 per person, which looks high for apes, where most aggression is a threat and not a fight. Check against field rates before accepting.** This run crashed on its first attempt - see the bug below.
+
+**303. The illnesses of the time** (malaria, gut worms, snakebite, carcass-borne illness, seasonal outbreaks, falls at the wild-chimpanzee rate), all on against laws alone, 4 worlds. Alive 130 of 243 in both. Malaria 635 bouts (143-175 a world), worms 269, 1 snakebite and no death from it, illness deaths 3 against 4. **Predictions: 3 of 5 held.** Wrong: survival did not fall (identical totals, though per world they swing 26-38), and hunger deaths fell rather than rose (92 -> 85). Predator deaths doubled (7 -> 15), which may be weakened animals being caught or may be noise. **The illnesses work mechanically but their effect is smaller than chance at 4 worlds**, and illness is still only 1.2% of people a year against real chimpanzees, where it is the largest known cause of death.
+
+**304. The inborn heat pull**, after finding it drew hominins toward water as well as shade - double counting, since primates do not wallow and their extra water need when hot already comes through thirst from sweating. Its threshold and strength were also unregistered numbers. 4 arms x 4 worlds, each number tested at both ends of its range.
+
+| arm | alive | thirst | hunger | shade at midday, hot months |
+|---|---|---|---|---|
+| old pull (shade and water) | 149 of 246 | 9 | 70 | 72% |
+| shade only, registered (0.3, 3) | 147 of 243 | 19 | 63 | 71% |
+| shade only, weak and early (0.15, 1) | 125 of 243 | 11 | 92 | 71% |
+| shade only, strong and late (0.5, 6) | 139 of 243 | 5 | 81 | 75% |
+
+**Interpretation, and a wrong explanation corrected.** Thirst deaths doubled with the registered shade-only values, and my first reading was that losing the pull toward water cost them. **The test disproves that**: the strong, late arm has no water pull either and had the fewest thirst deaths of all (5 against 9). The real cause is the shape of the pull. The pull toward remembered water is 2.5 x thirst in one direction; the shade pull applies to every direction with tree cover, which in a wooded valley is most of them. With a low threshold the hominin carries a weak shadeward bias through all the warm hours and drifts instead of travelling; with a high threshold the bias is exactly zero most of the time, so the journey to water runs clean and shade is taken decisively when it is genuinely hot. The weak, early arm is worst overall (125 alive, 92 hunger deaths): a permanent mild distraction from everything.
+
+**Lesson (the deeper one).** Urges in this model add together, so a weak but permanent urge quietly taxes every decision. A real animal does not drift halfway to shade all afternoon; it carries on, then stops and rests. This is a flaw in how all inborn pulls combine, not a fact about heat, and it is the next thing to fix (backlog). **It also means we must not simply adopt the setting that scored best**: a reason from the evidence is needed, not a score.
+
+**Two bugs found and fixed this night.** (1) Social conflict crashed on its very first fight and again on its first food theft: both used a day number that exists only inside `sim()`. Every one of the four runs died in the first minutes. A test that built a world would not have caught it, so the new test makes a fight actually happen. (2) The laws-off byte-identical check and the full suite (141 tests) both pass after the fix.
+
+**Strength.** Each result is 4 worlds, so differences under about 15 people mean nothing. Three of this night's conclusions rest on single arms and need 8 worlds before they are trusted.
+
+---
+
 ### 291. Grooming as a chosen act: it happens, but rarely (4,960 grooming steps in 4 worlds against 89,392 when sitting together groomed automatically, about 20 a hominin a year); itch stays near its ceiling (0.94 against 0.76); survival within chance (186 of 252 against 194 of 257) — Dec 2026
 
 **Version** survival-fixes branch, `--groom-act` (off by default; switched-off check identical). **Data** `data/findings/291-groom-act` (prediction written before). **Test** RC + follow 3 + parasites, nursing fixed, seeds 1-4, 365 days. GAUTO = the old automatic grooming; GACT = grooming only by reaching for the one beside it with empty hands.
