@@ -3135,8 +3135,8 @@ function socialFight(a, o) {
   if (!a.sex && G[i] && G[i].some((q) => q.sp === 0 && q.sex && !q.dead && q.age >= q.S.mat && !q.preg && receptive(q))) Q.nearReceptive = (Q.nearReceptive || 0) + 1;
   const weapon = (h) => (h === 1 || h === 5 ? 2 : h === 2 ? 1.5 : h === 3 ? 1.5 : 1);
   let hitA = 0, hitO = 0;
-  if (rnd() < (o.asleep ? 0.8 : 0.35)) { hitO = 8 * Math.min(2, ak / ok) * weapon(a.hand); o.hp -= hitO; o.painA = Math.min(1, o.painA + 0.6); o.fear = Math.min(1, o.fear + 0.5); o.rage = 1; ouch(o, 0.6, 'hominin'); o.ev[0] = a.name + ' went at it on day ' + dn; }
-  if (!o.asleep && rnd() < 0.3 * Math.min(2, ok / ak)) { hitA = 8 * Math.min(2, ok / ak) * weapon(o.hand); a.hp -= hitA; a.painA = Math.min(1, a.painA + 0.6); a.fear = Math.min(1, a.fear + 0.3); ouch(a, 0.6, 'hominin'); a.ev[0] = 'it fought ' + o.name + ' on day ' + dn; }
+  if (rnd() < (o.asleep ? 0.8 : 0.35)) { hitO = 8 * Math.min(2, ak / ok) * weapon(a.hand); o.hp -= hitO; o.painA = Math.min(1, o.painA + 0.6); o.fear = Math.min(1, o.fear + 0.5); o.rage = 1; ouch(o, 0.6, 'hominin'); o.ev[0] = a.name + ' went at it on day ' + dayN(); }
+  if (!o.asleep && rnd() < 0.3 * Math.min(2, ok / ak)) { hitA = 8 * Math.min(2, ok / ak) * weapon(o.hand); a.hp -= hitA; a.painA = Math.min(1, a.painA + 0.6); a.fear = Math.min(1, a.fear + 0.3); ouch(a, 0.6, 'hominin'); a.ev[0] = 'it fought ' + o.name + ' on day ' + dayN(); }
   if (hitO || hitA) Q.injuries = (Q.injuries || 0) + (hitO ? 1 : 0) + (hitA ? 1 : 0);
   // rank: the one who came off better wins (no change when neither was hit)
   if (hitO !== hitA) {
@@ -3154,7 +3154,7 @@ function trySnatch(a) {
   const Q = globalThis.__SC || (globalThis.__SC = {}), ak = bodyKg(a) || 40, ok = bodyKg(o) || 40;
   Q.snatchTries = (Q.snatchTries || 0) + 1;
   o.rage = 1;
-  if (rnd() < ak / (ak + ok)) { a.hand = o.hand; a.wearU = o.wearU || 0; a.edgeU = o.edgeU || 0; o.hand = 0; Q.snatched = (Q.snatched || 0) + 1; o.ev[0] = a.name + ' snatched what it held on day ' + dn; }
+  if (rnd() < ak / (ak + ok)) { a.hand = o.hand; a.wearU = o.wearU || 0; a.edgeU = o.edgeU || 0; o.hand = 0; Q.snatched = (Q.snatched || 0) + 1; o.ev[0] = a.name + ' snatched what it held on day ' + dayN(); }
   return true;
 }
 function groomOn(a, t) {
