@@ -781,7 +781,7 @@ function sim() {
     // blooded animals: PMC5503995; the heat-sensing cells respond from birth: PMC1280572). The old rule pulled them toward water as well as
     // shade, but primates do not wallow to cool down: their extra need for water when hot comes through thirst from sweating, already modelled.
     // So with --shade-only only cover pulls. Threshold and strength are registered assumptions (LAWS.illness.heatPull*), tested at both ends.
-    { const st = SOC.shadeOnly ? LV(LAWS.illness.heatPullStart) : 0.3, k = SOC.shadeOnly ? LV(LAWS.illness.heatPullStrength) : 3;
+    { const st = SOC.shadeOnly ? SOC.heatPullStart || LV(LAWS.illness.heatPullStart) : 0.3, k = SOC.shadeOnly ? SOC.heatPullK || LV(LAWS.illness.heatPullStrength) : 3;
       if (a.sp !== 3 && a.heat > st)
         for (let s = 0; s < 8; s++) RF[s] += (a.heat - st) * k * (1.5 * x[s * NCH + 12] + (SOC.shadeOnly ? 0 : x[s * NCH])); }
     // the brain grows through childhood, and prunes unused connections from then until fully adult
