@@ -318,6 +318,10 @@ function buildWorld(cfg) {
   SOC.carcassDisease = !!cfg.carcassDisease; // --carcass-disease (entry 303)
   SOC.diseaseSeason = !!cfg.diseaseSeason; // --disease-season (entry 303)
   SOC.fallsReal = !!cfg.fallsReal; // --falls-real (entry 303)
+  SOC.orbital = !!cfg.orbital; // --orbital (entry 309): the slow wet-dry climate cycle
+  SOC.orbitalPeriod = cfg.orbitalPeriod ?? 0; // 0 = the registered law value (precession, about 21,000 years)
+  SOC.orbitalAmp = cfg.orbitalAmp ?? 0;
+  SOC.orbitalPhase = cfg.orbitalPhase ?? 0; // where in the cycle a run begins (0 = the record's own level, rising)
   SOC.kinDistress = !!cfg.kinDistress; // --kin-distress (entry 307): heard distress of someone cared for is felt
   SOC.effortCounts = !!cfg.effortCounts; // --effort-counts (entry 306): effort at a place accumulates instead of each try being a fresh lottery
   SOC.cancer = !!cfg.cancer; // --cancer (entry 305, illness.js)

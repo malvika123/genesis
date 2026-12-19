@@ -181,6 +181,15 @@ function vfRainK(rec) {
   }
   return VFK.k;
 }
+// --orbital (entry 309): the slow climate cycle. East Africa's wet and dry phases at 2.7-2.5 Ma were driven by the Earth's orbit, and our
+// period is one of the named episodes of extreme variability. Over a long run the rain record is multiplied by a slow swing of this period
+// and amplitude; over a single year it is almost flat, so a one-year run is unchanged in character. Nothing else is touched: the shape of
+// the seasons, the storms and the soil all follow from the rain as before.
+function orbitalK() {
+  if (!SOC.orbital) return 1;
+  const yrs = tick / TY, P = SOC.orbitalPeriod || LV(LAWS.illness.orbitalPeriodYears), A = SOC.orbitalAmp || LV(LAWS.illness.orbitalAmplitude);
+  return 1 + A * Math.sin((2 * Math.PI * (yrs + (SOC.orbitalPhase || 0) * P)) / P);
+}
 function vfIdx(len) {
   return SOC.weatherYear ? Math.floor((tick * 288) / TY) % len : tick % len;
 }
@@ -221,7 +230,7 @@ function updateWeather() {
   const n = W * H;
   for (let y = 0; y < H; y++) LIFT[y] = lift(y);
   for (let x = 0; x < W; x++) NIGHT[x] = isNightAt(x) ? 1 : 0;
-  const VRAIN = SOC.valley ? (() => { const rec = VALLEY_FORCE[SOC.valleySeed % VALLEY_FORCE.length]; return rec.rain[vfIdx(rec.rain.length)] * SOC.valleyRainScale * vfRainK(rec); })() : 0;
+  const VRAIN = SOC.valley ? (() => { const rec = VALLEY_FORCE[SOC.valleySeed % VALLEY_FORCE.length]; return rec.rain[vfIdx(rec.rain.length)] * SOC.valleyRainScale * vfRainK(rec) * orbitalK(); })() : 0;
   // --ears (entry 270): in the valley the rain comes from a station record, and the model's own storm clouds almost never form there, so
   // it rained without thunder (entry 265: no lightning at all in 60 days). Rain in East Africa falls mostly in thunderstorms, and thunder
   // days follow the rainy seasons (Kenya 1987-2017: many in March-May and October-December, very few in June-August). So here lightning
@@ -235,7 +244,7 @@ function updateWeather() {
   if ((SOC.ears || lwF) && SOC.valley && VRAIN > 0 && typeof STRIKESND !== 'undefined' && (!spinning || lwF)) {
     const rec = VALLEY_FORCE[SOC.valleySeed % VALLEY_FORCE.length];
     if (!VLT || VLT.rec !== rec) { let m = 0; for (const v of rec.rain) m += v; VLT = { rec, m: m / rec.rain.length }; }
-    let lam = (SOC.cgDensity * W * H * 0.0625 * VRAIN) / (VLT.m * SOC.valleyRainScale * vfRainK(rec) * TY);
+    let lam = (SOC.cgDensity * W * H * 0.0625 * VRAIN) / (VLT.m * SOC.valleyRainScale * vfRainK(rec) * orbitalK() * TY); // the strike count follows the rain, so the slow cycle must divide out here too
     for (; lam > 0; lam -= 1)
       if (lam >= 1 || rnd() < lam) {
         const sx = (rnd() * W) | 0, sy = (rnd() * H) | 0;
