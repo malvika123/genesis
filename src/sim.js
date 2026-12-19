@@ -222,7 +222,7 @@ function sim() {
       // --feces (entry 271 fix): the thirst-days drain was set from human losses without drinking, which already hold about 150 mL a day of
       // stool water at 70 kg (100-200 mL: US National Academies DRI; Brandis, Fluid Physiology); with --feces the stool's water is lost when it
       // is passed, so that human share (0.15 L / (0.0009 x 70 kg) = 2.4 units a day at any body size) is taken out of the drain here.
-      if (a.sp === 0 && (SOC.malaria || SOC.helminths || SOC.snakes || SOC.carcassDisease)) illnessStep(a); // entry 303: illnesses of the time (illness.js)
+      if (a.sp === 0 && (SOC.malaria || SOC.helminths || SOC.snakes || SOC.carcassDisease || SOC.cancer)) illnessStep(a); // entry 303: illnesses of the time (illness.js)
       if (LW('body') && a.sp === 0) bodyWaterStep(a, df); // --laws (entry 286): the water budget by its parts (body.js)
       else { const w0 = a.w; a.w -= (((SOC.thirstDays > 0 && a.sp === 0 ? 100 / SOC.thirstDays : S.dW) - (SOC.feces > 0 && SOC.fecesNet && a.sp === 0 ? 0.15 / (0.0009 * 70) : 0)) / DAY) * df; wl(a, a.w - w0, 'drain'); } // --thirst-days D (entry 237, off = 0): a full body empties in D days without drinking (people: about a week in comfort, about 3 days in heat with the heat drain below; Tipton 2025); off, 4 a day = 25 days
     }

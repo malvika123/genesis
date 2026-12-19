@@ -595,6 +595,10 @@ Constants of physics, the properties of substances and the rates of the processe
 | carcassDays | 4 | 2 - 7 | assumption: days from the meal to the crisis |
 | carcassDeath | 0.4 | 0.2 - 0.7 | assumption: share of the ill who die (untreated gut anthrax in people is often fatal; uncertain) |
 | outbreakWetFactor | 2 | 1 - 4 | assumption: outbreaks start this many times more often in the rains than in the dry months, the same number a year (illness and some gut parasites rise in wet seasons in chimpanzees; not all studies agree: PMC6053983) |
+| cancerYearlyAt40 | 0.004 | 0.001 - 0.02 | assumption: chance a year that a cancer starts in a 40-year-old; no incidence figure for wild apes or foragers exists. Set so that cancer is virtually absent before 40, as among wild Ache (cancer is virtually unknown in non-elderly subjects; only older individuals die of it: PubMed 24228924), and kills a few percent of the few who grow old |
+| cancerAgePower | 5 | 3 - 6 | cancer incidence rises steeply with age, roughly as the fifth power (the Armitage-Doll multistage model, a textbook result; cited from knowledge, not from a page read here) |
+| cancerMonths | 6 | 2 - 18 | assumption: months from a cancer starting to death, with wasting throughout (no figure for untreated wild animals) |
+| cancerWasting | 0.25 | 0.1 - 0.5 | assumption: share added to the day's energy use at the end of that course (wasting) |
 | heatPullStart | 0.3 | 0.15 - 0.5 | assumption: felt heat (0-1) above which the inborn pull to cool shade begins; moving to a comfortable temperature is an innate behaviour in warm-blooded animals (PMC5503995), and the heat-sensing cells are responsive from birth (PMC1280572), but no threshold figure exists |
 | heatPullStrength | 3 | 1 - 6 | assumption: how strongly that pull weighs against hunger, thirst and fear (the old, unregistered value); tested at both ends |
 | fallPerNight | 0.0003 | 0.0001 - 0.002 | assumption: chance a night of a fall from the sleeping tree: about one in 9 years (Taï: 12 falls observed in 17 years in one community, an undercount; Kibale: 10% of found corpses died of falls: PMC10550937) |

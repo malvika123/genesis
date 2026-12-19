@@ -12,7 +12,7 @@
 //  --falls-real: falls from a sleeping tree at the rate seen in wild chimpanzees, not the old rate (sim.js).
 // Copyright (c) 2026 Malvika Sen. MIT License.
 
-const ILL = { malaria: 0, worms: 0, bites: 0, biteDeaths: 0, carcassSick: 0, carcassDeaths: 0 }; // counts for the run's summary
+const ILL = { malaria: 0, worms: 0, bites: 0, biteDeaths: 0, carcassSick: 0, carcassDeaths: 0, cancers: 0, cancerDeaths: 0 }; // counts for the run's summary
 function illLV(k) { return LV(LAWS.illness[k]); }
 function illnessStep(a) {
   if (a.sp !== 0 || a.dead) return;
@@ -49,6 +49,25 @@ function illnessStep(a) {
       ouch(a, 0.8, 'snake');
       if (rnd() < illLV('biteDeath')) { a.dead = true; a.cause = 'snakebite'; ILL.biteDeaths++; }
       else { a.hp -= 20; a.painA = Math.min(1, (a.painA || 0) + 0.8); }
+    }
+  }
+  // --cancer (entry 305; the owner, 20 Dec 2026: leaving out something real makes a different world): hominins of this time got cancer
+  // (a malignant bone cancer in a Swartkrans foot bone, 1.8-1.6 Ma: Odes et al. 2016; a benign spinal tumour in the sediba child, about
+  // 1.98 Ma). It is a disease of age: a yearly chance rising as a steep power of age, then months of wasting, then death. At an ape-like
+  // lifespan this should kill almost nobody - which is what the switch lets us measure instead of assert.
+  if (SOC.cancer) {
+    if (a.cancer > 0) {
+      a.cancer--;
+      const course = 1 - a.cancer / (illLV('cancerMonths') * 30 * DAY), e0 = a.e;
+      a.e = Math.max(0, a.e - drainStep * illLV('cancerWasting') * course); el(a, a.e - e0, 9004);
+      if (a.cancer === 0) { a.dead = true; a.cause = 'cancer'; ILL.cancerDeaths = (ILL.cancerDeaths || 0) + 1; }
+    } else if (tick % DAY === 0 && !a.hadCancer) {
+      const yrs = a.age / TY;
+      if (rnd() < (illLV('cancerYearlyAt40') / 365) * Math.pow(yrs / 40, illLV('cancerAgePower'))) {
+        a.cancer = illLV('cancerMonths') * 30 * DAY; a.hadCancer = 1;
+        ILL.cancers = (ILL.cancers || 0) + 1;
+        a.ev[0] = 'a growth began inside it on day ' + Math.floor(tick / DAY);
+      }
     }
   }
   // carcass-borne illness: sick some days after eating from a diseased carcass, then dies with a chance or recovers

@@ -23,3 +23,15 @@ test('with all illnesses on, a world runs; malaria and worms appear; stores stay
   assert.ok(ag.some((a) => (a.worm || 0) > 0), 'nobody picked up worms');
   for (const a of ag) assert.ok(a.e >= 0 && a.e <= 100 && Number.isFinite(a.e), 'energy out of range');
 });
+
+test('cancer is a disease of age: the yearly chance is negligible young and rises steeply', () => {
+  const ctx = {}; vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'src', 'laws.js'), 'utf8').replace(/^const /gm, 'var '), ctx);
+  const I = ctx.LAWS.illness, yearly = (yrs) => I.cancerYearlyAt40.v * Math.pow(yrs / 40, I.cancerAgePower.v);
+  assert.ok(yearly(20) < 0.0002, 'too much cancer at 20: ' + yearly(20));
+  assert.ok(yearly(30) < 0.001, 'too much cancer at 30: ' + yearly(30));
+  assert.ok(yearly(60) > 5 * yearly(40), 'cancer does not rise steeply with age');
+  // wild Ache: cancer virtually unknown before old age. A band of 60 with an ape lifespan should see well under one cancer a year.
+  let band = 0; for (const yrs of [5, 8, 12, 15, 18, 20, 22, 25, 28, 30, 32, 35, 38, 42, 45]) band += yearly(yrs) * 4;
+  assert.ok(band < 0.1, 'a band of 60 would see ' + band.toFixed(3) + ' cancers a year: too many for an ape lifespan');
+});

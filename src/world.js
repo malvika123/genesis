@@ -318,6 +318,7 @@ function buildWorld(cfg) {
   SOC.carcassDisease = !!cfg.carcassDisease; // --carcass-disease (entry 303)
   SOC.diseaseSeason = !!cfg.diseaseSeason; // --disease-season (entry 303)
   SOC.fallsReal = !!cfg.fallsReal; // --falls-real (entry 303)
+  SOC.cancer = !!cfg.cancer; // --cancer (entry 305, illness.js)
   SOC.shadeOnly = !!cfg.shadeOnly; // --shade-only (entry 304): the heat pull draws to shade only, not to water
   SOC.heatPullStart = cfg.heatPullStart ?? 0; // --heat-pull-start (entry 304, 0 = the registered law value)
   SOC.heatPullK = cfg.heatPullK ?? 0; // --heat-pull-strength (entry 304, 0 = the registered law value)

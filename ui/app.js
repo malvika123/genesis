@@ -364,6 +364,7 @@ function doingHTML(a, S, stage, night) {
   if (a.sp === 0 && SOC.feces > 0 && DUNG && DUNG[idx(a.x, a.y)] > 5) o += '<br>It smells of dung here';
   if (a.sp === 0 && SOC.malaria) o += '<br>Malaria: ' + (a.mal > 0 ? 'has a fever now' : 'well') + ' (bouts so far: ' + (a.malN || 0) + ')';
   if (a.sp === 0 && SOC.helminths) o += '<br>Gut worms: ' + ((a.worm || 0) < 0.05 ? 'hardly any' : (a.worm || 0) < 0.3 ? 'a few' : (a.worm || 0) < 0.6 ? 'many' : 'heavy load');
+  if (a.sp === 0 && SOC.cancer && a.cancer > 0) o += '<br>A growth inside it: wasting (' + Math.round(a.cancer / 96 / 30) + ' months left)';
   if (a.sp === 0 && SOC.carcassDisease && a.carc > 0) o += '<br>Ill after eating from a carcass';
   if (a.sp === 0 && SOC.treeHoles > 0 && typeof TH !== 'undefined' && TH && TH[idx(a.x, a.y)] > 0.05) o += '<br>Rainwater in the tree holes here' + (SOC.treeHoleL > 0 ? ' (about ' + Math.round(TH[idx(a.x, a.y)] * SOC.treeHoleL) + ' litres left)' : '');
   if (a.sp === 0 && SOC.leafSeason && typeof MOIST !== 'undefined' && MOIST) o += '<br>Leaves here are about ' + Math.round(100 * (0.55 + 0.23 * Math.min(1, Math.max(0, MOIST[idx(a.x, a.y)] / 0.5)))) + '% water';
