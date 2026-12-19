@@ -309,8 +309,13 @@ function sense(a, x, night) {
     if (l)
       for (const o of l) {
         if (o === a || o.dead) continue;
+        // --laws senses (entry 301): an unseen creature in another square (250 m or more away) is not noticed: stalking predators are found
+        // by sight and at short range (a baboon troop first saw a leopard about 20 m off; leopards hunt primates at night: Isbell et al. 2018);
+        // one in one's own square is still felt (the bolt pull, sim.js). One's own kind is still noticed unseen, by its calls (chimpanzee
+        // calls carry over 1 km), at a fraction of the strength. Before, anything within 2 squares was sensed in full, hidden or in the dark.
+        if (!seen && LW('senses') && d >= 1 && !(o.k === a.k && o.sp === a.sp)) continue;
         // anyone among thick trees is harder to spot
-        const hid = 1 - 0.6 * cover(i);
+        const hid = (1 - 0.6 * cover(i)) * (!seen && LW('senses') ? LV(LAWS.rate.unseenSense) : 1);
         if (LW('perceive')) {
           // --laws perception (entry 296): another creature is seen by what the eye takes in, not by its kind: one's own kind (bodies and
           // faces of one's own species are recognised: input 4); an animal in the water (8); otherwise by its eyes and its movement - front-

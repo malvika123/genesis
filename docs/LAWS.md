@@ -562,6 +562,7 @@ Constants of physics, the properties of substances and the rates of the processe
 | ambientQuietDb | 25 | 20 - 35 | dB, background of quiet wild country (rural night about 20-30 dB) |
 | ambientRainAddDb | 15 | 10 - 25 | dB added by rain on vegetation (rain noise about 40-50 dB) |
 | startleDb | 85 | 80 - 90 | dB at the ear that startles (humans about 80-90 dB: Davis 1984) |
+| unseenSense | 0.5 | 0.2 - 0.8 | assumption: how strongly an unseen creature in the same square is noticed by sound and smell, against seeing it (no measured figure; detection of stalking predators is mostly visual and short-range: Isbell et al. 2018) |
 | fireCrackleDb1m | 95 | 80 - 110 | assumption: a burning patch of grass and wood crackles loudly at about 95 dB at 1 m (no measured grassfire level found); animals react to fire crackle (reed frogs flee: Grafe et al. 2002; bats wake from torpor; fence lizards: Alvarez-Ruiz et al. 2023) |
 | fireCrackleHz | 1000 | 300 - 3000 | assumption: broadband crackle, taken at 1 kHz |
 | thunderDb1m | 160 | 150 - 170 | dB at 1 m equivalent (about 120 dB at 100 m; 165-180 dB near the channel) |
