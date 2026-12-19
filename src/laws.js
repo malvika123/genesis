@@ -139,6 +139,8 @@ const LAWS = (() => {
     ambientQuietDb: v(25, 'dB, background of quiet wild country (rural night about 20-30 dB)', 20, 35),
     ambientRainAddDb: v(15, 'dB added by rain on vegetation (rain noise about 40-50 dB)', 10, 25),
     startleDb: v(85, 'dB at the ear that startles (humans about 80-90 dB: Davis 1984)', 80, 90),
+    fireCrackleDb1m: v(95, 'assumption: a burning patch of grass and wood crackles loudly at about 95 dB at 1 m (no measured grassfire level found); animals react to fire crackle (reed frogs flee: Grafe et al. 2002; bats wake from torpor; fence lizards: Alvarez-Ruiz et al. 2023)', 80, 110),
+    fireCrackleHz: v(1000, 'assumption: broadband crackle, taken at 1 kHz', 300, 3000),
     thunderDb1m: v(160, 'dB at 1 m equivalent (about 120 dB at 100 m; 165-180 dB near the channel)', 150, 170),
     thunderDayKm: v(16, 'km, thunder heard by day before the acoustic shadow (NOAA: usually about 16 km)', 10, 20),
     thunderNightKm: v(25, 'km on a still night (rarely beyond 20-25 km: Met Office)', 20, 30),

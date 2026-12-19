@@ -356,7 +356,7 @@ function doingHTML(a, S, stage, night) {
   if (SOC.laws && typeof spillAt === 'function' && spillAt(idx(a.x, a.y), 'blood') > 50) o += '<br>There is blood on the ground here';
   if (a.sp === 0 && SOC.infantPull > 0 && a.sex && a.ihT > 0) o += '<br>Time spent beside other mothers\' babies: ' + Math.round(a.ihT / 4) + ' hours';
   if (a.sp === 0 && SOC.ears && a.lastSnd && tick - a.lastSnd.t < 96) {
-    const nm = { stone: 'stone striking stone', kill: 'an animal being killed', thunder: 'thunder' }[a.lastSnd.k] || a.lastSnd.k;
+    const nm = { stone: 'stone striking stone', kill: 'an animal being killed', thunder: 'thunder', fire: 'fire crackling' }[a.lastSnd.k] || a.lastSnd.k;
     o += '<br>Last heard: ' + nm + ', ' + a.lastSnd.km + ' km away' + (a.lastSnd.st ? ' — it jumped at it' : '');
   }
   if (a.sp === 0 && SOC.waterPlaces > 0) o += '<br>Water places it remembers: ' + (a.wp ? a.wp.length : 0) + (SOC.waterStrength > 0 && a.wp && a.wp.length ? ' (strongest ' + Math.round(100 * Math.max(...a.wp.map((p) => p.s ?? 0))) + '%, weakest ' + Math.round(100 * Math.min(...a.wp.map((p) => p.s ?? 0))) + '%)' : '') + (SOC.waterLasting && a.wp ? ' (expects water at ' + a.wp.filter((p) => !p.dry && p.t - p.f >= tick - p.t).length + ', knows ' + a.wp.filter((p) => p.dry).length + ' dried)' : '');

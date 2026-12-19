@@ -519,6 +519,8 @@ Constants of physics, the properties of substances and the rates of the processe
 | ambientQuietDb | 25 | 20 - 35 | dB, background of quiet wild country (rural night about 20-30 dB) |
 | ambientRainAddDb | 15 | 10 - 25 | dB added by rain on vegetation (rain noise about 40-50 dB) |
 | startleDb | 85 | 80 - 90 | dB at the ear that startles (humans about 80-90 dB: Davis 1984) |
+| fireCrackleDb1m | 95 | 80 - 110 | assumption: a burning patch of grass and wood crackles loudly at about 95 dB at 1 m (no measured grassfire level found); animals react to fire crackle (reed frogs flee: Grafe et al. 2002; bats wake from torpor; fence lizards: Alvarez-Ruiz et al. 2023) |
+| fireCrackleHz | 1000 | 300 - 3000 | assumption: broadband crackle, taken at 1 kHz |
 | thunderDb1m | 160 | 150 - 170 | dB at 1 m equivalent (about 120 dB at 100 m; 165-180 dB near the channel) |
 | thunderDayKm | 16 | 10 - 20 | km, thunder heard by day before the acoustic shadow (NOAA: usually about 16 km) |
 | thunderNightKm | 25 | 20 - 30 | km on a still night (rarely beyond 20-25 km: Met Office) |

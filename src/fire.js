@@ -162,6 +162,8 @@ function updateFire() {
     }
     FIRE[i] = f;
     next.push(i);
+    // --laws sound (entry 299): fire crackles; heard by every animal by its own ears (with --ears), louder the fiercer it burns
+    if (SOC.ears && LW('sound') && typeof STRIKESND !== 'undefined' && !(typeof SPINUP !== 'undefined' && SPINUP)) STRIKESND.push({ x: i % W, y: (i / W) | 0, a: null, L: LV(LAWS.rate.fireCrackleDb1m) + 10 * Math.log10(Math.max(0.05, f)), f: LV(LAWS.rate.fireCrackleHz), k: 'fire' });
     // spreading to the squares around: with the wind and uphill, into dry fuel
     const x = i % W,
       y = (i / W) | 0,
