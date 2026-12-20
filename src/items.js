@@ -50,6 +50,13 @@ const MAT = [
 function initItems() {
   BODIES = [];
   ROOT = new Float32Array(W * H);
+  // Work done at a place (entry 306) and fruit on the ground (entry 313). These were first created inside the sand-stream block, so they
+  // existed only when sand streams were switched on and the features silently did nothing otherwise. They belong here, with the other
+  // per-square stores that every world has.
+  WDEEP = new Float32Array(W * H); WDEEPT = new Int32Array(W * H);
+  SHELL = new Float32Array(W * H); SHELLT = new Int32Array(W * H);
+  LOOSE = new Float32Array(W * H); LOOSET = new Int32Array(W * H);
+  FALLEN = new Float32Array(W * H); FALLENT = new Int32Array(W * H);
   DUG = new Float32Array(W * H); // roots dug up with a tool, lying ready to eat (entry 85)
   soil = new Float32Array(W * H).fill(1);
   const n = W * H;
@@ -123,6 +130,13 @@ function updateItems() {
     if (tick % 4 === 0) {
       const rc = rootCap(i);
       ROOT[i] = Math.min(rc, ROOT[i] + (LW('plants') ? rc / (LV(LAWS.rate.rootRegrowDays) * DAY) : 0.0016 * rc * (SOC.clkRoot ? 288 / TY : 1)) * Math.max(0, growthAt(i))); // --laws: regrowth in real days (plants.js) // --env-clock (entry 233): set for a 288-step year; stretched to the valley year, regrowth after eating takes about two years (Cape geophytes: edible biomass fell only after three years of full harvest, Botha et al. 2022; Noongar tuber weight below pre-harvest after two years, Lullfitz et al. 2020)
+    }
+    // --fallen-fruit (entry 313): fallen fruit goes bad, and other animals take it (one decay covers both)
+    if (SOC.fallenFruit && typeof FALLEN !== 'undefined' && FALLEN && FALLEN[i] > 0) {
+      const b0 = FALLEN[i];
+      FALLEN[i] *= 1 - halfStep(LV(LAWS.illness.fruitFallenDays) * 24 * 60);
+      plantLog('fruit', FALLEN[i] - b0, 'rotted'); // to insects, microbes and the soil: outside the valley's books, but named (entry 314)
+      if (FALLEN[i] < 0.002) { plantLog('fruit', -FALLEN[i], 'rotted'); FALLEN[i] = 0; }
     }
     // --effort-counts (entry 306): part-done work at a place fades: a scoop hole slumps in, a cracked shell is eaten or rots, broken soil packs down
     if (SOC.effortCounts && typeof WDEEP !== 'undefined' && WDEEP) {

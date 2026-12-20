@@ -124,10 +124,23 @@ const OVMARGIN = 30; // squares (7.5 km)
 let OVSHIFTS = 0; // how many times the window has moved
 // every layer that holds one number per square (found by running a valley world and testing each name), as the engine keeps them
 const windowArrays = () =>
-  [alt, BURNT, cave, CLD, CONV, COOK, CT, deep, DUG, FIRE, fkind, flake, food, fruit, HUM, MOIST, nut, OLIFT, pit, poison, PUD, PW, pyrite, RAIN, river, rock, ROOT, salt, SEDGE, SLIFT, SMOL, soil, stick, stone, tcap, ter, TERM, TERMCAP, THUNDER, tree, water, YL, SPRING, TH, SAND, SUB, SEEP, TOPS, CURE, WDEEP, WDEEPT, SHELL, SHELLT, LOOSE, LOOSET, ...(PREY || []), ...(PCAP || [])].filter(
+  [alt, BURNT, cave, CLD, CONV, COOK, CT, deep, DUG, FIRE, fkind, flake, food, fruit, HUM, MOIST, nut, OLIFT, pit, poison, PUD, PW, pyrite, RAIN, river, rock, ROOT, salt, SEDGE, SLIFT, SMOL, soil, stick, stone, tcap, ter, TERM, TERMCAP, THUNDER, tree, water, YL, SPRING, TH, SAND, SUB, SEEP, TOPS, CURE, WDEEP, WDEEPT, SHELL, SHELLT, LOOSE, LOOSET, FALLEN, FALLENT, ...(PREY || []), ...(PCAP || [])].filter(
     (a) => a && a.length === W * H
   );
+// entry 314, the plant books: the valley is a window onto a larger land. When it moves, fruit scrolls out of view and new ground scrolls
+// in. Nothing is created or destroyed by that, but the standing crop inside the window changes, so it is recorded by name rather than
+// showing up as a leak. (The owner, 20 Dec 2026: nothing just vanishes in this world.)
 function shiftWindow(dx, dy) {
+  // both what hangs on the trees and what lies on the ground scroll with the land
+  const books = globalThis.__PL && typeof fruit !== 'undefined' && fruit;
+  const sumFruit = () => { let t = 0; for (let i = 0; i < fruit.length; i++) t += fruit[i] + (typeof FALLEN !== 'undefined' && FALLEN ? FALLEN[i] : 0); return t; };
+  let before = 0;
+  if (books) before = sumFruit();
+  const out = shiftWindowInner(dx, dy);
+  if (books) plantLog('fruit', sumFruit() - before, 'beyondTheWindow');
+  return out;
+}
+function shiftWindowInner(dx, dy) {
   dx = Math.round(dx);
   dy = Math.round(dy);
   if (!dx && !dy) return false;

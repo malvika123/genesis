@@ -1343,10 +1343,18 @@ function sim() {
           firsts.butcher = 1;
           log(a.name + ' cut meat from a body with a sharp stone.');
         }
+      } else if (SOC.fallenFruit && FALLEN && FALLEN[i] > 0.05 && (a.sp === 0 || a.S.omni || a.sp === 1)) {
+        // --fallen-fruit (entry 313): fruit off the ground. No climbing needed, so infants, the injured and the heavy can reach it too;
+        // plant-eaters take it as well, which is part of why it does not last.
+        let b = Math.min(FALLEN[i], 0.4);
+        { const u0 = b * 70 * MEAL(a), u = eatCap(a, u0, SOC.rateFruit); b *= u0 > 0 ? u / u0 : 1; FALLEN[i] -= b; plantLog('fruit', -b, 'eaten'); const got = Math.min(u, Math.max(0, 100 - a.e)); { const e0_ = a.e; a.e = Math.min(100, a.e + u); el(a, a.e - e0_, 1346); } ledgerEat(a, got, 'fruit'); }
+        if (hu > 0.5) a.ev[2] = 'it ate fruit off the ground after going hungry on day ' + dayN();
+        did(a, 'fruit');
+        if (a.sp === 0 && !firsts.fallen) { firsts.fallen = 1; log(a.name + ' ate fruit that had fallen to the ground.'); }
       } else if ((a.sp === 0 || a.S.omni) && fruit[i] > 0.05) {
         // fruit from the trees: more filling than leaves and roots
         let b = Math.min(fruit[i], 0.4);
-        { const u0 = b * 70 * MEAL(a), u = eatCap(a, u0, SOC.rateFruit); b *= u0 > 0 ? u / u0 : 1; fruit[i] -= b; const got = Math.min(u, Math.max(0, 100 - a.e)); { const e0_ = a.e; a.e = Math.min(100, a.e + u); el(a, a.e - e0_, 1301); } ledgerEat(a, got, 'fruit'); }
+        { const u0 = b * 70 * MEAL(a), u = eatCap(a, u0, SOC.rateFruit); b *= u0 > 0 ? u / u0 : 1; fruit[i] -= b; plantLog('fruit', -b, 'eaten'); const got = Math.min(u, Math.max(0, 100 - a.e)); { const e0_ = a.e; a.e = Math.min(100, a.e + u); el(a, a.e - e0_, 1301); } ledgerEat(a, got, 'fruit'); }
         if (hu > 0.5) a.ev[2] = 'it ate fruit after going hungry on day ' + dn;
         did(a, 'fruit');
         if (a.sp === 0 && !firsts.fruit) {
@@ -2636,7 +2644,7 @@ function fixedHabit(a) {
   const r = Math.max(2, Math.round(a.g.v)), here = idx(a.x, a.y), cx = a.x, cy = a.y;
   const edible = (i, x, y) => {
     if (water[i] || poison[i]) return false;
-    if (fruit[i] > 0.05 || COOK[i] > 0.05 || ROOT[i] > 0.05 || leafy(a, i) || (SOC.termites && TERM && TERM[i] > 0.05)) return true;
+    if (fruit[i] > 0.05 || COOK[i] > 0.05 || ROOT[i] > 0.05 || leafy(a, i) || (SOC.termites && TERM && TERM[i] > 0.05) || (SOC.fallenFruit && FALLEN && FALLEN[i] > 0.05)) return true;
     const m = meatAt(x, y, 0);
     return !!(m && !rotten(m) && m.meat > 0.05);
   };
@@ -2821,7 +2829,7 @@ function watchOthers() {
 // by chance (stronger and nearer ones more often) and becomes the remembered food place the brain already reads (a.mf, its memory region);
 // if none comes to mind it searches as before. Rates and sizes are assumptions (docs/ASSUMPTIONS.md).
 function realFoodAt(i) {
-  return fruit[i] > 0.05 || ROOT[i] > 0.05 || (TERM && TERM[i] > 0.05);
+  return fruit[i] > 0.05 || ROOT[i] > 0.05 || (TERM && TERM[i] > 0.05) || (SOC.fallenFruit && FALLEN && FALLEN[i] > 0.05);
 }
 function traceGain(a, gain) {
   const T = a.tr || (a.tr = []);

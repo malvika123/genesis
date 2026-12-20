@@ -335,6 +335,7 @@ function buildWorld(cfg) {
   SOC.carcassDisease = !!cfg.carcassDisease; // --carcass-disease (entry 303)
   SOC.diseaseSeason = !!cfg.diseaseSeason; // --disease-season (entry 303)
   SOC.fallsReal = !!cfg.fallsReal; // --falls-real (entry 303)
+  SOC.fallenFruit = !!cfg.fallenFruit; // --fallen-fruit (entry 313): ripe fruit falls to the ground instead of vanishing
   SOC.learnedEyes = !!cfg.learnedEyes; // --learned-eyes (entry 312): founders see labels (an ape upbringing we do not simulate), those born here see only light and colour
   SOC.orbital = !!cfg.orbital; // --orbital (entry 309): the slow wet-dry climate cycle
   SOC.orbitalPeriod = cfg.orbitalPeriod ?? 0; // 0 = the registered law value (precession, about 21,000 years)
@@ -536,7 +537,6 @@ function buildWorld(cfg) {
       if (lo >= 0) acc[lo] += acc[i];
     }
     SAND = new Uint8Array(n); SUB = new Float32Array(n); SEEP = new Uint16Array(n);
-    WDEEP = new Float32Array(n); WDEEPT = new Int32Array(n); SHELL = new Float32Array(n); SHELLT = new Int32Array(n); LOOSE = new Float32Array(n); LOOSET = new Int32Array(n); // entry 306
     let k = 0;
     for (const i of ord) if (acc[i] >= SOC.sandStreams && !rock[i]) { SAND[i] = 1; k++; }
     if (globalThis.__WS) globalThis.__WS.sandSquares = k; // diagnostic only

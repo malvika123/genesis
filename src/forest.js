@@ -95,12 +95,35 @@ function updateForest() {
     mN = cal ? fruitMonth(true) : 0;
   for (let i = 0; i < n; i++) {
     if (tree[i] < (SOC.coverCut > 0 ? SOC.coverCut : 0.25) || water[i]) { // --valley-cover-cut (entry 250): the 0.25 was set for the globe's 3 km squares (a forest); in a 250 m square a few trees count
+      // entry 314: this deleted the fruit standing there outright - the largest leak the plant books found (about 440 units a month).
+      // A tree that dies or sheds drops its fruit; it does not take it away. So it goes to the ground, or is at least named as lost there.
+      if (fruit[i] > 0) {
+        if (SOC.fallenFruit && FALLEN && !water[i]) { FALLEN[i] += fruit[i] * LV(LAWS.illness.fruitFallShare); FALLENT[i] = tick; plantLog('fruit', -fruit[i], 'leftTheTree'); plantLog('fruit', fruit[i] * LV(LAWS.illness.fruitFallShare), 'onTheGround'); }
+        else plantLog('fruit', -fruit[i], 'treeGoneOrFlooded');
+      }
       fruit[i] = 0;
       continue;
     }
     const g = growthAt(i),
       c = cal ? rip * FRUITCAL[latOfRow((i / W) | 0) >= 0 ? mN : mS] : 1;
-    fruit[i] = Math.min(tree[i] * 0.7, fruit[i] * keep + 0.0012 * c * tree[i] * Math.max(0, g - 0.3));
+    const was = fruit[i], grew = 0.0012 * c * tree[i] * Math.max(0, g - 0.3), left = was * (1 - keep);
+    fruit[i] = Math.min(tree[i] * 0.7, fruit[i] * keep + grew);
+    // --fallen-fruit (entry 313): ripe fruit leaving the tree used to vanish as a number. Much of it really falls, and apes eat it off the
+    // ground - at Gombe chimpanzees move to the ground in the dry season to feed on fallen fruit. A share lands here still worth eating.
+    // entry 314, the plant books: every gram is recorded against where it came from or went, and nothing leaves without a name.
+    // what the tree built this step. It can be negative when thinning cover lowers the cap and the tree can no longer hold what it has:
+    // that fruit drops, and must be recorded, not discarded (a Math.max(0, ...) here hid about 440 units a month from the books).
+    const net = fruit[i] - (was - left);
+    if (net >= 0) plantLog('fruit', net, 'ripened');
+    else { plantLog('fruit', net, 'coverThinned'); if (SOC.fallenFruit && FALLEN) { FALLEN[i] += -net * LV(LAWS.illness.fruitFallShare); FALLENT[i] = tick; plantLog('fruit', -net * LV(LAWS.illness.fruitFallShare), 'onTheGround'); } }
+    plantLog('fruit', -left, 'leftTheTree');
+    if (SOC.fallenFruit && FALLEN && left > 0) {
+      const share = LV(LAWS.illness.fruitFallShare);
+      FALLEN[i] += left * share;
+      FALLENT[i] = tick;
+      plantLog('fruit', left * share, 'onTheGround'); // still in the world, now underfoot
+      plantLog('fruit', 0, 'canopyAnimals'); // the rest went to birds, monkeys and insects: out of a world that has none of them
+    }
   }
 }
 

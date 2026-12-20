@@ -59,3 +59,30 @@ function matterCheck(people) {
   }
   return gap;
 }
+
+// The plant books (entry 314; the owner, 20 Dec 2026: "nothing just vanishes in this world, nothing ever gets created, nothing can be
+// destroyed"). Water, energy and body matter are already kept to account; the plants were not. Fruit ripened out of nothing and decayed
+// into nothing. It cannot all be kept inside the valley - fruit eaten by birds and insects really does leave a world that has no birds in
+// it - but nothing may leave WITHOUT A NAME. So every change to the standing crop is recorded against where it came from or went:
+// 'ripened' (built by the tree from soil water and sunlight), 'eaten' (by someone here), 'fell' (to the ground, still in the world),
+// 'canopyAnimals' and 'rotted' (left the valley to things we do not model). The books must then balance to the gram.
+// Active when globalThis.__PL is set. Recording only; it changes nothing.
+function plantLog(kind, amount, where) {
+  if (!globalThis.__PL || !amount) return;
+  const Q = globalThis.__PL;
+  Q[kind] = Q[kind] || {};
+  Q[kind][where] = (Q[kind][where] || 0) + amount;
+}
+// Compares the standing crop now against what the books say it should be. Returns the gap for each kind (0 = the books balance).
+function plantCheck_(standing) {
+  if (!globalThis.__PL) return null;
+  const Q = globalThis.__PL, out = {};
+  for (const kind in standing) {
+    const b = Q[kind] || {};
+    let net = 0;
+    for (const where in b) net += b[where];
+    out[kind] = +(standing[kind] - (Q['_start_' + kind] || 0) - net).toFixed(6);
+  }
+  return out;
+}
+

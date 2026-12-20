@@ -19,6 +19,7 @@ let HUM, // water vapour in the air
   SAND = null, // --sand-streams (entry 276): 1 on a seasonal sandy stream bed
   SUB = null, // water held in the sand of a stream bed, 0-1
   SEEP = null, // steps left of a dug scoop hole holding water
+  FALLEN = null, FALLENT = null, // --fallen-fruit (entry 313): ripe fruit that fell to the ground here, and when it last fell
   WDEEP = null, WDEEPT = null, // --effort-counts (entry 306): how deep a scoop hole has been dug in a sand bed, and when it was last worked
   SHELL = null, SHELLT = null, // damage to the nuts lying here, and when last struck
   LOOSE = null, LOOSET = null, // how far the soil here has been broken for roots, and when last dug

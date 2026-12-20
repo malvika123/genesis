@@ -273,9 +273,10 @@ function sense(a, x, night) {
       }
       // people also see fruit on the trees as food
       // and herbivores can browse the trees
+      const fall = SOC.fallenFruit && typeof FALLEN !== 'undefined' && FALLEN ? FALLEN[i] * 1.4 : 0; // entry 313: fruit on the ground is food in plain sight
       const f =
         (a.sp === 0
-          ? Math.max(GRASSEYE * food[i], fruit[i] * 1.4, COOK[i] * 1.6, 0.6 * ROOT[i], SOC.termites ? 0.5 * TERM[i] : 0)
+          ? Math.max(GRASSEYE * food[i], fruit[i] * 1.4, COOK[i] * 1.6, fall, 0.6 * ROOT[i], SOC.termites ? 0.5 * TERM[i] : 0)
           : a.S.omni
           ? Math.max(food[i], fruit[i] * 1.4, COOK[i] * 1.6)
           : a.sp === 1
@@ -443,7 +444,7 @@ function sense(a, x, night) {
   x[HB + 2] = pa;
   x[HB + 3] = ma;
   // what a person finds underfoot, by sight and smell: the leaves of a plant with roots below, and a body
-  x[FOODIN] = a.sp === 0 && !water[here] ? Math.min(1, ROOT[here] * 2) : 0;
+  x[FOODIN] = a.sp === 0 && !water[here] ? Math.min(1, Math.max(ROOT[here] * 2, SOC.fallenFruit && typeof FALLEN !== 'undefined' && FALLEN ? FALLEN[here] * 2 : 0)) : 0; // entry 313: fallen fruit is found underfoot too
   {
     const m = a.sp === 0 || a.sp === 2 ? meatAt(a.x, a.y, a.sp === 0 ? 0 : 2) : null;
     x[FOODIN + 1] = m ? Math.min(1, m.meat) * (rotten(m) ? 0.5 : 1) : 0;
