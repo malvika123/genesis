@@ -134,7 +134,8 @@ function updateItems() {
     // --fallen-fruit (entry 313): fallen fruit goes bad, and other animals take it (one decay covers both)
     if (SOC.fallenFruit && typeof FALLEN !== 'undefined' && FALLEN && FALLEN[i] > 0) {
       const b0 = FALLEN[i];
-      FALLEN[i] *= 1 - halfStep(LV(LAWS.illness.fruitFallenDays) * 24 * 60);
+      // --one-decay (entry 316): one rotting law for everything - warmth doubles it every 10 C and it needs water (laws.js).
+      FALLEN[i] *= 1 - (SOC.oneDecay ? decayShare(LAWS.subst.fruit, cellT(i), MOIST ? MOIST[i] : 1) : halfStep(LV(LAWS.illness.fruitFallenDays) * 24 * 60));
       plantLog('fruit', FALLEN[i] - b0, 'rotted'); // to insects, microbes and the soil: outside the valley's books, but named (entry 314)
       if (FALLEN[i] < 0.002) { plantLog('fruit', -FALLEN[i], 'rotted'); FALLEN[i] = 0; }
     }
@@ -150,10 +151,21 @@ function updateItems() {
       continue;
     }
     // nuts ripen in the growing season and slowly rot or are carried off
-    nut[i] = Math.min(c, nut[i] * 0.9998 + 0.0008 * tree[i] * Math.max(0, growthAt(i) - 0.3));
+    // entry 316: nuts rot by the same law, so a hot wet month takes more of them than a cool dry one (it was a flat 0.9998 a step)
+    nut[i] = Math.min(c, nut[i] * (1 - (SOC.oneDecay ? decayShare(LAWS.subst.nut, cellT(i), MOIST ? MOIST[i] : 1) : 0.0002)) + 0.0008 * tree[i] * Math.max(0, growthAt(i) - 0.3));
     // branches fall in the forest and slowly rot
-    if (tree[i] > 0.3 && stick[i] < 4 && rnd() < 0.0002 * tree[i]) stick[i]++;
-    else if (stick[i] && rnd() < (stick[i] > 4 ? 0.0003 : 0.00003)) stick[i]--; // a heap settles and rots faster: a shelter needs keeping up
+    // --branch-fall (entry 315): branches come down by the falling law, not by a flat chance. A dead branch is barely held, so its own
+    // weight and the wind decide: still days drop few, storms bring many down. The savanna record puts wood fall at about 285-1,400 kg a
+    // hectare a year, with peaks in the rainy season when the storms are (Nigeria, Guinea savanna). --no-branch-fall keeps the old rule.
+    if (SOC.branchFall) {
+      if (tree[i] > 0.3 && stick[i] < 4) {
+        const wind = typeof windAt === 'function' ? (() => { const [u, v] = windAt((i / W) | 0); return Math.hypot(u, v) * 20; })() : 0,
+          m = LV(LAWS.fall.deadBranchKg),
+          p = fallShare(m, LAWS.subst.wood, 0.9, wind) * LV(LAWS.fall.branchDeadShare) * tree[i];
+        if (rnd() < p) stick[i]++;
+      }
+    } else if (tree[i] > 0.3 && stick[i] < 4 && rnd() < 0.0002 * tree[i]) stick[i]++;
+    else if (stick[i] && rnd() < (SOC.oneDecay ? decayShare(LAWS.subst.wood, cellT(i), MOIST ? MOIST[i] : 1) * (stick[i] > 4 ? 10 : 1) : stick[i] > 4 ? 0.0003 : 0.00003)) stick[i]--; // entry 316: wood rots by the one law; a heap still settles and rots faster, so a shelter needs keeping up
   }
 }
 

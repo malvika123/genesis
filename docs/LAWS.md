@@ -7,6 +7,9 @@ Constants of physics, the properties of substances and the rates of the processe
 | Constant | Value | Range | Source |
 |---|---|---|---|
 | g | 9.81 | - | standard gravity, m/s2 |
+| q10 | 2 | 1.5 - 3 | how much faster living processes run for each 10 C of warmth: decay roughly doubles (the Q10 rule; the carcass rule in items.js already uses 2) |
+| airDensity | 1.2 | - | kg/m3, air at about 20 C at sea level |
+| dragCoef | 0.8 | 0.4 - 1.3 | drag coefficient of a blunt body such as a leaf, fruit or branch (a sphere is 0.47, a flat plate about 1.2) |
 | waterDensity | 1000 | - | kg/m3 at about 4-25 C |
 | latentHeatWater | 2450000 | - | J/kg, evaporation of water at about 20-30 C |
 | soundSpeed | 343 | - | m/s in air at 20 C (331 + 0.6 x C) |
@@ -136,6 +139,7 @@ Constants of physics, the properties of substances and the rates of the processe
 | irritant | 0.5 | 0.3 - 0.8 | assumption: smell and skin irritation |
 | pathogen | 1 | - | faecal-oral route: the reference substance |
 | hard | 0 | - | base default |
+| decayDaysAt20 | 30 | - | assumption: dung beetles and rain break a pat down in about a month (entry 266 used its own rate) |
 
 ## mud (paste; family Paste)
 
@@ -211,6 +215,9 @@ Constants of physics, the properties of substances and the rates of the processe
 | irritant | 0 | - | base default |
 | pathogen | 0 | - | base default |
 | hard | 0.05 | - | soft |
+| decayDaysAt20 | 60 | - | assumption: fallen leaves break down over a couple of months in a warm wet season, far slower when dry |
+| areaPerKg | 10 | 5 - 20 | m2 of leaf a kg of leaf: the specific leaf area, a standard plant trait, about 5-20 m2/kg in savanna trees. Needed because a leaf is a thin sheet, not a compact lump: taking its area from mass and density would make it almost immune to wind |
+| holdN | 0.6 | 0.1 - 3 | assumption: newtons needed to tear a leaf from its stalk while it is healthy; it falls to near nothing as the leaf dries and the plant cuts it loose (abscission). No measured figure found; set with the others so that leaf fall comes out near the savanna record of about 1,500-3,000 kg a hectare a year |
 
 ## grass (solid; family Solid)
 
@@ -261,6 +268,8 @@ Constants of physics, the properties of substances and the rates of the processe
 | irritant | 0 | - | base default |
 | pathogen | 0 | - | base default |
 | hard | 0.5 | 0.3 - 0.6 | assumption: wood about Mohs 2-3 scaled |
+| decayDaysAt20 | 1500 | - | assumption: a fallen branch takes a few years to rot away |
+| holdN | 400 | 50 - 2000 | assumption: newtons needed to break a living branch from a tree; a dead or rotten one holds far less. Set so that branch fall comes out near the savanna record of about 285-1,400 kg a hectare a year |
 
 ## stone (solid; family Solid)
 
@@ -311,6 +320,8 @@ Constants of physics, the properties of substances and the rates of the processe
 | irritant | 0 | - | base default |
 | pathogen | 0 | - | base default |
 | hard | 0.05 | - | soft |
+| decayDaysAt20 | 4 | - | assumption: fallen fruit in tropical heat, taking insects and microbes together (entry 313) |
+| holdN | 1.5 | 0.2 - 8 | assumption: newtons needed to pull ripe fruit from its stalk; the plant weakens it as the fruit ripens (abscission), which is why ripe fruit falls. No measured figure found |
 
 ## root (solid; family Solid)
 
@@ -361,6 +372,7 @@ Constants of physics, the properties of substances and the rates of the processe
 | irritant | 0 | - | base default |
 | pathogen | 0 | - | base default |
 | hard | 0.05 | - | soft |
+| decayDaysAt20 | 2 | - | flesh goes off in about two days at 20 C (the carcass rule already in the model, entry 80) |
 
 ## marrow (solid; family Solid)
 
@@ -411,6 +423,7 @@ Constants of physics, the properties of substances and the rates of the processe
 | irritant | 0 | - | base default |
 | pathogen | 0 | - | base default |
 | hard | 0.3 | - | the kernel; the shell is far harder |
+| decayDaysAt20 | 400 | - | assumption: a hard shell protects the kernel for many months |
 
 ## insect (solid; family Solid)
 
