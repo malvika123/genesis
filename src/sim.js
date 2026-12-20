@@ -28,7 +28,7 @@ function envSpinup(days) {
     updateClimate();
     updateWeather();
     updateForest();
-    updateItems();
+    updateItems(); rotEverything(); // entry 317: one rotting process over every substance (stuff.js)
     updateFire();
     growGrass();
   }
@@ -43,7 +43,7 @@ function sim() {
   updateClimate();
   updateWeather();
   updateForest();
-  updateItems();
+  updateItems(); rotEverything(); // entry 317
   updateBodies();
   passCalls();
   passStrikes(); // --strike-sound (entry 265)

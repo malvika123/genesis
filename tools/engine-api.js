@@ -25,6 +25,7 @@ return {
   alt: () => alt,
   illness: () => ILL,
   dreamKids: () => DREAMKIDS,
+  stuff: () => stuffHere(),
   plantBooks: () => (globalThis.__PL ? JSON.parse(JSON.stringify(globalThis.__PL)) : null),
   plantCheck: (standing) => plantCheck_(standing),
   foodIn: () => (globalThis.__FOOD ? globalThis.__FOOD.units || 0 : 0),

@@ -135,7 +135,8 @@ function updateItems() {
     if (SOC.fallenFruit && typeof FALLEN !== 'undefined' && FALLEN && FALLEN[i] > 0) {
       const b0 = FALLEN[i];
       // --one-decay (entry 316): one rotting law for everything - warmth doubles it every 10 C and it needs water (laws.js).
-      FALLEN[i] *= 1 - (SOC.oneDecay ? decayShare(LAWS.subst.fruit, cellT(i), MOIST ? MOIST[i] : 1) : halfStep(LV(LAWS.illness.fruitFallenDays) * 24 * 60));
+      // entry 317: with --one-decay the rotting is done by the one process that sweeps every substance (stuff.js), not named here
+      if (!SOC.oneDecay) FALLEN[i] *= 1 - halfStep(LV(LAWS.illness.fruitFallenDays) * 24 * 60);
       plantLog('fruit', FALLEN[i] - b0, 'rotted'); // to insects, microbes and the soil: outside the valley's books, but named (entry 314)
       if (FALLEN[i] < 0.002) { plantLog('fruit', -FALLEN[i], 'rotted'); FALLEN[i] = 0; }
     }
@@ -152,7 +153,7 @@ function updateItems() {
     }
     // nuts ripen in the growing season and slowly rot or are carried off
     // entry 316: nuts rot by the same law, so a hot wet month takes more of them than a cool dry one (it was a flat 0.9998 a step)
-    nut[i] = Math.min(c, nut[i] * (1 - (SOC.oneDecay ? decayShare(LAWS.subst.nut, cellT(i), MOIST ? MOIST[i] : 1) : 0.0002)) + 0.0008 * tree[i] * Math.max(0, growthAt(i) - 0.3));
+    nut[i] = Math.min(c, nut[i] * (1 - (SOC.oneDecay ? 0 : 0.0002)) + 0.0008 * tree[i] * Math.max(0, growthAt(i) - 0.3)); // entry 317: rotting is swept by substance in stuff.js
     // branches fall in the forest and slowly rot
     // --branch-fall (entry 315): branches come down by the falling law, not by a flat chance. A dead branch is barely held, so its own
     // weight and the wind decide: still days drop few, storms bring many down. The savanna record puts wood fall at about 285-1,400 kg a
@@ -165,7 +166,7 @@ function updateItems() {
         if (rnd() < p) stick[i]++;
       }
     } else if (tree[i] > 0.3 && stick[i] < 4 && rnd() < 0.0002 * tree[i]) stick[i]++;
-    else if (stick[i] && rnd() < (SOC.oneDecay ? decayShare(LAWS.subst.wood, cellT(i), MOIST ? MOIST[i] : 1) * (stick[i] > 4 ? 10 : 1) : stick[i] > 4 ? 0.0003 : 0.00003)) stick[i]--; // entry 316: wood rots by the one law; a heap still settles and rots faster, so a shelter needs keeping up
+    else if (!SOC.oneDecay && stick[i] && rnd() < (stick[i] > 4 ? 0.0003 : 0.00003)) stick[i]--; // entry 317: wood is swept by substance in stuff.js (a heap still settles faster: backlog): wood rots by the one law; a heap still settles and rots faster, so a shelter needs keeping up
   }
 }
 
