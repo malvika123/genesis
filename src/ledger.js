@@ -86,3 +86,22 @@ function plantCheck_(standing) {
   return out;
 }
 
+// The land's water books (entry 319; the owner, 20 Dec 2026: "rain just can't happen, it happens because of the rain cycle"). Rain enters the
+// valley from outside - a 50 km valley's weather is made by an atmosphere we do not simulate, so it comes from the Gona record rather than
+// from a toy cycle of our own, and that is declared. But once it has fallen, every drop must be followed: into the soil, the pans, the sand
+// beds, the tree holes and the river, and out again by evaporation, by seeping away below, or down a throat. Nothing may appear from nowhere
+// or vanish into it. Recorded in millimetres over the whole valley. Active when globalThis.__LW is set; recording only.
+function landWater(where, mm) {
+  if (!globalThis.__LW || !mm) return;
+  const Q = globalThis.__LW;
+  Q[where] = (Q[where] || 0) + mm;
+}
+// Compares the water standing on and in the land now against what the books say should be there.
+function landWaterCheck(standingMm) {
+  if (!globalThis.__LW) return null;
+  const Q = globalThis.__LW;
+  let net = 0;
+  for (const k in Q) if (k !== 'start') net += Q[k];
+  return +(standingMm - (Q.start || 0) - net).toFixed(6);
+}
+

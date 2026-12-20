@@ -28,6 +28,7 @@ return {
   stuff: () => stuffHere(),
   plantBooks: () => (globalThis.__PL ? JSON.parse(JSON.stringify(globalThis.__PL)) : null),
   plantCheck: (standing) => plantCheck_(standing),
+  landWaterCheck: (mm) => landWaterCheck(mm),
   foodIn: () => (globalThis.__FOOD ? globalThis.__FOOD.units || 0 : 0),
   startLog: () => { HUNTLOG = []; }, huntLog: () => HUNTLOG,
   prey: () => ({ PREY, PCAP, PARK, PREYSTAT, preyTotal: () => preyTotal() }),

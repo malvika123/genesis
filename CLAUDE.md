@@ -47,6 +47,28 @@ That means, for example:
 - The main scenario is early hominins, East Africa, about 2.5 million years ago (`docs/HOMININ-PLAN.md`);
   the aim is to run down the generations and compare with the real record.
 
+## Nothing happens without a cause (the owner, 20 Dec 2026)
+
+Every change in the world must be caused by something in the world — and the cause must be *visible*, not traced down to atoms.
+
+- A stone lies there because the ground it eroded from is above it, or a river carried it; a stone moves because somebody picked
+  it up. Fruit falls because its weight and the wind beat what held it. A branch comes down in a storm, not on a flat chance.
+- Nothing is created and nothing is destroyed, only moved or changed. Matter that leaves the model (fruit taken by birds we do not
+  simulate, leaves rotting into soil) must leave **by name**, recorded, never by vanishing. The books must balance — `plantLog`
+  and `plantCheck_` in `src/ledger.js`, with the water, energy and matter ledgers.
+- **Where to stop:** at causes a person standing there could see. Wind, weight, animals, hunger, illness, rot. Not molecules, not
+  chemistry below what the evidence gives us.
+- A bare `rnd() < p` with no named cause is the smell of a missing reason. The chance is fine; what it stands for must be stated.
+
+## Laws act on properties, not on named things (the owner, 20 Dec 2026)
+
+A law is written once and applied to everything that carries the property, never called thing by thing.
+
+- `src/stuff.js` is the one place that says what stuff the world holds and what substance each is made of. Processes sweep it and
+  read properties: rotting reads `decayDaysAt20`, falling reads `density` and `holdN`, burning reads `heatMJkg`.
+- Add a new kind of stuff there once, and every property-driven process picks it up. A process that names fruit, nuts or wood is a
+  rule wearing a law's clothes — that is how fallen fruit came to sit outside the weather for a day.
+
 ## Principles of the mind (the owner, Nov 2026; checked against evidence)
 
 - **Fear is the teacher.** One painful experience can teach a lifelong fear (single-trial fear learning; monkeys learn

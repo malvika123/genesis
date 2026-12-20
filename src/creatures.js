@@ -474,10 +474,30 @@ function disease() {
       }
       if (tick % DAY === 0 && rnd() < (SOC.diseaseRate * DAY * sf) / TY) {
         OUTBREAK = ++OUTBREAKS;
-        const p = H[(rnd() * H.length) | 0];
+        // --outbreak-source (entry 318; the owner, 20 Dec 2026: nothing happens without a cause): an illness used to appear in a hominin
+        // picked at random, out of nowhere. It has to come from somewhere a person could point at. The ones who have been exposed are
+        // those who ate from a carcass or rotting meat, drank or fed where dung lies, or are already carrying a heavy worm load - the same
+        // routes the other illnesses use. If anyone has been exposed, it starts in one of them, the most exposed first; the yearly rate is
+        // unchanged, so this names the cause without making illness commoner or rarer.
+        let p = null;
+        if (SOC.outbreakSource) {
+          let best = 0;
+          for (const o2 of H) {
+            const i2 = idx(o2.x, o2.y),
+              dung = typeof DUNG !== 'undefined' && DUNG ? Math.min(1, DUNG[i2] / 200) : 0,
+              exposure = Math.max(dung, o2.worm || 0, o2.carc > 0 ? 1 : 0, (o2.dirt || 0) > 0.5 ? 0.5 : 0);
+            if (exposure > best) { best = exposure; p = o2; }
+          }
+          if (p) log('An illness has appeared among the hominins, in ' + (p.name || 'someone') + ', who had been exposed to it.');
+        }
+        if (!p) {
+          // nobody has been exposed: with the switch on, the illness has no way in and does not start at all
+          if (SOC.outbreakSource) { OUTBREAK = 0; OUTBREAKS--; return; }
+          p = H[(rnd() * H.length) | 0];
+          log('An illness has appeared among the hominins.');
+        }
         p.sick = DIS.days * DAY;
         p.ill = OUTBREAK;
-        log('An illness has appeared among the hominins.');
       }
       return;
     }

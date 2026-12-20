@@ -328,6 +328,15 @@ function updateWeather() {
       const pet = lwH ? petStep(i) : 0; // --laws (entry 288): the weather's evaporation, the same for every store (hydro.js)
       const loss = lwH && SOC.valley && SOC.weatherYear ? (pet / SOC.soilCapMm) * MOIST[i] * (1 - 0.4 * (tree ? tree[i] : 0)) + (0.2 / DAY) * Math.max(0, MOIST[i] - 0.8) : SOC.valley && SOC.weatherYear ? (SOC.petMm / (SOC.soilCapMm * TY)) * MOIST[i] * (1 - 0.4 * (tree ? tree[i] : 0)) + (0.2 / DAY) * Math.max(0, MOIST[i] - 0.8) : 0.0006;
       const m = MOIST[i] + r * 1.2 - loss;
+      // entry 319, the land's water books: rain comes in from outside the valley (the Gona record), and what the soil cannot hold runs off
+      // or drains away. Every millimetre is recorded against where it came from or went, in millimetres over the whole valley.
+      if (globalThis.__LW) {
+        const cap = SOC.soilCapMm / (W * H);
+        landWater('rainFromOutside', r * 1.2 * cap);
+        landWater('evaporatedAndDrained', -Math.min(MOIST[i], loss) * cap);
+        if (m > 1) landWater('ranOffTheSoil', -(m - 1) * cap);
+        if (m < 0) landWater('soilWentDry', -m * cap); // the soil cannot go below empty: what the sums asked for was not there
+      }
       MOIST[i] = clamp(m, 0, 1);
       if (lwF2) {
         // --laws fire (entry 302): the grass's own top soil (a small store: the same rain, the weather's evaporation) and its curing: dry top

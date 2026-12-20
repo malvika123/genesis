@@ -132,12 +132,19 @@ const windowArrays = () =>
 // showing up as a leak. (The owner, 20 Dec 2026: nothing just vanishes in this world.)
 function shiftWindow(dx, dy) {
   // both what hangs on the trees and what lies on the ground scroll with the land
+  // When the valley window moves, whatever stands on the land scrolls out of view and new ground scrolls in. Nothing is created or
+  // destroyed by that, but what is inside the window changes, so it is recorded by name in each set of books (entries 314, 319).
   const books = globalThis.__PL && typeof fruit !== 'undefined' && fruit;
+  const wbooks = globalThis.__LW && typeof MOIST !== 'undefined' && MOIST;
+  const sumSoil = () => { const cap = SOC.soilCapMm / (W * H); let t = 0; for (let i = 0; i < MOIST.length; i++) t += MOIST[i] * cap; return t; };
+  let soilBefore = 0;
+  if (wbooks) soilBefore = sumSoil();
   const sumFruit = () => { let t = 0; for (let i = 0; i < fruit.length; i++) t += fruit[i] + (typeof FALLEN !== 'undefined' && FALLEN ? FALLEN[i] : 0); return t; };
   let before = 0;
   if (books) before = sumFruit();
   const out = shiftWindowInner(dx, dy);
   if (books) plantLog('fruit', sumFruit() - before, 'beyondTheWindow');
+  if (wbooks) landWater('beyondTheWindow', sumSoil() - soilBefore);
   return out;
 }
 function shiftWindowInner(dx, dy) {

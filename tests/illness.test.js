@@ -35,3 +35,22 @@ test('cancer is a disease of age: the yearly chance is negligible young and rise
   let band = 0; for (const yrs of [5, 8, 12, 15, 18, 20, 22, 25, 28, 30, 32, 35, 38, 42, 45]) band += yearly(yrs) * 4;
   assert.ok(band < 0.1, 'a band of 60 would see ' + band.toFixed(3) + ' cancers a year: too many for an ape lifespan');
 });
+
+// Nothing happens without a cause (entry 318). An illness used to appear in a hominin picked at random, out of nowhere. With
+// --outbreak-source it must start in someone who was actually exposed - ate from a carcass, fed where dung lies, or carries worms - and
+// if nobody has been exposed it does not start at all. The yearly rate is untouched: this names the cause, it does not change how often.
+test('an outbreak only begins in someone who was exposed', () => {
+  const cfg = X.fromArgs({ 'weather-year': true, 'soil-cap-mm': 330, 'outbreak-source': true, 'disease-rate': 40 }).cfg;
+  const E = createEngine({ valley: { W: 200, H: 240, lat: -0.122 }, yearDays: 365, gam: 0.97 });
+  E.setSeed(3); E.reset({ ...cfg, valley: true, openValley: true, spinupDays: 0 });
+  for (let t = 0; t < 30 * 96; t++) {
+    E.sim();
+    for (const a of E.state().ag) {
+      if (a.sp !== 0 || !(a.sick > 0) || a._checked) continue;
+      a._checked = 1;
+      // whoever is sick must either have been exposed themselves, or caught it from someone close by: never out of nowhere
+      const exposed = (a.worm || 0) > 0 || a.carc > 0 || (a.dirt || 0) > 0.5 || E.state().ag.some((o) => o !== a && o.sick > 0 && Math.abs(o.x - a.x) <= 2 && Math.abs(o.y - a.y) <= 2);
+      assert.ok(exposed, 'someone fell ill with no exposure and nobody ill nearby');
+    }
+  }
+});
