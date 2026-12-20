@@ -84,6 +84,7 @@ const wx = (x) => (x >= 0 && x < W ? x : ((x % W) + W) % W),
   isNight = () => isNightAt(0);
 let MOISTY = null, // on the real Earth: each square's soil moisture averaged over the year before the world begins
   DRYLAND = 0.12; // below this the ground is desert
+let DREAMKIDS = 0; // entry 312: how many children the dream raised to start the real world (measuring only)
 let BANDAT = null; // where the first band made camp: [x, y]
 let events = []; // everything the log has ever said, with when: for the timeline
 // Which world this is: early hominins about 2.5 million years ago (the default), or Homo sapiens 70,000

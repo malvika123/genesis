@@ -24,6 +24,8 @@ return {
   fire: () => ({ FIRE, SMOL, BURNT, COOK, fireStats, BURNING, dryness, fuelOf, ignite, pyrite }),
   alt: () => alt,
   illness: () => ILL,
+  dreamKids: () => DREAMKIDS,
+  foodIn: () => (globalThis.__FOOD ? globalThis.__FOOD.units || 0 : 0),
   startLog: () => { HUNTLOG = []; }, huntLog: () => HUNTLOG,
   prey: () => ({ PREY, PCAP, PARK, PREYSTAT, preyTotal: () => preyTotal() }),
   social: () => ({ ouch, watchOthers, imitate, imitateVoice }),

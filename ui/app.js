@@ -364,6 +364,7 @@ function doingHTML(a, S, stage, night) {
   if (a.sp === 0 && SOC.feces > 0 && DUNG && DUNG[idx(a.x, a.y)] > 5) o += '<br>It smells of dung here';
   if (a.sp === 0 && SOC.malaria) o += '<br>Malaria: ' + (a.mal > 0 ? 'has a fever now' : 'well') + ' (bouts so far: ' + (a.malN || 0) + ')';
   if (a.sp === 0 && SOC.helminths) o += '<br>Gut worms: ' + ((a.worm || 0) < 0.05 ? 'hardly any' : (a.worm || 0) < 0.3 ? 'a few' : (a.worm || 0) < 0.6 ? 'many' : 'heavy load');
+  if (a.sp === 0 && SOC.learnedEyes) o += '<br>Eyes: ' + (a.raw ? 'raw light and colour only — born here, and learning what things are' : 'knows what it is looking at (raised by apes before this world began)');
   if (a.sp === 0 && SOC.kinDistress && (a.kinD || 0) > 0.01) o += '<br>It can hear someone it cares for in distress';
   if (a.sp === 0 && SOC.effortCounts && typeof WDEEP !== 'undefined' && WDEEP) { const j = idx(a.x, a.y); const bits = [];
     if (WDEEP[j] > 0) bits.push('a hole dug ' + Math.round(100 * WDEEP[j]) + '% of the way to water');

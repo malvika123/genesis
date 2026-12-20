@@ -2343,6 +2343,8 @@ function crocTry(a) {
   a.ev[0] = 'it was bitten by a crocodile at the water on day ' + ((tick / DAY) | 0);
 }
 function ledgerEat(a, units, cls) {
+  if (globalThis.__FOOD && units > 0) globalThis.__FOOD.units = (globalThis.__FOOD.units || 0) + units; // entry 311: how much food energy was actually taken in (measuring only)
+
   if (homGutOn(a) && units > 0) {
     const ks = kcalOfStore(a),
       kg = (units * ks) / (1000 * ((LW('food') && LAWS.subst[cls] ? LV(LAWS.subst[cls].kcalPerG) : HOMKPG[cls]) || 1)),
@@ -2999,6 +3001,12 @@ function pregnancy(a, kids) {
     // fathers of pair-bonding kinds help raise the young (if he is still her partner); others leave
     if (S.pair && P.dad && !P.dad.gone && P.dad.mate === a) P.dad.kid = c;
     countSibs(a.sp, a, P.dad);
+    // --learned-eyes (entry 312; the owner, 20 Dec 2026): real people do not see labels. The founders keep the labelled view, because they
+    // stand for hominins raised by ape parents whose own childhood we do not simulate - knowledge they would really have had. Anyone BORN in
+    // this world gets no labels: only light, colour and what is within reach by touch, taste and smell. Whatever they come to know about
+    // water, food and danger they must learn for themselves or from those around them. So the labels are a scaffold that is taken away, and
+    // whether knowledge survives the handover becomes something we can measure instead of assume.
+    if (SOC.learnedEyes && c.sp === 0) c.raw = 1;
     kids.push(c);
     if (a.sp === 0) {
       maxGen = Math.max(maxGen, P.gen);

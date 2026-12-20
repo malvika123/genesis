@@ -341,7 +341,7 @@ function sense(a, x, night) {
         if (o.hand === 4 && x[b + 15] < cl * 0.6) x[b + 15] = cl * 0.6; // someone carrying fire
       }
   }
-  if (a.sp === 0 && RETINA) retina(a, x, r, night);
+  if (a.sp === 0 && (RETINA || a.raw)) retina(a, x, r, night); // entry 312: a.raw - born in this world, so no labelled view
   else if (a.sp === 0 && a.per) perceive(a, x);
   if (a.rd) {
     const hr = r * 6;

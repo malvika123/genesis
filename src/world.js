@@ -40,6 +40,23 @@ function reset(cfg = {}) {
     if (spin > 0) envSpinup(spin);
     return;
   }
+  // --dream-years Y (entry 312; the owner, 20 Dec 2026): the dream. Real people do not see labels, but hominins were not new to the world
+  // either: they had ape parents who already knew where water was and what was dangerous. We do not simulate that childhood, so instead the
+  // world is lived twice. In the dream, a band WITH the labelled view lives for Y years and has children; those children are born with raw
+  // senses only (a.raw, senses.js) and learn from their elders by watching, copying and being near them. Then the real world begins, and it
+  // begins with THOSE CHILDREN - carrying what they learned, their remembered places, and no labels. The labelled elders stay behind in the
+  // dream, so nobody in the real world was ever handed a label. Whether knowledge survives the handover is then measured, not assumed.
+  if ((cfg.dreamYears ?? 0) > 0) {
+    // The owner's design (20 Dec 2026): one continuous world. The founders keep the labelled view and live on until they die of a real
+    // cause; nobody is removed. Everyone born here, and all who descend from them, never get labels (learnedEyes). The first Y years are
+    // simply lived before measuring starts, so the band that is measured holds grown children who learned from their elders.
+    buildWorld(cfg);
+    if (spin > 0) envSpinup(spin);
+    SOC.learnedEyes = true;
+    for (let t = 0; t < cfg.dreamYears * TY; t++) sim();
+    DREAMKIDS = ag.filter((a) => a.sp === 0 && !a.dead && !a.gone && a.raw).length; // measuring only
+    return;
+  }
   buildWorld(cfg);
   if (spin > 0) {
     // entry 297: a settled world seen before (same seed, settling days and settings) is restored from the host's cache, not re-run
@@ -318,6 +335,7 @@ function buildWorld(cfg) {
   SOC.carcassDisease = !!cfg.carcassDisease; // --carcass-disease (entry 303)
   SOC.diseaseSeason = !!cfg.diseaseSeason; // --disease-season (entry 303)
   SOC.fallsReal = !!cfg.fallsReal; // --falls-real (entry 303)
+  SOC.learnedEyes = !!cfg.learnedEyes; // --learned-eyes (entry 312): founders see labels (an ape upbringing we do not simulate), those born here see only light and colour
   SOC.orbital = !!cfg.orbital; // --orbital (entry 309): the slow wet-dry climate cycle
   SOC.orbitalPeriod = cfg.orbitalPeriod ?? 0; // 0 = the registered law value (precession, about 21,000 years)
   SOC.orbitalAmp = cfg.orbitalAmp ?? 0;
