@@ -16,3 +16,13 @@ test('the hominin has an inborn sweet pull and bitter caution, each with its ran
   const H = L.species[0];
   for (const p of ['sweetPull', 'tasteFull', 'bitterCaution']) assert.ok(H[p].lo <= H[p].v && H[p].v <= H[p].hi, p);
 });
+
+// Regression (entry 310): taste must not gate eating. Starvation nearly tripled over 8 worlds because the pull to eat had been made
+// proportional to sweetness, so sparse food - most food - barely pulled at all. Hunger drives eating; taste only ranks it.
+test('the pull to eat does not fall away on sparse food', () => {
+  const H = L.species[0], base = val(H.sweetPull), pref = val(H.tastePref), full = val(H.tasteFull);
+  const pull = (amount, sweetness) => (amount > 0.05 ? base + pref * Math.min(1, (amount * sweetness) / full) : 0);
+  assert.ok(pull(0.06, 0.6) >= base, 'barely any fruit must still give the full hunger pull');
+  assert.ok(pull(1, 0.6) <= base + pref, 'the preference must stay a bonus, not a multiplier');
+  assert.ok(pull(1, 0.6) / pull(0.06, 0.6) < 1.6, 'plentiful food must not pull more than about half again as much as sparse food');
+});

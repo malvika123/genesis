@@ -557,7 +557,12 @@ function sim() {
         const S = LAWS.subst, Hm = LAWS.species[0],
           good = Math.max(fruit[h] * LV(S.fruit.sweet), COOK[h] * LV(S.nut.umami), m && !rotten(m) ? Math.min(1, m.meat) * LV(S.meat.umami) : 0),
           bit = Math.max(poison[h] && food[h] > 0.05 ? food[h] * LV(S.berry.bitter) : 0, leafy(a, h) ? (YL ? YL[h] : tree[h]) * LV(S.leaf.bitter) : 0, ROOT[h] * LV(S.root.bitter));
-        RF[A_EAT] = !water[h] ? LV(Hm.sweetPull) * hu * Math.min(1, good / LV(Hm.tasteFull)) : 0;
+        // Fixed 20 Dec (entry 310): this had made the pull to eat proportional to how sweet the food was, which on sparse food - most food -
+        // left it 5-8 times weaker than before, and starvation nearly tripled over 8 worlds (186 deaths against 65). Hunger is what drives
+        // eating; taste only says which food is preferred. A starving animal eats bland roots. So the hunger pull is the same as it always
+        // was, gated only on there being something edible in reach, and taste adds a preference on top.
+        RF[A_EAT] = taste > 0.05 && !water[h] ? LV(Hm.sweetPull) * hu : 0;
+        if (RF[A_EAT] > 0) RF[A_EAT] += LV(Hm.tastePref) * hu * Math.min(1, good / LV(Hm.tasteFull));
         a._bitter = bit;
       } else RF[A_EAT] = taste > 0.05 && !water[h] ? 8 * hu : 0;
       // and hunger alone makes any primate try putting plants in its mouth: a weaker pull, which the
