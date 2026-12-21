@@ -159,6 +159,7 @@ function updateItems() {
     // weight and the wind decide: still days drop few, storms bring many down. The savanna record puts wood fall at about 285-1,400 kg a
     // hectare a year, with peaks in the rainy season when the storms are (Nigeria, Guinea savanna). --no-branch-fall keeps the old rule.
     if (SOC.branchFall) {
+      used('branchFall');
       if (tree[i] > 0.3 && stick[i] < 4) {
         const wind = typeof windAt === 'function' ? (() => { const [u, v] = windAt((i / W) | 0); return Math.hypot(u, v) * 20; })() : 0,
           m = LV(LAWS.fall.deadBranchKg),

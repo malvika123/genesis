@@ -188,6 +188,7 @@ function vfRainK(rec) {
 // the seasons, the storms and the soil all follow from the rain as before.
 function orbitalK() {
   if (!SOC.orbital) return 1;
+  used('orbital');
   const yrs = tick / TY, P = SOC.orbitalPeriod || LV(LAWS.illness.orbitalPeriodYears), A = SOC.orbitalAmp || LV(LAWS.illness.orbitalAmplitude);
   return 1 + A * Math.sin((2 * Math.PI * (yrs + (SOC.orbitalPhase || 0) * P)) / P);
 }

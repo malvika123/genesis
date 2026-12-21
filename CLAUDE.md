@@ -60,6 +60,25 @@ Every change in the world must be caused by something in the world — and the c
   chemistry below what the evidence gives us.
 - A bare `rnd() < p` with no named cause is the smell of a missing reason. The chance is fine; what it stands for must be stated.
 
+## Before any test run (the owner, 21 Dec 2026)
+
+Run `node tools/before-run.js <findings folder>` and fix whatever it names. It refuses a run when:
+
+- a number in the laws has no real source or reason, or sits outside its own range;
+- a **contested** number has been given a side: where the evidence points both ways the default must be neutral, the range must
+  allow both, and the run decides — not us;
+- a switch is ON by default (nothing may be gifted to a run that did not ask for it);
+- a per-square store is missing from `src/stuff.js`, so the property-driven processes would silently skip it;
+- there is no `prediction-written-before.txt`, or it is too thin to be falsifiable, or it makes fewer than two guesses — one
+  pattern is too weak a constraint, because a single pattern can always be fitted by cheating (Grimm et al. 2005,
+  pattern-oriented modelling: use several real patterns at once);
+- `run.sh` changes into the wrong folder and would write its results somewhere else (this has happened).
+
+**Against false positives:** a switch can be ON while its code never runs — the fallen-fruit store existed only when sand streams
+were switched on, so the feature did nothing for a day while every check passed. Each feature calls `used('name')` where it really
+acts, and `tests/features-really-run.test.js` runs one world with them all on and fails if any made no mark. **Add a `used()` call
+to every new feature**, or a result from it may be a false positive.
+
 ## Laws act on properties, not on named things (the owner, 20 Dec 2026)
 
 A law is written once and applied to everything that carries the property, never called thing by thing.

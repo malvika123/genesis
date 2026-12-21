@@ -31,14 +31,14 @@ Constants of physics, the properties of substances and the rates of the processe
 | viscosity | 0.9 | 0.7 - 1 | mPa.s, water at 25 C (1.0 at 20 C, 0.7 at 37 C) |
 | edgeLife | 0 | - | base default: holds no edge |
 | toughness | 1000 | - | base default: effectively lasting |
-| density | 1000 | - | kg/m3 |
-| water | 1 | - | pure |
+| density | 1000 | - | kg/m3: the density of fresh water, which is what a kilogram was defined by |
+| water | 1 | - | water is all water, by definition |
 | stick | 0.05 | 0 - 0.2 | assumption: liquids leave a thin film on skin and hair |
 | loosen | 1 | - | a liquid mixes with water |
 | absorb | 0 | - | base default |
 | irritant | 0 | - | base default |
 | pathogen | 0 | - | base default |
-| hard | 0 | - | base default |
+| hard | 0 | - | base default: nothing resists a blow or an edge until a substance says otherwise |
 
 ## urine (liquid; family Liquid)
 
@@ -63,7 +63,7 @@ Constants of physics, the properties of substances and the rates of the processe
 | absorb | 0 | - | base default |
 | irritant | 0.2 | 0 - 0.5 | assumption: urea breaks down to ammonia on skin (diaper dermatitis literature) |
 | pathogen | 0.05 | 0 - 0.2 | assumption: fresh urine nearly sterile |
-| hard | 0 | - | base default |
+| hard | 0 | - | base default: nothing resists a blow or an edge until a substance says otherwise |
 
 ## sweat (liquid; family Liquid)
 
@@ -81,14 +81,14 @@ Constants of physics, the properties of substances and the rates of the processe
 | viscosity | 1 | - | family default: like water |
 | edgeLife | 0 | - | base default: holds no edge |
 | toughness | 1000 | - | base default: effectively lasting |
-| density | 1000 | - | kg/m3 |
+| density | 1000 | - | kg/m3: sweat is about 99% water, so it is water's density to the precision that matters here |
 | water | 0.99 | - | about 99% water (sweat composition reviews) |
 | stick | 0.05 | 0 - 0.2 | assumption: liquids leave a thin film on skin and hair |
 | loosen | 1 | - | a liquid mixes with water |
 | absorb | 0 | - | base default |
 | irritant | 0.05 | 0 - 0.2 | assumption: salt as it dries |
 | pathogen | 0 | - | base default |
-| hard | 0 | - | base default |
+| hard | 0 | - | base default: nothing resists a blow or an edge until a substance says otherwise |
 
 ## blood (liquid; family Liquid)
 
@@ -113,7 +113,7 @@ Constants of physics, the properties of substances and the rates of the processe
 | absorb | 0 | - | base default |
 | irritant | 0.05 | 0 - 0.2 | assumption |
 | pathogen | 0.2 | 0 - 0.5 | assumption: carcass blood carries microbes |
-| hard | 0 | - | base default |
+| hard | 0 | - | base default: nothing resists a blow or an edge until a substance says otherwise |
 
 ## dung (paste; family Paste)
 
@@ -138,7 +138,7 @@ Constants of physics, the properties of substances and the rates of the processe
 | absorb | 0 | - | base default |
 | irritant | 0.5 | 0.3 - 0.8 | assumption: smell and skin irritation |
 | pathogen | 1 | - | faecal-oral route: the reference substance |
-| hard | 0 | - | base default |
+| hard | 0 | - | base default: nothing resists a blow or an edge until a substance says otherwise |
 | decayDaysAt20 | 30 | - | assumption: dung beetles and rain break a pat down in about a month (entry 266 used its own rate) |
 
 ## mud (paste; family Paste)
@@ -164,7 +164,7 @@ Constants of physics, the properties of substances and the rates of the processe
 | absorb | 0 | - | base default |
 | irritant | 0.05 | 0 - 0.2 | assumption |
 | pathogen | 0.1 | 0 - 0.3 | assumption |
-| hard | 0 | - | base default |
+| hard | 0 | - | base default: nothing resists a blow or an edge until a substance says otherwise |
 
 ## fat (paste; family Paste)
 
@@ -189,7 +189,7 @@ Constants of physics, the properties of substances and the rates of the processe
 | absorb | 0 | - | base default |
 | irritant | 0 | - | base default |
 | pathogen | 0.1 | 0 - 0.3 | assumption |
-| hard | 0 | - | base default |
+| hard | 0 | - | base default: nothing resists a blow or an edge until a substance says otherwise |
 
 ## leaf (solid; family Solid)
 
@@ -214,7 +214,7 @@ Constants of physics, the properties of substances and the rates of the processe
 | absorb | 0.6 | 0.3 - 1.5 | assumption: a crumpled handful soaks up about 30 mL per 50 g; chimpanzee leaf sponges |
 | irritant | 0 | - | base default |
 | pathogen | 0 | - | base default |
-| hard | 0.05 | - | soft |
+| hard | 0.05 | - | soft: a blow or an edge meets almost no resistance (Mohs-like, out of 10) |
 | decayDaysAt20 | 60 | - | assumption: fallen leaves break down over a couple of months in a warm wet season, far slower when dry |
 | areaPerKg | 10 | 5 - 20 | m2 of leaf a kg of leaf: the specific leaf area, a standard plant trait, about 5-20 m2/kg in savanna trees. Needed because a leaf is a thin sheet, not a compact lump: taking its area from mass and density would make it almost immune to wind |
 | holdN | 0.6 | 0.1 - 3 | assumption: newtons needed to tear a leaf from its stalk while it is healthy; it falls to near nothing as the leaf dries and the plant cuts it loose (abscission). No measured figure found; set with the others so that leaf fall comes out near the savanna record of about 1,500-3,000 kg a hectare a year |
@@ -242,7 +242,7 @@ Constants of physics, the properties of substances and the rates of the processe
 | absorb | 0.4 | 0.2 - 1 | assumption: about 20 mL per 50 g |
 | irritant | 0 | - | base default |
 | pathogen | 0 | - | base default |
-| hard | 0.1 | - | soft |
+| hard | 0.1 | - | soft: a blow or an edge meets almost no resistance (Mohs-like, out of 10) |
 
 ## wood (solid; family Solid)
 
@@ -319,7 +319,7 @@ Constants of physics, the properties of substances and the rates of the processe
 | absorb | 0 | - | base default |
 | irritant | 0 | - | base default |
 | pathogen | 0 | - | base default |
-| hard | 0.05 | - | soft |
+| hard | 0.05 | - | soft: a blow or an edge meets almost no resistance (Mohs-like, out of 10) |
 | decayDaysAt20 | 4 | - | assumption: fallen fruit in tropical heat, taking insects and microbes together (entry 313) |
 | holdN | 1.5 | 0.2 - 8 | assumption: newtons needed to pull ripe fruit from its stalk; the plant weakens it as the fruit ripens (abscission), which is why ripe fruit falls. No measured figure found |
 
@@ -346,7 +346,7 @@ Constants of physics, the properties of substances and the rates of the processe
 | absorb | 0 | - | base default |
 | irritant | 0 | - | base default |
 | pathogen | 0 | - | base default |
-| hard | 0.15 | - | firm |
+| hard | 0.15 | - | firm for a plant food but soft against stone: a tuber takes some force to break but blunts nothing (Mohs-like, out of 10) |
 
 ## meat (solid; family Solid)
 
@@ -371,7 +371,7 @@ Constants of physics, the properties of substances and the rates of the processe
 | absorb | 0 | - | base default |
 | irritant | 0 | - | base default |
 | pathogen | 0 | - | base default |
-| hard | 0.05 | - | soft |
+| hard | 0.05 | - | soft: a blow or an edge meets almost no resistance (Mohs-like, out of 10) |
 | decayDaysAt20 | 2 | - | flesh goes off in about two days at 20 C (the carcass rule already in the model, entry 80) |
 
 ## marrow (solid; family Solid)
@@ -397,7 +397,7 @@ Constants of physics, the properties of substances and the rates of the processe
 | absorb | 0 | - | base default |
 | irritant | 0 | - | base default |
 | pathogen | 0 | - | base default |
-| hard | 0 | - | base default |
+| hard | 0 | - | base default: nothing resists a blow or an edge until a substance says otherwise |
 
 ## nut (solid; family Solid)
 
@@ -448,7 +448,7 @@ Constants of physics, the properties of substances and the rates of the processe
 | absorb | 0 | - | base default |
 | irritant | 0 | - | base default |
 | pathogen | 0 | - | base default |
-| hard | 0.05 | - | soft |
+| hard | 0.05 | - | soft: a blow or an edge meets almost no resistance (Mohs-like, out of 10) |
 
 ## berry (solid; family Solid)
 
@@ -473,7 +473,7 @@ Constants of physics, the properties of substances and the rates of the processe
 | absorb | 0 | - | base default |
 | irritant | 0 | - | base default |
 | pathogen | 0 | - | base default |
-| hard | 0 | - | base default |
+| hard | 0 | - | base default: nothing resists a blow or an edge until a substance says otherwise |
 
 ## pyrite (solid; family Solid)
 

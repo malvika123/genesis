@@ -333,6 +333,7 @@ function sim() {
     // weighted by how much it cares (careFor) and by its own inborn feeling for others. Because discomfort is felt as a change, the sufferer's
     // relief is felt as relief by the hearer too: that is the only payoff in the world for making a call that brings help.
     if (SOC.kinDistress && a.sp === 0 && !a.asleep) {
+      used('kinDistress');
       let d = 0;
       const flr = LV(LAWS.illness.kinDistressFloor);
       for (const c of HEARD) {
@@ -709,6 +710,7 @@ function sim() {
       // habit. Anyone BORN here gets nothing: children bed down beside their mothers, so they are simply there when it happens, feel the
       // easier morning, and may learn it themselves - or may not, which is then a finding about the mind, not something we handed them.
       if (SOC.waterCamp && a.sp === 0 && a.found && !a.raw) {
+        used('waterCamp');
         let wNear = drinkable(here) ? 1 : 0;
         for (let s = 0; s < 8 && wNear < 1; s++) wNear = Math.max(wNear, x[s * NCH]);
         if (wNear > 0.3) RF[A_SLEEP] += LV(LAWS.illness.waterCampPull) * k * wNear;
@@ -1401,6 +1403,7 @@ function sim() {
         // comes when it is deep enough: the average number of digs is unchanged, but steady work now pays instead of being a gamble. The hole
         // slumps back in over days (LAWS.illness.wellSlumpDays).
         if (SOC.effortCounts) {
+          used('effortCounts');
           WDEEP[i] = Math.min(1, (WDEEP[i] || 0) + SUB[i]);
           WDEEPT[i] = tick;
         }
@@ -1804,7 +1807,7 @@ function sim() {
         // all-or-nothing lottery with no path from bad to good. Now each blow adds its chance to the shell's damage here (SHELL) and the
         // kernel comes open when the damage is complete: the average number of blows is unchanged. Experienced chimpanzees open a WHOLE
         // kernel in 83% of bouts (Berdugo et al. 2024), so the other bouts leave a part-opened nut, not an untouched one.
-        if (SOC.effortCounts && p > 0) { SHELL[i] = Math.min(1, (SHELL[i] || 0) + p); SHELLT[i] = tick; }
+        if (SOC.effortCounts && p > 0) { used('effortCounts'); SHELL[i] = Math.min(1, (SHELL[i] || 0) + p); SHELLT[i] = tick; }
         if (SOC.effortCounts ? p > 0 && SHELL[i] >= 1 : rnd() < p) {
           if (SOC.effortCounts) SHELL[i] = 0;
           a.stkOk = tick;
@@ -1827,7 +1830,7 @@ function sim() {
         const pd = LW('tools') ? toolDig(a) * (a.hand === 3 ? dexOf(a) : 1) : a.hand === 2 ? SOC.digStick : a.hand === 3 ? SOC.digFlake * dexOf(a) : SOC.digStone; // --laws: by the tool's properties (tools.js)
         // --effort-counts (entry 306): soil you have broken stays broken. Each thrust adds its chance to the loosening here (LOOSE); the roots
         // come free when it is complete. The average number of thrusts is unchanged; it packs down again over days.
-        if (SOC.effortCounts) { LOOSE[i] = Math.min(1, (LOOSE[i] || 0) + pd); LOOSET[i] = tick; }
+        if (SOC.effortCounts) { used('effortCounts'); LOOSE[i] = Math.min(1, (LOOSE[i] || 0) + pd); LOOSET[i] = tick; }
         if (SOC.effortCounts ? LOOSE[i] >= 1 : rnd() < pd) {
           if (SOC.effortCounts) LOOSE[i] = 0;
           a.stkOk = tick;

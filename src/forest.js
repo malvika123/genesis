@@ -118,6 +118,7 @@ function updateForest() {
     else { plantLog('fruit', net, 'coverThinned'); if (SOC.fallenFruit && FALLEN) { FALLEN[i] += -net * LV(LAWS.illness.fruitFallShare); FALLENT[i] = tick; plantLog('fruit', -net * LV(LAWS.illness.fruitFallShare), 'onTheGround'); } }
     plantLog('fruit', -left, 'leftTheTree');
     if (SOC.fallenFruit && FALLEN && left > 0) {
+      used('fallenFruit');
       const share = LV(LAWS.illness.fruitFallShare);
       FALLEN[i] += left * share;
       FALLENT[i] = tick;

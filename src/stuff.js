@@ -41,6 +41,7 @@ function stuffHere() {
 // Every gram removed is recorded in the plant books under 'rotted', so nothing vanishes without a name.
 function rotEverything() {
   if (!SOC.oneDecay) return;
+  used('oneDecay');
   const things = stuffHere(), n = W * H;
   for (const t of things) {
     if (!t.onGround || !t.sub.decayDaysAt20) continue;

@@ -105,3 +105,11 @@ function landWaterCheck(standingMm) {
   return +(standingMm - (Q.start || 0) - net).toFixed(6);
 }
 
+// Did this feature actually run? (entry 324; the owner: "make sure the tests check we are using the new design and not hardcoding things to
+// make a false positive".) A switch can be on while its code never executes - the fallen-fruit store was created only when sand streams were
+// switched on, so the feature silently did nothing and every check still passed. Each new feature marks itself here the first time it acts,
+// and a test then runs a world with everything on and insists that every one of them made its mark. Recording only.
+function used(name) {
+  if (globalThis.__USED) globalThis.__USED[name] = (globalThis.__USED[name] || 0) + 1;
+}
+

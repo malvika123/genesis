@@ -19,6 +19,7 @@ function illnessStep(a) {
   const i = idx(a.x, a.y), drainStep = (a.S.dE / DAY) * BURN(a);
   // malaria: a daily chance of a new bout, from warmth (a bell around the transmission optimum) and wet ground (breeding water)
   if (SOC.malaria) {
+    used('malaria');
     if (a.mal > 0) {
       a.mal--;
       const e0 = a.e; a.e = Math.max(0, a.e - drainStep * illLV('malariaCost')); el(a, a.e - e0, 9001);
@@ -30,6 +31,7 @@ function illnessStep(a) {
   }
   // gut worms: a load from 0 to 1; picked up while eating (more where dung lies, and in wet weather), worms die off over months
   if (SOC.helminths) {
+    used('helminths');
     const W0 = a.worm || 0;
     let w = W0 * (1 - halfStep(illLV('wormHalfDays') * 24 * 60));
     if (a.act === A_EAT) {
@@ -41,6 +43,7 @@ function illnessStep(a) {
     if (a.worm > 0.01) { const e0 = a.e; a.e = Math.max(0, a.e - drainStep * illLV('wormCost') * a.worm); el(a, a.e - e0, 9002); }
   }
   // snakebite: on the ground (not up a tree, not in water), in grass or bush; at night twice as likely (stepping on one unseen)
+  if (SOC.snakes) used('snakes');
   if (SOC.snakes && !a.up && !water[i] && (food[i] > 0.2 || tree[i] > 0.2)) {
     const p = perStep(illLV('biteRatePerYear') / (365 * 24)) * (isNightAt(a.x) ? 2 : 0.67);
     if (rnd() < p) {
@@ -56,6 +59,7 @@ function illnessStep(a) {
   // 1.98 Ma). It is a disease of age: a yearly chance rising as a steep power of age, then months of wasting, then death. At an ape-like
   // lifespan this should kill almost nobody - which is what the switch lets us measure instead of assert.
   if (SOC.cancer) {
+    used('cancer');
     if (a.cancer > 0) {
       a.cancer--;
       const course = 1 - a.cancer / (illLV('cancerMonths') * 30 * DAY), e0 = a.e;
@@ -80,6 +84,7 @@ function illnessStep(a) {
 }
 // a plant-eater that died of something other than a hunter may carry a deadly germ (called when its body is left)
 function carcassGerm(cause, sp) {
+  if (SOC.carcassDisease) used('carcassDisease');
   return SOC.carcassDisease && sp === 1 && cause !== 'killed by a predator' && !/hunt|kill|people/.test(String(cause)) && rnd() < illLV('carcassShare');
 }
 // eating from a carcass: with a germ, a chance of falling ill (once per illness)
