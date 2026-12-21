@@ -25,6 +25,8 @@ return {
   alt: () => alt,
   illness: () => ILL,
   dreamKids: () => DREAMKIDS,
+  campDist: () => (globalThis.__CAMP && globalThis.__CAMP.n ? globalThis.__CAMP.sum / globalThis.__CAMP.n : null),
+  campDistBy: () => { const Q = globalThis.__CAMP || {}; return { elder: Q.elderN ? Q.elderSum / Q.elderN : null, bornHere: Q.bornHereN ? Q.bornHereSum / Q.bornHereN : null, elderN: Q.elderN || 0, bornHereN: Q.bornHereN || 0 }; },
   stuff: () => stuffHere(),
   plantBooks: () => (globalThis.__PL ? JSON.parse(JSON.stringify(globalThis.__PL)) : null),
   plantCheck: (standing) => plantCheck_(standing),

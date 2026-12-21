@@ -691,8 +691,24 @@ function sim() {
       // cover and company alone - water counted for nothing. Primates in dry habitats sleep close to drinking water, and savanna chimpanzees
       // sleep in the valley forests where water pools through the dry season. So water in sight now counts toward a place being worth
       // settling, as cover and company already do.
+      // Measuring only (entry 323): how far is the nearest water from where it chose to settle, against how far water is from an average
+      // square of the valley? If hominins LEARN to bed down near water, this falls below 1 with no pull at all - and then the pull below is
+      // not needed. Nothing here changes the world.
+      if (globalThis.__CAMP && a.sp === 0 && !a.asleep) {
+        // kept apart, so we can see whether those born here take up the habit of those who had it (entry 323)
+        const Q = globalThis.__CAMP, who = a.found ? 'elder' : 'bornHere';
+        let near = 99;
+        for (const [dx, dy, d] of OFF) { if (d > 12) break; const X = a.x + dx, Y = a.y + dy; if (inb(X, Y) && drinkable(idx(X, Y))) { near = d; break; } }
+        if (drinkable(here)) near = 0;
+        Q[who + 'N'] = (Q[who + 'N'] || 0) + 1;
+        Q[who + 'Sum'] = (Q[who + 'Sum'] || 0) + Math.min(near, 13);
+        Q.n = (Q.n || 0) + 1; Q.sum = (Q.sum || 0) + Math.min(near, 13);
+      }
       let safe = cover(here) > 0.4 ? 1 : 0;
-      if (SOC.waterCamp && a.sp === 0) {
+      // Only those raised before this world began (the founders, who carry what an ape upbringing taught them: entry 312) have this as a
+      // habit. Anyone BORN here gets nothing: children bed down beside their mothers, so they are simply there when it happens, feel the
+      // easier morning, and may learn it themselves - or may not, which is then a finding about the mind, not something we handed them.
+      if (SOC.waterCamp && a.sp === 0 && a.found && !a.raw) {
         let wNear = drinkable(here) ? 1 : 0;
         for (let s = 0; s < 8 && wNear < 1; s++) wNear = Math.max(wNear, x[s * NCH]);
         if (wNear > 0.3) RF[A_SLEEP] += LV(LAWS.illness.waterCampPull) * k * wNear;
@@ -734,7 +750,7 @@ function sim() {
       // --water-camp (entry 322): in dry periods a chimpanzee's range contracts around a fallback water source, every core area holding one.
       // So when the land is dry and it remembers water it cannot see, there is a pull back toward it BEFORE thirst sets in - a pull, not a
       // leash, weighed against hunger and everything else like any other.
-      const dryTether = SOC.waterCamp && a.sp === 0 && a.mw && wsee < 0.05 && typeof MOIST !== 'undefined' && MOIST && MOIST[idx(a.x, a.y)] < LV(LAWS.illness.dryTetherSoil) ? LV(LAWS.illness.dryTetherPull) : 0;
+      const dryTether = SOC.waterCamp && a.sp === 0 && a.found && !a.raw && a.mw && wsee < 0.05 && typeof MOIST !== 'undefined' && MOIST && MOIST[idx(a.x, a.y)] < LV(LAWS.illness.dryTetherSoil) ? LV(LAWS.illness.dryTetherPull) : 0;
       const recall = (SOC.waterRecall > 0 && wsee < 0.05 && a.mw && th > 0.3 ? SOC.waterRecall * thr(th) : 0) + dryTether,
         rmx = recall ? dxw(a.mw.x - a.x) : 0, rmy = recall ? a.mw.y - a.y : 0, rmd = Math.hypot(rmx, rmy) || 1;
       for (let s = 0; s < 8; s++) {
