@@ -28,3 +28,21 @@ test('with every switch on, every feature really runs', () => {
   assert.deepStrictEqual(dead, [], 'these switches were on but their code never ran, so any result from them would be a false positive: ' + dead.join(', '));
   console.log('   all ' + Object.keys(FEATURES).length + ' features ran: ' + Object.entries(globalThis.__USED).map(([k, v]) => k + ' x' + v).join(', ').slice(0, 300));
 });
+
+// Every area of the laws must really run (entry 325). Entry 288 compared each area of the new design on its own and found FIRE and SOUND
+// byte-identical to the laws being off - those laws never acted at all, and it took days to notice. With the laws fully on, every area has
+// to be asked for and granted at least once, or a comparison between the old world and the new one is comparing nothing.
+test('with the laws on, every area of them really runs', () => {
+  const cfg = X.fromArgs({ 'weather-year': true, 'soil-cap-mm': 330, pans: true, 'leaf-cal': true, 'env-clock': true, 'fire-clock': true,
+    laws: true, parasites: true, feces: 36, materials: true, soiling: true, urine: true, ears: true, noises: true, 'ears-all': true,
+    'sand-streams': 12, 'dig-act': true }).cfg;
+  const E = createEngine({ valley: { W: 200, H: 240, lat: -0.122 }, yearDays: 365, gam: 0.97 });
+  E.setSeed(4);
+  globalThis.__USED = {};
+  E.reset({ ...cfg, valley: true, openValley: true, spinupDays: 30 });
+  for (let t = 0; t < 10 * 96; t++) E.sim();
+  const areas = ['body', 'food', 'hydro', 'plants', 'fire', 'tools', 'coat', 'sound', 'senses', 'perceive'];
+  const asleep = areas.filter((a) => !globalThis.__USED['law:' + a]);
+  assert.deepStrictEqual(asleep, [], 'these areas of the laws never ran even with the laws fully on, so any comparison using them is a false positive: ' + asleep.join(', '));
+  console.log('   all ten areas ran: ' + areas.map((a) => a + ' x' + globalThis.__USED['law:' + a]).join(', '));
+});

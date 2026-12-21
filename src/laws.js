@@ -239,7 +239,14 @@ const LV = (o) => o.v; // the value of a law entry
 // which areas run under the laws (--laws, and --laws-mask to switch areas one at a time for attribution tests): body 1, food 2,
 // water on the land 4, plants 8, fire 16, tools 32, coat and spills 64, sound 128, senses 256, perception 512 (default 1023: all)
 const LAWBITS = { body: 1, food: 2, hydro: 4, plants: 8, fire: 16, tools: 32, coat: 64, sound: 128, senses: 256, perceive: 512 };
-const LW = (part) => !!SOC.laws && ((SOC.lawsMask ?? 1023) & LAWBITS[part]) !== 0;
+// Is this area of the laws in force? (entry 325) It also records every area that is actually ASKED FOR and GRANTED, so a test can insist that
+// with the laws on, every area really runs. Entry 288 found the fire and sound areas byte-identical to the laws being off: those laws never
+// acted at all, and nothing noticed for days. An area that sleeps while its switch is on makes any comparison a false positive.
+const LW = (part) => {
+  const on = !!SOC.laws && ((SOC.lawsMask ?? 1023) & LAWBITS[part]) !== 0;
+  if (on && globalThis.__USED) globalThis.__USED['law:' + part] = (globalThis.__USED['law:' + part] || 0) + 1;
+  return on;
+};
 const STEP_MIN = () => (24 * 60) / DAY; // minutes in one model step
 // How anything rots (entry 316; one law, not a rule per thing). Living breakdown runs faster when it is warm - about twice as fast for each
 // 10 C, the Q10 rule the carcass rule already used - and needs water: a bone-dry thing barely rots at all. So each substance states only how
