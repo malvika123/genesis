@@ -1,0 +1,9 @@
+Entry 320 prediction, written 21 Dec 2026 before any run. Entry 312 found that a band of 60 raised no children at all in 18 years and died
+out in all three worlds, so the no-labels design cannot be tested until the population lasts. This measures the plain question: how long does
+a band last, and does anyone born in it ever grow up? Same settings as entry 312's control (band follow 3, water memory, laws off), seeds 1-4,
+18 years each, reporting what is left at the end of every year.
+Guesses:
+ - Every world dies out before year 18 - 85%.
+ - The median world dies out between years 3 and 8 - 60%.
+ - At least one world has a child reach maturity (12 years) before dying out - 35%.
+ - Deaths stay dominated by thirst and hunger throughout, not predators - 70%.

@@ -1,0 +1,14 @@
+Entry 303 prediction, written 19 Dec 2026 ~22:30 before any run. Built today at the owner's request ("we cant give them a fake world"):
+six illnesses of the time, each behind its own switch: malaria, gut worms, snakebite, carcass-borne illness, seasonal outbreaks, falls at
+the wild-chimpanzee rate. Arms, on the new design (world-architecture, laws on), seeds 1-4, 365 days, the same base as entry 288 ALL:
+LAWS (laws on), LAWSILL (laws on + all six illnesses).
+Guesses:
+ - LAWSILL has fewer alive than LAWS (illness adds deaths; nothing in it helps) - 75%.
+ - Snakebite deaths in LAWSILL: 0-3 in all 4 worlds together (0.44% bitten a year x 10% fatal x ~250 people = about 0.1 expected) - 85%.
+ - Malaria bouts happen in every world, and no death is caused by malaria directly (it has none) - 95%.
+ - Hunger deaths rise in LAWSILL (malaria fever and worms cost energy) by more than 5 - 40%.
+ - Illness (all kinds) is still under 2% of people a year - 70% (real chimpanzees: illness the largest cause).
+
+--- Rerun 20 Dec ~15:30: the first run (kept in before-eat-fix/) was made with a bug of mine in the laws-on path (entry 310): the pull to eat
+had been made proportional to how sweet the food was, so on sparse food it was 5-8 times weaker and starvation was inflated about fourfold.
+Those numbers measured the bug, not this test. Same arms and seeds, rerun with the fix; the predictions above stand unchanged.

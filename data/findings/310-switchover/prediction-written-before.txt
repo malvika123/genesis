@@ -1,0 +1,20 @@
+Entry 310 prediction, written 20 Dec 2026 ~03:05 before any run. The final comparison before the switch-over: the old world against the new
+design (laws on), 8 worlds each, 365 days, nothing else changed. Everything built this week is OFF in both arms (illnesses, cancer, effort,
+kin distress, orbital, shade-only): this measures the architecture alone. Entry 288 on 4 worlds gave OFF 145 of 255 alive, ALL 161 of 254,
+with thirst deaths 62 against 38.
+Guesses:
+ - LAWS has more alive than OFF on 8 worlds - 70% (it did on 4, but 4 worlds swing by about 15).
+ - Thirst deaths still clearly lower with the laws on (by more than 10 across 8 worlds) - 75%.
+ - Hunger deaths within 15 of each other - 60%.
+ - At least one area shows a difference I cannot explain from the physics and have to chase - 50%.
+ - No ledger leak in any laws-on world - 90%.
+
+--- Second run, 20 Dec ~15:35, after the eating fix.
+The first run (kept in before-eat-fix/) gave OFF 296 of 502 alive against LAWS 243 of 485, with thirst 87 -> 20 and predators 47 -> 27 but
+hunger 65 -> 186 (160 of them in the first four months). The cause was my own bug from the night before (entry 300): the pull to eat had been
+made proportional to how sweet the food was, so on sparse food it was 5-8 times weaker. Fixed: hunger drives eating, taste only ranks it.
+Guesses for the rerun:
+ - Hunger deaths with the laws on fall back under 80 across 8 worlds (from 186) - 80%.
+ - LAWS now has more alive than OFF - 65%.
+ - Thirst stays far lower with the laws on (under 40 against 87) - 85%.
+ - Predator deaths stay lower with the laws on - 60% (this was not predicted the first time and needs explaining either way).

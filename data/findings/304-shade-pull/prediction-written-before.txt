@@ -1,0 +1,16 @@
+Entry 304 prediction, written 20 Dec 2026 ~00:20 before any run. Found while checking entry 290 against the evidence: the inborn heat pull
+drew hominins toward water as well as shade. Primates do not wallow to cool down (chimpanzees use shade and caves; baboons use more shade as
+it gets hotter), and their extra water need when hot already comes through thirst from sweating, so the water part was double counting. Its
+threshold (0.3) and strength (3) were also unregistered numbers; now registered with ranges and tested at each end here.
+Arms (laws on + sweat-felt, the setup of entry 290's F3SF, seeds 1-4, 365 days):
+SF (as entry 290 F3SF: the old pull, to shade and water); SO (shade only); SOLO (shade only, threshold 0.15, strength 1); SOHI (shade only, threshold 0.5, strength 6).
+Guesses:
+ - SO has MORE thirst deaths than SF (the pull no longer carries them to water when hot) - 55%.
+ - SO's midday shade share in the hot months stays above 55% (shade still pulls) - 80%.
+ - SOHI (a strong pull starting late) gives the most shade of the four - 70%.
+ - SOLO (a weak pull starting early) is closest to no pull at all: lowest shade share - 65%.
+ - All four within 25 alive of each other (the pull is not what decides survival) - 50%.
+
+--- Rerun 20 Dec ~15:30: the first run (kept in before-eat-fix/) was made with a bug of mine in the laws-on path (entry 310): the pull to eat
+had been made proportional to how sweet the food was, so on sparse food it was 5-8 times weaker and starvation was inflated about fourfold.
+Those numbers measured the bug, not this test. Same arms and seeds, rerun with the fix; the predictions above stand unchanged.
