@@ -8,6 +8,7 @@ Constants of physics, the properties of substances and the rates of the processe
 |---|---|---|---|
 | g | 9.81 | - | standard gravity, m/s2 |
 | q10 | 2 | 1.5 - 3 | how much faster living processes run for each 10 C of warmth: decay roughly doubles (the Q10 rule; the carcass rule in items.js already uses 2) |
+| gastricKcalPerMin | 2.5 | 2 - 3 | kcal a minute that a 70 kg body lets out of the stomach into the gut. The stomach empties on a kilocalorie-per-minute basis, about 2-3 kcal/min or 200 kcal an hour, held there by the gut sensing what arrives (PMC1330851; calorie density is linearly related to emptying time, PMC1159224). The kind of calorie matters far less than the number (PMC1774690), though fat is the strongest brake. Scaled to body size by metabolic mass |
 | airDensity | 1.2 | - | kg/m3, air at about 20 C at sea level |
 | dragCoef | 0.8 | 0.4 - 1.3 | drag coefficient of a blunt body such as a leaf, fruit or branch (a sphere is 0.47, a flat plate about 1.2) |
 | waterDensity | 1000 | - | kg/m3 at about 4-25 C |
