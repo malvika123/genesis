@@ -335,6 +335,7 @@ function buildWorld(cfg) {
   SOC.carcassDisease = !!cfg.carcassDisease; // --carcass-disease (entry 303)
   SOC.diseaseSeason = !!cfg.diseaseSeason; // --disease-season (entry 303)
   SOC.fallsReal = !!cfg.fallsReal; // --falls-real (entry 303)
+  SOC.waterCamp = !!cfg.waterCamp; // --water-camp (entry 322): water counts toward where to sleep, and the range draws in around it when dry
   SOC.outbreakSource = !!cfg.outbreakSource; // --outbreak-source (entry 318): an illness must come from an exposure, not from nowhere
   SOC.oneDecay = !!cfg.oneDecay; // --one-decay (entry 316): one rotting law for every substance
   SOC.branchFall = !!cfg.branchFall; // --branch-fall (entry 315): branches come down by the falling law, with the wind

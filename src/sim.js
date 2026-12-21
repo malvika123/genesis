@@ -687,7 +687,16 @@ function sim() {
       const here = idx(a.x, a.y);
       // apes settle for the night up a tree: under a big one, a pull to climb it first
       if (a.sp === 0 && ERA === 'hominin' && SOC.trees && !a.up && tree[here] >= SOC.treeMin) RF[A_CLIMB] += 2 * k * SOC.nestPull;
+      // --water-camp (entry 322; the owner asked why they do not shelter near the river): a place to settle for the night was judged by tree
+      // cover and company alone - water counted for nothing. Primates in dry habitats sleep close to drinking water, and savanna chimpanzees
+      // sleep in the valley forests where water pools through the dry season. So water in sight now counts toward a place being worth
+      // settling, as cover and company already do.
       let safe = cover(here) > 0.4 ? 1 : 0;
+      if (SOC.waterCamp && a.sp === 0) {
+        let wNear = drinkable(here) ? 1 : 0;
+        for (let s = 0; s < 8 && wNear < 1; s++) wNear = Math.max(wNear, x[s * NCH]);
+        if (wNear > 0.3) RF[A_SLEEP] += LV(LAWS.illness.waterCampPull) * k * wNear;
+      }
       for (let s = 0; s < 8 && !safe; s++) if (x[s * NCH + 7] > 0.6 || x[s * NCH + own] > 0.6) safe = 1;
       RF[A_SLEEP] += safe ? 2 * k : 0;
       if (water[here] && !river[here] && !iced(here)) RF[A_SLEEP] -= 6;
@@ -722,7 +731,11 @@ function sim() {
       // Where the water is must still be learned by seeing it; K (2.5, the pull toward water in sight) is the same size.
       let wsee = 0;
       if (SOC.waterRecall > 0) for (let s = 0; s < 8; s++) wsee = Math.max(wsee, x[s * NCH]);
-      const recall = SOC.waterRecall > 0 && wsee < 0.05 && a.mw && th > 0.3 ? SOC.waterRecall * thr(th) : 0,
+      // --water-camp (entry 322): in dry periods a chimpanzee's range contracts around a fallback water source, every core area holding one.
+      // So when the land is dry and it remembers water it cannot see, there is a pull back toward it BEFORE thirst sets in - a pull, not a
+      // leash, weighed against hunger and everything else like any other.
+      const dryTether = SOC.waterCamp && a.sp === 0 && a.mw && wsee < 0.05 && typeof MOIST !== 'undefined' && MOIST && MOIST[idx(a.x, a.y)] < LV(LAWS.illness.dryTetherSoil) ? LV(LAWS.illness.dryTetherPull) : 0;
+      const recall = (SOC.waterRecall > 0 && wsee < 0.05 && a.mw && th > 0.3 ? SOC.waterRecall * thr(th) : 0) + dryTether,
         rmx = recall ? dxw(a.mw.x - a.x) : 0, rmy = recall ? a.mw.y - a.y : 0, rmd = Math.hypot(rmx, rmy) || 1;
       for (let s = 0; s < 8; s++) {
         RF[s] += seek * x[s * NCH + 1] + 2.5 * thr(th) * x[s * NCH] + (recall ? recall * Math.max(0, (MV[s][0] * rmx + MV[s][1] * rmy) / (rmd * Math.hypot(MV[s][0], MV[s][1]))) : 0);
