@@ -32,6 +32,7 @@ function stuffHere() {
   add('cookedFood', typeof COOK !== 'undefined' ? COOK : null, 'nut', true, 0);
   add('dung', typeof DUNG !== 'undefined' ? DUNG : null, 'dung', true, 0.001);
   add('termites', typeof TERM !== 'undefined' ? TERM : null, 'insect', false, 0);
+  add('bitterPith', typeof PITH !== 'undefined' ? PITH : null, 'bitterPith', false, 0); // entry 329
   return out;
 }
 
@@ -62,3 +63,41 @@ function rotEverything() {
     }
   }
 }
+
+// What kind of fruit is this, here? (entry 327.) The one place that answers it. Everything that tastes, sees or smells fruit asks here, so
+// no process needs to know the kinds exist: a kind added to the laws is tasted, seen and smelled with no further code.
+function fruitSub(i) {
+  if (!SOC.fruitKinds || typeof FRKIND === 'undefined' || !FRKIND) return LAWS.subst.fruit;
+  const k = FRKIND[i];
+  return k === 255 ? LAWS.subst.fruit : LAWS.subst[LAWS.fruitKinds[k]] || LAWS.subst.fruit;
+}
+// How strongly this square's fruit shows and smells, for the eye and the nose (0-1, scaled by how much fruit is there)
+const fruitColourAt = (i, amount) => Math.min(1, (amount || 0) * 1.4) * LV(fruitSub(i).colour);
+const fruitAromaAt = (i, amount) => Math.min(1, (amount || 0) * 1.4) * LV(fruitSub(i).aroma);
+
+// What can be smelled from here, and what it is (entry 327-328; the owner: "we have smell memory, how when we smell something all the
+// memories flood in"). The nose reports the strongest scent reaching this square and WHICH substance it came from, so a hominin can come to
+// know a scent - and so that catching it again brings back what happened last time. Scent carries on the wind: far downwind, little upwind.
+// Only kinds that state an aroma are smelled at all; decay has its own law already (smell.js).
+function smelledHere(x, y) {
+  if (!SOC.fruitKinds || typeof FRKIND === 'undefined' || !FRKIND) return null;
+  const reach = Math.max(1, Math.round(LV(LAWS.phys.aromaCarryKm) / (0.25 * (typeof sqKm === 'function' ? 1 : 1))));
+  let best = 0, from = null;
+  const [u, v] = typeof windAt === 'function' ? windAt(y) : [0, 0];
+  for (let dy = -reach; dy <= reach; dy++)
+    for (let dx = -reach; dx <= reach; dx++) {
+      const X = x + dx, Y = y + dy;
+      if (!inb(X, Y)) continue;
+      const i = idx(X, Y), amount = (typeof fruit !== 'undefined' && fruit ? fruit[i] : 0) + (typeof FALLEN !== 'undefined' && FALLEN ? FALLEN[i] : 0);
+      if (amount < 0.05) continue;
+      const a = fruitAromaAt(i, amount);
+      if (a <= 0) continue;
+      const d = Math.hypot(dx, dy) || 0.5;
+      // downwind of the tree means the scent comes to you: the wind blows from the tree toward you when (dx, dy) opposes it
+      const along = d > 0 ? (-dx * u - dy * v) / (d * (Math.hypot(u, v) || 1)) : 0;
+      const got = (a / (1 + d * d)) * (1 + 0.8 * Math.max(0, along));
+      if (got > best) { best = got; from = fruitSub(i); }
+    }
+  return best > 0.01 ? { strength: Math.min(1, best), sub: from } : null;
+}
+

@@ -62,6 +62,21 @@ for (const s of X.SETTINGS) {
 }
 note(X.SETTINGS.length + ' settings, ' + X.SETTINGS.filter((s) => s.kind === 'on').length + ' of them switches');
 
+// --- properties read from the wrong place -------------------------------------------------------------------
+// A number put in one group and read from another crashes the moment that law runs. The scent law read phys.aromaCarryKm as rate.aromaCarryKm
+// and so threw the first time anything smelled anything (21 Dec 2026), which only a test that ran the law caught.
+{
+  const groups = { phys: LAWS.phys, rate: LAWS.rate, fall: LAWS.fall, illness: LAWS.illness };
+  const srcAll = ['src/laws.js', 'src/stuff.js', 'src/sim.js', 'src/illness.js', 'src/items.js', 'src/forest.js', 'src/weather.js', 'src/fire.js', 'src/senses.js', 'src/coat.js', 'src/body.js', 'src/hydro.js', 'src/plants.js', 'src/tools.js', 'src/spills.js']
+    .map((f) => { try { return read(f); } catch (e) { return ''; } }).join('\n');
+  for (const [g, obj] of Object.entries(groups))
+    for (const k of Object.keys(obj || {})) {
+      for (const other of Object.keys(groups))
+        if (other !== g && new RegExp('LAWS\\.' + other + '\\.' + k + '\\b').test(srcAll))
+          fail('LAWS.' + g + '.' + k + ' is read as LAWS.' + other + '.' + k + ' somewhere: that law will throw the moment it runs');
+    }
+}
+
 // --- the stuff registry -----------------------------------------------------------------------------------------
 // every per-square store the world keeps must be in the registry, or the processes that sweep by property will silently skip it
 const stuffSrc = read('src/stuff.js');

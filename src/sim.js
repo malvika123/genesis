@@ -214,7 +214,16 @@ function sim() {
         }
       }
       if (a.gutE > 0 && homGutOn(a)) {
-        const d = Math.min(a.gutE / (SOC.homGut * 4), Math.max(0, 100 - a.e)); // digestion (--hom-gut): waits while the body's store is full
+        // --gut-kcal (entry 326; the owner, 21 Dec 2026: "if they ate protein they will be full for 5 hours as the energy is broken slowly...
+        // food is needed for energy so this relation should be established, property wise"): the stomach lets food out at a roughly steady
+        // rate of CALORIES a minute, not of grams - the gut senses what arrives and holds the rest back. So a belly of fruit, which carries
+        // few calories a gram, clears in a couple of hours and hunger returns; a belly of nuts or meat keeps them full far longer. It follows
+        // from each food's calories a gram, which the laws already state, plus one measured rate; nothing new is invented.
+        // Before this, one digestion time covered every food alike, so a stomach of leaves took as long to clear as one of marrow.
+        const perStepUnits = SOC.gutKcal
+          ? (LV(LAWS.phys.gastricKcalPerMin) * STEP_MIN() * Math.pow((bodyKg(a) || 40) / 70, 0.75)) / kcalOfStore(a)
+          : a.gutE / (SOC.homGut * 4);
+        const d = Math.min(a.gutE, perStepUnits, Math.max(0, 100 - a.e)); // digestion (--hom-gut): waits while the body's store is full
         a.gk = a.gk * (1 - d / a.gutE);
         a.gutE -= d;
         { const e0_ = a.e; a.e += d; el(a, a.e - e0_, 216); }
@@ -556,8 +565,12 @@ function sim() {
         // --laws senses (entry 300): taste by property. Sweetness and savouriness of what is in reach, times how much, pull the mouth; bitterness
         // makes it cautious. The same law for every food: a new food tastes as its substance says (laws.js); the brain learns the rest.
         const S = LAWS.subst, Hm = LAWS.species[0],
-          good = Math.max(fruit[h] * LV(S.fruit.sweet), COOK[h] * LV(S.nut.umami), m && !rotten(m) ? Math.min(1, m.meat) * LV(S.meat.umami) : 0),
-          bit = Math.max(poison[h] && food[h] > 0.05 ? food[h] * LV(S.berry.bitter) : 0, leafy(a, h) ? (YL ? YL[h] : tree[h]) * LV(S.leaf.bitter) : 0, ROOT[h] * LV(S.root.bitter));
+          fsub = fruitSub(h), // entry 327: this square's own kind of fruit, with its own sweetness, sharpness and bitterness
+          good = Math.max(fruit[h] * LV(fsub.sweet) + (FALLEN && SOC.fallenFruit ? FALLEN[h] * LV(fsub.sweet) : 0), COOK[h] * LV(S.nut.umami), m && !rotten(m) ? Math.min(1, m.meat) * LV(S.meat.umami) : 0),
+          bit = Math.max(poison[h] && food[h] > 0.05 ? food[h] * LV(S.berry.bitter) : 0, leafy(a, h) ? (YL ? YL[h] : tree[h]) * LV(S.leaf.bitter) : 0, ROOT[h] * LV(S.root.bitter), fruit[h] * LV(fsub.bitter),
+            // entry 329 (fixed 21 Dec): the bitter pith was given a bitterness in the laws that nothing read, so chewing Vernonia tasted of
+            // nothing and the claim that the taste law pushed them off it was false. Everything bitter in reach is tasted, by its property.
+            SOC.medicine && typeof PITH !== 'undefined' && PITH ? Math.min(1, PITH[h] * 3) * LV(S.bitterPith.bitter) : 0);
         // Fixed 20 Dec (entry 310): this had made the pull to eat proportional to how sweet the food was, which on sparse food - most food -
         // left it 5-8 times weaker than before, and starvation nearly tripled over 8 worlds (186 deaths against 65). Hunger is what drives
         // eating; taste only says which food is preferred. A starving animal eats bland roots. So the hunger pull is the same as it always
@@ -631,6 +644,20 @@ function sim() {
     }
     // --laws senses (entry 295): disgust comes from the smell of decay, whatever gives it off (dung, rotting meat, stale blood or urine), not
     // from a list of things: an inborn aversion to putrid smells puts the hominin off eating there (senses.js; strength in the species tree)
+    // --smell-memory (entry 328; the owner, 21 Dec 2026: "when we smell something all the memories flood in"). A scent on the wind brings
+    // back what happened the last times this one met it: a kind whose fruit fed it pulls it that way, one that made it ill pushes it off.
+    // Nothing is told to it - the memory is only what its own body felt after eating that kind before, kept by scent rather than by place.
+    if (SOC.smellMemory && a.sp === 0 && !a.asleep) {
+      const sm = smelledHere(a.x, a.y);
+      a.smelled = sm ? sm.sub.name : null;
+      if (sm) {
+        used('smellMemory');
+        const mem = (a.noseMem || (a.noseMem = {}))[sm.sub.name];
+        if (mem) RF[A_EAT] += clamp(mem, -1, 1) * sm.strength * LV(LAWS.species[0].sweetPull) * 0.5 * hu;
+        // and it draws them that way, or warns them off, by how the scent lies on the wind
+        a.smellPull = sm.strength * clamp(mem || 0, -1, 1);
+      } else a.smellPull = 0;
+    }
     if (LW('senses') && a.sp === 0 && !a.asleep) { const pu = putridAt(idx(a.x, a.y), a.x, a.y); if (pu > 5) RF[A_EAT] -= LV(LAWS.species[0].putridAversion) * Math.min(1, pu / 200); }
     if (LW('senses') && a.sp === 0 && a._bitter > 0) RF[A_EAT] -= LV(LAWS.species[0].bitterCaution) * a._bitter; // entry 300: bitter makes the mouth cautious
     // --berry-aversion (entry 156): a person who refuses the red berries is not drawn to eat on that square (else it stood there choosing to eat and starved)
@@ -1386,6 +1413,10 @@ function sim() {
         // fruit from the trees: more filling than leaves and roots
         let b = Math.min(fruit[i], 0.4);
         { const u0 = b * 70 * MEAL(a), u = eatCap(a, u0, SOC.rateFruit); b *= u0 > 0 ? u / u0 : 1; fruit[i] -= b; plantLog('fruit', -b, 'eaten'); const got = Math.min(u, Math.max(0, 100 - a.e)); { const e0_ = a.e; a.e = Math.min(100, a.e + u); el(a, a.e - e0_, 1301); } ledgerEat(a, got, 'fruit'); }
+        if (SOC.smellMemory) { // entry 328: what this kind did for it, kept under its scent (laws.js gives the kind; the gut gives the verdict)
+          const k = fruitSub(i).name, M = a.noseMem || (a.noseMem = {});
+          M[k] = clamp((M[k] || 0) + (a.e < 60 ? 0.08 : 0.02), -1, 1); // food when hungry is worth remembering more than food when full
+        }
         if (hu > 0.5) a.ev[2] = 'it ate fruit after going hungry on day ' + dn;
         did(a, 'fruit');
         if (a.sp === 0 && !firsts.fruit) {

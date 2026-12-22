@@ -57,6 +57,8 @@ function initItems() {
   SHELL = new Float32Array(W * H); SHELLT = new Int32Array(W * H);
   LOOSE = new Float32Array(W * H); LOOSET = new Int32Array(W * H);
   FALLEN = new Float32Array(W * H); FALLENT = new Int32Array(W * H);
+  FRKIND = new Uint8Array(W * H).fill(255);
+  PITH = new Float32Array(W * H);
   DUG = new Float32Array(W * H); // roots dug up with a tool, lying ready to eat (entry 85)
   soil = new Float32Array(W * H).fill(1);
   const n = W * H;
@@ -145,6 +147,17 @@ function updateItems() {
       if (WDEEP[i] > 0 && tick - WDEEPT[i] > LV(LAWS.illness.wellSlumpDays) * DAY) WDEEP[i] = 0;
       if (SHELL[i] > 0 && tick - SHELLT[i] > LV(LAWS.illness.shellKeepDays) * DAY) SHELL[i] = 0;
       if (LOOSE[i] > 0 && tick - LOOSET[i] > LV(LAWS.illness.loosenKeepDays) * DAY) LOOSE[i] = 0;
+    }
+    // --fruit-kinds (entry 327): which kind of tree stands here. Each kind sits where its living one does: figs along the water, marula in
+    // woodland, Grewia in open bush, desert date out on the dry flats, baobab scattered and rare. Decided once when the world is built.
+    // --medicine (entry 329): Vernonia grows as a shrub in disturbed and wooded ground; it regrows where it stands
+    if (SOC.medicine && PITH) {
+      const cap = tcap[i] > 0.15 && tcap[i] < 0.7 ? 0.3 : 0;
+      if (cap > 0) PITH[i] = Math.min(cap, PITH[i] + 0.0004 * Math.max(0, growthAt(i)));
+    }
+    if (SOC.fruitKinds && FRKIND && FRKIND[i] === 255 && tcap[i] > 0.05) {
+      const wet = typeof MOISTY !== 'undefined' && MOISTY ? MOISTY[i] : 0.4, nearW = river[i] || (typeof PUD !== 'undefined' && PUD && PUD[i]) ? 1 : 0, h = hash2(i % W, (i / W) | 0, 7717);
+      FRKIND[i] = nearW || wet > 0.6 ? 0 : tcap[i] > 0.45 ? (h < 0.6 ? 2 : 0) : wet < 0.3 ? (h < 0.25 ? 4 : 3) : h < 0.7 ? 1 : 3;
     }
     const c = nutCap(i);
     if (!c) {

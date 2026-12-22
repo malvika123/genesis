@@ -365,6 +365,8 @@ function doingHTML(a, S, stage, night) {
   if (a.sp === 0 && SOC.malaria) o += '<br>Malaria: ' + (a.mal > 0 ? 'has a fever now' : 'well') + ' (bouts so far: ' + (a.malN || 0) + ')';
   if (a.sp === 0 && SOC.helminths) o += '<br>Gut worms: ' + ((a.worm || 0) < 0.05 ? 'hardly any' : (a.worm || 0) < 0.3 ? 'a few' : (a.worm || 0) < 0.6 ? 'many' : 'heavy load');
   if (SOC.fallenFruit && typeof FALLEN !== 'undefined' && FALLEN && FALLEN[idx(a.x, a.y)] > 0.02) o += '<br>Fallen fruit on the ground here' + (FALLEN[idx(a.x, a.y)] > 0.2 ? ' (plenty)' : '');
+  if (a.sp === 0 && SOC.fruitKinds && typeof FRKIND !== 'undefined' && FRKIND && FRKIND[idx(a.x, a.y)] !== 255) o += '<br>The tree here is ' + (LAWS.fruitKinds[FRKIND[idx(a.x, a.y)]] || 'fruit');
+  if (a.sp === 0 && SOC.smellMemory && a.smelled) o += '<br>It can smell ' + a.smelled + ' on the wind' + (a.noseMem && a.noseMem[a.smelled] > 0.1 ? ' — and remembers it fed them' : a.noseMem && a.noseMem[a.smelled] < -0.1 ? ' — and remembers it made them ill' : '');
   if (a.sp === 0 && SOC.learnedEyes) o += '<br>Eyes: ' + (a.raw ? 'raw light and colour only — born here, and learning what things are' : 'knows what it is looking at (raised by apes before this world began)');
   if (a.sp === 0 && SOC.kinDistress && (a.kinD || 0) > 0.01) o += '<br>It can hear someone it cares for in distress';
   if (a.sp === 0 && SOC.effortCounts && typeof WDEEP !== 'undefined' && WDEEP) { const j = idx(a.x, a.y); const bits = [];

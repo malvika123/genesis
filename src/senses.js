@@ -301,7 +301,7 @@ function sense(a, x, night) {
       // (telling them apart needs tasting, memory, or the food sense); mature leaves, grass, bare ground and water do not (docs/design/colour-eye-and-curiosity.md)
       if (S.col >= 3) {
         if (SOC.colourEye) {
-          const r = Math.max(poison[i] && food[i] > 0.05 ? 1 : 0, fruit[i] > 0.05 ? Math.min(1, fruit[i] * 1.4) : 0, SOC.youngLeaves && YL ? Math.min(1, YL[i] * SOC.ylRed * 2) : 0);
+          const r = Math.max(poison[i] && food[i] > 0.05 ? 1 : 0, fruit[i] > 0.05 ? (SOC.fruitKinds ? fruitColourAt(i, fruit[i]) : Math.min(1, fruit[i] * 1.4)) : 0, SOC.youngLeaves && YL ? Math.min(1, YL[i] * SOC.ylRed * 2) : 0);
           if (r * cl > x[b + 9]) x[b + 9] = r * cl;
         } else if (poison[i] && food[i] > 0.05 && x[b + 9] < cl) x[b + 9] = cl;
       }

@@ -42,6 +42,16 @@ function illnessStep(a) {
     if (W0 < 0.2 && a.worm >= 0.2) ILL.worms++;
     if (a.worm > 0.01) { const e0 = a.e; a.e = Math.max(0, a.e - drainStep * illLV('wormCost') * a.worm); el(a, a.e - e0, 9002); }
   }
+  // --medicine (entry 329): chewing the bitter pith clears some of the worm load. Nothing tells a hominin to do it: it is bitter, so the
+  // taste law pushes them away from it, and the good it does comes a day later. If any of them ever take it up when ill, that will be
+  // something learned or copied, and it is exactly the kind of thing a tradition could be made of.
+  if (SOC.medicine && a.act === A_EAT && typeof PITH !== 'undefined' && PITH && PITH[i] > 0.05) {
+    used('medicine');
+    const took = Math.min(PITH[i], 0.3);
+    PITH[i] -= took;
+    a.chewedPith = (a.chewedPith || 0) + took;
+    if (a.worm > 0) { a.worm = Math.max(0, a.worm - LV(LAWS.subst.bitterPith.wormCure) * took / 0.3); ILL.cured = (ILL.cured || 0) + 1; }
+  }
   // snakebite: on the ground (not up a tree, not in water), in grass or bush; at night twice as likely (stepping on one unseen)
   if (SOC.snakes) used('snakes');
   if (SOC.snakes && !a.up && !water[i] && (food[i] > 0.2 || tree[i] > 0.2)) {

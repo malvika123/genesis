@@ -8,6 +8,7 @@ Constants of physics, the properties of substances and the rates of the processe
 |---|---|---|---|
 | g | 9.81 | - | standard gravity, m/s2 |
 | q10 | 2 | 1.5 - 3 | how much faster living processes run for each 10 C of warmth: decay roughly doubles (the Q10 rule; the carcass rule in items.js already uses 2) |
+| aromaCarryKm | 0.25 | 0.05 - 1 | assumption: how far a strongly scented ripe fruit tree can be smelled downwind, in km. No figure found for fruit; fruit bats and monkeys are thought to find ripe figs partly by scent, and scent carries much further downwind than across it |
 | gastricKcalPerMin | 2.5 | 2 - 3 | kcal a minute that a 70 kg body lets out of the stomach into the gut. The stomach empties on a kilocalorie-per-minute basis, about 2-3 kcal/min or 200 kcal an hour, held there by the gut sensing what arrives (PMC1330851; calorie density is linearly related to emptying time, PMC1159224). The kind of calorie matters far less than the number (PMC1774690), though fat is the strongest brake. Scaled to body size by metabolic mass |
 | airDensity | 1.2 | - | kg/m3, air at about 20 C at sea level |
 | dragCoef | 0.8 | 0.4 - 1.3 | drag coefficient of a blunt body such as a leaf, fruit or branch (a sphere is 0.47, a flat plate about 1.2) |
@@ -25,6 +26,9 @@ Constants of physics, the properties of substances and the rates of the processe
 | sweet | 0 | - | base default |
 | bitter | 0 | - | base default |
 | umami | 0 | - | base default: not savoury |
+| sour | 0 | - | base default: not sharp |
+| colour | 0 | - | base default: 0 green or dull, 1 strongly red, orange or yellow. Only an eye with three kinds of cone (ours) tells ripe colour from green leaves |
+| aroma | 0 | - | base default: gives off no scent of its own, apart from decay |
 | protein | 0 | - | base default: no protein |
 | heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 0 | - | base default: not food |
@@ -50,6 +54,9 @@ Constants of physics, the properties of substances and the rates of the processe
 | sweet | 0 | - | base default |
 | bitter | 0 | - | base default |
 | umami | 0 | - | base default: not savoury |
+| sour | 0 | - | base default: not sharp |
+| colour | 0 | - | base default: 0 green or dull, 1 strongly red, orange or yellow. Only an eye with three kinds of cone (ours) tells ripe colour from green leaves |
+| aroma | 0 | - | base default: gives off no scent of its own, apart from decay |
 | protein | 0 | - | base default: no protein |
 | heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 0 | - | base default: not food |
@@ -75,6 +82,9 @@ Constants of physics, the properties of substances and the rates of the processe
 | sweet | 0 | - | base default |
 | bitter | 0 | - | base default |
 | umami | 0 | - | base default: not savoury |
+| sour | 0 | - | base default: not sharp |
+| colour | 0 | - | base default: 0 green or dull, 1 strongly red, orange or yellow. Only an eye with three kinds of cone (ours) tells ripe colour from green leaves |
+| aroma | 0 | - | base default: gives off no scent of its own, apart from decay |
 | protein | 0 | - | base default: no protein |
 | heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 0 | - | base default: not food |
@@ -100,6 +110,9 @@ Constants of physics, the properties of substances and the rates of the processe
 | sweet | 0 | - | base default |
 | bitter | 0 | - | base default |
 | umami | 0 | - | base default: not savoury |
+| sour | 0 | - | base default: not sharp |
+| colour | 0 | - | base default: 0 green or dull, 1 strongly red, orange or yellow. Only an eye with three kinds of cone (ours) tells ripe colour from green leaves |
+| aroma | 0 | - | base default: gives off no scent of its own, apart from decay |
 | protein | 0 | - | base default: no protein |
 | heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 0 | - | base default: not food |
@@ -125,6 +138,9 @@ Constants of physics, the properties of substances and the rates of the processe
 | sweet | 0 | - | base default |
 | bitter | 0 | - | base default |
 | umami | 0 | - | base default: not savoury |
+| sour | 0 | - | base default: not sharp |
+| colour | 0 | - | base default: 0 green or dull, 1 strongly red, orange or yellow. Only an eye with three kinds of cone (ours) tells ripe colour from green leaves |
+| aroma | 0 | - | base default: gives off no scent of its own, apart from decay |
 | protein | 0 | - | base default: no protein |
 | heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 0 | - | base default: not food |
@@ -151,6 +167,9 @@ Constants of physics, the properties of substances and the rates of the processe
 | sweet | 0 | - | base default |
 | bitter | 0 | - | base default |
 | umami | 0 | - | base default: not savoury |
+| sour | 0 | - | base default: not sharp |
+| colour | 0 | - | base default: 0 green or dull, 1 strongly red, orange or yellow. Only an eye with three kinds of cone (ours) tells ripe colour from green leaves |
+| aroma | 0 | - | base default: gives off no scent of its own, apart from decay |
 | protein | 0 | - | base default: no protein |
 | heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 0 | - | base default: not food |
@@ -176,6 +195,9 @@ Constants of physics, the properties of substances and the rates of the processe
 | sweet | 0 | - | base default |
 | bitter | 0 | - | base default |
 | umami | 0 | - | base default: not savoury |
+| sour | 0 | - | base default: not sharp |
+| colour | 0 | - | base default: 0 green or dull, 1 strongly red, orange or yellow. Only an eye with three kinds of cone (ours) tells ripe colour from green leaves |
+| aroma | 0 | - | base default: gives off no scent of its own, apart from decay |
 | protein | 0 | - | base default: no protein |
 | heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 0 | - | base default: not food |
@@ -201,6 +223,9 @@ Constants of physics, the properties of substances and the rates of the processe
 | sweet | 0 | - | base default |
 | bitter | 0.3 | 0.1 - 0.6 | leaves carry bitter tannins and alkaloids (newborns reject bitter innately: Steiner 1979) |
 | umami | 0 | - | base default: not savoury |
+| sour | 0 | - | base default: not sharp |
+| colour | 0 | - | base default: 0 green or dull, 1 strongly red, orange or yellow. Only an eye with three kinds of cone (ours) tells ripe colour from green leaves |
+| aroma | 0 | - | base default: gives off no scent of its own, apart from decay |
 | protein | 0.0186 | 0.01 - 0.035 | g a gram: about 2% (young leaves 15-25% of dry weight: entry 123) |
 | heatMJkg | 18 | 16 - 20 | MJ/kg dry leaves (about 17-19) |
 | kcalPerG | 0.3 | 0.2 - 0.6 | kcal a gram of young leaves as eaten (assumption from food composition; entry 263) |
@@ -229,6 +254,9 @@ Constants of physics, the properties of substances and the rates of the processe
 | sweet | 0 | - | base default |
 | bitter | 0 | - | base default |
 | umami | 0 | - | base default: not savoury |
+| sour | 0 | - | base default: not sharp |
+| colour | 0 | - | base default: 0 green or dull, 1 strongly red, orange or yellow. Only an eye with three kinds of cone (ours) tells ripe colour from green leaves |
+| aroma | 0 | - | base default: gives off no scent of its own, apart from decay |
 | protein | 0 | - | base default: no protein |
 | heatMJkg | 18 | 16 - 20 | MJ/kg dry grass (savanna grasses about 17-19) |
 | kcalPerG | 0 | - | base default: not food |
@@ -254,6 +282,9 @@ Constants of physics, the properties of substances and the rates of the processe
 | sweet | 0 | - | base default |
 | bitter | 0 | - | base default |
 | umami | 0 | - | base default: not savoury |
+| sour | 0 | - | base default: not sharp |
+| colour | 0 | - | base default: 0 green or dull, 1 strongly red, orange or yellow. Only an eye with three kinds of cone (ours) tells ripe colour from green leaves |
+| aroma | 0 | - | base default: gives off no scent of its own, apart from decay |
 | protein | 0 | - | base default: no protein |
 | heatMJkg | 19 | 18 - 20 | MJ/kg dry wood (about 18-20) |
 | kcalPerG | 0 | - | base default: not food |
@@ -281,6 +312,9 @@ Constants of physics, the properties of substances and the rates of the processe
 | sweet | 0 | - | base default |
 | bitter | 0 | - | base default |
 | umami | 0 | - | base default: not savoury |
+| sour | 0 | - | base default: not sharp |
+| colour | 0 | - | base default: 0 green or dull, 1 strongly red, orange or yellow. Only an eye with three kinds of cone (ours) tells ripe colour from green leaves |
+| aroma | 0 | - | base default: gives off no scent of its own, apart from decay |
 | protein | 0 | - | base default: no protein |
 | heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 0 | - | base default: not food |
@@ -306,6 +340,9 @@ Constants of physics, the properties of substances and the rates of the processe
 | sweet | 0.6 | 0.3 - 0.9 | ripe fruit sugars (newborns prefer sweet innately: Steiner 1979) |
 | bitter | 0 | - | base default |
 | umami | 0 | - | base default: not savoury |
+| sour | 0 | - | base default: not sharp |
+| colour | 0 | - | base default: 0 green or dull, 1 strongly red, orange or yellow. Only an eye with three kinds of cone (ours) tells ripe colour from green leaves |
+| aroma | 0 | - | base default: gives off no scent of its own, apart from decay |
 | protein | 0.007 | 0.003 - 0.015 | g a gram: about 0.7% (fruit 3-8% of dry weight: entry 123, remembered conversions) |
 | heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 0.5 | 0.4 - 0.9 | kcal a gram of wild fruit (high fibre; wild fruit about 0.4-0.9) |
@@ -323,6 +360,7 @@ Constants of physics, the properties of substances and the rates of the processe
 | hard | 0.05 | - | soft: a blow or an edge meets almost no resistance (Mohs-like, out of 10) |
 | decayDaysAt20 | 4 | - | assumption: fallen fruit in tropical heat, taking insects and microbes together (entry 313) |
 | holdN | 1.5 | 0.2 - 8 | assumption: newtons needed to pull ripe fruit from its stalk; the plant weakens it as the fruit ripens (abscission), which is why ripe fruit falls. No measured figure found |
+| season | 0.4 | - | assumption: the generic fruit of the old world ripened with the rains |
 
 ## root (solid; family Solid)
 
@@ -333,6 +371,9 @@ Constants of physics, the properties of substances and the rates of the processe
 | sweet | 0 | - | base default |
 | bitter | 0.1 | 0 - 0.4 | assumption: wild tubers are mostly bland, some faintly bitter |
 | umami | 0 | - | base default: not savoury |
+| sour | 0 | - | base default: not sharp |
+| colour | 0 | - | base default: 0 green or dull, 1 strongly red, orange or yellow. Only an eye with three kinds of cone (ours) tells ripe colour from green leaves |
+| aroma | 0 | - | base default: gives off no scent of its own, apart from decay |
 | protein | 0.0108 | 0.005 - 0.025 | g a gram: about 1% (wild tubers: entry 123) |
 | heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 0.9 | 0.7 - 1.2 | kcal a gram of wild tubers and corms (about 0.7-1.2) |
@@ -358,6 +399,9 @@ Constants of physics, the properties of substances and the rates of the processe
 | sweet | 0 | - | base default |
 | bitter | 0 | - | base default |
 | umami | 0.6 | 0.3 - 0.9 | savoury: free glutamate and nucleotides in flesh (newborns accept umami innately: Steiner 1987) |
+| sour | 0 | - | base default: not sharp |
+| colour | 0 | - | base default: 0 green or dull, 1 strongly red, orange or yellow. Only an eye with three kinds of cone (ours) tells ripe colour from green leaves |
+| aroma | 0 | - | base default: gives off no scent of its own, apart from decay |
 | protein | 0.1995 | 0.18 - 0.23 | g a gram: about 20% (lean meat 19-23%) |
 | heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 1.14 | 1 - 1.5 | kcal a gram of lean wild ungulate meat (USDA game meats about 1.1-1.5) |
@@ -384,6 +428,9 @@ Constants of physics, the properties of substances and the rates of the processe
 | sweet | 0 | - | base default |
 | bitter | 0 | - | base default |
 | umami | 0.4 | 0.2 - 0.7 | assumption: fatty, savoury |
+| sour | 0 | - | base default: not sharp |
+| colour | 0 | - | base default: 0 green or dull, 1 strongly red, orange or yellow. Only an eye with three kinds of cone (ours) tells ripe colour from green leaves |
+| aroma | 0 | - | base default: gives off no scent of its own, apart from decay |
 | protein | 0.079 | 0.03 - 0.12 | g a gram: about 8% (marrow is mostly fat: entry 123) |
 | heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 7.9 | 7 - 8.5 | kcal a gram (USDA raw caribou marrow 786 kcal per 100 g; entry 79) |
@@ -409,6 +456,9 @@ Constants of physics, the properties of substances and the rates of the processe
 | sweet | 0 | - | base default |
 | bitter | 0 | - | base default |
 | umami | 0.3 | 0.1 - 0.5 | assumption: roasted kernels taste savoury (Maillard products) |
+| sour | 0 | - | base default: not sharp |
+| colour | 0 | - | base default: 0 green or dull, 1 strongly red, orange or yellow. Only an eye with three kinds of cone (ours) tells ripe colour from green leaves |
+| aroma | 0 | - | base default: gives off no scent of its own, apart from decay |
 | protein | 0.162 | 0.1 - 0.25 | g a gram: about 16% (nut kernels 10-25%: entry 123) |
 | heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 6 | 5.5 - 6.5 | kcal a gram of nut kernel (about 5.5-6.5) |
@@ -435,6 +485,9 @@ Constants of physics, the properties of substances and the rates of the processe
 | sweet | 0 | - | base default |
 | bitter | 0 | - | base default |
 | umami | 0 | - | base default: not savoury |
+| sour | 0 | - | base default: not sharp |
+| colour | 0 | - | base default: 0 green or dull, 1 strongly red, orange or yellow. Only an eye with three kinds of cone (ours) tells ripe colour from green leaves |
+| aroma | 0 | - | base default: gives off no scent of its own, apart from decay |
 | protein | 0.15 | 0.1 - 0.2 | g a gram: about 15% fresh (termites 50-60% of dry weight) |
 | heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 1.5 | 1.1 - 1.9 | kcal a gram of termites as eaten (about 1.1-1.9) |
@@ -451,6 +504,191 @@ Constants of physics, the properties of substances and the rates of the processe
 | pathogen | 0 | - | base default |
 | hard | 0.05 | - | soft: a blow or an edge meets almost no resistance (Mohs-like, out of 10) |
 
+## fig (solid; family fruit)
+
+| Property | Value | Range | Source |
+|---|---|---|---|
+| putrid | 0 | - | base default: no decay chemicals |
+| volatility | 0 | - | base default: gives off no smell |
+| sweet | 0.7 | - | assumption: figs (Ficus) are sweet and very watery; a staple of chimpanzees wherever they grow |
+| bitter | 0 | - | base default |
+| umami | 0 | - | base default: not savoury |
+| sour | 0 | - | base default: not sharp |
+| colour | 0.4 | - | assumption: figs ripen dull purple-brown, less showy than a berry |
+| aroma | 0.6 | - | assumption: ripe figs smell strongly and carry on the air, which is how fruit bats and monkeys find them |
+| protein | 0.007 | 0.003 - 0.015 | g a gram: about 0.7% (fruit 3-8% of dry weight: entry 123, remembered conversions) |
+| heatMJkg | 0 | - | base default: does not burn |
+| kcalPerG | 0.43 | 0.35 - 0.55 | assumption: fresh figs about 0.4-0.5 kcal a gram |
+| residue | 0.08 | 0.04 - 0.15 | g undigested dry matter a gram (0.16 g a kcal: entry 266, assumption) |
+| viscosity | 1000000000000 | - | base default: a solid does not flow |
+| edgeLife | 0 | - | base default: holds no edge |
+| toughness | 1000 | - | base default: effectively lasting |
+| density | 950 | 800 - 1100 | assumption: fresh fruit near water |
+| water | 0.84 | 0.75 - 0.9 | assumption: figs are among the wettest fruit |
+| stick | 0 | - | base default |
+| loosen | 0 | - | base default |
+| absorb | 0 | - | base default |
+| irritant | 0 | - | base default |
+| pathogen | 0 | - | base default |
+| hard | 0.05 | - | soft: a blow or an edge meets almost no resistance (Mohs-like, out of 10) |
+| decayDaysAt20 | 4 | - | assumption: fallen fruit in tropical heat, taking insects and microbes together (entry 313) |
+| holdN | 1.5 | 0.2 - 8 | assumption: newtons needed to pull ripe fruit from its stalk; the plant weakens it as the fruit ripens (abscission), which is why ripe fruit falls. No measured figure found |
+| season | 0 | - | assumption: figs fruit out of step with the rains, which is why they matter in the lean months (asynchronous fruiting in Ficus) |
+
+## grewiaBerry (solid; family fruit)
+
+| Property | Value | Range | Source |
+|---|---|---|---|
+| putrid | 0 | - | base default: no decay chemicals |
+| volatility | 0 | - | base default: gives off no smell |
+| sweet | 0.65 | - | assumption: Grewia berries are sweet and slightly sharp; eaten across the African savanna |
+| bitter | 0 | - | base default |
+| umami | 0 | - | base default: not savoury |
+| sour | 0.3 | - | assumption: the sharpness that goes with the sweetness |
+| colour | 0.9 | - | assumption: ripens bright red-orange, which is what a three-cone eye picks out against green |
+| aroma | 0.2 | - | assumption: little scent; found by eye, not by nose |
+| protein | 0.007 | 0.003 - 0.015 | g a gram: about 0.7% (fruit 3-8% of dry weight: entry 123, remembered conversions) |
+| heatMJkg | 0 | - | base default: does not burn |
+| kcalPerG | 0.6 | 0.45 - 0.8 | assumption: small dense berries |
+| residue | 0.08 | 0.04 - 0.15 | g undigested dry matter a gram (0.16 g a kcal: entry 266, assumption) |
+| viscosity | 1000000000000 | - | base default: a solid does not flow |
+| edgeLife | 0 | - | base default: holds no edge |
+| toughness | 1000 | - | base default: effectively lasting |
+| density | 950 | 800 - 1100 | assumption: fresh fruit near water |
+| water | 0.7 | 0.6 - 0.8 | assumption |
+| stick | 0 | - | base default |
+| loosen | 0 | - | base default |
+| absorb | 0 | - | base default |
+| irritant | 0 | - | base default |
+| pathogen | 0 | - | base default |
+| hard | 0.05 | - | soft: a blow or an edge meets almost no resistance (Mohs-like, out of 10) |
+| decayDaysAt20 | 4 | - | assumption: fallen fruit in tropical heat, taking insects and microbes together (entry 313) |
+| holdN | 1.5 | 0.2 - 8 | assumption: newtons needed to pull ripe fruit from its stalk; the plant weakens it as the fruit ripens (abscission), which is why ripe fruit falls. No measured figure found |
+| season | 0.35 | - | assumption: ripens after the rains |
+
+## marula (solid; family fruit)
+
+| Property | Value | Range | Source |
+|---|---|---|---|
+| putrid | 0 | - | base default: no decay chemicals |
+| volatility | 0 | - | base default: gives off no smell |
+| sweet | 0.55 | - | assumption: Sclerocarya birrea, juicy and sweet-sharp |
+| bitter | 0 | - | base default |
+| umami | 0 | - | base default: not savoury |
+| sour | 0.5 | - | assumption: markedly sharp, and rich in vitamin C |
+| colour | 0.8 | - | assumption: ripens yellow and falls to the ground, where it ferments |
+| aroma | 0.8 | - | assumption: windfall marula smells strongly as it ferments, which draws elephants and much else |
+| protein | 0.007 | 0.003 - 0.015 | g a gram: about 0.7% (fruit 3-8% of dry weight: entry 123, remembered conversions) |
+| heatMJkg | 0 | - | base default: does not burn |
+| kcalPerG | 0.4 | 0.3 - 0.55 | assumption |
+| residue | 0.08 | 0.04 - 0.15 | g undigested dry matter a gram (0.16 g a kcal: entry 266, assumption) |
+| viscosity | 1000000000000 | - | base default: a solid does not flow |
+| edgeLife | 0 | - | base default: holds no edge |
+| toughness | 1000 | - | base default: effectively lasting |
+| density | 950 | 800 - 1100 | assumption: fresh fruit near water |
+| water | 0.85 | 0.75 - 0.92 | assumption: very juicy |
+| stick | 0 | - | base default |
+| loosen | 0 | - | base default |
+| absorb | 0 | - | base default |
+| irritant | 0 | - | base default |
+| pathogen | 0 | - | base default |
+| hard | 0.05 | - | soft: a blow or an edge meets almost no resistance (Mohs-like, out of 10) |
+| decayDaysAt20 | 4 | - | assumption: fallen fruit in tropical heat, taking insects and microbes together (entry 313) |
+| holdN | 1.5 | 0.2 - 8 | assumption: newtons needed to pull ripe fruit from its stalk; the plant weakens it as the fruit ripens (abscission), which is why ripe fruit falls. No measured figure found |
+| season | 0.5 | - | assumption: fruits at the end of the wet season |
+
+## desertDate (solid; family fruit)
+
+| Property | Value | Range | Source |
+|---|---|---|---|
+| putrid | 0 | - | base default: no decay chemicals |
+| volatility | 0 | - | base default: gives off no smell |
+| sweet | 0.3 | - | assumption: Balanites aegyptiaca, faintly sweet flesh over a hard oily kernel |
+| bitter | 0.5 | - | assumption: the flesh is bitter with saponins, which is why it is a famine food rather than a favourite |
+| umami | 0 | - | base default: not savoury |
+| sour | 0 | - | base default: not sharp |
+| colour | 0.7 | - | assumption: ripens yellow |
+| aroma | 0.3 | - | assumption |
+| protein | 0.007 | 0.003 - 0.015 | g a gram: about 0.7% (fruit 3-8% of dry weight: entry 123, remembered conversions) |
+| heatMJkg | 0 | - | base default: does not burn |
+| kcalPerG | 0.9 | 0.6 - 1.4 | assumption: flesh plus an oil-rich kernel |
+| residue | 0.08 | 0.04 - 0.15 | g undigested dry matter a gram (0.16 g a kcal: entry 266, assumption) |
+| viscosity | 1000000000000 | - | base default: a solid does not flow |
+| edgeLife | 0 | - | base default: holds no edge |
+| toughness | 1000 | - | base default: effectively lasting |
+| density | 950 | 800 - 1100 | assumption: fresh fruit near water |
+| water | 0.55 | 0.4 - 0.7 | assumption: drier than most |
+| stick | 0 | - | base default |
+| loosen | 0 | - | base default |
+| absorb | 0 | - | base default |
+| irritant | 0 | - | base default |
+| pathogen | 0 | - | base default |
+| hard | 0.05 | - | soft: a blow or an edge meets almost no resistance (Mohs-like, out of 10) |
+| decayDaysAt20 | 4 | - | assumption: fallen fruit in tropical heat, taking insects and microbes together (entry 313) |
+| holdN | 1.5 | 0.2 - 8 | assumption: newtons needed to pull ripe fruit from its stalk; the plant weakens it as the fruit ripens (abscission), which is why ripe fruit falls. No measured figure found |
+| season | 0.75 | - | assumption: holds its fruit deep into the dry season, which is what makes it worth knowing |
+
+## baobabPulp (solid; family fruit)
+
+| Property | Value | Range | Source |
+|---|---|---|---|
+| putrid | 0 | - | base default: no decay chemicals |
+| volatility | 0 | - | base default: gives off no smell |
+| sweet | 0.2 | - | assumption: Adansonia pulp is barely sweet |
+| bitter | 0 | - | base default |
+| umami | 0 | - | base default: not savoury |
+| sour | 0.8 | - | assumption: sharply sour, and among the richest known sources of vitamin C |
+| colour | 0.3 | - | assumption: the pod is dull; it is known by the tree, not the colour |
+| aroma | 0.1 | - | assumption: little scent |
+| protein | 0.007 | 0.003 - 0.015 | g a gram: about 0.7% (fruit 3-8% of dry weight: entry 123, remembered conversions) |
+| heatMJkg | 0 | - | base default: does not burn |
+| kcalPerG | 2.4 | 1.8 - 3 | assumption: dry pulp is energy-dense by weight for the same reason |
+| residue | 0.08 | 0.04 - 0.15 | g undigested dry matter a gram (0.16 g a kcal: entry 266, assumption) |
+| viscosity | 1000000000000 | - | base default: a solid does not flow |
+| edgeLife | 0 | - | base default: holds no edge |
+| toughness | 1000 | - | base default: effectively lasting |
+| density | 950 | 800 - 1100 | assumption: fresh fruit near water |
+| water | 0.08 | 0.05 - 0.15 | assumption: the pulp is dry and powdery in the pod, which is why it keeps for months |
+| stick | 0 | - | base default |
+| loosen | 0 | - | base default |
+| absorb | 0 | - | base default |
+| irritant | 0 | - | base default |
+| pathogen | 0 | - | base default |
+| hard | 0.05 | - | soft: a blow or an edge meets almost no resistance (Mohs-like, out of 10) |
+| decayDaysAt20 | 4 | - | assumption: fallen fruit in tropical heat, taking insects and microbes together (entry 313) |
+| holdN | 1.5 | 0.2 - 8 | assumption: newtons needed to pull ripe fruit from its stalk; the plant weakens it as the fruit ripens (abscission), which is why ripe fruit falls. No measured figure found |
+| season | 0.8 | - | assumption: pods hang through the dry season and keep |
+
+## bitterPith (solid; family Solid)
+
+| Property | Value | Range | Source |
+|---|---|---|---|
+| putrid | 0 | - | base default: no decay chemicals |
+| volatility | 0 | - | base default: gives off no smell |
+| sweet | 0 | - | base default |
+| bitter | 0.9 | 0.7 - 1 | the pith is strongly bitter with vernonioside steroid glucosides, which is why it is not a food (Huffman & Seifu 1989) |
+| umami | 0 | - | base default: not savoury |
+| sour | 0 | - | base default: not sharp |
+| colour | 0 | - | base default: 0 green or dull, 1 strongly red, orange or yellow. Only an eye with three kinds of cone (ours) tells ripe colour from green leaves |
+| aroma | 0 | - | base default: gives off no scent of its own, apart from decay |
+| protein | 0 | - | base default: no protein |
+| heatMJkg | 0 | - | base default: does not burn |
+| kcalPerG | 0.1 | 0 - 0.3 | assumption: pith is chewed and the juice swallowed, so it feeds almost nothing |
+| residue | 0 | - | base default: nothing left undigested |
+| viscosity | 1000000000000 | - | base default: a solid does not flow |
+| edgeLife | 0 | - | base default: holds no edge |
+| toughness | 1000 | - | base default: effectively lasting |
+| density | 1000 | - | base default |
+| water | 0.8 | - | assumption: a green pith |
+| stick | 0 | - | base default |
+| loosen | 0 | - | base default |
+| absorb | 0 | - | base default |
+| irritant | 0 | - | base default |
+| pathogen | 0 | - | base default |
+| hard | 0 | - | base default: nothing resists a blow or an edge until a substance says otherwise |
+| wormCure | 0.45 | 0.15 - 0.8 | assumption: the share of the worm load a day of chewing clears. Huffman and Seifu recorded recovery within about a day and a fall in the worm count, but no measured share; to be tested at both ends |
+| decayDaysAt20 | 5 | - | assumption: cut pith wilts in days |
+
 ## berry (solid; family Solid)
 
 | Property | Value | Range | Source |
@@ -460,6 +698,9 @@ Constants of physics, the properties of substances and the rates of the processe
 | sweet | 0 | - | base default |
 | bitter | 0.6 | 0 - 0.9 | assumption: the poisonous berries taste bitter; toxicity and bitterness correlate only loosely (Glendinning 1994) |
 | umami | 0 | - | base default: not savoury |
+| sour | 0 | - | base default: not sharp |
+| colour | 0 | - | base default: 0 green or dull, 1 strongly red, orange or yellow. Only an eye with three kinds of cone (ours) tells ripe colour from green leaves |
+| aroma | 0 | - | base default: gives off no scent of its own, apart from decay |
 | protein | 0 | - | base default: no protein |
 | heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 0 | - | base default: not food |
@@ -485,6 +726,9 @@ Constants of physics, the properties of substances and the rates of the processe
 | sweet | 0 | - | base default |
 | bitter | 0 | - | base default |
 | umami | 0 | - | base default: not savoury |
+| sour | 0 | - | base default: not sharp |
+| colour | 0 | - | base default: 0 green or dull, 1 strongly red, orange or yellow. Only an eye with three kinds of cone (ours) tells ripe colour from green leaves |
+| aroma | 0 | - | base default: gives off no scent of its own, apart from decay |
 | protein | 0 | - | base default: no protein |
 | heatMJkg | 0 | - | base default: does not burn |
 | kcalPerG | 0 | - | base default: not food |
