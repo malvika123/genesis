@@ -1,0 +1,17 @@
+Entry 321 prediction, written 21 Dec 2026 before any run. Entry 320 found every band dead by year 3.9-5.7, with predators the largest cause
+over the long run (93 of 260 deaths) and juveniles dying mostly of thirst. Checking the code against how real apes avoid predators showed that
+two of their defences were switched off in every long run: hearing (so no alarm calls at all) and mobbing (--confront, built from Tai
+chimpanzees chasing leopards and a Gombe male pulling an infant from a leopard). Apes are reported to rely on avoidance and vigilance more
+than on counter-attack, so hearing may matter more than mobbing.
+Arms, 4 worlds each, 18 years, otherwise the settings of entry 320: BARE (as entry 320), EARS (hearing, every animal by its own ears, startles),
+MOB (mobbing), BOTH.
+Guesses:
+ - Every arm still dies out before year 18 - 70%.
+ - EARS lasts longer than BARE (median year of dying out later by more than 1 year) - 65%.
+ - MOB alone changes little, because apes rely on avoidance more than counter-attack - 60%.
+ - BOTH is the longest-lasting arm - 55%.
+ - Even in the best arm, juveniles still die mostly of thirst rather than predators - 75%.
+
+Restarted 21 Dec ~16:30 from a frozen snapshot of the engine (commit a549c10). The first four runs were discarded (kept in
+contaminated-by-midrun-changes/): the code they ran from was merged into five times while the queue was live, so the arms were not
+comparable. Each run now records the engine commit it used as its first line.
