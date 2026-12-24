@@ -70,3 +70,51 @@ world 17 done: start 25 end 4 born 10 birth intervals 4
 world 11 done: start 25 end 34 born 36 birth intervals 18
 world 18 done: start 25 end 1 born 19 birth intervals 7
 world 12 done: start 25 end 1 born 11 birth intervals 3
+world 1 done: person-steps 151173 deaths 38
+world 19 done: person-steps 250659 deaths 52
+world 13 done: person-steps 265448 deaths 63
+world 7 done: person-steps 351072 deaths 39
+world 20 done: person-steps 68738 deaths 35
+world 2 done: person-steps 156078 deaths 55
+world 14 done: person-steps 172802 deaths 52
+world 3 done: person-steps 69373 deaths 37
+world 21 done: person-steps 177438 deaths 62
+world 8 done: person-steps 231209 deaths 34
+world 4 done: person-steps 51321 deaths 36
+world 22 done: person-steps 154160 deaths 41
+world 15 done: person-steps 290210 deaths 35
+world 5 done: person-steps 74289 deaths 34
+world 9 done: person-steps 281974 deaths 58
+world 16 done: person-steps 81024 deaths 35
+world 23 done: person-steps 207755 deaths 34
+world 6 done: person-steps 129929 deaths 43
+world 10 done: person-steps 100114 deaths 37
+world 17 done: person-steps 201864 deaths 32
+world 24 done: person-steps 171393 deaths 44
+world 11 done: person-steps 252422 deaths 27
+world 18 done: person-steps 265744 deaths 46
+world 12 done: person-steps 154020 deaths 36
+world 1 done: start 25 end 9 born 22 birth intervals 9
+world 19 done: start 25 end 18 born 45 birth intervals 23
+world 13 done: start 25 end 3 born 41 birth intervals 23
+world 7 done: start 25 end 44 born 58 birth intervals 32
+world 20 done: start 25 end 0 born 10 birth intervals 2
+world 2 done: start 25 end 0 born 30 birth intervals 12
+world 14 done: start 25 end 2 born 29 birth intervals 15
+world 3 done: start 25 end 0 born 12 birth intervals 4
+world 21 done: start 25 end 0 born 37 birth intervals 15
+world 8 done: start 25 end 29 born 38 birth intervals 18
+world 4 done: start 25 end 0 born 11 birth intervals 1
+world 22 done: start 25 end 8 born 24 birth intervals 10
+world 15 done: start 25 end 37 born 47 birth intervals 25
+world 5 done: start 25 end 2 born 11 birth intervals 1
+world 9 done: start 25 end 10 born 43 birth intervals 22
+world 16 done: start 25 end 2 born 12 birth intervals 2
+world 23 done: start 25 end 21 born 30 birth intervals 16
+world 6 done: start 25 end 1 born 19 birth intervals 9
+world 10 done: start 25 end 1 born 13 birth intervals 5
+world 17 done: start 25 end 27 born 34 birth intervals 17
+world 24 done: start 25 end 5 born 24 birth intervals 9
+world 11 done: start 25 end 34 born 36 birth intervals 18
+world 18 done: start 25 end 24 born 45 birth intervals 24
+world 12 done: start 25 end 11 born 22 birth intervals 6

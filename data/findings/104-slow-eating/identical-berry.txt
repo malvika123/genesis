@@ -1,0 +1,14 @@
+old: 0f4a57a Evidence: brain size and learning across primates for the learning-rule question; backlog: the time-scale mismatch of the probe
+new: working tree f61c7b6 --berry-dose
+worlds: seeds 1-2 x 20 days
+row 2 people_alive: old 19, new 21
+row 2 plant_eaters: old 62, new 59
+row 2 hunters: old 13, new 14
+row 2 fish: old 138, new 139
+row 2 learns_from_others: old 0.85, new 0.84
+row 2 copies_successful: old 0.5, new 0.53
+row 2 follows_crowd: old 0.46, new 0.45
+row 2 loners_pct: old 16, new 19
+row 2 full_sibling_pct: old 100, new 0
+row 2 vocal_control: old 0.13, new 0.1
+DIFFERENT (82 cells)

@@ -1,3 +1,6 @@
 12:46 trace-slow done
 13:14 trace-default done
 13:38 all done
+16:18 identical (berry dose without slow eating is expected to differ only where less than 0.3 is left): DIFFERENT (82 cells)
+16:44 trace-slow-berry done
+19:10 berry all done
