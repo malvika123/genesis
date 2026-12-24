@@ -2,3 +2,11 @@
 ./run.sh: line 14: 51139 Terminated: 15          nice node who25.js $seed ${DAYS:-6570} > ${arm}_${seed}.out 2>&1
 ./run.sh: line 14: 51140 Terminated: 15          nice node who25.js $seed ${DAYS:-6570} > ${arm}_${seed}.out 2>&1
 ./run.sh: line 14: 51141 Terminated: 15          nice node who25.js $seed ${DAYS:-6570} > ${arm}_${seed}.out 2>&1
+./run.sh: line 15: syntax error near unexpected token `;;'
+./run.sh: line 15: `=1 CONF=1;;'
+./run.sh: line 15: syntax error near unexpected token `;;'
+./run.sh: line 15: `=1 CONF=1;;'
+./run.sh: line 15: syntax error near unexpected token `;;'
+./run.sh: line 15: `=1 CONF=1;;'
+./run.sh: line 15: syntax error near unexpected token `;;'
+./run.sh: line 15: `=1 CONF=1;;'
