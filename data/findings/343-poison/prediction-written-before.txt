@@ -1,0 +1,41 @@
+Entry 343 — poison is a property, and one sickening meal teaches
+Written before the run. 23 December 2026. Seed 11, 365 days, real-world preset.
+
+WHY (the owner, 23 Dec 2026): "fix it, no lable" — so the fix is in the properties, not in the name
+of a berry and not in what a death is called.
+
+MEASURED FIRST, entry 342's autopsy of all 25 deaths (so these are not guesses)
+  poisoned by red berries   5 of 25 deaths, mean age 13.4, mean health 22 at the end
+  the engine's books counted them under "its wounds"; the cause was invisible
+  one mouthful cost a flat 22 of 100 health, whatever the dose
+  the lesson from seeing them was a flat 0.15 — far slower than five mouthfuls, which is a life
+
+WHAT CHANGED
+  1. `toxicity` is now a property of every substance (base default 0, harmless). Only the poisonous
+     berry claims it. The eating law reads the property; nothing names a poisonous thing.
+  2. The harm follows the DOSE: toxicity x amount eaten. The usual mouthful still costs 21.9 against
+     the 22 it was hand-typed at, so the migration moves nothing; a nibble now costs a tenth of that,
+     where before it cost the same as a mouthful.
+  3. What it learns from the sight scales with the harm done, instead of a flat 0.15.
+  4. berry-aversion = 90 days in the real-world preset, which DESCRIBED the setting in its own notes
+     and never set it. A single pairing of a taste with illness gave aversions still held at 15, 45
+     and 90 days in rats (Dragoin et al. 1973); no primate figure was found.
+
+GUESSES
+  - Poison deaths fall from 5 of 25 to one or none.                                         85%
+  - The band lasts longer than entry 342's day 276.                                          70%
+  - The band STILL dies out inside the year.                                                 55%
+  - Hunger is still the largest single cause of death.                                       70%
+  - Total hominin deaths inside the run do NOT fall much below 25: the poison was killing
+    people who were in trouble anyway, so another cause takes them.                          50%
+  - Children (under 12) are still about a third of the deaths.                               60%
+  - Feeding hours barely move from 3.1 h/day: nothing here touches how food is found.        80%
+  - The aversion really fires (the honesty mark is made), and more than once.                90%
+  - The energy ledger still shows nothing destroyed.                                         95%
+
+IF THESE ARE WRONG
+  If poison deaths do not fall, the aversion is not reaching the choice to eat — check that refusing
+  also removes the PULL to stand on that square (--berry-aversion only stops the eating, and
+  sim.js:665 notes a person who refuses "is not drawn to eat on that square" behind a separate
+  switch). If deaths do not fall at all, say so: the poison may simply have been taking people who
+  were about to die of hunger, which is worth knowing and is not a reason to undo any of this.

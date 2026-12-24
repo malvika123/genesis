@@ -1,0 +1,40 @@
+Entry 342 — mating costs energy, and sustained deficit suppresses it
+Written before the run. 23 December 2026. Seed 11, 365 days, real-world preset.
+
+WHY (the owner, 23 Dec 2026): "mating on hungary stomach is not how bodies work. it needs energy too."
+And, after checking with someone: "ED doesnt happen on empty stomach" — which is correct, and is why
+this reads the body's STORE (about a fortnight's reserve) and not what is in the stomach.
+
+MEASURED FIRST, entry 341, 120 days, seed 11 (so these are not guesses)
+  awake and hungry (store under 60)      43.9% of waking steps
+    with food on the square they stand on  92.5%
+    and they ate on only                   39.6% of those steps
+  the day:  sleep 9.74 h   EAT 2.90 h   strike 2.35 h   MATE 1.97 h   drink 1.40 h
+  an A_MATE step cost ZERO energy - the only free act a body could choose.
+
+WHAT CHANGED
+  1. A mating step costs rate.moderateWorkPerStep (0.15 of a day's need), a new law set to the same
+     0.15 that digging, climbing and swimming were already hand-typed at, so naming it moves nothing
+     else in the world. Moderate activity is 3-6 METs (digging ~5, sexual activity ~3-6).
+  2. hunger-mate = 6 in the real-world preset, which listed the setting in its own descriptions and
+     never set it. Graded suppression of the drive by sustained energy deficit.
+
+GUESSES
+  - Mating hours fall by more than half, from 1.97 h/day to under 1 h.                      85%
+  - Eating hours RISE above the 2.90 h/day of entry 341.                                     75%
+  - The net energy balance improves on the -0.88 units/day of entry 340, but stays NEGATIVE. 60%
+  - The band still dies out inside the year.                                                65%
+  - It lasts longer than entry 340's day 166.                                                70%
+  - Hunger is still the largest single cause of hominin death.                               55%
+  - Conceptions FALL compared with entry 340's one-on-day-27, because the drive is suppressed
+    in exactly the bodies that were mating while starving.                                   70%
+  - Striking hours do NOT fall: nothing here touches striking, which was 2.35 h/day and is
+    the second largest waking activity.                                                      80%
+  - The energy ledger still shows nothing destroyed (unrecorded 0, leakSteps 0).             95%
+
+IF THESE ARE WRONG
+  If eating hours do not rise, then mating was not what displaced eating and the 2.35 h/day of
+  striking is the thing to look at next. If the band dies SOONER, the mating cost is being charged
+  to bodies that were not mating much anyway and the suppression has cut conceptions for nothing -
+  report that honestly rather than removing the cost, because an act that moves a body cannot be
+  free whatever it does to survival.

@@ -1,0 +1,46 @@
+Entry 337 — Ripening stages: what a year does to hominins and animals
+Written BEFORE the run, 22 Dec 2026. The owner asked for a full year, for people and animals both.
+
+THE CHANGE
+A growing thing carries one property, stage (0 young/unripe, 1 ripe/mature, above 1 past its best). Bitterness falls and
+sweetness rises as it ripens (tannins polymerise; starch converts to sugar). Sourness is CONTESTED in the real record
+(mango acidity falls with ripening, a Kluai Khai banana holds it) so it gets NO ripening direction — it stays a property of
+the kind and the run decides nothing about it. Past its best, the rot law already here takes over. Young leaves carry less
+tannin and more protein than mature ones.
+
+THE REAL PATTERNS TO MATCH (several at once — Grimm et al. 2005; one alone can always be fitted)
+  P1. Ripe fruit is preferred over unripe: primate frugivores prefer mature or ripe fruit.
+  P2. Young leaves are eaten most when fruit is scarce (Bai Hokou gorillas leaned on protein-rich young leaves in the
+      low-fruit season).
+  P3. Feeding time stays at or moves TOWARD 5.2 h a day (Kanyawara chimpanzees), not away from it.
+  P4. A year is survived no worse than before. Baseline to beat: every band dies out between year 3.9 and 5.7 (entry 320),
+      so a year is well inside the span where bands still exist.
+
+THE GUESSES, WITH CONFIDENCE
+
+- Unripe fruit is eaten far less than ripe fruit once it tastes bitter: 90%. This is close to mechanical — bitterness already
+  subtracts from the pull to eat (bitterCaution) — so it is a check that the wiring works, not a discovery.
+- Feeding time RISES, because food that was edible at any stage is now only good at one, so more of the day goes on finding
+  it: 70%. This would move P3 the right way for the wrong reason, and must not be read as the feeding-time problem solved.
+- Hunger deaths RISE over the year: 60%. This change TAKES FOOD AWAY — a third or so of standing fruit becomes unpalatable at
+  any moment. The world is already in slight deficit (entry 330: store falls in every arm), so it cannot obviously afford
+  this. If deaths rise, the change is still right and something else is missing; it must NOT be reverted to make numbers look
+  better.
+- Young leaves are eaten more in the lean season than the fruit season, by at least 50%: 55%. Lower confidence because
+  nothing yet pushes anyone toward leaves except taste, and the band may simply starve instead.
+- Animals (herbivores) shift toward young leaves and cured grass too, with no code naming a species: 65%. They read the same
+  properties, so if this fails the law is being applied per thing somewhere.
+- Seasons start to matter: the five fruit kinds stop being interchangeable, and which kind is near a band changes what it
+  eats across the year: 50%. Only if `season` is wired at the same time, which it must be — a stage law with no season is a
+  fruit that ripens on the same day everywhere.
+
+WHAT WOULD FALSIFY THE WHOLE IDEA
+If ripe and unripe fruit are eaten in the same proportions, the stage property is not reaching the mouth — the same fault as
+the bitter pith (entry 329) and sourness (entry 336), for the third and fourth time.
+If deaths rise so far that bands die out inside the single year, when they previously lasted 3.9–5.7 years, then the world
+cannot support a realistic fruit supply and the missing piece is the amount of food, not its quality — which is where the
+next test would go, NOT a softening of this law.
+
+HOW IT IS JUDGED
+Two arms, same seed, a full year (365 days), 200x240 valley: ripeness off and ripeness on. People and animals both counted.
+Reported: share of fruit eaten by stage, feeding hours a day, young-leaf eating by season, deaths by cause, alive at the end.

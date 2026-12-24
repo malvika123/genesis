@@ -20,6 +20,11 @@ let HUM, // water vapour in the air
   SUB = null, // water held in the sand of a stream bed, 0-1
   SEEP = null, // steps left of a dug scoop hole holding water
   PITH = null, // --medicine (entry 329): bitter pith (Vernonia) growing on this square
+  MOSQ = null, // entry 332: biting female mosquitoes on this square, raised by water that stands here or nearby
+  MOSQE = null, // of those, the ones carrying a parasite that has not ripened yet (degree-days still to go)
+  MOSQI = null, // of those, the ones whose parasite has ripened: only these can pass it on
+  SNAKE = null, // entry 332: an adder lies in ambush on this square (days at a time)
+  SNAKET = null, // when it settled there
   FRKIND = null, // --fruit-kinds (entry 327): which kind of fruit tree grows on this square (an index into LAWS.fruitKinds; 255 = none)
   FALLEN = null, FALLENT = null, // --fallen-fruit (entry 313): ripe fruit that fell to the ground here, and when it last fell
   WDEEP = null, WDEEPT = null, // --effort-counts (entry 306): how deep a scoop hole has been dug in a sand bed, and when it was last worked
@@ -367,7 +372,13 @@ function updateWeather() {
       // through the sand well into the dry season: Sheldrick Trust, Tiva River; Tsavo Trust; no measured duration found)
       if (SAND !== null && SAND[i]) SUB[i] = clamp(SUB[i] + (r * 1.2 * SOC.soilCapMm) * (lwH ? LV(LAWS.rate.sandCatch) / LV(LAWS.rate.sandStoreMm) : 1 / 20) - (lwH ? (pet * LV(LAWS.rate.sandShield) + LV(LAWS.rate.seepSandMmDay) / DAY) / LV(LAWS.rate.sandStoreMm) : 1 / (SOC.sandDays * DAY)), 0, 1);
       if (SEEP !== null && SEEP[i] > 0) SEEP[i]--;
-      if (TH !== null && tree && tree[i] > 0.3) TH[i] = clamp(TH[i] + (r * 1.2 * SOC.soilCapMm) * (lwH ? LV(LAWS.rate.holeCatch) / LV(LAWS.rate.holeDepthMm) : 1 / 10) - (lwH ? (pet * LV(LAWS.rate.holeShade)) / LV(LAWS.rate.holeDepthMm) : 1 / (SOC.treeHoles * DAY)), 0, 1); // about 10 mm of rain fills a hole (an assumption)
+      // Entry 347 (the owner, 23 Dec 2026: "so build them if they are not there"): the fork here is RETIRED. How long a hole holds water was
+      // a hand-set count of days on the old side (1 / (SOC.treeHoles * DAY)) and a derivation on the laws side; a quantity with two answers.
+      // Only the derivation remains: the water leaves by the same evaporation law as every other open store, over the hole's own measured
+      // depth. SOC.treeHoles now only says WHETHER a square has holes, not how long they last. holeDepthMm carries the measurement (3-32 cm
+      // surveyed) and holeShade the shelter; at the sheltered end of both a deep hole lasts about 116 days, which is the "sometimes sustain
+      // water throughout dry seasons" the tree-hole literature reports, reached without being fitted to it.
+      if (TH !== null && tree && tree[i] > 0.3) TH[i] = clamp(TH[i] + (r * 1.2 * SOC.soilCapMm) * (LV(LAWS.rate.holeCatch) / LV(LAWS.rate.holeDepthMm)) - (pet * LV(LAWS.rate.holeShade)) / LV(LAWS.rate.holeDepthMm), 0, 1);
     }
   }
   STRIKES = STRIKES.filter((b) => tick - b.t < 6);

@@ -1,0 +1,29 @@
+Entry 331 — The real world: every piece of reality switched on at once, to see what breaks.
+Written before the run, 22 Dec 2026.
+
+The owner, 22 Dec 2026: "we dont want good world, we want real world and add fix to fix issues of survival."
+
+What is on: 112 settings, every one a piece of reality with a source (tools/real-world.js). What is deliberately off:
+about 85 old-world comparison arms (switching them on restores an older, less real rule, and --sapiens would hand out a
+modern brain), 9 probes and diagnostics, and every contested number, which must stay neutral and be decided by a run.
+Nine further things are off because they have no measured value and would have to be invented; 21 numbers are listed as
+gaps in the same file. This run is a first look, one seed, 60 days: not a survival result.
+
+The guesses, with confidence:
+
+- At least one thing crashes or throws outright, because about 40 of these have never run together with the rest: 75%.
+  The likeliest places are the ones that only act when two switches meet - a stomach and the calorie-paced emptying, the
+  fruit kinds and the moisture map they read, the illnesses and the dung they are caught from.
+- At least five features are ON but never act (their used() mark stays at zero), the same fault that made --gut-kcal
+  unable to do anything in the run it was judged by: 70%.
+- Survival gets WORSE than the standard world, not better: crocodiles, five illnesses, snakebite, real falls, two more
+  big cats and real hunter densities are reality too, and most of what was added last is a way to die: 80%.
+- Deaths shift away from hunger toward illness and predators, so hunger is no longer the largest single cause: 55%.
+- Feeding time rises above the 1.79 hours measured in the standard world today, because the stomach is on and empties by
+  calories, so bulky fruit no longer switches hunger off for six hours: 60%.
+- The ledgers still balance (water, energy, matter, plants). If they do not, a new piece is creating or destroying
+  something, which is a bug and not a result: 70% that they balance.
+
+What would falsify the whole approach: if the real world cannot run at all - if it throws every time, or if nobody
+survives a week - then reality has been added faster than it has been joined up, and the next step is to switch the
+groups on one at a time (world, plants, bodies, illness, animals, minds, social) rather than all together.

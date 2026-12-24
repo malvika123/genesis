@@ -1,0 +1,51 @@
+Entry 354 — the dream: can a band that knows the valley raise a generation at all?
+Written before the run. 24 December 2026.
+
+WHY. The owner, 24 Dec 2026: "parents are there with label and pre learn notion, one gen and kids learn
+from them... like they know the valley, but their kids wont have that, they will be the gen starting the
+real learnings." That is entry 312, which the owner designed on 20 Dec 2026 and which is already built:
+--dream-years Y. A band WITH the labelled view lives Y years and has children; those children are born
+with raw senses only (a.raw) and learn from their elders by watching, copying and being near them. The
+real world then begins with THOSE CHILDREN, carrying what they learned and no labels. The elders are not
+removed; they live on until they die of a real cause.
+
+It is switched off, and listed in NEEDS_A_VALUE as a declared gap: "how many years the dream runs before
+the real world begins".
+
+WHY THIS IS NOT GIFTING. The precedent is already in the laws: illness.apeStartInfected = 0.4, whose own
+reason reads "standing for the ape childhood we do not simulate". Founders already arrive carrying the
+results of a childhood that is never simulated, because a wild adult really does carry worms. Knowing the
+water in your own range is the same kind of fact about an adult. What is NOT given: the children get no
+labels, and the real result is read from them.
+
+WHAT THE NUMBER SHOULD BE, from the model's own life history (src/config.js, hominin):
+  gestation 0.62 years, independence (mat) 10 years, sexual maturity (smat) 14 years, lifespan 60 years
+So one generation grown to breeding age needs about 15 years; two about 30. Shorter than 15 and the real
+world opens with juveniles who cannot yet breed.
+
+WHY THIS RUN IS ONE YEAR AND NOT FIFTEEN. The dream is a full-speed simulation: 15 years is about 6 hours
+of laptop time per run and 30 years about 12, so both ends across five seeds would be some 90 hours. That
+is not available. But one question comes first and is cheap: DO THEY BREED AT ALL? Across every run of
+22-24 December - entries 343, 344, 345, 348, ten seeds, every arm - ZERO children were born. If a band
+with the labelled view also has none, the dream cannot deliver what it was built for, and the fifteen-year
+run would be 6 hours spent learning it. Gestation is 226 days, so ONE year of dream answers it.
+
+ARM: --dream-years 1, seed 11, real-world preset. Reads DREAMKIDS (surviving raw-sensed children) and the
+band alive at the end.
+
+GUESSES
+  - The dream really runs (the band is alive at the handover, or the count is reported as zero
+    because they died out rather than because nothing was measured).                            90%
+  - DREAMKIDS is ZERO: labels do not fix breeding, because what stops it is not ignorance.       70%
+  - The labelled band survives the year better than the unlabelled one did (seed 11 died out on
+    day 158 with no labels), because seeing what things are is a large advantage.                75%
+  - If any child IS born, it is one or two, not a cohort.                                        80%
+  - The band does not die out inside the dream year.                                             60%
+  - The energy ledger destroys nothing.                                                          95%
+
+IF THESE ARE WRONG
+  If DREAMKIDS is zero and the band survived comfortably, then breeding is blocked by something other
+  than hunger and ignorance - look at the mating path itself (--hunger-mate was set to 6 this session
+  without a measurement behind it, and adolescent sterility is an open item), not at the dream.
+  If children ARE born, the fifteen-year run is worth its 6 hours and should follow on two seeds.
+  Do NOT raise dream-years to make children appear. The years are anchored on the life-history table.

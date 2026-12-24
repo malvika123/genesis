@@ -1,0 +1,230 @@
+{
+ "seed": 11,
+ "days": 365,
+ "onCount": 112,
+ "startedWith": {
+  "hominin": 25,
+  "herbivore": 17,
+  "carnivore": 10,
+  "fish": 24
+ },
+ "diedOutOnDay": 133,
+ "ran": true,
+ "feedingHours": 3.89,
+ "peakPopulation": 25,
+ "bornCount": 0,
+ "bornDays": [],
+ "homininDeaths": [
+  {
+   "day": 3,
+   "age": 17.1,
+   "cause": "killed by a predator",
+   "wasBornHere": 0
+  },
+  {
+   "day": 4,
+   "age": 38.2,
+   "cause": "thirst",
+   "wasBornHere": 0
+  },
+  {
+   "day": 4,
+   "age": 25.6,
+   "cause": "thirst",
+   "wasBornHere": 0
+  },
+  {
+   "day": 5,
+   "age": 38.5,
+   "cause": "thirst",
+   "wasBornHere": 0
+  },
+  {
+   "day": 5,
+   "age": 17.3,
+   "cause": "thirst",
+   "wasBornHere": 0
+  },
+  {
+   "day": 11,
+   "age": 8.9,
+   "cause": "killed by a predator",
+   "wasBornHere": 0
+  },
+  {
+   "day": 11,
+   "age": 4,
+   "cause": "killed by a predator",
+   "wasBornHere": 0
+  },
+  {
+   "day": 12,
+   "age": 2.9,
+   "cause": "hunger",
+   "wasBornHere": 0
+  },
+  {
+   "day": 12,
+   "age": 10.6,
+   "cause": "hunger",
+   "wasBornHere": 0
+  },
+  {
+   "day": 15,
+   "age": 7.8,
+   "cause": "killed by a predator",
+   "wasBornHere": 0
+  },
+  {
+   "day": 26,
+   "age": 16.6,
+   "cause": "thirst",
+   "wasBornHere": 0
+  },
+  {
+   "day": 32,
+   "age": 30.8,
+   "cause": "hunger",
+   "wasBornHere": 0
+  },
+  {
+   "day": 41,
+   "age": 30.2,
+   "cause": "thirst",
+   "wasBornHere": 0
+  },
+  {
+   "day": 44,
+   "age": 5.3,
+   "cause": "killed by a predator",
+   "wasBornHere": 0
+  },
+  {
+   "day": 45,
+   "age": 27.8,
+   "cause": "killed by a predator",
+   "wasBornHere": 0
+  },
+  {
+   "day": 52,
+   "age": 5.9,
+   "cause": "hunger",
+   "wasBornHere": 0
+  },
+  {
+   "day": 54,
+   "age": 22.5,
+   "cause": "hunger",
+   "wasBornHere": 0
+  },
+  {
+   "day": 59,
+   "age": 21.3,
+   "cause": "hunger",
+   "wasBornHere": 0
+  },
+  {
+   "day": 69,
+   "age": 28.3,
+   "cause": "hunger",
+   "wasBornHere": 0
+  },
+  {
+   "day": 72,
+   "age": 40,
+   "cause": "hunger",
+   "wasBornHere": 0
+  },
+  {
+   "day": 81,
+   "age": 12.8,
+   "cause": "its wounds",
+   "wasBornHere": 0
+  },
+  {
+   "day": 86,
+   "age": 19.3,
+   "cause": "hunger",
+   "wasBornHere": 0
+  },
+  {
+   "day": 91,
+   "age": 14.2,
+   "cause": "hunger",
+   "wasBornHere": 0
+  },
+  {
+   "day": 122,
+   "age": 9.8,
+   "cause": "hunger",
+   "wasBornHere": 0
+  },
+  {
+   "day": 133,
+   "age": 1.2,
+   "cause": "its wounds",
+   "wasBornHere": 0
+  }
+ ],
+ "deathsByCause": {
+  "killed by a predator": 6,
+  "thirst": 6,
+  "hunger": 11,
+  "its wounds": 2
+ },
+ "allDeaths": {
+  "Antelope: killed by a predator": 28,
+  "Fish: killed by a predator": 8,
+  "Person: killed by a predator": 6,
+  "Person: thirst": 6,
+  "Fish: hunger": 87,
+  "Person: hunger": 11,
+  "Hippo: its wounds": 2,
+  "Elephant: its wounds": 2,
+  "Giraffe: hunger": 1,
+  "Giraffe: its wounds": 1,
+  "Rhino: its wounds": 1,
+  "Hare: hunger": 2,
+  "Person: its wounds": 2,
+  "Pig: thirst": 1,
+  "Hipparion: its wounds": 1,
+  "Hare: thirst": 1
+ },
+ "inWindow": {
+  "hominin": 0,
+  "herbivore": 8,
+  "carnivore": 0,
+  "fish": 3
+ },
+ "crossedOut": 28,
+ "crossedIn": 18,
+ "parked": null,
+ "windowMoved": "not exposed",
+ "ledger": {
+  "plants": null,
+  "landWater": null
+ },
+ "illness": {
+  "malaria": 0,
+  "worms": 3,
+  "bites": 0,
+  "bitesTrod": 0,
+  "bitesReached": 0,
+  "biteDeaths": 0,
+  "carcassSick": 0,
+  "carcassDeaths": 0,
+  "cancers": 0,
+  "cancerDeaths": 0,
+  "cured": 693,
+  "bitesTaken": 125.38544314433962
+ },
+ "personYears": 3.021,
+ "bitesPerPersonYear": 0,
+ "realBitesPerPersonYear": 0.0044,
+ "marksMade": 35,
+ "switchedOnButAsleep": [
+  "malaria",
+  "snakes",
+  "cancer"
+ ]
+}

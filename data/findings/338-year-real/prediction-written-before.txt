@@ -1,0 +1,44 @@
+Entry 338 — One full year in the real world, with everything built up to 22 Dec: how do hominins AND animals respond?
+Written BEFORE the run, 22 Dec 2026, at the owner's instruction ("i want you to do 1 full year test first with all the
+changes and see how hominins and animals responded").
+
+WHAT IS IN THIS RUN
+The real-world preset (tools/real-world.js, 119 settings) — crocodiles and other predators, malaria, gut worms, snakebite,
+cancer, real fall and rot rates, the orbital cycle, the plant and water books. Plus everything built today:
+  - a blow is force, not a threshold (nut-cracking by momentum / contact time)
+  - stone, sharp stone and pyrite REGISTERED in src/stuff.js, which they never were
+  - wood declared by what it is made of (madeOf), its density derived
+  - strength and stiffness given separate exponents (they shared one, wrongly)
+NOT in this run, and stated so the result is not misread: friction, wood heat capacity, conductivity, char glow and levers
+are declared but READ BY NOTHING. Ripeness is designed and NOT built. Sourness and season are still dead properties.
+So this measures a world with today's two wired changes, not today's eight laws.
+
+BASELINE TO COMPARE AGAINST
+Entry 331, the only real-world run that exists: seed 11, 60 days, 13 people alive, feeding 2.09 h/day, 4 dead of hunger,
+7 killed by a predator, 0 born. Entry 320: bands die out between year 3.9 and 5.7. One year is well inside that.
+
+THE GUESSES, WITH CONFIDENCE
+- The band survives the year, with someone alive at day 365: 65%. A year is far short of the 3.9-year floor, but the real
+  world adds predators and disease that the stripped world did not have.
+- Children are born this year (entry 331 recorded 0 born in 60 days): 70%. 60 days is shorter than a pregnancy, so 0 was
+  never evidence of anything.
+- Predators are the largest cause of hominin death, ahead of hunger: 60%. Entry 320 found that across 18 years (93 against
+  83) and entry 331's 60 days agreed (7 against 4).
+- Feeding stays near 2 h/day, well under the 5.2 h chimpanzee target: 80%. Nothing built today touches feeding time.
+- Stone registration shows up as MORE tool use than entry 331, because stone could not be picked up at all before today
+  unless something named it: 55%. Low confidence — the old hard-coded list named stone, so the fix may change nothing
+  outside the registry sweeps.
+- No animal species dies out over the year: 50%. Fish hunger deaths were the single largest count in entry 331 (64 of 115),
+  which looks like a fish problem, not a hominin one, and nobody has looked at it.
+- At least one switched-on feature makes no mark (switchedOnButAsleep is not empty): 40%. It was empty in entry 331, but
+  four dead properties were found today, so the honesty marks are not catching everything.
+
+WHAT WOULD FALSIFY / SURPRISE
+If the band dies out inside one year, something got worse today or the real world is far harsher than the stripped one, and
+the cause must be found before anything else is built.
+If fish keep dying of hunger in large numbers, that is a real bug nobody has looked at and it belongs in the backlog.
+If feeding time jumps toward 5.2 h with nothing built to cause it, distrust the measurement.
+
+REPORTED
+People: alive, born, deaths by cause, feeding hours. Animals: alive by species (herbivore, carnivore, fish) and deaths by
+cause per species. Plus marks made, areas of law that acted, and any feature switched on whose code slept.

@@ -79,6 +79,65 @@ were switched on, so the feature did nothing for a day while every check passed.
 acts, and `tests/features-really-run.test.js` runs one world with them all on and fails if any made no mark. **Add a `used()` call
 to every new feature**, or a result from it may be a false positive.
 
+## Build it in the new design, or it is debt (the owner, 22 Dec 2026)
+
+"We need the new design, it's the right way; new things should be built this way else we will keep accumulating debt."
+
+- **A new mechanism is built in the laws path alone.** Not in both, and never in the old path "for now". A feature written twice is a
+  feature with two answers, and the comparison between the two worlds stops meaning anything.
+- `LW('area')` marks a place where the two worlds still fork: the laws one way, an old hard-coded rule the other. **There were 55 on
+  22 Dec 2026, and the number may only fall.** `tools/before-run.js` counts them before every run and refuses one that raises the
+  count. Lower the budget there when forks are retired; never raise it.
+- If a new feature seems to need an old-path twin, that is the sign to **retire that fork**, not to add one.
+- This is separate from the switch-over. Building new work on the laws is a decision for today; making the laws the *default* waits
+  until the starvation gap is explained, because nothing may be made default that kills three times as many people without a reason.
+
+## A wrong law is worse than a wrong feature (the owner, 22 Dec 2026)
+
+"So far I have felt that the wronger the laws that need to be constant, the wronger the world, and the more chances of collapse."
+
+The laws are load-bearing. A wrong feature spoils one thing; a wrong law spoils everything that reads it, and the world falls over for a
+reason nobody can trace back. So:
+
+- **A law gets more checking than a feature, not less.** Before it goes in: a source, a range, and - where one can be had - a check at the
+  far end that was not fitted. The clinging-film law was anchored at honey (about a millimetre, which anybody can see) and then gave water
+  1.6 micrometres on its own, which is what a water film on skin really is. That agreement is the evidence; the anchor alone was not.
+- **A number I reason out is not a law.** Twice in one session a guess of mine stood where a measured law belonged: grains had to stick
+  together before a hand could hold them (dry sand plainly sits on a palm), and a solid's sentinel viscosity of 1e12 was read as a real
+  measurement (it gave a stone a film 170 metres thick). Both were caught by printing what the law said and looking at it, not by the code
+  failing. **Print what a new law claims, across its whole range, and read the numbers before trusting it.**
+- **Where the evidence points both ways, the law stays neutral and the run decides** - already the rule for contested numbers in
+  `tools/before-run.js`, and it applies hardest to the laws everything else stands on.
+- **One law, written once.** A law written twice has two answers; the same law written per-thing is a list wearing a law's clothes. Both
+  have happened here (see `docs/CAUSE-AUDIT.md`, faults 7 and 8: `pickUp`'s list of seven named things, and "a hollow holds water" written
+  separately for pans, tree holes and dug scoopholes).
+
+## A substance declares what it is made of (the owner, 22 Dec 2026)
+
+"Let's have the code structured in this way only so you follow this - not labels at one place, something at another. Consistency, like big
+orgs or companies have."
+
+A convention is something people mean to follow. This one did not survive a single session: the design document saying substances must be
+derived from what they are made of was written, and two hours later `modulusGPa: 12.3` was hand-typed onto wood in the same file, to get a
+blow law working. Nothing objected. So the rule is no longer written only in a document - it is **enforced in three places**:
+
+- **The builder refuses it.** `madeOf(parent, recipe, structure, own)` derives `density`, `kcalPerG` and `modulusGPa` from the recipe and
+  **throws** if any of them is passed in by hand.
+- **An override must argue for itself.** Where a measurement beats the derivation the measurement wins - that is the rule - but it goes in as
+  `measured: { ... }` with a source that says *what the recipe gave and why it is being overridden*. The gate fails an override whose reason
+  does not mention the recipe. Every override is recorded on the substance in `overrides`, so they can be counted.
+- **The debt may only fall.** `tools/before-run.js` counts substances still declared as a bag of hand-typed numbers (**23 of 24 on
+  22 Dec 2026**) and refuses a run that raises the count - the same ratchet as the `LW()` forks. Lower the budget as substances migrate;
+  never raise it.
+
+`tests/matter.test.js` tests the enforcement, not the intention: that the builder throws, that an override is recorded, and that the gate
+still ratchets.
+
+**Migrating a substance must not move the world.** Wood's recipe (cellulose 45 / hemicellulose 30 / lignin 25, USDA Forest Service) gives a
+cell wall of 1,445 kg/m3 against 1,430-1,530 measured, and at 48.4% solid a density of **700 kg/m3 - the same 700 that was typed there
+before**. Check that equality before trusting a migration; if the derived number differs, say so and leave the measurement in place with its
+reason, rather than letting a refactor quietly change what things weigh.
+
 ## Laws act on properties, not on named things (the owner, 20 Dec 2026)
 
 A law is written once and applied to everything that carries the property, never called thing by thing.

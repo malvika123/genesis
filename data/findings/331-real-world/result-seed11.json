@@ -1,0 +1,51 @@
+{
+ "seed": 11,
+ "days": 60,
+ "onCount": 112,
+ "spinup": "survived the spin-up year",
+ "ran": true,
+ "alive": 13,
+ "feedingHours": 2.09,
+ "deaths": {
+  "Antelope: killed by a predator": 21,
+  "Rhino: its wounds": 2,
+  "Fish: killed by a predator": 15,
+  "Person: its wounds": 1,
+  "Fish: hunger": 64,
+  "Person: hunger": 4,
+  "Hippo: its wounds": 1,
+  "Person: killed by a predator": 7
+ },
+ "born": null,
+ "marksMade": 25,
+ "areasOfLaw": [
+  "fire",
+  "hydro",
+  "plants",
+  "coat",
+  "body",
+  "perceive",
+  "sound",
+  "senses",
+  "food",
+  "tools"
+ ],
+ "switchedOnButAsleep": [],
+ "marks": {
+  "orbital": 69312,
+  "branchFall": 1592453640,
+  "oneDecay": 40800,
+  "fallenFruit": 234086285,
+  "malaria": 113222,
+  "helminths": 113222,
+  "snakes": 113222,
+  "cancer": 113222,
+  "kinDistress": 68853,
+  "smellMemory": 64435,
+  "waterCamp": 24214,
+  "effortCounts": 4567,
+  "gutKcal": 84061,
+  "medicine": 516,
+  "carcassDisease": 36
+ }
+}

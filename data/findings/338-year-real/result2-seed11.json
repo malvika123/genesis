@@ -1,0 +1,206 @@
+{
+ "seed": 11,
+ "days": 365,
+ "onCount": 112,
+ "startedWith": {
+  "hominin": 25,
+  "herbivore": 17,
+  "carnivore": 10,
+  "fish": 24
+ },
+ "diedOutOnDay": 62,
+ "ran": true,
+ "feedingHours": 3.5,
+ "peakPopulation": 25,
+ "bornCount": 0,
+ "bornDays": [],
+ "homininDeaths": [
+  {
+   "day": 0,
+   "age": 16.6,
+   "cause": "snakebite",
+   "wasBornHere": 0
+  },
+  {
+   "day": 2,
+   "age": 3.9,
+   "cause": "snakebite",
+   "wasBornHere": 0
+  },
+  {
+   "day": 2,
+   "age": 17.1,
+   "cause": "snakebite",
+   "wasBornHere": 0
+  },
+  {
+   "day": 2,
+   "age": 21.1,
+   "cause": "killed by a predator",
+   "wasBornHere": 0
+  },
+  {
+   "day": 3,
+   "age": 5.8,
+   "cause": "NOT RECORDED",
+   "wasBornHere": 0
+  },
+  {
+   "day": 3,
+   "age": 8.9,
+   "cause": "NOT RECORDED",
+   "wasBornHere": 0
+  },
+  {
+   "day": 3,
+   "age": 5.2,
+   "cause": "NOT RECORDED",
+   "wasBornHere": 0
+  },
+  {
+   "day": 4,
+   "age": 39.8,
+   "cause": "snakebite",
+   "wasBornHere": 0
+  },
+  {
+   "day": 4,
+   "age": 38.2,
+   "cause": "NOT RECORDED",
+   "wasBornHere": 0
+  },
+  {
+   "day": 4,
+   "age": 2.9,
+   "cause": "NOT RECORDED",
+   "wasBornHere": 0
+  },
+  {
+   "day": 4,
+   "age": 10.6,
+   "cause": "NOT RECORDED",
+   "wasBornHere": 0
+  },
+  {
+   "day": 4,
+   "age": 19.1,
+   "cause": "NOT RECORDED",
+   "wasBornHere": 0
+  },
+  {
+   "day": 4,
+   "age": 25.5,
+   "cause": "NOT RECORDED",
+   "wasBornHere": 0
+  },
+  {
+   "day": 8,
+   "age": 12.6,
+   "cause": "NOT RECORDED",
+   "wasBornHere": 0
+  },
+  {
+   "day": 8,
+   "age": 17.3,
+   "cause": "NOT RECORDED",
+   "wasBornHere": 0
+  },
+  {
+   "day": 10,
+   "age": 22.4,
+   "cause": "snakebite",
+   "wasBornHere": 0
+  },
+  {
+   "day": 10,
+   "age": 30.7,
+   "cause": "snakebite",
+   "wasBornHere": 0
+  },
+  {
+   "day": 12,
+   "age": 28.1,
+   "cause": "NOT RECORDED",
+   "wasBornHere": 0
+  },
+  {
+   "day": 13,
+   "age": 14,
+   "cause": "NOT RECORDED",
+   "wasBornHere": 0
+  },
+  {
+   "day": 16,
+   "age": 27.7,
+   "cause": "snakebite",
+   "wasBornHere": 0
+  },
+  {
+   "day": 20,
+   "age": 7.8,
+   "cause": "snakebite",
+   "wasBornHere": 0
+  },
+  {
+   "day": 24,
+   "age": 9.5,
+   "cause": "snakebite",
+   "wasBornHere": 0
+  },
+  {
+   "day": 28,
+   "age": 30.2,
+   "cause": "NOT RECORDED",
+   "wasBornHere": 0
+  },
+  {
+   "day": 30,
+   "age": 38.5,
+   "cause": "NOT RECORDED",
+   "wasBornHere": 0
+  },
+  {
+   "day": 62,
+   "age": 1,
+   "cause": "NOT RECORDED",
+   "wasBornHere": 0
+  }
+ ],
+ "deathsByCause": {
+  "snakebite": 9,
+  "killed by a predator": 1,
+  "NOT RECORDED": 15
+ },
+ "allDeaths": {
+  "Antelope: killed by a predator": 19,
+  "Person: snakebite": 9,
+  "Person: killed by a predator": 1,
+  "Person: thirst": 4,
+  "Person: its wounds": 9,
+  "Fish: hunger": 78,
+  "Fish: killed by a predator": 3,
+  "Hippo: its wounds": 1,
+  "Person: hunger": 2,
+  "Giraffe: its wounds": 1
+ },
+ "inWindow": {
+  "hominin": 0,
+  "herbivore": 18,
+  "carnivore": 0,
+  "fish": 8
+ },
+ "crossedOut": 17,
+ "crossedIn": 7,
+ "parked": null,
+ "windowMoved": "not exposed",
+ "ledger": {
+  "plants": null,
+  "landWater": null
+ },
+ "marksMade": 35,
+ "switchedOnButAsleep": [
+  "malaria",
+  "carcass-disease",
+  "cancer"
+ ]
+}

@@ -404,3 +404,40 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 ## 0.6.0
 
 - Minds (band, memory, sleep replay), growing brains, feelings, storms, hands and tools, real animal kinds.
+
+## 24 December 2026 - the flag review's first corrections, and a missing animal
+
+- **Three primate species where there were none** - `--theropithecus` (135 in three bands, a ground grazer),
+  `--rhinocolobus` (27 in three groups, an arboreal leaf-eater) and `--papio` (35 in one troop, a mixed feeder,
+  rare as the record has it). 197 animals; the hominins are unchanged at 23 of 25 on seed 11, and 12 of them
+  now have a monkey nearby where none ever did.
+- **Animals can feel the `--follow` pull at all** - it had been written inside the hominin-only branch, so no
+  antelope could form a herd by any pull of its own. Still off by default: measuring showed it does not change
+  band cohesion, so switching it on would be tuning toward an outcome.
+- **A finding retracted the same day it was made.** "Three bands of Theropithecus tripled the thirst deaths" was
+  an artifact of test code passing `spinupDays: 0`, against a valley default of 365. Re-run properly, the
+  monkeys cost the hominins nothing. A water census that reimplemented `drinkable()` with the wrong threshold
+  was wrong the same way. Both are written up in docs/BACKLOG.md.
+
+- **All 324 switches reviewed** against the evidence (`docs/FLAG-REGISTER.md`), each with a verdict and its
+  source. Four were contradicted by the evidence, twelve had no evidence at all.
+- **Four corrected**: `buffalo-share` 0.5 -> **0.12** (real share 0.05-0.20; buffalo was 17.6% at Loliondo and
+  under 13% in the Serengeti, while wildebeest alone exceeds 60%); the valley's `soil-cap-mm` 330 -> **180**
+  (Vertisols hold 110-250 mm per metre, FAO/Virmani 1982, and central Ethiopia measures a mean of 122 - the
+  model's own non-valley default of 120 was already right); `prey-regrow`'s ceiling cut from 0.6 to **0.4**
+  (nothing measured exceeds 0.39 for impala or 0.21 for buffalo); `flesh-share`'s 0.58 relabelled, because it
+  was a dressing percentage and included bone.
+- **Three sourced water mechanisms switched on**, because thirst leads the causes of death in 6 of 10 runs and
+  only 0.9% of squares hold surface water: `springs` (rift-side springs and seeps, hominin-associated from
+  2-4.5 Ma, fossil springs with hominin remains at over 50 localities), `water-roots` (Cissus and Raphionacme,
+  used as emergency water in East African savanna; Raphionacme lanceolata occurs in Tanzania), and
+  `sand-streams` (already on; its 120-day emptying verified against 116 Kenyan sand dams). Both counts are
+  declared assumptions in `CHOSEN_INSIDE_A_GAP` and must be run at both ends.
+- **`--theropithecus`**: *Theropithecus oswaldi oswaldi*, the large grass-eating monkey, added and switched on.
+  The record calls it one of the three dominant large mammals at Hadar about 2.35 Ma and more abundant than any
+  other primate in the African fossil record; hominins peak at about 2% of fossils at Shungura. Male mass
+  42-50 kg at this date (not the famous 85 kg, which is a million years later); diet about 80% C4 grass.
+- **`--cross-alarm`**: a hominin can now learn about DANGER from seeing another species hurt or killed. Every
+  social-learning path in `src/sim.js` previously required `sp === 0`, so a hominin could learn nothing from any
+  other creature. Wild sooty mangabeys learn alarm calls with "no difference between learning their own
+  species' and other species' alarm calls". Danger only; nothing about food crosses the species line.

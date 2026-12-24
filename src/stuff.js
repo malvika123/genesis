@@ -14,10 +14,18 @@
 // of its numbers stands for in kg, where that is known, so the laws of mass can read it.
 // Copyright (c) 2026 Malvika Sen. MIT License.
 
+// What one of a form weighs, read from FORMS rather than typed here a second time. A number typed in two places is a number with two
+// answers the moment one of them is edited.
+function formKg(sub, form) {
+  if (typeof FORMS === 'undefined') return 0;
+  const F = FORMS.find((f) => f && !f.generated && f.sub === sub && f.form === form);
+  return F ? F.kg : 0;
+}
+
 function stuffHere() {
   const out = [];
   const add = (name, store, sub, onGround, unit) => {
-    if (store && LAWS.subst[sub]) out.push({ name, store, sub: LAWS.subst[sub], onGround, unit });
+    if (store && LAWS.subst[sub]) out.push({ name, store, sub: LAWS.subst[sub], subName: sub, onGround, unit });
   };
   // held by a plant
   add('grass', typeof food !== 'undefined' ? food : null, 'grass', false, 0);
@@ -31,8 +39,20 @@ function stuffHere() {
   add('fallenWood', typeof stick !== 'undefined' ? stick : null, 'wood', true, LAWS.fall && LAWS.fall.deadBranchKg ? LV(LAWS.fall.deadBranchKg) : 2);
   add('cookedFood', typeof COOK !== 'undefined' ? COOK : null, 'nut', true, 0);
   add('dung', typeof DUNG !== 'undefined' ? DUNG : null, 'dung', true, 0.001);
+  // STONE, which was never registered here at all (entry 336). CLAUDE.md calls this file "the one place that says what stuff the world
+  // holds", and the gate refuses a run when a per-square store is missing from it - yet the three mineral stores were absent since this
+  // file was written. Nothing caught it, because the old `pickUp` carried a hard-coded list of seven named things with stone among them,
+  // so stone could be picked up DESPITE not being registered. Rewriting pickUp to read the registry removed the list and exposed the hole:
+  // a person could no longer pick up a stone, which in a world whose only tools are stones is close to fatal. The list was not merely
+  // untidy - it was hiding a missing registration, which is exactly what a list wearing a law's clothes does.
+  // The masses are read from FORMS, where they are already declared, so the number lives in one place.
+  add('stone', typeof stone !== 'undefined' ? stone : null, 'stone', true, formKg('stone', 'cobble'));
+  add('sharpStone', typeof flake !== 'undefined' ? flake : null, 'stone', true, formKg('stone', 'flake'));
+  add('pyrite', typeof pyrite !== 'undefined' ? pyrite : null, 'pyrite', true, formKg('pyrite', 'cobble'));
   add('termites', typeof TERM !== 'undefined' ? TERM : null, 'insect', false, 0);
   add('bitterPith', typeof PITH !== 'undefined' ? PITH : null, 'bitterPith', false, 0); // entry 329
+  add('mosquitoes', typeof MOSQ !== 'undefined' ? MOSQ : null, 'mosquito', false, 0); // entry 332: raised by standing water
+  add('adders', typeof SNAKE !== 'undefined' ? SNAKE : null, 'adder', false, 0); // entry 332: lying in grass and bush
   return out;
 }
 

@@ -29,6 +29,7 @@ function envSpinup(days) {
     updateWeather();
     updateForest();
     updateItems(); rotEverything(); // entry 317: one rotting process over every substance (stuff.js)
+    if (SOC.malaria || SOC.snakes) vectorStep(); // entry 332: the mosquitoes and adders a place carries
     updateFire();
     growGrass();
   }
@@ -44,6 +45,7 @@ function sim() {
   updateWeather();
   updateForest();
   updateItems(); rotEverything(); // entry 317
+  if (SOC.malaria || SOC.snakes) vectorStep(); // entry 332: mosquitoes raised by standing water, adders lying in the grass
   updateBodies();
   passCalls();
   passStrikes(); // --strike-sound (entry 265)
@@ -53,7 +55,6 @@ function sim() {
   updateFire();
   if (SOC.openValley && tick % DAY === 0) maybeShiftWindow(); // the open valley: the 250 m window follows the band (openvalley.js)
   if (SOC.realDens && tick % DAY === 0) realDensities(); // hunters at real densities near people (creatures.js)
-  if (SOC.rescue && !SOC.realDens && tick % DAY === 0) rescue(); // newcomers when a hunter kind is rare (creatures.js)
   if (SOC.disease) disease(); // outbreaks of illness among hominins (creatures.js)
   growGrass();
   if (typeof preyTick === 'function') preyTick(); // (guarded: a cached old page may not load preymap.js) the prey map: regrowth, and herds shown near hominins and hunters (preymap.js; off unless --prey-map)
@@ -220,6 +221,7 @@ function sim() {
         // few calories a gram, clears in a couple of hours and hunger returns; a belly of nuts or meat keeps them full far longer. It follows
         // from each food's calories a gram, which the laws already state, plus one measured rate; nothing new is invented.
         // Before this, one digestion time covered every food alike, so a stomach of leaves took as long to clear as one of marrow.
+        if (SOC.gutKcal) used('gutKcal'); // the mark that says this really acted (entry 324), so a feeding-time result from it cannot be a false positive
         const perStepUnits = SOC.gutKcal
           ? (LV(LAWS.phys.gastricKcalPerMin) * STEP_MIN() * Math.pow((bodyKg(a) || 40) / 70, 0.75)) / kcalOfStore(a)
           : a.gutE / (SOC.homGut * 4);
@@ -452,6 +454,30 @@ function sim() {
     }
     RF.fill(0);
     RFV.fill(0);
+    // --follow (entry 161): the inborn pull toward others of its own kind seen a little way off.
+    // MOVED OUT OF THE HOMININ BRANCH, 24 Dec 2026. It sat inside the `else` below, so despite being described as a pull toward "others of its
+    // own kind" it could only ever run for people - no antelope formed a herd and no monkey stayed in a band. Found by measuring, not by reading:
+    // the Theropithecus band was placed as one band 4.5 km across and had scattered to 23.4 km within 10 days, with 0 of 17 hominins having a
+    // monkey within 5 squares, so the animal added to be learned from was never met (the owner: "monkeys should be a proper band").
+    // `own` is already computed for every species on the line above (fish 8, plant-eater 3, person 4, hunter 5) and is read for all of them
+    // further up, so nothing here is new machinery - only the guard is lifted. Hominin behaviour is unchanged: the block keeps its own
+    // `!a.asleep` test, which is the only thing the branch it sat in added.
+    // THE EVIDENCE: gelada bands average 45.0 +/- 2.53; chimpanzees feed in fission-fusion parties that split and join (Lehmann et al. 2007);
+    // impala, wildebeest and buffalo live in herds, and this model's own prey map is built on herd biomass. A world in which social animals never
+    // gather is the unreal one.
+    // THE LIMIT, recorded rather than hidden: `own` is per CLASS, not per species, so a monkey is drawn to antelope as readily as to monkeys.
+    // For cross-species alarm learning that is not simply wrong - mixed-species associations are real and common, and wild sooty mangabeys spend
+    // about 60% of their time in them - but a species-exclusive band cannot be expressed in 16 sense channels.
+    if (SOC.follow > 0 && !a.asleep) {
+      let nk = 0;
+      for (let s = 0; s < 8; s++) if (x[s * NCH + own] > 0) nk++;
+      if (nk < SOC.followCap)
+        for (let s = 0; s < 8; s++) {
+          const c = x[s * NCH + own];
+          if (c > 0) RF[s] += SOC.follow * (1 - c);
+        }
+      used('follow');
+    }
     // only people have hands
     if (a.sp !== 0) {
       RF[A_TAKE] = RF[A_DROP] = RF[A_STRIKE] = RF[A_CLIMB] = -40;
@@ -508,15 +534,6 @@ function sim() {
           for (let s = 0; s < 8; s++) RF[s] += k * Math.max(0, (MV[s][0] * bi.xx + MV[s][1] * bi.yy) / (bd * Math.hypot(MV[s][0], MV[s][1])));
         }
         if (bi && bd < 1.5) { a.ihT = (a.ihT || 0) + 1; if (globalThis.__IH) globalThis.__IH.steps = (globalThis.__IH.steps || 0) + 1; } // time spent beside others' infants
-      }
-      if (SOC.follow > 0 && !a.asleep) {
-        let nk = 0;
-        for (let s = 0; s < 8; s++) if (x[s * NCH + own] > 0) nk++;
-        if (nk < SOC.followCap)
-          for (let s = 0; s < 8; s++) {
-            const c = x[s * NCH + own];
-            if (c > 0) RF[s] += SOC.follow * (1 - c);
-          }
       }
       // --company (entry 160): a lonely person is drawn back, by an inborn pull, to the place it last saw its own kind (apes and monkeys rejoin their party); a pull, not a command, and gone once it has got there and found no one
       if (SOC.company > 0 && a.cx !== undefined && a.lo > 0.3 && !a.asleep) {
@@ -775,7 +792,25 @@ function sim() {
       // mammal travels to water it knows (elephants and baboons walk to known waterholes; Altmann & Altmann 1970; Foley et al. 2008).
       // Where the water is must still be learned by seeing it; K (2.5, the pull toward water in sight) is the same size.
       let wsee = 0;
-      if (SOC.waterRecall > 0) for (let s = 0; s < 8; s++) wsee = Math.max(wsee, x[s * NCH]);
+      for (let s = 0; s < 8; s++) wsee = Math.max(wsee, x[s * NCH]);
+      // --thirst-search K (entry 351; the owner, 24 Dec 2026, after asking whether a primate remembers the ground it has already covered).
+      // The thirst twin of --hunger-search, which had no twin at all: a thirsty person with no water in sight and none underfoot keeps
+      // walking the way it was going, instead of milling about. Entry 350 measured ours walking 1.59 km of path a day to end up 0.58 km
+      // from where they woke, and dying of thirst 1.77 km from a river.
+      // MEASURED: savanna baboons at Issa travel 3.01 km a day in the dry season against 1.06 in the wet - 2.8 times further. Tsavo
+      // elephants' dry-season paths are "less tortuous, with longer step lengths and stronger directionality toward water" over 5-15 km
+      // scales, and Kruger elephants' movement toward water is "highly directed".
+      // WHAT THIS DELIBERATELY IS NOT. The elephant studies read that straightness as the animals KNOWING where water is, not sensing it
+      // ahead - one is titled "...Suggest That They Have Information on the Location of Dispersed Water Sources". So this adds no pull
+      // toward unseen water (that is --water-recall, which needs a place already found), and no memory of ground searched and found dry.
+      // Avoiding where you have already been is documented in roe deer (revisit half-life about 5.6 days) and in rats, but NOT in any
+      // primate, and wapiti show no avoidance at all; the primate literature shows the opposite kind of memory - remembering where food IS,
+      // for up to three years (Janmaat, Ban & Boesch 2013). Remembering an absence is a harder job than remembering a presence, and these
+      // are ape-sized brains, so it is not given to them. Finding the first water stays luck. This only stops the search being a circle.
+      if (SOC.thirstSearch > 0 && th > 0.3 && wsee < 0.05 && a.act >= 0 && a.act <= 7 && !water[idx(a.x, a.y)]) {
+        used('thirstSearch');
+        RF[a.act] += SOC.thirstSearch * thr(th);
+      }
       // --water-camp (entry 322): in dry periods a chimpanzee's range contracts around a fallback water source, every core area holding one.
       // So when the land is dry and it remembers water it cannot see, there is a pull back toward it BEFORE thirst sets in - a pull, not a
       // leash, weighed against hunger and everything else like any other.
@@ -1336,16 +1371,25 @@ function sim() {
         // --berry-aversion DAYS (entry 155): one sickness is enough to refuse those berries for that long (conditioned taste aversion is learned in one trial in monkeys); 0 = the old rule
         if (SOC.aversionDays > 0 && a.poisonT !== undefined && tick - a.poisonT < SOC.aversionDays * DAY) {
           a.refused = (a.refused || 0) + 1;
+          used('berryAversion'); // it really refused a food that made it sick before (no mark existed, so the feature could sleep unseen)
         } else {
         a.poisonT = tick;
         const b = Math.min(f, 0.3);
         food[i] -= b;
         { const e0_ = a.e; a.e = Math.min(100, a.e + b * 10 * MEAL(a)); el(a, a.e - e0_, 1238); }
-        a.hp -= 22;
+        // The harm is the SUBSTANCE's, and it follows the dose. It used to be a flat `a.hp -= 22` here: a nibble cost exactly what a
+        // mouthful cost, and nothing in the laws said the berry was poisonous at all — the poison lived in this one line of the eating code,
+        // which is a rule wearing a law's clothes. Entry 342 measured five of 25 deaths from it, counted under "its wounds".
+        const tox = LV(LAWS.subst.berry.toxicity), harm = tox * b * 100;
+        used('toxicity');
+        a.hp -= harm;
         a.painA = Math.min(1, a.painA + 0.8);
         ouch(a, 0.8, 'berries');
         a.ev[0] = 'it got sick from red berries on day ' + dn;
-        learnSight(a, 9, 0.15);
+        // What it learns from seeing them is as big as what they did to it. A flat 0.15 against a wound of 22 meant the lesson was far
+        // slower than the killing: about five mouthfuls end a life, and nothing like five lessons were enough to stop. CLAUDE.md: "one
+        // painful experience can teach a lifelong fear", and berries are in the PREPARED class at full strength.
+        learnSight(a, 9, harm / 100);
         did(a, 'berries');
         if (!firsts['p' + a.sp]) {
           firsts['p' + a.sp] = 1;
@@ -1405,14 +1449,14 @@ function sim() {
         // --fallen-fruit (entry 313): fruit off the ground. No climbing needed, so infants, the injured and the heavy can reach it too;
         // plant-eaters take it as well, which is part of why it does not last.
         let b = Math.min(FALLEN[i], 0.4);
-        { const u0 = b * 70 * MEAL(a), u = eatCap(a, u0, SOC.rateFruit); b *= u0 > 0 ? u / u0 : 1; FALLEN[i] -= b; plantLog('fruit', -b, 'eaten'); const got = Math.min(u, Math.max(0, 100 - a.e)); { const e0_ = a.e; a.e = Math.min(100, a.e + u); el(a, a.e - e0_, 1346); } ledgerEat(a, got, 'fruit'); }
+        { const u0 = b * 70 * MEAL(a), u = eatCap(a, u0, SOC.rateFruit, 'fruit'); b *= u0 > 0 ? u / u0 : 1; FALLEN[i] -= b; plantLog('fruit', -b, 'eaten'); const got = Math.min(u, Math.max(0, 100 - a.e)); { const e0_ = a.e; a.e = Math.min(100, a.e + u); el(a, a.e - e0_, 1346); } ledgerEat(a, got, 'fruit'); }
         if (hu > 0.5) a.ev[2] = 'it ate fruit off the ground after going hungry on day ' + dayN();
         did(a, 'fruit');
         if (a.sp === 0 && !firsts.fallen) { firsts.fallen = 1; log(a.name + ' ate fruit that had fallen to the ground.'); }
       } else if ((a.sp === 0 || a.S.omni) && fruit[i] > 0.05) {
         // fruit from the trees: more filling than leaves and roots
         let b = Math.min(fruit[i], 0.4);
-        { const u0 = b * 70 * MEAL(a), u = eatCap(a, u0, SOC.rateFruit); b *= u0 > 0 ? u / u0 : 1; fruit[i] -= b; plantLog('fruit', -b, 'eaten'); const got = Math.min(u, Math.max(0, 100 - a.e)); { const e0_ = a.e; a.e = Math.min(100, a.e + u); el(a, a.e - e0_, 1301); } ledgerEat(a, got, 'fruit'); }
+        { const u0 = b * 70 * MEAL(a), u = eatCap(a, u0, SOC.rateFruit, 'fruit'); b *= u0 > 0 ? u / u0 : 1; fruit[i] -= b; plantLog('fruit', -b, 'eaten'); const got = Math.min(u, Math.max(0, 100 - a.e)); { const e0_ = a.e; a.e = Math.min(100, a.e + u); el(a, a.e - e0_, 1301); } ledgerEat(a, got, 'fruit'); }
         if (SOC.smellMemory) { // entry 328: what this kind did for it, kept under its scent (laws.js gives the kind; the gut gives the verdict)
           const k = fruitSub(i).name, M = a.noseMem || (a.noseMem = {});
           M[k] = clamp((M[k] || 0) + (a.e < 60 ? 0.08 : 0.02), -1, 1); // food when hungry is worth remembering more than food when full
@@ -1457,7 +1501,7 @@ function sim() {
         if (globalThis.__HUN && soilF < 1) { globalThis.__HUN.soilN = (globalThis.__HUN.soilN || 0) + 1; globalThis.__HUN.soilSum = (globalThis.__HUN.soilSum || 0) + soilF; } // diagnostics only (entry 227): dig tries and their mean soil factor
         if (rnd() < pd * soilF) {
           let b = Math.min(dugHere ? DUG[i] : ROOT[i], 0.3);
-          const u0 = b * SOC.rootVal * MEAL(a), rr = SOC.sedgeRate > 0 && SEDGE && SEDGE[i] ? SOC.sedgeRate : SOC.rateRoot, uc = eatCap(a, u0, SOC.digNet && !dugHere ? rr / Math.max(0.05, pd) : rr); // --sedge-rate K (entry 256, off = 0): sedge corms at the water's edge (tiger nuts, Cyperus) pay K kcal a minute of feeding, extraction included, instead of the general root rate (Macho 2014, PLoS ONE 9:e84942, from Amboseli baboon feeding: a 34-49 kg hominin with adult hand skills gets about 9,700 kJ in 133-150 minutes of C4 feeding, 94-112 of them on corms, so corms about 14-20 kcal a minute; corms 400-450 kcal per 100 g dry, starch 30-33%, oil 25-29%) // --dig-net (entry 250): the root rate is the net rate per step of digging, so a success may take what the registered rate divided by the chance of success allows (before, the 15% roll and the cap both cut the return: about 0.9 kcal a minute)
+          const u0 = b * SOC.rootVal * MEAL(a), rr = SOC.sedgeRate > 0 && SEDGE && SEDGE[i] ? SOC.sedgeRate : SOC.rateRoot, uc = eatCap(a, u0, SOC.digNet && !dugHere ? rr / Math.max(0.05, pd) : rr, 'root'); // --sedge-rate K (entry 256, off = 0): sedge corms at the water's edge (tiger nuts, Cyperus) pay K kcal a minute of feeding, extraction included, instead of the general root rate (Macho 2014, PLoS ONE 9:e84942, from Amboseli baboon feeding: a 34-49 kg hominin with adult hand skills gets about 9,700 kJ in 133-150 minutes of C4 feeding, 94-112 of them on corms, so corms about 14-20 kcal a minute; corms 400-450 kcal per 100 g dry, starch 30-33%, oil 25-29%) // --dig-net (entry 250): the root rate is the net rate per step of digging, so a success may take what the registered rate divided by the chance of success allows (before, the 15% roll and the cap both cut the return: about 0.9 kcal a minute)
           b *= u0 > 0 ? uc / u0 : 1;
           if (dugHere) DUG[i] -= b;
           else ROOT[i] -= b;
@@ -1480,7 +1524,7 @@ function sim() {
         // less a minute than ripe fruit (S.leaf of it: Kibale chimpanzees, Uwimbabazi et al. 2016); a band
         // of apes does not strip a forest of its leaves, so the trees are not thinned.
         let b = SOC.youngLeaves ? Math.min(YL[i], 0.4) : 0.4;
-        const u0 = b * 70 * a.S.leaf * MEAL(a), uc = eatCap(a, u0, SOC.rateLeaf);
+        const u0 = b * 70 * a.S.leaf * MEAL(a), uc = eatCap(a, u0, SOC.rateLeaf, 'leaf');
         b *= u0 > 0 ? uc / u0 : 1;
         if (SOC.youngLeaves) YL[i] -= b;
         { const u = uc, got = Math.min(u, Math.max(0, 100 - a.e)); { const e0_ = a.e; a.e = Math.min(100, a.e + u); el(a, a.e - e0_, 1358); } ledgerEat(a, got, 'leaf'); }
@@ -1493,7 +1537,7 @@ function sim() {
       } else if (a.sp === 0 && SOC.termites && TERM[i] > 0.05) {
         // termites from a mound, by hand: a small, patchy, seasonal food (no tool: termite fishing is a later step)
         let b = Math.min(TERM[i], 0.15);
-        const u0 = b * SOC.termVal * MEAL(a), uc = eatCap(a, u0, SOC.rateInsect);
+        const u0 = b * SOC.termVal * MEAL(a), uc = eatCap(a, u0, SOC.rateInsect, 'insect');
         b *= u0 > 0 ? uc / u0 : 1;
         TERM[i] -= b;
         { const u = uc, got = Math.min(u, Math.max(0, 100 - a.e)); { const e0_ = a.e; a.e = Math.min(100, a.e + u); el(a, a.e - e0_, 1371); } ledgerEat(a, got, 'insect'); }
@@ -1539,6 +1583,7 @@ function sim() {
       { const w0 = a.w; a.w = Math.min(100, a.w + (only ? 5 : 20)); wl(a, a.w - w0, 'drink'); }
       // --tree-hole-litres L (entry 272, off = 0): the tree holes of a square hold L litres when full, and what is drunk is gone
       // (no measured hole volumes or densities for East Africa were found: rot holes hold from a few millilitres to litres; L is an assumption)
+      if (only) used('treeHole'); // it really drank from a hollow and not from open water (no mark existed, so the feature could sleep unseen)
       if (only && SOC.treeHoleL > 0) {
         let need = (5 * 0.0009 * (bodyKg(a) || 40)) / SOC.treeHoleL; // litres drunk, as a share of the square's holes
         if (globalThis.__WS) globalThis.__WS.thUsed = (globalThis.__WS.thUsed || 0) + 1;
@@ -1563,6 +1608,11 @@ function sim() {
         followed(a, 'water', 'found the water');
       if (th > 0.5) a.ev[3] = 'it drank after being very thirsty on day ' + dn;
     } else if (act === A_MATE && a.rd && !(SOC.realDens && a.sp === 2) && (noCap(a) || popK[a.k] + kidsOf(a.k) < S.cap)) {
+      // Mating is work, and work costs (the owner, 23 Dec 2026: "mating on hungary stomach is not how bodies work. it needs energy too").
+      // It cost NOTHING before: of every act a body can choose, this was the only free one, which is the "nothing happens without a cause"
+      // rule broken in the plainest way - a step that moves a body, competes for a mate and makes children, charged to no one. Entry 341
+      // measured 1.97 hours of it a day in a band starving to death.
+      { const w = LV(LAWS.rate.moderateWorkPerStep); const e0_ = a.e; a.e -= w; el(a, a.e - e0_, 1568); ledgerWork(a, w); used('mateCost'); }
       // of those ready close by, one it is bonded to is the one it goes to (partner preference, as in
       // pair-bonding mammals); otherwise whoever is there
       let b = null,
@@ -1578,7 +1628,7 @@ function sim() {
               }
         }
       if (b) {
-        if (globalThis.__MATE && a.sp === 0) { const M = globalThis.__MATE; M.ok = (M.ok || 0) + 1; M.conceived = (M.conceived || 0) + 0; }
+        if (globalThis.__MATE && a.sp === 0) { const M = globalThis.__MATE; M.ok = (M.ok || 0) + 1; } // conceptions are counted where a pregnancy really starts, below
         const fem = a.sex ? a : b,
           mal = a.sex ? b : a,
           n = a.sp === 0 ? 1 + (rnd() < 0.02) : S.lit[0] + ((rnd() * (S.lit[1] - S.lit[0] + 1)) | 0),
@@ -1592,7 +1642,26 @@ function sim() {
         // in a wolf pack only one female breeds: the others' breeding is held back while she is
         // pregnant or nursing close by (reproductive suppression, as in wolves and wild dogs)
         if (S.pack && !S.allBreed && packMother(fem)) gl.length = 0;
-        if (gl.length && ovulating(fem)) fem.preg = { due: tick + Math.max(1, Math.round(S.gest)), dad: mal, gen: g2, young: gl, cost: 10 + (S.yc ?? 12) * gl.length };
+        // DIAGNOSTIC PROBE (entry 355, never a result): a thousand matings and one conception. Which gate shuts?
+        if (globalThis.__MATE && fem.sp === 0) {
+          const M = globalThis.__MATE, ov = ovulating(fem);
+          M.glLen = (M.glLen || 0) + gl.length;
+          M[ov ? 'wasFertile' : 'notFertile'] = (M[ov ? 'wasFertile' : 'notFertile'] || 0) + 1;
+          if (fem.sex !== 1) M.femNotFemale = (M.femNotFemale || 0) + 1;
+          if (!fem.sex) M.femFalsy = (M.femFalsy || 0) + 1;
+          M.cyc = M.cyc || [];
+          { const day = Math.floor(cyclePos(fem) / (TY / 365)); M.cycHist = M.cycHist || new Array(37).fill(0); M.cycHist[Math.min(36, Math.max(0, day))]++; }
+          if (M.cyc.length < 30) M.cyc.push(+((cyclePos(fem) / (TY / 365)).toFixed(1)));
+          M.femIds = M.femIds || new Set();
+          M.femIds.add(fem.id);
+        }
+        if (gl.length && ovulating(fem)) {
+          fem.preg = { due: tick + Math.max(1, Math.round(S.gest)), dad: mal, gen: g2, young: gl, cost: 10 + (S.yc ?? 12) * gl.length };
+          // Count it HERE, where a pregnancy really begins. The counter above read `M.conceived = (M.conceived || 0) + 0`, so it added
+          // nothing and every run this diagnostic has ever been asked reported "conceived: 0" however many children were on the way
+          // (entry 340). A diagnostic that cannot report the thing it is named after is worse than none: it argues for a fault.
+          if (globalThis.__MATE && fem.sp === 0) { const M = globalThis.__MATE; M.conceived = (M.conceived || 0) + 1; }
+        }
         if (S.pair) {
           addBond(fem, mal, 0.3);
           addBond(mal, fem, 0.3);
@@ -1691,7 +1760,7 @@ function sim() {
         did(a, 'take');
         if (!firsts.take) {
           firsts.take = 1;
-          log(a.name + ' picked up ' + HAND[a.hand] + ' for the first time.');
+          log(a.name + ' picked up ' + handName(a.hand) + ' for the first time.');
         }
       }
     } else if (act === A_DROP && a.sp === 0 && a.hand) {
@@ -1842,9 +1911,11 @@ function sim() {
         if (SOC.effortCounts ? p > 0 && SHELL[i] >= 1 : rnd() < p) {
           if (SOC.effortCounts) SHELL[i] = 0;
           a.stkOk = tick;
-          const b = Math.min(nut[i], 0.25);
+          // The kernel is eaten only as far as the stomach has room; the rest stays in the shell on the ground. This site never called
+          // eatCap at all, so a cracked nut had no cap of any kind and its surplus went the way of the rest (entry 339).
+          const b0 = Math.min(nut[i], 0.25), un0 = b0 * 110 * MEAL(a), un = Math.min(un0, gutRoomUnits(a, 'nut')), b = un0 > 0 ? b0 * (un / un0) : b0;
           nut[i] -= b;
-          { const u = b * 110 * MEAL(a), got = Math.min(u, Math.max(0, 100 - a.e)); { const e0_ = a.e; a.e = Math.min(100, a.e + u); el(a, a.e - e0_, 1705); } ledgerEat(a, got, 'nut'); }
+          { const u = un, got = Math.min(u, Math.max(0, 100 - a.e)); { const e0_ = a.e; a.e = Math.min(100, a.e + u); el(a, a.e - e0_, 1705); } ledgerEat(a, got, 'nut'); }
           a.nuts++;
           if (hu > 0.5) a.ev[2] = 'it cracked a nut open with a stone after going hungry on day ' + dn;
           did(a, 'nut');
@@ -2168,7 +2239,7 @@ function sim() {
         rMax = Math.max(0, (0.89 * SOC.bodyReserve * kg * 9400 + 0.3 * (1 - SOC.bodyReserve) * kg * 1800 - 100 * ks) / ks);
       if (a.res === undefined) a.res = rMax;
       a.res = Math.min(a.res, rMax);
-      if (a.e < 1 && a.res > 0) { a.res -= 1 - a.e; { const e0_ = a.e; a.e = a.res > 0 ? 1 : 0; el(a, a.e - e0_, 2025); } if (globalThis.__LED) a._lean = (a._lean || 0) + 1; }
+      if (a.e < 1 && a.res > 0) { used('bodyReserve'); a.res -= 1 - a.e; { const e0_ = a.e; a.e = a.res > 0 ? 1 : 0; el(a, a.e - e0_, 2025); } if (globalThis.__LED) a._lean = (a._lean || 0) + 1; }
       else if (a.e > 50 && a.res < rMax) { const g = Math.min(rMax - a.res, rMax / (60 * DAY), a.e - 50); a.res += g; { const e0_ = a.e; a.e -= g; el(a, a.e - e0_, 2026); } }
     }
   ag = ag.filter((a) => {
@@ -2186,6 +2257,10 @@ function sim() {
               ? 'old age'
               : null;
     if (!c) return true;
+    // Write the cause back onto the body. Four of the causes — wounds, thirst, hunger, old age — were worked out HERE and never recorded
+    // on the one who died, so anything reading a.cause saw nothing for them while st.deaths had them all. That cost a wrong report on
+    // 22 Dec 2026: 15 of 25 deaths called "NOT RECORDED" when every one was in fact named. Nothing vanishes untracked, the causes included.
+    a.cause = c;
     if (globalThis.__TDW && c === 'thirst' && a.sp === 0) { // diagnostic only (entry 260): where a thirst death happens
       let bd = 99;
       for (let r = 0; r <= 40 && bd === 99; r++)
@@ -2418,11 +2493,16 @@ function ledgerEat(a, units, cls) {
 
   if (homGutOn(a) && units > 0) {
     const ks = kcalOfStore(a),
-      kg = (units * ks) / (1000 * ((LW('food') && LAWS.subst[cls] ? LV(LAWS.subst[cls].kcalPerG) : HOMKPG[cls]) || 1)),
+      kg = (units * ks) / (1000 * foodKcalPerG(cls)),
       room = Math.max(0, homGutKg(a) - (a.gk || 0)),
       fit = kg > room ? room / kg : 1;
-    { const e0_ = a.e; a.e -= units; el(a, a.e - e0_, 2276); } // the energy is not in the body yet: it waits in the stomach
-    units *= fit;
+    // Only what is SWALLOWED leaves the store. The full amount used to be debited here and then capped by `fit`, so whatever the stomach
+    // had no room for was taken out of the body and put nowhere — the single largest line in the energy ledger after the resting burn
+    // (entry 339: 3.7 units a person a day). `eatCap` now stops the mouthful before the food is taken, so `fit` should be 1; this stays as
+    // the backstop that keeps the books balanced if it ever is not.
+    const swallowed = units * fit;
+    { const e0_ = a.e; a.e -= swallowed; el(a, a.e - e0_, 2276); } // the energy is not in the body yet: it waits in the stomach
+    units = swallowed;
     a.gk = (a.gk || 0) + kg * fit;
     a.gutE = (a.gutE || 0) + units;
   }
@@ -2633,18 +2713,63 @@ function climbCost(a) {
 // 12.2 kcal a minute, young leaves 7.8, pith 6.0, seeds 2.8, feeding about 304 minutes a day for about 2,400-3,000 kcal (Uwimbabazi
 // et al., PeerJ preprint). Roots by bare hand: the pith rate (an assumption; Mikea with digging sticks net about 11 kcal a minute);
 // termites by hand: the seed rate (an assumption). Units per kcal for this body: the same accounting as walkCost.
-function eatCap(a, u, rate) {
-  if (!SOC.intakeRate || a.sp !== 0) return u;
+// How much of a mouthful the stomach still has room for, in store units. What is not swallowed STAYS WHERE IT IS: it is not taken off the
+// square and it is not debited from the body. Before this the surplus was taken, debited, and never arrived in the stomach — the energy
+// ledger in entry 339 measured 3.7 store units a person a day, about 1,000 kcal, destroyed outright, while the hominins starved. Nothing is
+// created and nothing is destroyed: a full stomach stops the meal, it does not burn the food.
+// What a gram of this food is worth in kcal. This expression stood in two places — the stomach's room and the gut's deposit — which is the
+// "one law, written once" rule broken in miniature, and it was about to be broken a third time by entry 339's stomach-room cap.
+function foodKcalPerG(cls) {
+  return (LW('food') && LAWS.subst[cls] ? LV(LAWS.subst[cls].kcalPerG) : HOMKPG[cls]) || 1;
+}
+function gutRoomUnits(a, cls) {
+  if (!homGutOn(a) || !cls) return Infinity;
+  used('gutRoom');
+  const room = Math.max(0, homGutKg(a) - (a.gk || 0)); // kg of food the stomach can still hold
+  return (room * 1000 * foodKcalPerG(cls)) / kcalOfStore(a);
+}
+function eatCap(a, u, rate, cls) {
+  if (a.sp !== 0) return u;
+  const byGut = gutRoomUnits(a, cls); // Infinity when there is no stomach to fill, so old worlds are untouched
+  if (!SOC.intakeRate) return Math.min(u, byGut);
   const day = SOC.pal * 70 * bodyKg(a) ** 0.75, // kcal a day
     perK = (a.S.dE * BURN(a)) / day; // store units per kcal
-  return Math.min(u, rate * 15 * perK);
+  return Math.min(u, rate * 15 * perK, byGut);
+}
+// How much more a given piece of work costs a body short of water (entry 352; the owner, 24 Dec 2026: "no saliva, dry mouth, blurry vision
+// and weakness"). The FEELING of thirst was already built and already escalates - the drive vector carries 3 x thirst^2 plus a jolt below a
+// tenth of the store. What was missing is that the BODY never changed: a person felt steadily worse and stayed exactly as able, until it died.
+// Measured: endurance falls above about 2% of body mass lost as water, MOST CLEARLY IN HEAT (31-32 C in the studies); in temperate conditions
+// and under 90 minutes there is little effect below 2%. This model has no separate stamina, so lost work capacity can only show as effort
+// costing more.
+// CORRECTION (24 Dec 2026, same night it was written): this comment first claimed "this valley runs 31-32 C, which is the condition the
+// evidence was gathered in, so it is not conditioned on heat a second time here". That was WRONG. 31 was read off `hot: 31` in config.js,
+// which is the temperature a BODY overheats above, not the air. Measured through the engine's own tempAt at the squares the band stands on,
+// over 60 days: median 23.2 C, mean 23.3 C, range 22.6-24.0. So the valley is NOT at the temperature the endurance studies used, and the
+// effect here should be weaker than the hot-condition figures, not equal to them. The penalty is left as built and the overstatement is
+// recorded rather than quietly re-tuned; whether it should scale with felt heat is an open question for its first run.
+// FURTHER, same day: the 20.2 C Hadar pollen mean used above as the benchmark is NOT the consensus either. Clumped-isotope (D47) paleosol
+// thermometry from the Awash Basin itself averages 35 C (28-45 C, n=42) over the last 4.5 Myr, Turkana gives 33.2 C - 4 C ABOVE present -
+// and in the tropics those soil temperatures track mean annual air temperature (Passey et al. 2010, PNAS). Modern Hadar is 26.6 C. The
+// pollen figure's own authors attribute their 6.4 C cooling to a palaeo-elevation about 1,000 m higher, not to a cooler climate, and call
+// the uplift amplitude uncertain. So the real bracket is about 20-27 C with two proxies in conflict, our 23.3 C sits inside it, and at the
+// WARM end of that bracket the hot-condition endurance evidence would apply after all. Left as built, with the uncertainty recorded.
+// PARTIAL, and said so rather than half-done: only walking reads this. Digging, climbing, swimming and striking still pay their own fixed
+// costs and should come to read it too, the way every hollow in the world should come to read cavityLitres.
+function dryEffort(a) {
+  if (a.sp !== 0 || !SOC.dryWork) return 1;
+  const lethal = LV(LAWS.rate.dryLethalLoss), start = LV(LAWS.rate.dryWorkStartLoss), rise = LV(LAWS.rate.dryWorkCostRise);
+  const loss = (1 - clamp(a.w, 0, 100) / 100) * lethal;
+  if (loss <= start) return 1;
+  used('dryWork');
+  return 1 + rise * ((loss - start) / (lethal - start));
 }
 function walkCost(a) {
   const ck = SOC.carry ? carriedBy(a) : null, // a carried infant's weight is carried too (about in proportion: PMC10426031)
     kg = bodyKg(a) + (ck ? bodyKg(ck) : 0),
     kcal = (SOC.walkJ * kg * (SOC.walkSq && SOC.valley ? 250 : 3000)) / 4184, // --walk-square (entry 236, off): a valley square is 250 m, not the globe's 3 km; off, walking one valley square was charged as 3 km (12 times too much)
     day = SOC.pal * 70 * bodyKg(a) ** 0.75;
-  return a.S.dE * BURN(a) * (kcal / day);
+  return a.S.dE * BURN(a) * (kcal / day) * dryEffort(a);
 }
 // --fat-f F (entry 213, off = 1): a female's store holds F times as many days of reserve (women carry about 1.6 times the body-fat share of men; bonobo and chimpanzee females more): what she eats and burns, in units of the 0-100 store, are both divided by F
 const FATF = (a) => (a.sex && a.sp === 0 && SOC.fatF > 1 ? 1 / SOC.fatF : 1);
@@ -2845,8 +2970,25 @@ function seenOkay(a, o) {
   const r = a.seenRes && a.seenRes.get(o.id);
   return r ? (r[0] + 1) / (r[1] + 2) : 0.5;
 }
+// --cross-alarm (entry 357, 24 Dec 2026): a hominin may learn about DANGER from seeing another species hurt or killed, not only its own kind.
+// WHY: every social-learning path in this file tested for hominins only (this guard, and the `o.sp !== 0` skip in watchOthers below), so a
+// hominin could learn nothing from any other creature however close or however often seen - in a valley full of animals that are killed by the
+// same predators. The evidence is direct and unusually clean: wild sooty mangabeys at Tai spend about 60% of their time in mixed-species
+// associations, and a 2023 study of wild juveniles and adults found alarm-call comprehension is socially learned in the juvenile stage with
+// "NO DIFFERENCE between learning their own species' and other species' alarm calls" (Behav Ecol Sociobiol 77:56). Bonnet macaques flee at
+// playback of langur alarm calls ONLY where that langur is common, so the recognition is learned. Birds respond strongly to the alarm calls of
+// species they co-occur with and weakly to those they do not. CLAUDE.md already holds the matching principle: "Fear is the teacher", and
+// monkeys learn to fear snakes from one sight of another's fear (Mineka).
+// SCOPE, deliberately narrow: DANGER ONLY. No evidence was found that primates copy another species' FORAGING or follow them to food, so
+// nothing about food crosses the species line - only the kinds of hurt a predator causes. The watcher is still a hominin (watchOthers keeps
+// its own `o.sp !== 0` skip), every honest-watching constraint still applies, and a non-hominin's ACTION is never imitated because the action
+// spaces are not the same animal's.
+const CROSS_DANGER = { killed: 1, bitten: 1, prey: 1, snake: 1, drowned: 1 }; // what one species can teach another about: predators, snakes, water
 function ouch(a, amt, kind, died = false) {
-  if (a.sp !== 0) return;
+  if (a.sp !== 0) {
+    if (!SOC.crossAlarm || !CROSS_DANGER[kind]) return;
+    used('crossAlarm');
+  }
   a.hurtT = tick; // (honest watching) a hurt others can see
   a.hurtK = kind; // what last hurt it, for measuring only (tools/analysis/valley-run.js); nothing reads it
   OUCH.push({ a, x: a.x, y: a.y, amt, kind, act: died ? -1 : a.act });
@@ -2869,13 +3011,14 @@ function watchOthers() {
       o.fear = clamp(o.fear + 0.6 * hurt, 0, 1);
       // and it turns away from what it saw lead there
       // (old rule) it turns away from the victim's exact choice; --honest-hurt: the felt pain alone teaches it to avoid what it sees here, not a choice it cannot see
-      if (e.act >= 0 && !SOC.honestHurt) imitate(o, e.act, -0.05 * hurt);
+      if (e.act >= 0 && !SOC.honestHurt && v.sp === 0) imitate(o, e.act, -0.05 * hurt); // v.sp === 0: a hominin never copies another species' CHOICE, only learns the danger (--cross-alarm)
       o.vic = (o.vic || 0) + hurt;
-      if (hurt > 0.12) o.ev[0] = 'it saw ' + (v.name || 'someone') + ' ' + OUCHW[e.kind] + ' on day ' + dayN();
+      const vname = v.name || (v.S && v.S.n ? 'a ' + String(v.S.n).toLowerCase() : 'someone'); // --cross-alarm: an animal has no name, so say what it was
+      if (hurt > 0.12) o.ev[0] = 'it saw ' + vname + ' ' + OUCHW[e.kind] + ' on day ' + dayN();
       if (hurt > 0.12) did(o, 'vicar');
       if (!firsts.vicar && hurt > 0.12) {
         firsts.vicar = 1;
-        log(o.name + ' saw ' + (v.name || 'someone') + ' ' + OUCHW[e.kind] + ', and was afraid.');
+        log(o.name + ' saw ' + vname + ' ' + OUCHW[e.kind] + ', and was afraid.');
       }
     }
   }

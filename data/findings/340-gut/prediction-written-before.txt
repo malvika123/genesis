@@ -1,0 +1,37 @@
+Entry 340 — one year in the real world after the stomach stopped destroying food
+Written before the run. 22 December 2026. Seed 11, 365 days, real-world preset.
+
+WHAT CHANGED SINCE ENTRY 339's YEAR (which died out on day 133)
+  The stomach was destroying food. ledgerEat debited the FULL mouthful from the store and then capped
+  what reached the stomach by the room left, so the surplus went nowhere: 3.72 store units a person a
+  day, about 1,000 kcal, measured by the energy ledger. A full stomach now stops the meal before the
+  food is taken, so the rest stays on the plant. The nut path had no cap of any kind and now has one.
+
+ALREADY MEASURED over 133 days, same seed (so these are not guesses)
+  destroyed a person a day   3.72 units  ->  0.13     (0.13 is food still in stomachs)
+  feeding                    3.89 h      ->  2.96 h
+  person-years lived         3.02        ->  3.67
+  net energy balance         -1.04/day   ->  -0.88/day   STILL NEGATIVE
+
+GUESSES
+  - The band STILL dies out inside the year. The deficit is only a fifth smaller and absorption is
+    now the ceiling: the gut can pass 2,366 kcal a day and they spend 2,325.            80%
+  - It lasts LONGER than day 133, because 22% more person-years were lived over the same
+    133 days in the probe.                                                              75%
+  - Hunger is still the largest single cause of hominin death.                          60%
+  - Still ZERO born in 365 days. Nothing here touches breeding, and a band whose stores
+    sit near the floor should not conceive.                                             80%
+  - Feeding hours fall, to somewhere near 3 h, because food is no longer wasted.        85%
+  - Fish hunger is still the largest cause of death in the world. Nothing here touched
+    fish, and the probe already showed 90 fish deaths over 133 days.                    85%
+  - The energy ledger shows no destruction: what the stomach takes comes back out or is
+    still in it, within 2%.                                                            90%
+  - Thirst deaths do NOT fall and may rise, because people who live longer go on being
+    thirsty; the probe showed 6 -> 7 thirst deaths.                                     65%
+
+IF THESE ARE WRONG
+  If the band survives the year, do NOT treat that as the fix being validated: the gut rate
+  (phys.gastricKcalPerMin, 2.5, range 2-3) has never been run at either end, and at 2 the ceiling is
+  BELOW what they spend while at 3 it is a comfortable surplus. A survival result at the default says
+  nothing until both ends are run. If the band dies sooner than day 133, something in the cap is
+  refusing food it should allow - check that the uneaten share really stays on the square.

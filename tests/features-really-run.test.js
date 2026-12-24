@@ -10,7 +10,7 @@ const FEATURES = {
   'one-decay': 'oneDecay', 'branch-fall': 'branchFall', 'fallen-fruit': 'fallenFruit',
   malaria: 'malaria', helminths: 'helminths', snakes: 'snakes', 'carcass-disease': 'carcassDisease',
   cancer: 'cancer', 'kin-distress': 'kinDistress', 'effort-counts': 'effortCounts',
-  'water-camp': 'waterCamp', orbital: 'orbital',
+  'water-camp': 'waterCamp', orbital: 'orbital', 'gut-kcal': 'gutKcal',
 };
 
 test('with every switch on, every feature really runs', () => {
@@ -18,15 +18,21 @@ test('with every switch on, every feature really runs', () => {
   for (const f of Object.keys(FEATURES)) flags[f] = true;
   const cfg = X.fromArgs({ 'weather-year': true, 'soil-cap-mm': 330, pans: true, 'leaf-cal': true, 'env-clock': true,
     'sand-streams': 12, 'dig-act': true, parasites: true, feces: 36, 'water-places': 12, 'water-recall': 2.5, 'water-memory': 1095,
-    ears: true, noises: true, 'ears-all': true, ...flags }).cfg;
+    ears: true, noises: true, 'ears-all': true, 'hom-gut': 24, ...flags }).cfg;
   const E = createEngine({ valley: { W: 200, H: 240, lat: -0.122 }, yearDays: 365, gam: 0.97 });
   E.setSeed(5);
   globalThis.__USED = {};
   E.reset({ ...cfg, valley: true, openValley: true, spinupDays: 30 });
   for (let t = 0; t < 20 * 96; t++) E.sim();
-  const dead = Object.entries(FEATURES).filter(([, mark]) => !globalThis.__USED[mark]).map(([flag]) => '--' + flag);
+  // A mark means the feature really acted. Some acts are rare by nature (a growth begins, a snake strikes, a branch comes down), so
+  // each of those also marks ':weighed' where its chance is really weighed for somebody. A feature must do at least the weighing;
+  // which rare events actually happened is reported, because a run where none ever happens is worth seeing, not worth failing.
+  const U = globalThis.__USED;
+  const dead = Object.entries(FEATURES).filter(([, mark]) => !U[mark] && !U[mark + ':weighed']).map(([flag]) => '--' + flag);
   assert.deepStrictEqual(dead, [], 'these switches were on but their code never ran, so any result from them would be a false positive: ' + dead.join(', '));
-  console.log('   all ' + Object.keys(FEATURES).length + ' features ran: ' + Object.entries(globalThis.__USED).map(([k, v]) => k + ' x' + v).join(', ').slice(0, 300));
+  const neverHappened = Object.entries(FEATURES).filter(([, mark]) => !U[mark] && U[mark + ':weighed']).map(([flag]) => '--' + flag);
+  console.log('   all ' + Object.keys(FEATURES).length + ' features ran: ' + Object.entries(U).filter(([k]) => !k.endsWith(':weighed')).map(([k, v]) => k + ' x' + v).join(', ').slice(0, 300));
+  if (neverHappened.length) console.log('   weighed but never happened in this short world (not a failure): ' + neverHappened.join(', '));
 });
 
 // Every area of the laws must really run (entry 325). Entry 288 compared each area of the new design on its own and found FIRE and SOUND

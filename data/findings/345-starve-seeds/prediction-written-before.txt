@@ -1,0 +1,32 @@
+Entry 345 — is the starvation override's gain real, or was it one lucky seed?
+Written before the run. 23 December 2026. Five seeds (11-15), 365 days, real-world preset, on top of entry 343.
+
+WHY: entry 344 found starve = 5 gave 239 days against 158 with the switch off, on seed 11 alone. Seed 11
+is the seed that MOTIVATED the test, so it is the one seed that cannot settle it. Both arms are run at the
+same five seeds so the gap between arms can be compared against the spread between seeds.
+
+ARMS
+  starve = 0  (off, the current real world) at seeds 11, 12, 13, 14, 15
+  starve = 5  (the middle that won entry 344)  at the same five seeds
+
+THE QUESTION THIS IS BUILT TO ANSWER
+  Not "does 5 help". Whether the gap between the arms is bigger than the spread between seeds. If it is not,
+  entry 344's 81 days was noise and must be reported as noise.
+
+GUESSES
+  - 5 beats 0 on person-years in at least 4 of the 5 seeds.                                    60%
+  - The MEDIAN gain across seeds is smaller than seed 11's +81 days: seed 11 chose itself.      75%
+  - At least one seed where 5 is WORSE than 0.                                                 60%
+  - The spread between seeds (worst to best within one arm) is LARGER than the mean gap
+    between the arms — that is, seed noise dominates.                                          55%
+  - No band survives the year in either arm, at any seed.                                      75%
+  - Zero births in all ten runs (gestation is 274 days and the bands die before it).           90%
+  - Hunger is the largest single cause of death in most of the ten runs.                       65%
+  - Striking hours are higher at 5 than at 0 in most seeds (entry 344 saw 3.28 against 1.97,
+    which is nut cracking, and that was the one behavioural change pointing the right way).    60%
+  - The energy ledger destroys nothing in all ten runs.                                        95%
+
+IF THESE ARE WRONG
+  If the arms differ by less than the seeds do, say so plainly and record entry 344's result as unconfirmed.
+  Do NOT keep adding seeds until the gap reaches significance, and do not set the switch either way on this
+  evidence. Five seeds is a small sample chosen for the owner's one laptop, and that limit goes in the result.

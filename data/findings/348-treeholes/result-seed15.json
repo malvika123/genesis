@@ -1,0 +1,274 @@
+{
+ "seed": 15,
+ "days": 365,
+ "gastricKcalPerMin": 2.5,
+ "onCount": 115,
+ "startedWith": {
+  "hominin": 25,
+  "herbivore": 17,
+  "carnivore": 10,
+  "fish": 24
+ },
+ "diedOutOnDay": 108,
+ "ran": true,
+ "feedingHours": 3.32,
+ "hoursPerDay": {
+  "walk": 1.11,
+  "stay": 1.06,
+  "eat": 3.32,
+  "drink": 0.97,
+  "sleep": 9.66,
+  "mate": 1.03,
+  "attack": 0.22,
+  "give": 0.91,
+  "take": 0.64,
+  "drop": 0.99,
+  "strike": 3.59,
+  "climb": 0.5
+ },
+ "peakPopulation": 25,
+ "bornCount": 0,
+ "bornDays": [],
+ "homininDeaths": [
+  {
+   "day": 1,
+   "age": 0.5,
+   "cause": "thirst",
+   "wasBornHere": 0
+  },
+  {
+   "day": 5,
+   "age": 0.1,
+   "cause": "killed by a predator",
+   "wasBornHere": 0
+  },
+  {
+   "day": 5,
+   "age": 23.2,
+   "cause": "killed by a predator",
+   "wasBornHere": 0
+  },
+  {
+   "day": 6,
+   "age": 23.4,
+   "cause": "thirst",
+   "wasBornHere": 0
+  },
+  {
+   "day": 11,
+   "age": 27.2,
+   "cause": "hunger",
+   "wasBornHere": 0
+  },
+  {
+   "day": 13,
+   "age": 7.3,
+   "cause": "hunger",
+   "wasBornHere": 0
+  },
+  {
+   "day": 14,
+   "age": 26.6,
+   "cause": "hunger",
+   "wasBornHere": 0
+  },
+  {
+   "day": 18,
+   "age": 13.1,
+   "cause": "killed by a predator",
+   "wasBornHere": 0
+  },
+  {
+   "day": 19,
+   "age": 0.8,
+   "cause": "killed by a predator",
+   "wasBornHere": 0
+  },
+  {
+   "day": 31,
+   "age": 4.9,
+   "cause": "hunger",
+   "wasBornHere": 0
+  },
+  {
+   "day": 36,
+   "age": 21,
+   "cause": "hunger",
+   "wasBornHere": 0
+  },
+  {
+   "day": 37,
+   "age": 35.9,
+   "cause": "hunger",
+   "wasBornHere": 0
+  },
+  {
+   "day": 45,
+   "age": 44.3,
+   "cause": "hunger",
+   "wasBornHere": 0
+  },
+  {
+   "day": 45,
+   "age": 6.4,
+   "cause": "killed by a predator",
+   "wasBornHere": 0
+  },
+  {
+   "day": 50,
+   "age": 5.7,
+   "cause": "hunger",
+   "wasBornHere": 0
+  },
+  {
+   "day": 53,
+   "age": 6.8,
+   "cause": "killed by a predator",
+   "wasBornHere": 0
+  },
+  {
+   "day": 55,
+   "age": 16.8,
+   "cause": "hunger",
+   "wasBornHere": 0
+  },
+  {
+   "day": 61,
+   "age": 32.9,
+   "cause": "hunger",
+   "wasBornHere": 0
+  },
+  {
+   "day": 62,
+   "age": 32.8,
+   "cause": "killed by a predator",
+   "wasBornHere": 0
+  },
+  {
+   "day": 63,
+   "age": 12.3,
+   "cause": "killed by a predator",
+   "wasBornHere": 0
+  },
+  {
+   "day": 66,
+   "age": 18.6,
+   "cause": "hunger",
+   "wasBornHere": 0
+  },
+  {
+   "day": 88,
+   "age": 42.4,
+   "cause": "hunger",
+   "wasBornHere": 0
+  },
+  {
+   "day": 97,
+   "age": 12.9,
+   "cause": "hunger",
+   "wasBornHere": 0
+  },
+  {
+   "day": 99,
+   "age": 31.4,
+   "cause": "hunger",
+   "wasBornHere": 0
+  },
+  {
+   "day": 108,
+   "age": 21.4,
+   "cause": "killed by a predator",
+   "wasBornHere": 0
+  }
+ ],
+ "deathsByCause": {
+  "thirst": 2,
+  "killed by a predator": 9,
+  "hunger": 14
+ },
+ "allDeaths": {
+  "Antelope: killed by a predator": 31,
+  "Person: thirst": 2,
+  "Person: killed by a predator": 9,
+  "Fish: hunger": 60,
+  "Person: hunger": 14,
+  "Fish: killed by a predator": 1,
+  "Hipparion: hunger": 1,
+  "Pig: hunger": 1,
+  "Rhino: hunger": 1
+ },
+ "inWindow": {
+  "hominin": 0,
+  "herbivore": 15,
+  "carnivore": 1,
+  "fish": 2
+ },
+ "crossedOut": 27,
+ "crossedIn": 18,
+ "parked": null,
+ "windowMoved": "not exposed",
+ "ledger": {
+  "plants": null,
+  "landWater": null
+ },
+ "illness": {
+  "malaria": 0,
+  "worms": 0,
+  "bites": 0,
+  "bitesTrod": 0,
+  "bitesReached": 0,
+  "biteDeaths": 0,
+  "carcassSick": 0,
+  "carcassDeaths": 0,
+  "cancers": 0,
+  "cancerDeaths": 0,
+  "cured": 822,
+  "bitesTaken": 74.89510342532813
+ },
+ "personYears": 3.012,
+ "bitesPerPersonYear": 0,
+ "realBitesPerPersonYear": 0.0044,
+ "energy": {
+  "perPersonDay": {
+   "L176": -6.53,
+   "L9001": -0.04,
+   "L1301": 3.63,
+   "L2276": -7.37,
+   "L1568": -0.59,
+   "L161": 0.08,
+   "L165": -0.06,
+   "L1554": -0.05,
+   "L1093": -0.02,
+   "L3128": -0.02,
+   "L1160": -0.17,
+   "L216": 7.33,
+   "L1624": -0.55,
+   "L1717": -0.11,
+   "L1326": -1.06,
+   "L1336": 0.87,
+   "L1238": 0.04,
+   "L1705": 2.87,
+   "L1381": 0.07,
+   "L2025": 0.39,
+   "L1274": 0.03
+  },
+  "unrecorded": 0,
+  "leakSteps": 0,
+  "intoStomach": 7.37,
+  "outOfStomach": 7.33,
+  "stillInStomachs": 43.72
+ },
+ "poisonMarks": {
+  "toxicity": 67,
+  "berryAversion": 1050
+ },
+ "treeHoleDrinks": 2179,
+ "starve": 0,
+ "marksMade": 39,
+ "switchedOnButAsleep": [
+  "malaria",
+  "snakes",
+  "carcass-disease",
+  "cancer"
+ ]
+}

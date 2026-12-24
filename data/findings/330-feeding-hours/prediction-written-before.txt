@@ -1,0 +1,36 @@
+Entry 330 — How long do they feed, and does a calorie-paced stomach bring it near a real chimpanzee's day?
+Written before the run, 22 Dec 2026.
+
+The real patterns to match (several at once, Grimm et al. 2005 — one would be too easy to fit):
+  P1. Feeding time: wild chimpanzees at Kanyawara feed about 314 minutes a day = 5.2 hours (Kanyawara, registered 21 Dec).
+  P2. Energy taken in: about 2,433 kcal a day for a chimpanzee; scaled to a 40 kg hominin body, about 2,350 kcal.
+  P3. Nobody starves in the first 40 days of a world that is not short of food.
+
+What was found before this run, and why this test exists: feeding came out at about 1.8 hours a day, a third of P1, and the
+proposed cause was that felt hunger is (1 - body store) x (1 - stomach full), so a full stomach switches hunger off however
+empty the body is. But the stomach only exists when --hom-gut is given, and the 1.8-hour measurement was made WITHOUT it
+(the script set no --hom-gut, and SOC.homGut is 0 by default, so gutFill() returns 0 and the stomach term is absent).
+So the diagnosis cannot be right for the run it was drawn from, and --gut-kcal could not have changed that run at all.
+This run measures four arms so the cause can actually be attributed:
+  A. laws, no stomach            (what was measured before)
+  B. laws + stomach 6 h          (one fixed emptying time for every food — the old stomach)
+  C. laws + stomach 6 h + gut-kcal (the stomach empties at 2.5 kcal a minute, scaled by body mass^0.75)
+  D. laws off, no stomach        (the old world, for the baseline)
+
+The guesses, with confidence:
+
+- A (no stomach) feeds well under 3 hours a day, because felt hunger is then (1 - body store) alone and the body store fills
+  to its cap within a couple of hours of feeding: 80%.
+- B (one fixed emptying time) feeds LONGER than A, not shorter, because the stomach holds energy back from the body, so the
+  body store stays lower and hunger lasts; the old worry that the stomach switches hunger off is the opposite of what the
+  arithmetic says while the body is empty: 60%.
+- C (calorie-paced) feeds longer than B by at least half an hour a day, because bulky fruit at about 0.5 kcal a gram clears
+  the stomach several times faster than the fixed 6 hours: 55%.
+- No arm reaches 5.2 hours a day (P1): 70%. If one does, the cause of the switch-over blocker is probably settled here.
+- Intake in every arm stays under 2,350 kcal a day per adult (P2): 65%.
+- The ranking of intake follows the ranking of feeding time across A, B, C: 50% — it may not, since a stomach caps how much
+  a feeding step can take in, so more time can still mean less food.
+
+What would falsify the whole idea that feeding time is the blocker: if an arm feeds 5.2 hours a day and still takes in under
+2,000 kcal, or still starves people in 40 days, then time is not what is missing and the shortfall is in what a feeding step
+yields (kcal a minute, or how much food a square holds), which is where the next test must go.

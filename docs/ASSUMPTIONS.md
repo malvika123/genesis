@@ -353,6 +353,23 @@ for Kendal et al. 2015's "expert".
 | Grooming as an act (`SOC.groomAct`, `--groom-act`; entry 291) | off; grooming happens only when an empty-handed hominin reaches for the one beside it (the take act with nothing on the ground); it picks out 8% of the groomed one's lice, ticks and dirt a step; both feel less alone | Grooming is a deliberate, chosen behaviour in primates, directed at chosen partners (Silk et al.; Zamma 2011) | mapping grooming onto the take act is a simplification (no separate act exists) |
 | Water memory by use and importance (`SOC.waterStrength`, `--water-strength TAU`; entry 269) | 0 (off); each place has a strength 0-1; drinking adds the thirst felt before drinking (0-1); seeing it wet raises it to at least 0.1; strength fades by e every TAU days; forgotten below 0.03; a full memory drops its weakest place; tested TAU 60 and 300 days | Emotional arousal strengthens memory storage (McGaugh 2004); chimpanzee recall windows from 2 months to about 3 years (Janmaat et al. 2013). The add, the floor 0.1 and the forget level 0.03 are mine (copied from the food-trace memory, entry 168) | assumption; registered before building |
 
+## Numbers anchored or fitted to a real-record target (opened 22 Dec 2026, entry 339)
+
+The owner's rule: *tune only unknowns against real-record targets written down first, and report every fit.* A fitted number is not
+a free parameter and it is not a measurement either — it is an unknown pinned to a real pattern, so the pattern it was pinned to
+**stops being a check on the model**. Every one goes here, with what it was pinned to and what is left to check it by.
+
+| Law | Value | Pinned to | What still checks it |
+|---|---|---|---|
+| `illness.snakeStrikeShare` | 0.0033 | `illness.biteRatePerYear` = 0.0044 bites a person a year (Samburu nomads, Kenya), with the geometry giving 1.33 close passes a person a year | the share of bites falling at night (`snakeNightShare`, 18 of 24 on field video) and the share that kill (`biteDeath`) against the clinical record. The fit is an **upper bound** on the adder's own share: the Samburu rate counts bites by every snake and this world has only adders |
+| `illness.mosqPerWaterSquare` | 40 | the order of biting rates measured beside water in African villages (tens of bites a person a night) | entomological inoculation rates, which it was *not* fitted to — and against which it currently comes up four orders of magnitude short (entry 332, the open malaria todo) |
+| `illness.gripNPerMuscle23` | 52 | a grown man's one-handed grip, about 400 N at 70 kg and 30% muscle | nothing yet; whole-body muscle is a crude stand-in for the forearm, which is why the range is wide |
+
+Not fitted, and listed so the distinction stays visible: the clinging-film law was **anchored** at honey (about a millimetre, which
+anybody can see) and then gave water 1.6 micrometres on its own, which is what a water film on skin really is — that agreement is
+evidence, and the anchor alone was not. Wood's fibril angle was likewise left alone and the residual against the measured modulus
+recorded rather than closed.
+
 ## To do
 
 - Audit the older parts of the model the same way (temperatures, energy use, foods, predators, sound…).
@@ -449,3 +466,54 @@ All low-medium confidence unless marked; each to be tested at both ends before a
 | How anything rots (`--one-decay`, entry 316) | One rotting law for every substance: the rate doubles for each 10 C of warmth (Q10 = 2) and needs water, so a dry thing keeps far longer. Each substance states only its half-life at 20 C when wet: flesh 2 days, fallen fruit 4, leaves 60, dung 30, nuts 400, wood 1,500 | Before this only meat followed the real law (the carcass rule, entry 80, already used Q10 = 2); nuts, fallen fruit and branches each had a flat rate that ignored the weather. Q10 of about 2 is the standard rule for biological rates, and decomposition needs moisture. Every half-life except flesh is an assumption. |
 | confront (entry 241, off) | A hominin beside a hunter can strike it; hit chance and damage use the existing strike rules, scaled by body mass and helpers | Chimpanzees mob and chase leopards (Boesch 1991). How often it succeeds is not measured; outcomes not yet counted. |
 | pans (entry 240, off) | Water stands in the lowest 3% of land, fed by 10 squares' run-off, losing 10 mm a day, up to 1 m deep scaled by how low the pan lies | Seasonal pans and waterholes are common in savanna; all four numbers are mine, no source yet. |
+
+## Looked up and settled, or looked up and still missing (opened 23 Dec 2026, entry 346)
+
+Three numbers were searched for because 18 of 25 hominins died of thirst on seed 15 and the question was how a person finds water
+it has never seen. One came back with an answer. Two came back empty, and the empty results are recorded here so nobody spends
+the search again.
+
+| setting | what was wanted | outcome |
+|---|---|---|
+| `water-hear` | how far a river is heard, seen or not | **ANSWERED, and it ruled the mechanism out** |
+| `springs` | springs and seeps per 100 km2 of rift valley | **not found** |
+| `tree-holes` | how many days a tree hole holds rainwater | **not found** |
+
+### water-hear — answered, and the answer is "less than one square"
+
+Fraticelli, Klaus & Lorenzi 2026, *J. Acoust. Soc. Am.* 159:3999-4020 (open access, doi 10.1121/10.0043729) put 1,500 listeners
+to a two-alternative task on recordings of the Bravona River, Corsica - 5 m wide, 0.15-0.26 m3/s, boulder and gravel bed, broken
+standing waves, in quiet Mediterranean forest chosen for low background noise.
+
+- detection is **perfect at 0 m and falls to chance (50%) by 50 m**
+- in spring it is **at chance by 75-100 m**; in summer **65-85% correct at 100 m**
+- distance had a significant effect (p < 0.001); time of day did not
+- separately, large falls with source strengths near 100 dB carry **130-150 m**, and bank levels fall 66 to 55 dB over the first 10 m
+
+**A square in this model is 250 m** (`phys.squareM`). So the entire audible distance of a stream is **0.2 of a square**, and even a
+waterfall is **0.6**. The setting had been registered at **0-20 squares, up to 5 km** - wrong by about fifty-fold at its useful end.
+The range is now 0-0.6, and the real world leaves it at 0 for a **known** reason instead of an unknown one.
+
+**The consequence matters more than the number: hearing cannot be how a person finds water it has never seen.** A river is
+inaudible from the next square over. This is a limit of the 250 m square, not of the evidence, and it belongs with the other
+honest simplifications.
+
+### springs — not found
+
+The only figure reached was an Ethiopian Environmental Protection Authority document reporting **120 springs in Afar in 2024**
+(with 200 streams, 12 lakes, 150 ponds), given without an area, so no density can be computed. It is a count of **known and
+developed** water points from a regional water bureau, not a geological inventory, and modern Afar at about 400 mm of rain is far
+drier than Pliocene Hadar at 800-1,200 mm by this model's own note. Deriving a density from it would be inventing a number.
+Geothermal reviews confirm **numerous** hot springs in the Main Ethiopian Rift and Afar, emerging along young axial faults and
+around volcanic centres, but give no count and no area. The gap stays open and is correctly open.
+
+### tree-holes — not found
+
+Tree-hole drinking is thoroughly documented - chimpanzees use leaf sponges to drink rainwater from tree hollows at Bossou, and at
+Tai they drink from streams without tools but **prefer tools at tree holes**; an eight-species review covers arboreal drinking
+across Old World monkeys and apes. **No study was found that monitored the water level in a tree hole over time**, which is what
+a holding duration needs. The gap stays open.
+
+**Note for whoever picks this up:** a holding time may not need to be looked up at all. A tree hole is a hollow of known volume in
+shade, and this model already has an evaporation law. The duration could be **derived** from volume and evaporation rather than
+assumed - a consequence instead of a number, which is what `docs/CAUSE-AUDIT.md` asks for.

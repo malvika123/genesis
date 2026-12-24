@@ -82,7 +82,8 @@ const wx = (x) => (x >= 0 && x < W ? x : ((x % W) + W) % W),
     return p < 0.25 || p >= 0.75;
   },
   isNight = () => isNightAt(0);
-let MOISTY = null, // on the real Earth: each square's soil moisture averaged over the year before the world begins
+let CROSSED = { in: [], out: [] }, // entry 332: animals that walked into this window from the land around it, and out of it again, by kind
+  MOISTY = null, // on the real Earth: each square's soil moisture averaged over the year before the world begins
   DRYLAND = 0.12; // below this the ground is desert
 let DREAMKIDS = 0; // entry 312: how many children the dream raised to start the real world (measuring only)
 let BANDAT = null; // where the first band made camp: [x, y]

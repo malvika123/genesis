@@ -1,7 +1,10 @@
 // Tools by property: the tool laws give the registered chances for the four tools in the world, and any new tool follows from
 // its properties alone; edges dull with use; every tool wears by its toughness.
 const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), vm = require('vm'), path = require('path');
-const ctx = { SOC: { digBare: 0.15 }, HAND: ['nothing', 'a stone', 'a stick', 'a sharp stone', 'a burning stick', 'a shiny yellow stone', 'a handful of leaves', 'a handful of grass', 'a blunt flake'], clamp: (x, a, b) => Math.min(b, Math.max(a, x)), globalThis: {}, module: undefined };
+// The body and the honesty mark are stubbed, not loaded: this file tests the TOOL, so the striker is a stated 40 kg adult and the mark
+// goes nowhere. blowForceN (entry 335) reads both — bodyKg for the swing speed, used() for the honesty mark — and they live in sim.js and
+// ledger.js, which this context deliberately does not load.
+const ctx = { bodyKg: () => 40, used: () => {}, SOC: { digBare: 0.15 }, HAND: ['nothing', 'a stone', 'a stick', 'a sharp stone', 'a burning stick', 'a shiny yellow stone', 'a handful of leaves', 'a handful of grass', 'a blunt flake'], clamp: (x, a, b) => Math.min(b, Math.max(a, x)), globalThis: {}, module: undefined };
 vm.createContext(ctx);
 for (const f of ['laws', 'tools']) vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'src', f + '.js'), 'utf8').replace(/^const /gm, 'var '), ctx);
 const dig = (hand) => vm.runInContext(`toolDig({ hand: ${hand} })`, ctx);

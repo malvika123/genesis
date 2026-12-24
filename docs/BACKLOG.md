@@ -575,3 +575,392 @@ The owner: "what they do, body and brain evolve like that, it happens itself". R
 - **One kind of every food, so no food tradition is possible** (the owner asked, 21 Dec 2026): the world holds one generic fruit, one leaf, one root; every fruit tastes the same and ripens the same. Real chimpanzees eat scores of plant species, each with its own taste, season, place and risk. This may be a precondition for the traditions this project exists to look for: "fruit is food" is not knowledge worth passing to a child, while "these berries are poison, that tree fruits after the first rains, this bitter pith helps when your guts hurt" is. The tongue (sweet, bitter, savoury by property) and the young's curiosity about unfamiliar food are already built - there is simply nothing for them to be curious ABOUT. The honest minimum: several kinds within each food, differing in the properties we already carry (sweet, bitter, kcal a gram, water, season, where it grows), so that knowing which is which is worth something.
 - **Nothing in the world is medicine** (same conversation): at Mahale an ailing chimpanzee chewed the bitter pith of Vernonia amygdalina and recovered within a day; the behaviour is tied to nematode worm infection and rises in the rainy season as parasite loads climb (Huffman & Seifu 1989; CHIMPP). They also swallow whole leaves to scour worms out. We added gut worms with a wet-season rise on 19 Dec, so the conditions for self-medication now exist in our world and the plant does not. It needs a bitter plant whose property lowers the worm load, used more when infected - and it would be a strong candidate for something learned and passed on, since the plant is bitter and the benefit comes days later.
 
+- **Four of the five fruit kinds are placed by a hash, and the baobab cannot exist at all** (found 22 Dec 2026, entry 327's placement): the rule in `src/items.js` reads `MOISTY[i]`, the year-mean soil moisture of each square, to decide which kind of tree stands there - figs by the water or on wet ground, marula in thick woodland, Grewia in open bush, desert date on the dry flats, baobab scattered on the driest. But `MOISTY` is only built when `SOC.earth` is on (the globe runs its weather for three years first and keeps the last year's mean); in the valley - the main scenario - it is `null`, so `wet` falls back to the constant **0.4** on every square. With 0.4 everywhere, `wet > 0.6` and `wet < 0.3` are both impossible: **baobab (kind 4) never grows anywhere in the valley**, and desert date never grows on dry flats - it only appears as the 30% remainder of a position hash. The tree-kind tally in `tests/fruit-kinds.test.js` shows exactly that (fig 476, Grewia 32,495, marula 754, desert date 13,823, baobab 0) and the test passes because it asks only for three kinds or more. So a feature built to give the young something worth being curious about silently offers one kind fewer than it claims, in places it did not choose. **The fix:** the valley's spin-up already runs a full year of weather (365 days = one year of steps), so the year-mean moisture can be measured during it at no cost, and the kinds placed from the real map; for a short spin-up (the tests use 30 days) a year must be completed, before the spin-up and with the calendar restored, so the world does not start in a different season. Then a test must insist that **every** kind appears, and that the driest squares really are drier than the wettest - the thing the rule claims to read.
+
+## Fingers, not hands: the precision grip (22 Dec 2026)
+
+**The owner:** *"to write in future they need finger, not hands."* Right, and it matters long before writing. A **power grip** closes the
+whole hand round a thing and puts the body's force behind it; a **precision grip** holds between thumb and fingertip, with little force but
+fine control. Shaping a flake, picking a termite out of a hole, and anything later that needs a point held steady all need the second.
+This world has one undifferentiated `a.hand`, and `gripForceN` computes a power grip only.
+
+**The evidence is contested at 2.5 Ma, which decides how it must be built.** *Australopithecus africanus* (3-2 Ma) already shows thumb and
+palm bone structure consistent with forceful thumb-to-finger opposition (Skinner et al. 2015), though the authors stress the evidence is
+indirect and no stone tools are found at most early Australopithecus sites. The traditional earliest precision grip is the OH 7 hand bones
+of *Homo habilis* at about 1.8 Ma, found with stone tools - and that reading is now questioned from the other side too, by a 6 Ma Orrorin
+thumb suggesting a human-like grasp appeared early, became less dexterous in Ardipithecus and Australopithecus, and reappeared in Homo.
+*A. afarensis* (3.9-2.9 Ma) shows power-grip capability but lacks the robust fifth metacarpal a modern power grip is thought to need. The
+fossils are sparse and most of this literature is 5-12 years old.
+
+So by the rule in CLAUDE.md, a precision grip at 2.5 Ma is a **contested** question: the default must be neutral, the range must allow
+both, and the run must decide. That makes it an **inherited trait**, not a switch - which is why it is in the backlog and not built:
+a new trait touches breeding, mutation, the brain's inputs and the page, and it is a milestone of its own.
+
+What it would need: the trait itself; a second grip in `src/items.js` with its own (much smaller) force and its own (much smaller) contact
+area, so that small things become takeable and large ones do not; and a real cost, so that having it is not free. Then the run says whether
+it pays at 2.5 Ma, instead of us saying so.
+
+## Female breeding age is the male's (found 23 Dec 2026, entry 340, while answering "why is no one born?")
+
+`a.rd` — the readiness to conceive, `src/sim.js:69` — tests `a.age >= S.smat` for **both sexes**. `S.smat` is 16 and is declared as the male
+age; `S.mat` is 12 and is declared as the female one, but `S.mat` is used only for "is this a child" (brain growth, being carried, being fed).
+So a hominin female cannot conceive before 16.
+
+**What the evidence says, and why the fix is not simply to use `S.mat`:**
+
+| | wild chimpanzees | this engine |
+|---|---|---|
+| menarche / sexual maturity | 11.2–11.5 y (Gombe, known-age females) | `mat` 12 ✓ |
+| adolescent sterility after it | median 26 months (Gombe) | **not modelled** |
+| age at first birth | 14.6–14.9 y (Gombe, range 11.1–22.1); 14.3 pooled (Hill et al. 2001); ~15 (Kanyawara) | — |
+| **first conception** (first birth − 0.75 y) | **about 13.9–14.2 y** | **16** |
+
+So 16 is about two years late, and 12 would be about two years early — the real number sits between menarche and adulthood **because of
+adolescent sterility**, which is a mechanism this engine does not have. Setting the age to 14 on its own would be a number without its cause,
+which CLAUDE.md forbids; the thing to build is the sterile interval after menarche, and the age then follows from it.
+
+**It did not affect entry 340.** Of 12 founder females, 6 were already over 16; the two under it who would be fertile under the real figure
+were 13 and 14, and at a first conception of ~14 only the 14-year-old is marginally excluded. The band's failure to breed is not this.
+
+## Fish starving is 63% of all deaths in the world and has never been looked at (23 Dec 2026)
+
+94 of 150 deaths in entry 340's year were `Fish: hunger`, and the same pattern is in entries 331, 338 and 339. Nothing has ever investigated
+it. It is the largest single cause of death in the world by a wide margin.
+
+## A dominant animal is missing from the world: Theropithecus (24 Dec 2026, entry 356)
+
+Found while reviewing `more-hunters` and `more-herds` against the record. The world holds 24 kinds of animal
+(config.js) and **not one primate besides the hominins** - no Theropithecus, no baboon, no monkey.
+
+The closest assemblage in time and place, **Maka'amitalu in the Hadar area, about 2.35 Ma** (Bouroukie Tuff 3;
+authors' likely range 2.4-1.9 Ma), reports that **"bovids, suids, and *Theropithecus* dominate"** out of at
+least 20 large mammal taxa. *Theropithecus* was a large, abundant, terrestrial, grass- and seed-eating monkey.
+
+Why it matters, and why its effect is NOT obviously bad for the hominins:
+- it is a **competitor** for the same foods at a similar body size, which makes food scarcer;
+- it is also **prey for the same carnivores**, which spreads predation off the hominins;
+- and it is another **social primate** in the same landscape, so it bears on whether anything about hominin
+  sociality is special or merely what a primate does there.
+
+Net effect unknown, which is the right reason to build it and measure rather than argue about it. Needs: body
+mass, diet and group size for *Theropithecus oswaldi*, then a density anchor, then a run with and without.
+
+### The numbers, researched 24 Dec 2026
+
+Primary source: **Getahun, Delson & Seyoum 2023, J Hum Evol 180:103373**, http://pages.nycep.org/ed/download/pdf/2023a.pdf
+
+- **WHICH ANIMAL.** *T. oswaldi oswaldi* is "widespread across southern, eastern, and parts of northern Africa
+  **from ca. 2.5 to 1.4 Ma**" - that is ours. The earlier Hadar form is *T. o. ecki* (ca. 3.45-2.90 Ma). 2.5 Ma
+  sits exactly on the transition: "the interval between 2.9 and 2.5 Ma is complex in the evolution of *T. oswaldi*."
+- **THERE MAY BE TWO.** *T. brumpti* also lives at 2.5 Ma (West Turkana ca. 3.36-2.50 Ma; Shungura ca. 2.95-2.00
+  Ma), a distinct lineage, reconstructed as more woodland-associated. If the valley is Turkana-like there were
+  **two** large *Theropithecus* species, not one.
+- **MALE BODY MASS at 2.5 Ma: about 42-50 kg.** Do NOT use the famous giant figures (85-100 kg) - those are
+  *T. o. leakeyi* at about 1 Ma, and "tooth and body size increases steadily along this lineage".
+- **FEMALE BODY MASS: NOT FOUND.** No usable sex-split figure exists in what was searched. The genus is strongly
+  dimorphic, so any female value is an INFERENCE (a gelada-like 1.8-2:1 ratio would give roughly 20-27 kg) and
+  must be registered as one.
+- **DIET: the best-evidenced attribute. About 80% C4**, i.e. grass. Koobi Fora enamel d13C mean -0.7 +/- 1.5 permil
+  (n=29). Reconstructed as gelada-style plucking of the aerial parts of herbaceous monocots and dicots. Swartkrans
+  microwear suggests a somewhat more mixed diet than isotopes alone imply. Stated limit in the literature: isotopes
+  "cannot, by themselves, give an indication of the relative importance of leaves, seeds, or underground storage organs."
+- **GROUP SIZE: NO FOSSIL EVIDENCE.** Gelada analogue only: one-male unit = 1 male + 2-10 females plus young; band
+  averaged 45.0 +/- 2.53 in one Ethiopian population; herds up to about 1,200. An animal two to three times gelada
+  size need not keep gelada group sizes. Register as an assumption with its analogue named.
+- **ABUNDANCE - this is the striking part.** "Fossils of this genus occur more broadly and in larger numbers than
+  any other primate in the African fossil record" (Jablonski & Frost 2010). Koobi Fora: the *T. oswaldi* sample is
+  "significantly larger (over 230 specimens) than that of any other taxon". Olduvai Bed I: "by far the most abundant
+  cercopithecid". East Africa overall: at least 300 specimens against only 21 *Papio*. FOR SCALE AGAINST OUR SUBJECT:
+  hominin relative abundance peaks at about **2%** in Shungura Members D and F. CAVEAT recorded by the sources
+  themselves: suids and cercopithecids "may be over-represented by collection bias".
+- **NOT FOUND:** any NISP or MNI share of total mammalian fauna, which would need the Shungura monograph tables.
+
+
+## Hominins cannot learn from any other species, and the evidence says they should (24 Dec 2026, the owner)
+
+The owner, on the missing *Theropithecus*: "hominins can learn from them as well, their primate cousins."
+Checked, and it holds - this is a second gap stacked on the missing animal.
+
+**THE CODE SHUTS THE DOOR.** Every social-learning path tests for hominins only:
+`src/sim.js:2331` teaching needs `o.sp === 0`; `src/sim.js:2963` watching skips anything with `o.sp !== 0`.
+So no hominin can learn anything from any other creature in the world, however close, however often seen.
+
+**THE EVIDENCE SAYS OTHERWISE, and is unusually direct.** Wild sooty mangabeys at Tai spend about **60% of
+their time in mixed-species associations** with other primates (10-15% with Diana monkeys). A 2023 study of
+wild juveniles and adults found alarm-call comprehension is **socially learned during the juvenile stage**,
+with **"no difference between learning their own species' and other species' alarm calls"** (Behav Ecol
+Sociobiol 77:56). Bonnet macaques flee at playback of Nilgiri or Hanuman langur alarm calls **only where that
+langur is common**, so the recognition must be learned. Birds respond strongly to the alarm calls of species
+they co-occur with and weakly to those they do not.
+
+**SCOPE, and the limit of the evidence.** What is well evidenced is learning about DANGER from other species -
+alarm calls, and fear by social referencing. CLAUDE.md already holds the matching principle ("Fear is the
+teacher"; monkeys learn to fear snakes from one sight of another's fear: Mineka). What was NOT found is
+evidence that monkeys copy other species' FORAGING or follow them to food, so that should not be built on this.
+
+**WHY IT MATTERS HERE.** Predators took 5 of 25 in the entry 342 autopsy and 8 in entry 343, and 80% of those
+deaths happened while the victim was ASLEEP. A valley full of antelope, pig and monkey that all call when a
+big cat appears is a warning system our hominins are deaf to by construction.
+
+**BUILD:** let the existing alarm/fear channel (`noises`, `ears`, `ears-all`, `one-voice`, `strike-sound`)
+carry across species for DANGER only, keeping every honest-watching constraint (same square or within
+earshot, awake, by day for sight). Leave foraging copying hominin-only until there is evidence. Then measure
+whether predator deaths fall. Needs *Theropithecus* first to be worth much, but antelope and pig are already
+there.
+
+## Theropithecus starts as "a pair", and it was the commonest primate in the record (24 Dec 2026, entry 357)
+
+Built and switched on today. The smoke test shows it alive and its `used()` mark made. But it starts with
+**2 individuals**, because `extraHerdN` / `extraN` default to "a pair" for every extra animal.
+
+That is odd twice over:
+
+- The evidence is that this was **the most abundant primate in the African fossil record** - over 230 specimens
+  at Koobi Fora, more than any other taxon; "by far the most abundant cercopithecid" at Olduvai Bed I. Two
+  individuals in a 3,000 km2 valley is the opposite of dominant.
+- It is a **band-living monkey**. The only analogue, the gelada, has one-male units of 1 male plus 2-10 females,
+  bands averaging 45, and herds to 1,200. A pair is not a social unit for this animal.
+
+AND IT MATTERS FOR WHY IT WAS ADDED. The owner's reason was "so our homins have more species to learn from".
+With two monkeys in the whole valley the hominins will almost never see one, so the cross-species danger channel
+(`--cross-alarm`, built the same day) will rarely have a monkey to learn from - though it already fires on the
+other animals, its mark being made within 3 days.
+
+NOT CHANGED SILENTLY: the starting number is a shared convention across every extra animal, and raising it for
+one species is a decision with its own consequences (food competition scales with it). Needs: a starting number
+argued from the abundance evidence, or a declared assumption with a range, then a run at both ends.
+
+## Theropithecus has no picture (24 Dec 2026)
+
+`look: 'Herbivore'` is a placeholder - there is no monkey sprite. The owner's standing rule is that every new
+mechanism gets its page view in the same step, and this one is owed one. It should not look like an antelope.
+
+## The band holds together on its own; the follow pull does not help (24 Dec 2026, entry 357)
+
+Measured while fixing the Theropithecus starting number. Two things worth keeping, one of them a correction of
+my own reasoning.
+
+**1. ANIMALS COULD NEVER FEEL THE FOLLOW PULL, and now they can.** `--follow` is described as the pull "toward
+others of its own kind", and `own` is computed for every species (src/sim.js: fish 8, plant-eater 3, person 4,
+hunter 5). But the block that used it sat inside the `else` of `if (a.sp !== 0)`, so it ran for people only - no
+antelope could form a herd and no monkey stay in a band by any pull of its own. The guard is now lifted, with
+`used('follow')`. Hominin behaviour is unchanged: the block keeps its own `!a.asleep` test, the only thing the
+branch it sat in added. **The setting stays OFF** - see below.
+
+**2. I MEASURED THE WRONG THING AND DREW THE WRONG CONCLUSION.** I reported that the band "dissolves into 45
+loners", from the spread of the band about its own centre: 4.5 km across on day 0, 24.9 km by day 10. That
+metric measures the group's FOOTPRINT, not whether anyone is alone. The right measure is nearest-neighbour
+distance, and it says the opposite:
+
+| | nearest other monkey, median | with one within sight (5 sq) |
+|---|---|---|
+| day 0 | 1.0 squares (250 m) | 45 of 45 |
+| day 10, follow = 1 | 1.4 squares (350 m) | 37 of 45 |
+| day 10, follow = 0 | 1.4 squares (350 m) | 39 of 45 |
+
+So the band IS a proper band - neighbours a few hundred metres apart - and it stays one **without any pull at
+all**, because its members begin together and want the same things. The follow pull changes nothing and is
+marginally worse. It was switched on in the preset to fix this and has been taken back out; its strength is
+unmeasured and belongs in a run at both ends (0.5 and 3), not in a default.
+
+**3. WHAT IS ACTUALLY UNSOLVED: the hominins still never meet them.** 0 of 21 hominins had a monkey within 5
+squares on day 10. That is not a cohesion problem but an ENCOUNTER problem: one band of 45 in a 3,000 km2 valley,
+and a band of hominins that covers 0.58 km of net distance a day (1.59 km of path). Either there should be
+several bands - the record calls this the most abundant primate in Africa, so one band is arguably too few - or
+the question is why the hominins barely move. Both belong in the same experiment.
+
+## Adding one real animal tripled the thirst deaths — the water cannot carry a real fauna (24 Dec 2026, entry 358)
+
+Three bands of Theropithecus were added at the owner's instruction ("several bands shoould be there no?"), which
+the record supports: this was "more abundant than any other primate in the African fossil record". The bands
+form and hold (135 in 3 bands of 45 at day 0; at day 10, 134 alive in 3 main clusters of 47, 38 and 34 with a
+few drifters - fission-fusion, which is realistic), and the hominins now MEET them: 2 of 8 had a monkey within
+5 squares on day 10, against 0 of 21 with a single band.
+
+**BUT, like for like, same seed 11, 10 days:**
+
+| | hominins alive day 10 | how they died |
+|---|---|---|
+| monkeys OFF | **20** | thirst 5 |
+| monkeys ON (135) | **8** | thirst 16, wounds 1 |
+
+**Thirst deaths tripled.** Not hunger - THIRST. The likely mechanism is competition for water: 135 monkeys at
+35 kg is about 4,725 kg of animal against 900 kg of hominin, drinking from a valley where only 0.9% of squares
+hold water. INFERENCE, NOT YET MEASURED: the next step is to count what the monkeys drink and whether pans,
+springs and sand water run down faster with them present.
+
+**WHAT THIS MEANS, and it is not that the monkey is wrong.** A real East African valley held Theropithecus AND
+bovids AND suids AND hominins, all drinking. If adding ONE real species collapses our band, the fault is in our
+water, not in the animal. CLAUDE.md: "If realistic numbers fail, something real is missing: find it." So the
+monkey stays and the water is the thing to fix - which is where three sourced mechanisms switched on the same
+day (`springs`, `water-roots`, `sand-streams`) and the open question of why 0.9% of squares hold water all point.
+
+**CAVEATS:** one seed, ten days. The between-seed spread in this project has reached 258 days where an arm
+difference was 21, so a single seed proves little. Needs five seeds and a full year before it is believed.
+
+**COST:** 17 s a simulated day with 135 monkeys, so a 365-day run takes about 104 minutes.
+
+## No other apes is RIGHT; other monkeys are missing (24 Dec 2026, the owner: "we only have monkeys? no other types of apes?")
+
+Checked. The answer splits in two.
+
+**APES: leaving them out is the record, not a simplification.** The African ape fossil record is described in
+review as "almost nonexistent": there is exactly ONE fossil chimpanzee, three teeth from the Kapthurin
+Formation, Kenya, at about 545 ka (Nature 2005, "First fossil chimpanzee"), whose authors note the outright
+"lack of a fossil record for the Pliocene and Pleistocene for chimpanzees in the region". Sources disagree even
+on the count and age of those teeth (three or four; 545 ka or a 545-284 ka range), which shows how thin it is.
+So at 2.5 Ma in the Afar **the only ape in the valley was the hominin**. The chimpanzee and gorilla lineages
+existed - molecular divergence puts them earlier - but lived in forest, where bones do not preserve. Adding a
+chimpanzee here would be the same kind of error as fire-making at 2.5 Ma: contradicting the record by a million
+years or more.
+
+**MONKEYS: two groups are missing and both are in the record.**
+- **Colobines** - *Rhinocolobus*, an extinct colobine, "lived in eastern Africa during the Plio-Pleistocene,
+  existing as recently as 1.5 million years ago", closely allied with living colobus and with the extinct
+  *Paracolobus*. These are ARBOREAL LEAF-EATERS, a different niche from Theropithecus: they would sit in
+  riparian woodland rather than open grass, compete with the hominins far less, and drink less.
+- ***Papio*** - present but much rarer than Theropithecus: about 21 specimens against at least 300 across East
+  Africa (excluding isolated teeth), and 60 molars against 154 in one Shungura microwear study.
+- ***Theropithecus brumpti*** - a second large Theropithecus, Turkana Basin, about 3.36-2.50 Ma, a distinct and
+  more woodland-associated lineage. If the valley is Turkana-like there were TWO large Theropithecus species.
+
+**DO NOT ADD THEM YET, and this is the important part.** Adding three bands of one monkey TRIPLED the hominin
+thirst deaths on seed 11 (5 -> 16; 20 survivors to 8) - see the entry above. Until the water is understood,
+every real animal added makes the band die faster, and the additions will look like a fault in the animals
+rather than in the valley. Order of work: fix the water, re-run Theropithecus against five seeds, then add the
+colobines (whose arboreal leaf diet should cost the hominins least).
+
+## CORRECTION to entry 358: those thirst numbers were measured in a world that started bone dry (24 Dec 2026)
+
+Entry 358 above reported that three bands of Theropithecus tripled the hominin thirst deaths (5 -> 16, and 20
+survivors down to 8). **Do not rely on those numbers.** Every run behind them passed `spinupDays: 0`, and
+`src/world.js:26` says a valley's default is `REAL_SPINUP = 365` - a FULL YEAR of weather, soil and plant growth
+before the band arrives. The scripts overrode that to zero, so the band walked into a world with empty sand
+beds, empty pans and nothing but rivers.
+
+**How much that matters, from the water census (seed 11):**
+
+| day | river/lake | pans | springs | sand beds DRINKABLE | ANY DRINKABLE |
+|---|---|---|---|---|---|
+| 0 | 0.87% | 0.00% | 0.06% | 0.00% | **0.93%** |
+| 20 | 0.87% | 0.00% | 0.06% | 41.40% | **42.29%** |
+| 40-100 | 0.87% | 2.88% | 0.06% | 41.40% | **42.71%** |
+| 120 | 0.88% | 2.97% | 0.05% | 52.37% | **53.35%** |
+
+The valley fills from under 1% to over 40% in about twenty days, and **every thirst death happened inside that
+filling window**. So the figure the whole session has been built on - "0.9% of squares hold water" - is the
+EMPTY-WORLD figure, not the valley's. A real run starts after a year of weather, with the sand beds full.
+
+**TWO FURTHER THINGS THE CENSUS FOUND, both needing their own work:**
+
+1. **Sand beds are 41-52% of the valley**, because `--sand-streams 12` is a flow-accumulation threshold - any
+   square with 12 or more upstream squares becomes a sand bed (`src/world.js:574`). Twelve is a very low
+   threshold and gives a drainage network covering half the land. Sand rivers are linear features; half a
+   valley is not a stream bed. Persistent water in sand IS real - about half of 116 Kitui sand dams still held
+   water at the end of a 120-day dry season - but the AREA is the question. Run the threshold at 12, 100 and 400.
+2. **The "drinkable" and "merely damp" columns were identical at every reading**, so `SUB` sits at or above 0.9
+   wherever a sand bed exists: inflow is `r * 1.2 * soilCapMm / 20`, which at soilCapMm 180 is about 10.8 per mm
+   of rain into a value clamped at 1, so any rain at all fills a bed completely. With `sand-days 120` to drain
+   it, a bed never empties if rain falls more often than every 120 days. Whether that is right depends on the
+   area question above, and it is the same shape of fault as the bottomless tree holes of entry 348.
+
+**ALSO CORRECTED HERE: my first census was wrong too.** It tested `SUB > 0.05` and so counted damp sand as a
+drink. The engine's own test is `SUB > 0.9 || SEEP > 0` (`src/weather.js:400`) - nearly full just after rain, or
+a dug scoop hole. The table above uses the engine's test. Measuring code should CALL the engine's function, not
+reimplement it; reimplementing it is what produced the error.
+
+## RETRACTED: the monkeys do not hurt the hominins at all (24 Dec 2026, entry 358 withdrawn)
+
+Entry 358 is now **withdrawn, not merely qualified**. Re-run on the same seed with the valley's real default
+spinup of 365 days instead of the `spinupDays: 0` the scripts had been passing:
+
+| | hominins alive day 10 | how they died |
+|---|---|---|
+| monkeys OFF | 23 of 25 | thirst 1, killed by a predator 1 |
+| monkeys ON (135, three bands) | **24 of 25** | thirst 1 |
+
+**No harm, and a difference of one animal in the monkeys' favour - which is noise, not a benefit.** The claim
+that three bands of Theropithecus tripled the thirst deaths (5 -> 16; 20 survivors to 8) was entirely an
+artifact of starting the world with empty sand beds and empty pans. Adding a real, abundant, water-drinking
+animal to the valley costs the hominins nothing measurable.
+
+**WHAT THIS CHANGES about the plan.** The order of work set out earlier that day - "fix the water first, because
+every real animal added makes the band die faster" - rested on the retracted figure and no longer holds. There
+is no water crisis of that kind. The colobines and *Papio* can be added without waiting for a water fix, and
+the water questions (the 41-52% sand-bed area, the never-emptying beds, the unsupported 3% pan coverage) are
+real but are now ordinary open questions rather than a blocker.
+
+**THE LESSON, which is the part worth keeping.** Two findings in one day were produced by measuring code rather
+than by the model: a census that reimplemented `drinkable()` and got its threshold wrong, and a whole series of
+runs that overrode a default they should have left alone. Both looked like discoveries about the world. The
+rule that follows: a harness must leave defaults UNSET unless the run is about that default, and measuring code
+must call the engine's own functions instead of copying them.
+
+## Rhinocolobus and Papio added; three primate species now, and they cost the hominins nothing (24 Dec 2026, entry 359)
+
+Built at the owner's instruction, with the valley's real 365-day spinup (not the dry start that produced the
+retracted entry 358). Seed 11, 10 days:
+
+| | day 0 | day 10 |
+|---|---|---|
+| Theropithecus (ground grazer) | 135 in 3 bands | 135 in 18 groups |
+| Rhinocolobus (tree leaf-eater) | 27 in 3 groups | 27 in 16 groups |
+| Papio (mixed feeder) | 35 in 1 troop | 35 in 3 groups |
+| hominins alive | 25 | **23** |
+| hominins with a monkey within 5 squares | 25 | **12 of 23** |
+
+**NOT ONE ANIMAL OF THE 197 DIED, and the hominins are unchanged at 23 of 25 - the same as with no monkeys at
+all.** Adding three real primate species, 197 animals drinking and eating in the valley, costs the hominins
+nothing measurable. All three `used()` marks fire.
+
+**The encounter problem is solved.** It began the day at 0 of 21 hominins ever near a monkey with a single band.
+It is now 12 of 23. There is something for the cross-species alarm channel to work on.
+
+**TWO THINGS TO WATCH, neither fixed:**
+1. **The groups fragment.** Theropithecus goes from 3 clusters to 18 in ten days, Rhinocolobus from 3 to 16 -
+   and 27 animals in 16 groups is mostly pairs and singles. Earlier measurement showed the large bands keep a
+   core (47, 38, 34) with drifters, which is fission-fusion and realistic, but a group of 9 has no core to keep.
+   Whether a 9-strong colobus group should hold together is the question; `--follow` is the switch built for it
+   and it is off, unmeasured, and showed no effect on the big bands.
+2. **Day 0 shows 25 of 25 hominins already next to a monkey**, falling to 5 on day 1. That is a PLACEMENT
+   artifact - new kinds are spawned near where the band starts - and it should not be read as an encounter rate.
+   Only the day-10 figure means anything.
+
+**STILL OWED on all three:** a sprite (all three use `look: 'Herbivore'`), and runs at both ends of every
+assumed number - mass 20 and 50 for Rhinocolobus, group 3 and 15, troop 30 and 200 for Papio, total 45 and 270
+for Theropithecus. Nothing here has been run at both ends yet.
+
+**ALSO: the model has no omnivore class.** Papio is registered as sp 1, the plant-eater, because a baboon is
+not a hunter either; but a baboon takes small prey, and nothing in the model can express that. Recorded rather
+than hidden.
+
+## Two tests had been failing for two days, from a measurement nobody followed through (24 Dec 2026, entry 360, FIXED)
+
+Found by actually reading a test run instead of assuming it passed. `tests/hydro.test.js` had two failures:
+
+```
+the stores empty at about the old rates at the reference weather    tree hole 35 days (old 30)
+the stores fill by one rule: rain x catchment / depth               holeDepthMm / holeCatch !== 10
+```
+
+**Neither was today's doing.** Entry 347 (23 Dec 2026) replaced an ASSUMED tree-hole depth of 150 mm, over a
+50-400 range, with a MEASURED 175 mm from surveyed tree-hole water depths. That is a real improvement. But both
+consequences went unnoticed:
+
+| | before | after the measurement |
+|---|---|---|
+| days to evaporate dry | 150 / (5.5 x 0.9) = 30.3 | **175 / (5.5 x 0.9) = 35.4** |
+| rain needed to fill one | 150 / 15 = 10.0 mm | **175 / 15 = 11.67 mm** |
+
+Both tests existed to prove the law-based rewrite reproduced the old hard-coded rates, which it did. They then
+went on asserting the OLD numbers after a measurement superseded them, and failed for two days unnoticed.
+
+**FIXED by moving the expectations to what the measured depth implies - not by bending `holeCatch` or
+`holeShade` until 30 and 10 reappeared.** Changing a law to keep a test green is tuning, and the measurement is
+the better evidence. Both assertions now carry the arithmetic and the reason in a comment, so the next person
+does not undo it.
+
+**THE PROCESS FAULT, which matters more than the two lines.** A test suite that nobody reads to the end is not
+a safety net. These failures sat in every run for two days while work continued on top of them, and today a
+whole session of water reasoning was done without anyone noticing that the water tests were red. Any run whose
+result is claimed must have its failures read, not just its exit.

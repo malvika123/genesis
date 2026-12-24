@@ -30,6 +30,8 @@ let stone, // loose stones on the ground, a few in each cell
   pyrite, // shiny, brassy stones (fool's gold) found in rocky hills: struck with a stone, they throw hot sparks
   SEDGE; // land at the edge of fresh water or along a river, where sedges grow (realism audit, gap 6)
 const HAND = ['nothing', 'a stone', 'a stick', 'a sharp stone', 'a burning stick', 'a shiny yellow stone', 'a handful of leaves', 'a handful of grass', 'a blunt flake'];
+// the generated handfuls name themselves from their substance, so nothing has to be added here by hand (entry 333)
+const handName = (h) => HAND[h] || (FORMS[h] ? 'a handful of ' + FORMS[h].sub.replace(/([A-Z])/g, ' $1').toLowerCase() : 'nothing');
 // --materials (entry 278, off): what a held thing is made of, by measured kinds of property rather than by name, so that what it can do
 // follows from what it is: weight (kg), hardness (0-1), length (0-1, a stick's reach = 1), sharpness (0-1) and how much liquid it soaks
 // up (mL). A handful of leaves or grass is soft and soaks up liquid (chimpanzees wipe dirt off with leaf napkins and sponge water with
@@ -59,6 +61,8 @@ function initItems() {
   FALLEN = new Float32Array(W * H); FALLENT = new Int32Array(W * H);
   FRKIND = new Uint8Array(W * H).fill(255);
   PITH = new Float32Array(W * H);
+  MOSQ = new Float32Array(W * H); MOSQE = new Float32Array(W * H); MOSQI = new Float32Array(W * H); // entry 332: the mosquitoes of a square
+  SNAKE = new Uint8Array(W * H); SNAKET = new Int32Array(W * H); // entry 332: adders lying in ambush
   DUG = new Float32Array(W * H); // roots dug up with a tool, lying ready to eat (entry 85)
   soil = new Float32Array(W * H).fill(1);
   const n = W * H;
@@ -172,12 +176,12 @@ function updateItems() {
     // weight and the wind decide: still days drop few, storms bring many down. The savanna record puts wood fall at about 285-1,400 kg a
     // hectare a year, with peaks in the rainy season when the storms are (Nigeria, Guinea savanna). --no-branch-fall keeps the old rule.
     if (SOC.branchFall) {
-      used('branchFall');
+      used('branchFall:weighed');
       if (tree[i] > 0.3 && stick[i] < 4) {
         const wind = typeof windAt === 'function' ? (() => { const [u, v] = windAt((i / W) | 0); return Math.hypot(u, v) * 20; })() : 0,
           m = LV(LAWS.fall.deadBranchKg),
           p = fallShare(m, LAWS.subst.wood, 0.9, wind) * LV(LAWS.fall.branchDeadShare) * tree[i];
-        if (rnd() < p) stick[i]++;
+        if (rnd() < p) { used('branchFall'); stick[i]++; } // a branch really came down
       }
     } else if (tree[i] > 0.3 && stick[i] < 4 && rnd() < 0.0002 * tree[i]) stick[i]++;
     else if (!SOC.oneDecay && stick[i] && rnd() < (stick[i] > 4 ? 0.0003 : 0.00003)) stick[i]--; // entry 317: wood is swept by substance in stuff.js (a heap still settles faster: backlog): wood rots by the one law; a heap still settles and rots faster, so a shelter needs keeping up
@@ -293,19 +297,192 @@ function meatAt(x, y, notSp = -1) {
 const lying = (i) => stone[i] + stick[i] + flake[i] + pyrite[i];
 // is there anything on this square a hand could pick up (for --groom-act: an empty-handed reach with nothing to take is toward a body)
 const groundTake = (i) => pyrite[i] > 0 || stone[i] > 0 || stick[i] > 0 || flake[i] > 0 || (SOC.materials && ((tree && tree[i] > 0.2) || food[i] > 0.3));
+// Taking something up is an ACTIVITY, not a list (entry 333; the owner, 22 Dec 2026: "just sand? fruit, stone, wood, animals, water?
+// insects, i dont want a list, i want it to be an activity. how it works in real life. no only in hand, but by a stick, like a snake at
+// the end, or by a leaf").
+//
+// Three things meet, and the laws read all three:
+//
+//   the body    - what force its muscle can put through a grip, and how much it can carry in one hand;
+//   the means   - its bare hands, or whatever it is ALREADY HOLDING. A means has a length, so it can hold a thing away from the skin,
+//                 and it soaks up liquid according to what it is made of. A leaf soaks (absorb 0.6 g a gram), wood barely (0.05), stone not
+//                 at all. This is how water gets carried at all, and how an adder is lifted without being bitten;
+//   the thing   - its own properties: the force holding it (holdN), what it weighs (density), how fine its pieces are (grainMm), whether
+//                 it flows, whether it is alive, how far it can strike at whatever reaches for it.
+//
+// What comes of it follows. A liquid cannot be held in a bare hand at all, and can be soaked up in leaves. A living animal strikes at
+// whatever comes inside its reach, so only a means longer than that reach can lift it and a bare hand is refused. Dry grains run through
+// the fingers and wet ones hold.
+// Nothing here names a thing; add a substance to the laws and every one of these questions already has an answer for it.
+const gripForceN = (a) =>
+  LV(LAWS.illness.gripNPerMuscle23) * Math.pow(Math.max(0.1, musKg(a)), 2 / 3) * (a.sp === 0 ? LV(LAWS.illness.apeMuscleFactor) : 1);
+const oneHandLiftKg = (a) => LV(LAWS.illness.oneArmLiftShare) * (bodyKg(a) || 40);
+const handLitres = (a) => LV(LAWS.illness.handVolumeL) * Math.pow((bodyKg(a) || 40) / 70, 1 / 3);
+const handAreaM2 = (a) => LV(LAWS.illness.handAreaM2) * Math.pow((bodyKg(a) || 40) / 70, 2 / 3);
+const armReachM = (a) => LV(LAWS.illness.armReachM) * Math.pow((bodyKg(a) || 40) / 40, 1 / 3);
+
+// What this body has to work with: its own hands, and the thing already in them.
+function meansOf(a) {
+  // A cupped hand has a shape like anything else, and the same law reads it: a shallow hollow of about a hand's area. What it does not
+  // have is a rim that holds - the fingers are the gaps - so what it contains leaks away as fast as it is poured in. Flat-handed, the
+  // depth is zero and the law gives nothing without any special case at all.
+  // A hand has a shape like anything else and the same law reads it: a hollow of about a palm's area when cupped, and a rim of that same
+  // area for whatever will heap on the flat of it. What a hand also has is GAPS - between the fingers - so anything finer than those runs
+  // out of the cup, which is why water and dry sand cannot be contained in one. A heap still stands on the flat of a hand, and that is how
+  // dry sand gets carried at all.
+  const out = [{
+    name: 'its bare hands', away: 0, soaksKg: 0, bare: true,
+    depthM: handLitres(a) * 0.001 / handAreaM2(a), // the cup: its volume spread over its area is its depth
+    areaM2: handAreaM2(a),
+    gapMm: LV(LAWS.illness.handGapMm),
+    wallSeeps: true,
+  }];
+  const F = FORMS[a.hand];
+  if (F && !F.burning) {
+    const sub = LAWS.subst[F.sub];
+    const absorb = sub && sub.absorb ? LV(sub.absorb) : 0;
+    out.push({
+      name: 'the ' + F.form + ' it was holding',
+      away: F.len || 0, // how far from the skin the far end of it is
+      soaksKg: absorb * (F.kg || 0), // what it can soak up, by what it is made of
+      depthM: F.depthM || 0, // the depth of its hollow, if it has one. Flat is zero and contains nothing.
+      areaM2: F.areaM2 || 0,
+      gapMm: 0, // a solid thing has no gaps for its contents to run out of
+      cavityL: cavityLitres(F.depthM, F.areaM2),
+      wallSeeps: !wallHolds(sub), // whether the liquid would seep out through the wall: the wall's doing, not the shape's
+      volL: 0,
+      form: F,
+    });
+  }
+  return out;
+}
+
+// Can this means take this thing? Everything is read off properties; nothing is named.
+function takeBy(a, t, m, wet, force, lift) {
+  const sub = t.sub;
+  const flows = sub.viscosity && LV(sub.viscosity) < LV(LAWS.illness.flowsBelowViscosity);
+  const alive = sub.alive && LV(sub.alive) === 1;
+  const grain = sub.grainMm ? LV(sub.grainMm) : 0;
+  const dens = sub.density ? LV(sub.density) : 1000;
+  const hold = sub.holdN ? LV(sub.holdN) : 0;
+  if (alive) {
+    if (sub.escapes && LV(sub.escapes) === 1) return null; // it flies off before the hand closes
+    const strike = sub.strikeReachM ? LV(sub.strikeReachM) : 0;
+    const kg = t.unit > 0 ? t.unit : 0.5;
+    if (kg > lift) return null;
+    // It strikes at whatever comes inside its reach, so only a means LONGER than that reach can lift it: a stick keeps the hand outside,
+    // a bare hand is already inside. A bare hand is therefore refused here, not offered-and-bitten. This is why: an ambushing adder is
+    // camouflaged — that is its whole living — so nobody can CHOOSE to pick one up; what happens is a hand reaching into grass for
+    // something else and closing on it, which is wired in pickUp below where the reach really happens. Offering the snake as a find on
+    // every square that held one made hominins take adders bare-handed 26 times a person a year, which was 38 of 38 bites in a 30-day
+    // world and most of entry 338's deaths. The registry already declared `onGround: false` for adders; only the rotting process read it.
+    if (m.away <= strike && strike > 0) return null;
+    return { kg, how: 'at the end of ' + m.name, bitten: false };
+  }
+  // Whatever is loose on the ground, by one law: what fits in the hollow, plus what will heap above its rim. The substance's own angle of
+  // repose says how steep the heap stands, so a liquid (which lies flat) gets nothing from a flat surface and everything from a hollow,
+  // and dry sand sits on the flat of a hand where water would run straight off. Nothing here is particular to water.
+  if (force < hold) return null; // what holds it to the ground has to be beaten first, whatever is doing the taking
+  // Finer than the gaps, so the hollow does not keep it. A liquid has no grains to measure and runs out of ANY gap, which is why a cupped
+  // hand carries no water however tightly it is held. (Holding a mouthful long enough to drink from is a different act from carrying it
+  // somewhere, and is not this one.)
+  const tooFine = (m.gapMm || 0) > 0 && (flows || (grain > 0 && grain < m.gapMm));
+  // A wall that soaks lets a LIQUID seep away through it, so the hollow does not keep that; the same wall holds grains perfectly well,
+  // which is why a basket woven of leaves carries sand and not water.
+  const seepsOut = flows && m.wallSeeps;
+  const keeps = !tooFine && !seepsOut;
+  const litres = (keeps ? cavityLitres(m.depthM, m.areaM2) : 0) + heapLitres(m.areaM2, reposeAt(sub, wet));
+  // the other way a liquid is carried: taken up into the means itself, as a chewed leaf takes up water
+  const soaked = flows && m.soaksKg > 0 ? m.soaksKg : 0;
+  const byShape = litres * 0.001 * dens;
+  // and the third way, which needs neither a hollow nor a heap: it sticks to whatever touched it. A film comes away on the surface, and
+  // for something as viscous as honey the film is a millimetre thick and perfectly obvious. This is why sticky things are carried at all.
+  const clung = clingKg(sub, m.areaM2);
+  const kg = Math.min(Math.max(byShape, soaked) + clung, lift);
+  if (!(kg > 0)) return null;
+  const how = clung > Math.max(byShape, soaked) ? 'clinging to ' + m.name
+    : soaked > byShape ? 'soaked up in ' + m.name
+    : m.bare ? (keeps && cavityLitres(m.depthM, m.areaM2) > 0 ? 'a handful' : 'heaped on the flat of its hand')
+    : 'carried in ' + m.name;
+  return { kg, how, soaked: soaked > byShape, clung, contained: !m.bare && keeps && cavityLitres(m.depthM, m.areaM2) > 0 };
+}
+
+// Everything lying on this square that could be reached for, each with the substance it is made of.
+// Read from the one registry (stuff.js), so a substance added there is reachable here with no further code.
+function graspableHere(i) {
+  const out = [];
+  for (const t of stuffHere()) {
+    if (!t.store || !(t.store[i] > 0)) continue;
+    out.push({ name: t.name, store: t.store, sub: t.sub, subName: t.subName, unit: t.unit, onGround: t.onGround });
+  }
+  // liquid water is not a per-square store in the registry, but it is certainly here and certainly takeable with the right means
+  if (typeof water !== 'undefined' && water && water[i] && LAWS.subst.water)
+    out.push({ name: 'water', store: null, sub: LAWS.subst.water, subName: 'water', unit: 0, onGround: true });
+  return out;
+}
+
 function pickUp(a) {
   const i = idx(a.x, a.y);
-  if (a.hand) return 0;
-  a.wearU = 0; a.edgeU = 0; // a fresh piece (--laws: tool wear, tools.js)
-  // a shiny stone catches the eye first
-  if (pyrite[i]) (pyrite[i]--, (a.hand = 5));
-  else if (stone[i]) (stone[i]--, (a.hand = 1));
-  else if (stick[i]) (stick[i]--, (a.hand = 2));
-  else if (flake[i]) (flake[i]--, (a.hand = 3));
-  else if (SOC.materials && tree && tree[i] > 0.2) a.hand = 6; // a handful of leaves off a branch
-  else if (SOC.materials && food[i] > 0.3) a.hand = 7; // a handful of grass
+  const force = gripForceN(a), lift = oneHandLiftKg(a),
+    wet = clamp(typeof MOIST !== 'undefined' && MOIST ? MOIST[i] : 0.5, 0, 1);
+  const options = [];
+  for (const m of meansOf(a)) {
+    // a bare hand that is already full cannot take anything else; a thing being held can still be used on something
+    if (m.bare && a.hand) continue;
+    for (const t of graspableHere(i)) {
+      const got = takeBy(a, t, m, wet, force, lift);
+      if (!got) continue;
+      const form = m.bare ? shapedFormFor(t, i) || handfulFor(t.subName) : a.hand;
+      if (!form) continue;
+      options.push({ ...got, thing: t, means: m, hand: form });
+    }
+  }
+  if (!options.length) return 0;
+  // Among what it CAN take: a whole object before a handful of loose stuff, and then the lightest.
+  //
+  // The first version of this sorted by weight alone, which looked neutral and was not: grass weighs less than a stone, grass grows almost
+  // everywhere, so a hand reaching down took grass every time and A STONE COULD NEVER BE PICKED UP AT ALL. In a world whose only tools are
+  // stones that quietly removes the technology - caught by tests/items.test.js, not by anything failing (entry 336).
+  //
+  // Preferring a whole object is not invented for the occasion: it is the inborn pull this engine already models two files away, where
+  // src/brain.js biases A_TAKE from the senses of an object nearby because "small children are drawn to objects and bang whatever they
+  // hold". That is the same evidence, applied to WHICH thing rather than WHETHER to reach.
+  //
+  // What is still uncaused is the choice BETWEEN objects - a stone or a stick, for cracking or for digging. The brain has one A_TAKE and no
+  // way to name a target, so it cannot want one rather than the other, and this sort decides for it. That is open fault 11 in
+  // docs/CAUSE-AUDIT.md and wants the brain, not a longer sort.
+  const whole = (o) => (o.means.bare && shapedFormFor(o.thing, i) ? 0 : 1);
+  options.sort((x, y) => (x.bitten ? 1 : 0) - (y.bitten ? 1 : 0) || whole(x) - whole(y) || x.kg - y.kg);
+  const took = options[0];
+  if (took.means.bare) { a.wearU = 0; a.edgeU = 0; a.hand = took.hand; }
+  // what the means is now carrying, named and weighed: the laws of force read this, not a form's name
+  a.heldLoad = { sub: took.thing.subName, kg: took.kg, how: took.how };
+  if (took.thing.store) {
+    const unit = took.thing.unit > 0 ? took.thing.unit : 0;
+    const take = unit > 0 ? Math.min(took.thing.store[i], took.kg / unit) : Math.min(took.thing.store[i], took.thing.store[i] >= 1 ? 1 : 0.01);
+    took.thing.store[i] -= take;
+  }
+  // A bare hand reaching into grass for something else can close on an adder lying in it. Geometry again, not a guess: the hand goes to one
+  // spot, and the share of the square where that spot is inside the snake's reach is a circle of that reach over the area of the square —
+  // about eight millionths. A hand that actually closes on an adder is struck: that is not a near-pass a snake can ignore, it is a grab.
+  if (took.means.bare && typeof SNAKE !== 'undefined' && SNAKE && SNAKE[i] && typeof snakeStrike === 'function') {
+    const reach = LV(LAWS.subst.adder.strikeReachM), sqM = LV(LAWS.phys.squareM);
+    if (rnd() < (Math.PI * reach * reach) / (sqM * sqM)) snakeStrike(a, 'adder', 'reached');
+  }
   return a.hand;
 }
+
+// the shaped form a thing already has, if the ground holds it that way (a cobble, a branch, a flake) - read from FORMS, not named here
+function shapedFormFor(t, i) {
+  for (let h = 1; h < FORMS.length; h++) {
+    const F = FORMS[h];
+    if (!F || F.generated || F.burning || F.sub !== t.subName) continue;
+    const store = F.sub === 'pyrite' ? pyrite : F.sub === 'wood' ? stick : F.edge ? flake : F.sub === 'stone' ? stone : null;
+    if (store && store[i] > 0) return h;
+  }
+  return 0;
+}
+
 function putDown(a) {
   // --laws (entry 284): dropped into a river or lake, a thing floats away or sinks by its density (Archimedes, laws.js); what sinks lies
   // on the bed where it fell and can be picked up again; what floats is carried off
@@ -317,7 +494,19 @@ function putDown(a) {
     return;
   }
   if (a.hand === 8) { const i = idx(a.x, a.y); if (!water[i]) stone[i] = Math.min(6, stone[i] + 1); a.hand = 0; return; } // a blunt flake lies as a small stone (the ground keeps counts only)
-  if (a.hand >= 6) { a.hand = 0; return; } // leaves and grass just fall and scatter
+  if (a.hand >= 6) {
+    // a handful goes back where it came from if the ground keeps that substance, and scatters if it does not (entry 333).
+    // Nothing is destroyed by being put down: it is on the ground again, or named as scattered.
+    const F2 = FORMS[a.hand], i2 = idx(a.x, a.y);
+    if (F2 && F2.generated) {
+      const back = stuffHere().find((t) => t.subName === F2.sub && t.store);
+      if (back) back.store[i2] += F2.kg > 0 && back.unit > 0 ? F2.kg / back.unit : 0.01;
+      else if (typeof plantLog === 'function') plantLog(F2.sub, -F2.kg, 'scattered on the ground');
+    }
+    a.hand = 0;
+    a.heldKg = 0;
+    return;
+  } // leaves and grass just fall and scatter
   const i = idx(a.x, a.y),
     L = a.hand === 1 ? stone : a.hand === 2 || a.hand === 4 ? stick : a.hand === 5 ? pyrite : flake;
   // branches can be heaped up (a pile of them is a shelter: forest.js); other things only a few to a place

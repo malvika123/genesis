@@ -1,0 +1,46 @@
+Entry 353 — the switched-off body-reserve law, at both ends of the measured fat range
+Written before the run. 24 December 2026. Seeds 11-15, 365 days, real-world preset.
+
+WHY. The owner asked how long a hominin lasts without water against without food. Checking the answer
+turned up a gap: the model gives a flat store worth about 14 days without food, while a reserve law
+already written in the project - derived from real body composition, not invented here - says a lean
+hominin should last longer:
+
+  Reserve = 0.89 x F x kg x 9,400 + 0.30 x (1-F) x kg x 1,800 kcal   (Elia, Stubbs & Henry 1999; Hall 2008)
+  F = fat share of body weight; wild apes about 0.036, range 0.01-0.086 (Zihlman & Bolter 2015, bonobos)
+  death at 30% of lean tissue lost is textbook
+
+  F = 0.036  ->  32,869 kcal  =  17 days without food   for a 40 kg body needing 1,892 kcal a day
+  F = 0.086  ->  48,521 kcal  =  26 days
+
+So our people starve between a fifth and nearly twice as fast as the evidence allows. Hunger was the
+largest cause of death in 4 of the 10 runs of entry 345. The law was switched off (--body-reserve 0),
+tested once at entry 252 and never turned on.
+
+ARMS: --body-reserve 0.036 and 0.086, seeds 11-15. The off arm is entry 345's starve-0 figures, run
+with the same preset and the same seeds, so it is a true baseline and is not re-run.
+
+BASELINE to beat (entry 345, --body-reserve off):
+  days to die out   158, 108, 352, 210, 94   mean 184
+  person-years      3.50, 2.68, 3.68, 2.68, 1.12   mean 2.73
+  hunger the largest cause in 4 of 10 runs; thirst in 6; zero births in all ten
+
+GUESSES
+  - The law really fires (the honesty mark is made) in every seed.                              95%
+  - Hunger deaths fall at BOTH ends against the off arm.                                        80%
+  - Mean days to die out rises above 184 at 0.086.                                              70%
+  - Thirst deaths RISE, or thirst overtakes hunger as the largest cause, because a body that
+    lasts longer without food goes on walking in a dry valley and meets the water problem
+    instead of dying of hunger first.                                                           65%
+  - Still zero births in every run: a longer fast does not reach the 274-day gestation when
+    the band dies out well before that.                                                         75%
+  - The spread between seeds is STILL larger than the gap between arms, as it was for starve.   60%
+  - 0.086 is NOT simply better than 0.036 everywhere: at least one seed goes the other way.     60%
+  - The energy ledger destroys nothing in any run.                                              95%
+
+IF THESE ARE WRONG
+  If hunger deaths do not fall, the reserve is not what kills them - look at feeding hours (3.47 h a
+  day at entry 343) and at whether food is reachable at all, not at how long they can fast. If the band
+  lasts longer and simply dies of thirst instead, that is a real finding and must be reported as one,
+  not fixed by switching something else on in the same run.
+  Do NOT tune F toward survival. Its range is measured; both ends get reported whatever they say.

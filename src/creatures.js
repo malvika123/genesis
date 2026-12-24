@@ -216,7 +216,10 @@ function spawn(sp, n, inst) {
   for (let j = 0; extra < 0; j = (j + 1) % counts.length) (counts[j]++, extra++);
   // with the prey map, antelope and buffalo are herds that appear near hominins and hunters (preymap.js), not founders
   kinds.forEach((k, j) => !(SOC.preyMap && PREYK.includes(k)) && spawnKind(sp, k, counts[j], inst));
-  KINDS.forEach((K, k) => K.extra && K.sp === sp && spawnKind(sp, k, sp === 1 ? SOC.extraHerdN : SOC.extraN, inst)); // the extra kinds, on top of the base numbers (entries 127, 128)
+  // K.startN (24 Dec 2026): how many of this kind start, as a PROPERTY OF THE KIND, falling back to the shared "a pair" default. Added because
+  // Theropithecus - the most abundant primate in the African fossil record - was starting as 2 animals like every other extra, which is the opposite
+  // of dominant and is no social unit for a band-living monkey (the owner: "fix the pair thing, monkeys should be a proper band").
+  KINDS.forEach((K, k) => K.extra && K.sp === sp && spawnKind(sp, k, K.startN ?? (sp === 1 ? SOC.extraHerdN : SOC.extraN), inst)); // the extra kinds, on top of the base numbers (entries 127, 128)
 }
 function spawnKind(sp, k, n, inst) {
   const K = KINDS[k],
@@ -304,7 +307,9 @@ function spawnKind(sp, k, n, inst) {
     }
   };
   // herds of about five, a single pack of wolves, pairs of solitary hunters, one group of people
-  const group = sp === 1 ? 5 : sp === 2 ? (K.pack ? 99 : 2) : 99;
+  // K.band (24 Dec 2026): a kind that lives in one large group says so itself, instead of being broken into the default fives. Gelada bands
+  // average 45.0 +/- 2.53 in one Ethiopian population and are the only analogue for Theropithecus, so its band arrives as a band.
+  const group = K.band ?? (sp === 1 ? 5 : sp === 2 ? (K.pack ? 99 : 2) : 99);
   if (sp !== 3) centre();
   if (sp === 0) BANDAT = cx >= 0 ? [cx, cy] : null;
   for (let j = 0; j < n; j++) {
@@ -316,7 +321,7 @@ function spawnKind(sp, k, n, inst) {
       x = (rnd() * W) | 0;
       y = (rnd() * H) | 0;
       if (cx >= 0 && t < 3000) {
-        const r = sp === 0 ? 3 : sp === 1 ? 4 : K.pack ? 5 : 8; // people start together, as a band
+        const r = K.band ? Math.max(4, Math.round(Math.sqrt(K.band))) : sp === 0 ? 3 : sp === 1 ? 4 : K.pack ? 5 : 8; // people start together, as a band; a declared band spreads with its own size, so 45 monkeys are not stacked on 81 squares
         x = wx(cx + Math.round((rnd() * 2 - 1) * r));
         y = clamp(cy + Math.round((rnd() * 2 - 1) * r), 0, H - 1);
       }
@@ -336,44 +341,19 @@ function spawnKind(sp, k, n, inst) {
   }
 }
 
-// Newcomers from the wider population (the rescue effect: Brown & Kodric-Brown 1977). One simulated world holds only a few
-// hunters of each kind, where the real landscape held thousands (Serengeti leopards about 5.5 per 100 km²: Allen et al. 2020),
-// so a kind dies out by chance; real local carnivore populations persist because animals keep arriving from outside (one
-// marten a year cut a population's 100-year extinction risk below 1%: Wisconsin study, J. Wildl. Manage. 2019). So while a
-// hunter kind is rare (fewer than SOC.rescueBelow), a young adult of that kind arrives now and then — SOC.rescueRate a
-// year (an assumption, tested at 1 and 0.25) — somewhere that suits it, away from the band, with a blank mind like the
-// founders. Drawn from the separate random stream, so with `--no-rescue` worlds are exactly as before. Checked once a day.
-function rescue() {
-  const n = [];
-  for (const a of ag) if (a.sp === 2) n[a.k] = (n[a.k] || 0) + 1;
-  USE2 = true;
-  try {
-    for (let k = 0; k < KINDS.length; k++) {
-      if (KINDS[k].sp !== 2 || (n[k] || 0) >= SOC.rescueBelow) continue;
-      if (rnd() >= (SOC.rescueRate * DAY) / TY) continue;
-      const before = ag.length;
-      spawnKind(2, k, 1, true);
-      if (ag.length > before) {
-        const c = ag[ag.length - 1];
-        c.sex = rnd() < 0.5 ? 1 : 0;
-        c.newcomer = true;
-        const was = LOGWHO;
-        LOGWHO = c; // the news is about the newcomer
-        log((/^[aeiou]/i.test(KINDS[k].n) ? 'An ' : 'A ') + KINDS[k].n.toLowerCase() + ' came into the land from elsewhere (its kind had become rare here).');
-        LOGWHO = was;
-      }
-    }
-  } finally {
-    USE2 = false;
-  }
-}
-
-// Real densities near people (plan item 29, docs/design/real-densities.md; off unless --real-densities). Each hunter kind has a
-// density (KINDS[k].dens, animals per 100 km²: leopard 6.8 Ruaha, hyena 3.6-10.8 Ruaha, lion-like 1.4 Awash; the extinct kinds are
-// assumptions, see docs/ASSUMPTIONS.md). Around every living hominin, its own square and the SOC.densZone squares around it,
-// the land holds that many hunters of each kind: when fewer are there, newcomers come (the gap spread over SOC.densTau days),
-// on the ring of the zone and never on a hominin's own square; hunters more than 3 squares beyond the zone are set aside for good
-// (like herds: no one is near). No floor, no cap, no births of hunters: the land sets the number. Separate random stream.
+// Animals cross into this window from the land around it (entry 332, cause audit). The rescue effect is real ecology - a small local
+// population persists because animals keep arriving from outside (Brown & Kodric-Brown 1977; one marten a year cut a population's
+// 100-year extinction risk below 1%, Wisconsin, J. Wildl. Manage. 2019) - and one simulated valley holds a few hunters where the real
+// landscape held thousands (Serengeti leopards about 5.5 per 100 km2: Allen et al. 2020).
+//
+// But the way it was done read the world from outside it: `rescue()` counted how many of a kind were left and, if fewer than four,
+// made one appear. A leopard walking into a valley does not know the local leopard count. That trigger was removed on 22 Dec 2026
+// (docs/CAUSE-AUDIT.md, fault 3); animals now enter only through the density of the land around the window, below.
+//
+// What is still not honest here, and is written down rather than hidden: the replacement also reads a count. It works out how many of
+// a kind the zone WOULD hold at the real density and tops up the difference, so the number inside is still steered toward a target
+// instead of following from animals moving. The honest form is a flux across the window's edge in both directions, set by the density
+// on each side and by how fast the kind travels, with nothing aimed at a number. That is the next build.
 function realDensities() {
   const hum = ag.filter((a) => a.sp === 0 && !a.dead && !a.gone);
   if (!hum.length) return;
@@ -404,6 +384,9 @@ function realDensities() {
     if (!outer[i]) {
       a.left = true;
       left = true;
+      // Nothing leaves this model without a name (the owner's rule, 20 Dec 2026). It walked out of the window we are watching;
+      // it is not dead, and the kg of it are no longer ours to account for.
+      if (typeof CROSSED !== 'undefined') CROSSED.out[a.k] = (CROSSED.out[a.k] || 0) + 1;
     } else if (inner[i]) n[a.k] = (n[a.k] || 0) + 1;
   }
   if (left) ag = ag.filter((a) => !a.left || ((a.left = false), false));
@@ -429,6 +412,7 @@ function realDensities() {
         if (i < 0) continue;
         const c = mk(2, i % W, (i / W) | 0, rnd() < 0.5 ? 1 : 0, gene(2, true), 0, (KBIO[k].smat * (1 + rnd() * 0.3)) | 0, k);
         c.newcomer = true;
+        if (typeof CROSSED !== 'undefined') CROSSED.in[k] = (CROSSED.in[k] || 0) + 1; // it crossed in from the land around: named, not conjured
         if (c.per) c.per = newPerception(c);
         ag.push(c);
       }

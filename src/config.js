@@ -402,6 +402,155 @@ const EXTRA_HERBIVORES = {
   elephant: { sp: 1, n: 'Elephant', look: 'Bison', extra: 1, mass: 3000, fov: 200, cap: 6, swim: 0.8, share: 0, size: 3.2, lit: [1, 1], mat: 11 * TY, smat: 11 * TY, life: 50 * TY, gest: 1.83 * TY, cd: 2.2 * TY, cold: 5, hot: 40, hab: { t: [16, 34], tree: [0.05, 0.7] } },
 };
 
+// Theropithecus oswaldi oswaldi, the large terrestrial grass-eating monkey (added 24 Dec 2026, on the owner's instruction after the
+// flag review found it missing: "there should Theropithecus like speces, so our homins have more species to learn from").
+// WHY IT BELONGS HERE AT ALL: the closest assemblage in time and place, Maka'amitalu in the Hadar area at about 2.35 Ma, reports that
+// "bovids, suids, and Theropithecus dominate" out of at least 20 large mammal taxa, and Jablonski & Frost 2010 state that "fossils of
+// this genus occur more broadly and in larger numbers than any other primate in the African fossil record". At Koobi Fora its sample is
+// "significantly larger (over 230 specimens) than that of any other taxon"; at Olduvai Bed I it is "by far the most abundant
+// cercopithecid"; across East Africa there are at least 300 specimens against only 21 of Papio. For scale against our own subject,
+// hominin relative abundance peaks at about 2% in Shungura Members D and F - this monkey was commoner in the record than the hominins.
+// WHICH TAXON: T. o. oswaldi is "widespread across southern, eastern, and parts of northern Africa from ca. 2.5 to 1.4 Ma" - ours exactly.
+// The earlier Hadar form is T. o. ecki (ca. 3.45-2.90 Ma), and 2.5 Ma sits on the transition, which Getahun, Delson & Seyoum 2023
+// (J Hum Evol 180:103373) call "complex". A second large species, T. brumpti, also lives at 2.5 Ma in the Turkana Basin and is NOT
+// included here: it is a distinct, more woodland-associated lineage, and adding it is a separate decision (docs/BACKLOG.md).
+const EXTRA_PRIMATES = {
+  // RHINOCOLOBUS TURKANAENSIS, the big tree-living leaf-eater (added 24 Dec 2026 at the owner's instruction, "add the colobines and papio too").
+  // WHY IT BELONGS: colobines are in the record through the whole period. Rhinocolobus "lived in eastern Africa during the Plio-Pleistocene,
+  // existing as recently as 1.5 million years ago", and colobine long bones are identified from the Shungura and Usno Formations across about
+  // 3.3-1.1 Ma, which brackets 2.5 Ma. A Koobi Fora postcranial study separates the two large colobines by habit: Cercopithecoides williamsi is
+  // "primarily terrestrial" while **Rhinocolobus turkanaensis is described as arboreal**. Rhinocolobus is the one taken here because the
+  // arboreal leaf-eater is the niche the valley is missing - Theropithecus is a ground grazer and competes with the hominins; this one does not.
+  rhinocolobus: {
+    sp: 1,
+    n: 'Rhinocolobus',
+    look: 'Herbivore', // PLACEHOLDER, same as Theropithecus: there is no monkey sprite. In docs/BACKLOG.md.
+    extra: 1,
+    // MASS: DECLARED ASSUMPTION inside a measured bracket, not a measured figure. No kg estimate for Rhinocolobus itself was found. A genus-level
+    // review puts "many species of Paracolobus, Rhinocolobus and Cercopithecoides" at about 20-50 kg; Rhinocolobus is "larger than any living
+    // colobus monkey" and sexually dimorphic (living Colobus guereza is about 10 kg); Paracolobus males approach 50 kg and Cercopithecoides
+    // williamsi males are put at 30-40 kg. 25 is taken as a population mean of both sexes near the LOW end of the 20-50 bracket, because that
+    // bracket's top is set by the two genera that are explicitly larger. RUN AT BOTH ENDS, 20 and 50.
+    mass: 25,
+    fov: 300,
+    cap: 120,
+    // GROUP SIZE: DECLARED ASSUMPTION. No fossil evidence gives colobine group size. Living black-and-white colobus "live in territorial groups
+    // that vary in both size (3-15 individuals) and structure"; 9 is that range's midpoint. Three groups start, so 27 in total - fewer animals
+    // than Theropithecus because a tree-living leaf-eater in a valley with little tree cover has far less habitat. RUN AT BOTH ENDS, 3 and 15.
+    startN: 27,
+    band: 9,
+    swim: 0.1, // a tree animal, not a water one
+    share: 0.3,
+    size: 0.7,
+    lit: [1, 1],
+    mat: 5 * TY,
+    smat: 5 * TY,
+    life: 25 * TY,
+    gest: 0.47 * TY, // colobine gestation is close to half a year; NO SOURCE FOUND for a measured figure, so this is a declared assumption
+    cd: 1.7 * TY,
+    cold: 0,
+    hot: 35,
+    // BROWSE 0.95: a folivore, the opposite of Theropithecus's 0.3. No isotope study for these colobines was found in the search, so the C3 leaf
+    // diet rests on their being colobines - the family is defined by a sacculated stomach for fermenting leaves - rather than on a measurement here.
+    browse: 0.95,
+    // HABITAT: needs real tree cover, where Theropithecus wants open ground. This is what keeps the two out of each other's way, and what keeps
+    // this one out of the hominins' way: it should sit in riparian woodland.
+    hab: { t: [10, 34], tree: [0.3, 1] },
+  },
+  // PAPIO, the baboon. PRESENT BUT RARE, and the rarity is the point: about 21 specimens against at least 300 Theropithecus across East Africa,
+  // and 60 molars against 154 in one Shungura microwear study. It starts as ONE troop where Theropithecus starts as three bands.
+  papio: {
+    sp: 1, // SP 1 IS WRONG IN ONE WAY AND RIGHT IN THE REST: a baboon is an omnivore that takes small prey, and sp 1 is the plant-eater class.
+    // sp 2 (hunter) would be further off - a baboon does not live by hunting. Recorded rather than hidden: the model has no omnivore class.
+    n: 'Papio',
+    look: 'Herbivore', // PLACEHOLDER
+    extra: 1,
+    // MASS: the best-supported of the three. Modern Papio mean body mass is 18.5 kg (Bettridge and Dunbar 2012), and the reconstructed Papio
+    // ancestor is put at about 22 kg in males and 12 kg in females - a both-sex mean of about 17. Taken as 17.
+    mass: 17,
+    fov: 300,
+    cap: 120,
+    // TROOP: baboon "group size is widely variable and ranges from 30 to 200", with "the most common troop size 30-40". 35 is the centre of that
+    // commonest band. One troop only, because the record says rare. RUN AT BOTH ENDS, 30 and 200.
+    startN: 35,
+    band: 35,
+    swim: 0.3,
+    share: 0.4,
+    size: 0.65,
+    lit: [1, 1],
+    mat: 5 * TY,
+    smat: 5 * TY,
+    life: 25 * TY,
+    gest: 0.49 * TY, // modern baboon gestation is about six months; a declared assumption, no fossil figure exists
+    cd: 1.6 * TY,
+    cold: 0,
+    hot: 35,
+    browse: 0.6, // between the grazer and the folivore: a mixed feeder, which is what a baboon is
+    hab: { t: [10, 34], tree: [0, 0.6] }, // tolerates both open ground and woodland, which is why baboons are everywhere today
+  },
+  theropithecus: {
+    sp: 1,
+    n: 'Theropithecus',
+    look: 'Herbivore', // PLACEHOLDER: there is no monkey sprite yet. Recorded in docs/BACKLOG.md - the owner's rule is that every new
+    // mechanism gets its page view in the same step, and this one is owed one.
+    extra: 1,
+    // MASS. Male body mass at 2.5 Ma is about 42-50 kg (Delson et al. 2000, AMNH Anthropological Papers 83, via secondary citation;
+    // species-wide range 24-89 kg). The famous giant figures - 85 kg, even "close to 100 kg" - belong to T. o. leakeyi at about 1 Ma,
+    // because "tooth and body size increases steadily along this lineage"; using them here would be wrong by a million years.
+    // FEMALE MASS IS NOT FOUND in any source. The genus is strongly dimorphic, so a gelada-like 1.8-2:1 ratio would give roughly
+    // 22-27 kg - an INFERENCE, not a finding. This model carries one mass per kind, so 35 kg is used as the population mean of an
+    // inferred 24 kg female and a sourced 45 kg male at an even sex ratio. The male figure is sourced; the mean is derived from an
+    // inference and is registered as such.
+    mass: 35,
+    fov: 300,
+    // CAP. Abundance is the best-evidenced thing about this animal, and it was abundant: set near the antelope's 60 rather than the
+    // 6-15 of the megaherbivores. Gelada social structure, the only analogue available, gives one-male units of 1 male plus 2-10
+    // females, bands averaging 45.0 +/- 2.53 in one Ethiopian population, and herds up to about 1,200. 50 is a declared assumption:
+    // no fossil evidence gives group size, and an animal two to three times gelada size need not keep gelada groups.
+    // CAP 200 (raised from 50 via 90 on 24 Dec 2026): three starting bands of 45 is 135, so the ceiling must sit above that with room to grow.
+    // THE COST IS REAL AND IS THE REASON IT IS NOT HIGHER: every animal costs run time on the owner's only laptop, and 135 monkeys roughly
+    // doubles the valley's population on its own. Biology would allow more - this was the most abundant primate in Africa - but a 365-day run
+    // already takes hours. 200 is a compromise between the record and the machine, and it is recorded as such rather than dressed as a finding.
+    cap: 200,
+    // startN / band (24 Dec 2026, the owner: "monkeys should be a proper band"): this kind starts as ONE band of 45, not as the shared default
+    // pair, and not broken into the default herds of five. 45 is the MEASURED mean band size of one Ethiopian gelada population (45.0 +/- 2.53)
+    // and the gelada is the only analogue available - Current Biology calls it "morphologically similar to its extinct relatives, making it a good
+    // model for reconstructing the behavior and ecology of its fossil relatives", while noting T. oswaldi was "two to three times the size of
+    // geladas". Below the band sit one-male units of 1 male plus 2-10 females; above it, herds of up to about 1,200.
+    // REGISTERED AS AN ASSUMPTION, NOT A FINDING: no fossil evidence gives group size for any Theropithecus, and an animal two to three times
+    // gelada size need not keep gelada group sizes - larger bodies usually mean smaller groups for the same food, while open-country grazing under
+    // predation usually means larger ones. Both pulls are real and they point opposite ways. Run --theropithecus-n at both ends.
+    // SEVERAL BANDS, not one (the owner, 24 Dec 2026: "several bands shoould be there no?"). Correct, and for the reason the record gives: this
+    // was "more abundant than any other primate in the African fossil record", with over 230 specimens at Koobi Fora - more than any other taxon
+    // there - and "by far the most abundant cercopithecid" at Olduvai Bed I. One band of 45 in a 3,000 km2 valley is not a dominant animal, and
+    // it also meant the hominins never met one: 0 of 21 had a monkey within 5 squares on day 10.
+    // startN is the TOTAL and `band` is the size of each, so spawnKind picks a fresh centre every 45 (creatures.js) and 135 arrives as THREE
+    // separate bands in three places. HOW MANY BANDS IS NOT MEASURED: no density figure exists for any Theropithecus, so three is a declared
+    // assumption, chosen as the smallest number that is honestly "several" and that the laptop can carry. Run 45, 135 and 270.
+    startN: 135,
+    band: 45,
+    swim: 0.3, // terrestrial and not a swimmer
+    share: 0.4, // highly gregarious, like the antelope it is set beside
+    size: 0.8,
+    lit: [1, 1], // single young, as in all large cercopithecids
+    // LIFE HISTORY: no fossil evidence, so a gelada/baboon analogue, stretched slightly for a larger body.
+    mat: 5 * TY,
+    smat: 5 * TY,
+    life: 25 * TY,
+    gest: 0.5 * TY, // gelada gestation is about six months
+    cd: 1.5 * TY, // interbirth interval about two years, less the pregnancy
+    cold: 0, // geladas live in the Ethiopian highlands and tolerate cold well
+    hot: 35,
+    // DIET: the strongest-evidenced attribute. About 80% C4 - grass - with Koobi Fora enamel d13C averaging -0.7 +/- 1.5 permil (n=29),
+    // and reconstructed as gelada-style plucking of the aerial parts of herbaceous monocots and dicots. So it is a GRAZER, and browse
+    // is set low rather than to the antelope's 1: Swartkrans microwear suggests a somewhat more mixed diet than isotopes alone imply,
+    // which 0.3 allows, but it should not live off leaves. Recorded limit from the literature: isotopes "cannot, by themselves, give an
+    // indication of the relative importance of leaves, seeds, or underground storage organs".
+    browse: 0.3,
+    hab: { t: [10, 34], tree: [0, 0.4] }, // open country, little tree cover
+  },
+};
+
 // Early hominins of about 2.5 million years ago (late australopiths and the earliest Homo): where their
 // bodies and lives differ from modern people's (the default world; world.js applies it). From the evidence
 // where there is some (docs/ASSUMPTIONS.md lists each number, its source or that it is our assumption):

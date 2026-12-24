@@ -1,0 +1,44 @@
+Entry 341 — the gut rate at both ends of its own range
+Written before either arm was run. 23 December 2026. Seed 11, 365 days, real-world preset.
+
+THE LAW
+  phys.gastricKcalPerMin = 2.5, range 2-3. Sourced for a 70 kg human: the mean rate of caloric
+  emptying over 1,134 meals in 21 men was 2.5 kcal/min, and reviews give 2-3 kcal/min delivered to
+  the duodenum in the slow phase. Scaled in this engine by (kg/70)^0.75, for which NO source has
+  been found. It has never been run at either end, though CLAUDE.md requires it.
+
+WHAT THE ARITHMETIC SAYS BEFORE RUNNING (a 40 kg hominin)
+  2.0 kcal/min  ->  ceiling 1,893 kcal/day   BELOW the 2,325 they spend
+  2.5 kcal/min  ->  ceiling 2,366 kcal/day   the knife edge: entry 340 died out on day 166
+  3.0 kcal/min  ->  ceiling 2,839 kcal/day   a surplus of about 500 kcal/day
+
+ARMS
+  A  gastricKcalPerMin = 2.0
+  B  gastricKcalPerMin = 3.0
+  the default 2.5 is already run: entry 340, died out day 166, 25 deaths, 12 of them hunger.
+
+GUESSES
+  - Arm A dies out SOONER than day 166. The ceiling is below what they spend, so no amount of
+    feeding can hold them.                                                                  90%
+  - Arm A dies out before day 100.                                                          65%
+  - In arm A hunger is a LARGER share of deaths than the 12 of 25 at the default.            75%
+  - Arm B survives all 365 days with people still alive at the end.                          70%
+  - Arm B still shows a positive net energy balance in the ledger, where the default
+    showed -0.88 units a day.                                                                80%
+  - Arm B has at least one BIRTH, because a pregnancy is 274 days and anybody who conceives
+    in the first 91 days can deliver inside the year. The default saw one conception on
+    day 27 and only failed to deliver because everyone died on day 166.                      55%
+  - Feeding hours RISE in arm B, because a faster-emptying stomach makes room sooner, so
+    there is more point in eating.                                                           60%
+  - Feeding hours in arm A are not much lower than arm B's: a hungry body keeps trying even
+    when the gut cannot take it. Within 1 hour of each other.                                50%
+  - In BOTH arms the energy ledger shows nothing destroyed (unrecorded 0, leakSteps 0).      95%
+
+WHAT WOULD BE DECIDED, AND WHAT WOULD NOT
+  If A dies and B lives, the default 2.5 is NOT thereby validated. It would mean the survival of this
+  world turns on a number whose range the evidence does not narrow, and whose mass-scaling exponent
+  has no source at all. The honest conclusion would then be that the scaling is the thing to settle,
+  not the rate: at 70 kg the law is well sourced, and it is the (kg/70)^0.75 that invents the ceiling
+  for a 40 kg body. If BOTH arms die out, the gut is not the binding constraint and the deficit is on
+  the expenditure side, which is where PAL 1.7 and the itemised work costs would have to be examined.
+  NOTHING here may be tuned to make the band survive.

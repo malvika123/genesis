@@ -1,0 +1,37 @@
+Entry 348 — do tree holes change anything for the people dying of thirst?
+Written before the run. 23 December 2026. Seeds 11-15, 365 days, real-world preset with tree-holes on.
+
+WHY: entry 346 found 18 of 25 on seed 15 died of thirst having never once reached water, with zero
+remembered water places. Entry 347 switched tree holes on, with their holding time derived from the
+hole's measured depth and the evaporation law instead of a hand-set count of days.
+
+BASELINE: entry 345's starve=0 arm, same five seeds, tree holes OFF. With tree holes off the TH array
+is never allocated, so entry 347's change to the emptying rule cannot have touched those runs: the
+baseline is still valid.
+  seed 11  158 days  3.50 person-years   2 thirst deaths
+  seed 12  108 days  2.68 person-years   6 thirst deaths
+  seed 13  352 days  3.68 person-years  15 thirst deaths
+  seed 14  210 days  2.68 person-years  13 thirst deaths
+  seed 15   94 days  1.12 person-years  18 thirst deaths
+  mean     184 days  2.73 person-years
+
+ALL FIVE SEEDS ARE RUN, not one. Entry 345's lesson was that a finding on one seed is a hypothesis: the
+spread between seeds there was 258 days against a 21-day gap between arms.
+
+GUESSES
+  - Tree holes are really drunk from (the honesty mark is made) in every seed.                 95%
+  - Thirst deaths fall in the three thirst-heavy seeds (13, 14, 15).                           65%
+  - Mean days survived rises above the baseline's 184.                                         60%
+  - The spread between seeds is STILL larger than the gap between arms, so one seed could not
+    have settled this either.                                                                  70%
+  - At least one seed is WORSE with tree holes than without.                                   55%
+  - Tree holes help more in the thirst seeds (13, 14, 15) than in the hunger seeds (11, 12).    60%
+  - Zero births in all five runs.                                                              90%
+  - The energy ledger destroys nothing in all five runs.                                       95%
+  - Seed 15, the worst thirst world, still dies out inside 200 days.                            65%
+
+IF THESE ARE WRONG
+  If tree holes are drunk from and thirst deaths do NOT fall, that is the finding: a hollow in a tree
+  that a person must already be standing under is no answer to not knowing where water is, and the
+  cold-start problem (entry 346: zero remembered places) is untouched by adding more water they cannot
+  find. Do NOT then raise holeDepthMm or lower holeShade to make it work - both carry their evidence.

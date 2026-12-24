@@ -1,0 +1,50 @@
+Entry 351 — the thirst twin of hunger-search, at both ends of its range
+Written before the run. 24 December 2026. Seeds 11-15, 365 days, real-world preset.
+
+WHY: entry 350 measured our hominins walking 1.59 km of path a day and ending 0.58 km from where they
+woke - a path-to-progress ratio of 2.7 to 1, which is wandering, not searching. They die of thirst a
+median 1.77 km from a river. Hunger has a directional-persistence mechanism (--hunger-search, off).
+Thirst had NO such mechanism at all.
+
+WHAT WAS BUILT: when thirsty (over 0.3), with no water in sight and none underfoot, and already
+walking, a pull to keep walking the SAME direction, scaled by thirst. Range 0-10, default 0.
+
+MEASURED EVIDENCE
+  savanna baboons at Issa: 3.01 km a day dry season against 1.06 wet - 2.8x further
+  Tsavo elephants: dry-season paths "less tortuous, longer step lengths, stronger directionality
+    toward water", over 5-15 km scales
+  Kruger elephants: movement toward water "highly directed"
+
+WHAT IT DELIBERATELY DOES NOT DO, and why
+  No pull toward unseen water. The elephant papers read the straightness as the animals KNOWING where
+  water is, not sensing it: one is titled "...Suggest That They Have Information on the Location of
+  Dispersed Water Sources". Our model already has that memory (--water-recall, 12 places, 3 years).
+  No memory of ground already searched and found dry. The owner asked whether a primate would remember
+  a place it had already drawn a blank at. Looked it up: documented in roe deer (revisit half-life
+  about 5.6 days) and in lab rats, ABSENT in wapiti, and NOT SHOWN IN ANY PRIMATE - while the primate
+  literature shows the opposite kind of memory, remembering where food IS for up to three years
+  (Janmaat, Ban & Boesch 2013). Remembering an absence is a harder job than remembering a presence and
+  these are ape-sized brains, so it is not given to them.
+
+ARMS: thirst-search = 0 (the current world, entry 345's figures) and 3 and 10, at seeds 11-15.
+
+GUESSES
+  - The mechanism really fires (the honesty mark is made) in every seed.                        95%
+  - Net displacement per day rises above 0.58 km at both 3 and 10.                              80%
+  - Path walked per day rises toward the baboons' 3.01 km, but does NOT reach it, because this
+    straightens the path without adding hours of walking.                                       70%
+  - Thirst deaths fall below entry 345's mean of 10.8.                                          65%
+  - The spread between seeds is STILL larger than the gap between arms.                         65%
+  - At least one seed is worse with the pull on than without.                                   55%
+  - 10 is NOT simply better than 3: too strong a persistence should walk them past water and
+    out of good ground, the way starve=20 saturated and reversed in entry 344.                  60%
+  - Zero births in every run.                                                                   90%
+  - The energy ledger destroys nothing in any run.                                              95%
+
+IF THESE ARE WRONG
+  If net displacement does not rise, the pull is not reaching the choice: check that a.act is really a
+  walking direction at the moment it is added, and that wsee is zero as often as entry 346 measured
+  (it saw water 0% of steps). If thirst deaths do not fall even though they walk further and straighter,
+  that is the finding: covering more ground is not enough when water is under 1% of the valley, and the
+  answer lies in where the founders begin, not in how they move. Do NOT then add a pull toward unseen
+  water to make it work - that is the thing the evidence says they do not have.

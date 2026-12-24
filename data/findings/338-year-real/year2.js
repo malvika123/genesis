@@ -1,0 +1,79 @@
+// Entry 338, arm 2: one full year in the real world, instrumented so a death has a reason and nothing is counted as lost
+// that merely walked out of the window (the owner, 22 Dec 2026: "its bad that we have a window to observe when animals and
+// hominins can go outside and we will count that as loss in pop" — true for animals; hominins cannot be lost that way,
+// src/openvalley.js:158 refuses any shift that would push one out).
+const { createEngine } = require('/Users/malvikasen/genesis-arch2/tools/engine');
+const X = require('/Users/malvikasen/genesis-arch2/tools/experiment-core');
+const R = require('/Users/malvikasen/genesis-arch2/tools/real-world');
+const seed = +(process.argv[2] || 11), days = +(process.argv[3] || 365);
+const cfg = X.fromArgs(R.ON).cfg;
+const E = createEngine({ valley: { W: 200, H: 240, lat: -0.122 }, yearDays: 365, gam: 0.97 });
+E.setSeed(seed);
+globalThis.__USED = {}; globalThis.__FOOD = { units: 0 };
+globalThis.__ML = {}; globalThis.__LED = {}; globalThis.__LW = {};
+const out = { seed, days, onCount: Object.keys(R.ON).length };
+const NAME = ['hominin', 'herbivore', 'carnivore', 'fish'];
+try {
+  E.reset({ ...cfg, valley: true, openValley: true, spinupDays: 365 });
+  const st0 = E.state();
+  out.startedWith = {};
+  for (let sp = 0; sp < 4; sp++) out.startedWith[NAME[sp]] = st0.ag.filter((a) => a.sp === sp && !a.dead).length;
+  // every hominin alive now; anyone who appears later was BORN (state() has no `born` field at all, which is why the
+  // first run of this entry reported born: null and nobody could say whether a single child arrived in 365 days)
+  const known = new Set(st0.ag.filter((a) => a.sp === 0).map((a) => a.id));
+  const born = [], gone = [];
+  let ate = 0, steps = 0, peakPop = known.size;
+  const alive0 = new Map(st0.ag.filter((a) => a.sp === 0).map((a) => [a.id, a]));
+  for (let d = 0; d < days; d++) {
+    for (let t = 0; t < 96; t++) {
+      E.sim();
+      for (const a of E.state().ag) {
+        if (a.sp !== 0 || a.dead) continue;
+        steps++; if (a.act === 9) ate++;
+        if (!known.has(a.id)) { known.add(a.id); born.push({ day: d, id: a.id }); alive0.set(a.id, a); }
+      }
+    }
+    // who died today, and why — the thing that was missing
+    for (const [id, a] of alive0) {
+      if ((a.dead || a.gone) && !a._logged) {
+        a._logged = 1;
+        gone.push({ day: d, age: +(a.age / (96 * 365)).toFixed(1), cause: a.cause || 'NOT RECORDED', wasBornHere: !alive0.has(id) ? 0 : (born.some((b) => b.id === id) ? 1 : 0) });
+      }
+    }
+    const now = E.state().ag.filter((a) => a.sp === 0 && !a.dead).length;
+    if (now > peakPop) peakPop = now;
+    if (now === 0) { out.diedOutOnDay = d; break; }
+  }
+  const st = E.state();
+  out.ran = true;
+  out.feedingHours = +(24 * ate / (steps || 1)).toFixed(2);
+  out.peakPopulation = peakPop;
+  out.bornCount = born.length;
+  out.bornDays = born.slice(0, 20).map((b) => b.day);
+  out.homininDeaths = gone;
+  out.deathsByCause = gone.reduce((m, g) => ((m[g.cause] = (m[g.cause] || 0) + 1), m), {});
+  out.allDeaths = st.deaths;
+  // in the window now, plus what walked out and what is parked: a population that balances
+  out.inWindow = {};
+  for (let sp = 0; sp < 4; sp++) out.inWindow[NAME[sp]] = st.ag.filter((a) => a.sp === sp && !a.dead).length;
+  const C = st.CROSSED || { in: [], out: [] };
+  out.crossedOut = (C.out || []).reduce((s, v) => s + (v || 0), 0);
+  out.crossedIn = (C.in || []).reduce((s, v) => s + (v || 0), 0);
+  out.parked = st.PARK && st.PARK.size !== undefined ? st.PARK.size : (globalThis.PARK && globalThis.PARK.size) || null;
+  out.windowMoved = st.OX !== undefined ? { OX: st.OX, OY: st.OY } : 'not exposed';
+  // do the books balance?
+  out.ledger = {};
+  try { out.ledger.plants = E.plantCheck ? E.plantCheck() : 'not callable'; } catch (e) { out.ledger.plants = 'threw: ' + e.message; }
+  try { out.ledger.landWater = E.landWaterCheck ? E.landWaterCheck() : 'not callable'; } catch (e) { out.ledger.landWater = 'threw: ' + e.message; }
+} catch (e) {
+  out.ran = false; out.error = e && e.message;
+  out.where = (e && e.stack || '').split('\n').slice(1, 4).map((s) => s.trim());
+}
+const marks = globalThis.__USED || {};
+out.marksMade = Object.keys(marks).length;
+const FM = { 'one-decay': 'oneDecay', 'branch-fall': 'branchFall', 'fallen-fruit': 'fallenFruit', malaria: 'malaria',
+  helminths: 'helminths', snakes: 'snakes', 'carcass-disease': 'carcassDisease', cancer: 'cancer', 'kin-distress': 'kinDistress',
+  'effort-counts': 'effortCounts', 'water-camp': 'waterCamp', orbital: 'orbital', 'gut-kcal': 'gutKcal', medicine: 'medicine',
+  'smell-memory': 'smellMemory' };
+out.switchedOnButAsleep = Object.entries(FM).filter(([f, m]) => R.ON[f] && !marks[m]).map(([f]) => f);
+console.log(JSON.stringify(out, null, 1));

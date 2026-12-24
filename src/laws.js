@@ -10,6 +10,7 @@ const LAWS = (() => {
   const v = (val, src, lo, hi) => ({ v: val, src, lo: lo ?? val, hi: hi ?? val });
   const phys = {
     g: v(9.81, 'standard gravity, m/s2'),
+    squareM: v(250, 'the side of one valley square, in metres. This is the model\'s grid, not a fact of nature, and it is declared here because it is load-bearing: several laws turn a density per hectare or per square metre into a count per square, and each had the 250 - or the 6.25 hectares it gives - typed into it separately. A square is 62,500 m2, which is why treating "somewhere in this square" as "here at my feet" is wrong (see illness.snakeStrikeShare)'),
     q10: v(2, 'how much faster living processes run for each 10 C of warmth: decay roughly doubles (the Q10 rule; the carcass rule in items.js already uses 2)', 1.5, 3),
         aromaCarryKm: v(0.25, 'assumption: how far a strongly scented ripe fruit tree can be smelled downwind, in km. No figure found for fruit; fruit bats and monkeys are thought to find ripe figs partly by scent, and scent carries much further downwind than across it', 0.05, 1),
     gastricKcalPerMin: v(2.5, 'kcal a minute that a 70 kg body lets out of the stomach into the gut. The stomach empties on a kilocalorie-per-minute basis, about 2-3 kcal/min or 200 kcal an hour, held there by the gut sensing what arrives (PMC1330851; calorie density is linearly related to emptying time, PMC1159224). The kind of calorie matters far less than the number (PMC1774690), though fat is the strongest brake. Scaled to body size by metabolic mass', 2, 3),
@@ -33,11 +34,242 @@ const LAWS = (() => {
   // protein: g a gram as eaten.
   // smell and taste (entry 295): putrid = decay chemicals (cadaverine, putrescine, skatole, indole, sulphur compounds); volatility = how
   // readily it gives off its smell; sweet and bitter = taste. Animals sense these properties, not named things.
-  const Substance = { name: 'Substance', putrid: v(0, 'base default: no decay chemicals'), volatility: v(0, 'base default: gives off no smell'), sweet: v(0, 'base default'), bitter: v(0, 'base default'), umami: v(0, 'base default: not savoury'), sour: v(0, 'base default: not sharp'), colour: v(0, 'base default: 0 green or dull, 1 strongly red, orange or yellow. Only an eye with three kinds of cone (ours) tells ripe colour from green leaves'), aroma: v(0, 'base default: gives off no scent of its own, apart from decay'), protein: v(0, 'base default: no protein'), heatMJkg: v(0, 'base default: does not burn'), kcalPerG: v(0, 'base default: not food'), residue: v(0, 'base default: nothing left undigested'), viscosity: v(1e12, 'base default: a solid does not flow'), edgeLife: v(0, 'base default: holds no edge'), toughness: v(1000, 'base default: effectively lasting'), state: 'solid', density: v(1000, 'base default'), water: v(0, 'base default'), stick: v(0, 'base default'), loosen: v(0, 'base default'), absorb: v(0, 'base default'), irritant: v(0, 'base default'), pathogen: v(0, 'base default'), hard: v(0, 'base default: nothing resists a blow or an edge until a substance says otherwise') };
+  const Substance = { name: 'Substance', reposeDryDeg: v(0, 'base default: it lies flat and will not heap at all, which is what a liquid does. Anything that stands in a pile says so for itself'), putrid: v(0, 'base default: no decay chemicals'), volatility: v(0, 'base default: gives off no smell'), sweet: v(0, 'base default'), bitter: v(0, 'base default'), umami: v(0, 'base default: not savoury'), sour: v(0, 'base default: not sharp'), colour: v(0, 'base default: 0 green or dull, 1 strongly red, orange or yellow. Only an eye with three kinds of cone (ours) tells ripe colour from green leaves'), aroma: v(0, 'base default: gives off no scent of its own, apart from decay'), protein: v(0, 'base default: no protein'), heatMJkg: v(0, 'base default: does not burn'), kcalPerG: v(0, 'base default: not food'), residue: v(0, 'base default: nothing left undigested'), viscosity: v(1e12, 'base default: a solid does not flow'), edgeLife: v(0, 'base default: holds no edge'), toughness: v(1000, 'base default: effectively lasting'), state: 'solid', density: v(1000, 'base default'), water: v(0, 'base default'), stick: v(0, 'base default'), loosen: v(0, 'base default'), absorb: v(0, 'base default'), irritant: v(0, 'base default'), toxicity: v(0, 'base default: harmless to eat. Health lost per unit eaten, as a share of a whole body\'s health, so harm follows the DOSE: a mouthful is not a nibble. Anything poisonous says so here and the eating law reads it; nothing in the world names a poisonous thing'), pathogen: v(0, 'base default'), hard: v(0, 'base default: nothing resists a blow or an edge until a substance says otherwise') };
   const kind = (parent, own) => Object.assign(Object.create(null), parent, own, { parent: parent.name || 'Substance' });
   const Liquid = kind(Substance, { name: 'Liquid', state: 'liquid', viscosity: v(1, 'family default: like water'), stick: v(0.05, 'assumption: liquids leave a thin film on skin and hair', 0, 0.2), loosen: v(1, 'a liquid mixes with water') });
   const Paste = kind(Substance, { name: 'Paste', state: 'paste', stick: v(0.5, 'assumption: a paste clings to hair', 0.3, 0.9) });
-  const Solid = kind(Substance, { name: 'Solid', state: 'solid' });
+  const Solid = kind(Substance, {
+    reposeDryDeg: v(35, 'degrees: loose pieces of a solid stack in a heap. Most granular materials come out between 25 and 40 (Wikipedia angle-of-repose table; DoITPoMS), and irregular pieces sit at the steeper end. Substances measured for themselves, like sand, override this', 25, 45), name: 'Solid', state: 'solid' });
+  // Read a law's base value. `LV` cannot be used in this block: these run while the substances are being DECLARED, which is before LV
+  // exists, and before any configuration could override anything in any case.
+  const bv = (d) => (d && typeof d === 'object' && 'v' in d ? d.v : d);
+  const clampAtDecl = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+  // ===========================================================================================================================
+  // CONSTITUENTS: what everything here is made of (entry 334; the owner, 22 Dec 2026: "base classes and other material inheriting from
+  // there, no labels"). Step 1 of docs/design/substance-architecture.md. These are the pure materials, each carrying MEASURED properties of
+  // itself. Nothing in the world reads them yet: this layer is added first and changes nothing, so the world runs exactly as before.
+  //
+  // A substance is then one of three things, and never a label:
+  //   pure       - one of these, on its own (water).
+  //   a mixture  - a recipe of these by mass, which must sum to 1 (milk, mud, honey, blood).
+  //   structured - a mixture arranged in space, chiefly with air in it (wood, bone, leaf, cork). Air is why wood floats: the cell wall
+  //                material is DENSER than water, at about 1,490-1,530 kg/m3, and most of wood's volume is empty.
+  const MATTER = {
+    water: {
+      density: v(1000, 'kg/m3, fresh water at 4 C', 995, 1000),
+      kcalPerG: v(0, 'water carries no food energy'),
+      viscosity: v(0.9, 'mPa.s at 25 C (1.0 at 20 C)', 0.7, 1.0),
+    },
+    cellulose: {
+      density: v(1500, 'kg/m3: reported 1450-1590 across sources; crystalline alpha and beta polymorphs 1582 and 1599, microcrystalline 1512. The spread is real and method-dependent', 1450, 1599),
+      kcalPerG: v(4.1, 'kcal/g gross energy of cellulose; a hominin gut cannot get at most of it, which is a property of the GUT and not of the cellulose', 4, 4.2),
+      modulusGPa: v(100, 'GPa along the fibre for crystalline cellulose; the single stiffest thing in a plant', 50, 140),
+    },
+    hemicellulose: {
+      density: v(1450, 'kg/m3: sources disagree badly - 1365 in a combustion table, 1520 calculated in situ, 1.5-1.8 g/cm3 elsewhere. Registered wide because the evidence is wide', 1365, 1800),
+      kcalPerG: v(4.1, 'kcal/g, as for other carbohydrate polymers', 4, 4.2),
+      modulusGPa: v(8, 'GPa, far more compliant than cellulose', 2, 20),
+    },
+    lignin: {
+      density: v(1350, 'kg/m3: a measured 1397, against tables giving 1200-1250 and about 1.35 g/cm3 (Saranpaa 2003). Contested, so the range carries all of it', 1200, 1400),
+      kcalPerG: v(6.3, 'kcal/g: lignin is the most energy-dense part of wood, which is why it matters for burning', 5.5, 6.7),
+      modulusGPa: v(3, 'GPa: the matrix the fibres sit in', 2, 6),
+    },
+    lipid: {
+      density: v(920, 'kg/m3, animal and plant fat: it floats on water', 900, 930),
+      kcalPerG: v(9, 'kcal/g, the Atwater factor for fat', 8.8, 9.3),
+    },
+    protein: {
+      density: v(1350, 'kg/m3, globular protein', 1300, 1400),
+      kcalPerG: v(4, 'kcal/g, the Atwater factor for protein', 3.9, 4.2),
+    },
+    sugar: {
+      density: v(1560, 'kg/m3: sucrose about 1590, lactose about 1540', 1530, 1600),
+      kcalPerG: v(4, 'kcal/g, the Atwater factor for carbohydrate', 3.9, 4.1),
+    },
+    silica: {
+      density: v(2650, 'kg/m3, quartz: what sand is', 2600, 2700),
+      kcalPerG: v(0, 'rock carries no food energy'),
+    },
+    apatite: {
+      density: v(3150, 'kg/m3, the mineral of bone', 3000, 3200),
+      kcalPerG: v(0, 'bone mineral carries no food energy'),
+    },
+    air: {
+      density: v(1.2, 'kg/m3 at sea level and 20 C', 1.1, 1.3),
+      kcalPerG: v(0, 'air carries no food energy'),
+    },
+  };
+
+  // ===========================================================================================================================
+  // MECHANICS: the laws a person standing there could see, which this world had rates for instead of physics (entry 335; the owner,
+  // 22 Dec 2026: "add genuinely missing pieces"). Before this, the world held about ten physical constants against seventy-one RATES -
+  // and a rate is a law with the physics taken out. `digPry`, `digEdge` and `digMass` are three numbers standing where one lever law
+  // belongs; fire-making had no friction law at all, which is part of why it has not worked since 14 November.
+  const mech = {
+    // FRICTION. Rubbing turns work into heat at the rubbing surface: power = (coefficient) x (push) x (sliding speed). This is the whole
+    // of fire by friction, and of slipping, gripping and dragging.
+    frictionWoodOnWood: v(0.35, 'coefficient of friction, dry wood on dry wood: 0.25-0.50 (Chemical Rubber Company handbook). The middle of the measured range, which is wide because it depends on the species and the grain direction - a drilling study found platane lowest, fir and pine higher', 0.25, 0.5),
+    frictionStoneOnStone: v(0.6, 'assumption from the common engineering value for rock on rock, dry. No measurement found for the stones in this valley; registered as an assumption with the range the tables allow', 0.5, 0.7),
+    frictionWet: v(0.5, 'assumption: how much of the dry coefficient survives when the surfaces are wet. Water between two surfaces carries them apart, which is why a wet rock is slippery and a damp drill will not light', 0.3, 0.8),
+
+    // WHAT HEAT DOES TO WOOD, so that rubbing can be followed through to a coal.
+    woodHeatCapacityA: v(0.1031, 'the constant term of the heat capacity of dry wood, kJ/kg/K: cp0 = 0.1031 + 0.003867 T, with T in kelvin (USDA Wood Handbook eqn 4-16a). At 20 C this gives 1,236 J/kg/K', 0.09, 0.12),
+    woodHeatCapacityB: v(0.003867, 'the temperature term of the same equation, kJ/kg/K per kelvin. The Handbook notes the heat capacity of wood is "practically independent of density or species", so one law serves every wood here', 0.0035, 0.0042),
+    woodConductivity: v(0.12, 'W/m/K, structural softwood at 12% moisture: the Handbook gives 0.10 to 0.14. Low, which is why a wooden drill keeps its heat at the tip instead of losing it up the shaft - the reason the method works at all', 0.10, 0.14),
+    charGlowC: v(400, 'degrees C at which the ground char dust glows and becomes a coal. CONTESTED and left neutral: the figures found run 204, 371, 400 and 800 C, and all are from non-authoritative sources. The range carries all of them, and no run may be read as settling it until a real measurement is found', 200, 800),
+
+    // IMPACT. A blow is kinetic energy meeting something that breaks at a stress: E = 1/2 m v^2. This is a hammerstone on a nut or a long
+    // bone, which is where the densest food in this world is.
+    // A blow does not deliver its energy all at once: the peak force is the momentum divided by how long the two surfaces are in contact,
+    // F = m v / dt. That is why a wooden club will not crack a nut that a stone of the same weight opens easily - wood is compliant, so it
+    // stays in contact longer and spreads the same momentum over more time, lowering the peak force. The old rule said "stone and pyrite,
+    // wood is too soft" as a hard-coded list; this is the reason underneath it.
+    impactContactMs: v(1, 'milliseconds of contact in a hard, blunt impact between two stiff bodies. Impact-mechanics figures for stone and metal strikes run a few tenths of a millisecond to a few milliseconds. An assumption at this precision, registered wide', 0.3, 3),
+    contactStiffnessRefGPa: v(50, 'GPa: the stiffness against which contact time is scaled. Contact lasts longer for a more compliant striker (contact time taken to go as the inverse square root of stiffness), which is what makes a wooden hammer useless on a hard shell', 20, 90),
+    swingSpeedMs: v(8, 'assumption: metres a second at the stone in a two-handed overhead blow by a 40 kg hominin. No measurement found for a hominin; registered wide', 4, 15),
+
+    // WHAT IT TAKES TO BREAK A SHELL. Measured on the nuts wild chimpanzees actually crack, which is the closest real record there is to
+    // what a hominin at 2.5 Ma was doing. The spread across species is 4.5-fold, and it decides which nuts are food and which are not.
+    nutCoulaN: v(2720, 'newtons of peak force to break Coula edulis, the easiest of the nuts wild chimpanzees crack (2.72-2.8 kN across studies; Boesch & Boesch, and a 2008 comparison)', 2700, 2800),
+    nutParinariN: v(8000, 'newtons for Parinari excelsa, the middle one (7.98-8.1 kN)', 7900, 8100),
+    nutPandaN: v(11000, 'newtons for Panda oleosa, the hardest (9.57-12.5 kN across studies). Field observation agrees independently: a blow about five times stronger is needed for a Panda nut than a Coula, and 11,000/2,720 is 4.0', 9570, 12500),
+
+    // LEVERS. Pure geometry, needing no measured constant at all: the force out is the force in times the ratio of the arms. A digging
+    // stick pushed at its far end multiplies what the hands can do by how far down it is gripped.
+    leverLossShare: v(0.15, 'assumption: the share of a lever\'s advantage lost to the tool flexing and the fulcrum sinking into soft ground', 0, 0.4),
+
+    // THROWING. Range = v^2 sin(2 theta) / g, which needs only gravity, already here. What is NOT here is how fast a hominin can throw:
+    // the human figure is far above any other ape, and that difference is exactly the kind of thing this world should decide rather than
+    // be told. Left unregistered until a measurement is found, so that nothing is built on a number I reasoned out.
+  };
+
+  // HOW STRONG A PIECE OF WOOD IS, measured rather than modelled (entry 334). USDA Forest Products Laboratory, *Wood Handbook* (FPL-GTR-190,
+  // 2010), Table 5-11a: functions relating the mechanical properties of clear, straight-grained GREEN wood to its specific gravity G.
+  // These answer the owner's own words for picking things up - "more force it breaks" - with numbers nobody here chose.
+  //
+  // The exponents are the finding. Measured wood goes as G^0.76 for stiffness and G^1.01 (softwood) to G^1.16 (hardwood) for bending
+  // strength. Gibson & Ashby give TWO laws for a cellular solid: bending-dominated open cells scale as the square of relative density, and
+  // stretch-dominated ones as the first power. Wood's measured exponents sit at the stretch-dominated end, because wood along the grain is
+  // a honeycomb loaded down its axis: the cell walls stretch rather than bend. Theory and measurement agree once the right cell mechanics
+  // is chosen - which also means the squared law, the default for a foam, is the WRONG one for wood.
+  const woodGreen = {
+    morKPaPerG: v(109600, 'kPa of bending strength (modulus of rupture) at specific gravity 1, green softwood: MOR = 109,600 G^1.01 (Wood Handbook Table 5-11a). Hardwoods: 118,700 G^1.16', 100000, 120000),
+    morExp: v(1.01, 'the exponent on specific gravity for bending strength, green softwood (hardwoods 1.16)', 1.0, 1.2),
+    moeMPaPerG: v(16100, 'MPa of stiffness at specific gravity 1, green softwood: MOE = 16,100 G^0.76 (Wood Handbook Table 5-11a). Hardwoods: 13,900 G^0.72. At G = 0.5 this gives 9.5 GPa, against about 10 GPa measured for real wood', 13900, 16100),
+    moeExp: v(0.76, 'the exponent on specific gravity for stiffness, green softwood (hardwoods 0.72). Near 1, which is the stretch-dominated cellular law, not the squared bending-dominated one', 0.72, 0.8),
+    hardnessNPerG: v(6230, 'N of side hardness at specific gravity 1, green softwood: 6,230 G^1.41 (Wood Handbook Table 5-11a)', 6000, 6500),
+    hardnessExp: v(1.41, 'the exponent on specific gravity for side hardness', 1.3, 1.5),
+    fibreSaturationMC: v(0.30, 'the fibre saturation point: the moisture content above which wood\'s mechanical properties STOP changing with moisture. Averages about 30%, varying a few points by species and piece (Wood Handbook ch. 4). Below it, a wet branch and a dry one are different things to break', 0.26, 0.34),
+  };
+
+  // ===========================================================================================================================
+  // HOW A SUBSTANCE IS DECLARED, and why it is a builder rather than a convention (entry 336; the owner, 22 Dec 2026: "lets have the code
+  // structed in this way only so you follow this, not labels at one place something at other, consistency like big orgs or companies have").
+  //
+  // A convention is a thing people mean to follow. Within one session of writing this file I wrote a design document saying substances must
+  // be derived from what they are made of, and then two hours later hand-typed `modulusGPa: 12.3` onto wood because I needed it. Nothing
+  // stopped me. So the rule is not written in a document any more: it is written here, and it REFUSES.
+  //
+  //   madeOf(parent, recipe, structure, own)
+  //
+  // declares what a substance is made of. Density, energy and stiffness are then DERIVED and cannot be passed in `own` - the builder throws
+  // if they are. Where a measurement disagrees with the derivation, the measurement wins (that is the rule in
+  // docs/design/substance-architecture.md), but it must be passed as `measured` with a reason that says what the recipe gave and why it is
+  // being overridden. Every such override is visible, countable, and counted by tools/before-run.js, which lets the number fall and never
+  // rise - the same ratchet the LW() forks are under.
+  const DERIVED_FROM_RECIPE = ['density', 'kcalPerG', 'modulusGPa'];
+  function madeOf(parent, recipe, structure, own = {}) {
+    for (const k of DERIVED_FROM_RECIPE)
+      if (k in own)
+        throw new Error('madeOf: `' + k + '` is derived from what the substance is made of. Remove it, or pass it as measured: { ' + k +
+          ': ... } with a reason saying what the recipe gave and why the measurement overrides it.');
+    const m = mix(recipe);
+    let density = m.density, modulusGPa = 0;
+    // stiffness of the parts, mixed by volume: along the fibres the parts strain together (Voigt). Checked against a directly measured
+    // wood cell wall: the recipe gives 46.5 GPa against about 42 GPa measured at zero fibril angle.
+    for (const k in recipe) modulusGPa += bv(recipe[k]) * (m.density / bv(MATTER[k].density)) * (MATTER[k].modulusGPa ? bv(MATTER[k].modulusGPa) : 0);
+    if (structure) {
+      const st = structured(m, structure.solid, { alongWalls: structure.alongWalls, modulusGPa });
+      density = st.density;
+      modulusGPa = st.modulusGPa;
+      // fibres wound at an angle to the axis carry less of the load along it: a cos^4 falloff (Cave's micromechanical model). Mature wood
+      // sits at 5-20 degrees; the effect is large - measured MOE rises about fourfold from 40 to 5 degrees (Evans & Ilic).
+      if (structure.fibreAngleDeg) modulusGPa *= Math.pow(Math.cos((structure.fibreAngleDeg * Math.PI) / 180), 4);
+    }
+    const derived = { density: v(density, 'DERIVED from the recipe, not typed in'), kcalPerG: v(m.kcalPerG, 'DERIVED from the recipe') };
+    if (modulusGPa > 0) derived.modulusGPa = v(modulusGPa, 'DERIVED from the recipe and the structure');
+    const measured = own.measured || {};
+    delete own.measured;
+    for (const k in measured)
+      if (!DERIVED_FROM_RECIPE.includes(k)) throw new Error('madeOf: `' + k + '` is not derived, so it is not an override - declare it normally');
+    return kind(parent, { ...derived, ...own, ...measured, madeOf: recipe, overrides: Object.keys(measured) });
+  }
+
+  // A recipe: mass fractions over the constituents. They must sum to 1, or it is not a description of anything.
+  // Density mixes BY VOLUME, which is the one rule that is exactly right: a kilogram of the mixture occupies the sum of the volumes its
+  // parts occupy. Energy mixes by mass, which is also exact. Nothing else is averaged here, because nothing else mixes that simply.
+  function mix(parts) {
+    let w = 0;
+    for (const k in parts) {
+      if (!MATTER[k]) throw new Error('mix: no such constituent: ' + k);
+      w += parts[k];
+    }
+    if (Math.abs(w - 1) > 0.005) throw new Error('mix: the fractions come to ' + w.toFixed(3) + ', not 1 - this is not a whole substance');
+    let inv = 0, kcal = 0;
+    for (const k in parts) {
+      inv += bv(parts[k]) / bv(MATTER[k].density);
+      kcal += bv(parts[k]) * bv(MATTER[k].kcalPerG);
+    }
+    return { parts, density: 1 / inv, kcalPerG: kcal };
+  }
+
+  // Arranged in space: the same material with air in it. `solid` is the fraction of the volume the material itself fills (the relative
+  // density), so porosity is 1 - solid.
+  //
+  // HOW STIFF AND STRONG IT IS DOES NOT DEPEND ON WHAT IT IS MADE OF, BUT ON WHICH WAY THE LOAD MEETS THE CELL WALLS (entry 334).
+  // Gibson & Ashby, *Cellular Solids* (2nd ed., 1997), ch. 11, state it plainly: stress applied normal to the cell plates "causes bending in
+  // the plates", which gives a SQUARE dependence on density; stress applied parallel to them "loads the plates in their own plane, leading
+  // to the usual linear dependence on density". Their cancellous bone chapter spells out both ends in one material: transverse strength,
+  // "like that of honeycombs and of wood, is expected to vary as the second power of density", while longitudinal strength, "reflecting the
+  // axial loading of the walls, should vary linearly".
+  //
+  // So the exponent is a property of the LOADING, not of the substance:
+  //    load along the walls  -> they stretch   -> exponent 1
+  //    load across the walls -> they bend      -> exponent 2
+  // and that is why one law covers wood, bone, cork and a honeycomb. It is also the check on the measurements: the Wood Handbook's
+  // exponents for wood loaded along the grain are 0.76 (stiffness) and 1.01 (strength) - the axial end - while randomly oriented cancellous
+  // bone clusters on a line of slope 2 (Gibson & Ashby fig. 11.8; supported by the statistical analysis of Rice et al. 1988) - the bending
+  // end. The first version of this function took a boolean called `stretchDominated`, which named a kind of material; that was wrong, and
+  // reading ch. 11 is what showed it.
+  const cellExponent = v(2, 'the power of relative density that STIFFNESS follows when the load BENDS the cell walls: 2 (Gibson & Ashby 1982, "The mechanics of three-dimensional cellular materials"; open cells loaded across the walls). Real foams scatter widely around the ideal - measured exponents run 1 to 4, and silica aerogels sit at 3 to 4 - so the exponent is the robust part and the prefactor is not', 1.5, 2.5);
+  // STRENGTH is NOT stiffness, and this law said it was. Written first as "stiffness and strength follow" one exponent, which is wrong:
+  // bending-dominated cells give n = 2 for the modulus and m = 3/2 for plastic collapse. A wall that bends to half the stiffness has not
+  // lost half its strength. Caught by tests/matter.test.js, which asserted strength falls more slowly and was right (entry 336).
+  const strengthExponent = v(1.5, 'the power of relative density that plastic collapse STRENGTH follows when the load bends the cell walls: 3/2 (Gibson & Ashby 1982; a review of bending-dominated architectures states n = 2 and m = 3/2 together)', 1.3, 1.7);
+  const cellExponentAxial = v(1, 'the power when the load runs ALONG the walls and stretches them: 1 (Gibson & Ashby, "the usual linear dependence on density")', 0.7, 1.2);
+  const toughnessExponent = v(1.5, 'fracture toughness of equiaxed foams goes as density to the three-halves (Gibson & Ashby eqn. 5.47; cancellous bone is expected to follow it)', 1.3, 1.7);
+
+  // alongWalls: 0 = the load pushes across the cell walls and bends them; 1 = it runs along them and stretches them. Anything between is
+  // a mixture of the two, which is what a real piece loaded off-axis is.
+  function structured(mixture, solid, opts = {}) {
+    const rd = clampAtDecl(solid, 0, 1),
+      along = clampAtDecl(opts.alongWalls ?? 0, 0, 1),
+      Es = opts.modulusGPa || 0,
+      n = bv(cellExponent) + along * (bv(cellExponentAxial) - bv(cellExponent));
+    return {
+      ...mixture,
+      density: mixture.density * rd + bv(MATTER.air.density) * (1 - rd),
+      relativeDensity: rd,
+      porosity: 1 - rd,
+      loadExponent: n,
+      modulusGPa: Es * Math.pow(rd, n),
+      // strength follows its own exponent, 3/2 bending to 1 along the walls - not the stiffness exponent
+      strengthShare: Math.pow(rd, bv(strengthExponent) + along * (bv(cellExponentAxial) - bv(strengthExponent))),
+      toughnessShare: Math.pow(rd, bv(toughnessExponent)),
+    };
+  }
+
   const subst = {
     water: kind(Liquid, { viscosity: v(0.9, 'mPa.s, water at 25 C (1.0 at 20 C, 0.7 at 37 C)', 0.7, 1.0), density: v(1000, 'kg/m3: the density of fresh water, which is what a kilogram was defined by'), water: v(1, 'water is all water, by definition') }),
     urine: kind(Liquid, { putrid: v(0.1, 'assumption: stale urine gives off ammonia, faintly decay-like', 0, 0.3), volatility: v(0.5, 'assumption', 0.2, 1), viscosity: v(1, 'mPa.s, close to water (urine about 0.8-1.1: Inman et al. 2013)', 0.8, 1.1), density: v(1020, 'kg/m3, specific gravity 1.005-1.030 (clinical urinalysis)', 1005, 1030), water: v(0.95, 'about 95% water (urinalysis references)', 0.91, 0.97), irritant: v(0.2, 'assumption: urea breaks down to ammonia on skin (diaper dermatitis literature)', 0, 0.5), pathogen: v(0.05, 'assumption: fresh urine nearly sterile', 0, 0.2) }),
@@ -49,8 +281,39 @@ const LAWS = (() => {
     leaf: kind(Solid, { decayDaysAt20: v(60, 'assumption: fallen leaves break down over a couple of months in a warm wet season, far slower when dry'),  areaPerKg: v(10, 'm2 of leaf a kg of leaf: the specific leaf area, a standard plant trait, about 5-20 m2/kg in savanna trees. Needed because a leaf is a thin sheet, not a compact lump: taking its area from mass and density would make it almost immune to wind', 5, 20),
       holdN: v(0.6, 'assumption: newtons needed to tear a leaf from its stalk while it is healthy; it falls to near nothing as the leaf dries and the plant cuts it loose (abscission). No measured figure found; set with the others so that leaf fall comes out near the savanna record of about 1,500-3,000 kg a hectare a year', 0.1, 3), bitter: v(0.3, 'leaves carry bitter tannins and alkaloids (newborns reject bitter innately: Steiner 1979)', 0.1, 0.6), protein: v(0.0186, 'g a gram: about 2% (young leaves 15-25% of dry weight: entry 123)', 0.01, 0.035), heatMJkg: v(18, 'MJ/kg dry leaves (about 17-19)', 16, 20), kcalPerG: v(0.3, 'kcal a gram of young leaves as eaten (assumption from food composition; entry 263)', 0.2, 0.6), residue: v(0.105, 'g undigested dry matter a gram (0.35 g a kcal; entry 266, assumption)', 0.05, 0.2), toughness: v(3, 'assumption: a crumpled handful of leaves tears apart after a few rubs', 1, 10), density: v(600, 'assumption: fresh leaves with air spaces float', 400, 900), water: v(0.75, 'fresh young leaves about 75-80% water; older and drier leaves down to about 45% (entry 272)', 0.45, 0.85), absorb: v(0.6, 'assumption: a crumpled handful soaks up about 30 mL per 50 g; chimpanzee leaf sponges', 0.3, 1.5), hard: v(0.05, 'soft: a blow or an edge meets almost no resistance (Mohs-like, out of 10)') }),
     grass: kind(Solid, { heatMJkg: v(18, 'MJ/kg dry grass (savanna grasses about 17-19)', 16, 20), toughness: v(5, 'assumption: a grass wad frays after a few rubs', 2, 15), density: v(500, 'assumption: dry grass floats', 300, 800), water: v(0.4, 'assumption: from dry to green', 0.1, 0.8), absorb: v(0.4, 'assumption: about 20 mL per 50 g', 0.2, 1), hard: v(0.1, 'soft: a blow or an edge meets almost no resistance (Mohs-like, out of 10)') }),
-    wood: kind(Solid, { decayDaysAt20: v(1500, 'assumption: a fallen branch takes a few years to rot away'),  holdN: v(400, 'assumption: newtons needed to break a living branch from a tree; a dead or rotten one holds far less. Set so that branch fall comes out near the savanna record of about 285-1,400 kg a hectare a year', 50, 2000), heatMJkg: v(19, 'MJ/kg dry wood (about 18-20)', 18, 20), toughness: v(200, 'assumption: a digging stick frays and splinters over days of use', 50, 1000), density: v(700, 'kg/m3, savanna hardwoods about 500-1000 (green wood heavier)', 500, 1000), water: v(0.4, 'assumption: fallen branch', 0.1, 0.6), absorb: v(0.05, 'assumption', 0, 0.2), hard: v(0.5, 'assumption: wood about Mohs 2-3 scaled', 0.3, 0.6) }),
-    stone: kind(Solid, { edgeLife: v(12, 'assumption: a basalt or quartz flake edge dulls after about 3 hours of cutting (use-wear on Oldowan flakes is common; no measured duration found)', 4, 40), toughness: v(5000, 'assumption: a hammerstone lasts very long but can crack', 1000, 20000), density: v(2700, 'kg/m3, basalt and quartz 2600-3000', 2600, 3000), hard: v(0.65, 'Mohs about 6-7 (quartz 7, basalt 6) / 10', 0.6, 0.7) }),
+    // WOOD, the first substance in this world declared by what it is made of (entry 336). Its density and its stiffness are no longer
+    // typed here: they come out of the recipe and the structure, and `madeOf` throws if anyone types them back in.
+    //   cellulose 45% / hemicellulose 30% / lignin 25% of dry matter   (USDA Forest Service, Cell Wall Chemistry)
+    //   -> cell wall 1,445 kg/m3   against 1,430 dry / 1,493 average / 1,530 swollen, measured
+    //   -> 48.4% solid             which is what a specific gravity of 0.70 means, and the rest is air: this is why wood floats
+    //   -> density 699 kg/m3       against the 700 that was typed here before
+    wood: madeOf(
+      Solid,
+      {
+        cellulose: v(0.45, 'mass fraction of dry wood: cellulose is 40-45% (USDA Forest Service, Wood Handbook ch. 3, Cell Wall Chemistry)', 0.40, 0.45),
+        hemicellulose: v(0.3, 'mass fraction of dry wood: hemicellulose 25-35% (same source)', 0.25, 0.35),
+        lignin: v(0.25, 'mass fraction of dry wood: lignin 20-30% (same source). The three come to 1.00 at these values, which is what mix() requires', 0.20, 0.30),
+      },
+      { solid: 0.484, alongWalls: 1, fibreAngleDeg: 15 },
+      {
+        // The one override, and it has to say why. The recipe gives about 19 GPa at a 15-degree fibril angle, which is the middle of the
+        // 5-20 degrees measured in mature wood. The Wood Handbook measures 12.3 GPa for GREEN wood tested in BENDING at G = 0.70 - a
+        // different quantity from the axial stiffness of clear cell wall, and lower for two known reasons: a higher effective fibril
+        // angle in real stems, and green wood being more compliant than dry. Where a derivation disagrees with a measurement the
+        // measurement wins; the residual is recorded rather than fitted, and the fibril angle is NOT bent to close it.
+        measured: {
+          modulusGPa: v(12.3, 'GPa, measured: Wood Handbook MOE = 16,100 G^0.76 MPa at G = 0.70, green wood in bending. The recipe at a 15-degree fibril angle gives about 19 GPa; the gap is green-versus-dry and bending-versus-axial, both real, and is left as a residual rather than closed by moving the angle', 8, 16),
+        },
+        decayDaysAt20: v(1500, 'assumption: a fallen branch takes a few years to rot away'),  holdN: v(400, 'assumption: newtons needed to break a living branch from a tree; a dead or rotten one holds far less. Set so that branch fall comes out near the savanna record of about 285-1,400 kg a hectare a year', 50, 2000), heatMJkg: v(19, 'MJ/kg dry wood (about 18-20)', 18, 20), toughness: v(200, 'assumption: a digging stick frays and splinters over days of use', 50, 1000), water: v(0.4, 'assumption: fallen branch', 0.1, 0.6), absorb: v(0.05, 'assumption', 0, 0.2), hard: v(0.5, 'assumption: wood about Mohs 2-3 scaled', 0.3, 0.6),
+      },
+    ),
+    // What a hand can close on is decided by the substance, not by a list (the owner, 22 Dec 2026: "fix pickUp to read properties, not a
+    // list ... any thing can be picked, use law of force and weight, more force it breaks, less it doesnt go up"). Two properties do it:
+    // `grainMm`, the size of the pieces a thing is made of - a mass of fine grains yields a handful where one lump has to be freed whole -
+    // and `holdN`, the force that must be beaten to free a piece, which the falling law already reads.
+    sand: kind(Solid, { reposeDryDeg: v(34, 'degrees: the steepest cone dry sand will stand in before it slides, measured (Wikipedia angle-of-repose table 34, Engineering Toolbox 35)', 30, 36), reposeDampDeg: v(40, 'degrees when damp: the water between the grains pulls them together, so a damp heap stands steeper (Engineering Toolbox, sand damp 40; Wikipedia, sand wet 45)', 36, 45), reposeSoakedDeg: v(22, 'degrees when water-filled: soaked sand slumps again, because the water now carries the grains apart instead of pulling them together (Wikipedia, sand water-filled 15-30)', 15, 30), density: v(1600, 'kg/m3 bulk, dry loose sand (1,400-1,700 depending on packing)', 1400, 1700), hard: v(0.02, 'assumption: a mass of loose grains offers almost nothing to a blow'), grainMm: v(0.5, 'mm: sand is 0.06-2 mm by the Wentworth scale, so half a millimetre is the middle of it', 0.06, 2), holdN: v(0, 'dry sand has no cohesion at all: the grains run through the fingers. Wet sand does hold, which the law reads from the ground\'s water, not from here'), decayDaysAt20: v(0, 'sand does not rot') }),
+    soil: kind(Solid, { reposeDryDeg: v(32, 'degrees: a dry lump of clay-loam, 25-40 by the angle-of-repose table', 25, 40), reposeDampDeg: v(40, 'degrees when damp: cohesion holds it steeper, and a damp clay face can stand almost vertical (Dartmouth, Practical Field Methods)', 35, 50), reposeSoakedDeg: v(15, 'degrees when soaked: wet excavated clay slumps to about 15 (Wikipedia angle-of-repose table)', 10, 25), density: v(1300, 'kg/m3 bulk, loam (1,100-1,600)', 1100, 1600), hard: v(0.05, 'assumption: soft, crumbling'), grainMm: v(0.05, 'mm: loam is mostly silt and clay, well under a tenth of a millimetre', 0.002, 0.2), holdN: v(2, 'assumption: newtons to break a clod of moist loam free of the ground; it crumbles easily and falls to nothing when bone dry', 0.5, 10), decayDaysAt20: v(0, 'soil is what other things rot into') }),
+    stone: kind(Solid, { modulusGPa: v(55, 'GPa, Young\'s modulus: basalt and granite run about 50-80, the common igneous rocks of the East African rift. This is what makes a stone hammer work - it barely deforms, so the blow is over quickly and the peak force is high', 40, 80), edgeLife: v(12, 'assumption: a basalt or quartz flake edge dulls after about 3 hours of cutting (use-wear on Oldowan flakes is common; no measured duration found)', 4, 40), toughness: v(5000, 'assumption: a hammerstone lasts very long but can crack', 1000, 20000), density: v(2700, 'kg/m3, basalt and quartz 2600-3000', 2600, 3000), hard: v(0.65, 'Mohs about 6-7 (quartz 7, basalt 6) / 10', 0.6, 0.7) }),
     // Foods (entry 287): energy a gram, water share and undigested residue as eaten. The water a kcal (food water, entry 263), the
     // stomach's kg of a meal (entry 264) and the stool a kcal (entry 266) all follow from these three numbers.
     fruit: kind(Solid, { decayDaysAt20: v(4, 'assumption: fallen fruit in tropical heat, taking insects and microbes together (entry 313)'),  holdN: v(1.5, 'assumption: newtons needed to pull ripe fruit from its stalk; the plant weakens it as the fruit ripens (abscission), which is why ripe fruit falls. No measured figure found', 0.2, 8),
@@ -58,8 +321,17 @@ const LAWS = (() => {
     root: kind(Solid, { bitter: v(0.1, 'assumption: wild tubers are mostly bland, some faintly bitter', 0, 0.4), protein: v(0.0108, 'g a gram: about 1% (wild tubers: entry 123)', 0.005, 0.025), kcalPerG: v(0.9, 'kcal a gram of wild tubers and corms (about 0.7-1.2)', 0.7, 1.2), water: v(0.72, 'wild tubers about 65-80% water', 0.6, 0.8), residue: v(0.072, 'g a gram (0.08 g a kcal: entry 266, assumption)', 0.03, 0.15), density: v(1050, 'assumption: tubers sink', 1000, 1150), hard: v(0.15, 'firm for a plant food but soft against stone: a tuber takes some force to break but blunts nothing (Mohs-like, out of 10)') }),
     meat: kind(Solid, { decayDaysAt20: v(2, 'flesh goes off in about two days at 20 C (the carcass rule already in the model, entry 80)'),  umami: v(0.6, 'savoury: free glutamate and nucleotides in flesh (newborns accept umami innately: Steiner 1987)', 0.3, 0.9), putrid: v(1, 'rotting flesh gives off cadaverine and putrescine (the death smell; innate aversion in fish and mice: Hussain et al. 2013); scaled by how far it has rotted', 0.8, 1), volatility: v(0.7, 'assumption: a carcass smells from far off', 0.4, 1), protein: v(0.1995, 'g a gram: about 20% (lean meat 19-23%)', 0.18, 0.23), kcalPerG: v(1.14, 'kcal a gram of lean wild ungulate meat (USDA game meats about 1.1-1.5)', 1.0, 1.5), water: v(0.684, 'lean meat about 68-75% water', 0.65, 0.76), residue: v(0.0114, 'g a gram (0.01 g a kcal: entry 266)', 0, 0.03), density: v(1050, 'muscle about 1,060 kg/m3', 1040, 1090), hard: v(0.05, 'soft: a blow or an edge meets almost no resistance (Mohs-like, out of 10)') }),
     marrow: kind(Solid, { umami: v(0.4, 'assumption: fatty, savoury', 0.2, 0.7), protein: v(0.079, 'g a gram: about 8% (marrow is mostly fat: entry 123)', 0.03, 0.12), kcalPerG: v(7.9, 'kcal a gram (USDA raw caribou marrow 786 kcal per 100 g; entry 79)', 7.0, 8.5), water: v(0, 'mostly fat (water a few %: taken as none)'), residue: v(0, 'all digested'), density: v(920, 'fatty: floats', 900, 950) }),
-    nut: kind(Solid, { decayDaysAt20: v(400, 'assumption: a hard shell protects the kernel for many months'),  umami: v(0.3, 'assumption: roasted kernels taste savoury (Maillard products)', 0.1, 0.5), protein: v(0.162, 'g a gram: about 16% (nut kernels 10-25%: entry 123)', 0.1, 0.25), kcalPerG: v(6, 'kcal a gram of nut kernel (about 5.5-6.5)', 5.5, 6.5), water: v(0, 'dry (a few %: taken as none)'), residue: v(0.12, 'g a gram (0.02 g a kcal: entry 266)', 0.05, 0.2), density: v(1050, 'assumption', 900, 1200), hard: v(0.3, 'the kernel; the shell is far harder') }),
+    nut: kind(Solid, { shellForceN: v(2720, 'newtons of peak force this valley\'s nut needs to break. The species is NOT specified by the scenario, and the measured nuts chimpanzees crack span 2,720 to 12,500 N, so this takes the EASIEST measured value - the most generous assumption there is. No run may be read as showing that nuts are easy food: that is this number, not a finding. The range carries the whole span', 2720, 12500), decayDaysAt20: v(400, 'assumption: a hard shell protects the kernel for many months'),  umami: v(0.3, 'assumption: roasted kernels taste savoury (Maillard products)', 0.1, 0.5), protein: v(0.162, 'g a gram: about 16% (nut kernels 10-25%: entry 123)', 0.1, 0.25), kcalPerG: v(6, 'kcal a gram of nut kernel (about 5.5-6.5)', 5.5, 6.5), water: v(0, 'dry (a few %: taken as none)'), residue: v(0.12, 'g a gram (0.02 g a kcal: entry 266)', 0.05, 0.2), density: v(1050, 'assumption', 900, 1200), hard: v(0.3, 'the kernel; the shell is far harder') }),
     insect: kind(Solid, { protein: v(0.15, 'g a gram: about 15% fresh (termites 50-60% of dry weight)', 0.1, 0.2), kcalPerG: v(1.5, 'kcal a gram of termites as eaten (about 1.1-1.9)', 1.1, 1.9), water: v(0.6, 'termites about 55-70% water', 0.5, 0.7), residue: v(0.075, 'g a gram (chitin; 0.05 g a kcal: entry 266)', 0.03, 0.12), density: v(1050, 'assumption'), hard: v(0.05, 'soft: a blow or an edge meets almost no resistance (Mohs-like, out of 10)') }),
+    // The two living things that carry illness (entry 332). Neither is food and neither rots on the ground, so they state only what they
+    // are: small animals with a place in the world. Their matter is not in the valley's books - a mosquito is raised by water, insects and
+    // the warmth of a pool, below the level this model stops at, and it is eaten by birds and bats we do not simulate. Declared, not hidden.
+    mosquito: kind(Solid, { // Solid, as the termites above are: the Animal family is declared further down this same block
+       strikeReachM: v(0, 'a mosquito does not strike: it simply flies off'),
+       escapes: v(1, 'it flies: a hand closing on a cloud of them comes away with nothing'),
+       alive: v(1, 'a living animal: it is caught or killed, never taken up by the cupped handful'),
+       density: v(1000, 'assumption: a small soft-bodied insect, about the density of water'), hard: v(0.01, 'assumption: no resistance at all to a blow'), matterInBooks: v(0, 'declared: mosquitoes are raised and taken by things below the level this model stops at') }),
+    adder: kind(Solid, { strikeReachM: v(0.4, 'metres an adder can strike from where it lies: a puff adder strikes about a third to a half of its body length, and an adult is around a metre', 0.2, 0.7), alive: v(1, 'a living animal: it is caught or killed, never taken up by the cupped handful'), density: v(1050, 'assumption: a snake, about the density of flesh'), hard: v(0.1, 'assumption: soft-bodied'), matterInBooks: v(0, 'declared: the adders of a savanna live and die outside the valley\'s books') }),
     // Kinds of fruit (entry 327; the owner, 21 Dec 2026: "like how mango tastes different from banana"). Children of `fruit`: each inherits
     // everything and states only what is its own. Real East African savanna and woodland trees, not modern cultivars. No fossil list from
     // Gona names these, but plant taxa changed little over the last 7 million years in Africa, and reconstructing hominin plant foods from
@@ -77,7 +349,7 @@ const LAWS = (() => {
     // chewed when ill rather than eaten for food. It is bitter and the good it does comes days later, which is why it is a likely thing to
     // be copied rather than discovered alone.
     bitterPith: kind(Solid, { bitter: v(0.9, 'the pith is strongly bitter with vernonioside steroid glucosides, which is why it is not a food (Huffman & Seifu 1989)', 0.7, 1), kcalPerG: v(0.1, 'assumption: pith is chewed and the juice swallowed, so it feeds almost nothing', 0, 0.3), water: v(0.8, 'assumption: a green pith'), wormCure: v(0.45, 'assumption: the share of the worm load a day of chewing clears. Huffman and Seifu recorded recovery within about a day and a fall in the worm count, but no measured share; to be tested at both ends', 0.15, 0.8), decayDaysAt20: v(5, 'assumption: cut pith wilts in days') }),
-    berry: kind(Solid, { bitter: v(0.6, 'assumption: the poisonous berries taste bitter; toxicity and bitterness correlate only loosely (Glendinning 1994)', 0, 0.9) }),
+    berry: kind(Solid, { bitter: v(0.6, 'assumption: the poisonous berries taste bitter; toxicity and bitterness correlate only loosely (Glendinning 1994)', 0, 0.9), toxicity: v(0.73, 'assumption, anchored, NOT measured: no toxicity is published for the unnamed poisonous savanna berry this stands for. It is set so that the mouthful a person actually takes (0.3 of a square\'s worth) costs the 22 points of health the number cost when it was hand-typed into sim.js, so naming the property moves nothing in the world. What it DOES change, and should: the harm now follows the dose, where a nibble and a mouthful used to cost the same 22 - dose is the first fact of poisoning', 0.2, 2) }),
     pyrite: kind(Solid, { density: v(5000, 'kg/m3, pyrite 4,950-5,100', 4950, 5100), hard: v(0.63, 'Mohs 6-6.5 / 10', 0.6, 0.65), toughness: v(3000, 'assumption: brittle but heavy', 1000, 10000) }),
   };
   // the fruit kinds above are declared with no parent, then made children of `fruit` here, once it exists: they inherit everything it has
@@ -104,6 +376,13 @@ const LAWS = (() => {
     refFallPerHour: v(0.02, 'assumption: the share of items at the point of giving way that actually come down in an hour; set with the strengths above so that leaf and branch fall come out near the savanna records', 0.005, 0.1),
   };
   const rate = {
+    // What one step of moderate physical work costs, as a share of the day's whole energy need (the owner, 23 Dec 2026: mating "needs
+    // energy too"). A step is a quarter of an hour; moderate activity is about 3-6 METs against a resting 1 (the Compendium of Physical
+    // Activities bands: digging about 5, sexual activity about 3-6), so a step of it costs roughly (4 - 1) x 0.25 h of resting need, which
+    // is about an eighth of a day's resting burn over a 14-hour waking day. ASSUMPTION in its exact size, not in its existence: an act that
+    // moves a body cannot be free. The digging, climbing and swimming costs in sim.js are still hand-typed (0.15, 0.2, 0.15) and should come
+    // to read this instead - see docs/CAUSE-AUDIT.md.
+    moderateWorkPerStep: v(0.15, 'assumption, anchored: the share of a day\'s energy need spent in one 15-minute step of moderate physical work. Moderate activity runs about 3-6 METs against a resting 1 (Compendium of Physical Activities: digging about 5, sexual activity about 3-6, walking about 3.5), so a quarter-hour of it costs about three times resting for that quarter-hour. It is set to the 0.15 that digging, climbing and swimming were already hand-typed at, so naming the law moves nothing in the world; the range is the MET band those activities span', 0.05, 0.4),
     washImmersedHalfMin: v(15, 'assumption: wading or swimming carries off half of the loosenable, unstuck part of what is on the coat in about 15 minutes', 5, 60),
     washRainHalfMin: v(100, 'assumption: rain does about a seventh of what immersion does', 30, 600),
     dryHalfMin: v(30, 'assumption: a wet coat loses half its water in about 30 minutes in warm dry air; slower in humid air', 10, 120),
@@ -140,6 +419,13 @@ const LAWS = (() => {
     heatEMax: v(130, 'W, the most a haired body sheds by sweating and panting (107-160: Ruxton & Wilkinson, re-run by David-Barrett & Dunbar 2016)', 107, 160),
     heatLethal: v(42.5, 'C core, heatstroke death (people about 41.6-42; monkeys all died at 43.8)', 41.6, 43.8),
     heatHarm: v(40, 'C core, damage begins'),
+    // DEHYDRATION WEAKENS THE BODY (entry 352; the owner, 24 Dec 2026: "like cough, no saliva, dry mouth, blurry vision and weakness").
+    // The feeling of thirst was already built and already escalates - the drive vector carries 3 x thirst^2 plus a jolt of 1 below a tenth
+    // of the store. What was missing is that the BODY never changed: a person felt steadily worse and stayed exactly as able, right up to
+    // dying. These two laws put the measured part of that right, and only the measured part.
+    dryLethalLoss: v(0.17, 'share of body mass lost as water at which a person dies of thirst, so the scale a.w runs down (death is usually put at 15-20% of body mass lost as water; the model\'s store runs 100 to 0 over thirstDays). Needed because the performance evidence is quoted in % of BODY MASS lost and the model counts a store from 100 to 0: without this the two cannot be compared', 0.15, 0.2),
+    dryWorkStartLoss: v(0.02, 'MEASURED: share of body mass lost as water at which physical work capacity begins to fall. Endurance is impaired above about 2% body-mass loss, and the evidence is strongest IN HEAT (31-32 C, which is this valley): under 2% in temperate conditions and under 90 minutes there is little effect. Strength and power hold out longer, nearer 3%, but that comes from a secondary source and is not relied on here. NOT INCLUDED, deliberately: dim thinking and blurred sight. The 2018 meta-analysis in Medicine & Science in Sports & Exercise says in terms that "there is no clear threshold established" for cognitive impairment, its effect sizes are small (-0.28 above 2% against -0.14 below), and a review adds that under 3% without heat stress it is unlikely to show at all. The owner asked for blurry vision; the evidence does not carry it, so it is not built', 0.01, 0.04),
+    dryWorkCostRise: v(0.3, 'assumption, the SIZE of the effect, not its existence: how much more a given piece of work costs a fully dehydrated body than a watered one. No study measured the energy cost of effort against water loss; what is measured is that endurance falls. This model has no separate stamina, so a loss of work capacity can only show as effort costing more. Both ends are to be run', 0.1, 0.8),
     apeTurnoverMlPerKcal: v(2.8, 'mL of water turned over a kcal spent, great apes (Pontzer et al. 2021: about 2.79)', 2.6, 3.0),
     // Water on the land (hydro.js, entry 288): one evaporation law for every open or near-surface store, driven by the weather; one
     // seepage law by what the store's floor is made of. Potential evaporation rises about 6% a degree (the saturation vapour pressure,
@@ -157,7 +443,7 @@ const LAWS = (() => {
     sandCatch: v(15, 'assumption: a sand bed takes the run-off of about 15 times its own area (so about 20 mm of rain fills it)', 5, 40),
     holeCatch: v(15, 'assumption: a tree hole takes the rain running down about 15 times its opening (stemflow; about 10 mm fills it)', 5, 40),
     sandStoreMm: v(300, 'assumption: water a full sand bed holds (porosity about 0.3 over about 1 m)', 100, 600),
-    holeDepthMm: v(150, 'assumption: water depth of a full tree hole', 50, 400),
+    holeDepthMm: v(175, 'MEASURED (entry 347, 23 Dec 2026, replacing an assumption of 150 mm over 50-400): surveyed tree-hole water depths run 3-32 cm, so 30-320 mm, and the default is the middle of that. Volumes reported alongside agree in scale: most natural holes hold under 1 litre and some large ones over 50 (Methods in Ecology, insect sampling in forest ecosystems; same range in the Megaloprepus literature), 0.05-0.6 L at Tripura, 10-2300 mL in an Indian survey. How long the water then LASTS is not a number anybody needs to look up: it follows from this depth, holeShade and the evaporation law above', 30, 320),
     holeShade: v(0.9, 'assumption: a hole in a trunk is a little shaded', 0.5, 1),
     // Plants (entry 289): every plant part moves toward what soil water and warmth allow, by one growth law (plants.js), at its own pace
     // given in real days (the environment clocks of entry 233; docs/design/environment-timescales.md).
@@ -221,7 +507,23 @@ const LAWS = (() => {
   if (typeof HOMININ !== 'undefined') kinds.Hominin = kind(Hominin, own(HOMININ));
   // Illnesses of the time (entry 303, illness.js), each behind its own switch
   const illness = {
-    malariaDaily: v(0.03, 'assumption: daily chance of a new bout at the warmth optimum, wet ground, no immunity; gives about 30-50% of the young infected at a time with 30-day bouts (wild chimpanzees 30-50% infected: faecal surveys, PMC9515101)', 0.01, 0.08),
+    // Malaria has a cause, and the cause is a mosquito (the owner, 22 Dec 2026: "so they just getting malaria in thin air? there should
+    // always be reason"). Before this, a bare daily chance read warmth and wet soil, so a hominin alone in a dry valley with no standing
+    // water and nobody infected still came down with malaria. The chain now is: water stands -> larvae grow in it -> biting females emerge
+    // -> one bites somebody who already carries the parasite -> it ripens inside her over a measured number of warm days -> she bites
+    // somebody else. No water, no mosquitoes. Nobody infected, nothing to catch.
+    mosqLarvalDaysAt28: v(9.5, 'days from egg to biting adult at 28 C, the optimum for larval growth: Craig et al. development model d(T) = 1/(0.00554T - 0.06737), which gives about 10 days at 28 C; water in a breeding pool runs 4-6 C warmer than the air above it (Kenya field study, PMC2912924)', 7, 14),
+    mosqLarvalMinT: v(16, 'C: below this, larvae do not develop (the same lower threshold used for the parasite; An. gambiae larval growth ceases well below the 28 C optimum)', 14, 18),
+    mosqWaterWarmerC: v(5, 'C that standing water runs above the air above it, which speeds larval growth more than air temperature suggests (4-6 C measured in Kenyan breeding habitats, PMC2912924)', 4, 6),
+    mosqPerWaterSquare: v(40, 'assumption: biting females a night raised by one square (6.25 ha) of standing water at the growth optimum. No density per area of water was found; the figure is set so that a camp beside water meets a biting rate of the order measured in African villages (tens of bites a person a night) and is checked against the entomological inoculation rates below, not fitted to them', 5, 200),
+    mosqDailySurvival: v(0.85, 'assumption: share of adult biting females that survive a day. No field value was found in the sources searched; classical transmission models use 0.8-0.9, and the parasite can only be passed on by a mosquito that survives its whole ripening period', 0.7, 0.93),
+    mosqFlightSquares: v(2.4, 'squares (250 m each) that emerging females spread from their water: mean dispersal 654 m for An. arabiensis and 510 m for An. funestus by mark-release-recapture in Tanzania (PMC10516982), most within 0.5-1 km', 1, 6),
+    mosqBitesPerNight: v(3, 'assumption: bites one person takes in a night from a square holding the reference mosquito density. Entomological inoculation rates across Africa run from 62 infective bites a person a year (Ghana) to 1,077 (Cameroon), which this and the infectious share together have to reproduce', 0.5, 20),
+    parasiteDegreeDays: v(111, 'degree-days above the lower threshold that the parasite needs inside the mosquito before it can be passed on (the classical degree-day model for P. falciparum: D = 111, Tmin = 16 C). At 24.5 C that is about 13 days, and a mosquito that dies first passes on nothing', 100, 120),
+    parasiteMinT: v(16, 'C: the lower temperature threshold for parasite development inside the mosquito (the classical degree-day model)', 14, 18),
+    mosqPickUp: v(0.3, 'assumption: chance a mosquito biting an infected ape picks the parasite up. Gametocyte carriage varies widely and no ape figure was found', 0.1, 0.6),
+    apeStartInfected: v(0.4, 'share of the founding band already carrying the parasite, standing for the ape childhood we do not simulate: wild chimpanzees run 30-50% infected on faecal surveys (PMC9515101), and infection is asymptomatic or at least non-lethal in them', 0.3, 0.5),
+    malariaDaily: v(0.03, 'SUPERSEDED by the mosquito chain above; kept only so the old number is not lost from the record', 0.01, 0.08),
     malariaDays: v(30, 'assumption: a bout lasts about a month (chronic, low-grade in apes)', 10, 90),
     malariaOptT: v(24.5, 'C: infection probability in wild chimpanzees peaks near 24.5 C (Nature Comms Biol 2022, s42003-022-03962-0)', 23, 26),
     malariaWidthT: v(5, 'assumption: C either side of the optimum where transmission falls to about a third', 3, 8),
@@ -230,7 +532,18 @@ const LAWS = (() => {
     wormHalfDays: v(180, 'assumption: half the worm load is lost in about 6 months without new infection (nodular worms live months to years)', 60, 400),
     wormUptakePerHour: v(0.004, 'assumption: load picked up an hour of eating where dung lies, in wet weather', 0.001, 0.02),
     wormCost: v(0.05, 'assumption: a full worm load costs about 5% of the day\'s energy (hosts reallocate energy to fight helminths: baboons, PMC7540947)', 0.01, 0.15),
-    biteRatePerYear: v(0.0044, 'snakebites a person a year on the ground: Samburu nomads, Kenya, 2.2% bitten in 5 years (research.rug.nl, snakebite prevalence)', 0.002, 0.02),
+    // A snakebite has a cause too, and the cause is a snake lying where somebody puts a foot. Before this, a flat yearly rate struck people
+    // on grass with no snake anywhere in the world.
+    snakePerHa: v(0.075, 'adult puff adders a hectare, from 75 g a hectare of Bitis arietans biomass across three habitats at Lamto savanna, Cote d\'Ivoire (core.ac.uk/download/199281411), at about 1 kg an adult. One 250 m square is 6.25 ha, so about one snake every other square', 0.02, 0.2),
+    snakeNightShare: v(0.75, 'share of a puff adder\'s ambushes that happen at night: 18 of 24 recorded on video in the field', 0.6, 0.9),
+    snakeAmbushDays: v(10, 'days a puff adder lies in one ambush before moving: field work reports waiting for extended periods, sometimes days or weeks', 3, 30),
+    // What used to stand here was snakeTreadChance: a flat 0.02 chance, every 15-minute step, that a person sharing a square with an adder
+    // came within its reach. That square is 62,500 m2 and the step repeats 96 times a day, so it gave 142 bites a person a year against a
+    // real 0.0044 - 32,000 times too high - and it was never checked, though its own note claimed it had been. The chance of coming close is
+    // no longer assumed: it is swept corridor over the area of the square, from subst.adder.strikeReachM and phys.squareM, and it is zero for
+    // somebody who does not cross any ground. Only the share below is unknown.
+    snakeStrikeShare: v(0.0033, 'share of close passes - a foot brought within an adder\'s strike reach - that end in a bite. Most passes end in nothing: videography of wild ambushers shows most prey entering strike range are never struck (Glaudas & Alexander; reviewed in Clark 2016), a puff adder trodden on will often remain motionless rather than strike (British Herpetological Society Bulletin 26, 1988, on why so many bites follow inadvertent treading), and snakes offered an escape take it (model-hand trials). No measured share exists for a large non-prey animal, so this is FITTED to the one real rate in the chain, 0.0044 bites a person a year (biteRatePerYear, Samburu), the geometry giving 1.33 close passes a person a year in this world: the owner\'s rule is that an unknown may be tuned to a real-record target written down first, and every fit is reported (docs/ASSUMPTIONS.md, "Numbers anchored or fitted to a real-record target"). It is an UPPER bound on the adder\'s own share, because the Samburu rate counts bites by every snake and this world has only adders. The range is ten-fold either way; the evidence caps it well below a half', 0.0003, 0.03),
+    biteRatePerYear: v(0.0044, 'snakebites a person a year on the ground, from Samburu nomads, Kenya, 2.2% bitten in 5 years (research.rug.nl, snakebite prevalence). This is the real-record target that snakeStrikeShare is fitted to, so the model\'s bite rate agrees with it BY CONSTRUCTION and is no longer an independent check: what still checks the mechanism is the share of bites falling at night (snakeNightShare) and the share that kill (biteDeath) against the clinical record', 0.002, 0.02),
     biteDeath: v(0.1, 'assumption: share of untreated bites that kill (Samburu with some treatment: about 6% of bites; untreated puff adder and cobra bites more)', 0.05, 0.25),
     carcassShare: v(0.05, 'assumption: share of plant-eaters dying of something other than hunters whose carcass carries a deadly germ (anthrax kills grazers in savannas, mostly late in the dry season; no share found)', 0.01, 0.2),
     carcassCatch: v(0.3, 'assumption: chance that eating from such a carcass makes one ill', 0.1, 0.8),
@@ -256,9 +569,39 @@ const LAWS = (() => {
     cancerWasting: v(0.25, 'assumption: share added to the day\'s energy use at the end of that course (wasting)', 0.1, 0.5),
     heatPullStart: v(0.3, 'assumption: felt heat (0-1) above which the inborn pull to cool shade begins; moving to a comfortable temperature is an innate behaviour in warm-blooded animals (PMC5503995), and the heat-sensing cells are responsive from birth (PMC1280572), but no threshold figure exists', 0.15, 0.5),
     heatPullStrength: v(3, 'assumption: how strongly that pull weighs against hunger, thirst and fear (the old, unregistered value); tested at both ends', 1, 6),
+    // What a hand and an arm can do (entry 333). Force comes from muscle, which the body model already tracks: a muscle's pull goes with
+    // its cross-section, so with its mass to the power two-thirds. The anchor is a grown human hand, and ape muscle is stronger for its
+    // size - chimpanzee muscle fibres give about 1.35 times the force of human ones, measured directly (UMass Amherst; the older claims of
+    // a five-fold difference are discarded).
+    flowsBelowViscosity: v(1000000, 'mPa.s below which a substance flows and will not hold a shape. Set at a million (1,000 Pa.s): far above anything that is plainly a liquid - water 0.9, blood 4, honey 14,095 (Anton Paar) - and far below the 1e12 that solids carry as a sentinel meaning "does not flow at all". Nothing in this world sits between the two, so where in that gap the line falls changes nothing today; it is written here so that honey, which does flow, is not mistaken for a solid', 10000, 1e9),
+    wetGrainHoldN: v(3, 'assumption: newtons of cohesion a cupped handful of soaked grains gains from the water between them - the reason wet sand can be carried and dry sand cannot. No measured figure found; the range covers from barely holding to a firm clod', 0.5, 10),
+    grainsHoldFromWet: v(0.25, 'assumption: how wet the ground must be, as a share of its store, before loose grains hold together in the hand at all', 0.1, 0.5),
+    gripNPerMuscle23: v(52, 'assumption, anchored: newtons of one-handed grip per (kg of muscle)^(2/3). A muscle\'s pull goes with its cross-section, so with mass^(2/3); the constant is set so that a 70 kg adult carrying about 30% muscle (21 kg) comes out near 400 N, which is a grown man\'s grip. Whole-body muscle is a crude stand-in for the forearm that actually does the gripping, which is why this is an assumption with a wide range and not a measurement', 30, 80),
+    apeMuscleFactor: v(1.35, 'chimpanzee muscle fibres produce about 1.35x the force and power of human fibres, measured at the fibre (UMass Amherst); early hominins sit at the ape end', 1.1, 1.6),
+    oneArmLiftShare: v(0.35, 'assumption: share of its own body weight a primate can lift and carry in one hand, well below what it can hang from with both arms', 0.15, 0.6),
+    // Containment (entry 333; the owner, 22 Dec 2026: "in future they made an enclosure to put water in, it should contain, like physics
+    // of containment"). A hollow thing holds what is poured into it because of its SHAPE, and keeps it because of what its walls are made
+    // of. Neither is a list: a form states the volume of its hollow, and the wall's own substance says whether the liquid seeps out. So
+    // the day anything hollow comes to exist in this world - a gourd, a shell, a lined pit - it carries water with no further code.
+    reposeDampAt: v(0.3, 'assumption: how wet the ground must be, as a share of its store, for grains to be at their steepest. Below this they are dry and slide at their own angle; above it they go on getting wetter until they are soaked and slump. The two ends are measured and the turn between them is not', 0.15, 0.5),
+    wallSeepsAboveAbsorb: v(0.2, 'assumption: a wall whose substance soaks up more than this share of its own weight in water lets the liquid seep out through it rather than holding it. Stone (0) and a shell hold; wood (0.05) holds for a while; leaves (0.6) soak instead of containing', 0.05, 0.5),
+    openVesselLossPerStep: v(0.02, 'assumption: share of an open vessel\'s liquid lost in a 15-minute step to spilling and slopping as it is carried, before any seeping through the wall', 0, 0.2),
+    // What CLINGS (entry 333; the owner, 22 Dec 2026: "how about honey or stickyness to fingers"). A third way to carry something, needing
+    // no hollow and no heap: it sticks to whatever touched it. Pull a surface out of a liquid and a film comes away on it, and the film is
+    // thicker the more viscous the liquid - which is why honey comes away on a finger and water does not. The film grows as the two-thirds
+    // power of viscosity (the Landau-Levich relation for a surface drawn out of a liquid, with the speed and the surface tension folded into
+    // the anchor below). Anchored at one end only: honey leaves a film about a millimetre thick, which anybody can see. At the other end the
+    // law was NOT fitted, and it gives water 1.6 micrometres - which is what a water film on skin really is. That agreement is the check.
+    clingFilmMmAtHoney: v(1, 'millimetres of film left on a surface drawn out of honey. An assumption, anchored on something observable: honey visibly coats a finger about a millimetre deep. Honey itself is 7,400-14,100 mPa.s at 20 C (Anton Paar 14,095; a Peruvian study of industrialised honey 7,430; Yanniotis et al. 2006 range 421-23,405 across samples), so the anchor carries that spread', 0.3, 3),
+    clingHoneyViscosity: v(14095, 'mPa.s: the viscosity the film above was measured against (Anton Paar, blended flower honey at 20 C). NCERT Class 11 Physics, table 9.2, uses honey as its own standing example of a viscous fluid', 7400, 23405),
+    clingViscosityPower: v(0.667, 'the film drawn out of a liquid goes as the two-thirds power of the capillary number, and so as viscosity to the two-thirds at a fixed speed and surface tension (Landau-Levich). Not an assumption: a relation', 0.6, 0.7),
+    handAreaM2: v(0.009, 'square metres of palm an adult hand offers, about 100 square centimetres, scaled by body size. This is the rim of the heap a flat hand can hold', 0.005, 0.015),
+    handGapMm: v(2, 'assumption: millimetres of gap between closed fingers. Anything finer than this runs out of a cupped hand, which is why water and dry sand cannot be CONTAINED in one - though a heap still stands on the flat of it', 0.5, 5),
+    armReachM: v(0.55, 'assumption: metres from shoulder to fingertip for a grown hominin of about 40 kg, scaled by body size. A bare hand reaches, but it also TOUCHES: the thing taken is against the skin, which is why a long means is different in kind and not only in degree', 0.4, 0.75),
+    handVolumeL: v(0.08, 'litres a cupped grown hand holds (about 50-100 mL), scaled by body size', 0.04, 0.12),
     fallPerNight: v(0.0003, 'assumption: chance a night of a fall from the sleeping tree: about one in 9 years (Taï: 12 falls observed in 17 years in one community, an undercount; Kibale: 10% of found corpses died of falls: PMC10550937)', 0.0001, 0.002),
   };
-  return deep({ phys, fall, fruitKinds: FRUITKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, species, kinds, illness });
+  return deep({ phys, fall, fruitKinds: FRUITKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness });
 })();
 const LV = (o) => o.v; // the value of a law entry
 // which areas run under the laws (--laws, and --laws-mask to switch areas one at a time for attribution tests): body 1, food 2,
@@ -273,6 +616,53 @@ const LW = (part) => {
   return on;
 };
 const STEP_MIN = () => (24 * 60) / DAY; // minutes in one model step
+// What a hollow holds (entry 333; the owner, 22 Dec 2026: "like if hand or plate is flat it wont, but id has cavity water will fill in
+// it. generalise it"). A liquid stays where the surface is lower than what is around it, and it fills to the lowest point of the rim.
+// So what a thing holds is its own SHAPE and nothing else: the depth of its hollow times the area that hollow covers. Flat is depth zero
+// and holds nothing, whether it is a hand, a plate or a slab of stone.
+//
+// This is one law for every hollow in the world, and the world is full of them: a pan in the ground, a hole in a tree, a scoop dug in a
+// sand bed, and whatever anybody ever hollows out. Each of those is coded separately today, in its own units - the pans work in mm over a
+// 250 m square, which is this same sum with the numbers rearranged. They should all come to read this instead; that is written down in
+// docs/CAUSE-AUDIT.md rather than half-done here.
+const cavityLitres = (depthM, areaM2) => Math.max(0, depthM || 0) * Math.max(0, areaM2 || 0) * 1000;
+// What will HEAP above the rim (the owner, 22 Dec 2026: "now sand can sit on flat surface but how much scoop will be depends on the curve
+// or flatness, so its not just for water everything someone tries to contain"). A liquid lies flat and needs a wall to stop it. Grains do
+// not: they stand in a cone as steep as their own angle of repose, which is why dry sand sits on a flat palm where water runs straight off.
+// The cone over a rim of area A: height = radius x tan(angle), volume = A x height / 3.
+const heapLitres = (areaM2, reposeDeg) => {
+  const A = Math.max(0, areaM2 || 0), r = Math.sqrt(A / Math.PI);
+  return ((A * r * Math.tan(((reposeDeg || 0) * Math.PI) / 180)) / 3) * 1000;
+};
+// How steep this substance stands, given how wet the ground is. Damp grains stand steepest - the water between them pulls them together -
+// and soaked ones slump again, because the water then carries them apart. Both ends are measured; the turn between them is declared.
+const reposeAt = (sub, wet) => {
+  const dry = sub && sub.reposeDryDeg ? LV(sub.reposeDryDeg) : 0;
+  if (!(dry > 0)) return 0; // it does not heap at all
+  const damp = sub.reposeDampDeg ? LV(sub.reposeDampDeg) : dry,
+    soaked = sub.reposeSoakedDeg ? LV(sub.reposeSoakedDeg) : dry,
+    peak = LV(LAWS.illness.reposeDampAt),
+    w = clamp(wet ?? 0, 0, 1);
+  return w <= peak ? dry + ((damp - dry) * w) / peak : damp + ((soaked - damp) * (w - peak)) / (1 - peak);
+};
+// What clings to a surface of this area when it is drawn out of the substance: a film, thicker the more viscous the substance.
+// Nothing else is needed for honey to come away on a finger and water not to.
+const clingKg = (sub, areaM2) => {
+  const mu = sub && sub.viscosity ? LV(sub.viscosity) : 0,
+    dens = sub && sub.density ? LV(sub.density) : 1000;
+  if (!(mu > 0) || !(areaM2 > 0)) return 0;
+  // A solid carries 1e12 as a SENTINEL meaning "does not flow at all", not as a measured viscosity. Read as a measurement it would give
+  // a stone a film 170 metres thick, which is how this law was caught being wrong. Only something that really flows leaves a film.
+  if (mu >= LV(LAWS.illness.flowsBelowViscosity)) return 0;
+  const mm = LV(LAWS.illness.clingFilmMmAtHoney) * Math.pow(mu / LV(LAWS.illness.clingHoneyViscosity), LV(LAWS.illness.clingViscosityPower));
+  return mm * 0.001 * areaM2 * dens;
+};
+// Everything a means can hold of a substance: what fits in its hollow, plus what will stand in a heap above the rim.
+const heldLitres = (depthM, areaM2, sub, wet) => cavityLitres(depthM, areaM2) + heapLitres(areaM2, reposeAt(sub, wet));
+// and whether it KEEPS what it holds, which is the wall's doing, not the shape's: a substance that soaks up more than its share lets the
+// liquid seep away through it instead of holding it
+const wallHolds = (sub) => !(sub && sub.absorb && LV(sub.absorb) > LV(LAWS.illness.wallSeepsAboveAbsorb));
+
 // How anything rots (entry 316; one law, not a rule per thing). Living breakdown runs faster when it is warm - about twice as fast for each
 // 10 C, the Q10 rule the carcass rule already used - and needs water: a bone-dry thing barely rots at all. So each substance states only how
 // long it takes at 20 C when wet, and this returns the share that breaks down in one step. Before this, meat followed the real law while

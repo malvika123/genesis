@@ -145,6 +145,35 @@ function buildWorld(cfg) {
         KINDS.push(JSON.parse(JSON.stringify(EXTRA_HUNTERS[name])));
         KBIO.push(bioOf(KINDS[KINDS.length - 1]));
       }
+    // --theropithecus (24 Dec 2026): the large grass-eating monkey that the flag review found missing from a world whose own record
+    // calls it one of the three dominant large mammals. Its own switch, like the giant hyena's, so the world can be run with and
+    // without it - its effect is genuinely two-sided (a competitor for the same foods, but also prey that draws predators off the
+    // hominins, and another primate to watch) and must be measured rather than argued.
+    // THE OTHER TWO PRIMATES, added 24 Dec 2026 ("add the colobines and papio too"). Driven off the same table rather than written out three
+    // times: each has its own on/off switch and its own --<name>-n dial for the TOTAL number, and each is placed in groups of its own `band` size,
+    // so the dial changes how many groups there are and not how big a group is.
+    for (const [key, flag] of [
+      ['rhinocolobus', 'rhinocolobus'],
+      ['papio', 'papio'],
+    ]) {
+      if (!cfg[key]) continue;
+      KINDS.push(JSON.parse(JSON.stringify(EXTRA_PRIMATES[key])));
+      const n = cfg[key + 'N'];
+      if (n) KINDS[KINDS.length - 1].startN = Math.max(1, Math.round(+n));
+      KBIO.push(bioOf(KINDS[KINDS.length - 1]));
+      used(flag);
+    }
+    if (cfg.theropithecus) {
+      KINDS.push(JSON.parse(JSON.stringify(EXTRA_PRIMATES.theropithecus)));
+      // --theropithecus-n N: the band size is an assumption on a gelada analogue, so it must be runnable at both ends. The band is placed as one
+      // group of this size (K.band), not as the default herds of five.
+      // --theropithecus-n N sets the TOTAL number, not the band size: the band stays 45 (the measured gelada mean) and spawnKind starts a fresh
+      // band every 45, so 45 is one band, 135 is three, 270 is six. Changing the total is the question worth running; changing the band size is a
+      // separate one, and conflating them would make a run uninterpretable.
+      if (cfg.theropithecusN) KINDS[KINDS.length - 1].startN = Math.max(1, Math.round(+cfg.theropithecusN));
+      KBIO.push(bioOf(KINDS[KINDS.length - 1]));
+      used('theropithecus');
+    }
   }
   if (ERA === 'hominin' && cfg.humanFertility) KBIO[0].fert = PERSON_BIO.fert; // the old rule, for comparison: fertility ends at 60% of life, as in people
   if (ERA === 'hominin' && cfg.cycleWaitYears) KBIO[0].cd = Number(cfg.cycleWaitYears) * TY; // (renamed 18 Dec 2026: it shared the key nursingYears with the nursing setting below, so the runner's default 0 switched nursing off in every run since entry 251) entry 251 (off): the wait after a birth in years; chimpanzee mothers do not cycle for 3.9 years at Gombe and 4.6 at Mahale (Deschner et al. 2007); model default 2.25
@@ -282,7 +311,10 @@ function buildWorld(cfg) {
   SOC.mealSleep = cfg.mealSleep ?? 2; // how much faster tiredness builds with a full stomach (an assumption: tested 0 and 4)
   SOC.preyMap = cfg.noPreyMap !== true && !(cfg.preyMap === false && cfg.fromPage === true); // on by default since entry 83 (the owner, 14 Nov 2026: without it plant-eaters died out in 12 of 24 worlds); --no-prey-map: a few single animals, the old rule // the land's antelope and buffalo as kg per square, shown as one herd per square near anyone (off: a few single animals, the old rule)
   SOC.preyLevel = cfg.preyLevel ?? 5000; // mean kg of hoofed prey per km² where it lives (an assumption: 1,000–10,000 across African parks)
-  SOC.buffShare = cfg.buffaloShare ?? 0.5; // buffalo's share of that weight (an assumption: tested 0.25 and 0.75)
+  SOC.buffShare = cfg.buffaloShare ?? 0.12; // CORRECTED 24 Dec 2026 (was 0.5, which the evidence contradicts): buffalo is 17.6% of wild herbivore
+  // biomass at Loliondo (365 of 2,073 kg/km2, Watson, Graham & Parker 1969) and under 13% for the whole long-grass group in the Serengeti, while
+  // wildebeest alone exceeds 60% (Frank et al. 1998). Real range 0.05-0.20; 0.12 is its centre. Buffalo dominates only in Ngorongoro Crater after
+  // the 1974 livestock eviction - an enclosed, competitor-released case, not a savanna.
   SOC.preyRegrow = cfg.preyRegrow ?? 0.3; // how fast the prey regrows, per life-year, at low numbers (an assumption: tested 0.1 and 0.6)
   SOC.preyZone = cfg.preyZone ?? 1;
   SOC.rotByKg = cfg.rotPerBite !== true; // the chance of falling sick from rotting meat follows the kg eaten (off: 0.35 at every bite)
@@ -301,7 +333,11 @@ function buildWorld(cfg) {
   SOC.follow = cfg.follow ?? 0; // entry 161: pull toward own kind seen a little way off, harder the farther (0 = none, the old rule; an assumption)
   SOC.valleyRainMm = cfg.valleyRainMm ?? 0; // entry 229 (0 = as the record): millimetres of rain in a valley year, with --weather-year
   SOC.petMm = cfg.petMm ?? 2000; // entry 229: potential evaporation, mm a year (central Afar about 2000, Copernicus 2024; Gona itself not found)
-  SOC.soilCapMm = cfg.soilCapMm ?? (cfg.valley ? 330 : 120); // entry 229: millimetres of plant-available water that one unit of soil moisture stands for (an assumption)
+  SOC.soilCapMm = cfg.soilCapMm ?? (cfg.valley ? 180 : 120); // CORRECTED 24 Dec 2026 (the valley was 330, above every published figure): the Hadar
+  // Formation floodplain paleosols are 'mostly Vertisols' (Campisano & Feibel), and plant-available water in the top metre of Vertisol profiles is
+  // about 110-250 mm (FAO, citing Virmani et al. 1982), with central Ethiopian mapping over 0-150 cm giving a MEAN OF 122 mm (range 1-237).
+  // 330 exceeded the top of that band by a third and was 2.7x the measured mean, while the model's own non-valley default of 120 matched it almost
+  // exactly. 180 is the midpoint of the FAO band; both ends (120 and 250) should be run. entry 229: millimetres of plant-available water that one unit of soil moisture stands for (an assumption)
   SOC.clkRoot = (cfg.envClock ?? !!cfg.valley) || cfg.clkRoot ? 1 : 0; SOC.clkGrass = (cfg.envClock ?? !!cfg.valley) || cfg.clkGrass ? 1 : 0; SOC.clkLeaf = (cfg.envClock ?? !!cfg.valley) || cfg.clkLeaf ? 1 : 0; // entry 233: --env-clock sets all three; the parts can be tested alone
   SOC.envClock = (cfg.envClock ?? !!cfg.valley) ? 1 : 0; // entry 233 (off): slow environment rates on the valley year: roots about two years, grass about 12 weeks, young leaves weeks
   SOC.pans = (cfg.pans ?? !!cfg.valley) ? 1 : 0; // entry 240 (off): water stands only in low-lying pans, and lasts
@@ -417,6 +453,9 @@ function buildWorld(cfg) {
   SOC.emptyEat = cfg.emptyEat ?? 0; // entry 220 (off = 0): extra effort cost of an eat step that finds nothing
   SOC.hungerMate = cfg.hungerMate ?? 0; // entry 218 (off = 0): how much hunger lowers the pull to mate (full at starvation, nil above 70% energy)
   SOC.hungerSearch = cfg.hungerSearch ?? 0; // entry 216 (off = 0): the pull to keep walking the same way while hungry with no food in sight
+  SOC.crossAlarm = !!cfg.crossAlarm; // --cross-alarm (entry 357): danger learned from seeing ANOTHER species hurt or killed (off by default)
+  SOC.thirstSearch = +(cfg.thirstSearch ?? 0) || 0; // --thirst-search K (entry 351): the thirst twin of --hunger-search (off = 0)
+  SOC.dryWork = !!cfg.dryWork; // --dry-work (entry 352): a body short of water does a given piece of work at a higher cost (off by default)
   SOC.fatF = cfg.fatF ?? 1; // entry 213 (off = 1): how many times as many days of reserve a female's energy store holds
   SOC.fertCond = cfg.fertCond ?? 0; // entry 208 (off by default): a female's chance of conceiving rises with her month-average energy, from 0 at 45 to full at this value
   SOC.condDays = cfg.condDays ?? 30;
@@ -657,6 +696,11 @@ function makeBand(ppl = ag.filter((a) => a.sp === 0)) {
     a.age = Math.min(a.age, Math.round(a.lf - 2 * TY));
     a.nh = grownUnits(a);
     a.found = true;
+    // Entry 332: the parasite has to come from somewhere. A founding band stands for hominins raised by ape parents in a world that
+    // already had malaria in it, and wild chimpanzees run 30-50% infected on faecal surveys (PMC9515101), with infection asymptomatic
+    // or at least non-lethal in them. So a real share of the founders arrive already carrying it - the same declared exception as the
+    // ape childhood we do not simulate. Nobody born in this world is given it: they can only be bitten by a mosquito that got it here.
+    if (SOC.malaria && rnd() < LV(LAWS.illness.apeStartInfected)) { a.malN = 1; a.mal = Math.round(LV(LAWS.illness.malariaDays) * DAY * rnd()); }
   });
   const women = ppl.filter((a) => a.sex && a.age >= 18 * yr && a.age < 46 * yr),
     men = ppl.filter((a) => !a.sex && a.age >= 18 * yr && a.age < 60 * yr);

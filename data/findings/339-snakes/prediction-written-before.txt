@@ -1,0 +1,45 @@
+Entry 339 — snakebite: the rate a world really produces against the real record
+Written before the arm was run. 22 December 2026.
+
+The owner asked: "snakes shouldn't be every where, no?"
+
+WHAT WAS MEASURED FIRST (so these are findings, not guesses)
+  33.8% of the valley's squares carry an adder.      measured, seed 11, real world
+  142 bites a person a year.                          measured, seed 11, 30 days
+  the real rate: 0.0044 a person a year (Samburu).    already in the laws as biteRatePerYear
+  1.33 close passes a person a year by geometry.      measured, seed 11, 60 days, snakes off
+  after the fix, 38 bites remained: 38 of 38 were hominins GRABBING adders bare-handed, 0 from treading.
+
+WHAT CHANGED
+  1. snakeTreadChance (a flat 0.02 per step per square) is gone. The chance of a foot coming within
+     reach is now swept corridor over the area of the square, from subst.adder.strikeReachM and the
+     new phys.squareM. Somebody who crossed no ground is not at risk from an ambusher at all.
+  2. snakeStrikeShare = 0.0033 — the share of close passes that end in a bite. FITTED to
+     biteRatePerYear, and recorded as a fit. It is an upper bound on the adder's own share, because
+     the Samburu rate counts every snake and this world has only adders.
+  3. An adder is no longer offered to a bare hand as a thing to pick up. A camouflaged ambusher
+     cannot be chosen. Only a means longer than its reach lifts it.
+  4. A bare hand reaching into grass for something ELSE can still close on one: a circle of the
+     snake's reach over the area of the square, and a hand that closes on an adder is struck.
+  5. The strike was written out twice. The treading path now calls the one snakeStrike law.
+  6. The two causes of a bite are counted apart (bitesTrod, bitesReached), which the code's own
+     comment already claimed.
+
+GUESSES, now, before the year is run
+  - Hominin deaths from snakebite over a year fall from 9 in 62 days to ZERO or one.   90%
+  - The band STILL dies out inside the year. Snakebite was not the cause of the collapse —
+     a probe with snakes switched off already fell 25 -> 9 by day 60.                   80%
+  - "Its wounds" deaths fall too, because a bite that does not kill takes 20 hp and
+     0.8 of pain, and most of those wounds were bites.                                  70%
+  - Thirst deaths (4 of 25) do NOT fall: nothing here touches water.                   85%
+  - The biggest remaining killer of hominins is wounds or thirst, not snakes.          65%
+  - Fish hunger stays the largest single cause of death in the world (84 of 153
+     in entry 338): nothing here touches fish.                                          90%
+  - Feeding hours stay near 3.5 h: this changes no food.                               80%
+  - Peak population still does not grow above the 25 founders inside a year.           60%
+
+IF THESE ARE WRONG
+  If deaths do not fall, the snake was not the mechanism and the collapse is elsewhere — do not
+  revert the geometry to get the old number back. The geometry is right whatever the survival says:
+  142 bites a person a year against a measured 0.0044 was wrong by 32,000 times, and the law's own
+  note had claimed it was checked.
