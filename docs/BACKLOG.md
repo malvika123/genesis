@@ -1215,3 +1215,191 @@ hominins are the prey that cannot run away from a change that helped everything 
 proves little on its own. The interaction is the interesting claim and it is the least established: it needs the
 five-seed set before it is believed. Written down now so the claim is on record with its weakness attached,
 rather than repeated later as though it had been measured properly.
+
+## "Animals cannot watch each other": what it means, and what is already there (24 Dec 2026, entry 366)
+
+The owner's design: *"all living animals should inherit from evolution too, but how they attain it is as per
+their learning."* Checked properly, because that design is two-thirds built already.
+
+**WHAT IS THERE, VERIFIED BY MEASUREMENT AND NOT BY READING CODE.** Every creature has a brain and every one
+learns from what happens to IT. Sum of |a.lw| over three days, seed 11:
+
+| | brain change in 3 days |
+|---|---|
+| Person | 20.72 |
+| Theropithecus | 1.67 |
+| Rhinocolobus | 1.32 |
+| Hare | 0.73 |
+| Papio | 0.13 |
+| Hyena | 0.02 |
+
+So "attain it by learning" already holds for animals, about an order of magnitude slower than for a person.
+(An earlier probe of this read `a.w` and got 0.00 for everyone including the Person, which would have been
+reported as "animals do not learn". The weights are `a.lw`. Checking a probe against a case whose answer is
+already known - the Person - is what caught it.)
+
+**WHAT IS NOT THERE: an animal is never an OBSERVER.** `src/sim.js:3001`, in `watchOthers()`:
+
+```js
+for (const o of ag) {
+  if (o === v || o.sp !== 0 || o.dead || o.gone || o.asleep || !o.has) continue;
+```
+
+`o` is the watcher and `v` the one hurt. `o.sp !== 0` skips every non-hominin. When something is hurt the model
+lists it, and then every PERSON near enough to see learns that it was dangerous. No animal is ever in that loop.
+**A monkey watches a leopard kill its own band-mate in front of it and learns nothing** - next day, same place,
+same leopard, same mistake, for ever. Teaching is the same: it runs only between hominins.
+
+`--cross-alarm`, built earlier today, widened only the other side of this: the VICTIM may now be any species, so
+a hominin can learn from seeing a monkey die. The monkeys still learn nothing from each other, and nothing from
+the hominins.
+
+**SO THE PIECE TO BUILD, after the inheritance fix:** let `watchOthers()` run for every species, so a young
+monkey learns from its band as a child learns from the camp. Then `--cross-alarm` stops being a special case and
+becomes what it should always have been - a consequence of the design, not an exception to it.
+
+**WHAT TO WATCH WHEN IT IS BUILT.** Today's neck result is the warning: giving every species an all-round view
+helped the PREDATORS most and cost the hominins 2.5x their predator deaths. Social learning across all species
+may do the same - a leopard that learns from another leopard's failures hunts better too. Predict it first, run
+both arms, and expect the hominins' advantage to be smaller than it looks.
+
+## Evolution in this world has never run once, and the theory says less than hoped about learning feeding back into it (24 Dec 2026, entry 367)
+
+The owner asked whether the evolution side could be learned properly - "can you read books on it... what PhD
+holders study" - because the design is *"all living animals should inherit from evolution too, but how they
+attain it is as per their learning."* Two answers, and the first outranks the second.
+
+**1. THE GENETIC SYSTEM IS COMPLETE AND HAS NEVER OPERATED.** Inherited, mutated at each birth: `vl` vocal
+control, `pg` the urge to point, `sh` the pleasure of shared attention, `al` care for others' young, `pb` whom
+one copies, `cf` how far one follows the crowd, `nm` a neutral marker read by nothing (the drift control), and
+the brain LAYOUT itself, which "is inherited and can evolve: units move, regions can be copied". That is
+heritable variation plus mutation plus differential survival - natural selection, fully built.
+
+And from the test suite's own output, unprompted: **"nobody was born in 120 days in this world."** Selection
+needs generations and there have been ZERO. Gestation is 226 days; the band is down to about 10 of 25 by day 60.
+**No reading list changes this: evolution cannot run in a world where nothing is born.** That is the binding
+constraint on the whole evolutionary half of the design, and it is the same constraint as entry 355.
+
+**2. ON THE THEORY, AND IT IS MORE SCEPTICAL THAN EXPECTED.** The body of work that bears on "inherit from
+evolution, attain by learning" is the Baldwin effect and genetic assimilation. What the current literature
+actually says:
+
+- The two are **different mechanisms and are routinely confused** (Crispo 2007, *Evolution*). The Baldwin effect
+  retains or INCREASES plasticity; genetic assimilation DECREASES it. They point opposite ways.
+- Waddington's own 1959 experiment, the classic demonstration, "does not conclusively demonstrate genetic
+  assimilation, but rather appears to demonstrate the Baldwin effect" (Crispo 2007).
+- **"At present there appears to be no clear empirical evidence for the Baldwin effect."**
+- Scheiner et al. 2017 simulated genetic assimilation as Waddington posited it and found it "will not occur or is
+  unlikely to occur", because replacing plasticity with fixed genetic effects takes far longer than an
+  environment stays stable.
+
+**WHAT THAT MEANS FOR THE DESIGN, and it is a correction worth making before building.** There are two readings
+of "inherit from evolution, attain by learning":
+
+- **Inherit the CAPACITY, learn the CONTENT.** Standard, well supported, and *already what this model does*:
+  `pb`, `cf`, `vl` and the brain layout are inherited; what a creature actually knows is learned in its lifetime.
+- **Learned things becoming inherited.** Seductive, and NOT supported - no clear evidence for the Baldwin effect,
+  and genetic assimilation unlikely on real timescales. Building this would be building something the evidence
+  does not have.
+
+So the design is right as it stands and should not be extended toward the second reading. CLAUDE.md: verify
+every claim before building, **including the owner's own ideas**. This is one of those.
+
+**WHAT A PROPER GROUNDING WOULD ADD** (none of it blocked by the above): population genetics (selection, drift,
+mutation-selection balance - the `nm` neutral marker is already the drift control), quantitative genetics and
+heritability, the Price equation for partitioning selection, life-history theory, levels of selection, and
+niche construction. Of these, **life-history theory is the one that bites now**: gestation, weaning and maturity
+are exactly the numbers standing between this band and a single birth.
+
+## What Stearns 1977 says about how we are working (24 Dec 2026, entry 368)
+
+The owner downloaded Stearns, S.C. 1977, "The Evolution of Life History Traits: A Critique of the Theory and a
+Review of the Data", *Ann. Rev. Ecol. Syst.* 8:145-171 (JSTOR scan, complete, 27 pages). Read for what bears on
+this project. Four things, and three of them are about METHOD rather than about hominins.
+
+**1. PREDICTION OVER COMPARISON - the project's own rule, stated as the field's weakness.**
+> "The logic of comparison is weaker than the logic of prediction, which should be used wherever feasible.
+> Placing evolutionary predictions at risk has not been popular. Evolution moves slowly and biologists are
+> impatient."
+
+CLAUDE.md already demands a prediction written before a run. Stearns is saying the field mostly does not do
+this. It is worth knowing that the practice is a strength and not an overhead - today it is what forced the
+record that every prediction about `--look-walking` was wrong.
+
+**2. MANY REPLICATES, OR NOTHING - a theoretical basis for the five-seed rule.**
+> "The results obtained from any particular experiment that appears to settle down to 'good' behavior may stem
+> from a series of random events converging on a unique endpoint. Each repetition of the experiment will give a
+> different result. In such cases, order and generality only emerge when one deals with the distribution of
+> results from a large number of replicates."
+
+This is about life histories with multiple stable equilibria, which is exactly what a band that sometimes dies
+out and sometimes does not looks like. It is a reason to distrust the three-seed neck result and the one-seed
+class-by-class breakdown, both recorded today with that caveat attached.
+
+**3. A COMMON CURRENCY FOR LIFE-HISTORY TRAITS, which is the tool this project lacks.** Lewontin, via Stearns:
+an increase in *r* from 0.30 to 0.33 took either 780 -> 1350 eggs, OR a drop in age at maturity from 12 to 9.8
+days with no change in fecundity. "Thus an additional 570 eggs were equivalent to 2.2 fewer days maturation
+time; both added 0.03 units of *r*." Traits become comparable in units of *r* through Lotka's equation,
+`1 = integral from A to W of e^(-mx) lx bx dx`, where A is age at maturity and W age at last reproduction.
+
+**WHY THIS MATTERS HERE:** our 226-day gestation, 4-year weaning and 10-year maturity are each defended
+SEPARATELY by chimpanzee analogy, and nothing checks whether they are mutually consistent, or which of them the
+band's survival is most sensitive to. This gives a way to ask that instead of guessing.
+
+**4. r- AND K-SELECTION IS NOT SOMETHING TO BUILD ON.**
+> "In short, the theory of r- and K-selection contains a serious, and to my way of thinking fatal, flaw."
+
+"K is not a population parameter, but a composite of a population, its resources, and their interaction. Calling
+K a population trait is an artifact of logistic thinking, an example of Whitehead's Fallacy of Misplaced
+Concreteness." Worth recording because r/K is the version of life-history theory taught at school level, and it
+is the one a non-specialist would most likely reach for.
+
+**5. AND A PROBLEM WE ALREADY HAVE, NAMED AS A KNOWN AMBIGUITY: choice of time scale.** Stearns asks whether to
+use relative (generation time) or absolute (solar time) scales, and shows two barnacles that look quite
+different in absolute time and quite similar in generation time. This project has an open audit saying slow
+environment rates run about 122x too fast in a valley year
+(`docs/design/environment-timescales.md`), and a hominin whose generation time is ten valley years. The
+mismatch is not a bug peculiar to us; it is a recognised ambiguity in the field, and it should be decided
+deliberately rather than inherited from whichever unit each law was written in.
+
+## TIME SCALE: a year is 3 simulated days for a hominin and 365 for the weather (24 Dec 2026, entry 369)
+
+Found while checking our life-history numbers against PanTHERIA. `docs/ASSUMPTIONS.md:16` says it plainly and
+it had not been carried through into how results are read:
+
+> "A year is squeezed into 3 simulated days (`TY` = 288 steps), but each day keeps a real day's 24 hours
+> (`DAY` = 96 steps of 15 min)"
+
+**So `TY` is 288 STEPS, not days.** Every life-history number is in years and is correctly scaled:
+
+| | in the config | in years | in SIMULATED days |
+|---|---|---|---|
+| gestation | 0.62 x TY = 179 steps | 0.62 | **1.9** |
+| weaning | 0.4 x mat | 4.0 | 12 |
+| maturity | 10 x TY | 10 | 30 |
+| able to conceive (smat) | 14 x TY | 14 | 42 |
+| lifespan | 60 x TY | 60 | 180 |
+
+**TWO CONSEQUENCES, both of which change how today's work should be read.**
+
+**1. "No child has ever been born because gestation is 226 days and mean survival is 184" is a UNITS
+CONFUSION and should not be repeated.** `src/sim.js:1659` sets `fem.preg = { due: tick + Math.round(S.gest) }`
+and `tick` counts STEPS, so a pregnancy lasts 179 steps - under two simulated days. There is nothing
+arithmetically impossible about it. Something else stops births, and the real cause is still unknown. A run is
+under way to find whether anyone conceives at all.
+
+**2. Every "60-day run" in this session was 20 HOMININ YEARS.** The neck arms, the monkey arms, the water
+census - all of them. "11 of 25 alive after 60 days" means eleven alive after twenty years, which is a very
+different statement and a far less alarming one. The deaths-per-arm comparisons still stand, because both arms
+used the same scale; the plain-language summaries given during the session do not.
+
+**3. AND THIS IS THE 122x, EXACTLY.** `docs/design/environment-timescales.md` records that slow environment
+rates run about 122 times too fast in a valley year. 365 / 3 = 121.7. The weather, soil and plants run on a
+365-day year while a hominin's year is 3 simulated days, so a hominin lives sixty years inside half a weather
+year. That audit item is not a collection of separate rate errors; it is one time-scale decision, visible as a
+single ratio.
+
+**STEARNS 1977 NAMED THIS AS A STANDING AMBIGUITY OF THE FIELD** (entry 368): whether to use a relative
+(generation time) or absolute (solar time) scale, with two barnacles that look different in absolute time and
+alike in generation time. We are running both at once, on the same world, and that is the choice to make
+deliberately.
