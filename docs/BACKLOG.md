@@ -1187,3 +1187,31 @@ encounters, foraging range, water, and whether any of the predation numbers mean
 the evidence for the mechanism is anatomy, not a measured vigilance rate. Switching it off because it costs
 hominins lives would be tuning toward survival, which CLAUDE.md forbids. What it exposes - that our predators
 were being held back by an unrealistic restriction on their vision - is worth knowing.
+
+### Why the hominins die, answered properly (24 Dec 2026, added to entry 364)
+
+The owner asked *"why are hominis dying because of the neck?"* The first answer given - "predators hunt better"
+- was asserted, not tested: the hominin-only run proved only that the effect came from NON-hominins, not which
+ones. Taking the classes apart on seed 13, 60 days, everything else identical:
+
+| who gets the neck | survivors | killed by a predator |
+|---|---|---|
+| nobody | 11 | 2 |
+| hominins only (sp 0) | 11 | 2 |
+| plant-eaters only (sp 1) | 11 | 2 |
+| predators only (sp 2) | 10 | 4 |
+| **everyone** | **7** | **9** |
+
+**THE HOMININS ARE NOT DYING BECAUSE OF THEIR OWN NECK. Their neck changes nothing at all** - that arm is
+bit-for-bit identical to no neck. Nor does giving every antelope, buffalo, hare and monkey a neck touch them.
+
+**The parts do not add up, and that is the finding.** Predators alone cost 2 extra deaths; prey alone cost
+none; both together cost 7. An interaction, not a sum. The explanation that fits: when prey can see all round
+they escape more, so the predators go hungry - and a hungry predator that can also see all round turns to the
+hominins, who gained nothing from their own necks because they are moving in only one awake step in eleven. The
+hominins are the prey that cannot run away from a change that helped everything else.
+
+**CAVEAT, and it is a real one: one seed per arm.** The 9 stands out clearly, but 4 against 2 is two deaths and
+proves little on its own. The interaction is the interesting claim and it is the least established: it needs the
+five-seed set before it is believed. Written down now so the claim is on record with its weakness attached,
+rather than repeated later as though it had been measured properly.
