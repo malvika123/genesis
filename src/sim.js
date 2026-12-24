@@ -66,16 +66,6 @@ function sim() {
     pop[a.sp]++;
     popK[a.k] = (popK[a.k] || 0) + 1;
     const S = a.S;
-    if (globalThis.__RD && a.sp === 0 && a.sex && a.age >= S.smat && fertileAge(a)) {
-      const D = globalThis.__RD; D.n = (D.n || 0) + 1;
-      if (a.asleep) D.asleep = (D.asleep || 0) + 1;
-      else { if (!(a.e > 45)) D.lowEnergy = (D.lowEnergy || 0) + 1;
-             if (!(a.w > 40)) D.lowWater = (D.lowWater || 0) + 1;
-             if (a.cd !== 0) D.cooldown = (D.cooldown || 0) + 1;
-             if (a.preg) D.pregnant = (D.pregnant || 0) + 1;
-             if (!receptive(a)) D.notReceptive = (D.notReceptive || 0) + 1;
-             if (a.e > 45 && a.w > 40 && a.cd === 0 && !a.preg && receptive(a)) D.READY = (D.READY || 0) + 1; }
-    }
     a.rd =
       !a.asleep &&
       !a.herd && // a herd's young come from the map's regrowth, not from the one animal shown
