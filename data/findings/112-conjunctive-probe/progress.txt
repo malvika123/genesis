@@ -1,0 +1,5 @@
+22:52 k-today done: 0.3 1.0
+23:00 k-today done: 0.5 0.7
+00:13 k-one done: 0.3 1.0
+01:03 k-one done: 0.5 0.7
+01:03 all done

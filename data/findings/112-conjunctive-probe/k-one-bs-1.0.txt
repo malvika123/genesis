@@ -1,0 +1,9 @@
+# chain probe, 20 brains, brain size 1 (64 units), budget 175200 steps (10.0 real-length years of waking); the world's squeezed childhood = 2880 steps
+conj 2 combination (cue + context): learned by 0/20; median -; each: - - - - - - - - - - - - - - - - - - - -
+conj 2 control (one input per combination): learned by 0/20; median -; each: - - - - - - - - - - - - - - - - - - - -
+conj 4 combination (cue + context): learned by 0/20; median -; each: - - - - - - - - - - - - - - - - - - - -
+conj 4 control (one input per combination): learned by 0/20; median -; each: - - - - - - - - - - - - - - - - - - - -
+conj 8 combination (cue + context): learned by 0/20; median -; each: - - - - - - - - - - - - - - - - - - - -
+conj 8 control (one input per combination): learned by 0/20; median -; each: - - - - - - - - - - - - - - - - - - - -
+conj 12 combination (cue + context): learned by 0/20; median -; each: - - - - - - - - - - - - - - - - - - - -
+conj 12 control (one input per combination): learned by 0/20; median -; each: - - - - - - - - - - - - - - - - - - - -

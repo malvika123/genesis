@@ -1,0 +1,9 @@
+# chain probe, 20 brains, brain size 0.5 (32 units), budget 175200 steps (10.0 real-length years of waking); the world's squeezed childhood = 2880 steps
+conj 2 combination (cue + context): learned by 20/20; median 0.15 real yr (2667 steps); each: 2692 2001 13934 46947 2667 30466 12710 3729 2136 4687 56060 2001 2001 2001 2001 4323 2146 2001 2001 2096
+conj 2 control (one input per combination): learned by 20/20; median 0.12 real yr (2085 steps); each: 2001 2001 2001 2504 2001 2416 2001 2001 2132 4698 24013 2001 3022 2001 2657 6701 2001 3223 2001 2085
+conj 4 combination (cue + context): learned by 18/20; median 1.13 real yr (19724 steps); each: 63174 9157 70884 13197 12272 25519 19909 - - 29615 58690 10909 13033 8713 19724 21665 7642 20311 17180 19181
+conj 4 control (one input per combination): learned by 20/20; median 0.12 real yr (2085 steps); each: 2092 2001 2001 2001 2001 2001 2200 2050 6529 4039 3325 2934 2001 2142 2085 2001 2145 3072 2023 2001
+conj 8 combination (cue + context): learned by 16/20; median 0.91 real yr (16013 steps); each: 11216 30770 - 11614 13101 44473 13125 - - 44350 54316 13974 11350 25782 - 16013 84008 15345 11829 50714
+conj 8 control (one input per combination): learned by 20/20; median 0.19 real yr (3246 steps); each: 4343 3842 11810 2599 3059 2311 9404 4033 3231 2847 7912 2855 14819 3246 2315 15735 6637 2634 2291 2981
+conj 12 combination (cue + context): learned by 16/20; median 1.65 real yr (28923 steps); each: 130570 22143 - 14102 127337 13530 163397 - 8087 18621 - - 57134 28923 17097 92006 28250 51426 13054 47110
+conj 12 control (one input per combination): learned by 20/20; median 0.22 real yr (3914 steps); each: 6586 3914 22640 3233 3642 2850 2409 8903 2355 10228 3659 7135 4365 2774 4393 3272 4280 2532 3435 9356
