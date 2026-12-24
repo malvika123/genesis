@@ -488,7 +488,20 @@ const LAWS = (() => {
   const hear = (lo, hi, fb, tb, src) => ({ lo: v(lo, src), hi: v(hi, src), fb: v(fb, src), tb: v(tb, src) });
   const Animal = { name: 'Animal', metabolicExp: v(0.75, 'Kleiber: metabolic rate scales as body mass^0.75'), bodyWater: v(0.6, 'share of body weight that is water, mammals about 55-65%', 0.55, 0.65), hearing: null };
   const Mammal = kind(Animal, { name: 'Mammal', coreT: v(37, 'C, typical mammal core temperature', 36, 39) });
-  const Primate = kind(Mammal, { name: 'Primate', eyesForward: v(1, 'primates have front-facing eyes (stereoscopic vision)') });
+  // PRIMATE now carries a hearing curve (24 Dec 2026). It had none, so it inherited Animal's `hearing: null` - the value Fish carries, meaning
+  // DOES NOT HEAR IN AIR. That was harmless while only Hominin descended from it, because Hominin declares its own; it becomes a trap the moment
+  // any other primate joins the tree. Figures are Old World monkey, since every primate in this world is a catarrhine:
+  //   28 Hz - 34.5 kHz at 60 dB: the Japanese macaque, the widest 60 dB range of the 19 primates Heffner tested.
+  //   CONFLICT RECORDED, NOT HIDDEN: NC3Rs puts the 60 dB upper limit for rhesus and long-tailed macaques at about 42 kHz, well above the 34.5 kHz
+  //   measured for the Japanese macaque. Different species or different method; unresolved, so the measured Heffner figure is used and the higher
+  //   one noted. Heffner 2004 also states that low-frequency testing was never carried far enough to establish a lower limit for the BABOON at all.
+  //   Best frequency 8 kHz is INFERRED, not measured: no macaque best-frequency figure was found, and the anchor is Heffner's "Old World monkeys
+  //   hear roughly an octave higher than humans at high frequencies" applied to the human 4 kHz on Hominin below. Threshold at best: NOT FOUND, 0.
+  const Primate = kind(Mammal, {
+    name: 'Primate',
+    eyesForward: v(1, 'primates have front-facing eyes (stereoscopic vision)'),
+    hearing: hear(28, 34500, 8000, 0, 'Old World monkey: Japanese macaque 28 Hz-34.5 kHz at 60 dB, the widest of 19 primates (Heffner 2004). the two sources disagree on the upper limit and the measured Heffner figure is the one used: NC3Rs puts rhesus and long-tailed macaques nearer 42 kHz. Heffner 2004 also never established a LOWER limit for the baboon, testing not having gone far enough. Best frequency INFERRED, not measured: an octave above the human 4 kHz, from Old World monkeys hearing about an octave higher than humans. Threshold at best: NOT FOUND, left at 0'),
+  });
   const Hominin = kind(Primate, { name: 'Hominin', sweetPull: v(8, 'the pull to eat when food that can be eaten is in reach, scaled by hunger (the long-standing value; hunger is what drives eating)', 4, 12), tastePref: v(2, 'assumption: how much more a sweet or savoury food pulls than a bland one, on top of the hunger pull (newborns prefer sweet and accept savoury innately: Steiner 1979, 1987). A preference, NOT a gate: a hungry animal eats what is there whatever it tastes like', 0, 4), tasteFull: v(0.3, 'assumption: a taste this strong (sweetness or savouriness x amount) gives the full pull', 0.1, 0.6), bitterCaution: v(3, 'assumption: bitter makes the mouth cautious, not refusing (bitterness signals caution: Glendinning 1994; newborns grimace at bitter: Steiner 1979)', 1, 6), putridAversion: v(3, 'inborn aversion to decay smells (pathogen avoidance; innate in fish and mice: Hussain et al. 2013; chimpanzees and bonobos avoid faeces: Sarabian et al. 2017); strength as entry 266 (an assumption)', 1, 6), hearing: hear(31, 17600, 4000, -10, 'human hearing: Heffner 2004; chimpanzee close (Sci Rep 2023)') });
   const Herbivore = kind(Mammal, { name: 'Herbivore', eyesForward: v(0, 'grazers and browsers have eyes on the sides of the head (wide view for watching)'), hearing: hear(23, 35000, 8000, 0, 'plant-eaters, from cattle 23 Hz-35 kHz at 60 dB (Heffner & Heffner 1983); best level an assumption; a hare would hear higher (rabbits about 96 Hz-49 kHz), not yet split') });
   const Carnivore = kind(Mammal, { name: 'Carnivore', eyesForward: v(1, 'hunters have front-facing eyes (judging distance to prey)'), hearing: hear(48, 40000, 4000, -5, 'cat low limit 48 Hz (Heffner & Heffner 1985); top lowered as in tigers; best level an assumption') });
@@ -503,7 +516,19 @@ const LAWS = (() => {
       if (typeof K[k] === 'number') o[k] = v(['mat', 'life', 'gest'].includes(k) ? +(K[k] / yr).toFixed(3) : K[k], src + ' (config.js, sources there)');
     return o;
   };
-  if (typeof HKINDS !== 'undefined') for (const K of Object.values(HKINDS)) if (K && K.n) kinds[K.n] = kind(species[K.sp] || Animal, own(K));
+  // EVERY kind table joins the tree, not only HKINDS (24 Dec 2026; the owner: "everything in homisim world need to follow the inheritance
+  // design"). Before this, 7 of 19 kinds were in it: the six in HKINDS plus Hominin. The three extra hunters, six extra herbivores and three
+  // primates were outside it altogether, so their body laws came from nowhere and nothing could check them.
+  // AND A KIND MAY NOW NAME ITS FAMILY. It used to inherit from `species[K.sp]`, which is the CLASS - how the engine routes the animal in code -
+  // so a monkey filed as sp 1 was handed the Herbivore branch and its `eyesForward: 0`, eyes on the sides of the head. `Primate` was defined,
+  // exported, and used by nothing but the hominin. `family` separates the two meanings: what an animal IS, from how the engine treats it.
+  const FAMILIES = { Animal, Mammal, Primate, Hominin, Herbivore, Carnivore, Fish };
+  for (const T of [typeof HKINDS !== 'undefined' ? HKINDS : null, typeof EXTRA_HUNTERS !== 'undefined' ? EXTRA_HUNTERS : null, typeof EXTRA_HERBIVORES !== 'undefined' ? EXTRA_HERBIVORES : null, typeof EXTRA_PRIMATES !== 'undefined' ? EXTRA_PRIMATES : null])
+    if (T) for (const K of Object.values(T)) {
+      if (!K || !K.n) continue;
+      if (K.family && !FAMILIES[K.family]) throw new Error('kind ' + K.n + ' names family "' + K.family + '", which is not a family: ' + Object.keys(FAMILIES).join(', '));
+      kinds[K.n] = kind(FAMILIES[K.family] || species[K.sp] || Animal, own(K));
+    }
   if (typeof HOMININ !== 'undefined') kinds.Hominin = kind(Hominin, own(HOMININ));
   // Illnesses of the time (entry 303, illness.js), each behind its own switch
   const illness = {

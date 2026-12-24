@@ -424,6 +424,7 @@ const EXTRA_PRIMATES = {
   rhinocolobus: {
     sp: 1,
     n: 'Rhinocolobus',
+    family: 'Primate', // it IS a primate: front-facing eyes and the Old World monkey hearing curve, not the grazer's side-eyed view that sp 1 was handing it
     look: 'Herbivore', // PLACEHOLDER, same as Theropithecus: there is no monkey sprite. In docs/BACKLOG.md.
     extra: 1,
     // MASS: DECLARED ASSUMPTION inside a measured bracket, not a measured figure. No kg estimate for Rhinocolobus itself was found. A genus-level
@@ -468,6 +469,7 @@ const EXTRA_PRIMATES = {
     sp: 1, // SP 1 IS WRONG IN ONE WAY AND RIGHT IN THE REST: a baboon is an omnivore that takes small prey, and sp 1 is the plant-eater class.
     // sp 2 (hunter) would be further off - a baboon does not live by hunting. Recorded rather than hidden: the model has no omnivore class.
     n: 'Papio',
+    family: 'Primate', // it IS a primate: front-facing eyes and the Old World monkey hearing curve, not the grazer's side-eyed view that sp 1 was handing it
     look: 'Herbivore', // PLACEHOLDER
     extra: 1,
     // MASS: the best-supported of the three. Modern Papio mean body mass is 18.5 kg (Bettridge and Dunbar 2012), and the reconstructed Papio
@@ -496,6 +498,7 @@ const EXTRA_PRIMATES = {
   theropithecus: {
     sp: 1,
     n: 'Theropithecus',
+    family: 'Primate', // it IS a primate: front-facing eyes and the Old World monkey hearing curve, not the grazer's side-eyed view that sp 1 was handing it
     look: 'Herbivore', // PLACEHOLDER: there is no monkey sprite yet. Recorded in docs/BACKLOG.md - the owner's rule is that every new
     // mechanism gets its page view in the same step, and this one is owed one.
     extra: 1,

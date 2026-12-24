@@ -334,7 +334,11 @@ function sense(a, x, night) {
           // faces of one's own species are recognised: input 4); an animal in the water (8); otherwise by its eyes and its movement - front-
           // facing eyes (hunters judge distance with them) or coming closer (the looming signal, reacted to without learning) fill input 5;
           // a large animal with eyes on the sides fills input 3. Whether it is dangerous or good to eat is left to learning.
-          const own = o.k === a.k && o.sp === a.sp, SPo = LAWS.species[o.sp] || LAWS.species[0];
+          // SPo: the body laws of the creature BEING SEEN. It read LAWS.species[o.sp] - the CLASS - so every kind in a class looked alike to the
+          // eye, and the per-kind tree LAWS.kinds was ignored even for the kinds that were in it. That is the line that gave three primates
+          // grazers' eyes in the sense channels: a monkey filled input 3, "a large animal with eyes on the sides", exactly as an antelope does.
+          // Now the kind's own entry is preferred where there is one, and the class remains the fallback.
+          const own = o.k === a.k && o.sp === a.sp, SPo = (o.S && o.S.n && LAWS.kinds && LAWS.kinds[o.S.n]) || LAWS.species[o.sp] || LAWS.species[0];
           if (own) { const q = cl * hid; if (x[b + 4] < q) x[b + 4] = q; }
           else if (water[i] || o.sp === 3) { const q = cl * (a.sp === 0 ? nwE : 1) * hid; if (x[b + 8] < q) x[b + 8] = q; }
           else {
