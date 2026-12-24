@@ -1810,3 +1810,38 @@ sitting in the engine with nothing currently supporting it: it needs re-measurin
 - a test that FAILS when the band gets too few distinct female-cycles, the true count of chances at a child;
 - both on several seeds, since one band's few women are too few to show anything reliably - a caution the existing
   test already states and acts on, averaging over four seeds.
+
+## THE ONE-YEAR RUN: extinct at 91.6 hominin years, never one conception (25 Dec 2026, entry 380)
+
+Prediction written first (`docs/design/prediction-one-year.txt`). Seed 11, real-world preset, valley,
+365 simulated days asked for = 121 hominin years.
+
+```
+day   0 (hominin year  0): 25 alive       day 150 (year 50): 3 alive
+day  30 (hominin year 10): 15 alive       day 180 (year 60): 3 alive
+day  60 (hominin year 20):  9 alive       day 210 (year 70): 1 alive
+day  90 (hominin year 30):  4 alive       day 270 (year 90): 1 alive
+day 120 (hominin year 40):  3 alive       EXTINCT at day 274 = 91.6 hominin years
+
+conceptions 0        matings 901        distinct females that mated 4
+```
+
+**MY PREDICTION WAS WRONG.** I predicted about 7 conceptions over the year, reasoning from entry 378's rate
+of 0.30 chances a year. **Zero.** The reason is the one the prediction named as the failure case: the band
+collapses first - 22 of 25 dead by hominin year 30 - so the mature females that rate assumed were never there
+to use their cycles. **The run therefore CANNOT answer whether conception works, and must not be read as
+evidence that it does not.** It answers a different and more urgent question.
+
+**901 MATINGS AND NOT ONE CHILD IN 91.6 YEARS.** Four females mated at all, out of twelve founders. This is
+entry 377's point in its sharpest form: matings are not chances, and 901 of them bought nothing.
+
+**THE REAL RESULT IS THE DYING, AND IT IS FAST.** Twelve of 25 gone in ten hominin years, 22 of 25 in thirty.
+A band losing its members this fast cannot be rescued by any change to reproduction: even a perfect fertile
+window needs two adults alive at once. **This vindicates the standing instruction - stabilise the population
+before anything else - and retires reproduction as the thing to work on.**
+
+**A DEFECT IN MY OWN MEASUREMENT, recorded so it is fixed before the next run.** The script reported
+`deaths: 0`, which is plainly false after 25 hominins died. It read `a.death || a.dcause` on `state().ag`,
+and neither field exists or dead agents do not stay in that list. **So this run produced no causes of death -
+the single most useful number it could have given - and the next run must take the causes from wherever the
+engine really records them.** No conclusion about thirst or hunger can be drawn from this run.
