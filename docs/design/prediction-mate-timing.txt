@@ -1,0 +1,37 @@
+PREDICTION, written before the run (24 Dec 2026, entry 373 follow-up)
+
+QUESTION
+  The mating autopsy showed 932 matings, 104 in the fertile window, 1 conception in 20 hominin years.
+  Matings cluster at cycle position 1-4; fertility is 6.3-10.3 of a 28.4-step cycle.
+  Why do they land at the wrong end of the window?
+
+HYPOTHESIS (H1): the male's wait after mating.
+  SOC.maleWaitH = 1 hour = 4 steps. The fertile window is 3.95 steps. They are the same size.
+  If a female is mated as soon as she becomes receptive (position ~1-2) the males go on cooldown and
+  come back at ~5-6, just as fertility begins at 6.3 - so this mechanism is NOT obviously fatal, and
+  the arithmetic above is the reason to doubt H1 before testing it. Stated honestly: I expect H1 to FAIL.
+
+ALTERNATIVE (H2): opportunity, not cooldown.
+  She mates about 1.15 times per cycle (932 matings / 4 females / 203 cycles). If the brain chooses
+  A_MATE only rarely, the single mating of a cycle falls wherever the first opportunity falls - early -
+  and the fertile part passes unused. Under H2 the male wait makes no difference.
+
+WHAT WILL BE MEASURED (one seed, 20 simulated days = 6.7 hominin years, two arms)
+  arm A: maleWait = 1   (the default, 4 steps)
+  arm B: maleWait = 0.25 (1 step - males essentially always available)
+  Recorded in both: total matings, matings falling in the fertile window, the share, conceptions,
+  the mean cycle position at mating, and distinct females mating.
+
+PREDICTIONS, committed in advance
+  If H1 is right: arm B's share of matings in the fertile window rises clearly above arm A's
+     (A about 11%, B heading toward the 38% that uniform mating across the receptive window would give),
+     and conceptions rise with it.
+  If H2 is right: the share barely moves (within a couple of points), the mean cycle position at mating
+     stays near 2, and conceptions stay near zero in both arms.
+  My expectation: H2. I expect the male wait to make little or no difference, because a male freed at
+     step 5-6 is free exactly when fertility starts.
+
+WHAT WOULD MAKE ME WRONG EITHER WAY
+  If arm B shifts the share and raises conceptions, H1 stands and the fix is the male wait.
+  If neither arm produces a conception, the run is too short to decide and that must be said, not
+  dressed up as a null result.
