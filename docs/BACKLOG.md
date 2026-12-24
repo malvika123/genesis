@@ -1704,3 +1704,36 @@ the sub-conditions recorded separately is now in flight to say which.**
 a.sex` but `ovulating()` tests only `SOC.cycle && a.sp === 0`. For a male, or for a female whose `sex` is not
 truthy, the two disagree about whether the cycle applies at all. Both are called on `fem` here, so this is not
 yet implicated - recorded so it is not lost.
+
+## THE MECHANISM FOUND: 932 matings are not 932 chances at a child (25 Dec 2026, entry 377)
+
+Follows 376. Measured by extending the `__MATE` diagnostic only - behaviour untouched - and reading the internals
+of `conceptive()` at the moment of mating.
+
+**WHAT THE ENGINE PRINTED.** Twelve consecutive matings inside the fertile window:
+
+```
+id 21  cycle#10  h=0.9640  conceptive=false     x12, identical
+```
+
+**The same female, the same cycle, the same hash, twelve times.** `conceptive()` is deliberately a hash of
+(who she is, which cycle it is) so that no random number is drawn and worlds stay reproducible - see the comment
+at `sim.js:2800`. The consequence was not intended: **once a cycle is decided not-conceptive, every mating in
+that cycle is refused.** Her 0.9640 lost a single coin flip and stays lost for the whole cycle.
+
+**SO THE HEADLINE NUMBER WAS MEANINGLESS.** "932 matings, 104 in the fertile window" (entry 373) counts the same
+opportunity over and over. The real currency is **distinct (female, cycle) pairs** - one ovulation, one chance -
+and a run with 267 window-matings may hold only a handful. A measurement counting the distinct pairs is in flight.
+**This also means the 34-vs-1 arithmetic in entry 373 was wrong**: it multiplied cycles by matings as if each
+mating were an independent trial, which `conceptive()` guarantees it is not. The biology of one chance per cycle
+is right; the bookkeeping that reported it was not.
+
+**CORRECTION, mine, from this same run.** I said in entry 377's predecessor that `tick` includes the 365-day
+spinup and so cycle numbers start near 1233. **It does not** - the engine printed `cycle#10` three simulated days
+in. The spinup does not advance the mating clock. Nothing rests on it (the hash tests 19.9% in both ranges), but
+it was stated as fact and was not checked.
+
+**WHAT IS STILL OPEN.** Whether the number of distinct female-cycles is itself too low. Two to four females of
+six mature ever mate at all, and that - not the mating rate - is what bounds births. If the distinct-pair count
+comes back near 20 with 0 conceptive, the hash is unlucky on this seed and more seeds are needed; if it comes
+back near 2, the band is mating in almost no distinct cycles and the question becomes why so few females breed.

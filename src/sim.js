@@ -1648,7 +1648,17 @@ function sim() {
           { const cp = cyclePos(fem); M.dbgN = (M.dbgN||0)+1;
             if (cp >= SWELL - FERT) M.dbgLo = (M.dbgLo||0)+1;
             if (cp < SWELL) M.dbgHi = (M.dbgHi||0)+1;
-            if (cp >= SWELL - FERT && cp < SWELL) { M.dbgWin = (M.dbgWin||0)+1; if (conceptive(fem)) M.dbgConc = (M.dbgConc||0)+1; }
+            if (cp >= SWELL - FERT && cp < SWELL) { M.dbgWin = (M.dbgWin||0)+1; if (conceptive(fem)) M.dbgConc = (M.dbgConc||0)+1;
+              M.dbgSOC = SOC.conceive; M.dbgCC = SOC.cycleChance; M.dbgFC = SOC.fertCond;
+              M.dbgPairs = M.dbgPairs || new Set();
+              M.dbgPairs.add(fem.id + ':' + Math.floor((tick + fem.cyc) / CYC));
+              if (conceptive(fem)) { M.dbgGood = M.dbgGood || new Set(); M.dbgGood.add(fem.id + ':' + Math.floor((tick + fem.cyc) / CYC)); }
+              M.dbgRows = M.dbgRows || [];
+              if (M.dbgRows.length < 12) {
+                let hh = (Math.imul(fem.id, 2654435761) ^ Math.imul(Math.floor((tick + fem.cyc) / CYC) + 1, 2246822519)) >>> 0;
+                hh = Math.imul(hh ^ (hh >>> 15), 2246822507) >>> 0; hh = (hh ^ (hh >>> 13)) >>> 0;
+                M.dbgRows.push({ id: fem.id, cycNo: Math.floor((tick + fem.cyc) / CYC), h: +(hh / 4294967296).toFixed(4), conc: conceptive(fem) });
+              } }
             if (fem.sex !== 1) M.dbgSex = (M.dbgSex||0)+1;
             M.dbgCycSet = (M.dbgCycSet||0) + (fem.cyc === undefined ? 0 : 1);
             if (!Number.isFinite(cp)) M.dbgNaN = (M.dbgNaN||0)+1; }
