@@ -1923,3 +1923,38 @@ the autopsy's repeat conceiver was id 21, not a low id - so this is a hypothesis
 **The fix is a two-phase step** - every agent reads one snapshot and chooses, then all actions resolve together
 with stated rules for conflicts - which is a real change to the engine's core and must not be attempted while the
 population question is open. **Record, measure the bias first, then decide.**
+
+## FALCONER CH. 14: inbreeding hits fertility and viability FIRST, and we model none of it (25 Dec 2026, entry 385)
+
+Read while the suite ran, costing nothing. **The direction of this one is counter-intuitive and must not be lost:
+the missing mechanism would make survival WORSE, not better.**
+
+**WHAT FALCONER SAYS** (ch. 14, inbreeding depression): "inbreeding tends to reduce fitness. Thus, characters that
+form an important component of fitness, such as **litter size or lactation** in mammals, show a reduction on
+inbreeding; whereas characters that are not closely connected with fitness show little or no change. In Drosophila,
+for example, bristle number and body weight do not change (Kidwell and Kidwell, 1966) but **fertility and viability
+do** (Tantawy and Reeve, 1956)."
+
+Put beside ch. 20 ("characters closely connected with fitness tend to have LOW heritabilities and to be severely
+affected by inbreeding depression", Roff & Mousseau 1987) it gives one rule with two edges: **fitness traits are
+the slowest to respond to selection AND the first to be damaged by inbreeding.** Both edges cut against a band of 25.
+
+**WHAT GENESIS HAS: nothing.** Checked, not assumed - `grep` for inbreed/inbred/kinship/relatedness/consanguin
+across `src/*.js` returns **0 files**, and there is no check anywhere on who mates with whom. **Brothers mate with
+sisters and fathers with daughters, freely, and no depression is applied.** `bondOf` picks the strongest bond among
+neighbours of the right sex, and kin are exactly who a young hominin is most bonded to.
+
+**SO OUR 25-FOUNDER BAND IS FLATTERED, NOT PUNISHED.** This is NOT a cause of entry 380's extinction - a missing
+penalty cannot kill anyone. It means the opposite: the real band would do **worse** than ours, and the gap between
+our valley and the real world is wider than the extinction already suggests. Anyone tempted to read "they died even
+without inbreeding" as reassurance has it backwards.
+
+**WHAT TO BUILD, AND IN WHICH ORDER** (not now - entry 383's measurements come first):
+1. **Track kinship.** `mom` and `dad` are already on every animal, so the inbreeding coefficient F is computable
+   from the pedigree the world already keeps. Nothing new needs inventing.
+2. **Apply depression to fitness traits only**, per ch. 14 - fertility and viability, not body size or brain size.
+   Falconer's table gives the magnitude per 10% rise in F, and it must be read from the table rather than guessed.
+3. **Do not add an incest taboo.** Avoidance of close kin is real in chimpanzees (females transfer between
+   communities at maturity), but that is DISPERSAL, which this world also lacks - the honest fix is immigration,
+   which Falconer ch. 4 says needs only one migrant every other generation to prevent most differentiation.
+   **A taboo would be a rule wearing a law's clothes; dispersal is the cause that produces the same result.**
