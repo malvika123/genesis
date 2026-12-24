@@ -1563,3 +1563,52 @@ Fisher's fundamental theorem, the gain in fitness per generation equals the addi
 fitness; and the finding that "experimental selection for metric characters almost always results in a
 reduction of one or more of the major components of fitness" - 5 generations of bristle selection in Drosophila
 cost 21% and 35% of fitness.
+
+## WHY NO CHILD IS EVER BORN: the rate is 8x below replacement, and it is not one bug (24 Dec 2026, entry 373)
+
+Entry 369 reopened this after showing the old answer was a units confusion. Found by reading the code and the
+mating autopsy already in the scratchpad, with no new run - the laptop was overheating.
+
+**THE MEASUREMENT (seed 11, 60 simulated days = 20 HOMININ YEARS, whole band):**
+
+```
+932 matings  ->  104 of them in the fertile window  ->  1 conception
+```
+
+| | per year |
+|---|---|
+| conceptions the world produced | **0.05** |
+| needed just to replace deaths (25 founders, 60 y life) | 0.42  (**8x short**) |
+| what its own numbers call for (6 mature females, 4 y interbirth) | 1.50  (**30x short**) |
+
+**TWO SUSPECTS CLEARED, both by reading rather than guessing.**
+- `sim.js:1684` sets `fem.cd = S.cd` - a FOUR-YEAR wait - on the `else` branch, unconditionally, after any
+  mating. That would be fatal. But `SOC.newMating = cfg.oldMating !== true` defaults ON, so the live branch is
+  `if (fem.preg) fem.cd = S.cd` and she waits only when she actually conceived. **Correct as written.** The
+  dead `else` branch is reachable only with `--old-mating` and is a trap for later.
+- `conceptive()` multiplies by an energy factor `cf` that is zero at body condition 45. But
+  `SOC.fertCond = cfg.fertCond ?? 0` and the preset never sets it, so `cf = 1`. **No energy gate is active.**
+  (The preset file carries a LABEL for `fertile-by-energy` with no value - worth not mistaking for a setting.)
+
+**WHAT IS ACTUALLY WRONG: the fertile window is minutes long and the matings land at the wrong end of it.**
+The cycle is scaled to the COMPRESSED year (entry 369), `CYC = (36/365) x TY`:
+
+| | steps | simulated time |
+|---|---|---|
+| whole cycle | 28.4 | 0.30 days |
+| receptive (`cyclePos < SWELL`) | 10.3 | 0.11 days |
+| **fertile (`SWELL-FERT .. SWELL`)** | **3.95** | **under 1 hour** |
+
+Fertility is the LAST 38% of the window in which she will mate at all. The autopsy's histogram puts the
+matings at cycle position 1-4 - the FIRST part - so the two systematically miss each other. A likely mechanism,
+NOT yet tested: the male's wait after mating (`maleWaitH`, about 1 h = 4 steps) is the same size as the whole
+fertile window, so the first mating of each cycle takes the males out of circulation exactly when it would
+count. **This is the hypothesis to test next, and it needs a run.**
+
+**THE HONEST SHAPE OF THE ANSWER.** No single line is wrong. A band of 25 holds only 6 mature females; each is
+fertile for about four steps in twenty-eight; one cycle in five can conceive at all (`SOC.conceive = 0.2`,
+sourced to chimpanzee cycles-to-conception); and the matings fall in the wrong part of the window. Multiply
+those together and births arrive about once per band per twenty years, against a need of one and a half a year.
+**The world is not infertile by a bug; it is infertile by a product of four factors, every one defensible on
+its own.** That is also why no single fix will do it, and why entry 372's population-size result matters: more
+mature females is the one factor that multiplies everything else.
