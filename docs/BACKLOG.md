@@ -1612,3 +1612,38 @@ those together and births arrive about once per band per twenty years, against a
 **The world is not infertile by a bug; it is infertile by a product of four factors, every one defensible on
 its own.** That is also why no single fix will do it, and why entry 372's population-size result matters: more
 mature females is the one factor that multiplies everything else.
+
+## STEARNS 7.4 AND 7.2: what the cycle lectures say about our fertile window (24 Dec 2026, entry 374)
+
+Read for the birth failure of entry 373. **The structure of our cycle is right and the timing of matings inside
+it is wrong**, and the lecture says why that matters.
+
+**OUR MODEL** (`sim.js:2790`): cycle 36 days, she will mate on days 0-13, she can conceive on days 8-12.
+So ovulation sits at the END of the receptive window. **That part is correct** and matches the real pattern:
+in chimpanzees ovulation falls in the last days of maximal swelling, and the swelling is precisely an advertisement
+of it. Stearns 7.4: the human cycle runs "menstruation starts on day one... ovulation occurs on day 14" - mid-cycle,
+at the end of the follicular phase, never at its start.
+
+**WHAT IS WRONG.** Our females become willing to mate at cycle position 0 - the menstrual end of the cycle - and
+the autopsy shows the matings pile up there (position 1-4), while the fertile days 8-12 go mostly unused, 104 of
+932. In a real chimpanzee the opposite happens: copulation rates PEAK at maximal tumescence, which is when she is
+fertile. **Our swelling does not swell.** `receptive()` is a flat yes/no over days 0-13, so a female is exactly as
+attractive on day 1 as on day 11, and the males take the first chance they get. The sexual swelling exists to
+concentrate mating on the fertile days and ours does not do its one job. Mating propensity should track swelling
+intensity and peak at ovulation. **That is the fix to build, and it is a mechanism, not a tuned number.**
+
+**THREE FILTERS WE DO NOT HAVE** (7.4), all of which cut births further once births exist - so they are to be
+built only after the gap is closed, and they argue against ever tuning conception upward to compensate:
+- **oocyte atresia**: about 7 million oocytes at 3 months of gestation, about 1 million at birth, nearly none
+  by menopause - and it preferentially eliminates eggs carrying nuclear and mitochondrial mutations.
+- **spontaneous abortion**: "estimates of the proportion of pregnancies that end in early unrecognized abortion
+  range from 30 to 75%"; 10-20% of clinically recognised pregnancies miscarry, most with chromosomal abnormalities.
+- **the vanishing twin**: "about 70% of gestations diagnosed with ultrasound as twins are singletons when they are
+  delivered." Our `gl` litter list has no such filter.
+
+**WHY MENSTRUATION AT ALL** (7.4): it evolved at least three times - primates, some bats, elephant shrews - always
+in lineages with invasive haemochorial placentas, spontaneous ovulation and extended mating periods. It is best
+explained as a byproduct of SPONTANEOUS DECIDUALIZATION (the endometrium prepares without an embryo, under
+maternal control), which protects the mother against an invasive embryo and lets her discard defective ones.
+**Relevant to us only as a reason the fertile window is narrow and the mating period is long** - which is exactly
+the shape our model has and fails to use.
