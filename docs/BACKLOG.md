@@ -1845,3 +1845,35 @@ before anything else - and retires reproduction as the thing to work on.**
 and neither field exists or dead agents do not stay in that list. **So this run produced no causes of death -
 the single most useful number it could have given - and the next run must take the causes from wherever the
 engine really records them.** No conclusion about thirst or hunger can be drawn from this run.
+
+## SEXUAL COERCION: real, missing, and it needs two mechanisms we do not have (25 Dec 2026, entry 381)
+
+Raised by the owner, who is right on the principle: it is real, and CLAUDE.md says factual reality first -
+leaving out something real is the owner's call, and they have made it. Verified before building, as required.
+
+**WHAT THE EVIDENCE ACTUALLY SUPPORTS - and it is NOT forced copulation.**
+- Muller, Kahlenberg, Emery Thompson & Wrangham (Kanyawara, Uganda; 10 years of data): male aggression is
+  directed at the most fecund females and tracks higher male mating success, at a cost to the females. Sexual
+  coercion is the probable primary function of male aggression against females.
+- Muller et al. 2011: restrictive female mating around ovulation, long read as female CHOICE, may instead be
+  coercive mate-guarding. Male aggression must be accounted for before any mating preference is inferred.
+- **Feldblum et al. 2014 (Gombe), genetic paternity - the key result and a counter-intuitive one:** aggression
+  toward SWOLLEN females raised copulation frequency but **did not predict paternity**. What predicted paternity
+  was aggression by high-ranking males toward females during their **NON-swollen** periods. First genetic
+  evidence of sexual coercion as an adaptive strategy in a social mammal.
+- **Forced copulation itself is uncommon**: direct coercion is usually unnecessary because female chimpanzees
+  rarely resist copulation attempts. So a per-mating "override her readiness" rule would be the WRONG model -
+  it would encode the rare form and miss the one with paternity evidence behind it.
+
+**WHY IT WILL NOT FIX THE BIRTH PROBLEM, and must not be sold as a fix.** Our blocker was never female refusal:
+she is ready 17.4% of steps and hunger and thirst block 3.0% and 1.8%. Entry 377 showed matings are not chances;
+distinct female-cycles are. Coercion adds matings. **It is a realism debt to pay, not a cure for entry 380.**
+
+**WHAT IT NEEDS, none of which exists** (checked, not assumed - the engine's only `rank` hits are food-ranking and
+"dominant large mammals", and `--confront` is a hominin going at a PREDATOR, not at another hominin):
+1. **a dominance rank among males** - Feldblum's result is specifically about high-ranking males;
+2. **hominin-on-hominin aggression**, with its cost to the victim;
+3. **memory of who pressed whom, over months**, since the paternity signal is long-term aggression outside her
+   swelling, not an act at the moment of mating.
+Each goes in as a switch, off by default, testable at both ends, per the project's rules. **Three mechanisms,
+and the third needs a months-long social memory the engine has no equivalent of.**
