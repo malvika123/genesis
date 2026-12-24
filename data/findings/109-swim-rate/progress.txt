@@ -1,0 +1,4 @@
+23:28 rate1 done
+23:41 rate1 done (24 worlds; the run was stopped during rate01 and restarted)
+00:27 rate01 done
+00:27 all done
