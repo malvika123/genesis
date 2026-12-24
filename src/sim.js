@@ -1645,6 +1645,13 @@ function sim() {
         // DIAGNOSTIC PROBE (entry 355, never a result): a thousand matings and one conception. Which gate shuts?
         if (globalThis.__MATE && fem.sp === 0) {
           const M = globalThis.__MATE, ov = ovulating(fem);
+          { const cp = cyclePos(fem); M.dbgN = (M.dbgN||0)+1;
+            if (cp >= SWELL - FERT) M.dbgLo = (M.dbgLo||0)+1;
+            if (cp < SWELL) M.dbgHi = (M.dbgHi||0)+1;
+            if (cp >= SWELL - FERT && cp < SWELL) { M.dbgWin = (M.dbgWin||0)+1; if (conceptive(fem)) M.dbgConc = (M.dbgConc||0)+1; }
+            if (fem.sex !== 1) M.dbgSex = (M.dbgSex||0)+1;
+            M.dbgCycSet = (M.dbgCycSet||0) + (fem.cyc === undefined ? 0 : 1);
+            if (!Number.isFinite(cp)) M.dbgNaN = (M.dbgNaN||0)+1; }
           M.glLen = (M.glLen || 0) + gl.length;
           M[ov ? 'wasFertile' : 'notFertile'] = (M[ov ? 'wasFertile' : 'notFertile'] || 0) + 1;
           if (fem.sex !== 1) M.femNotFemale = (M.femNotFemale || 0) + 1;

@@ -1671,3 +1671,36 @@ without evidence on early Homo lifespan: recorded as a question, since CLAUDE.md
 "evidence on this is mixed; sometimes the presence of grandmothers improves the survival of grandchildren, in some
 societies it does not." If grandmothering is ever built here it goes in as a switch with both ends tested, never as
 an assumed good.
+
+## RETRACTION of entry 374's central claim, and what the two-arm run actually showed (25 Dec 2026, entry 376)
+
+**WITHDRAWN: "our swelling does not swell - the matings pile up at cycle position 1-4 and the fertile days go
+unused."** I wrote that from the older autopsy's histogram and it does not survive a measurement. The prediction
+in `docs/design/prediction-mate-timing.txt` was written first; here is the result against it.
+
+| arm | matings | on fertile days 8-12 | `ovulating()` true | conceptions |
+|---|---|---|---|---|
+| A: male wait 1 h (default) | 669 | **267 = 39.9%** | **0** | 0 |
+| B: male wait 0.25 h | 613 | 100 = 16.3% | **0** | 0 |
+
+**39.9% is almost exactly the 38% that uniform mating across the receptive window predicts.** The matings are
+spread properly; the mean cycle day is 6.49, in the middle of the window, not at its start. So the timing of
+matings is NOT the fault, and the fix I proposed in 374 - make mating propensity track swelling - would have
+changed nothing. The three missing filters in 374 (atresia, early loss, the vanishing twin) and all of entry 375
+stand; only the diagnosis is withdrawn.
+
+**H1 IS ALSO REFUTED, as predicted.** Shortening the male's wait made timing WORSE, not better (39.9% -> 16.3%,
+mean cycle day 6.49 -> 4.11). The default wait is doing no harm and may be helping: a male freed four steps after
+mating returns just as fertility begins. **The prediction said "I expect H1 to FAIL" and it failed.**
+
+**THE REAL FAULT, now isolated: `ovulating()` returned true ZERO times in 669 matings, 267 of which were on
+fertile cycle days.** Checked and cleared since, without a run: the hash in `conceptive()` is sound (19.9% over
+400 ids x 200 cycles, 11-16 conceptive cycles per female in 68); and the live preset resolves to `conceive` 0.2,
+`cycle` true, `cycleChance` on, `fertCond` 0 so the energy factor is 1. Those should give about one conceptive
+cycle in five. **Something between "cyclePos is in the window" and "ovulating() is true" is wrong, and a run with
+the sub-conditions recorded separately is now in flight to say which.**
+
+**One inconsistency found by reading, not yet shown to matter:** `receptive()` tests `SOC.cycle && a.sp === 0 &&
+a.sex` but `ovulating()` tests only `SOC.cycle && a.sp === 0`. For a male, or for a female whose `sex` is not
+truthy, the two disagree about whether the cycle applies at all. Both are called on `fem` here, so this is not
+yet implicated - recorded so it is not lost.
