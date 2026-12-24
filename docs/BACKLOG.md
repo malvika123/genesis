@@ -1647,3 +1647,27 @@ explained as a byproduct of SPONTANEOUS DECIDUALIZATION (the endometrium prepare
 maternal control), which protects the mother against an invasive embryo and lets her discard defective ones.
 **Relevant to us only as a reason the fertile window is narrow and the mating period is long** - which is exactly
 the shape our model has and fails to use.
+
+## STEARNS 7.5: our fertMax 50 is right, our 10 post-reproductive years are the open question (24 Dec 2026, entry 375)
+
+**The headline, and it is counter-intuitive: "menopause results from an evolved change in SURVIVAL not fertility."**
+Chimpanzees begin at 10-12 years and "continue to reproduce right through until they're about 50 years old",
+dying at about the same age. The !Kung and Ache hunter-gatherers stop reproducing at **the same age, 45-50** -
+the reproduction curves are "in broad outline pretty similar" to the chimpanzee's. What is derived in humans is
+that they then live "several decades" past the last birth.
+
+**WHAT THIS SETTLES.** Our `fertMax = 50` is not a guess that happens to work: it is the value shared by
+chimpanzees and by both of the hunter-gatherer populations Stearns plots. **Leave it alone.**
+
+**WHAT IT OPENS, and it is a realism question for 2.5 Ma, not a bug.** Our hominin has `fertMax` 50 and a lifespan
+of 60 - ten post-reproductive years. Of the five hypotheses, the **self-domestication** one places post-reproductive
+life *after* cultural evolution improved survival, around the Agricultural Revolution, with grandparental behaviour
+shaped only afterwards. If that is right, a 2.5 Ma hominin should look like a chimpanzee - reproducing to the end
+of life - and our ten spare years are an anachronism. The other four hypotheses (mother, grandmother, reproductive
+conflict, oocyte quality control) are "not mutually exclusive" and some would allow it earlier. **Not to be changed
+without evidence on early Homo lifespan: recorded as a question, since CLAUDE.md says verify before building.**
+
+**A caution against a feature we might have been tempted by:** the grandmother hypothesis is NOT established -
+"evidence on this is mixed; sometimes the presence of grandmothers improves the survival of grandchildren, in some
+societies it does not." If grandmothering is ever built here it goes in as a switch with both ends tested, never as
+an assumed good.
