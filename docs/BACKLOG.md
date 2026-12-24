@@ -1774,3 +1774,39 @@ count of chances at a child - beside births. Falconer's ch. 20 fig 20.1 decompos
 (offspring born x quality weaned, with litter size, viability and maternal behaviour beneath) and Stearns 1.2 is
 blunt that "selection acts directly via reproductive success and only indirectly via survival". **A world that
 cannot count its chances at a child cannot be said to model reproduction at all.**
+
+## THE SUITE NEVER TESTS A BIRTH IN THE WORLD WE ACTUALLY RUN (25 Dec 2026, entry 379)
+
+Found by asking what 251 passing tests prove about survival and births. **They prove almost nothing about either.**
+
+Of 59 test files, 15 tests name a birth or a death, and all but two test a MECHANISM given a birth (the baby's
+brain grows, gestation runs its full term, a newborn misses what it sees) rather than whether a birth happens.
+The two outcome tests are `'nobody is quietly starving a month in'` and `'ready adults are drawn to mate:
+conception comes sooner with the inborn pull'`.
+
+**THE SECOND ONE IS THE ONLY TEST IN THE PROJECT THAT PROVES A CONCEPTION HAPPENS, AND IT SWITCHES THE CYCLE OFF:**
+
+```js
+E.reset({ predators: 0, people: 60, lust, cycle: false });
+for (const a of ad) if (!a.preg) Object.assign(a, { cd: 0, e: 95, w: 95 });   // every step
+```
+
+60 people not 25, no predators, energy and water force-fed to 95 every step, cooldowns cleared - and `cycle: false`,
+which makes `ovulating()` return true unconditionally (`!(SOC.cycle && a.sp === 0)`). Its own comment is honest
+about why: "with the cycle on (since entry 44) whether a woman conceives within one day depends mostly on her
+cycle, which hides the pull's effect." Fair for testing the pull. **But it means no test has ever checked that a
+child is born with the cycle ON, which is how every real run is configured** (`SOC.cycle = cfg.cycle !== false`,
+on by default since 12 Nov 2026). **A green suite is compatible with a world where no child is ever born, and
+that is exactly the world we have.**
+
+**A CLAIM NOW IN DOUBT.** `world.js:218` says the cycle is "on by default since 12 Nov 2026: with mating fixed it
+costs about 17% of births, as waiting for fertile days should". Entry 378 measured **2 distinct chances at a child
+in 6.7 hominin years**. A 17% cost and a near-total cost cannot both be true. Either the 17% was measured before
+some later change, or under a configuration like this test's, or it is wrong. **It is a sourced-sounding number
+sitting in the engine with nothing currently supporting it: it needs re-measuring or removing.**
+
+**WHAT TO BUILD** (this is the test the project is missing, and entry 378 asked for the same measurement):
+- a test that FAILS when no child is born over a run in the real configuration - cycle on, no force-feeding;
+- a test that FAILS when the band gets too few distinct female-cycles, the true count of chances at a child;
+- both on several seeds, since one band's few women are too few to show anything reliably - a caution the existing
+  test already states and acts on, averaging over four seeds.
