@@ -1877,3 +1877,49 @@ distinct female-cycles are. Coercion adds matings. **It is a realism debt to pay
    swelling, not an act at the moment of mating.
 Each goes in as a switch, off by default, testable at both ends, per the project's rules. **Three mechanisms,
 and the third needs a months-long social memory the engine has no equivalent of.**
+
+## NEXT, AND BEFORE ANYTHING ELSE: measure the deaths properly (25 Dec 2026, entry 383)
+
+The owner's call, and it is the right one: **two measurements, one run.** Entry 380's run produced no causes of
+death at all because the counter I wrote read fields that do not exist, so every claim about why the band dies -
+mine, and both of the owner's other assistants' - is still unsupported.
+
+**1. CAUSE OF DEATH, WITH ENERGY AND WATER AT THE MOMENT OF DEATH.** Find where the engine really records a death
+(not `a.death` or `a.dcause` on `state().ag`, which do not exist) and report cause x hominin-year, plus age at
+death. **The energy and water at death are the sharp part of this**: if they die with full stores, starvation and
+thirst are ruled out in one number instead of being argued about. Credit where due - that refinement came from the
+owner's other assistant, not from me.
+
+**2. COUNT BLOCKED CYCLES, NOT BLOCKED STEPS. I MEASURED THE WRONG UNIT.** Entry 378's "ready 17.4% of steps,
+hunger 3.0%, thirst 1.8%" answers a question nobody asked. **A female can be ready 17.4% of the time and still
+miss nearly every fertile window, because the window is under 4 steps long and readiness scattered across the
+other 24 is worth nothing.** The unit of opportunity is the CYCLE. For every mature female, count her fertile
+windows and how many were lost to each cause - asleep, hungry, thirsty, on cooldown, no ready male in reach -
+and how many ended in conception. That is the pipeline entry 378 should have measured and did not.
+
+**The denominator chain to report** (mature females -> cycling -> ovulating cycles -> a mating in the window ->
+conceptions -> carried to term -> infants surviving), so the six biologically different failure modes stop being
+confused for one another.
+
+## AGENT ORDER IS A HIDDEN, PERMANENT ADVANTAGE (25 Dec 2026, entry 384)
+
+Found by the owner's other assistant, verified here. **The best finding of the day and neither I nor this project
+had noticed it.**
+
+`sim.js:64` builds the spatial grid `G` by walking `ag`, then every later loop walks `ag` again in the same order,
+acting on a world that earlier agents have already changed. **And `ag` is never sorted or shuffled**: it is only
+ever `filter`ed (`creatures.js:392`, `openvalley.js:204`, `preymap.js:154`, `sim.js:2262`), which preserves
+relative order, and newcomers are `push`ed to the end (`creatures.js:340`, `:417`, `sim.js:2336`).
+
+**So processing order is creation order, for life.** The first-created founder eats, drinks and mates before the
+others on every step it ever lives. Two hungry hominins on one patch of food are not competing: the one with the
+lower index always wins. Its discoverer put the objection exactly right - this **might** be a fair competition
+rule, "but it should be intentional rather than an accidental consequence of array ordering". Nobody chose it.
+
+**Worth testing against today's puzzle**: only 4 of 12 founder females ever mated (entry 380). If the four are
+systematically the low-index ones, order bias is doing work we have been attributing to biology. Against that,
+the autopsy's repeat conceiver was id 21, not a low id - so this is a hypothesis to measure, not a conclusion.
+
+**The fix is a two-phase step** - every agent reads one snapshot and chooses, then all actions resolve together
+with stated rules for conflicts - which is a real change to the engine's core and must not be attempted while the
+population question is open. **Record, measure the bias first, then decide.**
