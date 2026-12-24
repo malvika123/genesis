@@ -215,7 +215,19 @@ function sense(a, x, night) {
     // Eyes see only in front, over each kind's real field of view: about 200° for people, most of
     // the way round for deer, bison and rabbits, whose eyes are on the sides of the head. Having just
     // stood still, a creature has looked all around. Asleep, its eyes are shut. Fish see all round.
-    look = a.sp === 3 || a.act === A_STAY,
+    // --look-walking (entry 364, 24 Dec 2026; the owner: "fix the neck thing, they should look around while walking"). A creature has a neck and
+    // turns it: scanning is nearly free and is done constantly while walking. The OLD rule gave an all-round view only to a creature that had
+    // stood still (A_STAY), so a backward glance cost a whole action and nobody could ever check behind itself while fleeing.
+    // WHAT DECIDES IT IS THE STEP LENGTH: STEP_MIN is (24 x 60) / DAY = 15 MINUTES. In a quarter of an hour of walking a primate looks in every
+    // direction; with its head down eating, it does not. So the line is drawn at A_STAY: acts 0-7 are the eight directions of movement and 8 is
+    // standing, both of which now see all round; everything above 8 - eating, drinking, sleeping, mating, attacking, giving, taking, dropping,
+    // striking, climbing - still sees only across its own field of view.
+    // THE EVIDENCE: "vigilance and feeding (both searching for and handling food) are generally mutually exclusive activities" - the trade-off the
+    // literature names is with FEEDING, not with travel, which is exactly where this line is drawn. It is a SWITCH and not a silent change because
+    // several vigilance studies "excluded sampling vigilance use during travel" altogether, so the measured support for travel scanning is thin.
+    // NOT SETTLED BY THIS: a real animal scans sequentially, and this gives it every direction at once. At 15 minutes a step that is defensible;
+    // at a shorter step it would not be, and the step length is not itself evidence about necks.
+    look = a.sp === 3 || a.act === A_STAY || (SOC.lookWalking && a.act < A_STAY && (used('lookWalking'), true)),
     eyes = !a.asleep,
     h0 = Math.max(0, alt[here0]);
   for (let s = 0; s < 8; s++) {

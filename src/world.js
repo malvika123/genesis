@@ -453,6 +453,7 @@ function buildWorld(cfg) {
   SOC.emptyEat = cfg.emptyEat ?? 0; // entry 220 (off = 0): extra effort cost of an eat step that finds nothing
   SOC.hungerMate = cfg.hungerMate ?? 0; // entry 218 (off = 0): how much hunger lowers the pull to mate (full at starvation, nil above 70% energy)
   SOC.hungerSearch = cfg.hungerSearch ?? 0; // entry 216 (off = 0): the pull to keep walking the same way while hungry with no food in sight
+  SOC.lookWalking = !!cfg.lookWalking; // --look-walking (entry 364): a neck that turns while walking, not only while standing still
   SOC.crossAlarm = !!cfg.crossAlarm; // --cross-alarm (entry 357): danger learned from seeing ANOTHER species hurt or killed (off by default)
   SOC.thirstSearch = +(cfg.thirstSearch ?? 0) || 0; // --thirst-search K (entry 351): the thirst twin of --hunger-search (off = 0)
   SOC.dryWork = !!cfg.dryWork; // --dry-work (entry 352): a body short of water does a given piece of work at a higher cost (off by default)

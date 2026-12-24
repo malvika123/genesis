@@ -73,6 +73,11 @@ const WORLD = {
   // and learn alarm calls with "no difference between learning their own species' and other species' alarm calls" (Behav Ecol Sociobiol 77:56);
   // bonnet macaques flee at langur alarm calls only where langurs are common, so it is learned. DANGER ONLY: no evidence was found that
   // primates copy another species' foraging, so nothing about food crosses the species line.
+  // --look-walking (entry 364, 24 Dec 2026). ON because a neck is not in doubt: every mammal has one and turns it while walking, and the model's
+  // own step is 15 minutes, which is far longer than a glance. What IS uncertain is the size of it, not whether it happens, and the switch exists
+  // so it can be run at both ends. The literature measures vigilance mostly in stationary animals - several studies "excluded sampling vigilance
+  // use during travel" - so there is no measured figure for how much a walking animal sees, only the anatomy and the step length.
+  'look-walking': true,
   'cross-alarm': true,
   // --follow was switched ON here on 24 Dec 2026 and TAKEN BACK OUT the same hour, because measuring showed it does not do what it was
   // switched on for. The code fix stays (src/sim.js: animals can now feel the pull at all, which they never could); the SETTING does not,

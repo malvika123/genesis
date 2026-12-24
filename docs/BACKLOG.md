@@ -1097,3 +1097,93 @@ and its commit first, so that even a deletion made in error can be undone.
 which is true but useless on its own: `survival-fixes` has 8 unmerged commits and is nonetheless redundant (its
 findings, entries 288-304, are already in develop's ASSUMPTIONS.md and BACKLOG.md, and the branch LACKS 1.1
 million lines develop has - it is an older line, not a newer one). Commit counts measure divergence, not value.
+
+## The inheritance design exists and reaches 7 of 20-odd kinds (24 Dec 2026, entry 365)
+
+The owner: *"everything in homisim world need to follow the inheritance design."* Checked properly, and the
+earlier note (entry 361) was too pessimistic. The per-KIND tree is already built, at `src/laws.js:505`:
+
+```js
+if (typeof HKINDS !== 'undefined') for (const K of Object.values(HKINDS)) if (K && K.n) kinds[K.n] = kind(species[K.sp] || Animal, own(K));
+```
+
+and its own comment states the intent exactly: *"Every animal kind of the hominin world joins the tree under its
+family and inherits the family's laws; its own numbers come with it."* So the design is right and is partly
+built. What it actually contains:
+
+| kind | inherits from | eyesForward |
+|---|---|---|
+| Antelope, Hare, Buffalo | Herbivore | 0 |
+| Hyena, Leopard, Sabre-tooth | Carnivore | 1 |
+| Hominin | Hominin | 1 |
+
+**Seven kinds. Theropithecus, Rhinocolobus and Papio are not in it at all,** and neither is any other "extra"
+animal - the giant hyena, Dinofelis, Homotherium, the extra herbivores. They live in EXTRA_PRIMATES,
+EXTRA_HERBIVORES and EXTRA_HUNTERS, and only HKINDS is walked.
+
+**FOUR GAPS, each small and each worth closing:**
+
+1. **The extras never join the tree.** One loop over the EXTRA_* tables as well as HKINDS fixes it.
+2. **A kind cannot name its family.** It inherits from `species[K.sp]`, the CLASS, so a monkey filed as sp 1
+   gets Herbivore. `Primate` is defined (`eyesForward: 1`), exported in `LAWS.families`, and used by nothing but
+   the hominin. A `family: 'Primate'` field on the kind, preferred over `species[K.sp]` when present, fixes it -
+   and then `sp` goes back to meaning only how the engine routes the animal in code, which is the conflation
+   behind Papio being filed as a plant-eater (entry 359).
+3. **Perception does not read the per-kind entry.** `src/senses.js:325` uses `LAWS.species[o.sp]`, the class,
+   not `LAWS.kinds[o.S.n]`. So even the seven kinds that ARE in the tree have their per-kind values ignored when
+   another creature looks at them. This is the line that gives the monkeys grazers' eyes in the sense channels.
+4. **Nothing checks any of it.** A test that every kind's family properties match its declared family would have
+   caught the monkeys on the day they were added.
+
+**THIS IS THE RIGHT NEXT PIECE OF WORK** and it is bounded: one loop, one field, one line in senses.js, one
+test. It also makes the owner's claim true - that adding an animal is easy and consistent - which it is not yet,
+since each of the three monkeys added on 24 Dec is about 35 hand-typed numbers.
+
+## The neck is built, and it does nothing for hominins - because hominins hardly ever walk (24 Dec 2026, entry 364)
+
+The owner: *"fix the neck thing, they should look around while walking."* Built as `--look-walking`: a creature
+sees all round while MOVING or standing, not only while standing (`src/senses.js`). The line is drawn at
+handling food, because the trade-off the literature names is between vigilance and FEEDING, not travel. One step
+is 15 minutes, long enough to look everywhere while walking. The prediction was written first and is kept at
+`docs/design/prediction-look-walking.txt`.
+
+**EVERY PREDICTION IN IT WAS WRONG.** Three seeds, 60 days, the real-world preset:
+
+| seed | predator deaths off -> on | survivors off -> on |
+|---|---|---|
+| 11 | 1 -> 3 | 11 -> 11 |
+| 12 | 5 -> 8 | 8 -> 6 |
+| 13 | 2 -> 9 | 11 -> 7 |
+| **total** | **8 -> 20** | **30 -> 24** |
+
+I predicted fewer predator deaths; they went up two and a half times. I predicted standing still would become
+less attractive; it moved both ways and settled nowhere.
+
+**THE CAUSE, FOUND BY ONE MORE RUN.** `--look-walking` has no species guard, so it gives a neck to every
+creature - leopards, hyenas and sabre-tooths included. Restricting it to hominins on seed 13:
+
+| who gets the neck | survivors | predator deaths |
+|---|---|---|
+| nobody | 11 | 2 |
+| everyone | 7 | 9 |
+| **hominins only** | **11** | **2** |
+
+**Hominins-only is bit-for-bit identical to nobody** - every cause of death, and the standing-still share to two
+decimals. So the neck does nothing whatever for a hominin, and the entire effect was predators hunting better
+with an all-round view. That is not a bug: a hunter gains more from seeing everywhere than its prey does.
+
+**WHY IT DOES NOTHING FOR A HOMININ, which is the real finding.** The `used()` mark fired **4,726** times for
+hominins against **791,389** for everyone. Against roughly 52,000 awake hominin steps over the three runs, that
+is about **9%**: a hominin is MOVING in only about one awake step in eleven. It is standing, eating, drinking or
+handling something the rest of the time. A neck that works while walking is worth almost nothing to a creature
+that hardly walks. This also matches the 0.58 km of net daily distance measured earlier, and it is the same
+question as why the band never met the monkeys.
+
+**SO THE NEXT QUESTION IS NOT THE NECK. It is why a hominin moves in one step in eleven**, and whether that is
+right. Chimpanzees travel 2-4 km a day. If the model's hominins are nearly sessile, that bears on everything:
+encounters, foraging range, water, and whether any of the predation numbers mean anything.
+
+**LEFT ON, and that is a judgement the owner can overrule.** Every mammal has a neck and turns it while walking;
+the evidence for the mechanism is anatomy, not a measured vigilance rate. Switching it off because it costs
+hominins lives would be tuning toward survival, which CLAUDE.md forbids. What it exposes - that our predators
+were being held back by an unrealistic restriction on their vision - is worth knowing.

@@ -1,0 +1,45 @@
+PREDICTION, written before the run, 24 December 2026
+--look-walking: a creature can look all round while MOVING, not only while standing still
+
+WHAT CHANGES
+  src/senses.js:218  look = a.sp === 3 || a.act === A_STAY
+  becomes            look = a.sp === 3 || a.act === A_STAY || (SOC.lookWalking && a.act < A_STAY)
+  Acts 0-7 are the eight directions of movement; A_STAY is 8; everything above it is eating, drinking,
+  sleeping, mating, attacking, giving, taking, dropping, striking, climbing. So moving or standing lets you
+  scan; handling food or fighting does not.
+
+WHY, AND WHY NOW
+  The owner: "they should look around while walking". A neck turns nearly for free and is turned constantly
+  while walking. The decisive detail is the step length: STEP_MIN = (24*60)/DAY = 15 MINUTES. In a quarter of
+  an hour of walking a primate certainly looks in every direction; with its head down eating, it does not.
+  The evidence found: "vigilance and feeding (both searching for and handling food) are generally mutually
+  exclusive activities" - the trade-off named is with FEEDING, not with walking. Several vigilance studies
+  "excluded sampling vigilance use during travel" altogether, so the literature is thin on exactly this, which
+  is why it is a switch to be run at both ends and not a silent change.
+
+WHAT I EXPECT (write it down, then find out)
+  1. FEWER PREDATOR DEATHS. A hominin walking can now see a leopard approaching from behind. This is the whole
+     point of the change and the most likely way it is wrong - if predator deaths DO NOT fall, then either
+     predators are not detected by sight at all, or they are detected and nothing is done about it, and either
+     would be worth more than this change.
+  2. SMALL OR NO EFFECT ON THIRST AND HUNGER DEATHS. Seeing further while walking should help find water and
+     food a little, but water is sensed at a distance by its own channel and food is mostly found by being on
+     top of it, so I do not expect much. If hunger or thirst deaths move MORE than predator deaths, the change
+     is doing something I have not understood.
+  3. A_STAY CHOSEN LESS OFTEN. If standing still was partly bought as a way of looking around, making looking
+     free while walking should make standing still less attractive. This is the cleanest test that the old rule
+     was costing something: if A_STAY is chosen just as often, then nobody was ever standing still in order to
+     look, and the old rule cost nothing after all.
+  4. MAGNITUDE: I expect the predator-death change to be SMALL - a few deaths over 60 days on one seed - and
+     well inside the between-seed spread. This project has seen a 258-day spread between seeds where an arm
+     difference was 21 days. So one seed will not settle it and five are needed.
+
+WHAT WOULD MAKE ME WRONG
+  - predator deaths unchanged or higher
+  - the biggest movement in any cause other than predation
+  - A_STAY unchanged, which would mean the old restriction never bit
+
+WHAT THIS CANNOT SETTLE
+  Whether 360 degrees per step is right. A real animal scans sequentially; this gives it everything at once.
+  At 15 minutes a step that is defensible, but at a shorter step it would not be, and the step length is not
+  itself evidence about necks.
