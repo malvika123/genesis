@@ -964,3 +964,96 @@ does not undo it.
 a safety net. These failures sat in every run for two days while work continued on top of them, and today a
 whole session of water reasoning was done without anyone noticing that the water tests were red. Any run whose
 result is claimed must have its failures read, not just its exit.
+
+## The three monkeys are primates wearing herbivore eyes (24 Dec 2026, entry 361)
+
+The owner's understanding, written down so it can be corrected: "when we add a new animal or item entity it will
+be easy with new design and consistent due to inheritence design". The inheritance IS real - `src/laws.js:490`
+builds Animal -> Mammal -> Primate / Herbivore / Carnivore, and `Hominin = kind(Primate, ...)`. But it is
+attached at the level of the four CLASSES, not the individual kinds:
+
+```
+LAWS.species has 4 entries, one per class:
+  sp 0  Hominin     eyesForward = 1    sp 2  Carnivore  eyesForward = 1
+  sp 1  Herbivore   eyesForward = 0    sp 3  Fish       eyesForward = 0
+```
+
+**Theropithecus, Rhinocolobus and Papio are all sp 1, so all three inherit the HERBIVORE branch - eyes on the
+sides of the head, "wide view for watching for hunters".** They are primates. Primates have front-facing
+stereoscopic eyes, and the tree already says so: `Primate = kind(Mammal, { eyesForward: 1 })`. That family is
+defined, exported in `LAWS.families`, and used by nothing but the hominin.
+
+**SO THE CLAIM IS HALF TRUE AND THE HALF THAT IS FALSE IS THE USEFUL HALF.** Adding the three monkeys today did
+not inherit anything. Each is a flat table of about 35 hand-typed numbers in `EXTRA_PRIMATES` (src/config.js),
+wired through four files - config.js, world.js, experiment-core.js, real-world.js. Nothing checked that a
+primate got primate properties, because nothing connects a KIND to a family at all. The next animal will be the
+same copy-paste unless this is built.
+
+**WHAT TO BUILD, and it is the right next piece of architecture:**
+1. Let a KIND name its family (`family: 'Primate'`), so eyesForward, coreT, hearing and the rest come from the
+   tree instead of being re-typed per animal or silently taken from the wrong branch.
+2. Make `sp` mean only what it is used for - how the engine treats the animal in code paths - and stop it
+   doubling as the body-law family. A baboon is an omnivore in a plant-eater's slot (entry 359) for the same
+   reason: the two meanings are conflated.
+3. A test that every KIND's family properties match its declared family, so a primate cannot get herbivore eyes
+   again.
+
+**HOW MUCH IT CHANGES NOW: CHECKED, and it is LIVE, not latent.** `eyesForward` is read at `src/senses.js:330`,
+inside the `LW('perceive')` path, and it decides WHICH SENSE CHANNEL another creature fills:
+
+- `eyesForward = 1` fills input **5** - "front-facing eyes (hunters judge distance with them) or coming closer"
+- `eyesForward = 0` fills input **3** - "a large animal with eyes on the sides"
+
+The value taken is that of the SEEN creature's class (`SPo = LAWS.species[o.sp]`), so every hominin in the
+valley perceives Theropithecus, Rhinocolobus and Papio as **side-eyed grazers, in the same channel as an
+antelope**. A monkey's face is not an antelope's. The path is on in every real-world run: `laws: true` is in the
+preset, `LAWBITS.perceive = 512`, and the default `lawsMask` is 1023, so `1023 & 512` is non-zero.
+
+What the right answer is needs thought rather than a quick fix, and that is why it is written here and not
+patched: channel 5 is described as the hunter/looming channel, so simply making the monkeys `eyesForward = 1`
+would put a monkey in the same channel as a leopard. Both of those are raw perception with "whether it is
+dangerous or good to eat left to learning", so it may be correct - a forward-facing face IS what a hominin sees
+on a monkey - but it is a change to what every hominin sees, and it belongs in a measured run with a prediction
+written first, not in a commit about adding animals.
+
+## I gave three primates grazers' eyes twice over, and hominins have a neck they can only use standing still (24 Dec 2026, entry 362)
+
+The owner, reading entry 361: *"wait what? front-facing eyes is what monkeys have, they have neck too, do hominins
+have neck, do they use it?"* Both halves are right and the second is the more interesting.
+
+**FIRST HALF: the field of view, which is MY error and not an old one.**
+
+| | fov | |
+|---|---|---|
+| Person | 200 | "about 120 of it seen with both eyes" |
+| Herbivore | 310 | "eyes on the sides of the head see almost all the way round" |
+| **Theropithecus, Rhinocolobus, Papio** | **300** | **typed by me on 24 Dec, essentially the grazer's number** |
+
+So the primates were given side-eyed vision in TWO independent places on the same day: through `sp: 1`, which
+hands them the Herbivore branch's `eyesForward: 0` (entry 361), and through a hand-typed `fov: 300` here. The
+second is a plain mistake with no argument for it.
+
+THE EVIDENCE, such as it is: a comparative mammal study gives *Macaca mulatta* a maximum binocular visual field
+of **140 degrees** (Ross 2000), and a facial-topography study reports **larger binocular overlap in chimpanzees
+and baboons than in humans - 125 vs 90 degrees**. Both say a cercopithecine's eyes are if anything MORE forward
+than ours, not less. NOT FOUND: a total horizontal field of view for any monkey, so the person's 200 is the
+anchor and the monkeys' value should be 200 with that stated, not a number of its own invention. TO FIX: set all
+three to 200 and declare it as taken from the person's figure.
+
+**SECOND HALF: hominins have a neck, and they can only use it by standing still.**
+
+`src/senses.js:218`: `look = a.sp === 3 || a.act === A_STAY`, commented *"Having just stood still, a creature has
+looked all around."* A creature sees `fov` degrees around its heading `a.hd`, one of eight directions - EXCEPT
+that performing A_STAY makes it see all the way round for that step.
+
+So looking behind you costs a whole action. A real neck turns almost for free and is turned constantly while
+walking, feeding and carrying; scanning does not require stopping. The model makes a backward glance as
+expensive as standing still for a step, which among other things means a creature can never check behind itself
+while fleeing. Whether that matters is measurable: it should fall out of how often A_STAY is chosen by someone
+who is not resting, and it bears directly on predation, since the standing four include `confront` and the
+predator-death numbers are already suspect (`atk-hom-easy` 0.9 is unsourced and carries almost every predator
+death).
+
+NOT FIXED HERE, and deliberately: the fov change is a one-line fix but the test suite was mid-run, and editing
+source under a running suite is exactly what produced three retractions earlier the same day. The neck is a
+design question and needs a prediction written before any run.
