@@ -1057,3 +1057,43 @@ death).
 NOT FIXED HERE, and deliberately: the fov change is a one-line fix but the test suite was mid-run, and editing
 source under a running suite is exactly what produced three retractions earlier the same day. The neck is a
 design question and needs a prediction written before any run.
+
+## ELEVEN FEATURES ARE STRANDED ON BRANCHES AND ARE NOT IN develop (24 Dec 2026, entry 363)
+
+The owner asked whether the 56 branches could be deleted. **Most can; eleven must not be, and finding out why
+was worth the asking.** Checking each branch against develop by flag name rather than by commit count:
+
+| flag | branch | what it does | in develop? |
+|---|---|---|---|
+| `--no-cave-shelter` | no-caves | a cave is no cover and no shelter - "no evidence of cave use by hominins at 2.5 Ma" | **MISSING** |
+| `--more-cover` | cover | tall grass, shrub understory and rocks as cover | **MISSING** |
+| `--hold`, `--hold-break` | escape | a predator's bite and grip, and breaking free; plus the attack-measure tool | **MISSING** |
+| `--slow-eating` | slow-eating | a hominin eats only as fast as wild apes take food in | **MISSING** |
+| `--berry-dose` | slow-eating | poison harm by the amount eaten, as for rotten meat | **MISSING** |
+| `--conj` | learner | conjunctive probe, 75% criterion | **MISSING** |
+| `--memory-from-layout` | learner | memory read from the brain's layout; also `memEcho` | **MISSING** |
+| `--guild-per-band` | bands | animal numbers scale with the number of bands | **MISSING** |
+| `--band-sites-africa` | bands | band placement restricted to suitable African land | **MISSING** |
+| `--swim-rate` | swim | the practice rate at which swimming is learned | **MISSING** |
+| `--cycle` | refeed-wip | the female cycle (its finding: births fell to a third, below real chimpanzee spacing) | **MISSING** |
+
+`season-fixes` also holds unmerged work: it makes entry 244's researched values (`--pal-rest` 1.33,
+`--meat-same`, `--food-water` 0.55) the valley DEFAULT, where in develop all three are still `undefined`.
+
+**WHY THIS MATTERS RIGHT NOW, not someday.** Four of these bear directly on questions open today:
+- `--hold` / `--hold-break` and `--more-cover` are predation mechanics, and predation is where the numbers are
+  weakest: `atk-hom-easy` is 0.9, unsourced, and carries almost every predator death. They are also what the
+  neck fix (entry 362) will be measured against - whether looking around while walking saves anyone depends on
+  what a predator does once it has hold of you.
+- `--slow-eating` is the intake-rate question that the flag review left open.
+- `--swim-rate` matters because the owner's standing instruction is never to stop the swimming test.
+
+**SO: 45 branches carry nothing that develop does not already have and are safe to delete. These 11 are not,
+and deleting them would destroy work.** Each needs its feature brought forward - rebased or re-implemented on
+the new architecture - and only then can the branch go. `docs/BRANCHES-BEFORE-CLEANUP.md` records every branch
+and its commit first, so that even a deletion made in error can be undone.
+
+**A NOTE ON HOW THIS WAS NEARLY GOT WRONG.** Counting commits alone said 45 branches were empty and 11 were not,
+which is true but useless on its own: `survival-fixes` has 8 unmerged commits and is nonetheless redundant (its
+findings, entries 288-304, are already in develop's ASSUMPTIONS.md and BACKLOG.md, and the branch LACKS 1.1
+million lines develop has - it is an older line, not a newer one). Commit counts measure divergence, not value.

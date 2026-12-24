@@ -432,7 +432,12 @@ const EXTRA_PRIMATES = {
     // williamsi males are put at 30-40 kg. 25 is taken as a population mean of both sexes near the LOW end of the 20-50 bracket, because that
     // bracket's top is set by the two genera that are explicitly larger. RUN AT BOTH ENDS, 20 and 50.
     mass: 25,
-    fov: 300,
+    // FOV 200, TAKEN FROM THE PERSON'S FIGURE (corrected 24 Dec 2026, hours after it was written; the owner asked "front-facing eyes is what
+    // monkeys have, they have neck too"). This was 300 - the grazer's 310, near enough - which is wrong for a forward-eyed primate and was a plain
+    // mistake with no argument behind it. The evidence: Macaca mulatta's maximum BINOCULAR field alone is 140 degrees (Ross 2000), and chimpanzee
+    // and baboon binocular overlap EXCEEDS human (125 vs 90 degrees), so a cercopithecine's eyes are more forward than ours, not less. NOT FOUND:
+    // a total horizontal field of view for any monkey, so this is anchored to the person's 200 rather than invented.
+    fov: 200,
     cap: 120,
     // GROUP SIZE: DECLARED ASSUMPTION. No fossil evidence gives colobine group size. Living black-and-white colobus "live in territorial groups
     // that vary in both size (3-15 individuals) and structure"; 9 is that range's midpoint. Three groups start, so 27 in total - fewer animals
@@ -468,7 +473,7 @@ const EXTRA_PRIMATES = {
     // MASS: the best-supported of the three. Modern Papio mean body mass is 18.5 kg (Bettridge and Dunbar 2012), and the reconstructed Papio
     // ancestor is put at about 22 kg in males and 12 kg in females - a both-sex mean of about 17. Taken as 17.
     mass: 17,
-    fov: 300,
+    fov: 200, // 200, not 300: see the note on Rhinocolobus above - a forward-eyed primate, anchored to the person's figure
     cap: 120,
     // TROOP: baboon "group size is widely variable and ranges from 30 to 200", with "the most common troop size 30-40". 35 is the centre of that
     // commonest band. One troop only, because the record says rare. RUN AT BOTH ENDS, 30 and 200.
@@ -502,7 +507,7 @@ const EXTRA_PRIMATES = {
     // inferred 24 kg female and a sourced 45 kg male at an even sex ratio. The male figure is sourced; the mean is derived from an
     // inference and is registered as such.
     mass: 35,
-    fov: 300,
+    fov: 200, // 200, not 300: see the note on Rhinocolobus above - a forward-eyed primate, anchored to the person's figure
     // CAP. Abundance is the best-evidenced thing about this animal, and it was abundant: set near the antelope's 60 rather than the
     // 6-15 of the megaherbivores. Gelada social structure, the only analogue available, gives one-male units of 1 male plus 2-10
     // females, bands averaging 45.0 +/- 2.53 in one Ethiopian population, and herds up to about 1,200. 50 is a declared assumption:
