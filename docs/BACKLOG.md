@@ -1403,3 +1403,103 @@ single ratio.
 (generation time) or absolute (solar time) scale, with two barnacles that look different in absolute time and
 alike in generation time. We are running both at once, on the same world, and that is the choice to make
 deliberately.
+
+## Stearns' Evolution and Medicine course, lectures 1-7 (24 Dec 2026, entry 370)
+
+Owner copied out the transcript. SAME AUTHOR as entry 368: Stephen C. Stearns, who wrote the 1977 review and
+*The Evolution of Life Histories* (1992) - the book named as most useful and not obtainable. The life-history
+lecture is that book's argument, given free. Four things in it bear on this project.
+
+**1. THE FOUR CONDITIONS FOR NATURAL SELECTION, as a checklist we fail.** Selection operates only when all four
+hold: (a) variation in reproductive success, (b) variation in the trait, (c) a non-zero correlation between
+them, (d) the trait is heritable. Genesis has (b) and (d) built and working - the genetic system, mutation at
+each birth, an evolvable brain layout. It has NEITHER (a) NOR (c), because no child has ever been born: with
+every hominin's reproductive success at zero there is no variation in it, so no correlation with anything is
+possible. **Evolution in this world is not slow or weak. It is switched off at the first condition.** That is a
+sharper statement of entry 367 and it says where to look.
+
+**2. "SELECTION ACTS DIRECTLY VIA REPRODUCTIVE SUCCESS AND ONLY INDIRECTLY VIA SURVIVAL."** Every measurement
+this project makes is a SURVIVAL measurement - 11 of 25 alive, deaths by thirst, deaths by predator, arms
+compared on who lived. On Stearns' account survival counts only as far as it feeds reproduction, and he notes
+it is exactly this distinction that lets one see how ageing evolves. Our whole yardstick measures the indirect
+thing. Flagged as a method problem, not a bug.
+
+**3. WHAT EVOLVES IS A REACTION NORM, NOT A FIXED VALUE.** His central life-history claim: age and size at
+maturity are not a number but a plastic response - grow fast, mature young and large; grow slow, mature old and
+small. Verified in our code: `S.mat` is a constant used as a threshold throughout `src/sim.js`, and a search
+for any reaction norm or life-history plasticity in `src/*.js` returns nothing (the "plastic" hits are brain
+learning rate and material science). **Our hominins mature at exactly ten years whether starving or thriving.**
+Supporting data he gives: the 19th-century England/Scotland women against 20th-century Hutterites, a shift of
+4-6 years in age at first birth from nutrition alone, matching an optimal-reaction-norm model.
+
+**4. A TEMPLATE FOR TESTING A TRADE-OFF: the kestrel clutch experiment.** Reduced / control / enlarged broods.
+Enlarged fledged 5.8 against 2.6, so more grandchildren from that brood - but parent survival fell from 65% to
+43% a year, and total reproductive value came out BELOW the control either way. That is how to show a number is
+adaptive rather than assumed, and it is the shape a birth model needs: offspring number traded against the
+mother's own survival.
+
+Also usable: heritabilities (age at first birth 0.11, cholesterol ~0.4, age at menopause ~0.6, height ~0.75);
+infant mortality against mother's age, minimum near 22, sharply higher below 15 and above 35 (US 1961, n>100k).
+And his warning, which is this project's own rule in his words: there was no single environment of evolutionary
+adaptation, and "any argument that invokes an imagined past to support a favored hypothesis is suspect."
+
+NOT USEFUL, about 40% of what was sent: pharmacogenomics (CYP2D6, NAT1/NAT2), GWAS, cancer clonal evolution,
+drug metabolism, human genetic diversity and race, mismatch to modernity. Good science, nothing we would use.
+
+## What Stearns' seven key lectures say about our hominin (24 Dec 2026, entry 371)
+
+Read 1.2, 2.6, 2.7, 2.8, 2.9, 7.1, 7.3 in full from the course transcript the owner obtained. Six findings,
+ranked by what they change. 7.1 turned out NOT to be useful: it is developmental genetics - Hox genes and a
+transposon rewiring the endometrium - and says nothing about gestation length or any number we set.
+
+**1. OUR LIFE HISTORY IS A CHIMPANZEE'S, AND THAT IS PROBABLY RIGHT.** Lecture 2.9 gives the comparison
+directly, through two mothers: Emma Darwin had 10 children in 17 years, interbirth interval 1.8 y, first birth
+at 31, died at 88. Fifi, a Gombe chimpanzee, had 9 in 31 years, interbirth interval 3.9 y, **first birth at
+13**, died at 46. Against ours:
+
+| | our hominin | chimpanzee | human |
+|---|---|---|---|
+| first able to conceive | 14 y | **13** | later than apes |
+| interbirth interval | 4 y | **3.9** | 1.8 |
+| weaning | 4 y | ~4-5 | EARLIER than apes |
+| lifespan | 60 y | ~46 | 88 |
+
+Every number is chimp-like but lifespan, which sits between. For 2.5 Ma that is defensible and was not obvious:
+**the numbers are not the reason nothing is born.** Worth stating plainly after two days of suspecting them.
+
+**2. OUR MORTALITY AND OUR LIFE HISTORY CONTRADICT EACH OTHER.** 2.8: "if adult mortality rates increase then
+organisms should evolve more rapid aging... why should you invest in maintaining a body that will be dead
+anyway for some other reason over which you have no control - better to invest in reproduction while you can."
+In our world a little over half the band is dead inside 20 years. A world that lethal selects for a FAST life
+history - breed early, breed fast, die young. We have fixed, slow, chimp-like values in it. The values cannot
+respond because they are constants, so the contradiction simply sits there. This is the deepest thing the
+lectures say about us and it is not a bug to fix: it is a question about which of the two is wrong.
+
+**3. TWENTY-FIVE IS TOO FEW FOR SELECTION TO BEAT CHANCE.** 1.2, the concept missing from the first copy:
+"correlations decrease in small samples. If selection is really there but it's rather weak then it can only be
+effective in a large population because in a small population the correlation of reproductive success with the
+trait will just be eroded by sampling error." Even with births working and all four conditions met (entry 370),
+drift would swamp selection at this band size. **Population size is not a detail of this project, it is a
+precondition.** Nothing is recorded anywhere about how large a founding population must be.
+
+**4. TRADE-OFFS WOULD BE INVISIBLE IN OUR WORLD AS IT STANDS.** 2.7 gives the Y-allocation model of van
+Noordwijk and de Jong: when individuals vary mainly in how much energy they ACQUIRE, reproduction and survival
+come out POSITIVELY related - the well-fed do both - and the trade-off is hidden. It shows only when variation
+in acquisition is small and variation in ALLOCATION is exposed, "which is why we think that trade-offs are
+expressed under food stress." Our hominins vary hugely in food got and not at all in how they divide it. So
+any trade-off we build would not show up in a measurement, and its absence would prove nothing.
+
+**5. A FILTER WE DO NOT HAVE: 60-70% of human conceptions are lost before the next menses** (2.9), with
+evidence they are preferentially the defective ones - the reproductive tract as "a quality control device, a
+selection arena". Also: ovaries start with ~7 million oocytes at three months and keep ~1 million by birth.
+Nothing in Genesis loses a pregnancy for quality.
+
+**6. A SHORT INTERBIRTH INTERVAL REQUIRES SOCIAL CHILD CARE.** 2.9: humans bear infants needing MORE care yet
+wean them EARLIER, which "implies that in humans childcare is a social endeavor - one person alone, a mother
+alone, could not rear this many children this fast." Our hominins are at the chimp interval of 4 years, so this
+does not bite yet; it is the constraint that binds the moment anything shortens it.
+
+Also recorded for later: the Framingham cost of reproduction - the first two children LOWER a woman's mortality
+risk and the third, fourth and fifth raise it linearly, with a genetic correlation between children ever born
+and lifespan of **-0.88** (2.7); and Hamilton's rule b x r > c with Trivers' parent-offspring conflict, the
+offspring selected to demand more than the parent is selected to give (7.3).
