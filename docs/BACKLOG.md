@@ -1503,3 +1503,63 @@ Also recorded for later: the Framingham cost of reproduction - the first two chi
 risk and the third, fourth and fifth raise it linearly, with a genetic correlation between children ever born
 and lifespan of **-0.88** (2.7); and Hamilton's rule b x r > c with Trivers' parent-offspring conflict, the
 offspring selected to demand more than the parent is selected to give (7.3).
+
+## Falconer gives the number: our band CANNOT evolve, and here is the arithmetic (24 Dec 2026, entry 372)
+
+Read Falconer, *Introduction to Quantitative Genetics* (the scan is the THIRD edition, 1989, Falconer alone -
+the cover says 4th/Mackay but the printing history inside does not). Chapters 4 (effective population size) and
+20 (metric characters under natural selection) answer the question entry 371 raised.
+
+**THE DECISIVE RESULT (ch.20, p.348).** Genetic variance kept by the balance between new mutation and loss to
+drift is `2.Ne.Vm`, and measured mutational variance for metric characters is about `Vm = 1e-3 x VE` (Lynch
+1988, several species). So the heritability a population can hold is
+
+```
+h2  =  2.Ne.Vm / (2.Ne.Vm + VE)  =  0.002.Ne / (1 + 0.002.Ne)
+```
+
+Falconer prints Ne = 100 -> 0.17, Ne = 1,000 -> 0.67, Ne = 10,000 -> 0.95. Our formula reproduces all three
+exactly, so it is being applied correctly. Now our valley:
+
+| founding band | Ne (best case) | h2 it can hold | s below which drift wins |
+|---|---|---|---|
+| **25 (ours)** | 25 | **0.048** | 0.020 |
+| 100 | 100 | 0.167 | 0.005 |
+| 500 | 500 | 0.500 | 0.001 |
+| 1000 | 1000 | 0.667 | 0.001 |
+
+**And Ne is always BELOW the head count.** Falconer's measured ratios: women 0.69-0.94, Drosophila females
+0.71, males 0.48, the whole USA population 0.41. At the human ratio our 25 founders give **Ne = 10, h2 = 0.02**.
+
+**So two per cent.** Real traits run 0.11 (age at first birth) to 0.75 (height) - entry 370. A world that can
+hold 0.02 has, for practical purposes, no heritable variation for selection to act on. This is not a tuning
+problem and it cannot be fixed by running longer.
+
+**THREE INDEPENDENT CONFIRMATIONS, same chapter and the one before:**
+1. **"Effectively neutral"** means `Ne.s < 1` (ch.4, after Kimura 1983). At Ne = 10 any selection coefficient
+   under 10% is invisible; at Ne = 25, under 4%.
+2. **"a large amount of local differentiation will take place if the effective number in the neighbourhoods is
+   of the order of 20, a moderate amount if it is of the order of 200, but a negligible amount if it is larger
+   than about 1,000"** (ch.4, neighbourhood model). Our band sits exactly on the worst number.
+3. **Drift fixes bad genes outright.** Wright & Kerr's Drosophila: 108 lines of 4 pairs, Ne about 5 - and
+   **despite a 17% selective disadvantage the deleterious allele fixed in 3% of lines.** Falconer: in small
+   populations "all populations must tend to decline in natural fitness over a long period of time."
+
+**WHAT THIS MEANS FOR GENESIS.** A founding band of 25 is below the size at which evolution of quantitative
+traits is possible at all. For heritabilities anywhere near the real ones, the valley needs a breeding
+population in the **high hundreds to low thousands**, not twenty-five. That is a world-design decision for the
+owner, not a number to quietly change. It also does NOT explain why no child is born - births come first, and
+population size only matters once they do.
+
+**AND ONE WARNING THAT LANDS ON OUR METHOD** (ch.20): "characters closely connected with fitness tend to have
+LOW heritabilities and to be severely affected by inbreeding depression" (confirmed across many species by Roff
+& Mousseau 1987). Life-history traits - gestation, age at maturity, the ones we have been arguing about - are
+exactly those. They are the SLOWEST things in a genome to respond to selection, not the fastest.
+
+Also taken: fitness for a mammal decomposes as (number of offspring born) x (quality of offspring weaned), with
+viability, mating success, litter size, milk yield, maternal behaviour, disease resistance and predator
+avoidance beneath (fig 20.1) - a ready-made list of what Genesis should be measuring instead of head counts;
+Fisher's fundamental theorem, the gain in fitness per generation equals the additive genetic variance of
+fitness; and the finding that "experimental selection for metric characters almost always results in a
+reduction of one or more of the major components of fitness" - 5 generations of bristle selection in Drosophila
+cost 21% and 35% of fitness.
