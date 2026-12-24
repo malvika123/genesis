@@ -1,0 +1,28 @@
+PREDICTION, written before the one-year run (25 Dec 2026)
+
+WHAT IS BEING RUN
+  One full year of the world: 365 simulated days = 35,040 steps. Because TY = 288 steps is a
+  hominin year (entry 369), that is about 121 HOMININ YEARS - four or five generations, not one.
+  Real-world preset, valley, open valley, seed 11, after the usual 365-day spinup.
+
+PREDICTION, from entry 378's measured rate
+  Entry 378 measured 2 distinct chances at a child in 6.7 hominin years = 0.30 chances a year.
+  Over 121 years that is about 36 chances; at SOC.conceive 0.2, about 7 conceptions.
+  So I predict BIRTHS DO HAPPEN in a run this long - the first children this project has seen.
+  If instead the answer is zero over 121 years, entry 378's arithmetic is wrong and something
+  really does block conception.
+
+  Population: I expect it to FALL. 25 founders, and the band has died out in every run so far
+  from thirst and hunger well before a year. The most likely outcome is extinction before the
+  year ends, with the births (if any) too few and too late to matter.
+
+ALSO RECORDED, because entry 378 says these are the numbers that matter
+  distinct female-cycles (the true count of chances), conceptions, live births, deaths by cause,
+  and the population at the end. Head counts alone misled this project for weeks.
+
+WHAT WOULD MAKE ME WRONG
+  Births but a rising population: then the valley is survivable and the problem was only ever
+  that no run was long enough to see a child.
+  No births at all: entry 378 is wrong and the hunt reopens.
+  Extinction before the year ends: the run cannot answer the birth question and must be said to
+  have failed, not reported as a null result.
