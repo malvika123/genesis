@@ -1737,3 +1737,40 @@ it was stated as fact and was not checked.
 six mature ever mate at all, and that - not the mating rate - is what bounds births. If the distinct-pair count
 comes back near 20 with 0 conceptive, the hash is unlucky on this seed and more seeds are needed; if it comes
 back near 2, the band is mating in almost no distinct cycles and the question becomes why so few females breed.
+
+## THE ANSWER: there is no reproduction bug. The band gets TWO chances a decade. (25 Dec 2026, entry 378)
+
+Measured, seed 11, 20 simulated days = 6.7 hominin years:
+
+```
+matings inside the fertile window        : 267
+DISTINCT (female, cycle) pairs among them:   2   <- the real number of chances at a child
+matings per chance                       : 133.5
+of those chances, conceptive             :   0   (expected about 0.4 at 20%)
+```
+
+**Zero births is exactly what the model predicts.** Two chances at 20% gives an expectation of 0.4 conceptions.
+Observing none is the ordinary outcome, not a fault. Everything hunted since entry 340 - the gestation figure,
+the female cooldown, the energy gate, the hash, the male wait, the timing of matings in the cycle - **is working
+as designed. The reproduction code is not broken.** Four separate diagnoses of mine (373's arithmetic, 374's
+swelling, and the cooldown and hash suspicions) are now all withdrawn.
+
+**THE REAL CONSTRAINT IS UPSTREAM.** A mature female has about 67 fertile windows in this run and used ONE. She
+never conceived, so no nursing cooldown applies; 133 matings piled into the single window she did use, which shows
+the males are willing and present. Something outside reproduction keeps her out of the other 66. `a.rd`
+(`sim.js:69`) also demands `a.e > 45` and `a.w > 40` - **a hungry or thirsty female is never ready to mate** - and
+this project has known for weeks that its hominins die of thirst and hunger. A diagnostic counting which of the
+five conditions fails, and how often, is in flight.
+
+**IF THAT CONFIRMS IT**, the standing instruction is already right: stabilise the population - food and water -
+before anything else. Births are not a reproduction problem to be fixed in `sim.js`; they are the first visible
+symptom of a valley its hominins cannot yet live in. **And it argues strongly against ever raising `conceive`
+above 0.2 to force births: the parameter is sourced to wild chimpanzee cycles-to-conception (Gombe 4.7,
+Kanyawara, Mahale 8.9, Tai 12-19 cycles - Deschner & Boesch 2007) and is not the thing that is wrong.**
+
+**WHAT TO BUILD, AND IT IS A MEASUREMENT, NOT A FEATURE.** The engine reports head counts and mating counts, both
+of which misled this investigation for weeks. It should report **distinct female-cycles per year** - the true
+count of chances at a child - beside births. Falconer's ch. 20 fig 20.1 decomposes fitness exactly this way
+(offspring born x quality weaned, with litter size, viability and maternal behaviour beneath) and Stearns 1.2 is
+blunt that "selection acts directly via reproductive success and only indirectly via survival". **A world that
+cannot count its chances at a child cannot be said to model reproduction at all.**

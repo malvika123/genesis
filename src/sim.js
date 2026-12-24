@@ -66,6 +66,16 @@ function sim() {
     pop[a.sp]++;
     popK[a.k] = (popK[a.k] || 0) + 1;
     const S = a.S;
+    if (globalThis.__RD && a.sp === 0 && a.sex && a.age >= S.smat && fertileAge(a)) {
+      const D = globalThis.__RD; D.n = (D.n || 0) + 1;
+      if (a.asleep) D.asleep = (D.asleep || 0) + 1;
+      else { if (!(a.e > 45)) D.lowEnergy = (D.lowEnergy || 0) + 1;
+             if (!(a.w > 40)) D.lowWater = (D.lowWater || 0) + 1;
+             if (a.cd !== 0) D.cooldown = (D.cooldown || 0) + 1;
+             if (a.preg) D.pregnant = (D.pregnant || 0) + 1;
+             if (!receptive(a)) D.notReceptive = (D.notReceptive || 0) + 1;
+             if (a.e > 45 && a.w > 40 && a.cd === 0 && !a.preg && receptive(a)) D.READY = (D.READY || 0) + 1; }
+    }
     a.rd =
       !a.asleep &&
       !a.herd && // a herd's young come from the map's regrowth, not from the one animal shown
@@ -1645,23 +1655,6 @@ function sim() {
         // DIAGNOSTIC PROBE (entry 355, never a result): a thousand matings and one conception. Which gate shuts?
         if (globalThis.__MATE && fem.sp === 0) {
           const M = globalThis.__MATE, ov = ovulating(fem);
-          { const cp = cyclePos(fem); M.dbgN = (M.dbgN||0)+1;
-            if (cp >= SWELL - FERT) M.dbgLo = (M.dbgLo||0)+1;
-            if (cp < SWELL) M.dbgHi = (M.dbgHi||0)+1;
-            if (cp >= SWELL - FERT && cp < SWELL) { M.dbgWin = (M.dbgWin||0)+1; if (conceptive(fem)) M.dbgConc = (M.dbgConc||0)+1;
-              M.dbgSOC = SOC.conceive; M.dbgCC = SOC.cycleChance; M.dbgFC = SOC.fertCond;
-              M.dbgPairs = M.dbgPairs || new Set();
-              M.dbgPairs.add(fem.id + ':' + Math.floor((tick + fem.cyc) / CYC));
-              if (conceptive(fem)) { M.dbgGood = M.dbgGood || new Set(); M.dbgGood.add(fem.id + ':' + Math.floor((tick + fem.cyc) / CYC)); }
-              M.dbgRows = M.dbgRows || [];
-              if (M.dbgRows.length < 12) {
-                let hh = (Math.imul(fem.id, 2654435761) ^ Math.imul(Math.floor((tick + fem.cyc) / CYC) + 1, 2246822519)) >>> 0;
-                hh = Math.imul(hh ^ (hh >>> 15), 2246822507) >>> 0; hh = (hh ^ (hh >>> 13)) >>> 0;
-                M.dbgRows.push({ id: fem.id, cycNo: Math.floor((tick + fem.cyc) / CYC), h: +(hh / 4294967296).toFixed(4), conc: conceptive(fem) });
-              } }
-            if (fem.sex !== 1) M.dbgSex = (M.dbgSex||0)+1;
-            M.dbgCycSet = (M.dbgCycSet||0) + (fem.cyc === undefined ? 0 : 1);
-            if (!Number.isFinite(cp)) M.dbgNaN = (M.dbgNaN||0)+1; }
           M.glLen = (M.glLen || 0) + gl.length;
           M[ov ? 'wasFertile' : 'notFertile'] = (M[ov ? 'wasFertile' : 'notFertile'] || 0) + 1;
           if (fem.sex !== 1) M.femNotFemale = (M.femNotFemale || 0) + 1;
