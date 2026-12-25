@@ -2261,3 +2261,49 @@ know by how much. Either way the question stops being "are too many dying" and b
 **Source:** pooled wild-population figures and the site-by-site first-year rates, via the Kanyawara mortality
 work (Muller & Wrangham, J Hum Evol 2014) and Gurven & Gomes 2017 on mortality and life span; Gombe's older
 Goodall-era figures run higher (27.3% in the first year, 38.2% by five) and are consistent with the pooled range.
+
+## ANSWERED: THE CHILDREN ARE FINE. ADULTS ARE KILLED HALFWAY THROUGH LIFE (26 Dec 2026, entry 395)
+
+Entry 394's target was written before this run. Seed 11, real-world preset, valley, 365 days = 121 hominin years.
+
+```
+founders 25   children born 48   children that died 46
+
+                        ours        real wild chimpanzees (entry 394)
+died before age 1        2%         17%  (5-28%)
+died before age 5       10%         39%  (+/-11%)
+reached maturity (14)   69%         ~50-60%
+```
+
+**THE CHILDREN SURVIVE BETTER THAN REAL APES, at every stage.** Child survival is not the fault and never was.
+Nor is the length of life as configured: `lf` is **46.6 years**, maturity 14.0, `fertMax` 50, giving a female
+**32.6 breeding years** against the real 30. Those settings are right.
+
+**WHAT IS WRONG IS THAT THEY DO NOT LIVE TO USE THEM. Median age at death: 25.5 years, against a lifespan of
+46.6.** They are killed at about half their natural life.
+
+```
+killed by a predator  24  34%
+hunger                22  31%
+old age               20  28%
+illness                3   4%
+wounds / thirst        2   2%
+```
+
+**65% die before old age.** A female who should breed from 14 to 46 dies around 25, so she uses roughly a third
+of her breeding life. That roughly halves her children, and that is what takes the band below replacement: 48
+children, a peak of 31, then extinction.
+
+**A CORRECTION MADE IN THE SAME HOUR.** On first reading this output I said "they die of old age at 25, the
+lifespan is too short". Wrong: 25.5 is the MEDIAN AGE AT DEATH of children who died, and the lifespan is 46.6.
+The 20 old-age deaths are the ones who got through. Checked by reading `lf`, `smat` and `fertMax` off the engine
+before saying anything further.
+
+**SO THE WORK GOES BACK TO PREDATION AND FOOD**, which entry 387 pointed at, but now as the measured bottleneck
+rather than a guess - and with reproduction, gestation, the cycle, conception and child survival all cleared.
+**Two features built for exactly this are off by default:** `--cross-alarm`, measured in entry 388 to halve the
+death rate, and `--confront`, which lets a hominin go at a predator with help from those beside it. Neither is a
+gift if the run that uses them says so; the question is what the band looks like with its defences switched on.
+
+**NEXT:** causes of death split by age (adults apart from children), and the same run with `--cross-alarm` and
+`--confront` on, against the same seed. Entry 394's targets stand for the children and are now met.
