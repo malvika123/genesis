@@ -2316,6 +2316,10 @@ function sim() {
       D.deaths = (D.deaths || 0) + 1;
       D.deathsByCause = D.deathsByCause || Object.create(null);
       D.deathsByCause[c] = (D.deathsByCause[c] || 0) + 1;
+      const years = a.age / TY, band = years < 5 ? '0-4' : years < 14 ? '5-13' : years < 40 ? '14-39' : '40+';
+      D.deathsByAgeCause = D.deathsByAgeCause || Object.create(null);
+      const key = band + '|' + c;
+      D.deathsByAgeCause[key] = (D.deathsByAgeCause[key] || 0) + 1;
     }
     // Write the cause back onto the body. Four of the causes — wounds, thirst, hunger, old age — were worked out HERE and never recorded
     // on the one who died, so anything reading a.cause saw nothing for them while st.deaths had them all. That cost a wrong report on
