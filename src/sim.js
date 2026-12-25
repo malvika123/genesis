@@ -1008,6 +1008,22 @@ function sim() {
     a.Vp = V;
     a.has = true;
     a.act = act;
+    if (globalThis.__VIC && a.sp === 0 && !a.asleep) {
+      const D = globalThis.__VIC, threat = !!(a.xi && hunterSeen(a.xi)), afraid = a.fear > 0.25 && threat;
+      D.awakeSteps = (D.awakeSteps || 0) + 1;
+      D.fearSum = (D.fearSum || 0) + a.fear;
+      if (threat) D.hunterSeenSteps = (D.hunterSeenSteps || 0) + 1;
+      if (afraid) D.fearWithHunterSteps = (D.fearWithHunterSteps || 0) + 1;
+      if (act === A_EAT) {
+        D.eatSteps = (D.eatSteps || 0) + 1;
+        if (a.e < 50) D.lowEnergyEatSteps = (D.lowEnergyEatSteps || 0) + 1;
+        if (afraid) D.fearEatSteps = (D.fearEatSteps || 0) + 1;
+      } else if (act >= 0 && act <= 7) {
+        D.moveChoiceSteps = (D.moveChoiceSteps || 0) + 1;
+        if (a.e < 50) D.lowEnergyMoveSteps = (D.lowEnergyMoveSteps || 0) + 1;
+        if (afraid) D.fearMoveSteps = (D.fearMoveSteps || 0) + 1;
+      } else D.otherActionSteps = (D.otherActionSteps || 0) + 1;
+    }
     if (globalThis.__HUN && a.sp === 0 && !a.asleep && a.age >= a.S.mat && a.e < 50) { const M = globalThis.__HUN, q = a.sex ? 'f' : 'm'; M[q + 'Steps'] = (M[q + 'Steps'] || 0) + 1; if (act === A_EAT) M[q + 'Eat'] = (M[q + 'Eat'] || 0) + 1; else if (act >= 0 && act <= 7) M[q + 'Move'] = (M[q + 'Move'] || 0) + 1; else if (act === A_MATE) M[q + 'Mate'] = (M[q + 'Mate'] || 0) + 1; else M[q + 'Other'] = (M[q + 'Other'] || 0) + 1; } // diagnostics only (entry 215): what hungry adults do; no effect on worlds
     if (globalThis.__HUN && a.sp === 0 && act === A_EAT) { const hh = idx(a.x, a.y), mh = meatAt(a.x, a.y, 0); a._ce = !water[hh] && (fruit[hh] > 0.05 || COOK[hh] > 0.05 || (mh && !rotten(mh) && mh.meat > 0.05) || ROOT[hh] > 0.05 || leafy(a, hh) || (TERM && TERM[hh] > 0.05)) ? 1 : 0; } // diagnostics only (entry 217): was there anything edible under foot when it chose to eat
     if (globalThis.__HUN && a.sp === 0 && act === A_EAT) { const hh = idx(a.x, a.y), mh = meatAt(a.x, a.y, 0); a._ty = COOK[hh] > 0.05 ? 'cook' : poison[hh] && food[hh] > 0.05 ? 'poison' : mh && mh.meat > 0 ? 'meat' : fruit[hh] > 0.05 ? 'fruit' : ROOT[hh] > 0.05 || (SOC.digAct && DUG[hh] > 0.02) ? (SOC.digAct && DUG[hh] > 0.02 ? 'dug' : 'root') : leafy(a, hh) ? 'leaf' : TERM && TERM[hh] > 0.05 ? 'term' : food[hh] > 0.05 ? 'grass' : 'none'; } // diagnostics only (entry 217b): which branch of the eating chain would take this step
@@ -2280,6 +2296,12 @@ function sim() {
               ? 'old age'
               : null;
     if (!c) return true;
+    if (globalThis.__VIC && a.sp === 0) {
+      const D = globalThis.__VIC;
+      D.deaths = (D.deaths || 0) + 1;
+      D.deathsByCause = D.deathsByCause || Object.create(null);
+      D.deathsByCause[c] = (D.deathsByCause[c] || 0) + 1;
+    }
     // Write the cause back onto the body. Four of the causes — wounds, thirst, hunger, old age — were worked out HERE and never recorded
     // on the one who died, so anything reading a.cause saw nothing for them while st.deaths had them all. That cost a wrong report on
     // 22 Dec 2026: 15 of 25 deaths called "NOT RECORDED" when every one was in fact named. Nothing vanishes untracked, the causes included.
@@ -3199,6 +3221,12 @@ function watchOthers() {
         share = Math.min(0.8, 0.3 * (fam ? 1 : 0.5) * (young ? 1.5 : 1) * (PREPARED[e.kind] ?? 0.3) * feelsOthers(o)),
         hurt = share * e.amt;
       if (hurt < 0.01) continue;
+      if (globalThis.__VIC) {
+        const D = globalThis.__VIC;
+        D.observedEvents = (D.observedEvents || 0) + 1;
+        D.hurtSum = (D.hurtSum || 0) + hurt;
+        D.fearAdded = (D.fearAdded || 0) + Math.min(1, o.fear + 0.6 * hurt) - o.fear;
+      }
       o.bonus[0] -= hurt; // felt as its own pain, in its learning signal
       o.fear = clamp(o.fear + 0.6 * hurt, 0, 1);
       // and it turns away from what it saw lead there
