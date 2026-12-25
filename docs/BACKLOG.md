@@ -2186,3 +2186,45 @@ and it is testable: count matings per female against her bond ranking.
 
 **NOT TO BE BUILT YET.** The owner's instruction is babies first: *"we will add it next, but we need to make them
 baibies rn"*. Registered here so it is not lost.
+
+## THE PREMISE WAS FALSE: 48 CHILDREN ARE BORN (25 Dec 2026, entry 392)
+
+Counted by identity, not by a counter - every hominin id ever seen alive in one 365-day run, seed 11,
+real-world preset, valley:
+
+```
+founders                 : 25
+hominins EVER seen alive : 73
+children born            : 48
+pregnancies EVER started : 48      <- matches the births exactly, so these are births, not arrivals
+highest population       : 31
+```
+
+**"No child has ever been born" is wrong, and has been wrong since 14 Nov 2026.** Reproduction works close to
+design: entry 383's pipeline counted **304 real chances** (a fertile window she was ready for with a mature male
+in reach) which predicts **~60 children at a 20% conception chance**. Forty-eight were born. That is agreement,
+not failure.
+
+**WHERE THE FALSE PREMISE CAME FROM.** `sim.js:1678` carries this project's own warning, written at entry 340:
+
+> *"The counter above read `M.conceived = (M.conceived || 0) + 0`, so it added nothing and every run this
+> diagnostic has ever been asked reported 'conceived: 0' however many children were on the way."*
+
+Entry 380's "0 conceptions, 901 matings" is that counter. **I quoted it all day without checking which counter
+produced it**, and built entry 378 ("THE ANSWER: two chances at 20% gives 64% odds of zero") on top of it. Entry
+378 is **WITHDRAWN**. So is the memory note recording it as answered.
+
+**THE REAL FAULT IS THE OPPOSITE ONE.** The population peaks at **31** and then falls to extinction. Children are
+born and do not survive. Every measurement today - the death causes, cross-alarm, the blocked cycles - was aimed
+at the wrong half of the problem. The question is not why they do not breed. **It is why 48 children leave a
+population of 31.**
+
+**WHAT TO MEASURE NEXT, and it is a short list now.** Age at death for the 48, separately from the founders;
+cause of death by age; how many reach weaning; how many reach `smat` (14 years). The death tally already
+distinguishes causes and `state().deaths` works - it was only ever my filter that was broken.
+
+**THE LESSON, and it is the same one four times today.** `a.death` did not exist. The deaths key is `Person:`,
+not `Hominin:`. `a.h` is the brain's hidden state, not health. `TY` was 288 in one engine and 35,040 in another.
+And "conceived: 0" came from a counter the codebase had already documented as broken. **Every one of these was a
+value I assumed instead of reading, and each produced a confident zero that looked like a finding.** Count by
+identity, not by counters: ids are the engine's own truth and cannot silently add nothing.
