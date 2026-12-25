@@ -1,7 +1,6 @@
-undefined
-## Vicarious-danger measurement
+# Measuring vicarious danger learning
 
-Branch `codex/vicarious-measure` adds `globalThis.__VIC`, an opt-in counter at three points: a hominin watches harm, chooses an action, and dies. It records witnessed hurt/fear, awake and feeding/movement choices (including low-energy and fear-with-hunter subsets), and hominin deaths by cause. It does not change decisions or draw random numbers.
+The optional `globalThis.__VIC` counters in `src/sim.js` record three things: a hominin witnesses harm, chooses an action, and dies. They collect witnessed hurt and fear, awake and feeding/movement choices (including low-energy and fear-with-hunter subsets), and hominin deaths by cause. The probe does not change decisions or draw random numbers.
 
 Run `tools/analysis/vicarious-measure.js` only when the machine is free:
 
@@ -9,4 +8,6 @@ Run `tools/analysis/vicarious-measure.js` only when the machine is free:
 node tools/analysis/vicarious-measure.js --seeds 1-3 --days 20
 ```
 
-It runs the same seed once with vicarious danger learning on and once off, sequentially in one process. Death rates are per 100 hominin-years so different population sizes and exposure times are comparable. Interpret the action counters alongside cause-specific death rates: they can show whether the feature changes feeding or movement, but they do not by themselves prove the causal path. The two arms share their initial seed; after their behavior diverges, random-number consumption can diverge too. This estimates the total treatment effect across paired seeds, not a step-for-step replay with identical random events.
+The runner uses each seed once with vicarious danger learning on and once off, sequentially in one process. It reports deaths per 100 hominin-years so different population sizes and exposure times are comparable. Read the action counters beside cause-specific death rates: they can show whether the feature changes feeding or movement, but they do not prove the causal path by themselves.
+
+The two arms share their initial seed. Once behavior diverges, their random-number consumption can diverge too. This estimates the total treatment effect across paired seeds, not a step-for-step replay with identical random events.
