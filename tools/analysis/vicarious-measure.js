@@ -33,7 +33,7 @@ function measure(seed, arm) {
   const deathsByCause = d.deathsByCause || {};
   const rate = (n) => +(100 * n / Math.max(homininYears, 1e-9)).toFixed(2);
   return {
-    seed, arm: arm.label, days, valley, homininYears: +homininYears.toFixed(2),
+    seed, arm: arm.label, days, valley, TY, DAY: E.DAY, modelDaysPerYear: +(TY / E.DAY).toFixed(2), homininYears: +homininYears.toFixed(2),
     deathsByCause, deathsPer100HomininYears: Object.fromEntries(Object.entries(deathsByCause).map(([k, n]) => [k, rate(n)])),
     awakeSteps: d.awakeSteps || 0,
     eatPerAwake: +((d.eatSteps || 0) / Math.max(1, d.awakeSteps || 0)).toFixed(4),
