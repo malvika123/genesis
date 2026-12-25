@@ -48,7 +48,7 @@ function measure(seed, arm) {
 for (const seed of seeds) {
   const on = measure(seed, arms[0]), off = measure(seed, arms[1]);
   console.log(JSON.stringify({ seed, on, off,
-    deltaDeathsPer100HY: Object.fromEntries(new Set([...Object.keys(on.deathsPer100HomininYears), ...Object.keys(off.deathsPer100HomininYears)]).values()
+    deltaDeathsPer100HY: Object.fromEntries([...new Set([...Object.keys(on.deathsPer100HomininYears), ...Object.keys(off.deathsPer100HomininYears)])]
       .map((cause) => [cause, +((on.deathsPer100HomininYears[cause] || 0) - (off.deathsPer100HomininYears[cause] || 0)).toFixed(2)]))
   }));
 }
