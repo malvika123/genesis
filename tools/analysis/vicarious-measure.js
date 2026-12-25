@@ -38,7 +38,7 @@ function measure(seed, arm) {
     awakeSteps: d.awakeSteps || 0,
     eatPerAwake: +((d.eatSteps || 0) / Math.max(1, d.awakeSteps || 0)).toFixed(4),
     movePerAwake: +((d.moveChoiceSteps || 0) / Math.max(1, d.awakeSteps || 0)).toFixed(4),
-    lowEnergyEat: d.lowEnergyEatSteps || 0, lowEnergyMove: d.lowEnergyMoveSteps || 0,
+    lowEnergyEat: d.lowEnergyEatSteps || 0, lowEnergyMove: d.lowEnergyMoveSteps || 0, giveSteps: d.giveSteps || 0,
     hunterSeenSteps: d.hunterSeenSteps || 0, fearWithHunterSteps: d.fearWithHunterSteps || 0,
     fearEatSteps: d.fearEatSteps || 0, fearMoveSteps: d.fearMoveSteps || 0,
     flightEligibleSteps: d.flightEligibleSteps || 0, flightBiasedMoveSteps: d.flightBiasedMoveSteps || 0,
