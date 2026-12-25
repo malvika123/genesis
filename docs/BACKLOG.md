@@ -2073,3 +2073,50 @@ chased spends more of its day feeding. Measure feeding time per day in both arms
 **ONE SEED.** An effect this large needs more seeds before it is believed, and the backlog's own warning applies:
 this is the same shape of result as entry 358, which was retracted when a second look showed the world had started
 bone dry.
+
+## CORRECTION: every "year" figure of 25 Dec is wrong by 122x, and it changes the answer (entry 389)
+
+`tools/engine-api.js:91`:
+
+```js
+if (opts.yearDays) src = src.replace('TY = 288,', 'TY = ' + Math.round(96 * opts.yearDays) + ',');
+```
+
+Every runner I wrote today passed `yearDays: 365`, which sets **TY = 35,040**. I then divided steps by **288**
+anyway, in each script, by hand. 35040 / 288 = 121.67 - the same "122x" this project has been calling the
+two-clock discrepancy. I was reading the discrepancy back out of my own arithmetic.
+
+**CORRECTED**
+
+| reported | real |
+|---|---|
+| extinct at hominin year 91.6 (entries 380, 387, 388 ON arm) | **0.75 years** |
+| extinct at hominin year 45.1 (entry 388 OFF arm) | **0.37 years** |
+| "no child in 91 years" | **no child in nine months** |
+| "~2 chances at a child per 6.7 years" | meaningless, built on the same error |
+
+**THIS CHANGES THE ANSWER TO THE QUESTION THAT STARTED ALL OF THIS.** Gestation is 0.62 years. The band died at
+0.75 years. **No child was born because no run was ever long enough for one** - not because the cycle is
+mistimed, not because the conception hash is unlucky, not because matings miss the window. Entry 378's
+"two chances at 20% gives 64% odds of zero" was arithmetic on a window length that was 122x too short.
+
+**WHAT STILL STANDS.** Causes of death (counts, from the engine's own tally): predation 44%, hunger 32%, thirst
+20% with `--cross-alarm` on; hunger 56% with it off. The cross-alarm effect as a RATIO: survival doubles
+(0.37 to 0.75 years), all-cause death rate down 51%, hunger down 72% per unit time. Ratios between two arms of
+one experiment are untouched by a wrong unit on both sides.
+
+**WHAT DIES.** Every absolute year and per-year figure in entries 380, 387 and 388. Entry 383's blocked-cycle
+measurement returned zero windows because its CYC/SWELL/FERT were computed from TY=288 (28.4 / 10.3 / 4.0 steps)
+when the world's real values are **3,456 / 1,248 / 480 steps**. A fertile window is 480 steps long, not 4. Every
+statement that the window is "under 4 steps" and therefore nearly impossible to hit is withdrawn.
+
+**AND ONE THING IS BETTER THAN WE THOUGHT.** With `yearDays: 365` a hominin year IS the weather year: 365 days of
+96 steps. **The two-clock problem does not exist in the world these runs were in.** It exists in the TY=288
+default. Which of the two the project should use is now a real decision, with a real cost: one hominin year is
+35,040 steps = about 56 minutes on this laptop, so a 60-year life is 56 hours and the --dream-years founders'
+generation is weeks.
+
+**HOW IT HAPPENED.** Six scripts, each with `const TY = 288` hand-typed at the top, none of them asking the
+engine. `E.TY` was exposed the whole time. **A runner must read `E.TY` and `E.DAY` from the engine, never declare
+them.** That is the fix, and it is the same class of error as reading `a.death` instead of `state().deaths`:
+inventing a value the engine was already telling me.
