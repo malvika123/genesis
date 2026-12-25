@@ -27,13 +27,13 @@ function measure(seed, arm) {
   let homininYears = 0, steps = 0;
   const ageExposureYears = { '0-4': 0, '5-13': 0, '14-39': 0, '40+': 0 };
   for (; steps < days * E.DAY; steps++) {
-    E.sim();
     const people = E.state().ag.filter((a) => a.sp === 0);
     homininYears += people.length / E.TY;
     for (const a of people) {
-      const years = a.age / E.TY, band = years < 5 ? '0-4' : years < 14 ? '5-13' : years < 40 ? '14-39' : '40+';
+      const years = (a.age + 1) / E.TY, band = years < 5 ? '0-4' : years < 14 ? '5-13' : years < 40 ? '14-39' : '40+';
       ageExposureYears[band] += 1 / E.TY;
     }
+    E.sim();
   }
   const d = globalThis.__VIC;
   const deathsByCause = d.deathsByCause || {}, deathsByAgeCause = d.deathsByAgeCause || {};
