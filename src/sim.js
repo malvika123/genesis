@@ -39,6 +39,11 @@ function envSpinup(days) {
 // ---------- world step ----------
 function sim() {
   tick++;
+  if (globalThis.__AGE) {
+    const D = globalThis.__AGE;
+    D.steps = (D.steps || 0) + 1;
+    if (!D.firstById) D.firstById = Object.create(null);
+  }
   const dn = dayN();
   if (globalThis.__MO && tick % (DAY * 15) === 0) { let n = 0, m = 0, rn = 0, rm = 0, dry = 0; for (let i = 0; i < MOIST.length; i++) { if (water[i]) continue; n++; m += MOIST[i]; if (MOIST[i] < 0.2) dry++; if (ROOT[i] > 0.05) { rn++; rm += MOIST[i]; } } let fg = 0, ff = 0, fr = 0, fy = 0, ft = 0; for (let i = 0; i < MOIST.length; i++) { if (water[i]) continue; fg += food[i]; ff += fruit[i]; fr += ROOT[i]; ft += tree[i]; if (YL) fy += YL[i]; } globalThis.__MO.push({ day: Math.round(tick / DAY), moistAll: +(m / n).toFixed(3), dryShare: +(dry / n).toFixed(3), rootSquares: rn, moistRoot: rn ? +(rm / rn).toFixed(3) : null, grass: +(fg / n).toFixed(3), fruit: +(ff / n).toFixed(4), root: +(fr / n).toFixed(3), youngLeaves: +(fy / n).toFixed(3), tree: +(ft / n).toFixed(3) }); } // diagnostics only (entry 228): soil moisture over the year, everywhere and on root squares
   updateClimate();
@@ -122,8 +127,10 @@ function sim() {
           a.ev[0] = 'thunder cracked right over it on day ' + dn;
         }
       }
+  let turnRank = 0;
   for (const a of ag) {
     if (a.dead) continue;
+    const orderRank = turnRank++;
     LOGWHO = a; // news from this creature's turn is about it
     a._px = a.x; a._py = a.y; // where it was at the start of its turn (--laws perception: others see whether it came closer)
     wlCheck(a); // the water ledger (ledger.js): recording only
@@ -133,6 +140,17 @@ function sim() {
     if (globalThis.__EW && a.sp === 0 && tick % DAY === 0) { const Q = globalThis.__EW, dd = Math.floor(tick / DAY) % 365; const K = Q[dd] || (Q[dd] = { n: 0, e: 0, w: 0, still: 0 }); K.n++; K.e += a.e; K.w += a.w; if (a.act === A_STAY) K.still++; } // diagnostics only
     const S = a.S,
       night = isNightAt(a.x);
+    if (globalThis.__AGE) {
+      const D = globalThis.__AGE, k = String(a.id), prev = a.age, last = D.lastById && D.lastById[k];
+      if (D.firstById[k] === undefined) D.firstById[k] = { tick, age: prev, TY, lf: a.lf, species: a.sp };
+      if (last !== undefined && prev !== last + 1) {
+        D.discontinuities = D.discontinuities || [];
+        if (D.discontinuities.length < 100) D.discontinuities.push({ tick, id: a.id, previous: last, current: prev });
+      }
+      if (!D.lastById) D.lastById = Object.create(null);
+      D.lastById[k] = prev + 1;
+      D.increments = (D.increments || 0) + 1;
+    }
     a.age++;
     if (SOC.fertCond && a.sp === 0 && a.sex) a.cond = (a.cond ?? a.e) + (a.e - (a.cond ?? a.e)) / (SOC.condDays * DAY); // entry 208: a female's condition = her energy averaged over about a month
     if (!a.preg) a.cd = Math.max(0, a.cd - 1);
@@ -1004,6 +1022,21 @@ function sim() {
     a.Vp = V;
     a.has = true;
     a.act = act;
+    if (globalThis.__MOVE && a.sp === 0 && !a.asleep) {
+      const M = globalThis.__MOVE;
+      M.awakeSteps = (M.awakeSteps || 0) + 1;
+      if (act >= 0 && act <= 7) M.moveChoices = (M.moveChoices || 0) + 1;
+    }
+    if (globalThis.__ORDER && a.sp === 0) {
+      const O = globalThis.__ORDER, rows = O.byRank || (O.byRank = []);
+      const R = rows[orderRank] || (rows[orderRank] = { turns: 0, ageYears: 0, energy: 0, eat: 0, moveChoice: 0, other: 0 });
+      R.turns++;
+      R.ageYears += a.age / TY;
+      R.energy += a.e;
+      if (act === A_EAT) R.eat++;
+      else if (act >= 0 && act <= 7) R.moveChoice++;
+      else R.other++;
+    }
     if (globalThis.__HUN && a.sp === 0 && !a.asleep && a.age >= a.S.mat && a.e < 50) { const M = globalThis.__HUN, q = a.sex ? 'f' : 'm'; M[q + 'Steps'] = (M[q + 'Steps'] || 0) + 1; if (act === A_EAT) M[q + 'Eat'] = (M[q + 'Eat'] || 0) + 1; else if (act >= 0 && act <= 7) M[q + 'Move'] = (M[q + 'Move'] || 0) + 1; else if (act === A_MATE) M[q + 'Mate'] = (M[q + 'Mate'] || 0) + 1; else M[q + 'Other'] = (M[q + 'Other'] || 0) + 1; } // diagnostics only (entry 215): what hungry adults do; no effect on worlds
     if (globalThis.__HUN && a.sp === 0 && act === A_EAT) { const hh = idx(a.x, a.y), mh = meatAt(a.x, a.y, 0); a._ce = !water[hh] && (fruit[hh] > 0.05 || COOK[hh] > 0.05 || (mh && !rotten(mh) && mh.meat > 0.05) || ROOT[hh] > 0.05 || leafy(a, hh) || (TERM && TERM[hh] > 0.05)) ? 1 : 0; } // diagnostics only (entry 217): was there anything edible under foot when it chose to eat
     if (globalThis.__HUN && a.sp === 0 && act === A_EAT) { const hh = idx(a.x, a.y), mh = meatAt(a.x, a.y, 0); a._ty = COOK[hh] > 0.05 ? 'cook' : poison[hh] && food[hh] > 0.05 ? 'poison' : mh && mh.meat > 0 ? 'meat' : fruit[hh] > 0.05 ? 'fruit' : ROOT[hh] > 0.05 || (SOC.digAct && DUG[hh] > 0.02) ? (SOC.digAct && DUG[hh] > 0.02 ? 'dug' : 'root') : leafy(a, hh) ? 'leaf' : TERM && TERM[hh] > 0.05 ? 'term' : food[hh] > 0.05 ? 'grass' : 'none'; } // diagnostics only (entry 217b): which branch of the eating chain would take this step
@@ -1300,6 +1333,7 @@ function sim() {
           if (a.sp === 0 && SOC.walkE && ERA === 'hominin') { const w = walkCost(a) * Math.hypot(MV[act][0], MV[act][1]); { const e0_ = a.e; a.e -= w; el(a, a.e - e0_, 1160); } ledgerWork(a, w); if (SOC.workHeat > 0 || SOC.bodyHeat) a.wk = (a.wk || 0) + w; }
           a.x = X;
           a.y = Y;
+          if (globalThis.__MOVE && a.sp === 0 && !a.asleep) globalThis.__MOVE.completedMoves = (globalThis.__MOVE.completedMoves || 0) + 1;
           // her infant clings to her and comes along (the infant's grasp reflex)
           const ck = a.sp === 0 ? carriedBy(a) : null;
           if (ck) {
@@ -2257,6 +2291,12 @@ function sim() {
               ? 'old age'
               : null;
     if (!c) return true;
+    if (globalThis.__VIC && a.sp === 0) {
+      const D = globalThis.__VIC;
+      D.deaths = (D.deaths || 0) + 1;
+      D.deathsByCause = D.deathsByCause || Object.create(null);
+      D.deathsByCause[c] = (D.deathsByCause[c] || 0) + 1;
+    }
     // Write the cause back onto the body. Four of the causes — wounds, thirst, hunger, old age — were worked out HERE and never recorded
     // on the one who died, so anything reading a.cause saw nothing for them while st.deaths had them all. That cost a wrong report on
     // 22 Dec 2026: 15 of 25 deaths called "NOT RECORDED" when every one was in fact named. Nothing vanishes untracked, the causes included.
@@ -2809,7 +2849,7 @@ const conceptive = (a) => {
   const cf = SOC.fertCond && a.sp === 0 ? clamp(((a.cond ?? a.e) - 45) / (SOC.fertCond - 45), 0, 1) : 1;
   return h / 4294967296 < SOC.conceive * cf;
 };
-const ovulating = (a) => !(SOC.cycle && a.sp === 0) || (cyclePos(a) >= SWELL - FERT && cyclePos(a) < SWELL && conceptive(a));
+const ovulating = (a) => !(SOC.cycle && a.sp === 0 && a.sex) || (cyclePos(a) >= SWELL - FERT && cyclePos(a) < SWELL && conceptive(a));
 // how much of yesterday's mood stays each step: mood follows roughly the last day (96 steps) — an assumption
 const MOODKEEP = 1 - 1 / DAY;
 // People and hominins have no fixed cap on their numbers (a cap is not biology: food, disease and fertility limit a
@@ -3007,6 +3047,12 @@ function watchOthers() {
         share = Math.min(0.8, 0.3 * (fam ? 1 : 0.5) * (young ? 1.5 : 1) * (PREPARED[e.kind] ?? 0.3) * feelsOthers(o)),
         hurt = share * e.amt;
       if (hurt < 0.01) continue;
+      if (globalThis.__VIC) {
+        const D = globalThis.__VIC;
+        D.observedEvents = (D.observedEvents || 0) + 1;
+        D.hurtSum = (D.hurtSum || 0) + hurt;
+        D.fearAdded = (D.fearAdded || 0) + Math.min(1, o.fear + 0.6 * hurt) - o.fear;
+      }
       o.bonus[0] -= hurt; // felt as its own pain, in its learning signal
       o.fear = clamp(o.fear + 0.6 * hurt, 0, 1);
       // and it turns away from what it saw lead there
