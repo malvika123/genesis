@@ -3245,7 +3245,16 @@ function watchOthers() {
       o.fear = clamp(o.fear + 0.6 * hurt, 0, 1);
       // and it turns away from what it saw lead there
       // (old rule) it turns away from the victim's exact choice; --honest-hurt: the felt pain alone teaches it to avoid what it sees here, not a choice it cannot see
-      if (e.act >= 0 && !SOC.honestHurt && v.sp === 0) imitate(o, e.act, -0.05 * hurt); // v.sp === 0: a hominin never copies another species' CHOICE, only learns the danger (--cross-alarm)
+      if (e.act >= 0 && !SOC.honestHurt && v.sp === 0) {
+        if (globalThis.__VIC) {
+          const D = globalThis.__VIC, name = actName(v, e.act);
+          D.penaltyEvents = (D.penaltyEvents || 0) + 1;
+          D.penaltyMagnitude = (D.penaltyMagnitude || 0) + 0.05 * hurt;
+          D.penaltyByVictimAction = D.penaltyByVictimAction || Object.create(null);
+          D.penaltyByVictimAction[name] = (D.penaltyByVictimAction[name] || 0) + 1;
+        }
+        imitate(o, e.act, -0.05 * hurt);
+      } // v.sp === 0: a hominin never copies another species' CHOICE, only learns the danger (--cross-alarm)
       o.vic = (o.vic || 0) + hurt;
       const vname = v.name || (v.S && v.S.n ? 'a ' + String(v.S.n).toLowerCase() : 'someone'); // --cross-alarm: an animal has no name, so say what it was
       if (hurt > 0.12) o.ev[0] = 'it saw ' + vname + ' ' + OUCHW[e.kind] + ' on day ' + dayN();
