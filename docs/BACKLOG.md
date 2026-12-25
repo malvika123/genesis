@@ -2155,3 +2155,34 @@ species, detection and defence, predator density) are unaffected by it and still
 
 **STILL UNCHECKED from the same review:** whether mating, carrying and pack hunting also read stale positions.
 Those were not examined.
+
+## THERE IS NO ATTRACTION: a mate is chosen by bond alone (25 Dec 2026, the owner, entry 391)
+
+The owner, in plain words: *"dont they feel attraction or somethin, i wont goto an old man just to hit"*. Checked,
+and it holds. `sim.js:2957`:
+
+```js
+function mateWeight(p, q) {
+  const w = bondOf(p, q);
+  if (!SOC.coerce || !SOC.coercePat || p.sp !== 0 || p.sex === q.sex) return w;   // the only other term, off by default
+```
+
+**Bond is the whole of it.** Not age, not condition, not health, not size, not rank (unless `--coercion` is on,
+which it is not by default). A bond is built by time spent together, so a female goes to whoever she has been
+NEAR most - her mother's kin, or whoever loiters beside her. **A frail old man she grew up with outranks a healthy
+young stranger.** The one defence is that readiness carries a hard `fertileAge` cutoff, so the very old are not
+eligible at all; but among the eligible there is no preference of any kind.
+
+**THIS IS THE SAME HOLE AS ENTRY 385.** Real female primates choose, and part of what they choose is
+*unfamiliarity* - the reared-together aversion that makes kin unattractive without anyone understanding kinship.
+Our bond rule does the exact opposite: it steers her toward the people she grew up with. So "no incest avoidance"
+and "no mate choice" are not two gaps but one, and a single mechanism - preference weighted against familiarity -
+would close both.
+
+**IT PROBABLY DOES NOT EXPLAIN THE MISSING BIRTHS** (901 matings happened regardless), **but it may explain their
+SHAPE.** Entry 380's one-year run: **901 matings among only 4 distinct females, out of about 12 mature ones.**
+Eight women never took part at all. Bond-only choice concentrating the same few pairings is a candidate for that,
+and it is testable: count matings per female against her bond ranking.
+
+**NOT TO BE BUILT YET.** The owner's instruction is babies first: *"we will add it next, but we need to make them
+baibies rn"*. Registered here so it is not lost.
