@@ -14,7 +14,7 @@ for (let i = 0; i < rest.length; i++) {
   else flags[k] = true;
 }
 const S = X.fromArgs(flags), seeds = X.seedList(seedArg), days = +daysArg;
-const T = { sleepSteps: 0, sleepUp: 0, hominins: 0, hSteps: 0, att: {}, allAtt: {}, born: {}, newc: {}, alive: {}, aliveSteps: 0, endTick: [], worlds: 0 };
+const T = { sleepSteps: 0, sleepUp: 0, hominins: 0, hSteps: 0, att: {}, allAtt: {}, response: {}, born: {}, newc: {}, alive: {}, aliveSteps: 0, endTick: [], worlds: 0 };
 const inc = (o, k, n = 1) => (o[k] = (o[k] || 0) + n);
 for (const seed of seeds) {
   const E = new Function(engineSource() + '\nreturn { setSeed, reset, sim, DAY, TY, ag: () => ag, startLog: () => { HUNTLOG = []; }, log: () => HUNTLOG };')();
@@ -36,7 +36,7 @@ for (const seed of seeds) {
       inc(T.allAtt, k);
       if (r.prey === 'Hominin') {
         const kk = k + '|' + (r.asleep ? 'asleep' : 'awake') + '|' + (r.young ? 'young' : 'adult');
-        inc(T.att, kk); inc(T.att, k + '|total'); if (r.hit || r.wound) inc(T.att, k + '|hurt-or-killed');
+        inc(T.att, kk); inc(T.att, k + '|total'); if (r.hit || r.wound) inc(T.att, k + '|hurt-or-killed'); const perceived = r.hunterSignal > 0.1 ? 'signal' : 'no-signal', result = r.hit || r.wound ? 'death' : 'survived', near = r.adultsNear ? 'adult-near' : 'no-adult-near'; inc(T.response, [perceived, near, r.victimAction || 'unknown', result].join('|'));
       }
     }
     lastUp = upNow;
@@ -50,6 +50,8 @@ lines.push(`${T.worlds} worlds x ${days} days; hominin steps ${T.hSteps}`);
 lines.push(`share of hominin sleeping steps up a tree: ${f(T.sleepUp / T.sleepSteps)} (${T.sleepUp} of ${T.sleepSteps})`);
 lines.push('attacks on hominins by hunter kind (every attack: total; asleep or awake; hurt or killed) and the hominins\' share of that kind\'s attacks on all prey');
 for (const k of Object.keys(T.allAtt)) lines.push(`${k}: on hominins ${T.att[k + '|total'] || 0} of ${T.allAtt[k]} (${f((T.att[k + '|total'] || 0) / T.allAtt[k])}); asleep ${(T.att[k + '|asleep|adult'] || 0) + (T.att[k + '|asleep|young'] || 0)}, awake ${(T.att[k + '|awake|adult'] || 0) + (T.att[k + '|awake|young'] || 0)}; children ${(T.att[k + '|asleep|young'] || 0) + (T.att[k + '|awake|young'] || 0)}; hurt or killed ${T.att[k + '|hurt-or-killed'] || 0}`);
+lines.push('victim response (input-5 hunter signal > 0.1; adult within one grid square; action; outcome):');
+for (const [k, n] of Object.entries(T.response).sort((a, b) => a[0].localeCompare(b[0]))) lines.push(`${k}: ${n}`);
 lines.push('hunters seen: born in the world / newcomers by rescue');
 for (const k of new Set([...Object.keys(T.born), ...Object.keys(T.newc)])) lines.push(`${k}: ${T.born[k] || 0} / ${T.newc[k] || 0}; mean alive ${f((T.alive[k] || 0) / T.aliveSteps, 1)}`);
 lines.push(`mean hominins alive ${f(T.hSteps / T.aliveSteps, 1)}; years ended: ${T.endTick.map((x) => x.toFixed(1)).join(' ')}`);

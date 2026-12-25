@@ -2196,7 +2196,7 @@ function sim() {
         }
         // the record of each hunter's attack, for measuring only (tools/analysis/hunt-measure.js; null unless asked for; changes nothing)
         if (HUNTLOG && a.sp === 2)
-          HUNTLOG.push({ k: a.S.n, adult: a.age >= a.S.mat, prey: t.sp === 0 ? 'Hominin' : T.n, kg: t.sp === 0 ? bodyKg(t) : T.mass ? preyKg(t) : 0, asleep: !!t.asleep, young: t.age < T.mat * T.wn, eating: t.act === A_EAT, fear: t.fear || 0, hungry: e0, gut: gut0, sinceGulp: g0 === undefined ? null : (tick - g0) / 4, hit, wound: !hit && !!t.dead, tick });
+          HUNTLOG.push({ k: a.S.n, adult: a.age >= a.S.mat, prey: t.sp === 0 ? 'Hominin' : T.n, kg: t.sp === 0 ? bodyKg(t) : T.mass ? preyKg(t) : 0, asleep: !!t.asleep, young: t.age < T.mat * T.wn, eating: t.act === A_EAT, fear: t.fear || 0, hunterSignal: t.xi ? Math.max(...Array.from({ length: 8 }, (_, s) => t.xi[s * NCH + 5] || 0)) : 0, victimAction: actName(t, t.act), adultsNear: t.sp === 0 ? ag.reduce((n, o) => n + (o !== t && o.sp === 0 && !o.dead && !o.gone && o.age >= o.S.mat && wrapDist(t.x, t.y, o.x, o.y) <= 1 ? 1 : 0), 0) : 0, hungry: e0, gut: gut0, sinceGulp: g0 === undefined ? null : (tick - g0) / 4, hit, wound: !hit && !!t.dead, tick });
       }
     }
     if (SOC.traces && a.sp === 0 && act === A_EAT && a.e > eAct) traceGain(a, a.e - eAct);
