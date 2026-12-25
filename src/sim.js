@@ -1022,6 +1022,7 @@ function sim() {
       D.fearSum = (D.fearSum || 0) + a.fear;
       if (threat) D.hunterSeenSteps = (D.hunterSeenSteps || 0) + 1;
       if (afraid) D.fearWithHunterSteps = (D.fearWithHunterSteps || 0) + 1;
+      if (afraid && act === A_CLIMB) D.fearClimbSteps = (D.fearClimbSteps || 0) + 1;
       if (flightPulls && act >= 0 && act <= 7) {
         const pull = flightPulls[act];
         D.flightPullChosenSum = (D.flightPullChosenSum || 0) + pull;
