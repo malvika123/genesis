@@ -840,7 +840,7 @@ function sim() {
         for (let s = 0; s < 8; s++) pmax = Math.max(pmax, x[s * NCH + 5]);
         if (pmax > 0.1) {
           if (globalThis.__VIC && a.sp === 0) {
-            flightPulls = new Float32Array(8);
+            flightPulls = new Array(8);
             globalThis.__VIC.flightEligibleSteps = (globalThis.__VIC.flightEligibleSteps || 0) + 1;
             for (let s = 0; s < 8; s++) {
               flightPulls[s] = wary * pmax * x[s * NCH + 12];
