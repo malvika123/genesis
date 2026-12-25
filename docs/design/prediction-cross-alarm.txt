@@ -1,0 +1,37 @@
+PREDICTION, written before the cross-alarm run (25 Dec 2026)
+
+WHAT IS BEING RUN
+  --cross-alarm off (the default) against on, same seed 11, same world, real-world preset, valley,
+  365 simulated days = 121 hominin years or until the band dies out. The feature was built yesterday
+  (entry 357) and has NEVER been measured; the backlog entry that asked for it says plainly
+  "Then measure whether predator deaths fall."
+
+WHY NOW
+  Entry 387, measured today: predators kill 44% of hominins, hunger 32%, thirst 20%. Predation is the
+  largest single cause and nobody was looking at it. --cross-alarm is the one feature in the project
+  built to reduce it: a hominin learns about DANGER from seeing another species hurt or killed, which
+  the evidence supports (sooty mangabeys at Tai, Behav Ecol Sociobiol 77:56: alarm-call comprehension
+  is socially learned, with "no difference between learning their own species' and other species'
+  alarm calls"; bonnet macaques flee at langur calls only where that langur is common).
+
+PREDICTIONS, committed in advance
+  1. Predator deaths FALL with the switch on. The valley now holds antelope, pig and three monkey
+     species that all die to the same cats, so there is far more to learn from than there was.
+  2. But the band STILL dies out. 80% of predator deaths in the earlier autopsy happened while the
+     victim was ASLEEP, and nothing learned while awake helps a sleeping hominin. So I expect the
+     extinction year to move later, not to disappear - and if the band survives the full 121 years I
+     am wrong about how much of the predation is sleep predation.
+  3. Total deaths fall by LESS than predator deaths fall, because a hominin saved from a cat still has
+     to eat and drink: I expect some of the saved deaths to reappear as hunger.
+
+WHAT WOULD MAKE ME WRONG
+  No change at all in predator deaths: then either the feature does not fire (check `used('crossAlarm')`,
+  which must be non-zero) or there is nothing to learn from in time, and the mechanism needs rethinking.
+  Predator deaths RISE: possible if learned fear makes hominins flee into worse places, and would be a
+  real finding, not an error.
+  The band surviving the year: prediction 2 is wrong and sleep predation is a smaller share than thought.
+
+NOT TESTED HERE
+  Whether the hominins learn the RIGHT danger (the feature is danger-only by design; a non-hominin's
+  ACTION is never imitated, `sim.js:3160`), and whether one seed is enough - it is not, and a result
+  either way needs more seeds before it is believed.
