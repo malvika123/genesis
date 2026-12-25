@@ -1035,7 +1035,8 @@ function sim() {
         D.moveChoiceSteps = (D.moveChoiceSteps || 0) + 1;
         if (a.e < 50) D.lowEnergyMoveSteps = (D.lowEnergyMoveSteps || 0) + 1;
         if (afraid) D.fearMoveSteps = (D.fearMoveSteps || 0) + 1;
-      } else D.otherActionSteps = (D.otherActionSteps || 0) + 1;
+      } else if (act === A_GIVE) D.giveSteps = (D.giveSteps || 0) + 1;
+      else D.otherActionSteps = (D.otherActionSteps || 0) + 1;
     }
     if (globalThis.__HUN && a.sp === 0 && !a.asleep && a.age >= a.S.mat && a.e < 50) { const M = globalThis.__HUN, q = a.sex ? 'f' : 'm'; M[q + 'Steps'] = (M[q + 'Steps'] || 0) + 1; if (act === A_EAT) M[q + 'Eat'] = (M[q + 'Eat'] || 0) + 1; else if (act >= 0 && act <= 7) M[q + 'Move'] = (M[q + 'Move'] || 0) + 1; else if (act === A_MATE) M[q + 'Mate'] = (M[q + 'Mate'] || 0) + 1; else M[q + 'Other'] = (M[q + 'Other'] || 0) + 1; } // diagnostics only (entry 215): what hungry adults do; no effect on worlds
     if (globalThis.__HUN && a.sp === 0 && act === A_EAT) { const hh = idx(a.x, a.y), mh = meatAt(a.x, a.y, 0); a._ce = !water[hh] && (fruit[hh] > 0.05 || COOK[hh] > 0.05 || (mh && !rotten(mh) && mh.meat > 0.05) || ROOT[hh] > 0.05 || leafy(a, hh) || (TERM && TERM[hh] > 0.05)) ? 1 : 0; } // diagnostics only (entry 217): was there anything edible under foot when it chose to eat
