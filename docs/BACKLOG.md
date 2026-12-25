@@ -1958,3 +1958,42 @@ without inbreeding" as reassurance has it backwards.
    communities at maturity), but that is DISPERSAL, which this world also lacks - the honest fix is immigration,
    which Falconer ch. 4 says needs only one migrant every other generation to prevent most differentiation.
    **A taboo would be a rule wearing a law's clothes; dispersal is the cause that produces the same result.**
+
+## PATCHY RAIN: the feature works, the books are out by 0.14%, and that is unexplained (25 Dec 2026, entry 386)
+
+The agent building this was stopped mid-sentence when the laptop overheated, so its four tests had never run once.
+Finished here.
+
+**THE FEATURE IS REAL AND VERIFIED**, measured with the switch off and on over 30 simulated days:
+
+| | off | on |
+|---|---|---|
+| `used('patchyRain')` fired | 0 | **37,920** |
+| total rain | 561,560 | **561,560** |
+| average wettest square | 0.0061 | **0.0136** |
+
+and its own test reports **27.2% of the valley under a cell at a time** against a setting of 0.27.
+
+**A CORRECTION OF MINE.** I first measured only the TOTAL rain, found it identical, and reported that the feature
+did nothing. **That was wrong: preserving the total is the whole point** - the area-average is the station record
+and is not ours to change. The feature redistributes within it. Measuring the total to test a redistribution was a
+bad diagnostic, and the fifth wrong call I made in this session.
+
+**THE TESTS: 3 of 5 now pass (was 0 of 4).** They failed because `pair()` sets `spinupDays: 0`, which starts the
+clock at the top of the station record, and the record opens on a dry spell - six rainless days in East Africa is
+nothing unusual, so there was no rain to judge. Fixed by winding BOTH worlds forward in lockstep until the record
+rains, which weakens no assertion: the two advance by the same number of steps, so their averages must still agree.
+
+**TWO FAILURES REMAIN.**
+1. **`the area-average moved: worst relative error 0.0014` - A REAL LEAK, CAUSE NOT FOUND.** The test demands
+   1e-9 and gets 0.14%, which is far above floating-point noise. **This breaks "nothing is created and nothing is
+   destroyed".** The redistribution arithmetic is provably exact - `SRK = n / sum` makes both totals `VRAIN x n`,
+   and `RAIN[i] = r` with nothing downstream - so the leak is NOT in the field. A suspicion, recorded as a
+   suspicion and not as a finding: patchy lightning calls `rnd()` up to 64 times per strike (`weather.js:326`), so
+   the two worlds draw different random numbers and may have diverged for real, in which case the test's premise
+   that they can be compared step for step is what is wrong, not the rain. **Measure before believing that.**
+2. **`too few strikes to say anything: 0`** - no lightning in the sampled window, the same sampling problem as
+   above rather than a fault in the mechanism.
+
+**NOT TO BE MERGED until the 0.14% is explained.** A feature that quietly moves the station record is worse than
+no feature, and this project's rule is that the books must balance.
