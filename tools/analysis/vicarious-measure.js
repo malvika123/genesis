@@ -24,8 +24,10 @@ function measure(seed, arm) {
   const E = makeEngine();
   E.setSeed(seed);
   E.reset({ ...arm.cfg, ...(valley ? { valley: true } : {}) });
-  let homininYears = 0, steps = 0;
+  let homininYears = 0, steps = 0, births = 0, peakPopulation = 0;
   const ageExposureYears = { '0-4': 0, '5-13': 0, '14-39': 0, '40+': 0 };
+  const seenIds = new Set(E.state().ag.filter((a) => a.sp === 0).map((a) => a.id));
+  const founders = seenIds.size;
   for (; steps < days * E.DAY; steps++) {
     const people = E.state().ag.filter((a) => a.sp === 0);
     homininYears += people.length / E.TY;
@@ -34,7 +36,11 @@ function measure(seed, arm) {
       ageExposureYears[band] += 1 / E.TY;
     }
     E.sim();
+    const after = E.state().ag.filter((a) => a.sp === 0);
+    for (const a of after) if (!seenIds.has(a.id)) { seenIds.add(a.id); births++; }
+    peakPopulation = Math.max(peakPopulation, after.length);
   }
+  const endingPopulation = E.state().ag.filter((a) => a.sp === 0).length;
   const d = globalThis.__VIC;
   const deathsByCause = d.deathsByCause || {}, deathsByAgeCause = d.deathsByAgeCause || {};
   const rate = (n, exposure = homininYears) => +(100 * n / Math.max(exposure, 1e-9)).toFixed(2);
@@ -44,7 +50,7 @@ function measure(seed, arm) {
       deathsPer100PersonYears: Object.fromEntries(Object.entries(causes).map(([cause, n]) => [cause, rate(n, exposure)])) }];
   }));
   return {
-    seed, arm: arm.label, days, valley, TY, DAY: E.DAY, modelDaysPerYear: +(TY / E.DAY).toFixed(2), homininYears: +homininYears.toFixed(2),
+    seed, arm: arm.label, days, valley, TY, DAY: E.DAY, modelDaysPerYear: +(TY / E.DAY).toFixed(2), founders, births, peakPopulation, endingPopulation, homininYears: +homininYears.toFixed(2),
     deathsByCause, deathsPer100HomininYears: Object.fromEntries(Object.entries(deathsByCause).map(([k, n]) => [k, rate(n)])),\n    ageSpecificRates,
     awakeSteps: d.awakeSteps || 0,
     eatPerAwake: +((d.eatSteps || 0) / Math.max(1, d.awakeSteps || 0)).toFixed(4),
