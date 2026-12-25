@@ -1997,3 +1997,39 @@ rains, which weakens no assertion: the two advance by the same number of steps, 
 
 **NOT TO BE MERGED until the 0.14% is explained.** A feature that quietly moves the station record is worse than
 no feature, and this project's rule is that the books must balance.
+
+## ANSWERED: PREDATORS KILL THEM, NOT HUNGER OR THIRST (25 Dec 2026, entry 387)
+
+Entry 383's measurement, done. Seed 11, real-world preset, valley, to extinction at hominin year 91.6.
+
+```
+killed by a predator  11   44%        average energy at death : 44.2  (hungry, <=45: 44%)
+hunger                 8   32%        average water  at death : 71.7  (thirsty, <=40: 20%)
+thirst                 5   20%        DIED WITH FULL STORES   : 40%
+its wounds             1    4%
+TOTAL                 25
+```
+
+**PREDATION AND WOUNDS ARE 48% OF ALL DEATHS**, and the two measurements agree independently: 40% died with both
+stores full, which is the same population as the predator kills. **Thirst kills a fifth and they die at an average
+water of 71.7, far above the thirst line of 40.** Hunger is a third.
+
+**THIS OVERTURNS THE DAY'S WHOLE ASSUMPTION.** Three separate diagnoses - mine, and both of the owner's other
+assistants' - argued about food and water. Entry 378 measured hunger blocking 3.0% of a female's readiness and
+thirst 1.8% and still concluded the ecology of food and water was the constraint. **The biggest killer is being
+eaten, and nobody was looking at it.** The predator work (`--real-dens`, the three monkeys as alternative prey,
+`--confront`, `look-walking` which the backlog notes gives predators an advantage hominins gain nothing from) is
+now the first place to look, not the plants and the water.
+
+**HOW I FOUND IT, AND HOW I MISSED IT TWICE.** `state().deaths` is a tally by species and cause, and **CLAUDE.md
+says in plain words: "Trace causes of death (`state().deaths`) before tuning."** Entry 380 reported "deaths: 0"
+because I invented `a.death` and `a.dcause` on `state().ag` instead of reading the instructions. Then this run
+reported none again because the key is **`Person: <cause>`**, not `Hominin:`. Two runs and most of a day were lost
+to not reading what the project already told me. **The hominin's species name in the deaths tally is `Person`.**
+
+**ONE NUMBER IN MY OUTPUT IS WRONG, do not use it.** Ages at death came out as 160 to 4,860 years, median 2,091,
+where a hominin lives 60. `a.age / TY` was correct in a non-valley probe earlier the same session and is wrong
+here, so either age does not advance one per step in a valley or founders are initialised differently.
+**The cause tally and the energy and water at death come from the engine's own counters and stand; the ages do
+not.** Finding why is the next small job, because age at death is exactly what tells a predation story from a
+starvation one.
