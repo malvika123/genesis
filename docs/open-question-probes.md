@@ -15,7 +15,7 @@ globalThis.__VIC = {};
 
 ## Vicarious danger
 
-`__VIC.observedEvents`, `hurtSum`, and `fearAdded` describe witnessed-harm updates. `deathsByCause` counts hominin deaths by recorded cause. Run matched seeds with the feature enabled and disabled and compare rates per hominin-year, plus feeding and care time from existing diagnostics. These counters report association; they do not isolate the causal pathway on their own.
+`__VIC.observedEvents`, `hurtSum`, and `fearAdded` describe witnessed-harm updates. `awakeSteps`, `eatSteps`, and `moveChoiceSteps` count hominin actions; `deathsByCause` counts hominin deaths by recorded cause. Run matched seeds with the feature enabled and disabled and compare rates per hominin-year, plus care time from existing diagnostics. These counters report association; they do not isolate the causal pathway on their own.
 
 ## Movement
 
