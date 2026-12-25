@@ -9,12 +9,22 @@ Status words: **NEXT** · **OPEN** · **BUILT (untested)** · **DONE** · **REFU
 
 ---
 
+## READ THIS FIRST (25 Dec 2026, entry 389)
+
+Every "year" figure produced on 25 Dec was **122x too large**: the runners passed `yearDays: 365`, which sets
+`TY = 35,040` (`engine-api.js:91`), and then divided steps by a hand-typed 288. The band dies at **0.75 years**,
+not 91.6. **Gestation is 0.62 years, so no run was ever long enough for a child to be born.** That, and not the
+cycle or the conception chance, is why no child has ever appeared. Ratios between two arms of one experiment
+still hold; every absolute year does not. **A runner must read `E.TY` and `E.DAY` from the engine.**
+
+---
+
 ## The two that come before anything else
 
 | | what | status | where |
 |---|---|---|---|
 | 1 | Cause of death, **with energy and water at the moment of death** — if they die with full stores, starvation and thirst die as theories in one number | **DONE 25 Dec** | entries 387, 388. **Depends on the preset:** with `--cross-alarm` on, predators 44% / hunger 32% / thirst 20%; with it off, **hunger 56%** and the band dies at year 45 instead of 92. 40% die with full stores. Ages in that output are wrong, ignore them |
-| 2 | Count **blocked cycles, not blocked steps** — a female ready 17.4% of the time still misses nearly every fertile window, because the window is under 4 steps long. I measured the wrong unit | **NEXT** | entry 383 |
+| 2 | **ATTEMPTED AND VOID 25 Dec** - returned zero windows because its cycle constants used TY=288. The real window is **480 steps**, not 4, so the whole "she can never hit a 4-step window" story is withdrawn. Rerun with `E.TY`. Count **blocked cycles, not blocked steps** — a female ready 17.4% of the time still misses nearly every fertile window, because the window is under 4 steps long. I measured the wrong unit | **NEXT** | entry 383 |
 
 ---
 
