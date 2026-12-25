@@ -2228,3 +2228,36 @@ not `Hominin:`. `a.h` is the brain's hidden state, not health. `TY` was 288 in o
 And "conceived: 0" came from a counter the codebase had already documented as broken. **Every one of these was a
 value I assumed instead of reading, and each produced a confident zero that looked like a finding.** Count by
 identity, not by counters: ids are the engine's own truth and cannot silently add nothing.
+
+## THE REAL TARGET FOR CHILD SURVIVAL, which we have never had (25 Dec 2026, the owner, entry 394)
+
+The owner asked the question that gives us a measuring stick: *"then how the apes even today are alive, what
+measures they took years back"*. Researched, and the answer reframes the whole problem.
+
+**WILD CHIMPANZEE MORTALITY IN THE FIRST YEAR, by site:** Kibale 5%, Kanyawara 11%, Tai 11%, Ngogo 15%,
+Gombe 21%, Mahale 28%. **Pooled across wild populations: 17 +/- 7% in the first year, and 39 +/- 11% by age five.**
+Kanyawara life expectancy at birth is almost 20 years, and overall mortality there is significantly lower than at
+Gombe, Tai and Mahale.
+
+**SO LOSING CHILDREN IS NOT THE FAULT. Real apes lose nearly FOUR IN TEN before age five and persist.** What
+carries them is the other end of life: a female breeds for about thirty years, so she gets five or six chances
+rather than one or two, and those who survive childhood live to forty or fifty.
+
+**THIS IS THE VALIDATION TARGET, and the review asked for exactly this** ("establish quantitative targets from
+appropriate primate and ecological evidence"; `REVIEW-AND-READING-DEBT.md` lists "validation targets not checked
+automatically against real data" as OPEN). Written down BEFORE the measurement, so the run cannot be fitted to it:
+
+```
+died in the first year  : target 17% (range 5-28% across real sites)
+died by age five        : target 39% (+/- 11%)
+life expectancy at birth : target ~20 years (Kanyawara)
+reached sexual maturity : implied ~50-60% of those born
+```
+
+**WHAT THE RUN DECIDES.** If our child loss is near 39% by five, children are NOT the problem and the fault is
+adult lifespan and the length of a female's breeding life. If it is near 95%, infants are the problem and we now
+know by how much. Either way the question stops being "are too many dying" and becomes a number against a number.
+
+**Source:** pooled wild-population figures and the site-by-site first-year rates, via the Kanyawara mortality
+work (Muller & Wrangham, J Hum Evol 2014) and Gurven & Gomes 2017 on mortality and life span; Gombe's older
+Goodall-era figures run higher (27.3% in the first year, 38.2% by five) and are consistent with the pooled range.
