@@ -1,0 +1,22 @@
+Patchy storm rain in the valley (--patchy-rain): prediction, written 25 Dec 2026 before any run.
+Design and sources: docs/design/patchy-storm-rain.md. Fault: docs/CAUSE-AUDIT.md fault 2; backlog 19 Dec 2026.
+
+The valley's recorded rain fell on all 48,000 squares at once, so there was no storm anywhere in particular and lightning could
+only be placed at random. Now the step's recorded total is shared out over moving storm cells: 27% of the ground under a cell
+(convective cores are 27% of the rain-covered area over the tropics: Schumacher & Houze 2003), the rest getting 0.244 of a
+cell's rate (the convective rain rate is 4.1 times the stratiform one: same study), cells about 10 km across moving about
+13 m/s with the wind (radar, Belachsen et al. 2017), and the field normalised so its mean is exactly 1. Lightning is then drawn
+in proportion to the rain on each square. Arm: WY + --patchy-rain against WY alone, same seed, valley, 365-day year.
+
+Guesses:
+ - The area-average is preserved exactly: the mean of RAIN over the valley equals the uniform run's value at every step, to
+   within floating-point rounding (relative error below 1e-9) - 95%.
+ - Less water reaches the soil, because rain at about 2.2x the mean on 27% of the ground overflows a soil store capped at full
+   and is recorded as runoff, while the ground between cells gets 0.54x and keeps it: mean soil moisture over a year falls by
+   between 1% and 15%, and ranOffTheSoil rises by more than 20%, with the water books still balancing - 70%.
+ - Lightning concentrates in the cells: about 60% of strikes fall on the 27% of ground under a cell
+   (0.27 / (0.27 + 0.73 x 0.244) = 0.603) - 85%.
+ - The strike count does not change: it follows VRAIN, which is untouched, so a year's counts differ by under 10% - 80%.
+ - The valley's grass and food move by under 5% over a year, because grass growth reads temperature only (growthAt,
+   src/climate.js; the stage-0 gap of MASTER-PLAN.md:90), while tree cover and young leaves, which do read MOIST
+   (src/forest.js:81 and :186), do move - 65%.

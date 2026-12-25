@@ -383,6 +383,11 @@ const LAWS = (() => {
     // moves a body cannot be free. The digging, climbing and swimming costs in sim.js are still hand-typed (0.15, 0.2, 0.15) and should come
     // to read this instead - see docs/CAUSE-AUDIT.md.
     moderateWorkPerStep: v(0.15, 'assumption, anchored: the share of a day\'s energy need spent in one 15-minute step of moderate physical work. Moderate activity runs about 3-6 METs against a resting 1 (Compendium of Physical Activities: digging about 5, sexual activity about 3-6, walking about 3.5), so a quarter-hour of it costs about three times resting for that quarter-hour. It is set to the 0.15 that digging, climbing and swimming were already hand-typed at, so naming the law moves nothing in the world; the range is the MET band those activities span', 0.05, 0.4),
+    // What one bout of hominin-on-hominin aggression costs the bodies in it (entry 381, --coercion). A charge, chase or beating is a
+    // short burst of hard effort, not a sustained fight, so it is priced the same way a mating and a call are: METs above resting for the
+    // seconds it lasts (see sim.js actCost and rate.moderateWorkPerStep). Both bodies pay — the one chasing and the one fleeing.
+    coerceMets: v(7, 'assumption, anchored: how many times resting metabolism a charge or a chase costs, OVER resting. Running is about 8-11 METs and fast walking about 5 (Compendium of Physical Activities), so a burst of charging and fleeing is taken at about 8 times resting, which is 7 above it. The range spans fast walking to a hard run', 3, 12),
+    coerceSecs: v(20, 'assumption: how many seconds one bout of aggression between two hominins lasts. No published duration was found for a chimpanzee male\'s attack on a female; the accounts describe brief charges, chases and beatings rather than sustained fights, so it is taken as a few tens of seconds. The range spans a display of a few seconds to a two-minute chase', 5, 120),
     washImmersedHalfMin: v(15, 'assumption: wading or swimming carries off half of the loosenable, unstuck part of what is on the coat in about 15 minutes', 5, 60),
     washRainHalfMin: v(100, 'assumption: rain does about a seventh of what immersion does', 30, 600),
     dryHalfMin: v(30, 'assumption: a wet coat loses half its water in about 30 minutes in warm dry air; slower in humid air', 10, 120),
@@ -626,7 +631,37 @@ const LAWS = (() => {
     handVolumeL: v(0.08, 'litres a cupped grown hand holds (about 50-100 mL), scaled by body size', 0.04, 0.12),
     fallPerNight: v(0.0003, 'assumption: chance a night of a fall from the sleeping tree: about one in 9 years (Taï: 12 falls observed in 17 years in one community, an undercount; Kibale: 10% of found corpses died of falls: PMC10550937)', 0.0001, 0.002),
   };
-  return deep({ phys, fall, fruitKinds: FRUITKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness });
+  // ATTRACTION (--mate-choice, 25 Dec 2026, the owner: "dont they feel attraction or somethin"). Before this a mate was
+  // chosen by bond alone (sim.js mateWeight), so a female went to whoever she had spent most time beside - which in a band
+  // that grew up together is her own family. The rule actively steered her toward kin.
+  //
+  // THE EVIDENCE, and it gives the mechanism as well as the direction. Pusey 1980 (Anim Behav 28:543-552) found sexual
+  // activity very infrequent between maternal siblings and between mothers and sons at Gombe, and females transferring
+  // between communities because they were attracted to UNFAMILIAR males. Her conclusion is the mechanism we want: inbreeding
+  // is avoided "as a consequence of reduced sexual attraction between individuals who were familiar with each other in
+  // immaturity". No creature need understand kinship - growing up together is enough, which is why this is a law about
+  // familiarity and not a taboo about relatives.
+  const attract = {
+    famAversion: v(
+      0.7,
+      'how much of a bond is cancelled as attraction when two grew up together through the whole of immaturity (Pusey 1980, Anim Behav 28:543-552: sexual activity between maternal siblings and between mother and son is "very infrequent", not absent, so the aversion is strong but not total). CONTESTED in strength, not in direction: Pusey reports frequencies, not a preference coefficient, and no study gives a number for how much attraction is lost, so the range spans from a mild discount to near-total avoidance and a run decides',
+      0.3,
+      1
+    ),
+    famYears: v(
+      5,
+      'years of growing up side by side that count as full familiarity. Pusey 1980 says "familiar with each other in immaturity" without a threshold; chimpanzee weaning is about 5 years (Gombe) and a sibling born after that shares little immaturity with an older one, so 5 years is the natural unit. An assumption in the exact figure: tested 2 to 10',
+      2,
+      10
+    ),
+    oldFemaleBonus: v(
+      0.25,
+      'how much more a male is drawn to an older female, as a share of a full bond, at the top of her fertile years against the bottom. Muller, Thompson & Wrangham 2006 (Curr Biol 16:2234-2238) found male chimpanzees prefer OLD females, the opposite of the human pattern, with male-male aggression in parties with oestrous females rising significantly with female age. CONTESTED in size: the study shows direction and a strong effect on competition, not a weight, so the range allows none to a large pull and a run decides',
+      0,
+      0.5
+    )
+  };
+  return deep({ phys, fall, fruitKinds: FRUITKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness, attract });
 })();
 const LV = (o) => o.v; // the value of a law entry
 // which areas run under the laws (--laws, and --laws-mask to switch areas one at a time for attribution tests): body 1, food 2,

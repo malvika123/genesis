@@ -87,6 +87,8 @@ function initWeather() {
   const n = W * H;
   STORMS = [];
   PATCH = null;
+  SRAIN = null;
+  SRK = 1;
   SLIFT.fill(0);
   orographic();
   HUM = new Float32Array(n);
@@ -234,12 +236,71 @@ function updatePans() {
   const k = Math.round(rel.length * SOC.panShare);
   for (let j = 0; j < k; j++) PANS[rel[j][1]] = 1 + Math.floor(254 * (1 - j / k)); // depth class: the lowest spots hold the deepest water (1-255)
 }
+// --patchy-rain (off; the valley with the Gona record). The valley's rain was spatially uniform: the record's total fell on all 48,000
+// squares at once (`if (SOC.valley) r = VRAIN`), so there was no storm anywhere in particular and lightning could only be placed at random
+// (docs/CAUSE-AUDIT.md, fault 2: the two are one fault, not two). Rain in East Africa falls from convective cells a few kilometres across:
+// in a six-year satellite climatology of East African convective systems most covered under 400 km2 - about 20 km across - and most lasted
+// under an hour (Hill et al. 2023, Q J R Meteorol Soc 149, "Convective systems and rainfall in East Africa"). Radar in a dry climate gives
+// cells averaging about 90 km2, roughly 10 km across, moving about 13 m/s and living about 18 minutes (Dead Sea region, Belachsen et al.
+// 2017, Hydrol Earth Syst Sci 21, 5165-5180). Daily gauge rainfall in the semi-arid interior of southern Africa can be carried only about
+// 10 km from the gauge for isolated summer convection (Sharon 1987, Agric For Meteorol 39); a dense gauge network in south-west Niger takes
+// the convective scale to be 7.5-15 km. The valley window is 50 km across, so one weather system covering all of it is wrong by a factor of
+// several in each direction.
+//
+// So the day's recorded rain is shared out over moving cells INSTEAD of falling everywhere: the field is normalised to a mean of exactly 1
+// and multiplies VRAIN, so the area-average - which is the station record and is not ours to change - is preserved at every step
+// (tests/patchy-rain.test.js proves it). Nothing is created: what a square gains another loses in the same step.
+//
+// The pattern is the drifting one the model already has for rising air (PATCH below): the same two sines, the same 3:2 wavenumbers, the same
+// tilt down the rows, at the storm's own scale and speed rather than PATCH's fixed three cycles across the world. PATCH itself is untouched,
+// so no existing run changes. The two components drift against each other, so cells build and fade rather than merely translating, which is
+// what the short observed lifetimes describe. Their direction is the prevailing wind the model already computes (windAt), not a new choice:
+// in the valley that is easterly, and cells travel west.
+//
+// THE THREE NUMBERS. The cell's width and speed are set from the measurements above and are ASSUMPTIONS at Gona 2.5 Ma, where no rain was
+// ever measured: all that can be said is that convection then was convection now. The share of ground under a cell and the rain between
+// cells are MEASURED for the tropics as a whole: over 20 N - 20 S the TRMM radar found stratiform rain covering 73% of the rain-covered area
+// (so convective cores 27%) and the convective rain rate 4.1 times the stratiform one, i.e. 0.24 (Schumacher & Houze 2003, J Climate 16,
+// 1739-1756). Those two were not fitted to each other and they agree with a third figure from the same study that was not used here:
+// 0.27 x 1 against 0.73 x 0.244 puts 40% of the rain in the stratiform part, which is what it measured. What is assumed, and is the same
+// assumption the uniform rain made, is that the whole 50 km window is under the system at all when the record says rain fell; relaxing that
+// needs a third, dry zone, for which no measurement was found. --storm-bg 0 is that end of it: bare ground between the cells.
+let SRAIN = null, SRK = 1, SRX1 = null, SRX2 = null, SRY1 = null, SRY2 = null, SRHIST = null;
+function stormRainField() {
+  if (!(SOC.patchyRain && SOC.valley)) { SRAIN = null; SRK = 1; return; }
+  used('patchyRain');
+  const n = W * H, cyc = (W * 0.25) / Math.max(0.25, SOC.stormCellKm); // cells across the valley: a valley square is 250 m
+  if (!SRAIN || SRAIN.length !== n) { SRAIN = new Float32Array(n); SRX1 = new Float64Array(W); SRX2 = new Float64Array(W); SRY1 = new Float64Array(H); SRY2 = new Float64Array(H); SRHIST = new Int32Array(256); }
+  const sh = (windAt(0)[0] < 0 ? -1 : 1) * ((SOC.stormSpeedMs * 900) / 250) * tick, // squares the cells have travelled, at 15 minutes a step
+    kA = (6.283 * cyc) / W, kB = (6.283 * cyc * 2) / (3 * W), ky = 0.4 * (cyc / 3);
+  for (let x = 0; x < W; x++) { const a = kA * (x - sh), b = Math.sin(kB * (x + sh)); SRX1[x] = Math.sin(a) * b; SRX2[x] = Math.cos(a) * b; }
+  for (let y = 0; y < H; y++) { SRY1[y] = Math.cos(ky * y); SRY2[y] = Math.sin(ky * y); }
+  SRHIST.fill(0);
+  for (let y = 0; y < H; y++) {
+    const c = SRY1[y], s = SRY2[y];
+    for (let x = 0; x < W; x++) {
+      const p = 0.5 + 0.5 * (SRX1[x] * c + SRX2[x] * s); // sin(kA(x - sh) + ky*y) * sin(kB(x + sh)), written out so it costs no trigonometry per square
+      SRAIN[y * W + x] = p;
+      SRHIST[p <= 0 ? 0 : p >= 1 ? 255 : (p * 256) | 0]++;
+    }
+  }
+  // the level that puts SOC.stormCover of the valley under a cell, read off the field's own distribution this step
+  const want = Math.round(n * clamp(SOC.stormCover, 0, 1));
+  let bin = 256, acc = 0;
+  while (bin > 0 && acc < want) acc += SRHIST[--bin];
+  const thr = bin / 256, bg = clamp(SOC.stormBg, 0, 1);
+  let sum = 0;
+  for (let i = 0; i < n; i++) { SRAIN[i] = SRAIN[i] >= thr ? 1 : bg; sum += SRAIN[i]; } // read back from the store, so the sum is of the numbers the field really holds
+  if (!(sum > 0)) { SRAIN = null; SRK = 1; return; } // no cells and no rain between them: nothing to share out, so the rain stays as recorded
+  SRK = n / sum; // the whole field now averages exactly 1: the recorded total is redistributed, not changed
+}
 function updateWeather() {
   updatePans();
   const n = W * H;
   for (let y = 0; y < H; y++) LIFT[y] = lift(y);
   for (let x = 0; x < W; x++) NIGHT[x] = isNightAt(x) ? 1 : 0;
   const VRAIN = SOC.valley ? (() => { const rec = VALLEY_FORCE[SOC.valleySeed % VALLEY_FORCE.length]; return rec.rain[vfIdx(rec.rain.length)] * SOC.valleyRainScale * vfRainK(rec) * orbitalK(); })() : 0;
+  stormRainField(); // --patchy-rain: where the cells are this step (the area-average is untouched)
   // --ears (entry 270): in the valley the rain comes from a station record, and the model's own storm clouds almost never form there, so
   // it rained without thunder (entry 265: no lightning at all in 60 days). Rain in East Africa falls mostly in thunderstorms, and thunder
   // days follow the rainy seasons (Kenya 1987-2017: many in March-May and October-December, very few in June-August). So here lightning
@@ -256,7 +317,13 @@ function updateWeather() {
     let lam = (SOC.cgDensity * W * H * 0.0625 * VRAIN) / (VLT.m * SOC.valleyRainScale * vfRainK(rec) * orbitalK() * TY); // the strike count follows the rain, so the slow cycle must divide out here too
     for (; lam > 0; lam -= 1)
       if (lam >= 1 || rnd() < lam) {
-        const sx = (rnd() * W) | 0, sy = (rnd() * H) | 0;
+        let sx = (rnd() * W) | 0, sy = (rnd() * H) | 0;
+        // --patchy-rain: the strike falls where the storm is. How many strikes fall already follows the rain (above); where each one falls
+        // was drawn flat over the whole valley, which was only possible because the rain was flat too (docs/CAUSE-AUDIT.md, fault 2). With
+        // the cells there is something to draw from: the place is drawn in proportion to the rain on each square, by rejection against the
+        // field's top value of 1. Cells take most of the strikes, and the ground between them still takes some - dry lightning striking away
+        // from the rain is real and common, and it is where the first fires of a season start.
+        if (SRAIN) { used('patchyLightning'); for (let k = 0; k < 64 && rnd() >= SRAIN[sy * W + sx]; k++) { sx = (rnd() * W) | 0; sy = (rnd() * H) | 0; } }
         if (SOC.ears && !spinning) STRIKESND.push({ x: sx, y: sy, a: null, L: LW('sound') ? LV(LAWS.rate.thunderDb1m) : 160, f: 100, k: 'thunder' });
         if (SOC.lightningReal || lwF) STRIKES.push({ x: sx, y: sy, t: tick, real: true }); // --lightning-real (entry 272) or the fire laws: it hits the ground
         if (globalThis.__SS) globalThis.__SS.lightning = (globalThis.__SS.lightning || 0) + 1;
@@ -311,7 +378,9 @@ function updateWeather() {
     }
     // rain (or snow) from heavy clouds
     let r = 0;
-    if (SOC.valley) r = VRAIN; // the valley: the globe's rain at Gona, the same everywhere (50 km under one weather system), times SOC.valleyRainScale (an assumption)
+    // the valley: the globe's rain at Gona, times SOC.valleyRainScale (an assumption). Without --patchy-rain the same everywhere (50 km
+    // under one weather system); with it, shared out over the moving cells, whose field averages exactly 1, so the recorded total is unchanged
+    if (SOC.valley) r = SRAIN ? VRAIN * SRAIN[i] * SRK : VRAIN;
     else if (CLD[i] > 0.12) {
       r = (CLD[i] - 0.12) * 0.12;
       CLD[i] -= r;

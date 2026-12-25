@@ -273,6 +273,19 @@ const NEEDS_A_VALUE = {
     + 'drinking and water is created from nothing (entry 348)',
   'atk-hom-easy': 'the same chance as atk-hom, for a sleeping or young hominin: it has the same gap as atk-hom and is settled by the same evidence',
   'dream-years': 'how many years the dream runs before the real world begins',
+  'male-rank': 'how a male\'s rank is really settled. The MECHANISM is sourced and the SHAPE is: males rise as young adults, hold their '
+    + 'highest rank as prime adults (alpha at about 21 years at Gombe) and fall as younger males challenge them, an inverse-U against age '
+    + '(Foerster et al. 2016, Sci Rep 6:35404; Ngogo). What is missing is that real rank turns on COALITIONS as much as on age and body - '
+    + 'coalitionary participation at 22-24 years predicted higher peak rank at Ngogo - and this world has no coalitions at all. So the rank '
+    + 'derived here from age and condition is a stand-in, and no result about who fathered whom should lean on it until coalitions exist',
+  'patchy-rain': 'whether the recorded rain of the valley should fall in moving storm cells at all, and at what scale. The MECHANISM is not in doubt - docs/CAUSE-AUDIT.md shows the station total falling on all 48,000 squares at once, so there is no storm anywhere in particular, and lightning striking a uniformly random square is a symptom of that rather than a fault of its own. The cell width, speed, cover and between-cell rain are each measured radar figures, cited at their own flags. What is missing is a measurement for THIS valley at 2.5 Ma: those figures are modern East African convective storms, and whether the rain at Gona then fell in cells of the same size is not established. Both ends of storm-cell-km (1-25) and storm-cover (0-1) are still to be run, and nothing about hominin survival should lean on patchy rain until they are',
+  'coercion': 'how often a high-ranking male presses a non-swollen female, and how much the pressure he builds up is worth when a father is '
+    + 'chosen. The MECHANISM is as well evidenced as anything in this file - Feldblum et al. 2014 (Curr Biol 24:2855-2860) determined paternity '
+    + 'of 31 Gombe infants from faecal DNA and found that aggression by high-ranking males toward females in their NON-swollen periods predicted '
+    + 'paternity, while aggression toward swollen females bought copulations and predicted nothing; Kanyawara adds ten years showing the '
+    + 'aggression is aimed at the most fecund females and is costly to them. What is missing is both numbers: no published rate of bouts a day '
+    + 'per female was found, and the paper publishes no effect size that maps onto a weight in partner choice. Both ends of coercion-rate (0.1-2) '
+    + 'and coercion-paternity (0-3) are still to be run, and this is a realism debt, not a cure for the births problem (entry 380)',
 };
 
 // A value GIVEN INSIDE A GAP THAT IS STILL OPEN. This is not NEEDS_A_VALUE (no value, so the thing stays off) and it is not an ordinary

@@ -433,6 +433,7 @@ function sim() {
     if (a.pr > 0.5) a.bonus[7] += a.sex ? 0.01 : 0.005;
     if (young && fam > 0.5) a.bonus[7] += 0.005;
     if (S.pair && a.age >= S.smat) pairBond(a);
+    if (SOC.mateChoice && a.sp === 0 && a.age < S.smat && !a.asleep) growUpTogether(a); // --mate-choice: childhood familiarity, recorded while it happens
     if (SOC.coerce && a.sp === 0 && !a.sex && a.age >= S.smat) coerce(a); // --coercion (entry 381): a high-ranking male presses a female outside her swelling
     if (a.sp !== 3) feelLoss(a, young);
     const hu = feltHunger(a), // (for hunters with a stomach, a full one is felt as not hungry: A30)
@@ -2954,8 +2955,48 @@ function fadePress(f) {
 // What draws one body to another when it comes to mate: the bond, and — with --coercion — the pressure he has put her under outside her
 // swelling. SOC.coercePat is how much a male holding ALL of her accumulated pressure is worth against a full bond (1 = the same);
 // 0 turns the paternity channel off while the aggression and its cost stay, which is the pair of ends this has to be run at.
+// How much two grew up side by side, 0 to 1: steps spent in the same square while BOTH were immature, against a
+// whole childhood of it. Pusey 1980 (Anim Behav 28:543-552) found Gombe females attracted to UNFAMILIAR males and
+// almost never mating with maternal brothers or their mothers' sons, and concluded that inbreeding is avoided
+// "as a consequence of reduced sexual attraction between individuals who were familiar with each other in
+// immaturity". So this is a law about having grown up together, not a rule about who is related to whom: nobody
+// has to understand kinship, and two strangers of the same blood feel nothing of it.
+function famShare(a, o) {
+  if (!a.fam) return 0;
+  const e = a.fam.find((x) => x.o === o);
+  if (!e) return 0;
+  return Math.min(1, e.s / Math.max(1, LV(LAWS.attract.famYears) * TY));
+}
+// Immature hominins standing in the same square grow familiar. Only the young record it, and only with the young:
+// what Pusey's finding turns on is shared IMMATURITY, not time spent together later.
+function growUpTogether(a) {
+  const l = G[idx(a.x, a.y)];
+  if (!l) return;
+  for (const q of l) {
+    if (q === a || q.dead || q.sp !== a.sp || q.age >= q.S.smat) continue;
+    if (!a.fam) a.fam = [];
+    const e = a.fam.find((x) => x.o === q);
+    if (e) e.s++;
+    else if (a.fam.length < 64) a.fam.push({ o: q, s: 1 }); // 64: a band's worth of childhood companions, not a limit anybody reaches
+  }
+}
 function mateWeight(p, q) {
-  const w = bondOf(p, q);
+  let w = bondOf(p, q);
+  // --mate-choice (entry 393, off): before this a mate was chosen by bond alone, so a female went to whoever she
+  // had been beside most - in a band that grew up together, her own family. Two measured effects, both from wild
+  // chimpanzees, and nothing else: attraction falls between those who grew up together, and a male is drawn to an
+  // older female. Neither is a preference anybody chose; both are read off what the bodies and histories are.
+  if (SOC.mateChoice && p.sp === 0 && q.sp === 0 && p.sex !== q.sex) {
+    used('mateChoice');
+    w *= 1 - LV(LAWS.attract.famAversion) * Math.max(famShare(p, q), famShare(q, p));
+    // Muller, Thompson & Wrangham 2006 (Curr Biol 16:2234-2238): male chimpanzees prefer OLD females, the opposite
+    // of the human pattern. Applied only where the chooser is male, since that is where it was measured.
+    if (!p.sex && q.sex) {
+      const lo = q.S.smat,
+        hi = q.S.fertMax || lo * 2;
+      w += LV(LAWS.attract.oldFemaleBonus) * clamp((q.age - lo) / Math.max(1, hi - lo), 0, 1);
+    }
+  }
   if (!SOC.coerce || !SOC.coercePat || p.sp !== 0 || p.sex === q.sex) return w;
   const f = p.sex ? p : q,
     m = p.sex ? q : p;

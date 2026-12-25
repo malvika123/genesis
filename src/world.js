@@ -297,6 +297,16 @@ function buildWorld(cfg) {
   SOC.diseaseRate = cfg.diseaseRate ?? 1 / 7; // outbreaks a life-year (an assumption: tested at 1/7 and 1/20)
   OUTBREAK = 0;
   OUTBREAKS = 0;
+  // --male-rank and --coercion (entry 381). Coercion is a statement ABOUT HIGH-RANKING MALES (Feldblum et al. 2014), so it cannot act
+  // without a hierarchy to read: asking for coercion asks for the rank as well. It is a dependency, not a gift — with no rank every
+  // male's standing is 0, the chance of a bout is 0, and the switch would be on while its code never did anything, which is the false
+  // positive this project keeps catching.
+  SOC.maleRank = cfg.maleRank === true || cfg.coercion === true; // a male's standing among the band's other mature males (off: no hierarchy at all)
+  SOC.rankPrime = cfg.rankPrime ?? 0.2; // where in adult life rank peaks, as a share of it (Gombe: alpha about 21 years; an assumption in its exact place, tested 0.1-0.4)
+  SOC.coerce = cfg.coercion === true; // long-term sexual coercion: a high-ranking male presses a female outside her swelling (off: none, as before)
+  SOC.coerceRate = cfg.coercionRate ?? 0.5; // bouts a day an alpha directs at one non-swollen female beside him (an assumption: no published rate; tested 0.1 and 2)
+  SOC.coercePat = cfg.coercionPaternity ?? 1; // what all of her accumulated pressure is worth against a full bond when a father is chosen (an assumption: tested 0 and 3)
+  SOC.coerceYears = cfg.coercionYears ?? 2.5; // half-life of her memory of who pressed her, in years (Feldblum's signal spans the 2-3 years before conception)
   SOC.cycleChance = cfg.certainConception !== true; // not every cycle can conceive (off: conception certain in the fertile days, the old rule)
   SOC.conceive = cfg.conceive ?? 0.2; // chance a cycle is conceptive (an assumption from cycles-to-conception; tested at 0.2 and 0.1)
   SOC.nearPrey = cfg.huntersAnywhere !== true; // hunters start and arrive where their prey lives (off: anywhere that suits them, the old rule)
@@ -447,6 +457,12 @@ function buildWorld(cfg) {
   SOC.fixedHabit = cfg.fixedHabit ? 1 : 0; // entry 234 (off): DIAGNOSTIC PROBE, a fixed simple habit replaces the brain
   SOC.fireClock = (cfg.fireClock ?? !!cfg.valley) ? 1 : 0; // entry 232 (off): fire burns each square for about two steps, not thirty
   SOC.weatherYear = (cfg.weatherYear ?? !!cfg.valley) ? 1 : 0; // entry 229 (off): stretch the recorded Gona weather to the valley's real year
+  SOC.mateChoice = !!cfg.mateChoice; // --mate-choice (entry 393, off): attraction, not bond alone - it falls between those who grew up together (Pusey 1980) and rises toward an older female (Muller et al. 2006)
+  SOC.patchyRain = !!cfg.patchyRain; // --patchy-rain (off): the day's recorded rain falls in moving storm cells, not on all 48,000 squares at once (weather.js)
+  SOC.stormCellKm = cfg.stormCellKm ?? 10; // how wide a storm cell is, km (about 10 km across by radar; East African systems mostly under 400 km2; an assumption for Gona)
+  SOC.stormSpeedMs = cfg.stormSpeedMs ?? 13; // how fast the cells travel, m/s (13 by radar in a dry climate; an assumption for Gona)
+  SOC.stormCover = cfg.stormCover ?? 0.27; // share of the rained-on ground under a cell (convective cores 27% of the rain area over the tropics: Schumacher & Houze 2003)
+  SOC.stormBg = cfg.stormBg ?? 0.244; // rain between the cells, as a share of the cell's rate (convective rate 4.1 times the stratiform one: same)
   SOC.digSoil = cfg.digSoil ?? 0; // entry 227 (off = 0): bare-hand digging chance falls on dry ground, by the square's own soil moisture
   SOC.digBare = cfg.digBare ?? 0.15; // chance a bare-handed dig for roots succeeds (an assumption, entry 175 tested 0.4)
   SOC.fidelity = cfg.fidelity ?? 0;
