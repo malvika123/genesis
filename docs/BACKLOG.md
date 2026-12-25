@@ -2033,3 +2033,43 @@ here, so either age does not advance one per step in a valley or founders are in
 **The cause tally and the energy and water at death come from the engine's own counters and stand; the ages do
 not.** Finding why is the next small job, because age at death is exactly what tells a predation story from a
 starvation one.
+
+## CROSS-ALARM DOUBLES SURVIVAL: 45 years to 92 (25 Dec 2026, entry 388)
+
+The backlog asked yesterday (entry 357/679) to build cross-species danger learning and "then measure whether
+predator deaths fall". It was built; nobody measured it. Measured now, seed 11, real-world preset, valley.
+Prediction written first in `docs/design/prediction-cross-alarm.txt`.
+
+```
+cross-alarm  extinct(yr)  predator  hunger  thirst  wounds  used()
+OFF          45.1          8         14       3       0        0
+ON           91.6         11          8       5       1      261
+```
+
+**READ THE RAW COUNTS AND YOU GET IT BACKWARDS.** No child is ever born, so all 25 founders die in both arms and
+**the total is fixed at 25** - a count can only move between causes, never fall. Predator deaths "rose" 8 to 11
+purely because the band lived twice as long. Per year:
+
+| per year | off | on | |
+|---|---|---|---|
+| predator | 0.177 | 0.120 | **-32%** |
+| hunger | 0.310 | 0.087 | **-72%** |
+| thirst | 0.067 | 0.055 | -18% |
+| **all** | **0.554** | **0.273** | **-51%** |
+
+**The feature halves the death rate and doubles the life of the band.** Prediction 1 (predator deaths fall) holds
+per year and fails on raw counts. Prediction 2 (the band still dies out) holds: both arms end empty, so this is not
+the thing that saves them. Prediction 3 is untestable as written, because the total cannot move.
+
+**A CORRECTION TO ENTRY 387.** Its numbers (11/8/5/1, extinct 91.6) are **identical to the ON arm**: the real-world
+preset already switches cross-alarm on, so "predators kill 44%" was measured in a world that already had this
+feature. **Without it the top killer is HUNGER at 56% (14 of 25) and the band dies at year 45.** Both are true of
+different worlds; entry 387 should have named its preset before naming a killer.
+
+**WHY HUNGER FALLS MOST, unexplained and worth a look.** A feature about danger cuts starvation deaths by 72% per
+year, far more than it cuts predation. A guess to test, not a finding: a hominin that is not fleeing or being
+chased spends more of its day feeding. Measure feeding time per day in both arms before believing that.
+
+**ONE SEED.** An effect this large needs more seeds before it is believed, and the backlog's own warning applies:
+this is the same shape of result as entry 358, which was retracted when a second look showed the world had started
+bone dry.
