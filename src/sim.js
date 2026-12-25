@@ -126,6 +126,7 @@ function sim() {
       }
   for (const a of ag) {
     if (a.dead) continue;
+    let flightPulls = null;
     LOGWHO = a; // news from this creature's turn is about it
     a._px = a.x; a._py = a.y; // where it was at the start of its turn (--laws perception: others see whether it came closer)
     wlCheck(a); // the water ledger (ledger.js): recording only
@@ -838,7 +839,14 @@ function sim() {
         let pmax = 0;
         for (let s = 0; s < 8; s++) pmax = Math.max(pmax, x[s * NCH + 5]);
         if (pmax > 0.1) {
-          for (let s = 0; s < 8; s++) RF[s] += wary * pmax * x[s * NCH + 12];
+          if (globalThis.__VIC && a.sp === 0) {
+            flightPulls = new Float32Array(8);
+            globalThis.__VIC.flightEligibleSteps = (globalThis.__VIC.flightEligibleSteps || 0) + 1;
+            for (let s = 0; s < 8; s++) {
+              flightPulls[s] = wary * pmax * x[s * NCH + 12];
+              RF[s] += flightPulls[s];
+            }
+          } else for (let s = 0; s < 8; s++) RF[s] += wary * pmax * x[s * NCH + 12];
           // under a big tree, a pull to climb it; up one, a pull to stay (the brain may still choose otherwise)
           if (ERA === 'hominin' && SOC.trees) RF[A_CLIMB] += (a.up ? -1 : 1) * wary * pmax * (a.up || tree[idx(a.x, a.y)] >= SOC.treeMin ? 1 : 0);
         }
@@ -1014,6 +1022,11 @@ function sim() {
       D.fearSum = (D.fearSum || 0) + a.fear;
       if (threat) D.hunterSeenSteps = (D.hunterSeenSteps || 0) + 1;
       if (afraid) D.fearWithHunterSteps = (D.fearWithHunterSteps || 0) + 1;
+      if (flightPulls && act >= 0 && act <= 7) {
+        const pull = flightPulls[act];
+        D.flightPullChosenSum = (D.flightPullChosenSum || 0) + pull;
+        if (pull > 0) D.flightBiasedMoveSteps = (D.flightBiasedMoveSteps || 0) + 1;
+      }
       if (act === A_EAT) {
         D.eatSteps = (D.eatSteps || 0) + 1;
         if (a.e < 50) D.lowEnergyEatSteps = (D.lowEnergyEatSteps || 0) + 1;
