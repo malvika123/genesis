@@ -2120,3 +2120,38 @@ generation is weeks.
 engine. `E.TY` was exposed the whole time. **A runner must read `E.TY` and `E.DAY` from the engine, never declare
 them.** That is the fix, and it is the same class of error as reading `a.death` instead of `state().deaths`:
 inventing a value the engine was already telling me.
+
+## STALE GRID: real in the code, never seen in the world (25 Dec 2026, entry 390)
+
+An outside review said predators attack through the tick-start grid `G` without revalidating distance, so a
+hominin that moved away could be struck where it used to be, at any range. **The code half is true.**
+`sim.js:2024` read `G[...]`, built once at `sim.js:61` before any agent moves, and the `find` predicate never
+compared the prey's position with the attacker's. Fixed: the predicate now tests
+`Math.abs(dxw(o.x - a.x)) <= 1 && Math.abs(o.y - a.y) <= 1`, the same wrap-aware test already used at
+`sim.js:280`.
+
+**BUT THE EFFECT IS NOT THERE.** Buggy copy against fixed engine, same seed, 120 days each:
+
+```
+BUGGY : 41 attacks in 120 days, 0 landed with the nearest possible attacker more than 3 squares away
+FIXED : 73 attacks in 120 days, 0 landed with the nearest possible attacker more than 3 squares away
+```
+
+The grid is rebuilt every tick and an agent moves about a square in a step, so the staleness is bounded at
+roughly one square - not "any distance". **No attack was ever observed landing out of reach.**
+
+**THE TEST I WROTE WAS VACUOUS AND IS DELETED.** It asserted "no attack beyond 3 squares", which is true of the
+BROKEN code as well, so it passed on both arms and could never have caught the thing it was written for. A test
+that cannot fail is worse than no test, and this project has shipped one before. Deleted rather than weakened.
+An honest test needs the predicate itself, which means the engine exposing the attack decision - not worth
+building for a fault with no measured effect.
+
+**41 vs 73 attacks is NOT a finding.** Adding a condition changes the random stream, so the two worlds diverged
+into different histories. Nothing may be read into the difference.
+
+**THE FIX IS KEPT**, as correctness only: it enforces an invariant the code plainly intended, for two
+comparisons. **No claim is made that it changes any death.** The review's three follow-ups (which predator
+species, detection and defence, predator density) are unaffected by it and still stand on their own.
+
+**STILL UNCHECKED from the same review:** whether mating, carrying and pack hunting also read stale positions.
+Those were not examined.

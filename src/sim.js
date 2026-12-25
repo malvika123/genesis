@@ -77,6 +77,8 @@ function sim() {
       fertileAge(a) &&
       receptive(a);
   }
+  if (SOC.maleRank && tick % DAY === 0) rankMales(); // --male-rank (entry 381): each mature male's standing among the band's other mature males
+  if (SOC.coerce && tick % DAY === 0) for (const a of ag) if (a.prs) fadePress(a); // and her memory of who pressed her fades by the day
   const kids = [],
     kidsOf = (k) => kids.reduce((t, c) => t + (c.k === k), 0);
   // Lightning: a creature it strikes is badly hurt or killed; the crack of thunder close by startles
@@ -431,6 +433,7 @@ function sim() {
     if (a.pr > 0.5) a.bonus[7] += a.sex ? 0.01 : 0.005;
     if (young && fam > 0.5) a.bonus[7] += 0.005;
     if (S.pair && a.age >= S.smat) pairBond(a);
+    if (SOC.coerce && a.sp === 0 && !a.sex && a.age >= S.smat) coerce(a); // --coercion (entry 381): a high-ranking male presses a female outside her swelling
     if (a.sp !== 3) feelLoss(a, young);
     const hu = feltHunger(a), // (for hunters with a stomach, a full one is felt as not hungry: A30)
       th = 1 - a.w / 100,
@@ -1614,19 +1617,33 @@ function sim() {
       // measured 1.97 hours of it a day in a band starving to death.
       { const w = LV(LAWS.rate.moderateWorkPerStep); const e0_ = a.e; a.e -= w; el(a, a.e - e0_, 1568); ledgerWork(a, w); used('mateCost'); }
       // of those ready close by, one it is bonded to is the one it goes to (partner preference, as in
-      // pair-bonding mammals); otherwise whoever is there
+      // pair-bonding mammals); otherwise whoever is there.
+      // --coercion (entry 381): and the months of pressure he has put her under outside her swelling count here too — this is the one
+      // place Feldblum et al. 2014's result belongs, because what their genetic paternities showed was aggression deciding FATHERHOOD,
+      // not copulations. `byBond` is kept beside it so a test can see when the pressure really overturned the bond: a mechanism that
+      // never changes an outcome is a false positive waiting to be reported.
       let b = null,
-        bb = -1;
+        bb = -1,
+        byBond = null,
+        bo = -1;
       for (let yy = -1; yy <= 1; yy++)
         for (let xx = -1; xx <= 1; xx++) {
           const l = G[idx(a.x + xx, clamp(a.y + yy, 0, H - 1))];
           if (l)
             for (const q of l)
-              if (q !== a && q.k === a.k && q.sex !== a.sex && q.rd && !q.dead && bondOf(a, q) > bb) {
-                b = q;
-                bb = bondOf(a, q);
+              if (q !== a && q.k === a.k && q.sex !== a.sex && q.rd && !q.dead) {
+                const w = mateWeight(a, q);
+                if (w > bb) {
+                  b = q;
+                  bb = w;
+                }
+                if (bondOf(a, q) > bo) {
+                  byBond = q;
+                  bo = bondOf(a, q);
+                }
               }
         }
+      if (SOC.coerce && b && byBond && b !== byBond) used('coercion:paternity');
       if (b) {
         if (globalThis.__MATE && a.sp === 0) { const M = globalThis.__MATE; M.ok = (M.ok || 0) + 1; } // conceptions are counted where a pregnancy really starts, below
         const fem = a.sex ? a : b,
@@ -1999,7 +2016,12 @@ function sim() {
         for (let xx = -1; xx <= 1 && !t; xx++) {
           const l = G[idx(a.x + xx, clamp(a.y + yy, 0, H - 1))];
           // a sleeper up a tree is out of reach of a hunter that cannot climb
-          if (l) t = l.find((o) => edible(a, o) && (!o.up || climbs(a)) && !(SOC.passFix && a.sp === 2 && o.sp === 0 && tick < (a.homCd || 0)) && !(SOC.noBigAtk && a.sp === 0 && o.sp === 1 && o.S.mass && preyKg(o) > SOC.maxPreyKg)) || null; // --no-big-attacks: a hominin does not take on prey it cannot bring down (entry 144)
+          // STALE GRID (25 Dec 2026, an outside review, confirmed): G is built once at the top of the tick, before any
+          // agent moves, and agents act in creation order - hominins before predators. So a hominin that already moved
+          // away this tick was still sitting in this cell's list, and could be struck where it used to be, at any
+          // distance. Nothing in the predicate looked at where the prey IS. The attack now revalidates reach against
+          // the prey's current square, the same wrap-aware test used for a hominin's neighbours at line 280.
+          if (l) t = l.find((o) => Math.abs(dxw(o.x - a.x)) <= 1 && Math.abs(o.y - a.y) <= 1 && edible(a, o) && (!o.up || climbs(a)) && !(SOC.passFix && a.sp === 2 && o.sp === 0 && tick < (a.homCd || 0)) && !(SOC.noBigAtk && a.sp === 0 && o.sp === 1 && o.S.mass && preyKg(o) > SOC.maxPreyKg)) || null; // --no-big-attacks: a hominin does not take on prey it cannot bring down (entry 144)
         }
       // --confront (docs/design/heat-and-defence.md, off): a hominin can go at a hunter beside it, as chimpanzees mob, chase and
       // sometimes rob leopards (Tai, Boesch 1991) and a big male pulled an infant from a leopard (Gombe). No pull to do it is
@@ -2810,6 +2832,135 @@ const conceptive = (a) => {
   return h / 4294967296 < SOC.conceive * cf;
 };
 const ovulating = (a) => !(SOC.cycle && a.sp === 0) || (cyclePos(a) >= SWELL - FERT && cyclePos(a) < SWELL && conceptive(a));
+
+// ---------- rank among males, and sexual coercion (entry 381) ----------
+//
+// --male-rank. A rank is a POSITION IN A GROUP, not a number a body carries about: it is read off who else is standing there, and a male
+// alone is the alpha of a hierarchy of one. His fighting ability here is derived only from properties the world already keeps — his age and
+// his body — because nothing may be invented: in wild chimpanzees males rise in rank as young adults by successfully challenging those above
+// them, hold their highest rank as prime adults (alpha at about 21 years at Gombe; ranks show an inverse-U against age at Ngogo, with wide
+// variation between individuals), and fall again as younger males challenge them in turn (Foerster et al. 2016, Sci Rep 6:35404; Ngogo male
+// dominance relationships, Kibale). Prime is therefore placed a fifth of the way through adult life (SOC.rankPrime), which at Gombe's ages
+// — maturity about 15 years, a wild life to about 45 — puts it at 21.
+// WHAT IS MISSING, and why this switch is off: real rank turns on COALITIONS as much as on age and body (coalitionary participation at
+// 22-24 years predicted higher peak rank at Ngogo), and this world has no coalitions at all. So this is a stand-in for a hierarchy, not a
+// measurement of one, and `tools/real-world.js` records it as an open gap rather than a setting.
+const fertEnd = (a) => Math.min(a.lf * a.S.fert, a.S.fertMax ?? Infinity);
+const fightAbility = (a) => {
+  const mat = a.S.smat,
+    end = fertEnd(a),
+    prime = mat + SOC.rankPrime * (end - mat),
+    // the inverse-U: nothing at sexual maturity, full at the prime, back to nothing at the end of fertile life
+    u = a.age <= prime ? (a.age - mat) / Math.max(1e-6, prime - mat) : 1 - (a.age - prime) / Math.max(1e-6, end - prime);
+  return clamp(u, 0, 1) * bodyKg(a) * clamp((a.cond ?? a.e) / 100, 0, 1);
+};
+// Once a day: each mature male's standing among the other mature males of his band, 0 for the lowest to 1 for the top.
+function rankMales() {
+  const byBand = new Map();
+  for (const a of ag)
+    if (a.sp === 0 && !a.sex && !a.dead && a.age >= a.S.smat) {
+      let l = byBand.get(a.k);
+      if (!l) byBand.set(a.k, (l = []));
+      l.push(a);
+    }
+  for (const l of byBand.values()) {
+    const ab = l.map(fightAbility);
+    for (let i = 0; i < l.length; i++) {
+      let below = 0;
+      for (let j = 0; j < l.length; j++) if (j !== i && ab[j] < ab[i]) below++;
+      l[i].rank = l.length > 1 ? below / (l.length - 1) : 1;
+      used('maleRank');
+    }
+  }
+}
+
+// --coercion. Long-term sexual coercion, in the one form that genetic paternity supports — and NOT forced copulation.
+//
+// At Gombe (Feldblum, Wroblewski, Rudicell, Hahn, Paiva, Cetinkaya-Rundel, Pusey & Gilby 2014, Curr Biol 24:2855-2860; 16-17 years of
+// near-daily follows, paternity of 31 infants from faecal DNA) aggression toward SWOLLEN females bought a male more copulations but did
+// NOT predict who fathered the infant. What predicted paternity was aggression by HIGH-RANKING males toward females during their
+// NON-SWOLLEN periods, across the two to three years before conception — the first genetic evidence of sexual coercion as an adaptive
+// strategy in a social mammal. Rank had its own effect on paternity, independent of how much a male aggressed.
+// At Kanyawara, over ten years, male aggression is aimed at the most fecund females, tracks higher male mating success and is costly to its
+// targets (Muller, Kahlenberg, Emery Thompson & Wrangham); aggression from males raises the cortisol of oestrous females; and restrictive
+// female mating around ovulation, long read as female CHOICE, may instead be coercive mate-guarding (Muller et al. 2011).
+// FORCED COPULATION IS NOT BUILT, because it is not what the evidence describes: direct coercion is usually unnecessary, since female
+// chimpanzees rarely resist a copulation attempt. A rule that overrode her readiness at the moment of mating would encode the rare form
+// and miss the one with paternity evidence behind it. So what is built is pressure over months, outside her swelling, that shifts
+// fatherhood — which is exactly where Feldblum's result belongs.
+//
+// The chance stands for something named, not for luck: whether a charge or a chase begins in this quarter of an hour, which is what the
+// field ethograms count. It is weighed only for a male in the same square as her, awake, and it scales with his rank, because the paternity
+// effect was found for high-ranking males and rank counted on its own as well. The numbers it needs — how many bouts a day, and how much
+// accumulated pressure is worth against a bond — are not in any paper, so the switch is off and both are registered with their ranges.
+function coerce(mal) {
+  const r = mal.rank ?? 0;
+  if (!r || mal.asleep || mal.dead) return;
+  const l = G[idx(mal.x, mal.y)];
+  if (!l) return;
+  for (const f of l) {
+    if (f === mal || f.sp !== 0 || !f.sex || f.dead || f.k !== mal.k || f.age < f.S.smat) continue;
+    if (receptive(f)) continue; // the paternity signal is aggression OUTSIDE her swelling; her swollen days are not it
+    used('coercion:weighed');
+    if (rnd2() >= (SOC.coerceRate * r) / DAY) continue;
+    // Both bodies pay for the bout. Hers is the cost the evidence names outright ("costly for the victims"); his is not free either,
+    // because a charge across a clearing is work and nothing in this world is gifted.
+    const c = actCost(f, LV(LAWS.rate.coerceMets), LV(LAWS.rate.coerceSecs));
+    {
+      const e0 = f.e;
+      f.e -= c;
+      el(f, f.e - e0, 2880);
+      ledgerWork(f, c);
+    }
+    {
+      const e0 = mal.e;
+      mal.e -= c;
+      el(mal, mal.e - e0, 2886);
+      ledgerWork(mal, c);
+    }
+    const first = pressOf(f, mal) === 0;
+    addPress(f, mal, 1);
+    used('coercion');
+    if (first) log(mal.name + ' turned on ' + f.name + ' outside her fertile days, and she gave way.');
+  }
+}
+// She remembers who pressed her, and by how much, over months. Nothing is capped by an invented number of faces she may hold: the trace
+// simply fades, with a half-life of SOC.coerceYears — the span Feldblum's paternity signal was measured across, two to three years before
+// conception — and is dropped once it has faded to a hundredth of one bout. A male who has died is dropped too: he can father nothing.
+function addPress(f, m, k) {
+  if (!f.prs) f.prs = [];
+  let e = f.prs.find((x) => x.o === m);
+  if (!e) f.prs.push((e = { o: m, s: 0 }));
+  e.s += k;
+}
+const pressOf = (f, m) => {
+  const e = f.prs && f.prs.find((x) => x.o === m);
+  return e ? e.s : 0;
+};
+// His share of all the pressure she has been under. A share, not a count: the paper's own measure is a male's aggression toward her
+// RELATIVE to the other males', and a share lands on the same 0-1 scale as a bond, so the two can be weighed against each other.
+const pressShare = (f, m) => {
+  if (!f.prs || !f.prs.length) return 0;
+  let t = 0;
+  for (const e of f.prs) t += e.s;
+  return t > 0 ? pressOf(f, m) / t : 0;
+};
+function fadePress(f) {
+  if (!f.prs) return;
+  const k = Math.pow(0.5, DAY / (SOC.coerceYears * TY));
+  for (const e of f.prs) e.s *= k;
+  f.prs = f.prs.filter((e) => e.s > 0.01 && !e.o.dead);
+}
+// What draws one body to another when it comes to mate: the bond, and — with --coercion — the pressure he has put her under outside her
+// swelling. SOC.coercePat is how much a male holding ALL of her accumulated pressure is worth against a full bond (1 = the same);
+// 0 turns the paternity channel off while the aggression and its cost stay, which is the pair of ends this has to be run at.
+function mateWeight(p, q) {
+  const w = bondOf(p, q);
+  if (!SOC.coerce || !SOC.coercePat || p.sp !== 0 || p.sex === q.sex) return w;
+  const f = p.sex ? p : q,
+    m = p.sex ? q : p;
+  return w + SOC.coercePat * pressShare(f, m);
+}
 // how much of yesterday's mood stays each step: mood follows roughly the last day (96 steps) — an assumption
 const MOODKEEP = 1 - 1 / DAY;
 // People and hominins have no fixed cap on their numbers (a cap is not biology: food, disease and fertility limit a
@@ -2897,7 +3048,7 @@ function fixedHabit(a) {
 function d1(x, y, cx, cy) { return Math.abs(x - cx) <= 1 && Math.abs(y - cy) <= 1; }
 const leafy = (a, i) => a.sp === 0 && SOC.leaves && a.S.leaf > 0 && tree[i] > (SOC.coverCut > 0 ? SOC.coverCut : 0.3) && !water[i] && (!SOC.youngLeaves || YL[i] > 0.05);
 // treeMin: the cover a square needs to have a tree to sleep up (0.4 was set for the globe's 3 km squares, where it means a forest); nestPull: how strongly dusk pulls an ape up it (both: docs/design/tree-nests.md)
-const SOC = { lawsMask: 1023, laws: false, materials: false, soiling: false, parasites: false, sandStreams: 0, sandDays: 120, waterRoots: 0, middayLog: false, urine: false, infantPull: 0, lightningReal: false, lightIgn: 0.01, earsAll: false, treeHoleL: 0, leafSeason: false, fecesNet: false, cgDensity: 2, ears: false, waterStrength: 0, waterLasting: false, waterTrust: 0, waterRecall: 0, feces: 0, noises: false, strikeSound: false, homGut: 0, homGutShare: 0.05, foodWaterKind: false, springs: 0, treeHoles: 0, waterPlaces: 0, waterMemDays: 0, waterHear: 0, croc: 0, crocShare: 0, crocSeed: 0, sedgeRate: 0, oneVoice: false, mateReady: 0, bodyReserve: 0, founderNursing: false, coverCut: 0, digNet: false, drinkLitres: false, diurnal: 0, passFix: false, mateHunger: false, mateCredit: false, giveHandful: false, starveSlow: 0, adaptiveReward: false, smallPreySense: false, bodyHeat: false, sunHeat: 0, waterCool: 6, actPhys: false, palRest: 0, meatSame: false, foodWater: 0, workHeat: 0, confront: false, aversionDays: 0, passCd: 4, homTry: 1, valleyPrey: false, kidPull: 1, noBigAtk: false, treeMin: 0.4, nestPull: 1, valleySpeed: 1, openValley: false, dexterity: false, dexMean: 0.75, homAvoid: false, atkHom: 0.6, atkHomEasy: 0.9, realDens: false, densMul: 1, densZone: 1, densTau: 5, extraN: 2, extraHerdN: 2, youngLeaves: false, ylRate: 0.03, ylRed: 0.6, colourEye: false, tasteK: 0, termites: false, moundDens: 1, termRate: 0.05, termVal: 120, bodyModel: false, bodySpread: 0.08, growFloor: 0.2, catchUp: 0.3, growEnd: 16, protW: 1, effRef: 400, musShareF: 0.37, musShareM: 0.45, musGain: 0.0007, musLoss: 0.003, ledger: false, fullBrakeOn: true, fullBrake: 12, atkP: 0.6, atkEasy: 0.9, fruitCal: true, fruitHang: 1 / 12, mutP: 0.2, mutStep: 0.3, wireMutP: 0.03, wireMutSd: 0.4, digAct: true, preyFlight: true, campFix: true, cutAct: true, cutKg: 0.75, fleshOnly: true, fleshShare: 0.5, rotBySize: true, marrowKg: true, marrowFrac: 0.0025, marrowKcal: 7860, stickHumid: true, brandByDry: true, fireNatural: true, rotByKg: true, homMeatKg: true, biteBareKg: 0.25, biteFlakeKg: 0.75, meatKcal: 1140, herdYoung: true, youngShare: 0.25, forestPrey: 1000, meatMemory: true, keepKill: true, homStrikeKg: true, huntPull: true, atkFixed: 0.25, gut: true, gutShare: 0.25, digestH: 24, mealSleep: 2, preyMap: false, preyLevel: 5000, buffShare: 0.5, preyRegrow: 0.3, preyZone: 1, preyRule: 'soft', bigK: 2, preyMaxX: 1, smallPrey: true, maxPreyKg: 15, marrow: true, marrowShare: 0.15, marrowVal: 110, digStick: 0.55, digFlake: 0.4, digStone: 0.3, digBare: 0.15, sedges: true, sedgeCap: 0.5, africanNuts: true, rootVal: 80, voiceGenes: true, fireMaking: true, founderElders: 0.12, brainCost: true, brainF: 0.1, carry: true, carryAge: 2, walkE: true, walkJ: 4, pal: 1.7, growBodies: true, massF: 30, massM: 42, swimLearn: true, swimDeep: 0.02, swimShallow: 0.004, swimWatch: false, homFish: false, huntP: 0.25, flakeP: 0.05, cutFlake: 0.35, cutBare: 0.12, hairy: true, hardNuts: true, nutP0: 0.02, nutCeil: 0.83, nutG: 1 - Math.pow(0.2, 1 / 500), copyNuts: true, fireWatch: false, copying: true, copyByResult: true, copySeq: true, copyClose: true, copyWorked: true, backReplay: true, calmValue: true, grassPull: false, disease: true, diseaseRate: 1 / 7, cycleChance: true, conceive: 0.2, nearPrey: true, preyRadius: 8, rescue: true, rescueRate: 1, rescueBelow: 4, newMating: true, maleWaitH: 1, vicarGene: true, peopleCap: false, apeCare: true, refeed: true, refeedAt: 20, momPull: true, needEye: false, babyNoAttack: true, watchWho: false, watchWhat: false, noPathCopy: false, noVoiceCopy: false, honestHurt: false, watchSuccess: false, watchSteps: 2, peerHi: 0.5, peerLo: 0.19, peerTool: 3, peerMom: 3, copyThin: 0, cycle: true, mood: true, oneMove: true, temper: true, pcare: true, hungerFirst: true, hungerK: 6, practice: false, flight: true, kleiber: true, grassEye: false, loss: true, resume: 74 / 365, lust: 2, leaves: true, vic: true, pick: true, sound: true, calls: true, modern: false, home: true, earth: false, care: true, shelter: true, shield: false, trees: true },
+const SOC = { maleRank: false, rankPrime: 0.2, coerce: false, coerceRate: 0.5, coercePat: 1, coerceYears: 2.5, lawsMask: 1023, laws: false, materials: false, soiling: false, parasites: false, sandStreams: 0, sandDays: 120, waterRoots: 0, middayLog: false, urine: false, infantPull: 0, lightningReal: false, lightIgn: 0.01, earsAll: false, treeHoleL: 0, leafSeason: false, fecesNet: false, cgDensity: 2, ears: false, waterStrength: 0, waterLasting: false, waterTrust: 0, waterRecall: 0, feces: 0, noises: false, strikeSound: false, homGut: 0, homGutShare: 0.05, foodWaterKind: false, springs: 0, treeHoles: 0, waterPlaces: 0, waterMemDays: 0, waterHear: 0, croc: 0, crocShare: 0, crocSeed: 0, sedgeRate: 0, oneVoice: false, mateReady: 0, bodyReserve: 0, founderNursing: false, coverCut: 0, digNet: false, drinkLitres: false, diurnal: 0, passFix: false, mateHunger: false, mateCredit: false, giveHandful: false, starveSlow: 0, adaptiveReward: false, smallPreySense: false, bodyHeat: false, sunHeat: 0, waterCool: 6, actPhys: false, palRest: 0, meatSame: false, foodWater: 0, workHeat: 0, confront: false, aversionDays: 0, passCd: 4, homTry: 1, valleyPrey: false, kidPull: 1, noBigAtk: false, treeMin: 0.4, nestPull: 1, valleySpeed: 1, openValley: false, dexterity: false, dexMean: 0.75, homAvoid: false, atkHom: 0.6, atkHomEasy: 0.9, realDens: false, densMul: 1, densZone: 1, densTau: 5, extraN: 2, extraHerdN: 2, youngLeaves: false, ylRate: 0.03, ylRed: 0.6, colourEye: false, tasteK: 0, termites: false, moundDens: 1, termRate: 0.05, termVal: 120, bodyModel: false, bodySpread: 0.08, growFloor: 0.2, catchUp: 0.3, growEnd: 16, protW: 1, effRef: 400, musShareF: 0.37, musShareM: 0.45, musGain: 0.0007, musLoss: 0.003, ledger: false, fullBrakeOn: true, fullBrake: 12, atkP: 0.6, atkEasy: 0.9, fruitCal: true, fruitHang: 1 / 12, mutP: 0.2, mutStep: 0.3, wireMutP: 0.03, wireMutSd: 0.4, digAct: true, preyFlight: true, campFix: true, cutAct: true, cutKg: 0.75, fleshOnly: true, fleshShare: 0.5, rotBySize: true, marrowKg: true, marrowFrac: 0.0025, marrowKcal: 7860, stickHumid: true, brandByDry: true, fireNatural: true, rotByKg: true, homMeatKg: true, biteBareKg: 0.25, biteFlakeKg: 0.75, meatKcal: 1140, herdYoung: true, youngShare: 0.25, forestPrey: 1000, meatMemory: true, keepKill: true, homStrikeKg: true, huntPull: true, atkFixed: 0.25, gut: true, gutShare: 0.25, digestH: 24, mealSleep: 2, preyMap: false, preyLevel: 5000, buffShare: 0.5, preyRegrow: 0.3, preyZone: 1, preyRule: 'soft', bigK: 2, preyMaxX: 1, smallPrey: true, maxPreyKg: 15, marrow: true, marrowShare: 0.15, marrowVal: 110, digStick: 0.55, digFlake: 0.4, digStone: 0.3, digBare: 0.15, sedges: true, sedgeCap: 0.5, africanNuts: true, rootVal: 80, voiceGenes: true, fireMaking: true, founderElders: 0.12, brainCost: true, brainF: 0.1, carry: true, carryAge: 2, walkE: true, walkJ: 4, pal: 1.7, growBodies: true, massF: 30, massM: 42, swimLearn: true, swimDeep: 0.02, swimShallow: 0.004, swimWatch: false, homFish: false, huntP: 0.25, flakeP: 0.05, cutFlake: 0.35, cutBare: 0.12, hairy: true, hardNuts: true, nutP0: 0.02, nutCeil: 0.83, nutG: 1 - Math.pow(0.2, 1 / 500), copyNuts: true, fireWatch: false, copying: true, copyByResult: true, copySeq: true, copyClose: true, copyWorked: true, backReplay: true, calmValue: true, grassPull: false, disease: true, diseaseRate: 1 / 7, cycleChance: true, conceive: 0.2, nearPrey: true, preyRadius: 8, rescue: true, rescueRate: 1, rescueBelow: 4, newMating: true, maleWaitH: 1, vicarGene: true, peopleCap: false, apeCare: true, refeed: true, refeedAt: 20, momPull: true, needEye: false, babyNoAttack: true, watchWho: false, watchWhat: false, noPathCopy: false, noVoiceCopy: false, honestHurt: false, watchSuccess: false, watchSteps: 2, peerHi: 0.5, peerLo: 0.19, peerTool: 3, peerMom: 3, copyThin: 0, cycle: true, mood: true, oneMove: true, temper: true, pcare: true, hungerFirst: true, hungerK: 6, practice: false, flight: true, kleiber: true, grassEye: false, loss: true, resume: 74 / 365, lust: 2, leaves: true, vic: true, pick: true, sound: true, calls: true, modern: false, home: true, earth: false, care: true, shelter: true, shield: false, trees: true },
   OUCH = [],
   PREPARED = { bitten: 1, killed: 1, prey: 0.9, fire: 1, fall: 1, drowned: 1, berries: 1, meat: 1, lightning: 0.6, wounds: 0.5, snake: 1 }, // snake (entry 303): primates are prepared to fear snakes from one sight of another's fear (Mineka)
   OUCHW = {
