@@ -41,6 +41,8 @@ function measure(seed, arm) {
     lowEnergyEat: d.lowEnergyEatSteps || 0, lowEnergyMove: d.lowEnergyMoveSteps || 0,
     hunterSeenSteps: d.hunterSeenSteps || 0, fearWithHunterSteps: d.fearWithHunterSteps || 0,
     fearEatSteps: d.fearEatSteps || 0, fearMoveSteps: d.fearMoveSteps || 0,
+    flightEligibleSteps: d.flightEligibleSteps || 0, flightBiasedMoveSteps: d.flightBiasedMoveSteps || 0,
+    flightPullChosenSum: +(d.flightPullChosenSum || 0).toFixed(4),
     meanFear: +((d.fearSum || 0) / Math.max(1, d.awakeSteps || 0)).toFixed(4),
     observedEvents: d.observedEvents || 0, hurtSum: +(d.hurtSum || 0).toFixed(4), fearAdded: +(d.fearAdded || 0).toFixed(4)
   };
