@@ -13,8 +13,17 @@ Status words: **NEXT** · **OPEN** · **BUILT (untested)** · **DONE** · **REFU
 
 | | what | status | where |
 |---|---|---|---|
-| 1 | Cause of death, **with energy and water at the moment of death** — if they die with full stores, starvation and thirst die as theories in one number | **NEXT** | entry 383 |
+| 1 | Cause of death, **with energy and water at the moment of death** — if they die with full stores, starvation and thirst die as theories in one number | **DONE 25 Dec** | entries 387, 388. **Depends on the preset:** with `--cross-alarm` on, predators 44% / hunger 32% / thirst 20%; with it off, **hunger 56%** and the band dies at year 45 instead of 92. 40% die with full stores. Ages in that output are wrong, ignore them |
 | 2 | Count **blocked cycles, not blocked steps** — a female ready 17.4% of the time still misses nearly every fertile window, because the window is under 4 steps long. I measured the wrong unit | **NEXT** | entry 383 |
+
+---
+
+## Done since this list was written
+
+| what | status | where |
+|---|---|---|
+| **Cross-species danger learning measured** — built yesterday, never measured. **Halves the death rate and doubles the life of the band, 45 years to 92.** Per year: predation −32%, hunger −72%. Raw counts mislead (total deaths are fixed at 25, so a count can only move between causes) | **DONE 25 Dec** | entry 388 |
+| Why hunger falls 72% when the feature is about danger — a guess worth testing: a hominin not fleeing spends more of its day feeding | **OPEN**, measure feeding time per day in both arms | from entry 388 |
 
 ---
 
@@ -24,7 +33,7 @@ Status words: **NEXT** · **OPEN** · **BUILT (untested)** · **DONE** · **REFU
 |---|---|---|
 | **Agent order is a permanent hidden advantage** — `ag` is never sorted, only filtered, so creation order is destiny; the lowest-index hominin eats, drinks and mates first for life | **OPEN**, verified | entry 384. The best finding of the day. Measure the bias before attempting the two-phase fix, which touches every subsystem |
 | **288 decisions a biological year, against 35,040 for a real animal** — a hominin gets ~1% of the experience, and the project's whole question is learning | **DECISION** | `TY` verified to be a clean knob: at 5x, gestation/maturity/interbirth come out identical in years. Costs compute only — 2.3 h per lifetime at 5x, 2 days at full |
-| Valley rain falls on all 48,000 squares at once; lightning strikes a uniformly random square as a symptom | **BUILT (untested)** | patchy-rain, with measured radar figures; the gate now declares what is missing |
+| Valley rain falls on all 48,000 squares at once; lightning strikes a uniformly random square as a symptom | **MEASURED 25 Dec, DEFECT** — feature real (`used()` 37,920; wettest square doubles; 27.2% under a cell), but the area-average **moves by 0.14%** where the test demands 1e-9, cause not found. Entry 386. Not to be merged |  patchy-rain, with measured radar figures; the gate now declares what is missing |
 | Predator numbers are topped up toward a target density, not migration — the code says so itself | **OPEN** | `creatures.js:354` |
 | No omnivore class: Papio is filed as a plant-eater (`sp:1`) | **OPEN** | |
 | `sim.js` is 3,621 lines doing metabolism, senses, learning, movement, mating, predation, death and society | **OPEN**, deferred | Real debt. Do **not** restructure while the population question is open: it would change the thing being measured |
