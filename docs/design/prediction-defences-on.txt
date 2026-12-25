@@ -1,0 +1,34 @@
+PREDICTION, written before the defences-on run (26 Dec 2026)
+
+WHAT IS BEING RUN
+  Same world, same seed 11, 365 days = 121 hominin years, three arms:
+    A  as now (both defences off)                   - the baseline of entry 395
+    B  --cross-alarm                                 - danger learned from other species dying
+    C  --cross-alarm --confront                      - and a hominin may go at a predator, with help beside it
+
+WHY
+  Entry 395: children survive better than real apes, lifespan and breeding window are right, but the median age
+  at death is 25.5 against a lifespan of 46.6. Predators take 34% and hunger 31%. The two features built for
+  exactly this have never been run together.
+
+PREDICTIONS, committed in advance
+  1. Predator deaths per year FALL in B and fall further in C. Entry 388 measured cross-alarm cutting them 32%
+     per year on its own.
+  2. MEDIAN AGE AT DEATH RISES in both, and this is the number that matters - not the death count. If adults
+     live past 30 the breeding years start being used.
+  3. The band STILL dies out in all three arms. I expect the defences to slow the decline, not reverse it,
+     because a female who gains ten years still needs a four-year gap between births to produce enough
+     daughters. If any arm survives 121 years with a stable population I am wrong, and that is the better
+     outcome.
+  4. Hunger deaths fall too, as they did in entry 388 (-72% per year), and I still cannot explain why a feature
+     about danger reduces starvation. If hunger does NOT fall here, entry 388's hunger result was seed luck.
+
+WHAT WOULD MAKE ME WRONG
+  No change in median age at death: then the defences do not buy life, only change what people die of, and the
+  bottleneck is elsewhere.
+  C worse than B: possible if confronting predators gets hominins killed, which would be a real finding about
+  the cost of fighting back, not an error.
+
+NOT TESTED HERE
+  One seed. Entry 388's effect needs more seeds before it is believed, and so will this. Nothing here is a
+  recommendation to turn either switch on by default.
