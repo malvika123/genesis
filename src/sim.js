@@ -148,7 +148,7 @@ function sim() {
         if (D.discontinuities.length < 100) D.discontinuities.push({ tick, id: a.id, previous: last, current: prev });
       }
       if (!D.lastById) D.lastById = Object.create(null);
-      D.lastById[k] = prev + 1;
+      D.lastById[k] = prev;
       D.increments = (D.increments || 0) + 1;
     }
     a.age++;
