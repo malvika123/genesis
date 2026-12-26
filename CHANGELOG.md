@@ -4,6 +4,7 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
+- **Staying together, tested (27 Dec 2026, entry 409):** the existing `--follow` pull keeps them closer (time alone 69% → 39%) but they die faster (day 220 → 44): together and defenceless they draw more attacks; with real hunter numbers each ape is attacked 50-90 times a year against a real 0.3-0.6.
 - **Where the hunters are (27 Dec 2026, entry 408; recording only):** by water (72% of hunter-days within 500 m, against 22% at random) and near prey, not drawn to the apes; the fault is on the apes' side.
 - **The predator zone fixed for the valley (27 Dec 2026, entry 407; tests/dens-zone.test.js):** hunters are held at real density within about 4.5 km of the hominins (18 valley squares), not 250 m; before, newcomers walked in right beside the apes. With the fix, real hunter numbers kill the apes faster still; entry 408 found the hunters stay by water and prey, not drawn to the apes.
 - **Giving up on a spot on seeds 12-15 (27 Dec 2026, entry 405):** longer-lived bands in 3 of 4 seeds (up to 810 days), still nobody born.

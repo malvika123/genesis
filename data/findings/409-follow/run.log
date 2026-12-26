@@ -1,0 +1,18 @@
+== follow 0
+day 30 alive 12 tries 48 (2 min)
+day 60 alive 2 tries 73 (3 min)
+day 90 alive 2 tries 75 (4 min)
+day 120 alive 1 tries 76 (5 min)
+day 150 alive 1 tries 76 (6 min)
+day 180 alive 1 tries 77 (7 min)
+day 210 alive 1 tries 77 (7 min)
+406 seed 11 done: day 220, tries 78
+== follow 0.5
+day 30 alive 13 tries 51 (2 min)
+day 60 alive 3 tries 82 (3 min)
+day 90 alive 2 tries 85 (4 min)
+406 seed 11 done: day 110, tries 86
+== follow 3
+day 30 alive 5 tries 72 (2 min)
+406 seed 11 done: day 44, tries 90
+409 finished

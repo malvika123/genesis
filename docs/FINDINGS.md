@@ -6324,6 +6324,40 @@ hunter toward cover or away from it is a question for later. Both ends of the wa
 **Strength.** Moderate: 2,212 hunter-days against a matched random sample, one seed.
 **Lesson.** A first glance at one day's numbers (entry 407's "most within 750 m") was wrong; a matched random comparison settled it.
 
+### 409. The inborn pull toward others (`--follow`) keeps them together but kills them faster: together and defenceless, they draw more attacks; with real hunter numbers each ape is attacked 50-90 times a year - 27 Dec 2026
+
+**Version.** Branch patchy-rain, commit `3ddc9fe` (fixed predator zone, entry 407). Recording probe of entry 406.
+**Data.** `data/findings/409-follow/` (`result-seed11-follow0.json`, `-follow0.5.json`, `-follow3.json`; `run.js`, `run.sh`, `run.log`,
+`prediction-written-before.txt`).
+**Added** Nothing new: the existing `--follow` pull (entry 161), at both ends of its range as its note in `tools/real-world.js` asks.
+**Real-world basis.** Gombe chimpanzee mothers are alone with their young 40-70% of the time, males far less; the open-country Fongoli
+community sometimes travels as one party (Pruetz and colleagues); the Laetoli trackways show three, and with site S five, hominins walking
+the same way at the same time 3.66 million years ago (Leakey & Hay 1979; Masao et al. 2016). Real chimpanzees are attacked by leopards
+0.3-0.6 times a year (Boesch 1991).
+**Test.** Seed 11, real world + dusk-nest + hunger-law + dig-net + give-up, follow 0, 0.5 and 3, until they died out.
+**Result.**
+
+| follow | died out on day | time with no awake adult beside | attacks per ape-year | share of attacks that kill | attacks on an ape alone | kills with a helper beside |
+|---|---|---|---|---|---|---|
+| 0 | 220 | 69% | 54 | 28% | 86% | 3 |
+| 0.5 | 110 | 59% | 48 | 27% | 78% | 6 |
+| 3 | 44 | 39% | 93 | 24% | 51% | 10 |
+
+Predators killed 22-23 of 25 in every arm; nobody was born. (With the old, wrong predator zone, entry 406 had 7.6 attacks per ape-year.)
+**Predictions scored.** Follow 3 lowers time alone below 70%: right, 39% (75%). Follow 0.5 makes no clear difference: **wrong**, 10
+points (50%). Follow 3 lasts longer: **wrong**, 44 days against 220 (55%). Predators the largest cause in every arm: right (60%). Most
+attacks at follow 3 still find an ape alone: right, just, 51% (70%). Nobody born: right (90%). Four of six.
+**Interpretation.** The pull does what it is for: they stay closer. But being together does not protect them, because nothing in the
+band answers an attack: a group with no defence is simply more apes in one place for a hunter to find. That matches Brain (1981,
+p. 270): a band is dangerous prey only because an attack on one brings the rest. The bigger finding is the attack rate. With hunters at
+real densities, every ape is attacked 50-90 times a year, 100-300 times the Taï rate, although entry 408 found the hunters are not
+seeking the apes out. Real leopards meet chimpanzees and mostly leave them alone; here a hunter attacks whatever it meets. Two things
+are missing and both are real: the band striking back (the rescue pull, `--confront`), and the hunter's own caution about prey that
+fights back in numbers, which it could only learn if the band ever did strike back.
+**Strength.** Moderate: three arms, one seed, a large and consistent effect.
+**Lesson.** Cohesion alone is not defence. Build the answer to an attack (scream, rescue pull, striking back) before testing cohesion
+again.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
