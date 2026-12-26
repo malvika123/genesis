@@ -59,7 +59,7 @@ test('the real world switches on one-trial taste aversion, which it used only to
 });
 
 test('a person who was made ill refuses that food afterwards, and the refusal really happens', () => {
-  const cfg = X.fromArgs({ 'weather-year': true, 'soil-cap-mm': 330, 'berry-aversion': 90, 'berry-pull': 1 }).cfg;
+  const cfg = X.fromArgs({ 'weather-year': true, 'soil-cap-mm': 330, 'berry-aversion': 90 }).cfg;
   const E = createEngine({ valley: { W: 200, H: 240, lat: -0.122 }, yearDays: 365, gam: 0.97 });
   E.setSeed(5);
   globalThis.__USED = {};

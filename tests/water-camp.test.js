@@ -15,7 +15,7 @@ test('its numbers are registered with sources and ranges', () => {
   }
 });
 function run(extra, days) {
-  const cfg = X.fromArgs({ 'weather-year': true, 'soil-cap-mm': 330, pans: true, 'water-places': 12, 'water-recall': 2.5, 'water-memory': 1095, follow: 3, ...extra }).cfg;
+  const cfg = X.fromArgs({ 'weather-year': true, 'soil-cap-mm': 330, pans: true, 'water-places': 12, 'water-recall': 2.5, 'water-mem-days': 1095, follow: 3, ...extra }).cfg;
   const E = createEngine({ valley: { W: 200, H: 240, lat: -0.122 }, yearDays: 365, gam: 0.97 });
   E.setSeed(5); E.reset({ ...cfg, valley: true, openValley: true, spinupDays: 30 });
   for (let t = 0; t < days * 96; t++) E.sim();

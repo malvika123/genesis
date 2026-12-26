@@ -11,18 +11,23 @@ const FEATURES = {
   malaria: 'malaria', helminths: 'helminths', snakes: 'snakes', 'carcass-disease': 'carcassDisease',
   cancer: 'cancer', 'kin-distress': 'kinDistress', 'effort-counts': 'effortCounts',
   'water-camp': 'waterCamp', orbital: 'orbital', 'gut-kcal': 'gutKcal',
+  'patchy-rain': 'patchyRain', 'mate-choice': 'mateChoice', 'dusk-nest': 'duskNest', 'founders-know': 'foundersKnow', daylight: 'daylight',
 };
 
 test('with every switch on, every feature really runs', () => {
   const flags = {};
   for (const f of Object.keys(FEATURES)) flags[f] = true;
   const cfg = X.fromArgs({ 'weather-year': true, 'soil-cap-mm': 330, pans: true, 'leaf-cal': true, 'env-clock': true,
-    'sand-streams': 12, 'dig-act': true, parasites: true, feces: 36, 'water-places': 12, 'water-recall': 2.5, 'water-memory': 1095,
+    'sand-streams': 12, parasites: true, feces: 36, 'water-places': 12, 'water-recall': 2.5, 'water-mem-days': 1095,
     ears: true, noises: true, 'ears-all': true, 'hom-gut': 24, ...flags }).cfg;
   const E = createEngine({ valley: { W: 200, H: 240, lat: -0.122 }, yearDays: 365, gam: 0.97 });
   E.setSeed(5);
   globalThis.__USED = {};
   E.reset({ ...cfg, valley: true, openValley: true, spinupDays: 30 });
+  // --founders-know acts only on hominins born in the world, and nobody is born in 20 days: one grown person stands in for one born
+  // here (not a founder), so the switch's real code path runs. Without this the check could never see it (26 Dec 2026, entry 400).
+  const bornHere = E.state().ag.find((a) => a.sp === 0 && !a.dead);
+  if (bornHere) bornHere.found = false;
   for (let t = 0; t < 20 * 96; t++) E.sim();
   // A mark means the feature really acted. Some acts are rare by nature (a growth begins, a snake strikes, a branch comes down), so
   // each of those also marks ':weighed' where its chance is really weighed for somebody. A feature must do at least the weighing;
@@ -41,7 +46,7 @@ test('with every switch on, every feature really runs', () => {
 test('with the laws on, every area of them really runs', () => {
   const cfg = X.fromArgs({ 'weather-year': true, 'soil-cap-mm': 330, pans: true, 'leaf-cal': true, 'env-clock': true, 'fire-clock': true,
     laws: true, parasites: true, feces: 36, materials: true, soiling: true, urine: true, ears: true, noises: true, 'ears-all': true,
-    'sand-streams': 12, 'dig-act': true }).cfg;
+    'sand-streams': 12 }).cfg;
   const E = createEngine({ valley: { W: 200, H: 240, lat: -0.122 }, yearDays: 365, gam: 0.97 });
   E.setSeed(4);
   globalThis.__USED = {};

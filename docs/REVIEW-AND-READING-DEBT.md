@@ -94,3 +94,113 @@ still hold; every absolute year does not. **A runner must read `E.TY` and `E.DAY
 | Sexual coercion: real, with genetic paternity evidence (Feldblum 2014), but **forced copulation is uncommon** because females rarely resist. Needs male rank, hominin aggression, and a months-long memory | **BUILT (untested)** | entry 381. A realism debt, **not** a cure for the births problem |
 | PanTHERIA downloaded (2.2 MB: body mass, age at first birth, gestation, interbirth interval, litter size, longevity, weaning) | **OPEN**, never used | would check our hominin against real mammals |
 | Mangel 1996, *ferox trout* life-history invariants | **unread** | scanned images; needs reading page by page |
+
+## Sources the owner offered to fetch (26 Dec 2026) - for the group defences and the instinct-or-learned sort
+
+The owner: "if you need books give me names or links i'll try to get you sources." Ranked by what they would settle.
+Titles are as I know them; the first column says how sure I am the reference is exact.
+
+| sure? | source | what it would settle |
+|---|---|---|
+| yes | Gursky, S. & Nekaris, K.A.I. (eds.) 2007. *Primate Anti-Predator Strategies*. Springer. (incl. Treves & Palmqvist, hominins and carnivores 6.0-1.8 Ma) | the whole menu - vigilance, group size, mobbing, calls - with rates |
+| yes | Hart, D. & Sussman, R.W. 2005 (expanded 2009). *Man the Hunted: Primates, Predators, and Human Evolution*. Westview Press | how often early hominins were taken, and what they did about it |
+| fairly | Willems, E.P. & van Schaik, C.P. 2017. The social organization of Homo ergaster: inferences from anti-predator responses in extant primates. *Journal of Human Evolution* 109 | group size and mobbing in open country |
+| fairly | Boesch, C. 1991. The effects of leopard predation on grouping patterns in forest chimpanzees. *Behaviour* 117 | how chimps answer leopards: bigger groups, mobbing |
+| yes | Crockford, C., Wittig, R., Mundry, R. & Zuberbuhler, K. 2012. Wild chimpanzees inform ignorant group members of danger. *Current Biology* 22 | alarm calls: who calls, and to whom |
+| yes | Cheney, D.L. & Seyfarth, R.M. 1990. *How Monkeys See the World*. University of Chicago Press | which part of an alarm call is inborn and which is learned (vervet infants) |
+| yes | Goodall, J. 1986. *The Chimpanzees of Gombe: Patterns of Behavior*. Harvard University Press | nesting, alarm, mobbing, mothers and infants - the base reference |
+| yes | Fruth, B. & Hohmann, G. 1996. Nest building behavior in the great apes: the great leap forward? In McGrew, Marchant & Nishida (eds.), *Great Ape Societies*. Cambridge University Press | is nest building learned? (instinct-or-learned sort) |
+| fairly | Videan, E.N. 2006. Bed-building in captive chimpanzees: the importance of early rearing. *American Journal of Primatology* 68 | chimps raised without mothers build poor nests: learned |
+| yes | Mineka, S. et al. 1984. Observational conditioning of snake fear in rhesus monkeys. *Journal of Abnormal Psychology* 93 | which fears are learned from others, and how fast |
+| yes | Brain, C.K. 1981. *The Hunters or the Hunted?* University of Chicago Press | hominins as leopard prey at Swartkrans |
+| yes | McGrew, W.C. 1992. *Chimpanzee Material Culture*. Cambridge University Press; Whiten, A. et al. 1999. Cultures in chimpanzees. *Nature* 399 | traditions: what counts, how they pass down |
+| unsure | Kortlandt, A., 1960s field experiments with a stuffed leopard (chimps attacked it with clubs) | throwing and clubbing at a predator - find the exact paper |
+
+### Read 26 Dec 2026 (PDFs the owner downloaded) - facts in my own words, with pages
+
+**Crockford, Wittig, Mundry & Zuberbuhler 2012, Current Biology 22:142-146** (Budongo, Uganda; snake-model field experiment).
+- Wild chimpanzees have two kinds of danger sounds: loud alarm barks and "SOS" screams, given to a deadly ambush threat (leopard,
+  python, a neighbouring community), and quiet "alert hoos" for lesser threats such as vipers or leopard dung (p.142).
+- 33 individuals, 111 encounters with a model viper: 22 of 33 gave alert hoos (46 of 111 encounters, 41%); alarm barks in 3 of 111
+  (2.7%); only 1 of 21 called after merely hearing others, without seeing the snake (p.143).
+- They called MORE when nearby group members had not seen the snake, less when those had heard a call, least when they had seen it;
+  more when a close bond partner was there and when startled. Age and sex made no difference (p.143-144).
+- Hearing an alert hoo makes others go quiet and careful: silent approach or silent avoidance (p.142).
+- For us: the call is given by an animal that SEES the danger and is aimed at those who have not. Says nothing on inborn vs learned.
+
+**Cheney & Seyfarth 1992, precis of How Monkeys See the World, Behavioral and Brain Sciences 15:135-182** (vervets).
+- Three different alarm calls for leopard, eagle and snake; each sends hearers to a different escape (trees; looking up / into bush;
+  standing up to peer into the grass).
+- Young monkeys seem born ready to sort events into broad kinds that call for a grunt, a scream, an alarm call or nothing; with age
+  their calls get cleaner and they narrow WHICH things deserve which call. Understanding comes before producing.
+- Infants call at harmless things; adults stay silent after a wrong call and call again after a right one, which may shape them.
+- They do not use secondary signs of a predator (python tracks, a carcass in a tree) - visual clues go unused.
+- Commentary: monkeys can learn fear of a predator by watching another monkey's fear or call; no teaching.
+- For us, the sort: the URGE to cry out when badly frightened = instinct (everyone); WHAT to call at, and what others' calls mean =
+  learned (born-in-world must find it).
+
+**Fruth & Hohmann 1996, Nest building behavior in the great apes: the great leap forward?** (in Great Ape Societies, Cambridge).
+- Chimpanzee night nests mostly 10-20 m up (range 0-50 m); built in 1-7 minutes.
+- Young apes practise day nests most in their first and second year; they build their own night nests at 3-4 years (orangutans,
+  gorillas) or a little later (chimpanzees, bonobos). "Ontogeny is similar in all species" (p.230-231).
+- "All apes usually rest from dusk to dawn. If light is reduced by rain or clouds, they may leave their nests later in the morning and
+  start to build new ones earlier in the evening" (p.231). EVIDENCE ON THE CONTESTED nest.cloudCounts: in WILD apes, cloud counts.
+  A third source on that side (with Reinhardt 2019), against one captive study (Hsieh 2008). Still a "may", from questionnaires.
+- The more familiar two apes, the closer their nests; nest groups mirror day parties.
+- Nesting is old and the same across all great apes: "phylogenetically conservative", evolved in the Miocene (p.237). Nests put
+  sleep out of reach of ground predators, so less watchfulness is needed asleep.
+- For us, the sort: the urge to go up at dusk looks inborn (all apes, all populations, the same development); the building skill
+  needs years of practice. Neither settles it alone - Videan 2006 (rearing) is still wanted.
+
+**Goodall 1963, My Life Among Wild Chimpanzees, National Geographic 124(2):272-308** (Gombe).
+- Every chimpanzee builds its own nest every night, except infants, who sleep with their mothers until about three years (p.282).
+- A nest takes a couple of minutes; sometimes 80 feet up (p.282-283). "At twilight the tired wanderers begin to seek lodging."
+- One evening: the group fed until the sun had almost gone behind the mountains; then the mother looked for a nest site, and the
+  others followed one by one; her nest was finished as the sun went down (p.284-285). Matches nest.startLux/fullLux.
+- In the dry season they nap in tree shade by day; in rain they rest in day nests but do not shelter from the rain.
+- She wrote that a chimpanzee suddenly facing danger gives NO alarm call and runs off silently (about p.293) - but this was about
+  her, early in habituation, and later work (Crockford 2012 and before) found alarm barks, SOS screams and alert hoos. Superseded.
+- Adult males stood upright and charged teasing baboons, swinging their arms over their heads, while females screamed from low
+  branches: group display against another species, no blows (about p.306).
+- For us: infants should sleep against their mothers to about 3 (check whether ours do).
+
+**Hart & Sussman, Man the Hunted (3rd ed., Routledge, preview: chapters 1-2 only).**
+- Leopards, sabre-toothed cats, false sabre-tooths, hunting and spotted hyenas all left hominin and baboon remains; South African
+  evidence of heavy leopard predation on hominins and baboons 1-2 million years ago (Brain 1981) (ch.1, p.5-6).
+- The Taung child was killed by a large eagle (Berger & Clarke) (ch.1).
+- Cavallo: early hominin adults could defend themselves fairly well by DAY; at night leopards ruled (ch.1, p.8).
+- Baboons: males rush predators by day; of 11 written-up baboon retaliations against leopards, the leopard died in 4. At night,
+  in trees and cliffs, they are nearly helpless; Busse at Moremi: at least 8% of baboons killed a year by lions and leopards (p.8-9).
+- For us: a yearly predation target (~8% for baboons) and a day/night split - the group defends by day, the trees by night.
+  Chapter 8 ("We Weren't Just Waiting Around to Be Eaten!") is the defences chapter and is NOT in the preview.
+
+**McClain & McGrew 1995, Human Evolution 10:177-184** - a count of how often textbooks cite Goodall. No behaviour facts.
+
+**Goodall 1986, The Chimpanzees of Gombe: Patterns of Behavior (Belknap/Harvard)** - read 26 Dec 2026 through the owner's
+borrowed Internet Archive copy (in-book search snippets plus pp.555-556 read whole).
+- Warning calls (pp.133-136): the loud "wraaa" is given on meeting a leopard, a buffalo, a python or any unfamiliar, possibly
+  dangerous creature (and, early on, Goodall herself); it has two jobs - it tells others where the danger is, and it scares or drives
+  off the danger. SOS screams bring help from distant allies. A soft "huu" goes to small snakes, unknown rustlings and dead animals,
+  and is made even when alone (p.131) - an instinctive-looking sound of puzzlement.
+- On finding a spear-killed bushpig, chimpanzees stared with hair on end, gave huu calls and sniffed the ground and nearby trees, as
+  if looking for signs of a leopard (p.295).
+- Predators (p.555): very few wild encounters seen; four reports of chimpanzees meeting leopards, all in Tanzania. Sticks were used
+  in displays in two of them, never as clubs. At Gombe an adolescent female threw a branch at a lame leopard passing beneath her;
+  at Mahale a young male threw small branches at a leopard in the undergrowth. Encounters with lions and leopards at Gombe and
+  Mahale included brandishing branches, hurling rocks and sticks, and intimidation displays (p.334).
+- Kortlandt's stuffed-leopard experiments (pp.555-556): wild adults displayed round the dummy, dragging, flailing and throwing
+  sticks, and often clubbed it. Chimpanzees caught young in leopard-rich West African savanna, kept in an enclosure, attacked a
+  stuffed leopard holding a doll baby chimpanzee and landed four blows with clubs laid out for them; one club hit at about 50 mph.
+- Weapon use 1977-1982 (Table 18.x, p.553): throwing, flailing and clubbing were done FAR more by immature males than by adults
+  (immature males threw 23-85 times a year; mature males 0-18). So the young practise it - it looks learned or practised, with an
+  inborn urge to display. Throwing at the camera by young Flint (p.555 photo).
+- Party size (p.155): no clear evidence yet that predators make chimpanzee parties bigger, but she thinks it likely (hamadryas
+  baboons travel in smaller groups where there are almost no predators, Kummer et al. 1981).
+- Nests: a youngster makes its own night nest in the juvenile stage, after weaning (p.81). Infants share their mother's nest;
+  Flint still did at eight, which she calls abnormal (p.204). An orphaned infant shared an elder sister's or brother's nest
+  (pp.74, 102). Example bedtimes: a female nested at 17:45 and a male at 18:15 (p.462); a male made his nest at 17:23 (p.610).
+  "As the quick, tropical dusk settles" the last youngster stops feeding and joins its mother's nest (p.594). Nest sites near a
+  rich food crop may be used several days running, and again the next year (p.208).
+- For our sort (owner's rule): INSTINCT for everyone - the alarm/startle sound (huu, wraaa) and the urge to display at a big
+  danger; LEARNED, to be found - what deserves a call, throwing and clubbing as skills (practised by the young for years), where
+  to nest. The "Kortlandt" reference in the list above is now found: Kortlandt 1962, 1963, 1967; Albrecht & Dunnett 1971.

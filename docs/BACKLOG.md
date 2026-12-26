@@ -2379,3 +2379,83 @@ agents are not kept in `state().ag`. A runner bug, not an engine one; age at dea
 **treeMin stays 0.4. Nothing in the engine changed.** Next: read why an ape standing under a climbable tree at
 dusk does not climb (the brain's choice against the reflex, falling asleep first, or `act < 8` taking it down),
 and why climbing would cost them food.
+
+## Nesting at dusk, `--dusk-nest` (26 Dec 2026, entry 398) - built, off by default, first run pending
+
+The owner, after entry 397: "when its starts to get dark, animals goes in their hiding, not eating, cuz then eating<survival.
+why our hominins are not climbing trees?" Read in the code: the only pull up a tree was TIREDNESS (`a.sl > 0.45`), only a nudge,
+outranked by the hunger reflex, and a worn-out ape fell asleep where it stood (`sim.js`, `a.sl >= 1 -> A_SLEEP`).
+
+**Evidence.** Fongoli, Senegal: nest building starts on average 27 min after sunset (53 min before to 195 min after); Goodall 1962:
+usually just before sunset; building takes 5-10 min; savanna chimpanzees nest up trees nightly as an anti-predator adaptation
+(Pruetz et al. 2008, Am J Primatol 70(4):393-401, doi 10.1002/ajp.20508, citation checked).
+
+**Built** (`LAWS.nest`: leadMin 60 [0-120], pull 3.3 [1.65-6.6, ASSUMPTION], hungerYield 1 [0-1]): the urge rises over the hour before
+sunset and is full till sunrise (curve printed at 0, 60 and 120 and read); it pulls an ape up the tree it stands under, or toward tree
+cover; the hunger-first boost to eating gives way after dark except for a starving body (energy < 20, the --need-wakes line); an ape
+about to drop off under a climbable tree climbs first; once up at night it stays unless hurt, starving or parched. `used()`: duskNest,
+duskNestClimb, duskNestStay. Page: the creature panel says "dusk is falling: it wants to climb this tree for the night" and "keeping
+its nest for the night"; the log marks the first nest of the light.
+
+**Fixed on the way:** `withLawValues` (tools/engine.js) matched only `key: v(value,` on one line, so laws written over two lines -
+all of `attract` and `nest` - could not be run at their ends (fixed: whitespace allowed). `ui/app.js:87` said "no tree here" by a
+hard-coded 0.4 instead of `SOC.treeMin` (fixed). Patchy rain, attraction and nesting were missing from
+`tests/features-really-run.test.js` (added; all three leave their mark). Attraction tests now use the real year.
+
+**Not yet decided, flagged:** whether this belongs in the real-world preset. It is kept OUT until measured, because a preset switch
+silently turns on in a control arm that only says `--real-world` (cross-alarm caught me three times).
+
+## A setting name nobody knew was ignored in silence - every "real world" run of mine was the default world (26 Dec 2026, entry 399)
+
+`X.fromArgs` looped over the names it knew and never looked at the rest. My runners asked for the real world as
+`{ 'real-world': true }`, a name that does not exist; the tool ignored it and gave the plain default world, with all 121
+preset settings missing. Measured: `fromArgs({'real-world': true})` and `fromArgs({})` differed in **0** settings.
+**So entry 397 (and the nests probe before it) ran the DEFAULT world, not the real one.** Its finding - lowering treeMin
+alone does not get them up trees - stands for that world; it was never measured in the real one. The right way is
+`{ ...require('./tools/real-world').ON }`, as the year runs of entries 331-353 do.
+**Fixed:** `fromArgs` now refuses any name that is not a setting (the four run-only names `seeds`, `workers`, `worker`, `out`
+excepted), and says how to ask for the real world. Test: `tests/settings-names.test.js`. Making it strict at once found three
+more names in the TESTS that had never existed in all of git history - `dig-act` (effort, features-really-run),
+`water-memory` (water-camp, features-really-run) and `berry-pull` (poison) - so those tests had never had those settings
+applied. `water-memory` was corrected to the real `water-mem-days` (what the tests meant); the other two match no setting
+and were removed.
+
+## Only true instincts are born in: --founders-know (26 Dec 2026, entry 400) - on in the real world
+
+The owner: "i dont want things that are not insticts built it to be handed to kids born ... only founders should have the
+pull towards the cave, the kids will be the real experiment." Asked earlier the same day what the labels exception meant, they
+chose: the founders come knowing; everyone born in the world learns from raw senses.
+**Senses.** `--learned-eyes` (entry 312) already did this - founders keep the labelled view, children see raw - and it was in
+the preset. But the preset ALSO set `--retina`, which takes labels from everyone, founders too, and it won
+(`senses.js:361`, `RETINA || a.raw`). `--retina` is out of the preset now and labelled a test arm.
+**Pulls.** One rule, written once: `knows(a)` (sim.js) is false for a hominin born in the world when `--founders-know` is on.
+Gated by it: the heat pull toward cover (that shade or a cave cools you), the tired pull toward cover and up a tree, and every
+piece of `--dusk-nest`. NOT gated - instincts, kept for all: felt heat itself, sleepiness rising at night, the pull toward
+company and family when tired, a baby going up with its mother, hunger first.
+**Fair only if they can find it:** felt heat is drive 8 (`1.5 * (cold^2 + heat^2)`), and the brain is rewarded when a drive
+falls - so getting cooler teaches a child where it is cooler. Checked in `tests/founders-know.test.js`.
+**Still to sort (the audit):** flight to cover when a hunter is seen (vervet alarm responses improve with age - partly
+learned?), the water-camp pull (already founders-only by its own rule), whether stopping eating at dusk is instinct (diurnal
+animals stop at dark: circadian) - gated with nesting for now, to be checked. Each against evidence before it moves.
+
+## Real light: --daylight (26 Dec 2026, entry 401) - built, on in the real world
+
+The owner: "and how do they know its dark or light or sunset" - then "do it". Before: the brain's only sense of light was
+`x[IB+5] = night ? 1 : 0`, a switch at 18:00 and 06:00 every day of the year; eyes dimmed by the same switch; no twilight, moon,
+season or cloud. The new dusk urge (entry 398) read the clock.
+**Built** (`LAWS.light`, sim.js): light on the ground in lux. The sun's height from latitude (`latOfRow`), declination by day of year
+(Cooper 1969) and hour angle; above the horizon the luminous solar constant (133.8 klx, Darula et al. 2005) through a clear sky
+(airmass by Kasten & Young 1989; `clearTau` an assumption) on top of the sky's sunset light; below the horizon the measured twilight
+levels in log-light (500, 2.7, 0.008, 6e-4 lux at 0, -6, -12, -18 degrees; AMS Glossary of Meteorology 2000); the moon by phase
+(Krisciunas & Schaefer 1991) and height; a quarter through where it rains (Kasten & Czeplak 1980). Printed and read: sunset 17:40 on
+1 January at 11 N, noon sun 56 degrees, full moon 0.23 lux at midnight, starlight at new moon, quarter moons down at midnight.
+**The dusk urge now follows the light** (`nest.startLux` 8000, `nest.fullLux` 500; `nest.cloudCounts` 0.5, CONTESTED: light-driven
+rest in a wild loris, Reinhardt et al. 2019, Sci Rep 9:9939; sleep before lights-off in captive macaques, Hsieh, Robinson & Fuller
+2008, Sleep 31:1239-1250). Only FALLING light counts: once the sun is up in the morning the urge is gone (caught by printing the
+curve - the first version pulled them up trees again at 07:00).
+**With --daylight:** the brain feels darkness graded (0 at sunset's light, 1 under stars); sight fades through twilight and returns
+under a bright moon (`seeFullLux`, `seeDimLux`, assumptions); raw-eye colours fade with it; in the valley night is when the sun is
+down (sunset moves with the season). Page: each creature's panel says the light in words and lux; the page's sight range now
+matches the senses (forest and firelight were missing there before - fixed).
+**Not built:** shade under trees (dark under a canopy at dusk); real cloud cover apart from rain; the sky's own light above sunset
+level (so midday is about 30% dark against real skies - registered).

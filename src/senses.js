@@ -154,7 +154,7 @@ function retina(a, x, r, night) {
     span = ((look ? 360 : a.S.fov) * Math.PI) / 180,
     base = Math.atan2(MV[a.hd][1], MV[a.hd][0]),
     h0 = Math.max(0, alt[idx(a.x, a.y)]),
-    dim = night ? 0.25 : 1;
+    dim = SOC.daylight ? 0.25 + 0.75 * seeK(lightAt(a.x, a.y)) : night ? 0.25 : 1; // --daylight: colours fade with the real light, not a switch
   for (let k = 0; k < NRAY; k++) {
     const ang = base + (k / (NRAY - 1) - 0.5) * span * (look ? (NRAY - 1) / NRAY : 1),
       ux = Math.cos(ang),
@@ -211,7 +211,8 @@ function sense(a, x, night) {
     here0 = idx(a.x, a.y),
     // in thick forest you can't see far, and at night only as far as the eyes allow
     lit = night && (a.hand === 4 || fireNear(a.x, a.y) > 0.05), // firelight lets it see at night
-    r = Math.max(1.5, a.g.v * (night ? (lit ? Math.max(S.nv, 0.8) : S.nv) : 1) * (1 - 0.35 * cover(here0))),
+    sk = SOC.daylight ? S.nv + (1 - S.nv) * seeK(lightAt(a.x, a.y)) : night ? S.nv : 1, // --daylight: sight fades through twilight and comes back under a bright moon
+    r = Math.max(1.5, a.g.v * (lit ? Math.max(sk, 0.8) : sk) * (1 - 0.35 * cover(here0))),
     // Eyes see only in front, over each kind's real field of view: about 200° for people, most of
     // the way round for deer, bison and rabbits, whose eyes are on the sides of the head. Having just
     // stood still, a creature has looked all around. Asleep, its eyes are shut. Fish see all round.
@@ -482,7 +483,7 @@ function sense(a, x, night) {
   x[IB + 2] = a.sl;
   x[IB + 3] = Math.min(1, a.painA + a.painW);
   x[IB + 4] = 1 - a.hp / 100;
-  x[IB + 5] = night ? 1 : 0;
+  x[IB + 5] = SOC.daylight ? (used('daylight'), darkness(lightAt(a.x, a.y))) : night ? 1 : 0; // --daylight: how dark it feels, graded, in place of a night switch
   x[IB + 6] = a.age < S.mat ? 1 : 0;
   x[IB + 7] = a.rd ? 1 : 0;
   x[IB + 8] = Math.min(1, a.g.c * (1 + a.bored)); // boredom sharpens curiosity

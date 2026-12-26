@@ -19,7 +19,7 @@ const { createEngine } = require('../tools/engine'), X = require('../tools/exper
 
 const VALLEY = { W: 200, H: 240, lat: -0.122 };
 function world(on) {
-  const E = createEngine({ valley: VALLEY });
+  const E = createEngine({ valley: VALLEY, yearDays: 365 });
   E.setSeed(5);
   E.reset({ ...X.fromArgs({ 'mate-choice': on }).cfg, valley: true, openValley: true, spinupDays: 0 });
   return E;

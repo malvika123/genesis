@@ -136,7 +136,8 @@ const BODY = {
   soiling: true,
   urine: true,
   parasites: true, // lice and ticks: bred in grass, itch, a small drain
-  retina: true,
+  // retina is NOT set (the owner, 26 Dec 2026): it takes labels from everyone, founders too, and it overrode --learned-eyes below.
+  // The owner's design: the founders come knowing, and everyone born in the world learns from raw senses (--learned-eyes).
 };
 
 // --- illness and death -------------------------------------------------------------------------------------
@@ -195,6 +196,8 @@ const MIND = {
   'water-mem-days': 1095, // three years, as chimpanzees recall fruit trees (Janmaat et al. 2013)
   'water-lasting': true,
   'adaptive-reward': true,
+  daylight: true, // the real light, twilight and moon included (26 Dec 2026)
+  'founders-know': true, // only instincts are born in; knowledge in a pull goes to the founders, the children find it (the owner, 26 Dec 2026)
   'learned-eyes': true, // everyone born in the world gets senses, never labels (the owner's design, entry 312)
 };
 
@@ -253,6 +256,8 @@ const SOCIAL = {
 
 // Numbers we would need before the thing they govern can honestly be switched on. Each is a real gap, not a default.
 const NEEDS_A_VALUE = {
+  'dusk-nest': 'nesting at dusk (entry 398, 26 Dec 2026): built and tested; its first measurement is entry 398 and its effect over a real year is still to be run. The strength of the settling urge (nest.pull) is not measured by any study: an assumption run at both ends',
+  'mate-choice': 'attraction (entry 393, 25 Dec 2026): built and tested; its effect on births over a real year is still to be run. No study gives a coefficient for how much familiarity cancels attraction (attract.famAversion)',
   croc: 'how often a crocodile strikes a hominin at the water: no published rate found',
   'taste-curious': 'how strong the young\'s pull to try an unfamiliar food is (range 0-5 registered, both ends to be run)',
   'water-trust': 'how much a remembered water place is trusted',

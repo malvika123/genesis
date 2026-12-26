@@ -40,7 +40,7 @@ function withLawValues(src, overrides) {
     if (!(node.lo <= value && value <= node.hi))
       throw new Error('law ' + name + ' = ' + value + ' is outside the range it declares (' + node.lo + ' to ' + node.hi + '): an arm tests the evidence, it does not leave it');
     const key = name.split('.').pop(),
-      re = new RegExp('(\\b' + key + ': v\\()(-?[0-9.eE+]+)(,)', 'g'),
+      re = new RegExp('(\\b' + key + ': v\\(\\s*)(-?[0-9.eE+]+)(,)', 'g'), // a law may put its value on the next line
       hits = [...src.matchAll(re)];
     if (hits.length !== 1) throw new Error('law ' + name + ': ' + hits.length + ' declarations found in the source, expected exactly one');
     if (Number(hits[0][2]) !== node.v) throw new Error('law ' + name + ': the source says ' + hits[0][2] + ' but the laws read ' + node.v);

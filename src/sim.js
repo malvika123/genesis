@@ -643,7 +643,7 @@ function sim() {
       let close = 0;
       for (let s = 0; s < 8; s++) close = Math.max(close, x[s * NCH + 5]);
       if (close < 0.6) {
-        if (canEat) RF[A_EAT] += SOC.hungerK * clamp((hu - 0.3) / 0.7, 0, 1);
+        if (canEat) RF[A_EAT] += SOC.hungerK * clamp((hu - 0.3) / 0.7, 0, 1) * (SOC.duskNest && ERA === 'hominin' && a.e >= 20 && knows(a) ? 1 - LV(LAWS.nest.hungerYield) * duskK(a) : 1); // --dusk-nest: after dark, eating gives way to settling - but not for a starving body (below 20, the --need-wakes line), which thinks of little else (Burnett et al. 2016)
         if (x[HB + 1]) RF[A_DRINK] += SOC.hungerK * clamp((th - 0.3) / 0.7, 0, 1);
       }
     }
@@ -719,8 +719,19 @@ function sim() {
     // When tired, land animals instinctively look for a safe place to sleep before they drop off —
     // chimpanzees build a nest in the trees every evening. A gentle pull toward cover and toward their
     // own kind and family, away from danger, and no settling down to sleep in the water.
+    // --dusk-nest: wild chimpanzees nest at sunset, not when worn out (LAWS.nest). The light sends it up a tree.
+    if (SOC.duskNest && a.sp === 0 && ERA === 'hominin' && SOC.trees && !a.asleep && !a.up && knows(a)) {
+      const d = duskK(a);
+      if (d > 0) {
+        used('duskNest');
+        const pl = LV(LAWS.nest.pull) * d;
+        if (tree[idx(a.x, a.y)] >= SOC.treeMin) RF[A_CLIMB] += pl;
+        else for (let s = 0; s < 8; s++) RF[s] += pl * x[s * NCH + 12];
+      }
+    }
     if (a.sp !== 3 && !a.asleep && a.sl > 0.45) {
-      const k = (a.sl - 0.45) * 3,
+      const kn = knows(a),
+        k = (a.sl - 0.45) * 3,
         own = a.sp === 1 ? 3 : a.sp === 0 ? 4 : 5,
         // in the rain or the cold, cover and company matter much more (people have no fur; hairy hominins feel it as
         // other furred animals do: SOC.hairy)
@@ -729,13 +740,13 @@ function sim() {
       for (let s = 0; s < 8; s++)
         RF[s] +=
           k *
-          (1.4 * wet * x[s * NCH + 12] +
+          ((kn ? 1.4 * wet * x[s * NCH + 12] : 0) + // --founders-know: where cover is, is knowledge
             1.2 * chill * x[s * NCH + 7] +
             0.8 * chill * x[s * NCH + own] -
             1.5 * x[s * NCH + 2]);
       const here = idx(a.x, a.y);
       // apes settle for the night up a tree: under a big one, a pull to climb it first
-      if (a.sp === 0 && ERA === 'hominin' && SOC.trees && !a.up && tree[here] >= SOC.treeMin) RF[A_CLIMB] += 2 * k * SOC.nestPull;
+      if (a.sp === 0 && ERA === 'hominin' && SOC.trees && !a.up && tree[here] >= SOC.treeMin && kn) RF[A_CLIMB] += 2 * k * SOC.nestPull; // a tree to sleep in: knowledge
       // --water-camp (entry 322; the owner asked why they do not shelter near the river): a place to settle for the night was judged by tree
       // cover and company alone - water counted for nothing. Primates in dry habitats sleep close to drinking water, and savanna chimpanzees
       // sleep in the valley forests where water pools through the dry season. So water in sight now counts toward a place being worth
@@ -903,7 +914,7 @@ function sim() {
     // shade, but primates do not wallow to cool down: their extra need for water when hot comes through thirst from sweating, already modelled.
     // So with --shade-only only cover pulls. Threshold and strength are registered assumptions (LAWS.illness.heatPull*), tested at both ends.
     { const st = SOC.shadeOnly ? SOC.heatPullStart || LV(LAWS.illness.heatPullStart) : 0.3, k = SOC.shadeOnly ? SOC.heatPullK || LV(LAWS.illness.heatPullStrength) : 3;
-      if (a.sp !== 3 && a.heat > st)
+      if (a.sp !== 3 && a.heat > st && knows(a)) // --founders-know: WHERE it is cooler is knowledge; the heat itself is felt by all
         for (let s = 0; s < 8; s++) RF[s] += (a.heat - st) * k * (1.5 * x[s * NCH + 12] + (SOC.shadeOnly ? 0 : x[s * NCH])); }
     // the brain grows through childhood, and prunes unused connections from then until fully adult
     a.nh = grownUnits(a);
@@ -982,6 +993,12 @@ function sim() {
     if (act === A_SLEEP && !a.asleep && a.sl < 0.45) act = A_STAY;
     if (a.asleep && a.sl > 0.08 && a.painA < 0.3 && a.painW < 0.3 && a.hp > 40 && !(SOC.needWakes && a.sp === 0 && (a.e < 20 || a.w < 20))) act = A_SLEEP; // --need-wakes (entry 237): a starving or parched body does not sleep on (CLAUDE.md: hunger and thirst come first)
     if (wade && act === A_SLEEP) act = A_STAY; // no sleeping standing in a lake or the sea
+    if (SOC.duskNest && a.sp === 0 && ERA === 'hominin' && SOC.trees && a.age >= a.S.mat * a.S.wn && knows(a)) {
+      // --dusk-nest: at dusk or night, an ape about to drop off under a climbable tree climbs it first
+      if (act === A_SLEEP && !a.asleep && !a.up && duskK(a) > 0 && tree[idx(a.x, a.y)] >= SOC.treeMin) { act = A_CLIMB; used('duskNestClimb'); }
+      // and once up at night it keeps the nest: no climbing down to wander, unless hurt, starving or parched
+      else if (a.up && !a.asleep && (act < 8 || act === A_CLIMB) && duskK(a) >= 1 && a.painA < 0.3 && a.painW < 0.3 && a.hp > 40 && a.e >= 20 && a.w >= 20) { act = A_STAY; used('duskNestStay'); }
+    }
     if (a.whO === 'berries' && x[IB + 16] && hu > 0.4 && act !== A_EAT)
       followed(a, 'berries', 'walked past the red berries, hungry as it was');
     // the voice, alongside what the body does (asleep, it is quiet)
@@ -1239,6 +1256,10 @@ function sim() {
           if (!firsts.tree) {
             firsts.tree = 1;
             log(a.name + ' climbed a tree.');
+          }
+          if (SOC.duskNest && duskK(a) > 0 && knows(a) && !firsts.duskTree) {
+            firsts.duskTree = 1;
+            log(a.name + ' climbed a tree for the night as dusk fell.'); // --dusk-nest: the first nest of the light, not of tiredness
           }
           if (hunterSeen(x)) did(a, 'treeflee');
           if (hunterSeen(x) && !firsts.treeflee) {
@@ -2969,6 +2990,81 @@ function famShare(a, o) {
 }
 // Immature hominins standing in the same square grow familiar. Only the young record it, and only with the young:
 // what Pusey's finding turns on is shared IMMATURITY, not time spent together later.
+// --founders-know (26 Dec 2026; the owner: "i dont want things that are not insticts built it to be handed to kids born ... only founders
+// should have the pull towards the cave, the kids will be the real experiment"). A true instinct is born into everyone: heat feels bad,
+// darkness makes you sleepy, a baby clings, hunger comes first. KNOWLEDGE built into a pull - that tree shade or a cave cools you, that a
+// tree is where you sleep - goes to the founders only, standing for the ape upbringing we do not simulate. Anyone born in the world must
+// find it: felt heat is one of the feelings the brain is rewarded for reducing (sim.js, drive 8), so getting cooler teaches it.
+// Written once, read at every pull that carries knowledge.
+function knows(a) {
+  if (!SOC.foundersKnow || a.sp !== 0 || a.found) return true;
+  used('foundersKnow');
+  return false;
+}
+// LIGHT ON THE GROUND (LAWS.light; 26 Dec 2026). The sun's height comes from latitude, season and hour; its light from the luminous
+// solar constant through a clear sky (direct beam on top of the open sky's own light), and below the horizon from the measured
+// twilight levels, falling in log-light from sunset to starlight. The moon adds its light by phase (Krisciunas & Schaefer 1991) and
+// height. Where it is raining the sky is overcast and lets a quarter through (Kasten & Czeplak 1980). In the valley the sun stands at
+// the same height everywhere at once, so it is worked out once a step.
+const DEG = Math.PI / 180, SYNODIC = 29.530589; // days from new moon to new moon
+function dayOfYear() { return Math.floor(tick / DAY) % 365; } // ASSUMPTION: day 0 of a world is 1 January
+function declination(d) { return -23.44 * DEG * Math.cos((2 * Math.PI * (d + 10)) / 365); } // the sun's declination (Cooper 1969)
+function airmass(hDeg) { return 1 / (Math.sin(hDeg * DEG) + 0.50572 * Math.pow(hDeg + 6.07995, -1.6364)); } // Kasten & Young 1989
+function elevAt(phi, dec, H) { return Math.asin(Math.sin(phi) * Math.sin(dec) + Math.cos(phi) * Math.cos(dec) * Math.cos(H)) / DEG; }
+function sunElev(x, y) {
+  const H = (localTime(x) - 0.5) * 2 * Math.PI; // the hour angle: 0 at local noon
+  return elevAt(latOfRow(y) * DEG, declination(dayOfYear()), H);
+}
+function sunLux(h) {
+  const L = LAWS.light;
+  if (h >= 0) return LV(L.sunsetLux) + LV(L.solarLux) * Math.sin(h * DEG) * Math.exp(-LV(L.clearTau) * airmass(h));
+  // twilight: straight in log-light between the measured levels at 0, -6, -12 and -18 degrees, starlight below
+  const lv = [LV(L.sunsetLux), LV(L.civilLux), LV(L.nauticalLux), LV(L.nightLux)], k = Math.min(3, -h / 6);
+  if (k >= 3) return lv[3];
+  const i = Math.floor(k), f = k - i;
+  return Math.pow(10, Math.log10(lv[i]) * (1 - f) + Math.log10(lv[i + 1]) * f);
+}
+function moonLux(x, y) {
+  const e = ((dayOfYear() + Math.floor(tick / DAY / 365) * 365) / SYNODIC) % 1, // how far round from new moon: ASSUMPTION a world starts at new moon
+    a = Math.abs(180 - e * 360), // phase angle: 0 at full moon, 180 at new
+    H = (localTime(x) - 0.5) * 2 * Math.PI - e * 2 * Math.PI, // the moon lags the sun by its elongation
+    dec = declination(dayOfYear()) * Math.cos(e * 2 * Math.PI), // ASSUMPTION: opposite the sun's at full moon, its own at new (+-5 deg)
+    h = elevAt(latOfRow(y) * DEG, dec, H);
+  if (h <= 0) return 0;
+  const rel = Math.pow(10, -0.4 * (0.026 * a + 4e-9 * Math.pow(a, 4))); // Krisciunas & Schaefer 1991: fall with phase
+  return LV(LAWS.light.fullMoonLux) * rel * Math.sin(h * DEG) * Math.exp(-LV(LAWS.light.clearTau) * (airmass(h) - 1));
+}
+let LIGHTC = { t: -1, v: 0 };
+function clearLux(x, y) {
+  if (SOC.valley && LIGHTC.t === tick) return LIGHTC.v; // the valley shares one sky
+  const v = sunLux(sunElev(x, y)) + moonLux(x, y);
+  if (SOC.valley) LIGHTC = { t: tick, v };
+  return v;
+}
+// what is under cloud: where it is raining here, an overcast sky (the --weather-year rain field; patchy with --patchy-rain)
+const cloudK = (x, y) => (RAIN && RAIN[idx(x, y)] > 0.002 ? LV(LAWS.light.overcastK) : 1);
+function lightAt(x, y) { return clearLux(x, y) * cloudK(x, y); }
+// how dark it feels, 0 in daylight (sunset's light or more) to 1 under stars alone - graded, in log-light
+function darkness(L) {
+  const hi = Math.log10(LV(LAWS.light.sunsetLux)), lo = Math.log10(LV(LAWS.light.nightLux));
+  return clamp((hi - Math.log10(Math.max(L, 1e-9))) / (hi - lo), 0, 1);
+}
+// how much of daytime sight is left at this light: 1 above seeFullLux, 0 (night vision only) below seeDimLux
+function seeK(L) {
+  const hi = Math.log10(LV(LAWS.light.seeFullLux)), lo = Math.log10(LV(LAWS.light.seeDimLux));
+  return clamp((Math.log10(Math.max(L, 1e-9)) - lo) / (hi - lo), 0, 1);
+}
+// --dusk-nest: the urge to settle for the night, 0 to 1, from the LIGHT (LAWS.nest): nothing above startLux, full at fullLux, straight in
+// log-light between. Whether clouds count (the light really seen) or not (the sky's light, as a body clock would track) is contested,
+// so the two are blended by nest.cloudCounts. Tiredness plays no part.
+function duskK(a) {
+  // it is the FALLING light of evening that sends an ape up; once the sun is up in the morning the light rises through the same levels
+  // and the urge is gone - chimpanzees leave their nests around sunrise
+  if (localTime(a.x) < 0.5 && sunElev(a.x, a.y) > 0) return 0;
+  const N = LAWS.nest, c = LV(N.cloudCounts), L = clearLux(a.x, a.y) * Math.pow(cloudK(a.x, a.y), c);
+  const hi = Math.log10(LV(N.startLux)), lo = Math.log10(LV(N.fullLux));
+  return clamp((hi - Math.log10(Math.max(L, 1e-9))) / (hi - lo), 0, 1);
+}
 function growUpTogether(a) {
   const l = G[idx(a.x, a.y)];
   if (!l) return;

@@ -519,3 +519,29 @@ a holding duration needs. The gap stays open.
 **Note for whoever picks this up:** a holding time may not need to be looked up at all. A tree hole is a hollow of known volume in
 shade, and this model already has an evaporation law. The duration could be **derived** from volume and evaporation rather than
 assumed - a consequence instead of a number, which is what `docs/CAUSE-AUDIT.md` asks for.
+
+## Dusk nesting (26 Dec 2026, entry 398, `--dusk-nest`, `LAWS.nest`)
+
+The evidence says WHEN chimpanzees nest (around sunset: Fongoli on average 27 min after it, from 53 min before to 195 min after;
+Goodall 1962 usually just before) and THAT savanna chimpanzees nest up trees every night (Pruetz et al. 2008, Am J Primatol
+70:393-401). It does not say how strong the urge is, or how it rises through the evening. Those two are assumptions.
+
+| law | what is assumed | range run |
+|---|---|---|
+| `nest.pull` | the strength of the settling urge at full dusk; set equal to the strongest pull the old tiredness rule could give (3.3), so only what sets it off changes, not its size | 1.65 to 6.6 (half to double) |
+| `nest.startLux`, `nest.fullLux` | the urge rises in a straight line in log-light from startLux (about an hour before sunset on a clear sky) to fullLux (sunset); the levels are sourced, the straight-line SHAPE is not. Replaced `nest.leadMin` (minutes) the same day, so that the urge follows the light and not the clock | 700-30,000 lux; 3-585 lux |
+| `nest.cloudCounts` | CONTESTED, not an assumption: whether a storm brings the urge earlier (the urge follows the light seen) or not (it follows the sky, as a body clock would). Neutral 0.5 | 0 to 1 |
+
+## Daylight (26 Dec 2026, entry 401, `--daylight`, `LAWS.light`)
+
+The twilight levels (AMS Glossary of Meteorology 2000), the luminous solar constant (Darula et al. 2005), the airmass (Kasten &
+Young 1989), the moon's fall with phase (Krisciunas & Schaefer 1991) and the overcast share (Kasten & Czeplak 1980) are sourced.
+These are not:
+
+| law or rule | what is assumed | range run |
+|---|---|---|
+| `light.clearTau` | how much light a clear tropical sky takes per air mass; with the open sky kept at its sunset level (500 lux) under the direct beam, this gives about 68,000 lux at a 56-degree noon sun, which is LOW against real clear skies (about 90,000-100,000): the sky's own light is not modelled above the horizon | 0.2 to 0.6 |
+| `light.fullMoonLux` | a full moon high in a clear sky gives 0.25 lux (the commonly given 0.1-0.3) | 0.1 to 0.32 |
+| `light.overcastK` low end | thick storm cloud lets less through than the average overcast sky | 0.1 to 0.4 |
+| `light.seeFullLux`, `light.seeDimLux` | sight is full above 10 lux and night vision only below 0.01 lux, fading in log-light between (the human mesopic range is in luminance, not light on the ground) | 3-30; 0.003-0.03 |
+| rules, not laws | day 0 of a world is 1 January; a world starts at new moon; the moon's declination is opposite the sun's at full and the same at new (true to about 5 degrees); cloud is overcast where it rains and clear where it does not (no cloud record otherwise); no shade under trees | - |

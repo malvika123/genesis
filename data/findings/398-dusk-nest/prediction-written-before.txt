@@ -1,0 +1,62 @@
+PREDICTION, WRITTEN BEFORE THE RUN - entry 398, nesting at dusk (--dusk-nest)
+26 December 2026
+
+WHAT CHANGED. Before: the only pull up a tree was tiredness; hunger outranked it; a worn-out ape fell asleep
+where it stood. Entry 397 measured that even with 99% of the valley climbable, only 23% of sleep was up a tree.
+--dusk-nest (off by default) makes the LIGHT the signal (LAWS.nest.leadMin, 60 min before sunset to full at
+sunset; Fongoli and Goodall), pulls the ape up its tree or toward cover (LAWS.nest.pull, an assumption), lets
+eating give way after dark except for a starving body (LAWS.nest.hungerYield), makes an ape climb before it
+drops off under a tree, and keeps it in the nest through the night unless hurt, starving or parched.
+
+THE RUN. Real year (yearDays: 365, 96 fifteen-minute steps a day). Seed 11, 60 days (0.16 hominin years),
+real-world preset, 25 people. One arm at a time, nice -n 10. Six arms:
+  A  dusk-nest off                      tree-min 0.4   (control, today's world)
+  B  dusk-nest on                       tree-min 0.4
+  C  dusk-nest on                       tree-min 0.1   (the Fongoli-scale threshold of entry 397)
+  D  dusk-nest on, nest.pull 1.65       tree-min 0.4   (pull at its low end)
+  E  dusk-nest on, nest.pull 6.6        tree-min 0.4   (pull at its high end)
+  F  dusk-nest on, nest.hungerYield 0   tree-min 0.4   (hunger still outranks after dark)
+
+READ-OUTS. Share of sleep spent up a tree; share of all night-time moments (18:00-06:00) up a tree; alive at
+day 60; deaths by cause; how often each piece fired (used: duskNest, duskNestClimb, duskNestStay).
+Population is NOT a read-out: 0.16 years is far too short for births to answer.
+
+WHAT I PREDICT.
+- 1. Sleep up a tree: A about 9% (as entry 397). B 20-40%: the light now sends them up, but only 3% of the
+     valley passes 0.4, so many cannot reach a climbable square by dark. C above 70%.
+- 2. The pull is monotone: D below B below E in sleep up a tree.
+- 3. F below B in sleep up a tree, because hunger keeps some feeding on the ground after dark.
+- 4. duskNestStay fires in every ON arm: apes that reach a tree keep it through the night.
+- 5. Predator deaths in C no higher than A. The counts are small (2-3 in entry 397), so this is a direction only.
+- 6. Hunger deaths will NOT fall, and may rise, in B and C against A: they now stop eating at dusk, and entry 397
+     already saw hunger deaths rise (6 to 11) when the threshold alone was lowered. The starving exception should
+     keep the rise small. If hunger deaths fall clearly, my reading of why they starve is wrong.
+
+WHAT WOULD FALSIFY IT. C below 50% sleep up a tree (then something other than the signal and the threshold
+keeps them on the ground - for instance the brain's own choice overriding the pull); the pull not monotone (then
+the pull is not what moves them); duskNestStay never firing (they climb and come straight down); or predator
+deaths clearly higher in C than A.
+
+NOT TUNING. No number here is chosen to make them live. The lead is sourced, the pull is the old pull's own
+strongest value, registered as an assumption and run at both ends, the hunger yield is run at both ends. If the
+right behaviour starves them, that is the finding and it stands.
+
+AMENDMENT, WRITTEN BEFORE THE RUN (26 Dec 2026, later the same day). Nothing above is changed; this is added.
+Three things changed between writing the prediction and running it, all found before any arm ran:
+- The run now really uses the real-world preset. The first version asked for it by a name the tool did not know
+  ('real-world'), which was ignored in silence (entry 399). Entry 397's numbers, which guess 1 leans on (A about
+  9%), came from the plain DEFAULT world, not the real one. So guess 1's 9% for arm A is a guess, not a baseline.
+- The founders keep their labelled senses (the owner): --retina is out of the preset; --learned-eyes stays.
+- --founders-know is in the preset (the owner): knowledge in a pull goes to founders only (entry 400). In 60 days
+  every adult is a founder, so this changes nothing a 60-day run can see; it matters for the long run.
+I keep all six guesses as written. If arm A comes out far from 9%, that is the preset, and it is reported as such.
+
+SECOND AMENDMENT, WRITTEN BEFORE THE RUN (26 Dec 2026, later again). Nothing above is changed; this is added.
+The owner asked how they know it is dark, and then "do it". So before any arm ran, the dusk urge was rebuilt to follow
+the LIGHT instead of the clock (entry 401): LAWS.nest.leadMin (minutes) is replaced by startLux 8000 and fullLux 500,
+read off a real light model (sun by latitude, season and hour; measured twilight; moon by phase; overcast where it
+rains), with nest.cloudCounts 0.5 (contested, neutral). On a clear 1 January at 11 N the urge now starts about 16:35
+and is full by 17:30, against 17:00 and 18:00 before - so it comes about half an hour EARLIER than the first version.
+--daylight is in the real-world preset too: the brain feels darkness graded and sight fades through twilight.
+Guesses: unchanged. If anything, guess 1's B and C should come out a little higher, because the urge starts sooner and
+sunset itself is earlier in January (about 17:40, not 18:00).

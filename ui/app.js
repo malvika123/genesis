@@ -84,7 +84,7 @@ function doingWord(a, k) {
   if (k < 8) return 'walking ' + CP[k];
   // climbing (the "Doing" text had no words for it, and a selected creature that climbed froze the page: fixed 14 Nov 2026)
   if (k === A_CLIMB)
-    return a.up ? 'climbing down from the tree' : tree[idx(a.x, a.y)] >= 0.4 ? 'climbing a tree' : 'trying to climb, but there is no tree here';
+    return a.up ? 'climbing down from the tree' : tree[idx(a.x, a.y)] >= SOC.treeMin ? 'climbing a tree' : 'trying to climb, but there is no tree here';
   return (
     [
     'staying put',
@@ -338,6 +338,7 @@ function doingHTML(a, S, stage, night) {
     '<br>' +
     Math.round(cellTemp(idx(a.x, a.y), night)) +
     ' °C, ' +
+    (SOC.daylight ? lightWords(a) + ', ' : '') +
     (alt[idx(a.x, a.y)] > 0.4 ? alt[idx(a.x, a.y)].toFixed(1) + ' km up, ' : '') +
     (Math.abs(lat(a.y)) < 0.2 ? 'tropics, warm all year' : seasonName(a.y) + ' here') +
     (Math.abs(lat(a.y)) < 0.2
@@ -616,7 +617,8 @@ function doingText(a) {
   return (
     now +
     call +
-    (a.up ? ', up a tree' : '') +
+    (a.up ? (SOC.duskNest && !a.asleep && duskK(a) >= 1 && knows(a) ? ', up a tree, keeping its nest for the night' : ', up a tree') : '') +
+    (SOC.duskNest && a.sp === 0 && !a.up && !a.asleep && duskK(a) > 0 && knows(a) ? (tree[i] >= SOC.treeMin ? ', dusk is falling: it wants to climb this tree for the night' : ', dusk is falling: it wants to reach the trees for the night') : '') +
     ', ' +
     placeOf(a) +
     (snowing(i) ? ', in the snow' : raining(i) ? (cover(i) >= 0.4 ? ', in the rain, sheltered by the trees' : ', in the rain, getting wet') : '')
@@ -658,8 +660,18 @@ document.querySelectorAll('[data-tt]').forEach(
     })
 );
 function sightRange(a, night) {
-  // must match the range used in senses.js
-  return Math.max(1.5, a.g.v * (night ? a.S.nv : 1) * (a.asleep ? 0.3 : 1));
+  // must match the range used in senses.js: night vision (graded by the real light with --daylight), firelight, and thick cover
+  // (the forest and firelight terms were missing here until 26 Dec 2026, so the page showed a longer sight than the creature had)
+  const lit = night && (a.hand === 4 || fireNear(a.x, a.y) > 0.05),
+    sk = SOC.daylight ? a.S.nv + (1 - a.S.nv) * seeK(lightAt(a.x, a.y)) : night ? a.S.nv : 1;
+  return Math.max(1.5, a.g.v * (lit ? Math.max(sk, 0.8) : sk) * (1 - 0.35 * cover(idx(a.x, a.y)))) * (a.asleep ? 0.3 : 1);
+}
+// --daylight: the light where a creature stands, in plain words
+function lightWords(a) {
+  const L = lightAt(a.x, a.y), cloudy = cloudK(a.x, a.y) < 1,
+    n = L >= 10 ? Math.round(L).toLocaleString() : L >= 0.01 ? L.toFixed(2) : L.toFixed(4);
+  const w = L >= 500 ? (cloudy ? 'overcast daylight' : 'daylight') : L >= 3 ? (cloudy ? 'dusk under cloud' : 'twilight') : L >= 0.02 ? 'moonlight' : 'dark night';
+  return w + ' (' + n + ' lux)';
 }
 // ---------- drawing the world: shared pieces ----------
 // Terrain into any 2D context, in map units (one cell = C units).

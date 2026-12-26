@@ -17,7 +17,7 @@ test('accumulating effort takes the same average number of tries as a fresh lott
   }
 });
 test('a hole dug in sand stays dug, and a world with it on runs', () => {
-  const cfg = X.fromArgs({ 'weather-year': true, 'soil-cap-mm': 330, 'sand-streams': 12, 'effort-counts': true, 'dig-act': true }).cfg;
+  const cfg = X.fromArgs({ 'weather-year': true, 'soil-cap-mm': 330, 'sand-streams': 12, 'effort-counts': true }).cfg;
   const E = createEngine({ valley: { W: 200, H: 240, lat: -0.122 }, yearDays: 365, gam: 0.97 });
   E.setSeed(4); E.reset({ ...cfg, valley: true, openValley: true, spinupDays: 0 });
   for (let t = 0; t < 10 * 96; t++) E.sim();

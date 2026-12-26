@@ -457,7 +457,10 @@ function buildWorld(cfg) {
   SOC.fixedHabit = cfg.fixedHabit ? 1 : 0; // entry 234 (off): DIAGNOSTIC PROBE, a fixed simple habit replaces the brain
   SOC.fireClock = (cfg.fireClock ?? !!cfg.valley) ? 1 : 0; // entry 232 (off): fire burns each square for about two steps, not thirty
   SOC.weatherYear = (cfg.weatherYear ?? !!cfg.valley) ? 1 : 0; // entry 229 (off): stretch the recorded Gona weather to the valley's real year
-  SOC.mateChoice = !!cfg.mateChoice; // --mate-choice (entry 393, off): attraction, not bond alone - it falls between those who grew up together (Pusey 1980) and rises toward an older female (Muller et al. 2006)
+  SOC.mateChoice = !!cfg.mateChoice;
+  SOC.daylight = !!cfg.daylight; // --daylight (26 Dec 2026): eyes and the sense of darkness follow the real light (LAWS.light)
+  SOC.foundersKnow = !!cfg.foundersKnow; // --founders-know (26 Dec 2026): knowledge in built-in pulls goes to the founders only
+  SOC.duskNest = !!cfg.duskNest; // --dusk-nest (26 Dec 2026): the light, not tiredness, sends an ape up a tree, and safety outranks eating after dark // --mate-choice (entry 393, off): attraction, not bond alone - it falls between those who grew up together (Pusey 1980) and rises toward an older female (Muller et al. 2006)
   SOC.patchyRain = !!cfg.patchyRain; // --patchy-rain (off): the day's recorded rain falls in moving storm cells, not on all 48,000 squares at once (weather.js)
   SOC.stormCellKm = cfg.stormCellKm ?? 10; // how wide a storm cell is, km (about 10 km across by radar; East African systems mostly under 400 km2; an assumption for Gona)
   SOC.stormSpeedMs = cfg.stormSpeedMs ?? 13; // how fast the cells travel, m/s (13 by radar in a dry climate; an assumption for Gona)

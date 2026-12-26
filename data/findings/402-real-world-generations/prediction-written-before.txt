@@ -1,0 +1,20 @@
+Entry 402 - the real world, real year (365 days of 24 hours), until the hominins die out. Written 26 Dec 2026 BEFORE the run.
+
+The owner: "run the real world test and see if our hominins live for gen and yes how long".
+
+World: { ...R.ON } (121 settings plus daylight and founders-know; dusk-nest and mate-choice stay OFF - still unrun, NEEDS_A_VALUE).
+25 founders, valley at Gona (11 N), seed 11, one world. Cap: 60 years or 12 hours of laptop time, whichever first.
+Generation = parents' highest generation + 1 (founders are 0). A real chimpanzee generation is roughly 15+ years, so
+"living for a generation" means born-in-world young must grow up and breed themselves - years 13 to 20 at the earliest.
+
+Why this has never been answered: every earlier survival number came from the 3-day year (aged them 122x too fast; withdrawn).
+On the real clock nobody yet knows whether they last one year.
+
+Guesses (mine, before any number):
+- 65% that the founders are all dead before 10 years: hunger has led every death table, and nothing since has removed its cause.
+- 75% that no born-in-world hominin reaches 13 years (adulthood) before the end; so a second generation that BREEDS is unlikely (10%).
+- 60% that at least one child is born in the first 3 years (founders arrive as adults; mate choice is off, so pairing is the old rule).
+- If they die out: 70% that hunger is the top cause, predators second.
+- Born-in-world children see raw (no labels) and are not given the founders' knowledge, so I guess their deaths before weaning
+  run above 50% of those born.
+What would prove me wrong: anyone born here reaching 13 years; or the band still alive at 20 years.

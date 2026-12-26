@@ -661,7 +661,112 @@ const LAWS = (() => {
       0.5
     )
   };
-  return deep({ phys, fall, fruitKinds: FRUITKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness, attract });
+  // NESTING AT DUSK (--dusk-nest, 26 Dec 2026, the owner: "when its starts to get dark, animals goes in their hiding, not
+  // eating, cuz then eating<survival"). Before this the only pull up a tree was TIREDNESS (sim.js, a.sl > 0.45): an ape kept
+  // feeding after dark, the hunger reflex outranked the pull, and once worn out it fell asleep where it stood, tree or not.
+  // Measured 26 Dec (BACKLOG 397): with 99% of the valley climbable they still slept on the ground three nights in four.
+  // Wild chimpanzees answer to the light, not to tiredness: at Fongoli, Senegal, nest building starts on average 27 min
+  // after sunset (range 53 min before to 195 min after); Goodall (1962) at Gombe found it usually starts just before
+  // sunset; building takes 5-10 minutes; and savanna chimpanzees nest up trees every night as an anti-predator adaptation
+  // (Pruetz et al. 2008, Am J Primatol 70:393-401).
+  // DAYLIGHT (--daylight, 26 Dec 2026; the owner asked how they know it is dark, light or sunset). Light on the ground, in lux, from the
+  // sun's height (latitude, season, hour), the moon (phase and height) and cloud. A law of the world, read by the dusk urge always and,
+  // with --daylight, by the eyes and by the brain's sense of darkness in place of a night switch that flipped at 18:00.
+  const light = {
+    solarLux: v(
+      133800,
+      'the luminous solar constant: sunlight above the air, at the mean Earth-Sun distance (133.8 klux, yearly average: Darula, Kittler & Gueymard 2005, Sol Energy 79:559-565; Kittler & Darula). The range is the +-3% the Earth-Sun distance gives through the year',
+      129800,
+      137800
+    ),
+    clearTau: v(
+      0.4,
+      'ASSUMPTION (docs/ASSUMPTIONS.md, daylight): how much of the sunlight a clear tropical sky takes per air mass on the way down (direct beam = solarLux x sin(height) x exp(-clearTau x airmass), airmass by Kasten & Young 1989, Appl Opt 28:4735). Not looked up as a luminous value for East Africa; run at both ends',
+      0.2,
+      0.6
+    ),
+    sunsetLux: v(
+      500,
+      'light on the ground at sunset, from the open sky alone: 410-585 lux (Glossary of Meteorology, American Meteorological Society, 2nd ed. 2000, civil twilight). Above the horizon the sky keeps at least this, and the direct beam is added to it',
+      410,
+      585
+    ),
+    civilLux: v(
+      2.7,
+      'light with the sun 6 degrees below the horizon, the end of civil twilight: 2-3.5 lux (Glossary of Meteorology, American Meteorological Society, 2nd ed. 2000)',
+      2,
+      3.5
+    ),
+    nauticalLux: v(
+      0.008,
+      'light with the sun 12 degrees below, the end of nautical twilight: about 0.008 lux (Glossary of Meteorology, American Meteorological Society, 2nd ed. 2000). The range is the +-25% that "about" allows, an ASSUMPTION',
+      0.006,
+      0.01
+    ),
+    nightLux: v(
+      0.0006,
+      'light with the sun 18 degrees below or more - starlight and airglow, no moon: about 6 x 10^-4 lux (Glossary of Meteorology, American Meteorological Society, 2nd ed. 2000, astronomical twilight). The range is the +-33% that "about" allows, an ASSUMPTION',
+      0.0004,
+      0.0008
+    ),
+    fullMoonLux: v(
+      0.25,
+      'ASSUMPTION (docs/ASSUMPTIONS.md, daylight): light from a full moon high in a clear sky, the commonly given 0.1-0.3 lux. Its fall with phase is measured: the moon dims by 0.026 x a + 4e-9 x a^4 magnitudes at phase angle a degrees (Krisciunas & Schaefer 1991, PASP 103:1033), so a quarter moon gives about a tenth of a full one',
+      0.1,
+      0.32
+    ),
+    overcastK: v(
+      0.25,
+      'the share of light that gets through where it is raining (an overcast sky): 1 - 0.75 x (8/8)^3.4 = 0.25 for a fully overcast sky (Kasten & Czeplak 1980, Sol Energy 24:177-189, global radiation; the same share is assumed for light). The low end is an ASSUMPTION for thick storm cloud',
+      0.1,
+      0.4
+    ),
+    seeFullLux: v(
+      10,
+      'ASSUMPTION (docs/ASSUMPTIONS.md, daylight): light above which eyes work fully (cone vision); below seeDimLux only night vision is left (rods). Between them sight fades in log-light. The human mesopic range is about 0.005-5 cd/m2 (CIE 191:2010); converting luminance to light on the ground needs the ground\'s brightness, so these two are not measured',
+      3,
+      30
+    ),
+    seeDimLux: v(
+      0.01,
+      'ASSUMPTION (docs/ASSUMPTIONS.md, daylight): light below which only night vision is left (see seeFullLux)',
+      0.003,
+      0.03
+    )
+  };
+  const nest = {
+    startLux: v(
+      8000,
+      'the light (lux, on the ground) at which the urge to settle in a tree begins to rise: a clear sky with the sun about 15 degrees up, about an hour before sunset at 11 N (LAWS.light, Darula et al. 2005 and Kasten & Young 1989 give about 8000 lux there). Goodall 1962: nest building usually starts before sunset; Fongoli (Senegal): from 53 min before to 195 min after, on average 27 min after. The range runs from the light of a sun 5 degrees up (about 700 lux) to 30 degrees up (about 30,000 lux). The straight rise in log-light between the two thresholds is an ASSUMPTION',
+      700,
+      30000
+    ),
+    fullLux: v(
+      500,
+      'the light at which the urge is full: the light of sunset (410-585 lux, Glossary of Meteorology, American Meteorological Society, 2nd ed. 2000, civil twilight). The range runs down to the light at the end of civil twilight (2-3.5 lux, sun 6 degrees below), which is about where Fongoli chimpanzees start on average (27 min after sunset at 11 N)',
+      3,
+      585
+    ),
+    cloudCounts: v(
+      0.5,
+      'CONTESTED: whether the urge follows the light the eye really sees, clouds included (1), or the light of a clear sky, i.e. the sun\'s height alone, as a body clock would (0). For light: in a wild primate, the change in light levels was likely the key variable for the onset of rest (Reinhardt et al. 2019, Sci Rep 9:9939, slow loris). For a clock: captive rhesus macaques fall asleep BEFORE lights-off (Hsieh, Robinson & Fuller 2008, Sleep 31:1239-1250). No study tests whether apes nest earlier on dark, cloudy evenings. So neutral, both ends run',
+      0,
+      1
+    ),
+    pull: v(
+      3.3,
+      'ASSUMPTION (docs/ASSUMPTIONS.md, dusk nesting, 26 Dec 2026): how strongly the settling urge pulls an ape up the tree it stands under, or toward tree cover when there is none, at full dusk. Set equal to the strongest pull the old tiredness rule could give (2 x (1 - 0.45) x 3 = 3.3), so no new size of drive is invented; only what sets it off changes. No study gives a drive strength, so the range halves and doubles it',
+      1.65,
+      6.6
+    ),
+    hungerYield: v(
+      1,
+      'how much of the hunger-first boost to eating gives way to the settling urge at full dusk (0: hunger still outranks safety after dark; 1: it gives way entirely). Wild chimpanzees end their feeding and nest around sunset; night feeding is rare. The owner\'s principle that after dark survival outranks eating. It never applies to a STARVING body (energy below 20, the --need-wakes line): hunger overrides fear of predators in a starving animal (mice: Burnett et al. 2016), so a starving ape still feeds after dark. The range spans both ends',
+      0,
+      1
+    )
+  };
+  return deep({ phys, fall, fruitKinds: FRUITKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness, attract, light, nest });
 })();
 const LV = (o) => o.v; // the value of a law entry
 // which areas run under the laws (--laws, and --laws-mask to switch areas one at a time for attribution tests): body 1, food 2,

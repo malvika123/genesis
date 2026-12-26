@@ -127,6 +127,9 @@
       label:
         'Attraction instead of bond alone: it falls between two who grew up together (Pusey 1980, Anim Behav 28:543-552 - inbreeding avoided by "reduced sexual attraction between individuals who were familiar with each other in immaturity") and rises toward an older female (Muller, Thompson & Wrangham 2006, Curr Biol 16:2234-2238 - male chimpanzees prefer old females)'
     },
+    { key: 'daylight', kind: 'on', def: false, flag: 'daylight', label: 'Real light: the sun by latitude, season and hour, twilight, the moon by phase, and cloud where it rains (LAWS.light); eyes and the sense of darkness follow it, and in the valley night is when the sun is down, in place of a fixed 12-hour night switch', cfg: true },
+    { key: 'foundersKnow', kind: 'on', def: false, flag: 'founders-know', label: 'Only true instincts are born in: knowledge built into a pull (that shade or a cave cools you, that a tree is where you sleep) goes to the founders only, and everyone born in the world must find it (the owner, 26 Dec 2026)', cfg: true },
+    { key: 'duskNest', kind: 'on', def: false, flag: 'dusk-nest', label: 'Nest at dusk: the light, not tiredness, sends an ape up a tree, and safety outranks eating after dark', cfg: true },
     { key: 'crossAlarm', kind: 'on', def: false, flag: 'cross-alarm', label: 'Danger learned from seeing ANOTHER species hurt or killed, not only its own kind: wild mangabeys show no difference between learning their own and other species alarm calls (Behav Ecol Sociobiol 77:56). Danger only - nothing about food crosses the species line', cfg: true },
     { key: 'theropithecusN', kind: 'num', def: undefined, flag: 'theropithecus-n', label: 'With --theropithecus: how many start IN TOTAL (default 135 = three bands of 45; the band size stays 45 and a fresh band begins every 45). 45 is the MEASURED mean band size of an Ethiopian gelada population (45.0 +/- 2.53), the only analogue there is; no fossil evidence gives group size for any Theropithecus, so it is an assumption - run both ends (10 and 45)', min: 1, max: 600, cfg: true },
     { key: 'rhinocolobus', kind: 'on', def: false, flag: 'rhinocolobus', cfg: true, label: 'Rhinocolobus turkanaensis, the big TREE-LIVING LEAF-EATING monkey: colobines run through the Plio-Pleistocene record (Shungura and Usno long bones span about 3.3-1.1 Ma, bracketing 2.5), and a Koobi Fora postcranial study calls this one arboreal where Cercopithecoides is terrestrial. It needs tree cover over 0.3 and eats leaves (browse 0.95), so unlike Theropithecus it does NOT compete with the hominins for grass or open ground. Starts as three groups of 9.' },
@@ -431,11 +434,18 @@
     { key: 'soundPhysics', kind: 'off', def: true, flag: 'old-sound', label: 'Sound by the physics of air (off: heard within 2.2 squares)', cfg: true },
     { key: 'animalCalls', kind: 'off', def: true, flag: 'no-calls', label: 'Animals call (howls, roars, alarm snorts)', cfg: true },
     { key: 'modernVoice', kind: 'on', def: false, flag: 'modern-voice', label: 'Everyone starts with a modern voice, pointing and shared attention', cfg: true },
-    { key: 'retina', kind: 'on', def: false, flag: 'retina', label: 'Raw vision (no labelled senses)', cfg: true },
+    { key: 'retina', kind: 'on', def: false, flag: 'retina', label: 'Raw vision (no labelled senses) for EVERYONE, founders too - a test arm; the real world uses --learned-eyes, where the founders keep the labelled view and everyone born in the world sees raw (the owner, 26 Dec 2026)', cfg: true },
   ];
 
   // command-line style arguments ({ days: '30', 'no-vicar': true, ... }) → settings
+  // names the command line uses for the run itself, not for the world (tools/experiment.js)
+  const RUN_ONLY = new Set(['seeds', 'workers', 'worker', 'out']);
   function fromArgs(a) {
+    // A name nobody knows used to be ignored in silence, so a run asked for '--real-world' and got the plain default world with all
+    // 121 preset settings missing, and nothing said so (entry 399, 26 Dec 2026). Refuse it instead.
+    const known = new Set(SETTINGS.map((s) => s.flag)), unknown = Object.keys(a || {}).filter((k) => !known.has(k) && !RUN_ONLY.has(k));
+    if (unknown.length)
+      throw new Error('no such setting: ' + unknown.map((k) => '--' + k).join(', ') + ' (a name nobody knows would set nothing; for the real world use { ...require(\'./real-world\').ON })');
     const v = {};
     for (const s of SETTINGS) {
       if (s.kind === 'num') v[s.key] = a[s.flag] === undefined ? s.def : Number(a[s.flag]);
