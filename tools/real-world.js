@@ -159,6 +159,7 @@ const ANIMALS = {
   'african-megantereon': true, // the African Megantereon at 66.6 kg, not the 110 kg European one
   'giant-hyena': false, // NOT found at the Awash: it would be an animal in the wrong place
   'real-densities': true, // hunters at real densities near people (Carbone & Gittleman 2002)
+  'dens-zone': 18, // the zone that holds them is about 4.5 km (the globe's 3x3 squares, entry 133) = 18 valley squares; unset, it was the globe's 1 square = 250 m (entry 407)
   'prey-map': true, // the land carries antelope and buffalo as kg per square
   'adult-herds': false, // off = herds hold young as well as adults, which is the real case
   'hard-prey-limit': true,
