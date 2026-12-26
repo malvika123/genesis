@@ -53,17 +53,18 @@
       const nl = c.indexOf('\n'),
         head = c.slice(0, nl).trim(),
         body = c.slice(nl + 1).replace(/^---\s*$/m, '').trim(),
-        m = head.match(/^(\d+(?:\s*[–-]\s*\d+)?)\.\s*(.*?)(?:\s+—\s+(.*))?$/) || [null, '', head, ''];
+        // the date follows an em dash, or a plain " - " when what follows is a date ("27 Dec 2026", "23-24 Dec 2026")
+        m = head.match(/^(\d+[a-z]?(?:\s*[–-]\s*\d+)?(?:,\s*\d+(?:\s*[–-]\s*\d+)?)*)\.\s*(.*?)(?:\s+—\s+(.*)|\s+-\s+(\d[\d-]*\s+\w+\s+\d{4}))?$/) || [null, '', head, ''];
       // its labelled paragraphs: **Version.** **Data.** **Added.** **Result.** **Strength.** …
       const para = {};
       for (const p of body.split(/\n\s*\n/)) {
-        const mm = p.match(/^\*\*([^*]+?)\.\*\*\s*([\s\S]*)$/);
+        const mm = p.match(/^\*\*([^*]+?)\.?\*\*\s*([\s\S]*)$/); // "**Result.**" or "**Result**": both are used
         if (mm) para[mm[1].toLowerCase()] = mm[2].replace(/\n/g, ' ');
       }
       // the strength: its own paragraph, or "**Strength:** x" within another
       let st = para.strength || '';
       if (!st) {
-        const sm = body.match(/\*\*Strength[.:]\*\*\s*([^\n]*)/i);
+        const sm = body.match(/\*\*Strength[.:]?\*\*\s*([^\n]*)/i);
         st = sm ? sm[1] : '';
       }
       const version = (para.version || '').match(/^(Unreleased|\d+\.\d+\.\d+)/i);
@@ -71,7 +72,7 @@
       return {
         n: m[1],
         title: m[2],
-        date: m[3] || '',
+        date: m[3] || m[4] || '',
         body,
         para,
         strength: strengthOf(st) || 'none',

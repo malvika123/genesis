@@ -5912,7 +5912,68 @@ only number that mattered was how long a band survives.
 also found the year clock mixed up between engines (entry 389), so which clock that run used needs checking. On the real year
 (entry 402, 26 Dec) nobody was born in six worlds, as this entry's arithmetic predicts.
 
-### 382 / 386. Patchy storm rain (`--patchy-rain`): the feature works and keeps the total, but the area-average leaks 0.14% - 25 Dec 2026
+### 356-368. Monkeys added, primate eyes and necks, branches, and reading on evolution - 24 Dec 2026
+
+**Version.** Commit `25d6b54` and the days around it. Written up 27 Dec 2026: these were recorded only in `docs/BACKLOG.md`
+(each under its own heading, "entry N"), never here. Short versions; the BACKLOG sections hold the full measurements.
+
+- **356.** No primate but the hominin lived in the valley, yet the nearest fossil site in time and place (Maka'amitalu, Hadar,
+  about 2.35 Ma) says bovids, pigs and *Theropithecus* dominate. A missing competitor, so a missing piece of reality.
+- **357.** *Theropithecus* was built but started as "a pair", the default for every extra animal, though it was the commonest
+  primate in the African record (over 230 specimens at Koobi Fora). Changed to bands, as geladas live.
+- **358. Retracted.** With 135 monkeys, hominins alive at day 10 fell from 20 to 8 and thirst deaths tripled (5 to 16). It was run
+  from a dry start instead of the valley's 365-day spin-up; entry 359 re-ran it properly.
+- **359.** With the proper spin-up and three species (*Theropithecus* 135, *Rhinocolobus* 27, *Papio* 35): no monkey died in 10 days
+  and hominins were unchanged at 23 of 25, the same as with no monkeys. 12 of 23 now had a monkey within five squares.
+- **360. Fixed.** Two water tests had failed for two days, because a measured tree-hole depth (175 mm, replacing an assumed 150)
+  changed two numbers the tests still expected. Found by reading a test run instead of assuming it passed.
+- **361-362.** The three monkeys were given grazers' side-facing eyes twice over: through their animal class and through a field
+  of view (300 degrees) I typed in. Monkeys have forward-facing eyes; corrected. Hominins had a neck they could use only standing.
+- **363.** Eleven features (no cave shelter, more cover, predator grip and breaking free, slow eating and others) lived only on old
+  branches and were not in `develop`. Found when the owner asked whether old branches could be deleted. They must not be yet.
+- **364. Every prediction wrong.** `--look-walking` (look all round while moving, not only standing): over three seeds and 60 days,
+  predator deaths did not fall (seed 11: 1 to 3; seed 12: 5 to 8). Hominins hardly ever walk, so it barely acts.
+- **365-366.** The owner's design, "everything follows the inheritance design": the per-kind family tree exists in `src/laws.js` and
+  reaches 7 of about 20 kinds. Every creature already learns from what happens to it (a person's brain changed about 10 times more
+  than a monkey's in three days).
+- **367.** The genetic system (inherited, mutated at each birth: voice control, pointing, shared attention, care for others' young,
+  whom one copies, and the brain's layout) is complete but has never run across generations, because no band has lasted that long.
+- **368.** Stearns 1977 (Ann Rev Ecol Syst 8:145-171), which the owner obtained: predicting is stronger than comparing. That is the
+  project's own rule of writing guesses before each run.
+
+**Strength** Moderate: each is a single finding with its measurement in BACKLOG. 358 is retracted; 364 is a clean negative.
+
+### 369-381. The hunt for the missing births, on a mixed-up clock - 24-25 Dec 2026
+
+**Version.** Commits of 24-25 Dec. Written up 27 Dec 2026 from `docs/BACKLOG.md`. **Read with care: most of this chain was later
+overturned.** Entry 389 found that every year figure here was off by 122 times (the scripts used the real year but divided by the
+squeezed 3-day year), and entry 392 found that the "0 conceptions" came from a counter known to add nothing.
+
+- **369. Wrong in its framing.** It said a hominin year is 3 simulated days. That was the old squeezed clock. The owner's rule since
+  26 Dec is the real 365-day year, and entry 389 is the correction.
+- **370-371, 374-375.** Stearns' course lectures (obtained by the owner): our life history matches a chimpanzee's (first birth about
+  13, about 4 years between births); `fertMax` 50 matches chimpanzees and the !Kung and Ache; the open question is the years after
+  the last birth.
+- **372.** Falconer's *Introduction to Quantitative Genetics* (3rd ed., 1989), ch. 4 and 20: a band of about 25 cannot hold much
+  inherited variation, so evolution needs many more people or a very long time.
+- **373.** "8 times below replacement": 932 matings, 104 in the fertile days, 1 conception in 60 days. Built on the squeezed clock.
+- **374. Retracted by 376.** "The matings pile up on the wrong days": a measurement showed 39.9% fell on fertile days, close to the
+  38% expected from mating evenly.
+- **377.** Whether a cycle can conceive is decided once per cycle by a fixed coin flip, so 12 matings in one refused cycle are one
+  chance, not twelve. True, and by design.
+- **378. Withdrawn by 392.** "Two chances a decade, so zero births is expected": arithmetic on a window 122 times too short.
+- **379.** The only test that proves a conception happens switches the cycle off. The test suite never checks a birth in the world
+  we actually run.
+- **380.** One "year" run: extinct at "hominin year 91.6" with 0 conceptions and 901 matings. Both numbers were later corrected
+  (0.75 years, entry 389; and the conception counter was broken, entry 392).
+- **381.** Sexual coercion (raised by the owner): real in chimpanzees (Muller et al., Kanyawara), as male aggression toward fertile
+  females, not forced mating. It needs two mechanisms we lack. Logged, not built.
+
+**Strength** Weak: this run of entries is the clearest case in the project of confident numbers built on an unchecked clock and an
+unchecked counter.
+**Lesson** Read the counter and the clock before believing a zero. Count by identity.
+
+### 386. Patchy storm rain (`--patchy-rain`, test folder 382): the feature works and keeps the total, but the area-average leaks 0.14% - 25 Dec 2026
 
 **Version.** Commits `b1f76ba` and `a02c68f` (written up 27 Dec 2026 from `docs/BACKLOG.md`, entry 386).
 **Data.** `data/findings/382-patchy-rain/prediction-written-before.txt`; measurements in the BACKLOG section "PATCHY RAIN".
@@ -5934,6 +5995,37 @@ destroyed"; entry 396 traced it to a normalising sum the field does not hold (BA
 fixed. These two failing tests block the merge to `develop`, so they also keep the Research page from updating.
 **Strength** Moderate for the feature; the leak is real and open.
 **Lesson** Measuring the total to test a redistribution says nothing: the total is kept by design.
+
+### 383-397. Deaths measured properly, cross-alarm, the 122-times correction, and the births that were there all along - 25-26 Dec 2026
+
+**Version.** Commits of 25-26 Dec. Written up 27 Dec 2026 from `docs/BACKLOG.md`. **Clock warning:** entries 387-388 report years
+on the mixed-up clock (corrected in 389). Entries 392 and 395 count "365 days = 121 hominin years", so they ran on the squeezed
+3-day year. Under the owner's real-year rule (26 Dec) their survival and birth numbers are void; their method stands.
+
+- **383.** The owner's call: before anything else, measure each death's cause together with the person's energy and water at death.
+- **384. Found by the owner's other assistant, checked here.** Creatures act in the order they were created, every step, for life,
+  so the first founder always eats and drinks first. A hidden, permanent advantage. Logged.
+- **385.** Falconer ch. 14: inbreeding lowers fertility and survival first, and we model none of it. Adding it would make survival
+  worse, not better.
+- **387.** Causes, one run: predators 44%, hunger 32%, thirst 20%, wounds 4%; 40% died with both stores full.
+- **388.** `--cross-alarm` (heeding other species' alarms): the band lasted twice as long, though raw counts seem to say otherwise,
+  because all 25 die in both arms. The years were later divided by 122 (389).
+- **389. Correction.** The scripts set the real year (35,040 steps) and then divided by the squeezed one (288). "Year 91.6" was
+  0.75 years; "no child in 91 years" was no child in nine months.
+- **390. Fixed, no effect.** Predators could in principle strike from a stale map of where prey stood. Fixed in the code. Over 120
+  days, none of 41 attacks had landed from more than 3 squares, so the effect was never seen in the world.
+- **391. Owner.** "dont they feel attraction": a mate is chosen by bond alone, not age, health or condition. True; logged.
+- **392. The premise was false.** Counting by identity: 73 hominins ever alive, 48 children born, 48 pregnancies, peak 31. "No child
+  is ever born" came from a counter the code itself documented as adding nothing. Entry 378 was withdrawn.
+- **394. Owner:** "how the apes even today are alive". Wild chimpanzees lose 17% (5-28%) in the first year and 39% by age five, and
+  persist. That gave us a real target for child survival.
+- **395.** Against it: our children died less than real ones (2% by age 1, 10% by 5). The adults were killed at about half their life
+  (median age at death 25.5 of 46.6), mostly by predators.
+- **396. Found, not yet fixed.** The 0.14% rain leak of entry 386: the storm field is scaled against a total it does not hold.
+- **397. Falsified, and later found to be the wrong world.** Lowering `treeMin` made 99% of the valley climbable, but nights up a
+  tree rose only to 23.4% (predicted above 60%). Entry 399 showed this ran the default world, not the real one.
+
+**Strength** Weak-moderate: 384, 389, 392 and 399 are solid method findings; the survival numbers here belong to the squeezed clock.
 
 ### 398. Dusk nesting, driven by the light: sleep up a tree from 12% to 63%; 11 deaths against 15 in 60 days (one seed) - 26 Dec 2026
 
@@ -5966,6 +6058,19 @@ understood yet, and one seed. Hunger rises a little when they stop feeding at du
 **Strength** Weak: one seed, 60 days. The sleep-up-a-tree effect is large and monotone in the pull, so it is likely real; the
 survival differences are within the noise of one world.
 **Lesson** A pull that follows the light works without being tuned. The thirst drop is a lead to chase, not a result.
+
+### 399-401. A silently ignored setting, founders who know, and real light - 26 Dec 2026
+
+**Version.** Commits of 26 Dec. Written up 27 Dec 2026 from `docs/BACKLOG.md`.
+
+- **399. Fixed.** The runner ignored setting names it did not know, so asking for `'real-world': true` gave the plain default world
+  (0 settings different). Entry 397 and a nest probe ran the wrong world. `fromArgs` now refuses unknown names.
+- **400. Owner's rule, built (`--founders-know`).** Only true instincts are born in. The 25 founders come knowing the valley;
+  everyone born in it learns from raw senses. `--retina` was taking labels from founders too and was moved out of the real world.
+- **401. Built (`--daylight`).** Light on the ground in lux, from the sun's height (latitude, day of year, hour), a clear sky and
+  twilight, instead of a switch at 18:00 and 06:00. Used by dusk nesting (entry 398).
+
+**Strength** None as a test: builds and one bug fix; their effects are measured in entries 398 and 402.
 
 ### 402. The real world on the real year: every band dies out inside 4-14 months; nobody is born; hunger kills most - 26 Dec 2026
 
