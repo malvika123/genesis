@@ -1,0 +1,45 @@
+PREDICTION, WRITTEN BEFORE THE RUN - treeMin was set for the globe's squares, not the valley's
+26 December 2026
+
+THE DEFECT. `treeMin` is 0.4: the tree cover a square needs before a hominin may climb it to sleep. The code's
+own comment says "0.4 was set for the globe's 3 km squares, where it means a forest". A globe square is 9 km2;
+a valley square is 0.0625 km2 (world.js:496), 250 m across, 6.25 hectares. The threshold crossed a scale
+boundary unchanged - the same family of fault as the 122x year clock and the per-km2 prey density.
+
+MEASURED IN THE VALLEY (seed 11, real-world preset, 60 days):
+  average tree cover            0.1991
+  squares passing 0.4            1,429 of 48,000  = 2.98%
+  sleeping moments up a tree     9.16%
+  moments on a climbable square  17.64%
+So 91% of their nights are on the ground, and even on climbable ground they go up only about half the time.
+
+THE EVIDENCE AGAINST 0.4. At Fongoli, Senegal - savanna chimpanzees in the habitat this valley models -
+closed-canopy forest is UNDER 5% of the 90 km2 range (gallery forest alone 2-3%); woodland and grassland are
+nearly all the rest, with grass over 85-90% of the understory. Those chimpanzees nest arboreally every night,
+and Pruetz and colleagues title the finding "arboreal nesting as anti-predator adaptation". Nest trees average
+10.5-13 m tall (nests 8-10 m up), DBH 33-52 cm, and the nests are mostly uncovered or only partly covered -
+open woodland trees, not canopy. A chimpanzee needs ONE suitable tree, not a forest. At 0.1 cover a 6.25 ha
+square holds ~0.6 ha of canopy, which is of the order of a hundred such trees.
+
+HYPOTHESIS. The adult death rate is inflated because hominins sleep on the ground in a world with leopards,
+and they sleep on the ground because a forest-scale threshold was carried into a woodland-scale map.
+
+WHAT I PREDICT, BEFORE RUNNING. Arms: tree-min 0.4 (control, today's value), 0.1, and 0.05 - the uncertain
+number tested at both ends, as the rules require. Seed 11, 60 days, real-world preset, everything else equal.
+  1. Nights up a tree rise sharply at 0.1 - I expect above 60%, since 99% of squares pass 0.1.
+  2. Predator deaths fall, because a non-climbing predator cannot reach a sleeper up a tree
+     (sim.js:2025, `!o.up || climbs(a)`); leopard and Dinofelis climb, so the fall is partial, not total.
+  3. Median age at death rises from 25.5 toward the 46.6-year lifespan.
+  4. 0.05 differs little from 0.1, because 99% of squares already pass 0.1 - if 0.05 is much better,
+     something other than the threshold is at work and this explanation is wrong.
+  5. Population may NOT rise much in 60 days: 0.2 hominin years is too short for births to answer.
+     Predator deaths and nights-up-a-tree are the honest read-outs here, not population.
+
+WHAT WOULD FALSIFY IT. Nights up a tree stay low at 0.1 (then nestPull or the climb action is the blocker,
+not the threshold); or they climb but predator deaths do not fall (then sleeping up a tree is not protecting
+them and the protection in sim.js:2025 does not bite); or deaths fall but median age does not move (then
+predation is not what caps adult life).
+
+WHAT THIS IS NOT. Not tuning. The target is what savanna chimpanzees do in a <5% closed-canopy landscape, set
+from the field record above and written down before the measurement. If the right threshold made the band die
+faster, that would be the answer and it would stand.
