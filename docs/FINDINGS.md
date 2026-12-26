@@ -5557,6 +5557,58 @@ the cost side (feeding is work) was the next question. All means are of survivor
 **Later** Entry 403 (27 Dec) found the same shortfall - about 2.4 hours against 5-8 at Gombe - and traced it to the stomach rule
 borrowed from hunters, which damps felt hunger. Had this entry been on the Research page, that search would have started here.
 
+### 340. One year after the stomach stopped destroying food: the band lived 166 days (was 133), still childless - 22 Dec 2026
+
+**Version.** Commit `25d6b54` era (written up 27 Dec 2026 from the raw result; no RESULT.md was written).
+**Data.** `data/findings/340-gut/result-seed11.json`, prediction.
+**Added** A bug fix: the stomach took the whole mouthful from the store and then kept only what fitted, so the rest vanished
+(3.72 store units a person a day). Now only what fits is swallowed.
+**Test** Seed 11, 365 days (real year), real-world preset.
+**Result** Died out on day 166 (entry 339: day 133). Deaths: hunger 12, thirst 7, predators 4, wounds 2. Feeding 3.08 hours a day.
+Net energy -0.90 units a person a day. The energy books balanced (nothing unrecorded). Births 0.
+Predictions (written before): lasts longer than 133 days (75%) - right; hunger still the largest cause (60%) - right; feeding falls
+to near 3 hours (85%) - right; thirst deaths rise (65%) - right (6 to 7); the rest not scored from the file.
+**Interpretation** Fixing the leak helped a little but did not close the gap: they still spent more than they took in.
+**Strength** Weak: one seed.
+**Lesson** A food book that balances is the first check, before any survival number means anything.
+
+### 341. The stomach's emptying rate at both ends (2 and 3 kcal a minute): both ends ran short, and the slow gut did not kill sooner - 23 Dec 2026
+
+**Version.** Commit `25d6b54` era (written up 27 Dec 2026 from the raw results).
+**Data.** `data/findings/341-gut-range/result-armA-gut2.json`, `result-armB-gut3.json`, prediction.
+**Added** Nothing new: the sourced emptying rate (2.5 kcal/min, range 2-3, from 1,134 meals in 21 men) run at both ends.
+**Test** Seed 11, 365 days (real year), real-world preset.
+**Result**
+| | 2 kcal/min | 2.5 (entry 340) | 3 kcal/min |
+|---|---|---|---|
+| last death | day 221 (one ape alone to day 365) | 166 | 170 |
+| hunger deaths | 17 | 12 | 8 |
+| feeding, hours a day | 1.98 | 3.08 | 2.03 |
+| net energy, units a day | -0.86 | -0.90 | -0.89 |
+Predictions (written before): 2 of 9 right. Wrong: the slow gut dies out sooner (90%) and before day 100 (65%); the fast gut lives the
+year (70%), comes out ahead on energy (80%), gives a birth (55%), and feeds longer (60%). Right: hunger is a larger share with
+the slow gut (75%); both arms feed within an hour of each other (50%). The energy books balanced in both (95%).
+**Interpretation** The net balance hardly moved across the whole range (-0.86 to -0.90), so the emptying rate was not what kept
+them short. A slower gut moved deaths from other causes to hunger without shortening the band's life.
+**Strength** Weak: one seed, one run per end.
+**Lesson** Nine guesses, seven wrong: the gut ceiling was not the limit we thought it was.
+
+### 342. Mating costs energy, and a long deficit damps it (`--hunger-mate`): the band lived 276 days (was 166) - 23 Dec 2026
+
+**Version.** Commit `25d6b54` era (written up 27 Dec 2026 from the raw result).
+**Data.** `data/findings/342-mate-cost/result-seed11.json`, prediction.
+**Added** The owner's point (23 Dec): mating on an empty body is not how bodies work. Mating costs energy, and a low body store
+(about a fortnight's reserve, not the stomach) damps the urge to mate.
+**Test** Seed 11, 365 days (real year), real-world preset.
+**Result** Died out on day 276 (entry 340: 166). Deaths: hunger 11, predators 7, wounds 4, thirst 3. Feeding 3.10 hours a day.
+Net -0.68 units a person a day (was -0.90). Books balanced. Births 0.
+Predictions (written before): the band still dies inside the year (65%) - right; it lasts longer than day 166 (70%) - right; hunger is
+still the largest cause (55%) - right; net improves but stays negative (60%) - right; eating rises above 2.90 hours (75%) - right;
+books balance (95%) - right; mating hours halve (85%) - not recorded in the file.
+**Interpretation** Less mating on an empty body freed energy and time; the band lasted 110 days longer on this seed.
+**Strength** Weak: one seed. Entry 345 later showed seed-to-seed spread of about 258 days, larger than this gain.
+**Later** Entry 355 found `--hunger-mate` innocent of the missing births: switching it off made them mate more and conceive less.
+
 ### 343. Poison is a property, and one sickening meal teaches: poison deaths 5 to 0, but the band died sooner (day 276 to 158) - 23-24 Dec 2026
 
 **Version.** Commit `25d6b54` (written up 27 Dec 2026 from the folder).
