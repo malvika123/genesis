@@ -2121,6 +2121,15 @@ function sim() {
                 for (const o of l)
                   if (o !== a && o.k === a.k && !o.dead && !o.asleep && o.age >= o.S.mat) help++;
             }
+        // diagnostics only (entry 406): every hunter try at a hominin, with its circumstances - recording, changes nothing
+        let pkc = null;
+        if (globalThis.__PK && a.sp === 2 && t.sp === 0) {
+          let n1 = 0, n3 = 0;
+          for (const o of ag) if (o !== t && o.sp === 0 && !o.dead && !o.gone && o.age >= o.S.mat) { const d = Math.max(Math.abs(dxw(o.x - t.x)), Math.abs(o.y - t.y)); if (d <= 1 && !o.asleep) n1++; if (d <= 3) n3++; }
+          pkc = { day: (tick / DAY) | 0, hour: +(((tick % DAY) / DAY) * 24).toFixed(2), night: isNightAt(t.x) ? 1 : 0, asleep: t.asleep ? 1 : 0, up: t.up ? 1 : 0,
+            awakeAdultsNear1: n1, adultsWithin3: n3, hunter: a.S.n, pack: help, victimAge: +(t.age / TY).toFixed(1), victimHp: +t.hp.toFixed(0), victimKg: +bodyKg(t).toFixed(0), res: 'pending' };
+          globalThis.__PK.push(pkc);
+        }
         // Prey bigger than a hunter takes by preference (the owner, 14 Nov 2026: they may try, from hunger or boldness, and pay for it).
         // 'soft' (default): it can try; above its preferred size success falls steeply (× (preferred ÷ prey)^SOC.bigK), a pack
         // widening what it can take; prey heavier than the hunter fights back. 'hard' (entry 64): never succeeds nor wounds.
@@ -2140,6 +2149,7 @@ function sim() {
                 ? 0 // too big for this hunter (the 'hard' rule of entry 64)
                 : (t.sp === 0 ? (t.asleep || t.age < T.mat * T.wn ? SOC.atkHomEasy : SOC.atkHom) : t.asleep || t.age < T.mat * T.wn ? SOC.atkEasy : SOC.atkP) * Math.min(1, odds) * (t.up ? 0.35 : 1) * (bigRule === 'soft' && over > 1 ? over ** -SOC.bigK : 1);
         const hit = rnd() < pc;
+        if (pkc) { pkc.pc = +pc.toFixed(3); pkc.res = hit ? 'killed outright' : 'missed'; } // diagnostics only (entry 406)
         if (hit) {
           t.dead = true;
           t.cause = a.sp === 0 ? 'caught by a person' : 'killed by a predator';
@@ -2237,6 +2247,7 @@ function sim() {
             if (LW('coat')) spillAdd(idx(t.x, t.y), 'blood', LV(LAWS.rate.bloodShed) * (t.drawKg || (t.S && t.S.mass) || 40) * 1000); // --laws: blood shed where it died (mL)
             if (SOC.noises) { STRIKESND.push({ x: t.x, y: t.y, a, L: 100, f: 800, k: 'kill' }); if (globalThis.__SS) globalThis.__SS.killMade = (globalThis.__SS.killMade || 0) + 1; }
             t.killedBy = a.S.n + ' (wounds)';
+            if (pkc) pkc.res = 'bitten to death'; // diagnostics only (entry 406)
             kills[t.sp]++;
           }
         }

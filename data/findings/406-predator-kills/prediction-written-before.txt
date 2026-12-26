@@ -1,0 +1,20 @@
+Entry 406 - who kills the hominins, and how. Written 27 Dec 2026 BEFORE the run.
+
+Why: entry 404 (seed 11, with give-up) lost 16 of 25 to predators in under a year. Goodall 1986 (Gombe, Table 5.9) records no
+predator deaths in 20 years; Brain 1981 (ch. 14) says a band is dangerous prey because an attack on one brings the whole band down,
+so predators win mostly at night, at sleeping places, or on a straggler, and mostly take the young. Reading the code: a hunter's
+chance against a hominin depends on its own pack, on the victim being asleep or young, and on the victim being up a tree (x 0.35);
+other hominins beside the victim change nothing.
+
+The run: entry 404 arm B exactly (seed 11, real world + dusk-nest + hunger-law + dig-net + give-up), with a recording-only probe
+(globalThis.__PK). Check: it must end on day 344 with 16 predator deaths, or the probe changed the world.
+
+Guesses (mine, before any number):
+- 95% the world repeats 404 arm B (day 344, 16 predator deaths).
+- 60% most kills (more than half) happen to an ape that was AWAKE, in daylight - so it is not mainly a sleeping-place problem.
+- 70% having awake adults beside the victim makes no difference to the kill chance per try (as the code says).
+- 55% most kills are on an ape with no awake adult beside it (alone), but no more than its share of time spent alone.
+- 50% one kind of hunter makes more than half the kills.
+- 80% kills on apes up a tree are rare (under 15%).
+What would change the plan: if kills are mostly asleep on the ground at night, fix sleeping places first; if mostly awake
+in a group in daylight, the missing piece is the band striking back (Brain p. 270; Goodall pp. 334, 549-550).
