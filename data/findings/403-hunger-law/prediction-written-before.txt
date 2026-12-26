@@ -19,3 +19,8 @@ Guesses (mine, before any number):
 - 60% that deprivedDamp 1 lasts longer than deprivedDamp 0 on seed 11.
 - 80% that at least one of the ON worlds still dies out inside 2 years: more feeding should not by itself fix everything.
 What would prove me wrong: no change in eating hours (then the pull was not the bottleneck), or ON dying sooner than OFF.
+
+AMENDMENT (27 Dec 2026, 00:45). Stopped by the owner's new way of working: "1 seed to fix the issue in it and then if things look good,
+then we test all other seeds". Finished: seed 11 ON (died out at day 702, but one lone ape from about day 250) and seed 12 ON (died out
+at day 132; OFF was 146). Seed 13 was stopped at day 30 and the four end-arms never ran. Nothing above is scored yet; the guesses
+stand for the confirmation run across seeds, once seed 11 looks right.

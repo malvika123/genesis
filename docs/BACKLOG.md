@@ -2466,3 +2466,34 @@ Six worlds (seeds 11-13, dusk-nest off/on), `{...R.ON}`, 365-day year: every ban
 first cause in all six (11-17 of 25), predators second (4-13). Dusk nesting lengthens life (median 0.70 v 0.40 years) but not
 enough. Next: why do adults starve within months in a valley where real apes live? Start from entries 217b/219 (hungry eat steps
 find nothing; failed bare-hand digs) with a probe on the real year; and why no conception in up to 14 months.
+
+## Hunger as felt: --hunger-law (27 Dec 2026, entry 403) - built, off, first run going
+Why 402 starved: not short food. Probes (scratchpad, 27 Dec): eat tries succeed (the old "food gain" counter misses food that goes into
+the stomach first); hungry apes stand on or beside fruit nearly all day; they eat about 2.4 h a day against 5-8 h at Gombe (Goodall 1986,
+pp.240-241). The learned brain favours eating; the INBORN pull was weak (median 0.9): felt hunger = store-hunger x stomach-emptiness, a
+hunters' rule (A30), halved hunger at a half-full stomach, below the hunger-first (0.3) and root-pull (0.35) lines.
+Still open, found on the way:
+- `SOC.mealSleep` (a full stomach makes a hunter sleepy, lions 20 h a day) also reaches hominins through gutFill. With it at 0 they slept
+  3 h less but fed only about 20 min more. Needs a primate source or removal for hominins (a separate switch, run at both ends).
+- The taste pull (tastePref) is scaled by felt hunger, so a sweet fruit tempts nothing when full. The owner: "if food is there, i keep on
+  stuffing". Sensory-specific satiety (Rolls et al. 1981) says other foods stay pleasant after a meal; worth its own switch after 403.
+- The fruit taste gate reads tree fruit only (`taste = max(fruit, cook, meat)`), not fallen fruit, though `good` counts fallen fruit.
+- Infants mouthing everything (the owner): check `--taste-curious` is on for children born in the world under the real-world preset.
+
+
+## Temptation: eating when not hungry (the owner, 27 Dec 2026) - next after 403, its own switch
+The owner: "even when im not hungary i want to eat, if it looks yummy. only when my stomach is too full i have had enough of one food...
+and i've heard the stomach also widens if we keep putting more food". Checked (search snippets, papers not yet read whole):
+- Eating past hunger for palatable food: sated people eat when food cues are put before them (Cornell, Rodin & Weingarten 1989, Physiol
+  Behav 45:695-704); a cue paired with food keeps sated rats feeding (Weingarten 1983). Sweet preference is inborn (Steiner 1979, already
+  in LAWS.species tastePref), so a sweet taste IN REACH may pull everyone; wanting a tree SEEN from afar is learned (cue conditioning).
+- Tiring of one food, not of food: sensory-specific satiety (Rolls, Rolls, Rowe & Sweeney 1981, Physiol Behav 27:137-142); a third more
+  eaten with four sandwich fillings than one (Rolls et al. 1981, Physiol Behav 26:215-221); 60% more in a varied four-course meal (Rolls,
+  Van Duijvenvoorde & Rolls 1984). Wild chimpanzees: feeding time on fruit and figs rises with how much there is (long-term data; Tai:
+  scarcity means less travel and more feeding).
+- The stomach stretching with use: bulimic women have larger gastric capacity and binge intake tracks it (Geliebter et al. 1992); obese
+  binge eaters resemble them, obese non-bingers do not (Geliebter & Hashim 2001, Physiol Behav). CORRELATION only - no study found that
+  makes a stomach bigger by feeding it more. Hold until a causal source is found.
+Design to check before building: the taste pull (tastePref x taste) no longer scaled by felt hunger; damped by a near-full stomach and by
+recent eating of the SAME food kind (a per-kind satiety that fades over hours); a new food kind is fresh. Laws path, off by default,
+both ends run. Instinct for all (taste in reach); nothing learned is handed to the born-here.

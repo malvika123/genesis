@@ -1,0 +1,8 @@
+median felt-hunger-by-store 0.56 median sleepiness 0.35
+median stomach fill 0.51 median FELT hunger 0.28 median bitterness tasted 0.12 share with bitterness > 0.2 0.01
+expected pull from felt hunger alone (8 x felt) 2.26  minus bitter caution (3 x bitter) 0.36
+282:      holdN: v(0.6, 'assumption: newtons needed to tear a leaf from its stalk while it is healthy; it falls to near nothing as the leaf dries and the plant cuts it loose (abscission). No measured 
+321:    root: kind(Solid, { bitter: v(0.1, 'assumption: wild tubers are mostly bland, some faintly bitter', 0, 0.4), protein: v(0.0108, 'g a gram: about 1% (wild tubers: entry 123)', 0.005, 0.025), kc
+344:    desertDate: ({ sweet: v(0.3, 'assumption: Balanites aegyptiaca, faintly sweet flesh over a hard oily kernel'), bitter: v(0.5, 'assumption: the flesh is bitter with saponins, which is why it is
+
+[exited with code 0]

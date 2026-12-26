@@ -1,0 +1,7 @@
+{"day":30,"years":0.08,"alive":23,"aliveFounders":23,"aliveBornHere":0,"everBorn":0,"maxGen":0,"maxGenAlive":0,"oldestBornHereY":"0.00","bornHereReachedAdult":0,"eatHoursPerDay":2.71,"deaths":{"killed by a predator":2},"wallMin":2}
+{"day":60,"years":0.16,"alive":16,"aliveFounders":16,"aliveBornHere":0,"everBorn":0,"maxGen":0,"maxGenAlive":0,"oldestBornHereY":"0.00","bornHereReachedAdult":0,"eatHoursPerDay":4.09,"deaths":{"killed by a predator":6,"hunger":3},"wallMin":3}
+{"day":90,"years":0.25,"alive":4,"aliveFounders":4,"aliveBornHere":0,"everBorn":0,"maxGen":0,"maxGenAlive":0,"oldestBornHereY":"0.00","bornHereReachedAdult":0,"eatHoursPerDay":8.65,"deaths":{"killed by a predator":6,"hunger":15},"wallMin":4}
+{"day":120,"years":0.33,"alive":1,"aliveFounders":1,"aliveBornHere":0,"everBorn":0,"maxGen":0,"maxGenAlive":0,"oldestBornHereY":"0.00","bornHereReachedAdult":0,"eatHoursPerDay":14.93,"deaths":{"killed by a predator":6,"hunger":18},"wallMin":5}
+{"day":150,"years":0.41,"alive":1,"aliveFounders":1,"aliveBornHere":0,"everBorn":0,"maxGen":0,"maxGenAlive":0,"oldestBornHereY":"0.00","bornHereReachedAdult":0,"eatHoursPerDay":null,"deaths":{"killed by a predator":6,"hunger":18},"wallMin":6}
+{"day":161,"years":0.44,"alive":0,"aliveFounders":0,"aliveBornHere":0,"everBorn":0,"maxGen":0,"maxGenAlive":0,"oldestBornHereY":"0.00","bornHereReachedAdult":0,"eatHoursPerDay":null,"deaths":{"killed by a predator":7,"hunger":18},"wallMin":6}
+{"end":"died out","day":161,"years":0.44}

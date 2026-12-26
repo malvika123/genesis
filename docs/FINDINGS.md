@@ -5596,6 +5596,55 @@ digs fail) points there. No births in up to 14 months among about 12 adult femal
 **Lesson** All the earlier "survival" numbers were from the 3-day year; this is the first honest answer, and it is no. Population
 first: find why adults starve within months before building anything else.
 
+### 403. Why they starve: food is there, but the urge to eat was too weak (a hunters' stomach rule), bare-hand roots underpaid, and a starving ape never walks off to find fruit - 27 Dec 2026
+
+**Version.** Branch `patchy-rain`; probes on `fc32322`; `--hunger-law` built in `56c80d2` (off by default; `LAWS.hunger`).
+**Data.** `data/findings/403-hunger-law/`: `probes/` (each script and its output; recording only, nothing in a world changes),
+`result-seed11-on.jsonl`, `result-seed12-on.jsonl`, `prediction-written-before.txt` with its amendment.
+**Added** The owner asked "why they dying of hunger?", then "if food is there, i keep on stuffing". A new rule for how hunger is
+felt, `--hunger-law`; and a set of probes into one world (seed 11, real world with dusk nesting, real year).
+**Real-world basis** Wild chimpanzees feed 35-65% of the waking day, about 5-8 hours (Goodall 1986, pp.240-241). A stomach
+balloon cuts a meal only from 400 mL of a stomach of about 1,100 mL (Geliebter 1988, Physiol Behav 44:665-668). Food restriction
+dulls the stomach's stretch signal (mice: Kentish et al. 2012, J Physiol 590:209-221). Ghrelin rises before meals (Cummings et al.
+2001, Diabetes 50:1714-1719). Bare-hand roots: Hadza children with sticks 4.5-7 kcal a minute (Hawkes et al. 1995), entry 250.
+**Test** Probes, one at a time, each a short run of seed 11:
+1. Energy books for 90 days: intake about 7-9 store units a person a day against a burn of about 7 plus work; no reserve built.
+2. Each eat step: about 85 in 100 got food. The older "food gain" counter said 3 in 100 - WRONG: with a stomach, food goes in
+   first and the store does not rise at the eating step (the same trap as entry 264's lesson).
+3. Hungry in daylight and not eating: standing on fruit, or within two squares of it, almost always.
+4. Stomach fill: not the reason by itself - even with near-empty stomachs most did not eat.
+5. `--meal-sleep 0` (a full stomach makes a HUNTER sleepy, A30, reaching hominins through the stomach): 3 hours less sleep, only
+   about 20 minutes more eating (2.3 to 2.7 h a day), store no better (55 vs 52). Not the main cause; still wrong for apes.
+6-7. The choice is the brain's learned values plus inborn pulls, then a weighted dice roll. On fruit and hungry, the learned part
+   favoured eating (+1.8 over its average choice); the INBORN pull to eat was only 0.9. Felt hunger = store-hunger x
+   stomach-emptiness: store 44% (a week left) and stomach half full gave 0.28, below the hunger-first boost (0.3) and the root
+   pull (0.35); the taste pull is scaled by the same felt hunger.
+Then `--hunger-law` ON: seeds 11 and 12 until extinct (the 3-seed run was stopped by the owner's new rule: fix on one seed
+first). Then probe 8 on seed 11, 100 days: the last two days of every death, with and without `--dig-net`.
+**Result**
+| seed 11 unless said | alive at day 100 | hunger | thirst | predator | wounds | first hunger death |
+|---|---|---|---|---|---|---|
+| hunger-law off (402's dusk arm; its day-90 line) | 4 | 14 | 1 | 6 | 0 | not recorded |
+| hunger-law on | 4 | 10 | 5 | 6 | 0 | day 35 |
+| hunger-law + dig-net | 6 | 6 | 5 | 6 | 2 | day 76 |
+So the hunger law alone moved deaths from hunger to thirst (14 to 10, and 1 to 5) without more alive at about day 100.
+Until extinct with hunger-law on: seed 11 day 702 (but one lone ape from about day 250); seed 12 day 132 (402 off: 146). Eating
+rose to 6-9 hours a day among the survivors. Every hunger death, in both arms: its last two days digging roots on one square
+(about 80% of waking steps), felt hunger 0.99, NEVER moving, no fruit underfoot; nearest fruit 4-34 squares away (1-8.5 km) while
+the valley still held fruit on 2,600-4,900 squares; soil wet, so not a dry-ground failure. Two of them dug about 80 times in two
+days and swallowed nothing (not explained). Bare-handed, digging cost more than it returned until `--dig-net`.
+Predictions (written before): not scored; they stand for the multi-seed confirmation once seed 11 looks right.
+**Interpretation** The starving was made by three rules, not by the land. (1) A hunters' rule made a half-full stomach silence an
+ape's hunger whatever its store; the new law lets the store win, as bodies do. (2) Bare-hand roots paid about a seventh of the
+measured rate: `--dig-net` (entry 250's biggest gain) was never put in the real-world preset. (3) The "food at hand stops the
+search" rule counts roots as at hand for a hungry ape, so once on roots it has no urge to look elsewhere and digs until it dies.
+Real foragers leave a patch when it stops paying (marginal value: Charnov 1976) - the next thing to build and test on seed 11.
+**Strength** Strong for "food was there and eating worked" (several probes agree); moderate for the hunger law's effect (one or
+two seeds); weak for dig-net's size here (one seed, 100 days).
+**Lesson** Read what a counter counts before trusting it (twice in one night: the food-gain counter, and a death check that
+looked for `dead` when hunger and thirst deaths are marked `gone`). Rules copied from one animal to another carry their animal
+with them: two hunters' stomach rules were quietly running in the apes. And one seed is enough to find a cause.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
