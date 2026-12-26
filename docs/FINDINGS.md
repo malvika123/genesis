@@ -5557,6 +5557,63 @@ the cost side (feeding is work) was the next question. All means are of survivor
 **Later** Entry 403 (27 Dec) found the same shortfall - about 2.4 hours against 5-8 at Gombe - and traced it to the stomach rule
 borrowed from hunters, which damps felt hunger. Had this entry been on the Research page, that search would have started here.
 
+### 331. The real world, everything real switched on at once: it ran, and 13 of 25 were alive at day 60 - 22 Dec 2026
+
+**Version.** Commit `25d6b54` era (written up 27 Dec 2026 from the raw result).
+**Data.** `data/findings/331-real-world/result-seed11.json`, `real.js`, prediction.
+**Added** The owner (22 Dec): "we dont want good world, we want real world". The real-world preset: 112 settings, each with a source;
+contested numbers left neutral; old-world comparison arms off.
+**Test** Seed 11, 60 days, real year. A first look, not a survival result.
+**Result** It ran through the spin-up year. Alive at day 60: 13 of 25. Hominin deaths: predators 7, hunger 4, wounds 1. Feeding 2.09
+hours a day. Every switched-on mechanism really acted (none on-but-asleep). Births: not recorded.
+Predictions (written before): something crashes (75%) - WRONG; at least five features on but never acting (70%) - WRONG (none);
+hunger no longer the largest cause (55%) - right (predators 7, hunger 4); feeding rises above 1.79 hours (60%) - right; survival
+worse than the standard world (80%) and the books balance (70%) - not recorded in the file.
+**Interpretation** Reality could all run together. Predators, not hunger, led the deaths in the first two months.
+**Strength** Weak: one seed, 60 days.
+**Lesson** Check that every switch really acts (`used()`), before reading any result.
+
+### 337. Ripening stages over a year: guesses written, no result kept - 22 Dec 2026
+
+**Version.** Commit `25d6b54` era (written up 27 Dec 2026 from the folder).
+**Data.** `data/findings/337-ripeness/prediction-written-before.txt` only.
+**Test** A full year for hominins and animals with fruit ripening in stages, as the owner asked.
+**Result** None in the folder. Entry 338, written the same day, says ripeness was "designed and NOT built", so this run most likely
+never happened.
+**Strength** None.
+**Lesson** A prediction with no result is a promise left open; say so here rather than let it vanish.
+
+### 338. One full year with everything built up to 22 Dec: the band died out on day 62, nine to snakebite - 22 Dec 2026
+
+**Version.** Commit `25d6b54` era (written up 27 Dec 2026 from the raw results).
+**Data.** `data/findings/338-year-real/result-seed11.json`, `result2-seed11.json`, prediction.
+**Added** The owner: "i want you to do 1 full year test first with all the changes and see how hominins and animals responded".
+The real-world preset plus a blow as force, not a threshold; stone registered as a substance; wood by what it is made of.
+**Test** Seed 11, 365 days, real year.
+**Result** Hominins died out on day 62. Deaths: snakebite 9, wounds 9, thirst 4, hunger 2, predators 1. Feeding 3.5 hours a day.
+Births 0. Animals at day 365: 5 of 17 plant-eaters, 0 of 10 hunters, 2 of 24 fish (84 fish died of hunger).
+Predictions (written before): the band survives the year (65%) - WRONG; children are born (70%) - WRONG; predators lead the deaths
+(60%) - WRONG (snakes and wounds); feeding stays near 2 hours (80%) - WRONG (3.5); more stone use (55%) - not measured.
+**Interpretation** Snakes were killing far too many. Measured next (entry 339): adders on 33.8% of squares and 142 bites a person
+a year, against a real 0.0044 (Samburu).
+**Strength** Moderate for "snakes are wrong"; one seed.
+**Lesson** A cause of death far above the real record is a bug to look for, not a result.
+
+### 339. Snakebite set to the real rate: snake deaths 9 to 0, and the band lived 133 days (was 62) - 22 Dec 2026
+
+**Version.** Commit `25d6b54` era (written up 27 Dec 2026 from the raw result).
+**Data.** `data/findings/339-snakes/result-seed11.json`, prediction.
+**Added** The owner asked: "snakes shouldn't be every where, no?" The flat 0.02 chance a step of treading on an adder was replaced
+by the ground a foot really sweeps. The share of close passes that end in a bite (0.0033) was FITTED to the real rate
+(0.0044 a person a year) and recorded as a fit. An adder can no longer be picked up bare-handed as if it were an object.
+**Test** Seed 11, 365 days, real year.
+**Result** Died out on day 133. Deaths: hunger 11, thirst 6, predators 6, wounds 2, snakebite 0. Feeding 3.89 hours a day. Births 0.
+Predictions (written before): snakebite deaths fall to 0 or 1 (90%) - right; thirst does not fall (85%) - right (4 to 6); the biggest
+remaining killer is wounds or thirst (65%) - WRONG (hunger); feeding stays near 3.5 hours (80%) - right; no growth above 25 (60%) - right.
+**Interpretation** With snakes at their real rate, hunger became the main killer, which started the hunger work of entries 340-344.
+**Strength** Moderate: the fix matches a measured rate; one seed.
+**Lesson** A fitted number is allowed when it is written down as a fit against a real record (here, Samburu bites).
+
 ### 340. One year after the stomach stopped destroying food: the band lived 166 days (was 133), still childless - 22 Dec 2026
 
 **Version.** Commit `25d6b54` era (written up 27 Dec 2026 from the raw result; no RESULT.md was written).
