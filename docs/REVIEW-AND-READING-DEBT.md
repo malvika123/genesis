@@ -220,3 +220,31 @@ borrowed Internet Archive copy (in-book search snippets plus pp.555-556 read who
     eaten where it is found; near the end of a bout some carry a laden branch to a comfortable spot (p.240).
   - For our sort (owner's rule): the drive to eat when hungry and food is in reach = INSTINCT; which foods, where the trees are,
     and how to open hard foods = LEARNED. Our hominins feed about 2.3-2.7 hours a day (probe, 27 Dec 2026): under half of this.
+
+### Goodall 1986, *The Chimpanzees of Gombe: Patterns of Behavior* - deaths and predators (read 27 Dec 2026, borrowed copy, archive.org)
+
+Notes in my own words, with page numbers, for the predator work after entry 404.
+
+- **Causes of death at Gombe, 1963-1983 (pp. 109-112, Table 5.9).** 66 chimpanzees of the Kasakela and Kahama communities died or
+  vanished and were presumed dead; a cause was known or presumed for 51. Disease accounted for or contributed to 28 of the 51 (55%;
+  respiratory disease and the 1966 polio epidemic stand out). Injuries from fights and falls, 10 (19.6%). The rest: infants killed and
+  eaten by two females (3 certain, 3 inferred), loss of the mother (6), old age, one infant from poor care. Table 5.9 has no row for
+  predators at all: in twenty years, no Gombe death in it is put down to a leopard or a lion.
+- **Injuries that killed (p. 111, Table 5.10):** fights with other chimpanzees, falls from trees (one in excitement when two parties met,
+  one infant blown from a 14 m palm in a gale), and unknown causes. None from a predator.
+- **Death rates by age (p. 112, Fig. 5.7):** high in the first year, lowest in late adolescence, rising through prime and middle age.
+  Total deaths by stage, for males / females: baby 7/9, infant 4/3, juvenile 2/2, late adolescent 1/1, young adult 3/2, prime 4/1,
+  middle-aged 6/5, old 7/4.
+- **Meeting big predators (p. 334, "Interspecific Aggression"):** a few encounters with lions and leopards were seen at Gombe and
+  Mahale. The chimpanzees waved branches, threw rocks and sticks, and made intimidation displays. Shown a stuffed leopard (Kortlandt's
+  field experiments), they displayed at it and some hit it with sticks used as clubs. Smaller predators may be attacked outright, and
+  pythons and monitor lizards are met with swaying branches, hitting with sticks and throwing.
+- **Clubs and throwing (pp. 549-550, "Intimidation", "Whipping, Flailing, and Clubbing"):** males make a charge look bigger by dragging
+  and waving branches and rolling or throwing rocks. Brandishing a stick ("flailing") is very good at intimidating; one example given:
+  an adult male baboon that ignores a chimpanzee's threat tends to back off from one waving a large stick. 22% of 188 flailing
+  incidents (1977-1982) ended in actual clubbing.
+
+**What it means for us.** Gombe is a forest-edge site with few big cats, so it is a low bound, not the rule (Boesch 1991 puts leopards
+behind almost 40% of adult deaths at Tai). But it shows apes are not easy prey: they mob big cats with sticks and stones. Our seed-11
+band lost 16 of 25 to predators in under a year, with no group mobbing at all. Check against `--confront` (off, no reason given) and
+the group-defence item in BACKLOG.
