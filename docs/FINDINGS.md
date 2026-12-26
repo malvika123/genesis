@@ -5534,6 +5534,154 @@ and the comparative data link brain size to cognition across species only loosel
 
 ---
 
+### 330. Feeding hours with a stomach: 1.9-2.9 hours a day against 5.2 for wild chimpanzees; a calorie-paced stomach adds four minutes - 22 Dec 2026
+
+**Version.** Engine commit in `data/findings/330-feeding-hours/engine-commit.txt` (written up 27 Dec 2026 from the folder).
+**Data.** `data/findings/330-feeding-hours/` (`RESULT.md`, `results.jsonl`, `feed.js`, prediction).
+**Added** Nothing new: three existing ways of feeding compared - no stomach, a stomach emptying over 6 hours (`--hom-gut 6`), and
+one emptying by calories (`--gut-kcal`). The laws-off arm was never run, so there is no baseline.
+**Real-world basis** Kanyawara chimpanzees feed about 314 minutes (5.2 hours) a day.
+**Test** Real year (yearDays 365); arms as above.
+**Result**
+| arm | feeding, h/day | intake, units/day | net, units/day | alive | hunger deaths |
+|---|---|---|---|---|---|
+| laws, no stomach | 1.88 | 8.72 | -0.175 | 23 | 0 |
+| 6-hour stomach | 2.79 | 12.10 | -0.385 | 22 | 3 |
+| calorie-paced stomach | 2.86 | 11.10 | -0.307 | 17 | 4 |
+Predictions (written before): no stomach feeds under 3 h - right; a stomach feeds longer - right; the calorie-paced stomach beats
+the 6-hour one by half an hour - WRONG (four minutes); no arm reaches 5.2 h - right; intake follows feeding time - WRONG. The
+kcal column in `results.jsonl` is a unit bug (about 21 times too small) and must not be quoted.
+**Interpretation** More food in and more time feeding came with a worse energy balance, so intake alone was not the binding limit;
+the cost side (feeding is work) was the next question. All means are of survivors only.
+**Strength** Weak-moderate: the feeding hours and store are sound; one run per arm.
+**Later** Entry 403 (27 Dec) found the same shortfall - about 2.4 hours against 5-8 at Gombe - and traced it to the stomach rule
+borrowed from hunters, which damps felt hunger. Had this entry been on the Research page, that search would have started here.
+
+### 343. Poison is a property, and one sickening meal teaches: poison deaths 5 to 0, but the band died sooner (day 276 to 158) - 23-24 Dec 2026
+
+**Version.** Commit `25d6b54` (written up 27 Dec 2026 from the folder).
+**Data.** `data/findings/343-poison/` (`RESULT.md`, prediction).
+**Added** Harm from berries follows the dose, through the substance's property, and one sickening meal makes a person refuse that
+food for a time (`--berry-aversion`).
+**Test** Seed 11, 365 days, real-world preset, against entry 342 (the same world without this change).
+**Result**
+| | entry 342 | entry 343 |
+|---|---|---|
+| deaths from poisoned berries | 5 of 25 | 0 |
+| refusals of a food that made them ill | 0 | 3,176 |
+| died out on day | 276 | 158 |
+| hunger deaths | 11 | 14 |
+| net energy, units a day | -0.68 | -1.07 |
+| feeding, hours a day | 3.10 | 3.47 |
+Predictions (written before): 6 right, 2 wrong, 1 not measured. Wrong: the band lasts longer than day 276 (it died on 158);
+feeding barely moves (it rose to 3.47 h).
+**Interpretation** The poisoned berries were also food. Refusing them for 90 days took calories from a band already short, so
+people who would have been poisoned starved instead, sooner. The law was kept: it is right whatever it does to survival. Now that
+harm follows the dose, an all-or-nothing refusal is the wrong shape; real primates eat mildly toxic plants in small amounts.
+**Strength** Weak for the survival change (one seed); strong for the mechanism doing what it was built to do.
+**Lesson** A fix can be right and still lower survival; the prediction file said so before the run, and it was kept.
+
+### 344. The starvation override at both ends of its range: the middle (5) beat both off and full strength (20), on one seed - 24 Dec 2026
+
+**Version.** Commit `25d6b54` (written up 27 Dec 2026 from the folder).
+**Data.** `data/findings/344-starve/` (`RESULT.md`, prediction).
+**Added** `--starve` (a person below 30% energy is pulled hard to eat what is underfoot, and away from mating, giving and standing
+still), tested at 0, 5 and 20.
+**Test** Seed 11, 365 days, real-world preset, on top of entry 343.
+**Result**
+| | 0 (off) | 5 | 20 |
+|---|---|---|---|
+| died out on day | 158 | 239 | 141 |
+| person-years lived | 3.51 | 4.76 | 4.50 |
+| hunger deaths | 14 | 13 | 16 |
+| predator deaths | 7 | 10 | 7 |
+| striking, hours a day | 1.97 | 3.28 | 1.83 |
+Predictions (written before): 3 right, 7 wrong. At 20 every stated effect reversed: eating fell, mating rose, hunger deaths rose,
+the band died sooner.
+**Interpretation** A hump, not "more is better": at 20 the pull becomes a veto on three acts at once and distorts what is left
+(a reading, not measured). A hole found before the run: the override cannot point at nuts, the commonest food underfoot (83.8% of
+blows land on nuts), because an uncracked nut cannot be eaten and nothing pulls to strike. Hours between arms are confounded by
+who is alive.
+**Strength** Weak: one seed. Entry 345 then showed the gain on seed 11 was noise across five seeds.
+**Lesson** Test both ends: a single value would have hidden the hump. And 5 was not adopted, because picking it for survival
+would be tuning.
+
+### 345. The starvation override across five seeds: entry 344's gain was noise, and seed 11 is the one hunger world in five - 24 Dec 2026
+
+**Version.** Commit `25d6b54` (written up 27 Dec 2026 from the folder).
+**Data.** `data/findings/345-starve-seeds/` (`RESULT.md`, prediction).
+**Test** `--starve` 0 against 5, seeds 11-15, 365 days, real-world preset on top of entry 343.
+**Result**
+| seed | days, off | days, at 5 | person-years, off | at 5 | thirst deaths |
+|---|---|---|---|---|---|
+| 11 | 158 | 239 | 3.50 | 4.76 | 2 |
+| 12 | 108 | 127 | 2.68 | 3.79 | 6 |
+| 13 | 352 | 104 | 3.68 | 1.71 | 15 |
+| 14 | 210 | 221 | 2.68 | 3.05 | 13 |
+| 15 | 94 | 127 | 1.12 | 1.27 | 18 |
+| mean | 184 | 164 | 2.73 | 2.92 | |
+The spread between seeds (258 days) was twelve times the gap between the arms (21 days, favouring off). Thirst was the largest
+cause of death in 6 of 10 runs, hunger in 4.
+Predictions (written before): 8 of 9 right. Wrong: "hunger is the largest cause in most runs" - thirst was, in 6 of 10.
+**Interpretation** The override has no shown effect; `starve` stays unset. Entries 339-344 were all run on seed 11, which turned
+out to be the one hunger world in five. A finding on one seed is a hypothesis until other seeds agree.
+**Strength** Moderate for "noise" (five seeds, two measures disagreeing); strong for the method lesson.
+**Lesson** Fixing on one seed finds causes; only other seeds show whether they hold. (Owner's rule of 27 Dec: fix on one seed,
+then test all - this entry is why the second half matters.)
+
+### 346. Why they die of thirst in a valley with water: they cannot see it, hear it, remember it, and the lasting water is not in the world - 24 Dec 2026
+
+**Version.** Commit `25d6b54` (written up 27 Dec 2026 from the folder). A diagnosis; no prediction file.
+**Data.** `data/findings/346-thirst/RESULT.md`.
+**Test** Seed 15, where 18 of 25 died of thirst; measured at the start and over 3 days.
+**Result** Water covers 427 of 48,000 squares (0.9%). Median sight 4.9 squares (1,220 m); median distance to water 7.1 squares
+(1,768 m); 9 of 25 founders could see water at all; the water sense lit in 0 of 7,105 person-steps over 3 days. Four ways to find
+water were all off as declared gaps: hearing a river (`water-hear`), remembering a drink (`water-strength`, `water-trust`), and
+water that never dries (`springs`, `tree-holes`).
+**Interpretation** Each gap was honest on its own, but together they meant hominins had no means of finding water except luck.
+The gate reports gaps one at a time, so a whole ability can be missing while every entry reads as careful.
+**Strength** Moderate: one seed, clear measurements.
+**Lesson** Add up the gaps by what they take away, not one by one. No values were chosen with thirst deaths as the target.
+
+### 354. The dream (founders who know the valley, `--dream-years 1`): the knowing band still died out inside its own year, childless - 24 Dec 2026
+
+**Version.** Commit `25d6b54` (written up 27 Dec 2026 from the folder; it had never been logged here).
+**Data.** `data/findings/354-dream/` (`RESULT.md`, `result-seed11-dream1.json`, `prediction-written-before.txt`).
+**Added** Nothing new: entry 312's `--dream-years`, the owner's design - the founders see what everything is, their children are
+born raw and learn from them, and the measured world starts with those children.
+**Test** Seed 11, real-world preset, real year (yearDays 365), one dream year, then 365 measured days.
+**Result** Children of the dream alive at the handover 0; hominins alive when the measured world began 0; births 0. The knowing band
+died out inside the dream year. Other animals came through thinned (3 of 20 plant-eaters, 1 of 6 hunters, 2 of 24 fish).
+Predictions (written before): the dream really runs (90%) - right; no dream children (70%) - right; the knowing band outlives the
+unknowing one (75%) - not measured (the run did not record when the band died); any births one or two (80%) - none; the band
+survives the dream year (60%) - WRONG; the energy books balance (95%) - not reported.
+**Interpretation** Handing the founders full knowledge did not keep them alive a year. So ignorance of the valley was not what
+was killing them. The dream cannot be tested until a band lives long enough to raise a child.
+**Strength** Weak: one seed, and the band's day of death was not recorded.
+**Lesson** Instrument the dream band's own deaths next time; a zero at the end hides when and why.
+
+### 355. Why no child was born: gestation (226 days) is longer than the band lives (184 days on average) - 24 Dec 2026
+
+**Version.** Commit `25d6b54` (written up 27 Dec 2026 from the folder). A recording probe at the conception gate (`__MATE`).
+**Data.** `data/findings/355-mating-autopsy/RESULT.md`. An autopsy, not a test arm, so no prediction was written.
+**Test** Seed 11, real-world preset, 60 days, `--hunger-mate` 6 and 0.
+**Result**
+| step towards a birth | hunger-mate 6 | hunger-mate 0 |
+|---|---|---|
+| founders old enough to breed | 14 of 25 (6 female) | same |
+| matings | 932 | 1,483 |
+| matings in the fertile days | 104 | - |
+| conceptions | 1 | 0 |
+About 1.4 conceptions were expected from 4 females over about 1.7 cycles at 20% a cycle (Deschner & Boesch 2007); one happened.
+Each step of the mating path matched its evidence. Pregnancy lasts 226 days; bands in entry 345 lasted 158, 108, 352, 210 and 94
+days, so in four of five worlds no birth was possible at all.
+**Interpretation** Births were not blocked by the mating rules but by time: the band died before a pregnancy could finish. The
+only number that mattered was how long a band survives.
+**Strength** Moderate: the arithmetic is simple, but it rests on one probe seed and on entry 345's five worlds.
+**Later** Entry 392 (25 Dec) counted 48 births in a one-year seed-11 run and called the "no child is born" premise false; that day
+also found the year clock mixed up between engines (entry 389), so which clock that run used needs checking. On the real year
+(entry 402, 26 Dec) nobody was born in six worlds, as this entry's arithmetic predicts.
+
 ### 398. Dusk nesting, driven by the light: sleep up a tree from 12% to 63%; 11 deaths against 15 in 60 days (one seed) - 26 Dec 2026
 
 **Version.** Branch `patchy-rain`, commit `20b549b`; switches `--dusk-nest` (off by default) and `--daylight` (in the real world).
