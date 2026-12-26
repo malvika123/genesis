@@ -6191,6 +6191,58 @@ than the seed-to-seed spread seen in entry 345 (258 days), so other seeds must a
 **Next** Run the same two arms on seeds 12-15; try the three assumed strengths at both ends; then look at predator deaths, which are
 now the largest cause.
 
+### 406. Who the predators catch, and how: the band is not a band - 91% of attacks find an ape with no other adult within about 750 m; attacks come about 15-25 times too often and kill about 3 times too often - 27 Dec 2026
+
+**Version.** Branch patchy-rain, commit `34a9408` (a recording-only probe, `globalThis.__PK` in `src/sim.js`; it draws no random
+numbers).
+**Data.** `data/findings/406-predator-kills/` (`result-seed11.json`: every try with its circumstances, plus how the adults spent
+their time; `run.js`, `run.log`, `prediction-written-before.txt`).
+**Added** Nothing that acts. For every time a hunter goes for a hominin, the probe records: day or night where the ape is, asleep or
+not, up a tree or not, how many awake adults are within one square (250 m) and how many adults are within three, which hunter,
+whether others of its kind helped, the ape's age and weight, and the outcome (missed, killed outright, or bitten to death later).
+It also counts how the adults spent their time (at night, asleep, up a tree, with no awake adult beside them), so a share of kills
+can be set against a share of time.
+**Real-world basis** (the target, written before the run; `docs/REVIEW-AND-READING-DEBT.md`). Each chimpanzee at Taï, the worst
+known site, is attacked by leopards 0.30-0.60 times a year and killed at 0.055 a year; only 9-18% of attacks kill (Boesch 1991,
+pp. 229-236). Gombe is about 0 (Goodall 1986, Table 5.9). The median primate population loses about 3% a year (Isbell 1994,
+citing Cheney & Wrangham 1987). Hominins and baboons are dangerous prey because the whole band answers an attack, so predators
+win at night, at sleeping places or on a straggler (Brain 1981, p. 270). At Taï a screaming chimpanzee brings the others running
+(9 chases, 11 rescues in 5 years).
+**Test.** Seed 11, the real world + dusk-nest + hunger-law + dig-net + give-up (exactly entry 404's arm B), real year, until they
+died out. Run side by side with entry 405, both niced.
+**Result.**
+- **The world repeated 404 B exactly:** died out on day 344, 16 killed by predators, 6 by thirst, 2 by hunger, 1 by wounds. The probe
+  changed nothing.
+- **35 tries, 16 kills** (15 outright, 1 bitten to death later; 19 missed). Over 4.6 adult ape-years, that is **7.6 tries and 3.5
+  kills per ape per year**, against a real 0.3-0.6 tries and 0.055 kills. Each attack **kills 46% of the time**, against 9-18%.
+- **Alone:** in 34 of 35 tries no awake adult was within one square (250 m), and in 32 of 35 no adult at all was within three (about
+  750 m). Through the year, adults spent **89% of their time with no awake adult beside them**. Only one try had a helper beside
+  the victim, so whether helpers make any difference could not be measured.
+- **Asleep:** 31% of tries and 31% of kills were on a sleeping ape, while adults slept 44% of their time, so **sleep was if anything
+  safer** than waking. Asleep at night on the ground: 9% of tries (6% of kills), about its 14% share of time.
+- **Up a tree:** 3 tries (9%), 1 kill (6%), with 31% of time spent up a tree. Trees protect.
+- **Day or night:** 51% of tries and 56% of kills were on an awake ape in daylight.
+- **Which hunter:** at the start there were 2 each of hyena, leopard, sabre-tooth (*Megantereon*), *Dinofelis* and *Homotherium*.
+  Leopards made 22 of 35 tries and 9 of 16 kills. Every hunter hunted alone (no pack help in any try).
+- **Victims** were aged 1 to 41: 6 of 16 were under 13.
+**Predictions scored** (`prediction-written-before.txt`). The world repeats 404 B: right (95%). Most kills awake in daylight: right,
+56% (60%). Awake adults beside make no difference: **could not be tested**, only one try had a helper (70%). Most kills alone but no
+more than the time share: right, 94% of kills against 89% of time (55%). One hunter makes more than half the kills: right, leopards
+9 of 16 (50%). Kills up a tree under 15%: right, 6% (80%). Five of five that could be scored were right.
+**Interpretation.** The sleeping place is not the main weak spot: they are caught awake, in daylight, and almost always alone. The
+band is not acting as a band. Most of the time each adult forages hundreds of metres from the nearest other adult, so no warning
+call, rescue or shared defence could reach the victim even if one existed. Real chimpanzees also split up to forage, but they keep in
+earshot and the others run in when one screams (Boesch 1991, p. 236). Two things are out of line with the record, and both are big:
+(1) far too many attacks, about 15-25 times the Taï rate, so hunters find lone apes much too easily, or there are too many hunters
+for the valley's size; (2) each attack kills about 3 times too often, because the victim is alone and nothing comes to help. The
+owner's idea of waking a sleeper with a call (light and deep sleep) stays worth building, but this run says it is not where most
+deaths come from.
+**Strength.** Weak to moderate: one seed and 35 tries, but the alone share (32-34 of 35) is far from chance, and the world repeated
+404 B to the digit.
+**Lesson.** Measure where the deaths come from before building a fix: the fix that seemed obvious (sleeping places, waking
+sleepers) is not where the deaths are. Next: why the adults spread out (does anything keep a hominin near the others while foraging?),
+then the 17 Nov rally design (`docs/design/defence.md`), and the hunter numbers against real densities.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
