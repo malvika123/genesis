@@ -6243,6 +6243,57 @@ deaths come from.
 sleepers) is not where the deaths are. Next: why the adults spread out (does anything keep a hominin near the others while foraging?),
 then the 17 Nov rally design (`docs/design/defence.md`), and the hunter numbers against real densities.
 
+### 405. Giving up on a spot on seeds 12-15: lasts longer in 3 of 4 seeds (one band reached 810 days), but nobody is born and predators still take the most - 27 Dec 2026
+
+**Version.** Branch patchy-rain, commit `0a3692d` era (`--give-up` as in entry 404). **Note:** run with the predator zone of 1 square
+that entry 407 found to be a scale bug, so predator numbers here are not the real-world ones.
+**Data.** `data/findings/405-give-up-seeds/` (8 `result-seed1X-*.jsonl`, `run.js`, `run.sh`, `run.log`, `prediction-written-before.txt`).
+**Added** Nothing new: entry 404's test, on the other seeds (the owner: fix on one seed, then test the rest).
+**Real-world basis.** As entry 404.
+**Test.** Seeds 12-15, `{ ...real world, dusk-nest, hunger-law, dig-net }`, 25 founders, real year, until they die out; arm A
+without `--give-up`, arm B with it; one world at a time, niced.
+**Result.** Day each band died out, A → B: seed 12 **369 → 544**; seed 13 **312 → 810**; seed 14 **302 → 179**; seed 15 **490 → 590**.
+Hunger deaths A → B: 11 → 9, 9 → 6, 10 → 8, 11 → 12. Predator deaths in B: 12, 13, 16, 10. Thirst: 0-5 everywhere. Births: none
+in any run.
+**Predictions scored.** B longer in at least 3 of 4: right, 3 of 4 (60%). B fewer or equal hunger deaths in every seed: **wrong**,
+seed 15 had one more (70%). The gain smaller in the thirst worlds 13-15: **wrong**, seed 13 gained the most (55%); these seeds turned
+out to be hunger worlds as well, with thirst killing 0-5. Predators the largest cause in B in most seeds: right, 3 of 4 (60%).
+Anyone born: right that nobody was (15%). Every run dies out inside 2 years: **wrong**, seed 13 B lasted 810 days (85%).
+**Interpretation.** Giving up on a poor spot helps in most worlds, as on seed 11, but not in all: seed 14 died faster with it, so the
+gain is real but uneven. Hunger is still the second killer and predators the first. No one is born in any world, so no band can
+last however long the adults live.
+**Strength.** Moderate for "helps in most seeds" (5 of 5 seeds counting 404); weak for any size of effect, and the predator numbers
+in all of these runs are distorted by the zone bug (entry 407).
+**Lesson.** One seed misleads on the size of an effect: seed 11's gain of 190 days ranged from -123 to +498 elsewhere.
+
+### 407. The predator zone was the globe's size in the valley: hunters were held within 250 m of each ape, and newcomers walked in beside them; fixed, it exposes a bigger fault (hunters crowd round the apes) - 27 Dec 2026
+
+**Version.** Branch patchy-rain; fix in `src/world.js` and `tools/experiment-core.js` (`densZone`: 18 squares in the valley, 1 on the
+globe, unless `--dens-zone` is typed); test `tests/dens-zone.test.js` (2 of 2 pass).
+**Data.** Short measurements only (scratchpad `cross.js`, `prey.js`, seed 11, 30 days); numbers below.
+**Added** A bug fix. Hunters are held at their real density per 100 km² in a zone round the hominins (`--real-densities`, on in the
+real world). The zone is meant to be about 4.5 km, the globe's 3×3 squares (entry 133; `tools/validate.js` passes `--dens-zone 18`).
+But the setting defaulted to 1 square everywhere, and the real-world preset never set it, so in the valley's 250 m squares any hunter more
+than about 1 km from all hominins was set aside, and newcomers were placed 1 square (250 m) from a hominin.
+**Real-world basis.** Leopards about 6.8, hyenas 7, the extinct cats about 1.4 per 100 km² (`dens` in `src/config.js`). At those
+densities real chimpanzees are attacked 0.3-0.6 times a year (Boesch 1991). The owner asked whether the predators are where real ones
+roamed.
+**Test.** Seed 11, real world + dusk-nest + hunger-law + dig-net + give-up, 30 days, the old zone against the fixed one.
+**Result.** Old zone: **no hunters at all in the valley on days 10 and 20**, the one there on day 30 on the same square as an ape; 3-4
+leopards and sabre-tooths walked in, 9 walked out, in 30 days. Fixed zone: hunters rise to **83 by day 30** (36 leopards and 44 hyenas
+walked in), most within 3 squares (750 m) of an ape, and 12 of 18 apes have died by day 30. In the first 10 days of the fixed world the
+hunters killed 87 animals, mostly antelope (about 2,600 kg), 14 monkeys and 3 apes, so apes are not their only food.
+**Predictions scored.** None written: a bug found while reading the code for entry 406's follow-up, measured, not a planned run.
+**Interpretation.** Both versions are wrong in opposite ways. The old one kept almost no hunters but dropped fresh ones beside the apes,
+which is why entry 406 saw attacks 15-25 times too often. The fixed one gives real numbers over a real area, and then the hunters
+gather round the apes. Real leopards at this density do not do that. Why they do here is the next question: what draws a hunter to a
+hominin (sight, smell, a learned easy meal), and whether hunters keep to their own habitat (newcomers are checked for temperature
+only, not tree cover; `src/creatures.js` `realDensities`). The fix is kept because it is the scale the design states; every
+real-world run before it carries the old fault.
+**Strength.** Moderate for the bug (read in the code, shown by a test and by the two measurements); the crowding is one seed, 30 days.
+**Lesson.** A number set for the globe's 3 km squares and carried into the valley's 250 m squares, the same family of error as the
+3-day year: check every distance and time setting against the square size and the year length.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

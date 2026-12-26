@@ -509,7 +509,11 @@ function buildWorld(cfg) {
   SOC.treeMin = cfg.treeMin ?? 0.4; // the cover a square needs for a hominin to climb a tree in it
   SOC.nestPull = cfg.nestPull ?? 1; // times the dusk pull to climb
   SOC.valleySpeed = cfg.valleySpeed ?? 12; // valley only: multiplies every kind's speed in squares per step (see sim.js)
-  SOC.densZone = cfg.densZone ?? 1; // squares around each hominin that hold their real share of hunters
+  // squares around each hominin that hold their real share of hunters. The zone is a DISTANCE, about 4.5 km (the globe's 3x3 squares, entry
+  // 133), so it is given in squares of the world in use: 1 on the globe, 18 in the valley's 250 m squares. BUG FIXED 27 Dec 2026 (entry 407):
+  // it was 1 everywhere unless --dens-zone was typed, and the real-world preset never typed it, so in the valley hunters were held within
+  // 250 m of each hominin, any hunter more than about 1 km from all of them was set aside, and newcomers walked in right beside them.
+  SOC.densZone = cfg.densZone ?? (cfg.valley ? 18 : 1);
   SOC.densTau = cfg.densTau ?? 5; // days over which a gap in the number of hunters is filled by newcomers (an assumption)
   SOC.rescue = cfg.rescue !== false; // newcomers from the wider population when a hunter kind is rare (off: the old closed world)
   SOC.rescueRate = cfg.rescueRate ?? 1; // newcomers a life-year while rare (an assumption)

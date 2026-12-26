@@ -412,7 +412,7 @@
     { key: 'treeMin', kind: 'num', def: 0.4, flag: 'tree-min', label: 'Tree cover a square needs for a hominin to climb a tree in it (0.4 was set for the globe\'s 3 km squares; an assumption)', min: 0.01, max: 1, cfg: true },
     { key: 'nestPull', kind: 'num', def: 1, flag: 'nest-pull', label: 'Times the dusk pull of a tree-sleeping ape up a tree (an assumption; real chimpanzees nest in trees on 88-97% of nights)', min: 0, max: 20, cfg: true },
     { key: 'valleySpeed', kind: 'num', def: undefined, flag: 'valley-speed', label: 'Valley only: multiplier on every kind\'s speed in squares per step (12 = the globe\'s km per step; an assumption)', min: 0.25, max: 24, cfg: true },
-    { key: 'densZone', kind: 'num', def: 1, flag: 'dens-zone', label: 'Squares around each hominin that hold their share of hunters (an assumption)', min: 0, max: 4, cfg: true },
+    { key: 'densZone', kind: 'num', def: undefined, flag: 'dens-zone', label: 'Squares around each hominin that hold their share of hunters: about 4.5 km, so 1 on the globe and 18 in the valley (entry 407)', min: 0, max: 40, cfg: true },
     { key: 'densTau', kind: 'num', def: 5, flag: 'dens-tau', label: 'Days over which newcomers fill a gap in hunter numbers (an assumption)', min: 0.5, max: 60, cfg: true },
     { key: 'rescue', kind: 'off', def: true, flag: 'no-rescue', label: 'Newcomers from the wider population arrive when a hunter kind is rare (off: a closed world, where a kind can die out for good)', cfg: true },
     { key: 'rescueRate', kind: 'num', def: 1, flag: 'rescue-rate', label: 'Newcomers a year for a rare hunter kind (an assumption; tested at 1 and 0.25)', min: 0, max: 12, cfg: true },
