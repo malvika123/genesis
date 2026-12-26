@@ -280,3 +280,36 @@ Notes in my own words, with page numbers. Chapter 14, "Who Were the Hunters and 
 together. Predators should mostly win (1) at night, (2) at sleeping places, (3) against a lone or straggling ape, and (4) against the
 young. A predator walking up to a band in daylight should usually be driven off. Test this against our deaths: when, where, alone or
 not, adult or young. Our seed-11 band has no children, yet lost 16 of 25 adults. Brain's numbers say adults were mostly too big.
+
+### Boesch 1991, "The effects of leopard predation on grouping patterns in forest chimpanzees", *Behaviour* 117:220-242 (read 27 Dec 2026, free PDF from the author's institute)
+
+Notes in my own words, with page numbers. Taï forest, Ivory Coast, Nov 1985 - Oct 1990, a community of about 60-80.
+
+- **How often (pp. 229-230).** 22 sure leopard-chimpanzee encounters in 5 years: 4 chimpanzees certainly killed, 6 adults wounded.
+  After correcting for the observers seeing only 36% of daylight, Boesch estimates each chimpanzee is **attacked 0.30-0.60 times a
+  year** and **killed at 0.055 a year (5.5%)**. Only **9-18% of attacks kill** (p. 236). Leopards would then cause 16-17 of 43 deaths
+  in 5 years (39%), the first cause of death at Taï. He says this is a high-predation site: the other study sites (Gombe, Mahale,
+  Wamba) report far fewer or no kills, partly because of lower leopard numbers (p. 235).
+- **Who (pp. 225-230).** Wounded: 2 adult males and 5 females (4 adult, 1 adolescent). Killed: an infant of 2, a juvenile female with
+  misshapen hands, and an old, sick adult female who had just lost her baby. The weak and the young are over-represented.
+- **When and where (pp. 225-226).** In daytime, often while a big, noisy group was spread over the forest. In 5 of 9 wounded or
+  killed, the victim belonged to a large party but was out of sight of the others when struck. One was attacked away from the group.
+- **Defence (pp. 223-226, 237).** Chimpanzees search for a leopard when they hear one, move towards it together and silently, and
+  chase it off noisily: 9 chases seen, and 11 rushes to help a chimpanzee giving alarm calls. In one case three mothers, then five
+  adult males, ran at once to a screaming female. She had 19 wounds but survived, and her 5-year-old son was untouched. The group then
+  licked and cleaned her wounds for hours. A rescue comes after the strike, so it can be too late against an ambush.
+
+### Isbell 1994, "Predation on primates: ecological patterns and evolutionary consequences", *Evolutionary Anthropology* 3(2):61-71 (free PDF on the author's university page)
+
+- **The usual rate (p. 62).** Citing Cheney & Wrangham (1987), the **median yearly predation rate in 24 primate populations was
+  about 3%** (range 0 to about 15%). Very high rates exist only in small species or special years: vervet monkeys at Amboseli at
+  least 45% in 1987 (p. 63), and grey mouse lemurs about 25% (p. 69).
+- **Big bodies (p. 63).** Great apes are not safe from predators, but their predation rates are quite low. The scanned PDF reads
+  "15%"; from "quite low" this is almost certainly "≤5%". Rates fall as body size rises.
+- **Who eats primates (p. 65).** Among the big carnivores of the Serengeti, only leopards made terrestrial primates a large share
+  (about 10%) of their diet. No primate was killed in more than 3 years of a lion study.
+
+**The real-world target this gives us (written 27 Dec 2026, before entry 406 runs).** For an ape the size of ours, predators should
+kill **about 0-6% of the adults a year**. Gombe is about 0 (Goodall 1986). Taï, the worst known chimpanzee site, is 5.5% (Boesch
+1991). The median for primates is about 3% (Isbell 1994). Entry 404 (seed 11, with give-up) lost 16 of 25 adults to predators in
+344 days, **about 64% in under a year, roughly 12 times Taï**. Most real attacks fail (Boesch: 82-91%), and the band runs in to help.
