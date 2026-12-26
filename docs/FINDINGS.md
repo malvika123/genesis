@@ -6152,6 +6152,45 @@ worlds, mixed: alone it did not help); weak for dig-net's size here (one seed, 1
 looked for `dead` when hunger and thirst deaths are marked `gone`). Rules copied from one animal to another carry their animal
 with them: two hunters' stomach rules were quietly running in the apes. And one seed is enough to find a cause.
 
+### 404. Giving up on a spot (`--give-up`): on seed 11 the band lasted 344 days instead of 154, and hunger deaths fell from 9 to 2; predators took the rest - 27 Dec 2026
+
+**Version.** Branch patchy-rain, commit `bb64eab` (`--give-up` built, off by default; `LAWS.forage`; tests/give-up.test.js).
+**Data.** `data/findings/404-give-up/` (`result-seed11-hunger-law+dig-net.jsonl`, `result-seed11-hunger-law+dig-net+give-up.jsonl`,
+`run.js`, `run.log`, `prediction-written-before.txt`).
+**Added** A hominin grows fed up with a spot that pays less than foraging usually pays it, and feels a pull to move on. It is a
+pull weighed against everything else, never a command, so an ape can still choose to stay (the owner: "its still a choice").
+Charnov's marginal value theorem (1976, Theor Popul Biol 9:129-136): leave a patch when its yield falls below the habitat's average.
+How fast the average is learned (2 days), how many tries on a spot before judging it (4) and how strong the pull is (6) are
+ASSUMPTIONS (docs/ASSUMPTIONS.md, "Giving up on a spot").
+**Real-world basis** Probe 8 of entry 403: every hunger death spent its last two days digging roots on one square, never moving, with
+fruit 1-8 km away and still on 2,600-4,900 squares of the valley. Roots counted as "food at hand", so nothing pushed them off.
+**Test** Seed 11 only (the owner's rule: fix on one seed, then test the rest). Real-world preset + dusk nesting + `--hunger-law` +
+`--dig-net`, 25 founders, real year (yearDays 365), run until they died out. Arm A without give-up, arm B with it.
+**Result**
+| | A: without | B: with give-up |
+|---|---|---|
+| alive at day 60 | 13 | 14 |
+| alive at day 120 | 2 | 9 |
+| alive at day 150 | 1 | 5 |
+| died out on day | 154 | 344 |
+| hunger deaths by day 120 | 8 | 2 |
+| hunger deaths, all | 9 | 2 |
+| predator deaths, all | 7 | 16 |
+| thirst deaths, all | 6 | 6 |
+| wounds / illness | 2 / 1 | 1 / 0 |
+| births | 0 | 0 |
+Feeding with give-up stayed at 5-7.4 hours a day while the band was alive (Gombe chimpanzees: 35-65% of the waking day).
+Predictions (written before): B lasts longer (65%) - right; B has fewer hunger deaths by day 120 (60%) - right, 2 against 8; thirst
+or predators take a bigger share in B (50%) - right, predators 16 of 25 against 7; anyone born (20%) - no one; both die out inside
+2 years (75%) - right. 5 of 5.
+**Interpretation** Being stuck on a poor spot was a real cause of the hunger deaths: with a pull to move on, hunger almost stopped
+killing. The band still died out inside the year, now mostly to predators (16 of 25), and no one was born. Hunger was one missing
+piece, not the only one.
+**Strength** Weak: one seed, one run per arm, and three assumed strengths not yet tried at both ends. The gap (190 days) is smaller
+than the seed-to-seed spread seen in entry 345 (258 days), so other seeds must agree before this counts.
+**Next** Run the same two arms on seeds 12-15; try the three assumed strengths at both ends; then look at predator deaths, which are
+now the largest cause.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
