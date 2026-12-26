@@ -1,0 +1,20 @@
+Entry 409 - does the inborn pull toward others (--follow) keep them together, and does that save them? Written 27 Dec 2026 BEFORE the run.
+
+Why: entry 406 found 32 of 35 attacks on an ape with no other adult within 750 m; adults spent 89% of their time with no awake adult
+beside them. Real chimpanzee mothers at Gombe are alone (with their young) 40-70% of the time, males far less; the open-country
+Fongoli community sometimes travels as one party. --follow exists (entry 161: at 10 it kept 10-11 clusters instead of 46) but is
+off in the real world; its own note says to run it at both ends, 0.5 and 3. Entry 408: the hunters are not drawn to the apes.
+
+The run: seed 11, real world (now with the fixed predator zone, dens-zone 18) + dusk-nest + hunger-law + dig-net + give-up, follow
+0, 0.5 and 3, until they die out, with entry 406's recording probe.
+
+Guesses (mine, before any number):
+- 75% follow 3 lowers the time spent with no awake adult beside them, from about 89% to under 70%.
+- 50% follow 0.5 makes no clear difference to that time (within 5 points of follow 0).
+- 55% follow 3 lasts longer than follow 0.
+- 60% predator deaths still the largest cause in every arm.
+- 70% even at follow 3, most attacks (over half) still find an ape with no awake adult beside it.
+- 90% nobody is born in any arm.
+What would change the plan: if being together does not lower the kill per attack, the rescue pull and alarm call matter more than
+cohesion; if follow 3 keeps them together and they still die as fast, nothing in the band acts on an attack yet (expected until the
+rescue pull exists).
