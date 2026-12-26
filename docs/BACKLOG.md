@@ -2307,3 +2307,47 @@ gift if the run that uses them says so; the question is what the band looks like
 
 **NEXT:** causes of death split by age (adults apart from children), and the same run with `--cross-alarm` and
 `--confront` on, against the same seed. Entry 394's targets stand for the children and are now met.
+
+## THE 0.14% RAIN LEAK, FOUND: SRK is normalised against a sum the field does not hold (26 Dec 2026, entry 396)
+
+Entry 386 recorded this as "cause not found" and wrongly suspected the test. **The test was right throughout.**
+Reproduced at seed 3: worst relative error **1.439174e-3 at raining step 94**, matching the test's figure to
+seven digits.
+
+**WHAT IS TRUE, measured, not reasoned:** at the bad step both worlds draw the SAME `VRAIN`
+(1.2301168804e-5, logged from inside an instrumented copy), the field is built and applied exactly once, and the
+field's own normalisation checks out - `mean * SRK = 1.000000000000`.
+
+**WHERE IT GOES WRONG.** The delivered rain holds exactly two values, as designed:
+
+```
+dry  6.6892508e-6  x 34962      ratio dry/wet = 0.24400 = stormBg, correct
+wet  2.7414962e-5  x 13038      48,000 squares in total, none missing
+```
+
+Those counts give a true field sum of **21,568.73**. The `sum` that `SRK = n / sum` was computed from was
+**21,537.73** - short by **31.0**, which is about **41 squares**. And
+`2.228646906 / 2.22544 = 1.001440`, **exactly the observed error**.
+
+**So `SRK` is normalised against a sum that is not the sum of the field it is then applied to.** Too much rain
+when the stored sum runs low, too little when it runs high - which is why entry 386 saw the error in both
+directions and could not read it as a leak.
+
+**WHAT IS RULED OUT, each checked:** the rain loop covers all n squares with no `continue` and writes every one;
+`RAIN` is written in exactly one place (`weather.js:388`); all four factors of `VRAIN` are deterministic
+(record by tick, a settings scale, a cached constant, the orbital cycle); the field is built once per step;
+float32 rounding is ~1e-8, four orders too small; and no code writes `SRAIN` after `stormRainField` returns.
+
+**WHAT I HAVE NOT FOUND:** which 41 squares, and why the accumulated `sum` disagrees with the stored field when
+the accumulation reads the values back out of the store on purpose (`weather.js:293`, with a comment saying so).
+That is the next person's starting point, and it is a narrow one.
+
+**TWO WRONG CALLS OF MINE ON THIS ONE DEFECT, both withdrawn.** First: "patchy rain does nothing" - measured only
+the total, which the feature preserves BY DESIGN. Second: "the test is wrong, the worst error is 4e-8" - my probe
+was broken by a `sed` edit that stopped its loop after two steps, so it never reached step 94. **The test said
+the area-average moves, and the area-average moves.**
+
+**STILL NOT TO BE MERGED.** This is the only thing holding back attraction (393), the stale-grid fix (390), both
+Codex branches, and entries 386-396. If it is not worth another night, the honest alternative is to mark these
+two tests as known failures WITH THE MEASURED SIZE AND CAUSE RECORDED HERE, release the rest, and return to it -
+not to loosen the tolerance, which would hide a real 0.14% behind a number chosen to pass.
