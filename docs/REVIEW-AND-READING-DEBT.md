@@ -248,3 +248,35 @@ Notes in my own words, with page numbers, for the predator work after entry 404.
 behind almost 40% of adult deaths at Tai). But it shows apes are not easy prey: they mob big cats with sticks and stones. Our seed-11
 band lost 16 of 25 to predators in under a year, with no group mobbing at all. Check against `--confront` (off, no reason given) and
 the group-defence item in BACKLOG.
+
+### Brain 1981, *The Hunters or the Hunted? An Introduction to African Cave Taphonomy* (University of Chicago Press) - ch. 14 (read 27 Dec 2026, borrowed copy, archive.org)
+
+Notes in my own words, with page numbers. Chapter 14, "Who Were the Hunters and Who the Hunted?", pp. 266-274.
+
+- **Who did the eating (p. 266, Fig. 219).** Brain concludes that the hominin and monkey remains in the three Sterkfontein-valley caves
+  are carnivore food remains, not animals that went there to die. At each site the possible killers are the same set: leopard
+  (*Panthera pardus*), the false sabretooth *Dinofelis*, the sabretooth *Megantereon*, "normal" hyenas (brown and spotted) and the
+  long-legged "hunting" hyenas. Remains counted: Sterkfontein Member 4, 47 australopithecines (17 young); Swartkrans Member 1, 87 (58
+  young); Kromdraai B, 6 (all young).
+- **The leopard skull (pp. 266-269, Figs 221-222).** The two holes in the skull of a hominin child (SK 54, Swartkrans) match the spacing
+  of a fossil leopard's lower canines from the same deposit (SK 349). Leopards harried by hyenas carry prey up trees; trees grew over
+  the cave shafts, so the remains fell in.
+- **The young were taken most (p. 268, Fig. 224).** The bigger the primate species, the larger the share of young among its remains:
+  about 25% for the small monkeys, rising to 66.7% for *Australopithecus robustus* (36-68 kg adults). Brain reads this as a predator
+  choosing primates of about 13-45 kg, so adult hominins were mostly too big and their young were not.
+- **Primates are usually a small part of a leopard's diet (p. 270).** In a later layer (Swartkrans Member 2), with leopards hunting
+  normally on grassland, small antelope dominate and baboons are only 3% of the animals. The exception is sleeping sites.
+- **Why a band is dangerous prey (p. 270).** Hominins and baboons are dangerous to any predator, not because one of them is strong,
+  but because an attack on one brings the whole band down on it, unless the predator hunts at night or quietly takes a straggler
+  from the edge of the group.
+- **Sleeping sites are where primates die (pp. 271-273).** On Mount Suswa, Kenya, leopards kill baboons that sleep at the edges of
+  sinkholes. Baboons on the Transvaal highveld sleep in caves on cold winter nights and are afraid to leave them in the dark. Where
+  there are no sheltered sleeping sites, there are no resident troops.
+- **The turn came much later (p. 273).** By Swartkrans Member 5 (much later than 2.5 Ma) people had driven the cats out and lived in the
+  same chamber where their ancestors had been eaten, probably helped by fire and simple weapons. Robust australopithecines never made
+  that step.
+
+**What it means for us.** At 2.5 Ma our hominins belong to the hunted phase: no fire and no weapons, but a band that strikes back
+together. Predators should mostly win (1) at night, (2) at sleeping places, (3) against a lone or straggling ape, and (4) against the
+young. A predator walking up to a band in daylight should usually be driven off. Test this against our deaths: when, where, alone or
+not, adult or young. Our seed-11 band has no children, yet lost 16 of 25 adults. Brain's numbers say adults were mostly too big.
