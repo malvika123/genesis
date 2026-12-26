@@ -1,0 +1,20 @@
+Entry 410 - the attack scream, and the full kill record. Written 27 Dec 2026 BEFORE the run.
+
+Why: entry 406 found 15 of 16 kills silent and 32 of 35 attacks on an ape alone. The owner: "on top of their lungs they must call if
+they are being attacked" - mammal calls are innate patterns gated in the midbrain (Juergens 1994, 2002). Now a seized or bitten ape
+screams (105 dB at 1 m), and every kill is heard (a bug fix: outright kills were silent). Who hears and what they do is theirs; there
+is no pull toward a screaming friend yet (that is the rescue pull, still to build).
+
+The run: seed 11, real world (fixed predator zone) + dusk-nest + hunger-law + dig-net + give-up, scream off then on, until they die
+out. Every attack recorded: who, which hunter, where (tree cover, nearest climbable tree, nearest water), alone or not, what it was
+doing, hunger and thirst, day or night.
+
+Guesses (mine, before any number):
+- 95% with the scream on, there are at least as many screams as hunter strikes at hominins (the test of the switch).
+- 70% the scream alone changes survival little: the end day within 25% of the scream-off arm, because nothing pulls anyone toward it.
+- 65% most kills (over half) happen while the victim is eating or walking (foraging), not sleeping or drinking.
+- 60% in most kills there was a climbable tree within 2 squares (500 m) - so it is not for lack of trees that they die on the ground.
+- 55% most kills are within 2 squares (500 m) of water, where the hunters wait (entry 408).
+- 75% most kills are on an ape with no awake adult beside it.
+What would change the plan: if many kills come with friends beside the victim, the rescue pull is the next build; if they come far
+from any tree, cover and sleeping places need looking at first.

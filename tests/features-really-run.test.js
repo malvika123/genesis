@@ -11,7 +11,7 @@ const FEATURES = {
   malaria: 'malaria', helminths: 'helminths', snakes: 'snakes', 'carcass-disease': 'carcassDisease',
   cancer: 'cancer', 'kin-distress': 'kinDistress', 'effort-counts': 'effortCounts',
   'water-camp': 'waterCamp', orbital: 'orbital', 'gut-kcal': 'gutKcal',
-  'patchy-rain': 'patchyRain', 'mate-choice': 'mateChoice', 'dusk-nest': 'duskNest', 'founders-know': 'foundersKnow', daylight: 'daylight', 'hunger-law': 'hungerLaw', 'give-up': 'giveUp',
+  'patchy-rain': 'patchyRain', 'mate-choice': 'mateChoice', 'dusk-nest': 'duskNest', 'founders-know': 'foundersKnow', daylight: 'daylight', 'hunger-law': 'hungerLaw', 'give-up': 'giveUp', 'attack-scream': 'attackScream',
 };
 
 test('with every switch on, every feature really runs', () => {

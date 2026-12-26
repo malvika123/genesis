@@ -2127,7 +2127,9 @@ function sim() {
           let n1 = 0, n3 = 0;
           for (const o of ag) if (o !== t && o.sp === 0 && !o.dead && !o.gone && o.age >= o.S.mat) { const d = Math.max(Math.abs(dxw(o.x - t.x)), Math.abs(o.y - t.y)); if (d <= 1 && !o.asleep) n1++; if (d <= 3) n3++; }
           pkc = { day: (tick / DAY) | 0, hour: +(((tick % DAY) / DAY) * 24).toFixed(2), night: isNightAt(t.x) ? 1 : 0, asleep: t.asleep ? 1 : 0, up: t.up ? 1 : 0,
-            awakeAdultsNear1: n1, adultsWithin3: n3, hunter: a.S.n, pack: help, victimAge: +(t.age / TY).toFixed(1), victimHp: +t.hp.toFixed(0), victimKg: +bodyKg(t).toFixed(0), res: 'pending' };
+            awakeAdultsNear1: n1, adultsWithin3: n3, hunter: a.S.n, pack: help, victimAge: +(t.age / TY).toFixed(1), victimHp: +t.hp.toFixed(0), victimKg: +bodyKg(t).toFixed(0), res: 'pending',
+            name: t.name, fem: t.sex ? 1 : 0, founder: t.found ? 1 : 0, x: t.x, y: t.y, act: t.act, e: +t.e.toFixed(0), w: +t.w.toFixed(0), fear: +(t.fear || 0).toFixed(2),
+            localHour: +((((tick % DAY) / DAY + 0.5) % 1) * 24).toFixed(1) }; // entry 410: who, where, doing what (the valley clock: local = tick/DAY + 0.5)
           globalThis.__PK.push(pkc);
         }
         // Prey bigger than a hunter takes by preference (the owner, 14 Nov 2026: they may try, from hunger or boldness, and pay for it).
@@ -2155,6 +2157,10 @@ function sim() {
           t.cause = a.sp === 0 ? 'caught by a person' : 'killed by a predator';
           t.killedBy = a.S.n + (a.sp === 0 ? ' (caught)' : ''); // for the record (the ledger), changes nothing
           t.killer = a; // the carcass knows whose kill it is (A35)
+          seizedCall(t); // --attack-scream (entry 410)
+          // BUG FIXED 27 Dec 2026 (entry 410): a kill is loud (the comment below, Kruuk 1972), but only a victim that died of its bites LATER
+          // made the noise; one killed outright - 15 of the 16 hominin kills in entry 406 - died in silence. Now both are heard.
+          if (SOC.noises) { STRIKESND.push({ x: t.x, y: t.y, a, L: 100, f: 800, k: 'kill' }); if (globalThis.__SS) globalThis.__SS.killMade = (globalThis.__SS.killMade || 0) + 1; }
           if (a.sp === 2) t.eaten = gutOn(a) ? 0 : 0.6; // with a stomach, what it eats is counted below
           if (a.sp === 2) kills[t.sp]++;
           else if (t.sp === 1) {
@@ -2236,6 +2242,7 @@ function sim() {
                 : 1);
           t.painA = Math.min(1, t.painA + 0.8);
           ouch(t, 0.8, 'bitten');
+          seizedCall(t); // --attack-scream (entry 410): bitten, it screams at once
           t.rage = 1; // attacked, it is angry as well as afraid
           learnSight(t, 5, 0.15); // and now it knows what a hunter looks like
           t.ev[0] = 'it was bitten by a predator on day ' + dn;
@@ -3578,6 +3585,28 @@ function packMother(f) {
 // at night, and others of its pack who hear it often join in (a chorus); lions roar at night and at
 // dawn to claim their ground; deer and bison snort an alarm when they see a hunter and are afraid.
 // Hearers are told nothing about what a call means; they hear only how loud it is and from where.
+// --attack-scream (entry 410, the owner 27 Dec 2026: "on top of their lungs they must call if they are being attacked"). A creature seized or
+// bitten gives its kind's loudest call in that same moment: a hominin its scream (SND.voice[1], 105 dB at 1 m), a plant-eater its alarm call.
+// It is not a choice the brain weighs: mammal calls are innate patterns gated by the midbrain's periaqueductal grey (stimulating it gives
+// species-typical calls at short latency; blocking it silences them: Juergens 1994, 2002), and primate call types are "only slightly
+// modifiable fixed-action patterns". A kill takes minutes, not an instant (Kruuk 1972 found hyenas and lions by the noise of kills), so the
+// victim is heard even when it dies. Before this, 15 of 16 kills in entry 406 were made in silence. Who hears it, and what they do, is theirs.
+function seizedCall(t) {
+  if (!SOC.attackScream || t.sp === 3 || t.sp === 2) return;
+  used('attackScream');
+  if (globalThis.__SCR) globalThis.__SCR[t.sp ? 1 : 0]++; // diagnostics only (entry 410): screams given
+  if (t.sp === 0) {
+    const v = SND.voice[1];
+    CALLS.push({ x: t.x, y: t.y, k: 1, a: t, t: tick, L: v.L, f: v.f, w: null, word: SAYN[1], p: pitchOf(t) });
+    t.said = 1;
+    t.saidT = tick;
+  } else {
+    const s = SND.animal[2];
+    CALLS.push({ x: t.x, y: t.y, an: 2, a: t, t: tick, L: s.L, f: s.f });
+    t.callT = tick;
+    t.callK = 2;
+  }
+}
 function animalCalls(a, x, seeOwn) {
   if (!SOC.calls) return;
   if (a.asleep || a.age < a.S.mat * 0.5) return;
