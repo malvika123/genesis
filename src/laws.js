@@ -734,6 +734,26 @@ const LAWS = (() => {
       0.03
     )
   };
+  // --hunger-law (27 Dec 2026; the owner: "if food is there, i keep on stuffing"): how a hominin FEELS hunger from two signals, the
+  // body's store running down and the stomach stretching. The old rule multiplied them, (1 - store) x (1 - fill), which was written for
+  // hunters that gorge on a kill (A30) and was inherited by the hominin stomach: a half-full stomach halved hunger at any store, so an ape
+  // with a week of energy left and some fruit inside barely felt hungry, never reached the hunger-first boost, and starved among fruit
+  // (probes, 27 Dec 2026: felt hunger 0.28 at store 44%, stomach half full). Measured instead: stretch only cuts eating once the stomach is
+  // well filled, and going short of food dulls the stretch signal itself.
+  const hunger = {
+    fullFrom: v(
+      0.36,
+      'the share of the stomach that must be full before its stretch starts to damp hunger. Measured in people: a gastric balloon cut the meal eaten only from 400 mL up (p < 0.01; 0-800 mL tried), against a lean gastric capacity of about 1,100 mL (Geliebter 1988, Physiol Behav 44:665-668; Geliebter et al. 1988, Am J Clin Nutr 48:592-594): 400 / 1,100 = 0.36. A balloon is not food, and well-fed people may not want food until the stomach is nearly empty (Sepple & Read 1989, Appetite 13:183-191), so the range is wide',
+      0.2,
+      0.5
+    ),
+    deprivedDamp: v(
+      0.5,
+      'ASSUMPTION (docs/ASSUMPTIONS.md, hunger law): how much a run-down store weakens the stomach-stretch brake, at an empty store (0: not at all; 1: an empty store ignores a full stomach). The direction is measured: food restriction lowers the response of gastric tension receptors to stretch, and fasting strengthens ghrelin\'s damping of them (mice: Kentish et al. 2012, J Physiol 590:209-221); ghrelin rises before meals in people (Cummings et al. 2001, Diabetes 50:1714-1719). The SIZE in a primate is not measured, so both ends are to be run',
+      0,
+      1
+    )
+  };
   const nest = {
     startLux: v(
       8000,
@@ -766,7 +786,7 @@ const LAWS = (() => {
       1
     )
   };
-  return deep({ phys, fall, fruitKinds: FRUITKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness, attract, light, nest });
+  return deep({ phys, fall, fruitKinds: FRUITKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness, attract, light, nest, hunger });
 })();
 const LV = (o) => o.v; // the value of a law entry
 // which areas run under the laws (--laws, and --laws-mask to switch areas one at a time for attribution tests): body 1, food 2,

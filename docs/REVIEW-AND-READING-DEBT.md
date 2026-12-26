@@ -204,3 +204,19 @@ borrowed Internet Archive copy (in-book search snippets plus pp.555-556 read who
 - For our sort (owner's rule): INSTINCT for everyone - the alarm/startle sound (huu, wraaa) and the urge to display at a big
   danger; LEARNED, to be found - what deserves a call, throwing and clubbing as skills (practised by the young for years), where
   to nest. The "Kortlandt" reference in the list above is now found: Kortlandt 1962, 1963, 1967; Albrecht & Dunnett 1971.
+- Feeding (ch.10, pp.236-242, read 27 Dec 2026 for the hunger question, notes in my own words):
+  - Time spent feeding (p.240, Fig.10.3 p.241): in full-day follows (nest to nest) during 1978, adult males and females fed
+    about 35-65% of the day, month by month, highest in May-July when the main foods needed long handling. Riss & Busse
+    1977: one adult male fed 67.5% of the time over 20 days on slow foods (hard pods, palm nuts, tiny berries) and 49.8% over
+    the next 30 days on quick foods (figs, other soft fruit, leaves). So a wild chimpanzee feeds roughly 5-8 hours of a
+    12-13 hour waking day.
+  - What lowers feeding time (p.241): large parties (adult males), the first day of a consortship, competition over a female
+    in oestrus, boundary patrols; very sick animals and new mothers eat little or nothing.
+  - Finding food (pp.236-237): they mostly return to foods eaten that day or the day before; they find "new" ripe foods while
+    travelling, by fallen fruit on the ground, by hearing others feed or call, by watching baboons, birds or monkeys; they keep
+    good mental maps and go straight to known trees and termite mounds; food calls draw others to a rich tree.
+  - Handling (pp.237-240): fruit picked by colour, softness and smell, often squeezed or sniffed first; a wadge of skin and
+    seeds sucked for ten minutes or more; hard shells smashed on a branch or rock; palm pith needs much effort. Most food is
+    eaten where it is found; near the end of a bout some carry a laden branch to a comfortable spot (p.240).
+  - For our sort (owner's rule): the drive to eat when hungry and food is in reach = INSTINCT; which foods, where the trees are,
+    and how to open hard foods = LEARNED. Our hominins feed about 2.3-2.7 hours a day (probe, 27 Dec 2026): under half of this.

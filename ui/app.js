@@ -246,7 +246,12 @@ function thoughtText(a) {
 }
 function feelingsText(a, S) {
   const f = [];
-  if (a.e < 65) f.push(a.e < 35 ? 'very hungry' : 'hungry');
+  if (SOC.hungerLaw && a.sp === 0 && homGutOn(a)) {
+    // --hunger-law: what it FEELS, from its store and its stomach together (LAWS.hunger), not the store alone
+    const fh = feltHunger(a), st = gutFill(a);
+    if (fh > 0.35) f.push((fh > 0.65 ? 'very hungry' : 'hungry') + (st > 0.36 ? ' even with food in its stomach' : ''));
+    else if (a.e < 65 && st > 0.36) f.push('full in the stomach, though its body is running low');
+  } else if (a.e < 65) f.push(a.e < 35 ? 'very hungry' : 'hungry');
   if (a.w < 65) f.push(a.w < 35 ? 'very thirsty' : 'thirsty');
   if (a.sl > 0.5) f.push(a.sl > 0.8 ? 'exhausted' : 'sleepy');
   if (raining(idx(a.x, a.y)) && a.sp !== 3) f.push('wet');

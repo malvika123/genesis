@@ -257,6 +257,7 @@ const SOCIAL = {
 // Numbers we would need before the thing they govern can honestly be switched on. Each is a real gap, not a default.
 const NEEDS_A_VALUE = {
   'dusk-nest': 'nesting at dusk (entry 398, 26 Dec 2026): built and tested; its first measurement is entry 398 and its effect over a real year is still to be run. The strength of the settling urge (nest.pull) is not measured by any study: an assumption run at both ends',
+  'hunger-law': 'hunger as felt (entry 403, 27 Dec 2026): built and tested; its effect over a real year is entry 403, still to be run. How much a run-down store weakens the stomach brake (hunger.deprivedDamp) is measured in direction only (mice: Kentish et al. 2012), not in size',
   'mate-choice': 'attraction (entry 393, 25 Dec 2026): built and tested; its effect on births over a real year is still to be run. No study gives a coefficient for how much familiarity cancels attraction (attract.famAversion)',
   croc: 'how often a crocodile strikes a hominin at the water: no published rate found',
   'taste-curious': 'how strong the young\'s pull to try an unfamiliar food is (range 0-5 registered, both ends to be run)',

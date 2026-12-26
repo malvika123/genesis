@@ -1,0 +1,21 @@
+Entry 403 - hunger as felt (--hunger-law). Written 27 Dec 2026 BEFORE any run with the switch on.
+
+Why: in 402 every real-year world died in 4-14 months, hunger first. Probes (27 Dec) showed food is not short: hungry apes stood on
+fruit and ate on about 1 step in 7. The cause was the inborn pull: felt hunger = store-hunger x stomach-emptiness (a hunters' rule,
+A30) halved hunger at a half-full stomach (0.28 felt at store 44%), so the hunger-first boost and the root pull never fired, and they
+fed about 2.4 hours a day against 5-8 for wild chimpanzees (Goodall 1986, pp.240-241). The new law: the stomach damps hunger only
+past fullFrom (0.36, Geliebter 1988), and a run-down store weakens that brake (deprivedDamp 0.5, an assumption; Kentish et al. 2012).
+
+World: { ...R.ON, 'dusk-nest': true, 'hunger-law': true }, 25 founders, real year (yearDays 365), until they die out or 5 years or
+2 hours of laptop time. Comparison: 402's dusk-nest arms, the same world with the switch off (seeds 11, 12, 13: died out at days
+257, 146 and 434; hunger 15, 14, 12 deaths). The off path is unchanged by this code.
+Arms: ON at the defaults, seeds 11, 12, 13. Both ends on seed 11: deprivedDamp 0 and 1; fullFrom 0.2 and 0.5.
+
+Guesses (mine, before any number):
+- 70% that ON lasts longer than OFF on the same seed in at least 2 of the 3 seeds.
+- 60% that hours spent eating rise from about 2.4 a day to above 3.5 a day in the ON worlds' first 30 days.
+- 55% that hunger is still the top cause of death in at least 2 of the 3 ON worlds (other causes - predators, thirst - remain).
+- 25% that a child is born in at least one ON world.
+- 60% that deprivedDamp 1 lasts longer than deprivedDamp 0 on seed 11.
+- 80% that at least one of the ON worlds still dies out inside 2 years: more feeding should not by itself fix everything.
+What would prove me wrong: no change in eating hours (then the pull was not the bottleneck), or ON dying sooner than OFF.

@@ -545,3 +545,16 @@ These are not:
 | `light.overcastK` low end | thick storm cloud lets less through than the average overcast sky | 0.1 to 0.4 |
 | `light.seeFullLux`, `light.seeDimLux` | sight is full above 10 lux and night vision only below 0.01 lux, fading in log-light between (the human mesopic range is in luminance, not light on the ground) | 3-30; 0.003-0.03 |
 | rules, not laws | day 0 of a world is 1 January; a world starts at new moon; the moon's declination is opposite the sun's at full and the same at new (true to about 5 degrees); cloud is overcast where it rains and clear where it does not (no cloud record otherwise); no shade under trees | - |
+
+## Hunger as felt (27 Dec 2026, entry 403, `--hunger-law`, `LAWS.hunger`)
+
+Felt hunger = store-hunger x (1 - brake); brake = how far the stomach is filled past `fullFrom`, damped by `deprivedDamp` x store-hunger.
+`fullFrom` 0.36 comes from Geliebter 1988 (a balloon cut the meal from 400 mL of an 1,100 mL stomach). The direction of `deprivedDamp`
+is measured in mice (Kentish et al. 2012); its size is not.
+
+| law or rule | what is assumed | range run |
+|---|---|---|
+| `hunger.fullFrom` range | a balloon stands in for food; well-fed people may wait until the stomach is nearly empty (Sepple & Read 1989) | 0.2 to 0.5 |
+| `hunger.deprivedDamp` | at an empty store the stomach brake is halved | 0 to 1 |
+| rule, not law | the brake rises in a straight line from `fullFrom` to a full stomach; only hominins with a stomach (`--hom-gut`) use it; hunters keep A30 | - |
+

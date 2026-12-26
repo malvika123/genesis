@@ -49,7 +49,7 @@ const walk = (o, where) => {
     } else walk(v, where + '.' + k);
   }
 };
-for (const part of ['phys', 'rate', 'fall', 'illness', 'subst', 'species', 'kinds', 'families']) walk(LAWS[part], part);
+for (const part of ['phys', 'rate', 'fall', 'illness', 'subst', 'species', 'kinds', 'families', 'hunger']) walk(LAWS[part], part);
 note(numbers + ' numbers in the laws, of which ' + assumptions + ' are assumptions and ' + contested + ' openly contested');
 
 // --- the switches -----------------------------------------------------------------------------------------------
