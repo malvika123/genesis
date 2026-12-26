@@ -2497,3 +2497,9 @@ and i've heard the stomach also widens if we keep putting more food". Checked (s
 Design to check before building: the taste pull (tastePref x taste) no longer scaled by felt hunger; damped by a near-full stomach and by
 recent eating of the SAME food kind (a per-kind satiety that fades over hours); a new food kind is fresh. Laws path, off by default,
 both ends run. Instinct for all (taste in reach); nothing learned is handed to the born-here.
+
+## Giving up as an inherited trait (the owner, 27 Dec 2026) - after 404
+The owner: "its still a choice, that how some people dont give up and achieve success". --give-up is already a pull, not a command,
+and the learned brain can outweigh it. Next: make its strength (forage.giveUpPull) vary by an inherited persistence gene, mutated
+like the others, so selection decides between stubborn and easy-quitting apes. To verify first: individual and heritable differences in
+persistence (animal temperament studies; human twin estimates of grit, recalled as about a third heritable - not yet checked).

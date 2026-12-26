@@ -754,6 +754,33 @@ const LAWS = (() => {
       1
     )
   };
+  // --give-up (27 Dec 2026; the owner: "so give up is a option, when people give up, gets bored of doing it again and again"): leave a
+  // spot that has stopped paying. The rule (marginal value theorem): a forager should leave a patch when its intake rate there falls to
+  // the average rate for the habitat, travel included (Charnov 1976, Theor Popul Biol 9:129-136). Patch-leaving rules are found down to
+  // parasitic wasps, which give up as time passes without finding food (Waage 1979), so it is an inborn rule, given to everyone; where
+  // to go next is not given. Field tests back the direction of the rule better than its exact numbers (Nonacs 2001 review), so the
+  // strengths below are assumptions, run at both ends. Probe 8 (entry 403): starving apes dug one square of roots until they died,
+  // with fruit 1-8 km away.
+  const forage = {
+    habitatDays: v(
+      2,
+      'ASSUMPTION (docs/ASSUMPTIONS.md, give-up): over how many days an ape\'s sense of what foraging usually pays is averaged (the habitat rate of Charnov 1976, as each ape has felt it)',
+      0.5,
+      7
+    ),
+    hereSteps: v(
+      4,
+      'ASSUMPTION (docs/ASSUMPTIONS.md, give-up): how many 15-minute eating steps on one spot before it can judge the spot, and over how many its sense of the spot is averaged (4 = an hour)',
+      2,
+      12
+    ),
+    giveUpPull: v(
+      6,
+      'ASSUMPTION (docs/ASSUMPTIONS.md, give-up): how strongly a spot paying nothing against the usual pushes the ape off it - taken from eating and added to moving. Set below the full hunger pull to eat (about 14: sweetPull 8 + hunger-first 6), so a spot that still pays something is not left at once',
+      2,
+      12
+    )
+  };
   const nest = {
     startLux: v(
       8000,
@@ -786,7 +813,7 @@ const LAWS = (() => {
       1
     )
   };
-  return deep({ phys, fall, fruitKinds: FRUITKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness, attract, light, nest, hunger });
+  return deep({ phys, fall, fruitKinds: FRUITKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness, attract, light, nest, hunger, forage });
 })();
 const LV = (o) => o.v; // the value of a law entry
 // which areas run under the laws (--laws, and --laws-mask to switch areas one at a time for attribution tests): body 1, food 2,

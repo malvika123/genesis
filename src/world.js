@@ -460,6 +460,7 @@ function buildWorld(cfg) {
   SOC.mateChoice = !!cfg.mateChoice;
   SOC.daylight = !!cfg.daylight; // --daylight (26 Dec 2026): eyes and the sense of darkness follow the real light (LAWS.light)
   SOC.foundersKnow = !!cfg.foundersKnow; // --founders-know (26 Dec 2026): knowledge in built-in pulls goes to the founders only
+  SOC.giveUp = !!cfg.giveUp; // --give-up (27 Dec 2026, off): leave a spot that has stopped paying (LAWS.forage; Charnov 1976)
   SOC.hungerLaw = !!cfg.hungerLaw; // --hunger-law (27 Dec 2026, off): a stomach damps hunger only once well filled, and less when the store is low (LAWS.hunger)
   SOC.duskNest = !!cfg.duskNest; // --dusk-nest (26 Dec 2026): the light, not tiredness, sends an ape up a tree, and safety outranks eating after dark // --mate-choice (entry 393, off): attraction, not bond alone - it falls between those who grew up together (Pusey 1980) and rises toward an older female (Muller et al. 2006)
   SOC.patchyRain = !!cfg.patchyRain; // --patchy-rain (off): the day's recorded rain falls in moving storm cells, not on all 48,000 squares at once (weather.js)

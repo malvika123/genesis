@@ -252,6 +252,7 @@ function feelingsText(a, S) {
     if (fh > 0.35) f.push((fh > 0.65 ? 'very hungry' : 'hungry') + (st > 0.36 ? ' even with food in its stomach' : ''));
     else if (a.e < 65 && st > 0.36) f.push('full in the stomach, though its body is running low');
   } else if (a.e < 65) f.push(a.e < 35 ? 'very hungry' : 'hungry');
+  if (SOC.giveUp && a.sp === 0 && (a._gu || 0) > 0.5) f.push('fed up with this spot: the food here has stopped paying'); // --give-up
   if (a.w < 65) f.push(a.w < 35 ? 'very thirsty' : 'thirsty');
   if (a.sl > 0.5) f.push(a.sl > 0.8 ? 'exhausted' : 'sleepy');
   if (raining(idx(a.x, a.y)) && a.sp !== 3) f.push('wet');

@@ -1,0 +1,18 @@
+Entry 404 - giving up on a spot (--give-up). Written 27 Dec 2026 BEFORE any run with it on.
+
+Why: probe 8 (entry 403) showed every hunger death in seed 11 spent its last two days digging roots on one square, never moving,
+with fruit 1-8 km away and fruit still on 2,600-4,900 squares of the valley. The "food at hand stops the search" rule counts roots as
+at hand, so nothing pushed them off. The new rule (Charnov 1976): an ape grows fed up with a spot paying less than foraging usually pays
+it; a pull off the spot, weighed with everything else, never a command. Its strengths are assumptions (LAWS.forage).
+
+One seed while fixing (the owner, 27 Dec 2026). Seed 11, { ...R.ON, dusk-nest, hunger-law, dig-net }, 25 founders, real year,
+until they die out, 5 years or 2 hours. Arm A: without give-up. Arm B: with give-up. Both ends of the assumptions wait for the
+multi-seed confirmation.
+
+Guesses (mine, before any number):
+- 65% that B lasts longer than A (days until the last ape dies).
+- 60% that B has fewer hunger deaths than A by day 120.
+- 50% that thirst or predators take a bigger share in B (apes that walk more meet more danger and leave water).
+- 20% that anyone is born in either arm.
+- 75% that both arms still die out inside 2 years: a band of 25 losing adults this fast has more than one missing piece.
+What would prove me wrong: B no better than A, or B worse (walking away from roots into nothing).

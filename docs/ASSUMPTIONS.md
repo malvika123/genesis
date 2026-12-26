@@ -558,3 +558,15 @@ is measured in mice (Kentish et al. 2012); its size is not.
 | `hunger.deprivedDamp` | at an empty store the stomach brake is halved | 0 to 1 |
 | rule, not law | the brake rises in a straight line from `fullFrom` to a full stomach; only hominins with a stomach (`--hom-gut`) use it; hunters keep A30 | - |
 
+## Giving up on a spot (27 Dec 2026, entry 404, `--give-up`, `LAWS.forage`)
+
+The rule is Charnov's (1976): leave when the spot pays less than foraging usually does. That it is inborn rests on patch-leaving rules in
+insects (Waage 1979). Field tests support its direction more than its numbers (Nonacs 2001). Its sizes are not measured:
+
+| law or rule | what is assumed | range run |
+|---|---|---|
+| `forage.habitatDays` | the usual rate is what the ape felt over about 2 days of eating and walking | 0.5 to 7 |
+| `forage.hereSteps` | a spot is judged after 4 eating steps (an hour) and averaged over about that many | 2 to 12 |
+| `forage.giveUpPull` | a spot paying nothing takes 6 from the pull to eat and adds 6 to moving (full hunger pull about 14) | 2 to 12 |
+| rules, not laws | gross intake is compared, not net of the work of digging; the push is the same in every direction (where to go is not given); a new spot starts at the usual rate | - |
+
