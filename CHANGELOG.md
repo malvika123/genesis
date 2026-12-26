@@ -4,7 +4,8 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
-- **The predator zone fixed for the valley (27 Dec 2026, entry 407; tests/dens-zone.test.js):** hunters are held at real density within about 4.5 km of the hominins (18 valley squares), not 250 m; before, newcomers walked in right beside the apes. With the fix the hunters crowd round the apes, which is being investigated.
+- **Where the hunters are (27 Dec 2026, entry 408; recording only):** by water (72% of hunter-days within 500 m, against 22% at random) and near prey, not drawn to the apes; the fault is on the apes' side.
+- **The predator zone fixed for the valley (27 Dec 2026, entry 407; tests/dens-zone.test.js):** hunters are held at real density within about 4.5 km of the hominins (18 valley squares), not 250 m; before, newcomers walked in right beside the apes. With the fix, real hunter numbers kill the apes faster still; entry 408 found the hunters stay by water and prey, not drawn to the apes.
 - **Giving up on a spot on seeds 12-15 (27 Dec 2026, entry 405):** longer-lived bands in 3 of 4 seeds (up to 810 days), still nobody born.
 - **Who the predators catch (27 Dec 2026, entry 406; recording only):** on seed 11, 91% of attacks found an ape with no other adult within about 750 m; attacks came about 15-25 times as often as at Tai and killed 46% of the time against a real 9-18%; sleeping apes and apes up trees were safer than awake ones. The band does not act as a band.
 - **Giving up on a spot, `--give-up` (27 Dec 2026, entry 404; off by default; `LAWS.forage`; tests/give-up.test.js):** a hominin grows fed up with a spot that pays less than foraging usually does, and feels a pull to move on (Charnov 1976). Seed 11: the band lasted 344 days instead of 154 and hunger deaths fell from 9 to 2; predators took 16 of 25. One seed: the others come next.

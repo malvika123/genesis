@@ -1,0 +1,17 @@
+Entry 408 - why the hunters gather round the apes. Written 27 Dec 2026 BEFORE the run.
+
+Why: entry 407 fixed the predator zone (18 valley squares); hunters then rose to 83 by day 30, most within 750 m of an ape.
+Real leopards at these densities attack a chimpanzee only 0.3-0.6 times a year (Boesch 1991). Either the hunters are drawn
+to the apes themselves, or apes and hunters both gather at water and prey.
+
+The run: seed 11, real world + dusk-nest + hunger-law + dig-net + give-up, fixed zone, 40 days, recording only. For each hunter
+each day: squares to nearest ape, water, plant-eater; whether its tree cover fits its kind. The same at as many random squares
+in the zone.
+
+Guesses (mine, before any number):
+- 65% hunters are much closer to apes than random squares are (median under half the random median).
+- 55% hunters are also closer to water than random squares, but by less than they are closer to apes - so apes, not water, draw them.
+- 60% hunters are closer to plant-eaters than random squares.
+- 50% at least a fifth of hunter-days are in tree cover outside their kind's habitat.
+What would change the plan: if hunters are near apes only as much as near water and prey, the crowding is the real water-hole
+pattern and the fault is elsewhere (how easily they kill an ape); if they are near apes far more, something draws them to apes.

@@ -6266,7 +6266,7 @@ last however long the adults live.
 in all of these runs are distorted by the zone bug (entry 407).
 **Lesson.** One seed misleads on the size of an effect: seed 11's gain of 190 days ranged from -123 to +498 elsewhere.
 
-### 407. The predator zone was the globe's size in the valley: hunters were held within 250 m of each ape, and newcomers walked in beside them; fixed, it exposes a bigger fault (hunters crowd round the apes) - 27 Dec 2026
+### 407. The predator zone was the globe's size in the valley: hunters were held within 250 m of each ape, and newcomers walked in beside them; fixed, real hunter numbers kill the apes even faster - 27 Dec 2026
 
 **Version.** Branch patchy-rain; fix in `src/world.js` and `tools/experiment-core.js` (`densZone`: 18 squares in the valley, 1 on the
 globe, unless `--dens-zone` is typed); test `tests/dens-zone.test.js` (2 of 2 pass).
@@ -6281,18 +6281,48 @@ roamed.
 **Test.** Seed 11, real world + dusk-nest + hunger-law + dig-net + give-up, 30 days, the old zone against the fixed one.
 **Result.** Old zone: **no hunters at all in the valley on days 10 and 20**, the one there on day 30 on the same square as an ape; 3-4
 leopards and sabre-tooths walked in, 9 walked out, in 30 days. Fixed zone: hunters rise to **83 by day 30** (36 leopards and 44 hyenas
-walked in), most within 3 squares (750 m) of an ape, and 12 of 18 apes have died by day 30. In the first 10 days of the fixed world the
+walked in), and 12 of 18 apes have died by day 30. (A first glance at day 30 suggested most hunters were within 750 m of an ape; entry 408 measured it properly over 40 days and found they are not: corrected.) In the first 10 days of the fixed world the
 hunters killed 87 animals, mostly antelope (about 2,600 kg), 14 monkeys and 3 apes, so apes are not their only food.
 **Predictions scored.** None written: a bug found while reading the code for entry 406's follow-up, measured, not a planned run.
 **Interpretation.** Both versions are wrong in opposite ways. The old one kept almost no hunters but dropped fresh ones beside the apes,
-which is why entry 406 saw attacks 15-25 times too often. The fixed one gives real numbers over a real area, and then the hunters
-gather round the apes. Real leopards at this density do not do that. Why they do here is the next question: what draws a hunter to a
-hominin (sight, smell, a learned easy meal), and whether hunters keep to their own habitat (newcomers are checked for temperature
-only, not tree cover; `src/creatures.js` `realDensities`). The fix is kept because it is the scale the design states; every
+which is why entry 406 saw attacks 15-25 times too often. The fixed one gives real numbers over a real area, and the apes
+die faster still. Entry 408 then showed the hunters are not drawn to the apes, so the fault is on the apes' side. The fix is kept because it is the scale the design states; every
 real-world run before it carries the old fault.
 **Strength.** Moderate for the bug (read in the code, shown by a test and by the two measurements); the crowding is one seed, 30 days.
 **Lesson.** A number set for the globe's 3 km squares and carried into the valley's 250 m squares, the same family of error as the
 3-day year: check every distance and time setting against the square size and the year length.
+
+### 408. Where the hunters are: by water and prey, not drawn to the apes - so the fault is on the apes' side - 27 Dec 2026
+
+**Version.** Branch patchy-rain, after the predator-zone fix (entry 407; real-world preset `dens-zone: 18`). Recording only.
+**Data.** `data/findings/408-hunter-placement/` (`result-seed11.json`: 2,212 hunter-days and as many random squares; `run.js`,
+`run.log`, `prediction-written-before.txt`).
+**Added** Nothing that acts. Each day, for every hunter: squares to the nearest ape, to the nearest water and to the nearest
+plant-eater, and whether its square's tree cover fits its kind's habitat. The same at as many random land squares inside the zone
+(within 18 squares of a random ape), with the probe's own random numbers, never the world's.
+**Real-world basis.** The owner asked whether the predators are where real ones roamed. Real leopards at these densities attack a
+chimpanzee only 0.3-0.6 times a year (Boesch 1991).
+**Test.** Seed 11, real world + dusk-nest + hunger-law + dig-net + give-up, 40 days.
+**Result.**
+- **Not drawn to the apes:** the median distance from a hunter to the nearest ape was 11 squares (2.75 km), against 9 for a random
+  square; 19% of hunter-days within 3 squares of an ape against 12% for random squares.
+- **By water:** median distance to water 0 squares against 6; 72% of hunter-days within 2 squares (500 m) of water against 22%.
+- **Near prey:** median 3 squares to a plant-eater against 5.
+- **Habitat:** 6% of hunter-days in tree cover outside the kind's range; leopards 0%, hyenas 5%, *Homotherium* 11%, *Megantereon* 6%,
+  ***Dinofelis* 43%**. Every newcomer ARRIVES inside its cover (checked over 20 days: 0 of 77 outside the range with the 0.3 slack),
+  so *Dinofelis* walks out into the open by itself; a fix to the newcomer placement was written, made no difference, and was taken
+  back out.
+- Hunters numbered 20 on day 5, 66 on day 20 and 32 on day 40 as the apes died (25 → 7); every hunter present was a newcomer.
+**Predictions scored.** Hunters much closer to apes than random: **wrong** (65%). Closer to water but by less than to apes: **wrong**,
+far closer to water and not closer to apes (55%). Closer to plant-eaters: right (60%). At least a fifth of hunter-days outside
+habitat: **wrong**, 6% (50%). One of four right.
+**Interpretation.** The predators are about where real ones would be: by water and near their usual prey. They are not hunting the
+apes down. So the deaths come from the apes' side: they forage alone (entry 406), nobody warns or helps, and each attack kills too
+often. One open question about the hunters stays: *Dinofelis*, a woodland cat, spends 43% of its time in open grass. What pulls a
+hunter toward cover or away from it is a question for later. Both ends of the water pattern are worth checking against field data
+(how much of a leopard's or hyena's day is spent near water).
+**Strength.** Moderate: 2,212 hunter-days against a matched random sample, one seed.
+**Lesson.** A first glance at one day's numbers (entry 407's "most within 750 m") was wrong; a matched random comparison settled it.
 
 ## Open questions (next tests)
 
