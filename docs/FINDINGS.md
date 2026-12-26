@@ -5643,6 +5643,69 @@ The gate reports gaps one at a time, so a whole ability can be missing while eve
 **Strength** Moderate: one seed, clear measurements.
 **Lesson** Add up the gaps by what they take away, not one by one. No values were chosen with thirst deaths as the target.
 
+### 348. Tree holes switched on: thirst deaths fell from 54 to 8 over five seeds - but the holes never ran dry, so the result was retracted - 23-24 Dec 2026
+
+**Version.** Commit `25d6b54` (written up 27 Dec 2026 from the raw results; no RESULT.md was written).
+**Data.** `data/findings/348-treeholes/result-seed1[1-5].json`, prediction.
+**Added** `--tree-holes` on, with entry 347's holding time from the hole's measured depth (175 mm) and evaporation.
+**Test** Seeds 11-15, 365 days (real year), real-world preset; baseline entry 345's starve-0 arm (tree holes off).
+**Result**
+| seed | baseline: died out | tree holes: died out | thirst deaths, baseline / holes | hunger with holes |
+|---|---|---|---|---|
+| 11 | 158 | 172 | 2 / 1 | 15 |
+| 12 | 108 | alive at day 365 | 6 / 2 | 11 |
+| 13 | 352 | 296 | 15 / 1 | 9 |
+| 14 | 210 | alive at day 365 | 13 / 2 | 17 |
+| 15 | 94 | 108 | 18 / 2 | 14 |
+Person-years rose in every seed (4.05, 6.05, 4.21, 6.02, 3.01 against 3.50, 2.68, 3.68, 2.68, 1.12). Births 0 in all five.
+Predictions (written before): thirst deaths fall in seeds 13-15 (65%) - right; mean days above 184 (60%) - right; at least one seed
+worse (55%) - right (seed 13); the rest not scored in a result file.
+**Interpretation** Thirst nearly vanished, and the people saved then died of hunger and predators. But the holes were found to be
+bottomless: they never ran dry (`docs/BACKLOG.md`, the sand-bed note; `docs/FLAG-REGISTER.md`, `tree-hole-litres`), so the water
+was a gift, and the finding was withdrawn in commit `25d6b54` ("three of my own findings retracted").
+**Strength** None for the size of the effect (the water had no limit).
+**Lesson** A store that never empties is not a store; check that what is drunk is taken away.
+
+### 351. A pull to keep walking one way when thirsty (`--thirst-search`), at 3 and 10: run, but its results were not kept - 24 Dec 2026
+
+**Version.** Built with commit `25d6b54`; the code is in `src/sim.js` (`thirstSearch`, entry 351).
+**Data.** `data/findings/351-thirst-search/prediction-written-before.txt` only. No result files are in the folder.
+**Added** When thirsty, with no water in sight and already walking, a pull to keep going the same way (savanna baboons walk 2.8
+times further in the dry season; elephants' dry-season paths are straighter toward water). Entry 350 had measured 1.59 km walked a
+day to end 0.58 km from the start, and thirst deaths a median 1.77 km from a river.
+**Test** Seeds 11-15, 365 days, real-world preset, at 3 and 10 (as written in the prediction).
+**Result** Not recorded. Entries 354 and 355 count it among 36 runs with zero births, so it was run.
+**Interpretation** None can be drawn. `thirst-search` stays off in the real world.
+**Strength** None.
+**Lesson** A run whose numbers are not saved in its folder is a run lost: every runner must write its result file as it goes.
+
+### 353. The lean-tissue reserve at both ends of the fat range (3.6% and 8.6%): the fatter end lives longer in 3 of 5 seeds; the leaner end is indistinguishable from the baseline - 24 Dec 2026
+
+**Version.** Commit `25d6b54` (written up 27 Dec 2026 from the raw results; no RESULT.md was written).
+**Data.** `data/findings/353-body-reserve/result-seed1[1-5]-F0.0{36,86}.json`, prediction.
+**Added** `--body-reserve F`: a body fasts on its fat and lean tissue (Elia, Stubbs & Henry 1999; Hall 2008), about 17 days at 3.6%
+fat and 26 at 8.6% for a 40 kg body (fat range from bonobos: Zihlman & Bolter 2015), instead of a flat store of about 14 days.
+**Test** Seeds 11-15, 365 days (real year), real-world preset. Baseline: entry 345's starve-0 arm.
+**Result**
+| seed | baseline: died out on day | F 0.036 | F 0.086 | hunger deaths 0.036 / 0.086 | thirst deaths (both) |
+|---|---|---|---|---|---|
+| 11 | 158 | 158 | 1 alive at day 365 | 14 / 14 | 2 |
+| 12 | 108 | 108 | 313 | 10 / 12 | 6 |
+| 13 | 352 | 352 | 1 alive at day 365 | 9 / 6 | 15 |
+| 14 | 210 | 210 | 130 | 4 / 5 | 13 |
+| 15 | 94 | 94 | 127 | 3 / 2 | 18 |
+At 0.036 every seed matched the baseline to the day and to the person-year (3.505, 2.683, 3.677, 2.679, 1.117). Births 0 in all ten.
+Predictions (written before): the law fires in every seed (95%) - cannot be confirmed at 0.036; hunger deaths fall at both ends
+(80%) - WRONG; mean days above 184 at 0.086 (70%) - right (at least 260); thirst rises (65%) - WRONG (identical counts); zero births
+(75%) - right; seed spread larger than the arm gap (60%) - right; 0.086 not better everywhere (60%) - right (seeds 13 and 14);
+energy books (95%) - not recorded in these files.
+**Interpretation** Identical numbers at 0.036 mean that arm did not differ from the baseline at all: either the baseline already
+carried a 0.036 reserve (the real-world preset gained `'body-reserve': 0.036` in this same commit) or the law did not act at that
+end. Not resolved. At 0.086 the band lasted longer in 3 of 5 seeds, but its "survivors" at day 365 were single apes, and hunger
+deaths barely moved.
+**Strength** Weak: the low arm's identity with the baseline is unexplained.
+**Lesson** When an arm matches the baseline to the last digit, find out why before scoring it.
+
 ### 354. The dream (founders who know the valley, `--dream-years 1`): the knowing band still died out inside its own year, childless - 24 Dec 2026
 
 **Version.** Commit `25d6b54` (written up 27 Dec 2026 from the folder; it had never been logged here).
@@ -5681,6 +5744,29 @@ only number that mattered was how long a band survives.
 **Later** Entry 392 (25 Dec) counted 48 births in a one-year seed-11 run and called the "no child is born" premise false; that day
 also found the year clock mixed up between engines (entry 389), so which clock that run used needs checking. On the real year
 (entry 402, 26 Dec) nobody was born in six worlds, as this entry's arithmetic predicts.
+
+### 382 / 386. Patchy storm rain (`--patchy-rain`): the feature works and keeps the total, but the area-average leaks 0.14% - 25 Dec 2026
+
+**Version.** Commits `b1f76ba` and `a02c68f` (written up 27 Dec 2026 from `docs/BACKLOG.md`, entry 386).
+**Data.** `data/findings/382-patchy-rain/prediction-written-before.txt`; measurements in the BACKLOG section "PATCHY RAIN".
+**Added** The day's recorded rain is shared out over moving storm cells - 27% of the ground under a cell (Schumacher & Houze 2003),
+the rest at 0.244 of a cell's rate, cells about 10 km across moving about 13 m/s (Belachsen et al. 2017) - and lightning falls in
+proportion to the rain on each square.
+**Test** 30 simulated days, the switch off and on; the feature's own tests.
+**Result**
+| | off | on |
+|---|---|---|
+| the feature acted (`used`) | 0 | 37,920 |
+| total rain | 561,560 | 561,560 |
+| average wettest square | 0.0061 | 0.0136 |
+27.2% of the valley lay under a cell at a time (setting 0.27). Three of five tests pass. Two fail: the area-average moves by up to
+0.14% (the test demands 1e-9), and the lightning count.
+Predictions (written before): the area-average is exact (95%) - WRONG (0.14%); the other four were not yet measured.
+**Interpretation** The rain is redistributed as designed and the total kept. The 0.14% leak breaks "nothing created, nothing
+destroyed"; entry 396 traced it to a normalising sum the field does not hold (BACKLOG, "THE 0.14% RAIN LEAK, FOUND"). Not yet
+fixed. These two failing tests block the merge to `develop`, so they also keep the Research page from updating.
+**Strength** Moderate for the feature; the leak is real and open.
+**Lesson** Measuring the total to test a redistribution says nothing: the total is kept by design.
 
 ### 398. Dusk nesting, driven by the light: sleep up a tree from 12% to 63%; 11 deaths against 15 in 60 days (one seed) - 26 Dec 2026
 
