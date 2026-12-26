@@ -22,5 +22,6 @@ What would prove me wrong: no change in eating hours (then the pull was not the 
 
 AMENDMENT (27 Dec 2026, 00:45). Stopped by the owner's new way of working: "1 seed to fix the issue in it and then if things look good,
 then we test all other seeds". Finished: seed 11 ON (died out at day 702, but one lone ape from about day 250) and seed 12 ON (died out
-at day 132; OFF was 146). Seed 13 was stopped at day 30 and the four end-arms never ran. Nothing above is scored yet; the guesses
+at day 132; OFF was 146). CORRECTED 01:40: seed 13 ON had in fact finished (died out at day 161; OFF was 434); the run stopped was the first end-arm
+(deprivedDamp 0, at day 60: 13 alive); the other three end-arms never ran. Nothing above is scored yet; the guesses
 stand for the confirmation run across seeds, once seed 11 looks right.

@@ -5600,7 +5600,7 @@ first: find why adults starve within months before building anything else.
 
 **Version.** Branch `patchy-rain`; probes on `fc32322`; `--hunger-law` built in `56c80d2` (off by default; `LAWS.hunger`).
 **Data.** `data/findings/403-hunger-law/`: `probes/` (each script and its output; recording only, nothing in a world changes),
-`result-seed11-on.jsonl`, `result-seed12-on.jsonl`, `prediction-written-before.txt` with its amendment.
+`result-seed1[123]-on.jsonl`, `result-seed11-on-deprivedDamp0.jsonl` (stopped at day 60), `prediction-written-before.txt` with its amendment.
 **Added** The owner asked "why they dying of hunger?", then "if food is there, i keep on stuffing". A new rule for how hunger is
 felt, `--hunger-law`; and a set of probes into one world (seed 11, real world with dusk nesting, real year).
 **Real-world basis** Wild chimpanzees feed 35-65% of the waking day, about 5-8 hours (Goodall 1986, pp.240-241). A stomach
@@ -5628,7 +5628,8 @@ first). Then probe 8 on seed 11, 100 days: the last two days of every death, wit
 | hunger-law on | 4 | 10 | 5 | 6 | 0 | day 35 |
 | hunger-law + dig-net | 6 | 6 | 5 | 6 | 2 | day 76 |
 So the hunger law alone moved deaths from hunger to thirst (14 to 10, and 1 to 5) without more alive at about day 100.
-Until extinct with hunger-law on: seed 11 day 702 (but one lone ape from about day 250); seed 12 day 132 (402 off: 146). Eating
+Until extinct with hunger-law on, against 402's same worlds off: seed 11 day 702 against 257 (but one lone ape from about day
+250); seed 12 day 132 against 146; seed 13 day 161 against 434. So the hunger law ALONE was worse in 2 of 3 worlds. Eating
 rose to 6-9 hours a day among the survivors. Every hunger death, in both arms: its last two days digging roots on one square
 (about 80% of waking steps), felt hunger 0.99, NEVER moving, no fruit underfoot; nearest fruit 4-34 squares away (1-8.5 km) while
 the valley still held fruit on 2,600-4,900 squares; soil wet, so not a dry-ground failure. Two of them dug about 80 times in two
@@ -5639,8 +5640,8 @@ ape's hunger whatever its store; the new law lets the store win, as bodies do. (
 measured rate: `--dig-net` (entry 250's biggest gain) was never put in the real-world preset. (3) The "food at hand stops the
 search" rule counts roots as at hand for a hungry ape, so once on roots it has no urge to look elsewhere and digs until it dies.
 Real foragers leave a patch when it stops paying (marginal value: Charnov 1976) - the next thing to build and test on seed 11.
-**Strength** Strong for "food was there and eating worked" (several probes agree); moderate for the hunger law's effect (one or
-two seeds); weak for dig-net's size here (one seed, 100 days).
+**Strength** Strong for "food was there and eating worked" (several probes agree); weak for the hunger law's effect (three
+worlds, mixed: alone it did not help); weak for dig-net's size here (one seed, 100 days).
 **Lesson** Read what a counter counts before trusting it (twice in one night: the food-gain counter, and a death check that
 looked for `dead` when hunger and thirst deaths are marked `gone`). Rules copied from one animal to another carry their animal
 with them: two hunters' stomach rules were quietly running in the apes. And one seed is enough to find a cause.
