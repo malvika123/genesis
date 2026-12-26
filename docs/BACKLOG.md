@@ -2351,3 +2351,31 @@ the area-average moves, and the area-average moves.**
 Codex branches, and entries 386-396. If it is not worth another night, the honest alternative is to mark these
 two tests as known failures WITH THE MEASURED SIZE AND CAUSE RECORDED HERE, release the rest, and return to it -
 not to loosen the tolerance, which would hide a real 0.14% behind a number chosen to pass.
+
+## treeMin is NOT the main reason they sleep on the ground - prediction falsified (26 Dec 2026, entry 397)
+
+Prediction written first: `docs/design/prediction-tree-min.txt`. Honest clock (`yearDays: 365`), seed 11, 60 days
+(0.16 hominin years), real-world preset, 25 people.
+
+```
+tree-min   valley climbable   nights up a tree   alive at end   deaths   causes
+  0.4           3.0%               9.2%            15 of 25       10     predator 3, hunger 6, thirst 1
+  0.1          99.0%              23.4%             9 of 25       16     predator 2, hunger 11, thirst 2, wounds 1
+  0.05         99.1%              23.4%             9 of 25       16     (identical to 0.1)
+```
+
+**Prediction 1 FAILED:** I said nights up a tree would pass 60% at 0.1. They reached 23.4%. With 99% of the valley
+climbable they still sleep on the ground three nights in four. So the threshold was a small part, not the cause.
+My own falsification line applies: "nights up a tree stay low at 0.1 - then nestPull or the climb action is the
+blocker, not the threshold."
+**Prediction 4 held:** 0.05 is identical to 0.1.
+**Prediction 2 (predator deaths fall):** 3 to 2 - too few deaths to read.
+**Not predicted, and against the fix:** deaths rose 10 to 16, hunger 6 to 11. One seed, small counts, so not proven,
+but the direction is plain. A suspect, unchecked: the dusk pull to climb (`sim.js:738`, `RF[A_CLIMB] += 2*k*nestPull`)
+now fires on 99% of squares and may take time or energy from eating.
+**Prediction 3 (median age at death) unreadable:** the runner reported "none died" beside 10-16 deaths - dead
+agents are not kept in `state().ag`. A runner bug, not an engine one; age at death must come from elsewhere.
+
+**treeMin stays 0.4. Nothing in the engine changed.** Next: read why an ape standing under a climbable tree at
+dusk does not climb (the brain's choice against the reflex, falling asleep first, or `act < 8` taking it down),
+and why climbing would cost them food.
