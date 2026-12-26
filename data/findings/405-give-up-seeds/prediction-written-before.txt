@@ -1,0 +1,17 @@
+Entry 405 - giving up on a spot (--give-up) on the other seeds. Written 27 Dec 2026 BEFORE any run on seeds 12-15.
+
+Why: entry 404, seed 11: with give-up the band lasted 344 days against 154, hunger deaths 2 against 9, predators 16 of 25.
+The owner's rule: fix on one seed, then test all the others once it looks good. Entry 345 showed seeds differ by up to 258 days
+and that seed 11 is a hunger world while seeds 13-15 are thirst worlds, so give-up may do little where thirst kills.
+
+Same setup as 404: { ...R.ON, dusk-nest, hunger-law, dig-net }, 25 founders, real year, until they die out, 5 years or 2 hours.
+Seeds 12, 13, 14, 15; arm A without give-up, arm B with it; one world at a time, niced.
+
+Guesses (mine, before any number):
+- 60% that B lasts longer than A in at least 3 of the 4 seeds.
+- 70% that B has fewer or equal hunger deaths than A in every seed.
+- 55% that the gain is smaller in the thirst worlds (13, 14, 15) than in seed 12.
+- 60% that predators are the largest cause of death in B in most seeds.
+- 15% that anyone is born in any run.
+- 85% that every run still dies out inside 2 years.
+What would prove me wrong: B no better than A in most seeds, which would make seed 11's gain luck of the draw.
