@@ -5534,6 +5534,68 @@ and the comparative data link brain size to cognition across species only loosel
 
 ---
 
+### 398. Dusk nesting, driven by the light: sleep up a tree from 12% to 63%; 11 deaths against 15 in 60 days (one seed) - 26 Dec 2026
+
+**Version.** Branch `patchy-rain`, commit `20b549b`; switches `--dusk-nest` (off by default) and `--daylight` (in the real world).
+**Data.** `data/findings/398-dusk-nest/result.jsonl`; `bash data/findings/398-dusk-nest/run.sh`.
+**Added** An urge to settle up a tree as the evening light falls (nest.startLux 8000 to nest.fullLux 500, from a real light model:
+sun by latitude, season and hour, measured twilight, moon by phase, overcast where it rains); a grown ape near dusk under a
+climbable tree climbs instead of lying down on the ground, and once up, stays the night unless pain, hunger or thirst press.
+Founders only carry the urge (`--founders-know`): the born-in-world must find it.
+**Real-world basis** Chimpanzees nest every night, mostly 10-20 m up (Fruth & Hohmann 1996); Fongoli nest start averages 27 min
+after sunset (Pruetz et al. 2008); bedtimes at Gombe 17:23-18:15 (Goodall 1986 pp.462, 610); feeding until the sun nearly sets,
+then nests in a couple of minutes (Goodall 1963 pp.284-285). Twilight levels: AMS Glossary of Meteorology 2000.
+**Test** Real world (`{...R.ON}`), real year, valley, seed 11, 25 founders, 60 days. A off; B on; C on with climbable trees down
+to cover 0.1; D and E the pull at its two ends (1.65, 6.6); F with hunger not yielding at dusk.
+**Result**
+| arm | asleep up a tree | alive at 60 days | thirst | predator | hunger |
+|---|---|---|---|---|---|
+| A off | 12.4% | 10 | 7 | 5 | 3 |
+| B on | 62.8% | 14 | 1 | 6 | 4 |
+| C on, cover 0.1 | 77.4% | 15 | 0 | 3 | 7 |
+| D pull 1.65 | 45.8% | 8 | 4 | 2 | 11 |
+| E pull 6.6 | 72.9% | 14 | 2 | 2 | 6 |
+| F no hunger yield | 60.4% | 15 | 1 | 4 | 4 |
+Predictions (written before): (1) B 20-40% - WRONG, it was 63%; (2) D < B < E - right; (3) F below B - right, but by 2 points, which
+one seed cannot separate; (4) staying fires in every ON arm - right; (5) predator deaths in C no higher than A - right (3 v 5);
+(6) hunger deaths do not fall with the urge - right (A 3, B 4, C 7).
+**Interpretation** The urge does what it is for: most sleep moves up into the trees, as in real apes. Survival over 60 days is better
+in four of five ON arms, but the gain is mostly fewer THIRST deaths (7 to 0-2), which the urge does not touch directly - not
+understood yet, and one seed. Hunger rises a little when they stop feeding at dusk, as guessed. Predator deaths stay small and noisy.
+**Strength** Weak: one seed, 60 days. The sleep-up-a-tree effect is large and monotone in the pull, so it is likely real; the
+survival differences are within the noise of one world.
+**Lesson** A pull that follows the light works without being tuned. The thirst drop is a lead to chase, not a result.
+
+### 402. The real world on the real year: every band dies out inside 4-14 months; nobody is born; hunger kills most - 26 Dec 2026
+
+**Version.** Branch `patchy-rain`, commit `20b549b` (run script amended after it for the dusk arm's file name).
+**Data.** `data/findings/402-real-world-generations/result-seed*.jsonl`; `run.sh`, `chain2.sh`.
+**Added** Nothing: a measurement. The owner: "run the real world test and see if our hominins live for gen and yes how long".
+**Real-world basis** Wild chimpanzees live for decades and a band replaces itself; a generation is roughly 15 years or more.
+**Test** `{...R.ON}` (real light, founders-know, learned eyes for the born; dusk-nest and mate-choice off as unrun), real year
+(365 days of 24 hours), valley at 11 N, 25 founders; seeds 11, 12, 13 with dusk-nest off and on. Run until no hominin is left.
+**Result**
+| seed | dusk-nest | died out at | born | hunger | predator | thirst |
+|---|---|---|---|---|---|---|
+| 11 | off | day 145 (0.40 y) | 0 | 11 | 6 | 8 |
+| 12 | off | day 162 (0.44 y) | 0 | 12 | 13 | 0 |
+| 13 | off | day 116 (0.32 y) | 0 | 17 | 8 | 0 |
+| 11 | on | day 257 (0.70 y) | 0 | 15 | 9 | 1 |
+| 12 | on | day 146 (0.40 y) | 0 | 14 | 4 | 7 |
+| 13 | on | day 434 (1.19 y) | 0 | 12 | 12 | 0 |
+Predictions (written before): founders all dead before 10 years (65%) - right; nobody born here reaches 13 (75%) - right (none
+born); a child born in the first 3 years (60%) - WRONG, none in 4-14 months; hunger the top cause (70%) - right in all six;
+amendment: all five extra worlds dead inside 2 years (85%) - right; dusk-nest longer in 2 of 3 seeds (70%) - right, but by far
+more than the 50% guessed (+77% and +274%; seed 12 was 10% shorter); no child born anywhere (80%) - right.
+**Interpretation** On the true clock the band does not last a year, so no generation is possible. Hunger is the first killer in
+every world, predators second. Dusk nesting helps on average (median 0.70 against 0.40 years) but does not change the answer.
+Real apes in a real Gona would not starve half their adults in four months: something real is missing on the food side (finding,
+reaching or digesting food) - the evidence from entries 217b and 219 (a third of hungry eat steps find nothing; bare-hand root
+digs fail) points there. No births in up to 14 months among about 12 adult females is also far below a real band.
+**Strength** Moderate for the headline (six worlds, all the same way); weak for the size of the dusk-nest gain (three pairs).
+**Lesson** All the earlier "survival" numbers were from the 3-day year; this is the first honest answer, and it is no. Population
+first: find why adults starve within months before building anything else.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

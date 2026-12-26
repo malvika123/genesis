@@ -6,10 +6,11 @@ const fs = require('fs');
 const { createEngine } = require(G + '/tools/engine'), X = require(G + '/tools/experiment-core'), R = require(G + '/tools/real-world');
 const V = { W: 200, H: 240, lat: -0.122 }, SEED = +(process.argv[2] || 11), MAX_YEARS = +(process.argv[3] || 60);
 const MAX_HOURS = +(process.argv[4] || 12); // wall-clock cap
-const OUT = G + '/data/findings/402-real-world-generations/result-seed' + SEED + '.jsonl';
+const DUSK = process.argv[5] === 'dusk'; // arm B: --dusk-nest on (amendment, written before it ran)
+const OUT = G + '/data/findings/402-real-world-generations/result-seed' + SEED + (DUSK ? '-dusk' : '') + '.jsonl';
 const E = createEngine({ valley: V, yearDays: 365 }); // REAL year, always
 E.setSeed(SEED);
-E.reset({ ...X.fromArgs({ ...R.ON }).cfg, valley: true, openValley: true, people: 25, spinupDays: 0 });
+E.reset({ ...X.fromArgs({ ...R.ON, 'dusk-nest': DUSK }).cfg, valley: true, openValley: true, people: 25, spinupDays: 0 });
 const seen = new Map(); // id -> { gen, born, died, age }
 const t0 = Date.now();
 fs.writeFileSync(OUT, '');

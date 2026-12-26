@@ -18,3 +18,12 @@ Guesses (mine, before any number):
 - Born-in-world children see raw (no labels) and are not given the founders' knowledge, so I guess their deaths before weaning
   run above 50% of those born.
 What would prove me wrong: anyone born here reaching 13 years; or the band still alive at 20 years.
+
+AMENDMENT, WRITTEN BEFORE THESE ARMS RAN (26 Dec 2026, 19:20). The first run (seed 11, dusk-nest off) is done: all 25 dead at
+day 145 (0.4 years), nobody born; hunger 11, thirst 8, predators 6. Nothing above is changed. Added, to see whether that is one
+unlucky world and whether dusk nesting moves it: seeds 12 and 13 with dusk-nest off, and seeds 11, 12, 13 with dusk-nest ON
+(398's arm B had 14 alive at day 60 against 10).
+Guesses for the new arms:
+- 85% that every one of the five worlds dies out inside 2 years.
+- 70% that dusk-nest ON lasts longer than OFF on the same seed in at least 2 of 3 seeds, by under 50% in time.
+- 80% that no child is born in any of them: the 3-day year's births were an artefact of ageing 122x too fast.

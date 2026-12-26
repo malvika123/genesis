@@ -2459,3 +2459,10 @@ down (sunset moves with the season). Page: each creature's panel says the light 
 matches the senses (forest and firelight were missing there before - fixed).
 **Not built:** shade under trees (dark under a canopy at dusk); real cloud cover apart from rain; the sky's own light above sunset
 level (so midday is about 30% dark against real skies - registered).
+
+## Real world, real year: dies out in 4-14 months (26 Dec 2026, entry 402) - THE problem now
+
+Six worlds (seeds 11-13, dusk-nest off/on), `{...R.ON}`, 365-day year: every band dead in 116-434 days, nobody born, hunger the
+first cause in all six (11-17 of 25), predators second (4-13). Dusk nesting lengthens life (median 0.70 v 0.40 years) but not
+enough. Next: why do adults starve within months in a valley where real apes live? Start from entries 217b/219 (hungry eat steps
+find nothing; failed bare-hand digs) with a probe on the real year; and why no conception in up to 14 months.

@@ -1,0 +1,5 @@
+{"day":30,"years":0.08,"alive":21,"aliveFounders":21,"aliveBornHere":0,"everBorn":0,"maxGen":0,"maxGenAlive":0,"oldestBornHereY":"0.00","bornHereReachedAdult":0,"deaths":{"killed by a predator":3,"hunger":1},"wallMin":2}
+{"day":60,"years":0.16,"alive":12,"aliveFounders":12,"aliveBornHere":0,"everBorn":0,"maxGen":0,"maxGenAlive":0,"oldestBornHereY":"0.00","bornHereReachedAdult":0,"deaths":{"killed by a predator":7,"hunger":6},"wallMin":3}
+{"day":90,"years":0.25,"alive":4,"aliveFounders":4,"aliveBornHere":0,"everBorn":0,"maxGen":0,"maxGenAlive":0,"oldestBornHereY":"0.00","bornHereReachedAdult":0,"deaths":{"killed by a predator":7,"hunger":14},"wallMin":4}
+{"day":116,"years":0.32,"alive":0,"aliveFounders":0,"aliveBornHere":0,"everBorn":0,"maxGen":0,"maxGenAlive":0,"oldestBornHereY":"0.00","bornHereReachedAdult":0,"deaths":{"killed by a predator":8,"hunger":17},"wallMin":5}
+{"end":"died out","day":116,"years":0.32}
