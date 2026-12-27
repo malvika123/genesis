@@ -6358,6 +6358,47 @@ fights back in numbers, which it could only learn if the band ever did strike ba
 **Lesson.** Cohesion alone is not defence. Build the answer to an attack (scream, rescue pull, striking back) before testing cohesion
 again.
 
+### 410. The attack scream works, and the full kill record: killed walking or drinking at the water's edge in open ground, or asleep on the ground, almost always with no adult within 250 m - 27 Dec 2026
+
+**Version.** Branch patchy-rain, commit `bc35bda` (`--attack-scream`, on in the real world; bug fix: outright kills were silent;
+the kill record now holds who, where and doing what). `tests/attack-scream.test.js` 2 of 2.
+**Data.** `data/findings/410-attack-scream/` (`result-seed11-scream0.json`, `result-seed11-scream1.json`, `run.js`, `run.sh`, `run.log`,
+`prediction-written-before.txt`).
+**Added** Seized or bitten, a creature gives its kind's loudest call at once (a hominin its 105 dB scream, a plant-eater its alarm
+call), as an innate midbrain-gated call, not a choice (Juergens 1994, 2002). And a kill is now heard whether the victim dies at once or
+later (before, 15 of 16 hominin kills in entry 406 were silent).
+**Real-world basis.** As above; Boesch (1991): a screaming chimpanzee brought three mothers and then five males running. Nothing yet
+pulls a hominin toward a scream: who hears it and what they do is theirs.
+**Test.** Seed 11, real world (fixed predator zone) + dusk-nest + hunger-law + dig-net + give-up, scream off then on, until they died out.
+**Result.**
+- **Scream off:** died out on day 82; 23 of 25 killed by predators. **Scream on:** day 151; 22 killed by predators, 1 by thirst, 2 by
+  wounds. 73 hominin screams for 73 hunter strikes; plant-eaters screamed 2,139 times. (The off arm differs from entry 409's follow-0
+  world, which lasted 220 days, only by the kill-noise bug fix: kills are now heard and startle those close by, which changes the run.)
+- **Who was killed (scream on, 22):** every one a founder; 6 children under 8 (one 10 months old), the rest aged 10-40.
+- **By what:** leopards 11, *Dinofelis* 5, *Homotherium* 3, sabre-tooth (*Megantereon*) 2, hyena 1. In 10 of the 22, a second hunter
+  of the same kind stood beside the killer and was counted as helping, leopards included.
+- **Doing what:** walking 9, asleep 7, eating 3, mating, giving, dropping 1 each.
+- **Alone:** in 21 of 22 kills no awake adult was within one square (250 m); in 12, no adult at all within 750 m. Adults' nearest other
+  adult was on average 8.2 squares (about 2 km) away.
+- **Where:** 15 of 22 within 500 m of water, 11 of them standing at the water's edge (0 m). 18 of 22 were in a square with no
+  climbable tree; for 13 the nearest climbable tree was 250-500 m away, for others 1-10 km.
+- **Up a tree or on the ground:** 2 of 22 were up a tree. Of the 7 killed asleep, 5 were asleep on the ground; 3 of those (two
+  children of 3 and 10 months, and a man of 40 at 7 in the morning) had a climbable tree in their own square.
+- **Day or night:** 12 by day, 10 by night.
+**Predictions scored.** At least as many screams as strikes: right, 73 for 73 (95%). The scream alone changes little (end within 25%):
+**wrong**, 151 days against 82 (70%), though one seed cannot separate the scream from chance. Most kills while eating or walking: right,
+12 of 22 (65%). A climbable tree within 500 m in most kills: right, just, 13 of 22 (60%). Most kills within 500 m of water: right, 15 of
+22 (55%). Most kills alone: right, 21 of 22 (75%). Five of six.
+**Interpretation.** The pattern is clear. They die at the water, where the hunters wait (entry 408), walking or drinking in open ground
+far from a tree and far from each other. Or they die asleep on the ground, including small children asleep with no awake adult near
+and a tree overhead. Real chimpanzees drink fast and in company, and nest up trees every night. Three things to look at next, all real:
+(1) why a sleeper lies on the ground under a climbable tree (children cannot climb alone; who keeps them?); (2) why adults scatter about
+2 km apart (no pull to stay together is on, and entry 409 showed staying together without defence is worse); (3) solitary cats counted
+as a pack: adult leopards hunt alone (mothers with cubs and mating pairs aside; San Diego Zoo fact sheet citing Bailey 1993, Stander et
+al. 1997), but here any two hunters of a kind side by side help each other. To verify before changing anything.
+**Strength.** Weak to moderate: one seed, 22 kills, but the pattern (alone, at water, open ground) holds in both arms.
+**Lesson.** The scream is now heard, but nobody is pulled toward it yet: the rescue pull is the piece that gives it meaning.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

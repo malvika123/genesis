@@ -1,0 +1,12 @@
+== scream 0
+day 30 alive 12 tries 44 (2 min)
+day 60 alive 3 tries 76 (3 min)
+410 seed 11 scream 0 done: day 82, tries 80
+== scream 1
+day 30 alive 8 tries 46 (122 min)
+day 60 alive 4 tries 57 (184 min)
+day 90 alive 1 tries 67 (218 min)
+day 120 alive 1 tries 68 (245 min)
+day 150 alive 1 tries 69 (278 min)
+410 seed 11 scream 1 done: day 151, tries 73
+410 finished
