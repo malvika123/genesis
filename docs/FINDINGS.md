@@ -6806,7 +6806,8 @@ days they gathered round the band: on seed 14, 20 days, a hunter was within thre
 9% without, and attacks rose from 2 to 18. Hunters have no inborn pull toward sounds; their learning brains had learned it: in this world the
 scream was also the sound of an ape being seized (`--attack-scream`), so a scream meant food. The plant-eaters had the same fault - their
 alarm snort was also their distress call when seized. Real animals make two different sounds, and predators answer distress calls
-(prey-distress playbacks are used to call in lions, spotted hyenas and leopards) while a detected leopard leaves.
+(call-in surveys draw lions and spotted hyenas with prey-distress playbacks: 217 lions and 2,069 hyenas answered in the Masai Mara, Ogutu &
+Dublin 1998, Afr J Ecol; later surveys play a buffalo calf's distress call; none of these sources covers leopards) while a detected leopard leaves.
 **Fixed (entry 422).** The alarm bark and the distress call are now sounds of their own (four animal calls instead of three).
 **Predictions scored.** Attacks fall on at least 3 of 4: wrong (1). Kills fall 10%: wrong (rose). Ape-years rise: wrong. Deterrence under 100 a
 world: right. No band reaches day 365: wrong by the letter (one ape alone on seed 11). Nobody born: right. Ends at pull 1.5 and 6: not run - the
