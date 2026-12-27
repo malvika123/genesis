@@ -4,6 +4,7 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
+- **The band is fission-fusion, not scattered loners (27 Dec 2026, entry 419):** the 'alone' share in entries 409-417 counted sleeping companions as absent; awake at noon about 41% are alone, within the chimpanzee range.
 - **Moving together, tested (27 Dec 2026, entry 417; `--move-together`, needs a value):** baboon rules for following and staying. At strength 3, attacks fall to 40 per ape-year (45 without) and ape-years rise on 3 of 4 seeds, but the band still scatters within weeks; not set.
 - **Buffalo back, closeness rule not set (27 Dec 2026, entry 416; `--herd-round` on in the real world):** part-animals now round fairly, so buffalo appear at 250 m squares. On seeds 11-14 `--company-km 0.25` does not help (mean 119 days against 163); attacks stay 41-62 per ape-year in every world.
 - **Company by closeness (27 Dec 2026, entry 415; `--company-km`, needs a value):** at 0.25 km seed 11 lasted 215 days (16 attacks per ape-year), but the apes spread wider and lived in open country; not yet set.

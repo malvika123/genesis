@@ -6668,6 +6668,36 @@ holding them. The question is no longer what keeps a troop together, but what pu
 first days, step by step, and records which pull wins when an ape leaves the last companion beside it.
 **Strength.** Moderate: four seeds per arm, mixed directions. `--move-together` stays unset (NEEDS_A_VALUE).
 
+### 419. What pulls the band apart? Not much: it is a fission-fusion band, about as often alone as real chimpanzees - and "alone" in entries 409-417 counted sleeping companions as absent - 27 Dec 2026
+
+**Version.** Branch patchy-rain, commit `1d4ed04` (probe only, no change to the world). **Data.** `data/findings/419-scatter/`
+(`probe.js`, `probe-seed11.json`, `prediction-written-before.txt`); entry 416's results for the hunter tables.
+**Question.** Entry 417: the 25 founders start within about 1.5 km and are 3-4 km apart within weeks. Which pull wins when an ape leaves
+the last companion beside it?
+**Result (seed 11, 15 days, 17 grown founders).** The middle ape's nearest grown companion stays 0-2 squares away every day; the band's
+span grows from 7 x 5 to 27 x 35 squares (about 7 x 9 km) and 4-9 of the 17 are without a companion within one square at noon (day 7:
+7 of 17). 534 separations in 15 days, about two per ape a day, and mostly undone again: 408 by the leaver walking off (427 were moves), 327
+of them leaving a single companion; 52% with energy under half, 21% with fear over 0.3, none thirsty; the ones left behind were asleep in
+about a quarter.
+**Predictions scored.** Separations mostly while companions sleep or are up: **wrong** (about a quarter). Mostly the leaver hungry or
+thirsty: half right (52% hungry, none thirsty). Fear behind most: **wrong** (21%). Half alone by day 7: **wrong** (7 of 17). One of four.
+**Interpretation.** The band does not break up into loners: it splits and rejoins in small parties, which is how chimpanzees live
+(fission-fusion). Awake at noon about 41% are without a companion within 250-350 m; Gombe females spend 39-48% (earlier up to 65%) of their
+time alone with their young, males 14-29% (Pusey & Schroepfer-Walker 2013, citing Gombe studies), and at savanna Ugalla 9 of 52 sightings
+were of a lone chimpanzee (Yoshikawa & Ogawa 2019). **A measuring fault, corrected here:** the "alone" share in entries 409-417 counted an
+ape as alone whenever no AWAKE grown one was within one square, so every sleeping ape whose companions slept was "alone"; that is why it read
+60-82%. The comparisons between arms stand (all used the same measure), but the level does not: our apes are not two-thirds solitary.
+**So the predation gap is not group size alone.** What the census and the hunt records show (entry 416's four baseline worlds): hunters are
+held at their real densities inside a zone 4.5 km round the apes (leopards 6.8 per 100 km2, hyenas 7, three extinct cats 1.4 each), so
+by day 10 about 12 leopards and 11 hyenas are within 5 km of the band - by design, from real densities; a meeting is a hunter within one
+square (about 7 times the area of Isbell et al.'s 160 m); leopards made 51 of 88 kills, 19 of them by day, and by day they attacked lone
+apes four times as often as apes with company (45 against 11). Leopards hunting baboons attacked only at night in Busse 1980 (6 roost
+attacks, 3 kills) and kept away from troops by day (Isbell et al. 2018). Whether a lone ape foraging by day is as safe from a leopard as a
+troop is, nobody has measured that I have found: this is the open question, not a fault yet.
+**Strength.** One seed, 15 days; the measuring fault is certain (it is in the code of the run scripts).
+**Next.** Count "alone" with companions asleep or awake in future runs; look for daytime leopard predation on lone chimpanzees or other
+large primates (Boesch 1991, Taï) before touching hunter behaviour.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
