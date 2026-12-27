@@ -421,3 +421,15 @@ moving, and what an unfollowed initiator does.
   night nests at 3-4 years, a little earlier than chimpanzees and bonobos (p. 227); all apes rest from dusk to dawn.
 - **Goodall 1963 (the owner's PDF) is a scan without a text layer**; the carrying age of infants (`--carry-age`, 2 years, tested 0.6-4)
   still has no source in hand.
+- **Hayward, O'Brien & Kerley 2007, "Carrying capacity of large African predators: predictions and tests", *Biol Conserv* 139:219-229 (the
+  owner's PDF, read 27 Dec 2026).** Ten fenced South African reserves (15-3,410 km2). Preferred prey (Table 1, p. 221): leopard - impala,
+  bushbuck, common duiker, and prey of 10-40 kg (3/4 of adult female mass); spotted hyaena - no preferred species, 56-182 kg; lion - wildebeest,
+  buffalo, gemsbok, giraffe, zebra, 190-550 kg. Table 4 (p. 224): log10 prey biomass (kg/km2) against log10 predator density (per km2):
+  leopard, preferred species y = 2.248 + 0.405x (r2 0.833, n 11), preferred weight y = 2.455 + 0.456x (r2 0.775); hyaena, weight
+  y = 2.195 + 0.467x (r2 0.487, n 17); lion, species y = 2.158 + 0.377x (r2 0.626, n 23). The paper also gives Carbone & Gittleman's form,
+  predator density = (94.54 x^-1.03) x prey biomass / 10,000 (p. 228, the note to Table 5). **Range matters:** the sites' prey in the
+  leopard's weight range is in the low hundreds of kg/km2 (Table 2, p. 223: the richest, Shamwari, has impala 2.5-5.2, bushbuck about 5,
+  common duiker about 5 per km2); inverting the leopard line at 1,000 kg/km2 gives about 16 leopards per km2, which is nonsense - it must
+  not be applied far outside its data. **For us:** the valley holds about 4,300 kg/km2 of 19-49 kg antelope - roughly ten times the richest
+  site's prey of that size. Whether that is real for Pliocene East Africa needs checking by size class (Coe 1976's 1,000-20,000 is all
+  large herbivores together, mostly in big animals). Baboon density at the Greater Addo site: 1.58 per km2; vervets 26 per km2 (Table 2).
