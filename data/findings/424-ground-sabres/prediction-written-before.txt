@@ -1,0 +1,11 @@
+Entry 424 - the other end of an unknown: Megantereon and Dinofelis do not climb (--ground-sabres, a test arm), entry 422's world with the alarm on
+(forest prey 1000), seeds 11-14, written BEFORE the run, 27 Dec 2026. Baseline: entry 422, alarm-on arm.
+Why: in entry 420, 13 of the 37 attacks on apes up a tree (seed 11) were by these two cats, climbers only by assumption (Christiansen & Adolfssen
+2007 leave Megantereon's climbing open; climbing is rarer in bigger cats, 110 and 149 kg against a leopard's 45).
+Guesses (mine):
+- 60% attacks on apes up a tree fall on at least 3 of 4 seeds.
+- 40% kills per ape-year at least 10% lower on average.
+- 45% mean ape-years higher.
+- 50% leopard attacks on apes rise (the prey the two cats leave is there for leopards).
+- 90% no band reaches day 365.
+- 85% nobody is born.
