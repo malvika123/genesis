@@ -1,0 +1,13 @@
+Entry 423 - woodland prey at the top of its registered range (--forest-prey 3000 kg/km2, set 1000, range 300-3,000), entry 422's world with the
+alarm on (as in the real world), seeds 11-14, written BEFORE the run, 27 Dec 2026. Baseline: entry 422, alarm-on arm.
+Why: per hunter-step beside them, hominins are attacked less often than baboons or antelope (0.72 against 1.27 and 4.11 per 100, seed 14,
+20 days), yet per head they are attacked 25-100 times the real rate. In 68% of the hunter-steps beside a hominin no other prey animal is in
+reach, and the prey capacity round the apes is 392 kg/km2 against 4,916 across the valley: the woodland the apes live in is emptier than a
+rain forest (Tai carries 9-11 leopards per 100 km2 on duikers and monkeys). At 3,000 the apes' surroundings carry 1,545 kg/km2.
+Guesses (mine):
+- 55% attacks per ape-year lower than the 422 alarm-on arm on at least 3 of 4 seeds.
+- 45% mean kills per ape-year at least 25% lower.
+- 50% mean ape-years higher.
+- 60% the share of hunter-steps beside a hominin with no other prey falls (not measured in the run itself; a probe after).
+- 85% no band reaches day 365.
+- 80% nobody is born.

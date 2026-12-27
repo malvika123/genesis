@@ -1,0 +1,6 @@
+alarmprobe.js (seed 11, 15 days, scream version): on - screams 1,276; hunter-scream pairs at 2-6 squares 1,614: closer 429, farther 467, same 718;
+  person deaths 16 predator, 1 wounds, 2 thirst | off - screams 144; pairs 258: closer 95, farther 85, same 78; deaths 8 predator
+alarmprobe2.js 14 (20 days), scream version: on - mean fear 0.20, hunter within 3 squares 26%, night awake 42%, tries 18, 4 killed |
+  off - fear 0.19, hunter within 3 squares 9%, night awake 43%, tries 2, 1 thirst
+alarmprobe2.js 14, bark version (four animal calls; every world redrawn): on - hunter within 3 squares 17%, tries 23, 2 killed + 1 wounds |
+  off - 24%, tries 25, 4 killed

@@ -1,0 +1,11 @@
+encprobe.js 14 (20 days, real-world settings of entry 420, hourly samples): share of head-hours with an awake hunter within one square
+  Buffalo 41.91% | Hipparion 12.63% | Rhino 8.13% | Hominin 3.90% (58% of hominin head-hours up a tree) | Papio 3.06% | Pig 2.46% | Hare 2.08%
+  Elephant 1.15% | Theropithecus 1.14% | Rhinocolobus 0.20% | Giraffe, Hippo 0%
+atkprobe.js 14 (20 days): attacks per 100 hunter-steps with that kind within one square
+  Hominin 0.72 (3,176 hunter-steps beside, 23 attacks; 43% beside one asleep, 62% beside one up) | Papio 1.27 (1,889; 24) | Theropithecus 0.94
+  (6,044; 57) | Rhinocolobus 0.86 (116; 1) | Antelope 4.11 (13,763; 566)
+  hunter-steps with a hominin beside: 3,176, of them with no other prey animal beside: 2,174 (68%)
+prey capacity (PCAP, both classes) round each ape, 3x3 squares, seed 14: day 1 382, day 3 541 kg/km2; valley mean 4,916 kg/km2
+  at --forest-prey 3000: round the apes 1,545, valley 4,958 kg/km2 (day 2)
+from entry 420 seed 14 hunt log: leopards 0.47 attacks and 0.16 kills per leopard-day (a kill every 6.3 days, 31 kg a kill);
+  primates 5.4% of leopard kills (seeds 11-14: 5.4-12.1%; Hayward et al. 2006: 2.8%)
