@@ -421,8 +421,27 @@ function sim() {
           a.cy = a.y + (MV[bs][1] / L) * d;
         }
       }
-      a.bond = Math.min(1, a.bond + 0.004);
-      a.lo = Math.max(0, a.lo - 0.05);
+      // --company-km K (entry 415): company comforts by how CLOSE it is, not by being in sight at all. Separated primates give contact
+      // calls and show stress (cortisol, more movement and calling), and partial contact - others only heard - blunts it rather than ending it
+      // (primate isolation studies: rhesus, marmosets, squirrel monkeys; baboon contact barks are given when apart from the group or from
+      // young: Cheney, Seyfarth & co.). So with K set, loneliness eases only with a grown one of its own kind within K km; with one seen
+      // farther off it still grows, slowed by K / distance (partial contact blunts the distress, it does not end it). The old rule (K = 0): any one seen anywhere eased it fully - an ape 3 km from everyone felt in
+      // company, and nothing kept the band close (entries 406-414: alone two thirds of the time). K is an assumption (range 0.25-2 km).
+      let ease = 1;
+      if (SOC.companyKm > 0 && a.sp === 0) {
+        used('companyKm');
+        const sq = SOC.companyKm / (SOC.valley ? 0.25 : 3), R = Math.ceil(Math.min(sq * 4, 16));
+        let dmin = 1e9;
+        for (let yy = -R; yy <= R; yy++)
+          for (let xx = -R; xx <= R; xx++) {
+            const l = G[idx(wx(a.x + xx), clamp(a.y + yy, 0, H - 1))];
+            if (l) for (const o of l) if (o !== a && o.sp === 0 && !o.dead && !o.gone && o.age >= o.S.mat) { const d = Math.max(Math.abs(xx), Math.abs(yy)); if (d < dmin) dmin = d; }
+          }
+        ease = dmin <= sq ? 1 : dmin < 1e9 ? sq / dmin : Math.min(1, sq / (R + 1));
+      }
+      a.bond = Math.min(1, a.bond + 0.004); // the habit of company is kept up by seeing its own kind, as before
+      if (ease >= 1) a.lo = Math.max(0, a.lo - 0.05);
+      else { const lo0 = a.lo; a.lo = Math.min(a.bond, a.lo + 0.0015 * a.bond * (1 - ease)); if (globalThis.__CK) { globalThis.__CK.far++; if (a.lo >= lo0) globalThis.__CK.notEased++; } } // seen only far off: loneliness still grows, more slowly the nearer they are (__CK: diagnostics for the test)
     } else {
       a.bond = Math.max(0, a.bond - 0.0002);
       a.lo = Math.min(a.bond, a.lo + 0.0015 * a.bond);

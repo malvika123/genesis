@@ -1,0 +1,19 @@
+Entry 415 - company comforts by closeness (--company-km), at both ends of its unknown range. Written 27 Dec 2026 BEFORE the run.
+
+Why: entry 414 - in every run since 409 an ape with an awake grown companion beside it is attacked and killed 2-7 times less often than
+alone, and apes are alone about two thirds of the time. Isbell et al. 2018: a real leopard's meeting with a troop costs one animal of
+20-60. In the model loneliness was eased by seeing any other ape at all, however far, so nothing kept them close. Now it eases only with
+one within K km; seen farther off it still grows, slowed by K/distance (partial contact blunts isolation distress: primate isolation
+studies). Baseline: entry 414 (died out day 76, 50 attacks per ape-year, alone 65%).
+
+The run: seed 11, one world each, K = 0.25 km then K = 1 km; otherwise as 414.
+
+Guesses (mine, before any number):
+- 60% time alone falls below 414's 65% with K = 0.25 (loneliness now drives them close; but the brain must learn it).
+- 45% attacks per ape-year fall below 50 in at least one arm.
+- 50% K = 0.25 lasts longer than K = 1.
+- 35% either arm lasts longer than day 101 (the best so far, entry 413).
+- 70% loneliness is higher on average with K = 0.25 than 1.
+- 85% nobody born.
+What would change the plan: if apes do not come closer, loneliness is too weak or too slow a teacher against hunger and thirst, and the
+next look is at how founders, who come knowing, would keep together (they know their band).
