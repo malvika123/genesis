@@ -6883,6 +6883,31 @@ local prey is the next candidate (BACKLOG), but its numbers must come from the r
 read; it is not built.
 **Strength.** Moderate for the diagnosis (several independent measures agree); the test itself is clear on direction (3 of 4 worse).
 
+### 424. If Megantereon and Dinofelis could not climb: kills 22% fewer, attacks 30% fewer - one unknown moves the result by a fifth (28 Dec 2026)
+
+**Version.** Branch patchy-rain, commit `426234b` onward (`--ground-sabres`, a test arm; entry 422's world with the alarm on, forest prey 1,000).
+**Data.** `data/findings/424-ground-sabres/` (`result-seed{11..14}-alarm3-fp1000-groundsabres.json`, logs, `prediction-written-before.txt`).
+Baseline: entry 422, alarm-on arm.
+**Why.** Both extinct cats were set to climb after sleeping apes as leopards do, an assumption: the fossils leave it open (Megantereon's robust
+forelimbs made it an ambusher, and only "if a capable climber" could it have cached kills in trees - Christiansen & Adolfssen 2007), and
+climbing is rarer in bigger cats (110 and 149 kg against a leopard's 45). The other end had never been run.
+
+| seed | 422 days | 424 days | 422 ape-years | 424 ape-years | 422 attacks/ape-yr | 424 attacks/ape-yr | 422 kills/ape-yr | 424 kills/ape-yr | attacks up a tree, 422 / 424 | of them by the two cats, 422 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 11 | 117 | 186 | 2.13 | 2.71 | 36 | 29 | 9.4 | 7.4 | 34 / 25 | 23 |
+| 12 | 225 | 153 | 1.68 | 1.79 | 58 | 42 | 12.5 | 11.2 | 54 / 24 | 11 |
+| 13 | 82 | 226 | 1.08 | 1.68 | 78 | 44 | 21.3 | 11.9 | 49 / 41 | 20 |
+| 14 | 105 | 158 | 2.21 | 2.06 | 42 | 36 | 8.6 | 10.2 | 48 / 28 | 12 |
+
+Means: ape-years 1.78 to 2.06; attacks 54 to 38 per ape-year; kills 13.0 to 10.2; days 132 to 181. Leopard attacks on apes rose on two
+seeds (19 to 28, 51 to 68) and fell on two. Nobody born.
+**Predictions scored.** Attacks up a tree fall on at least 3 of 4: right (4). Kills 10% lower: right (22%). Ape-years higher: right.
+Leopard attacks rise: wrong (2 of 4, mean lower). No band to day 365: right. Nobody born: right. Five of six.
+**Interpretation.** This is a sensitivity, not a fix. Whether these cats climbed is unknown, so neither end is chosen: the switch stays off
+(the old assumption) and is reported beside every predation result from now on - "about a fifth of the kills hang on whether two extinct
+cats climbed". It does not close the gap: kills of 10 per ape-year against Tai's 0.055 are still about 200 times too many.
+**Strength.** Strong for the direction (attacks fell on 4 of 4, kills on 3 of 4).
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

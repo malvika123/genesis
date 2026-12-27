@@ -43,7 +43,8 @@ const SND = {
     { L: 106, f: 125, n: 'roar' },
     { L: 85, f: 1500, n: 'alarm snort' },
     // --alarm-call (entry 421): a seized animal's distress call, a sound of its own - prey alarm calls and distress calls differ, and
-    // predators answer distress calls (prey-distress playbacks draw lions, spotted hyenas and leopards in call-in surveys), while a detected
+    // predators answer distress calls (prey-distress playbacks draw lions and spotted hyenas in call-in surveys: Ogutu & Dublin 1998; those
+    // sources do not cover leopards), while a detected
     // leopard leaves (Zuberbuhler et al. 1999). Loudness and pitch: the alarm snort's, as before the split (an assumption).
     { L: 85, f: 1500, n: 'distress call' },
   ],
