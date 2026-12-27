@@ -390,3 +390,14 @@ moving, and what an unfollowed initiator does.
   nests around 18:00 (p. 4). Females build more and earlier than males.
 - **For Genesis.** A grown ape should not sleep on the ground at night where predators live; a child under weaning age sleeps in its
   mother's nest, not at the foot of her tree.
+- **Busse 1980, *Botswana Notes & Records* 12 (Moremi, chacma baboons, 30 months).** Lions and leopards are the main cause of adult
+  deaths: 14 attacks seen, 5 kills (abstract). Lions attacked 8 times, by day, on the ground, 2 kills, and gave up after a failed ambush;
+  leopards attacked sleeping roosts 6 times at night and killed 3, staying all night at a roost, two kills an hour or more after the first
+  attack (pp. 1-3). Baboons flee to the outer, thin end branches of the tallest trees, where a leopard on a thick branch near the trunk could
+  not follow; one kill was 15 m up. One roost: 3 attacks and 1 kill in 45 nights. Troops 20-100.
+- **Bidner et al. 2018, *Am J Primatol* 80:e22932 (Mpala, Kenya; 4 leopards and 6 baboons collared, 14 months, fixes every 15 min).**
+  Baboons are most often killed by leopards at or near sleeping sites; they prefer cliffs; leopards stayed longer near occupied sites than
+  empty ones (abstract).
+- **For Genesis.** Per attack on a tree roost our leopards kill about 20% of the time (entry 416: 23 of 115 tree attacks at night); Busse's
+  roosts lost one baboon in half the attacks, but out of a troop of 20-100. The per-attack figure is not too high; again the gap is that a
+  troop shares each attack, and our apes sleep one or two to a tree.
