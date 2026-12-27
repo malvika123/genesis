@@ -376,3 +376,17 @@ and press summaries so far (not yet usable as numbers): baboons follow when seve
 ones; with initiators less than about 90 degrees apart they compromise, with more they pick one side; directed movers are followed more.
 Wanted from the full text: troop size and collar count, the follow probability by number of initiators and angle, group spread while
 moving, and what an unfollowed initiator does.
+
+### Night sleeping places (read 27 Dec 2026, entry 418)
+
+- **Hernandez-Aguilar, Moore & Stanford 2013, *Am J Primatol* 75:979-994 (Issa, Ugalla, Tanzania).** One of the driest, most open,
+  most seasonal chimpanzee habitats, with lion, leopard, spotted hyena and wild dog (p. 981). 2,167 nests: mean height 12.15 m
+  (SD 4.19, range 1.17-33.0; only 16 at 4 m or less, p. 983); ground nests never found (p. 980); nesting trees' lowest branch averaged
+  8.11 m and only 4% of nests were in trees with a branch under 3 m (Assirik 33%) (p. 988). At every dry site with predators nests are
+  higher than at Fongoli, where predation is almost absent and the only dry site with night ground nests (p. 987).
+- **Khayer et al. 2025, *Am J Primatol* 87:e70011 (Ngogo, 72 immatures).** Infants start nest-building practice around 6 months and can
+  build well by about 3 years, but keep sharing their mother's night nest at least until weaned, 4-5 years in chimpanzees
+  (van Lawick-Goodall 1968; Fruth & Hohmann 1996) (p. 2); weaning at Ngogo by 4-4.5 years (p. 3); weaned chimpanzees start their night
+  nests around 18:00 (p. 4). Females build more and earlier than males.
+- **For Genesis.** A grown ape should not sleep on the ground at night where predators live; a child under weaning age sleeps in its
+  mother's nest, not at the foot of her tree.
