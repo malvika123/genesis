@@ -545,6 +545,37 @@ function sim() {
       if (globalThis.__MT) { const M = globalThis.__MT; M.steps++; if (stay) M.withOthers++; if (np) M.leavers++; if (!stay && !np && nb.some((v) => v)) M.nextDoor++; }
       if (stay + np > 0 || nb.some((v) => v)) used('moveTogether:weighed');
     }
+    // --dusk-tree (entry 418): as the light falls, a grown ape on the ground is drawn to the nearest climbable tree, so that it is under one
+    // when sleep comes. THE FAULT IT MENDS: --dusk-nest sent an ape up only if a climbable tree stood in its OWN 250 m square at the moment it
+    // dropped off; seed 11's probe found 265 night sleeps on the ground in 30 days, 171 of them one square from a climbable tree (entry 418),
+    // and 27 of 88 kills in entry 416 were apes on the ground at night. THE EVIDENCE: at Issa, one of the driest and most open chimpanzee
+    // habitats, with lion, leopard, hyena and wild dog, not one of 2,167 nests was on the ground (Hernandez-Aguilar et al. 2013, p. 980);
+    // weaned chimpanzees start their night nests around 18:00, before dark (Khayer et al. 2025, p. 4) - they go to the trees, they are not
+    // merely caught under them. The pull grows with the falling light (duskK, the same light rule --dusk-nest uses) at the strength of the
+    // existing climb pull (2 x nestPull), toward the nearest climbable tree within 4 squares (1 km). Where trees are is knowledge
+    // (--founders-know: a born-here ape learns it). It yields to a starving or parched body (e or w under 20), as the nest-keeping rule does.
+    if (SOC.duskTree && a.sp === 0 && ERA === 'hominin' && SOC.trees && !a.asleep && !a.up && a.age >= S.mat * S.wn && knows(a) && a.e >= 20 && a.w >= 20) {
+      const dk = duskK(a);
+      // standing under a climbable tree as the light falls: the pull is to go up it now, not only when sleep comes (the old climb pull
+      // waited for sleep pressure over 0.45; the probe found grown apes awake on the ground under trees at night, eating and walking)
+      if (dk > 0 && tree[idx(a.x, a.y)] >= SOC.treeMin) { RF[A_CLIMB] += 2 * SOC.nestPull * dk; used('duskTree:weighed'); if (!a._dtu) { used('duskTree'); a._dtu = 1; } }
+      if (dk > 0 && tree[idx(a.x, a.y)] < SOC.treeMin) {
+        if (!a._dtu) { used('duskTree'); a._dtu = 1; }
+        let best = 1e9, bx = 0, by = 0;
+        for (let yy = -4; yy <= 4; yy++)
+          for (let xx = -4; xx <= 4; xx++) {
+            const yv = a.y + yy;
+            if (yv < 0 || yv >= H) continue;
+            if (tree[idx(wx(a.x + xx), yv)] >= SOC.treeMin) { const d = Math.max(Math.abs(xx), Math.abs(yy)) + 0.01 * Math.hypot(xx, yy); if (d < best) { best = d; bx = xx; by = yy; } }
+          }
+        if (best < 1e9) {
+          const L = Math.hypot(bx, by), wgt = 2 * SOC.nestPull * dk;
+          for (let s = 0; s < 8; s++) { const c = (MV[s][0] * bx + MV[s][1] * by) / (L * Math.hypot(MV[s][0], MV[s][1])); if (c > 0) RF[s] += wgt * c; }
+          used('duskTree:weighed');
+          if (globalThis.__DT) globalThis.__DT.pulled++;
+        }
+      }
+    }
     // only people have hands
     if (a.sp !== 0) {
       RF[A_TAKE] = RF[A_DROP] = RF[A_STRIKE] = RF[A_CLIMB] = -40;
@@ -1162,6 +1193,15 @@ function sim() {
     if (SOC.duskNest && a.sp === 0 && ERA === 'hominin' && SOC.trees && a.age >= a.S.mat * a.S.wn && knows(a)) {
       // --dusk-nest: at dusk or night, an ape about to drop off under a climbable tree climbs it first
       if (act === A_SLEEP && !a.asleep && !a.up && duskK(a) > 0 && tree[idx(a.x, a.y)] >= SOC.treeMin) { act = A_CLIMB; used('duskNestClimb'); }
+      // --dusk-tree (entry 418): about to drop off at dusk or night with no climbable tree here but one in the next square (250 m, a few
+      // minutes' walk), it walks to it first - as it already climbs one standing here, and as it gets out of a lake before sleeping. The
+      // probe found every grown ape that fell asleep on the ground at night (15 of 15 in 10 days of seed 11) one square from a climbable tree,
+      // 9 of them worn out (sleep pressure full), so the bodily reflex dropped them where they stood; real chimpanzees reach a nest tree.
+      else if (SOC.duskTree && act === A_SLEEP && !a.asleep && !a.up && duskK(a) > 0 && tree[idx(a.x, a.y)] < SOC.treeMin) {
+        let kb = -1;
+        for (let k = 0; k < 8; k++) { const X2 = wx(a.x + MV[k][0]), Y2 = a.y + MV[k][1]; if (Y2 >= 0 && Y2 < H && !rock[idx(X2, Y2)] && !water[idx(X2, Y2)] && tree[idx(X2, Y2)] >= SOC.treeMin && (kb < 0 || tree[idx(X2, Y2)] > tree[idx(wx(a.x + MV[kb][0]), a.y + MV[kb][1])])) kb = k; }
+        if (kb >= 0) { act = kb; used('duskTreeWalk'); if (globalThis.__DT) globalThis.__DT.walked = (globalThis.__DT.walked || 0) + 1; }
+      }
       // and once up at night it keeps the nest: no climbing down to wander, unless hurt, starving or parched
       else if (a.up && !a.asleep && (act < 8 || act === A_CLIMB) && duskK(a) >= 1 && a.painA < 0.3 && a.painW < 0.3 && a.hp > 40 && a.e >= 20 && a.w >= 20) { act = A_STAY; used('duskNestStay'); }
     }
@@ -2317,6 +2357,7 @@ function sim() {
         // --solo-hunt (entry 412): a hunter of a kind that hunts alone gets no help from another of its kind beside it. Adult leopards are
         // solitary, meeting only to mate or as a mother with cubs (fact sheets and reviews; entry 410 counted a second leopard as a 'pack' in
         // kills). Kinds whose hunting is unknown (Dinofelis, Homotherium, the sabre-tooth) keep the old rule; hyenas hunt in groups.
+        if (SOC.soloHunt && a.sp === 2 && a.S.solo) used('soloHunt:weighed'); // a solitary hunter's help is weighed every strike, even when none is beside it (tests/features-really-run)
         if (SOC.soloHunt && a.sp === 2 && a.S.solo && help) { used('soloHunt'); help = 0; }
         // diagnostics only (entry 406): every hunter try at a hominin, with its circumstances - recording, changes nothing
         let pkc = null;

@@ -1,0 +1,14 @@
+Entry 418 probe - why apes sleep on the ground at night beside a climbable tree. Written 27 Dec 2026 BEFORE the probe.
+Why: entry 416 - 27 of 88 kills were on the ground at night; 16 of those had a climbable tree in or next to the square. Real Issa
+chimpanzees, in one of the driest, most open chimpanzee habitats with lions, leopards and hyenas, never built a ground nest (0 of 2,167:
+Hernandez-Aguilar et al. 2013, p. 980).
+Guesses (mine):
+- 55% most night ground sleepers fell asleep during the day and slept on into the night (the dusk climb never ran for them).
+- 50% most are children whose mother is up a tree in the same square (the child is left at the foot of the tree).
+- 40% most grown ones were too tired, hurt or thirsty to climb (the dusk stay rule needs e and w at least 20 and hp over 40).
+- 70% at least a third of night ground sleepers have no climbable tree within 1 square (they were simply too far from trees).
+What would change the plan: whichever of these dominates is the next fix; if none does, read the step at which they fall asleep.
+
+Second probe, with --dusk-tree (written after the first probe, before the second):
+- 70% night ground sleeps fall by at least half from 265 (seed 11, 30 days).
+- 50% the children's night ground sleeps fall by at least a third (they follow their mothers up, through --nest-share).
