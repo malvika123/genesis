@@ -501,6 +501,50 @@ function sim() {
         }
       used('follow');
     }
+    // --move-together W (entry 417): primates that live in groups move as one, by two local pulls, not by seeking each other out far away.
+    // THE EVIDENCE (docs/REVIEW-AND-READING-DEBT.md): wild olive baboons (25 GPS collars, one fix a second) travel all day as a unit; when one
+    // walks away the others either follow (a "pull") or do not, and then it comes back (an "anchor"); they follow more when several set off
+    // the same way, and with initiators split, following drops; two directions under about 90 degrees apart are averaged, wider ones are
+    // chosen between, the bigger side winning; rank and sex do not matter (Strandburg-Peshkin et al. 2015, Science 348:1358, pp. 2-3).
+    // Troop spread at Mpala: mean 40-52 m apart, about 60-68 m across (Isbell et al. 2018, p. 3) - well inside one 250 m square.
+    // Savanna chimpanzees at Ugalla were seen alone in 9 of 52 sightings, mean party 3.1 (Yoshikawa & Ogawa 2019, abstract).
+    // THE RULE, for a grown awake primate: (1) those of its kind who stay in its square hold it (a pull to stay); those who LEFT its square in the
+    // last two steps pull it after them, each toward its direction weighted by max(0, cos) - so two leavers 90 degrees apart pull hardest to the
+    // middle, and 135 degrees apart each to its own side (the compromise-or-choose switch falls out of the averaging, as in Couzin et al. 2005);
+    // stayers and leavers share one pull by their numbers (the majority wins). (2) With none of its kind in its own square but some in a square
+    // next to it, it is pulled to the fullest one (the anchor: a failed initiator comes back). Nothing reaches beyond the next square: the
+    // far pull (--follow) made apes walk, not keep together (entry 409). Hunger comes first: the pull shrinks as hunger grows (Burnett et al. 2016).
+    // W, the strength, is an assumption (the mother-to-child pull is 3): tested at both ends.
+    if (SOC.moveTogether > 0 && !a.asleep && a.age >= S.mat && (a.sp === 0 || S.family === 'Primate')) {
+      if (!a._mtu) { used('moveTogether'); a._mtu = 1; }
+      let stay = 0, np = 0;
+      const pull = [0, 0, 0, 0, 0, 0, 0, 0], nb = [0, 0, 0, 0, 0, 0, 0, 0];
+      for (let yy = -1; yy <= 1; yy++)
+        for (let xx = -1; xx <= 1; xx++) {
+          const l = G[idx(wx(a.x + xx), clamp(a.y + yy, 0, H - 1))];
+          if (l) for (const o of l) {
+            if (o === a || o.dead || o.gone || o.sp !== a.sp || o.S !== S || o.age < S.mat || o.asleep) continue;
+            if (o.x === a.x && o.y === a.y) { stay++; continue; }
+            const ddx = o.x - a.x, ddy = o.y - a.y;
+            if (Math.abs(ddy) > 1 || (Math.abs(ddx) > 1 && Math.abs(ddx) < W - 1)) continue;
+            const dx1 = ddx > 1 ? -1 : ddx < -1 ? 1 : ddx, k = MV.findIndex((m) => m[0] === dx1 && m[1] === ddy);
+            if (k < 0) continue;
+            nb[k]++;
+            if (o.mvT >= tick - 2 && o.ox === a.x && o.oy === a.y) { np++; for (let j = 0; j < 8; j++) { const c = Math.cos(((j - k) * Math.PI) / 4); if (c > 0.01) pull[j] += c; } }
+          }
+        }
+      const w = SOC.moveTogether * Math.max(0, 1 - hu);
+      if (stay + np > 0) {
+        RF[A_STAY] += (w * stay) / (stay + np);
+        if (np) for (let j = 0; j < 8; j++) RF[j] += (w * pull[j]) / (stay + np);
+      } else {
+        let kb = -1, nbest = 0;
+        for (let j = 0; j < 8; j++) if (nb[j] > nbest) { nbest = nb[j]; kb = j; }
+        if (kb >= 0) RF[kb] += w;
+      }
+      if (globalThis.__MT) { const M = globalThis.__MT; M.steps++; if (stay) M.withOthers++; if (np) M.leavers++; if (!stay && !np && nb.some((v) => v)) M.nextDoor++; }
+      if (stay + np > 0 || nb.some((v) => v)) used('moveTogether:weighed');
+    }
     // only people have hands
     if (a.sp !== 0) {
       RF[A_TAKE] = RF[A_DROP] = RF[A_STRIKE] = RF[A_CLIMB] = -40;
@@ -1445,6 +1489,10 @@ function sim() {
           if (!fish) a.acc -= 0.25 * cover(idx(X, Y));
           // walking costs energy (realism audit, gap 8): a hominin pays for the distance it walks
           if (a.sp === 0 && SOC.walkE && ERA === 'hominin') { const w = walkCost(a) * Math.hypot(MV[act][0], MV[act][1]); { const e0_ = a.e; a.e -= w; el(a, a.e - e0_, 1160); } ledgerWork(a, w); if (SOC.workHeat > 0 || SOC.bodyHeat) a.wk = (a.wk || 0) + w; }
+          a.ox = a.x; // where it came from and when (read by --move-together: a companion who has just left this square is followed)
+          a.oy = a.y;
+          a.mvT = tick;
+          a.mvD = act;
           a.x = X;
           a.y = Y;
           // her infant clings to her and comes along (the infant's grasp reflex)

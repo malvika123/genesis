@@ -11,7 +11,7 @@ const FEATURES = {
   malaria: 'malaria', helminths: 'helminths', snakes: 'snakes', 'carcass-disease': 'carcassDisease',
   cancer: 'cancer', 'kin-distress': 'kinDistress', 'effort-counts': 'effortCounts',
   'water-camp': 'waterCamp', orbital: 'orbital', 'gut-kcal': 'gutKcal',
-  'patchy-rain': 'patchyRain', 'mate-choice': 'mateChoice', 'dusk-nest': 'duskNest', 'founders-know': 'foundersKnow', daylight: 'daylight', 'hunger-law': 'hungerLaw', 'give-up': 'giveUp', 'attack-scream': 'attackScream', orient: 'orient', 'help-cry': 'helpCry', 'fair-pick': 'fairPick', mob: 'mob', 'company-km': 'companyKm', 'herd-round': 'herdRound', confront: 'confront', 'charge-retreat': 'chargeRetreat', 'hurt-retreat': 'hurtRetreat', 'solo-hunt': 'soloHunt', 'still-hidden': 'stillHidden', 'nest-share': 'nestShare',
+  'patchy-rain': 'patchyRain', 'mate-choice': 'mateChoice', 'dusk-nest': 'duskNest', 'founders-know': 'foundersKnow', daylight: 'daylight', 'hunger-law': 'hungerLaw', 'give-up': 'giveUp', 'attack-scream': 'attackScream', orient: 'orient', 'help-cry': 'helpCry', 'fair-pick': 'fairPick', mob: 'mob', 'company-km': 'companyKm', 'move-together': 'moveTogether', 'herd-round': 'herdRound', confront: 'confront', 'charge-retreat': 'chargeRetreat', 'hurt-retreat': 'hurtRetreat', 'solo-hunt': 'soloHunt', 'still-hidden': 'stillHidden', 'nest-share': 'nestShare',
 };
 
 test('with every switch on, every feature really runs', () => {

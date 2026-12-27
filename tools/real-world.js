@@ -270,6 +270,7 @@ const SOCIAL = {
 
 // Numbers we would need before the thing they govern can honestly be switched on. Each is a real gap, not a default.
 const NEEDS_A_VALUE = {
+  'move-together': 'primates move as one (entry 417, 27 Dec 2026): built from the baboon rules (Strandburg-Peshkin et al. 2015); the strength of the inborn pull has no measured figure (a mother\'s pull to her child is 3). Both ends, 1 and 3, are run before any value is set.',
   'company-km': 'company comforts by closeness (entry 415, 27 Dec 2026): built; how near another must be to ease loneliness fully has no measured figure (primate group spreads: baboons about 50-70 m, vervets about 160 m - Isbell et al. 2018 p. 3; chimpanzee parties spread wider). Both ends, 0.25 and 1 km, are run in entry 415 before any value is set.',
   'dusk-nest': 'nesting at dusk (entry 398, 26 Dec 2026): built and tested; its first measurement is entry 398 and its effect over a real year is still to be run. The strength of the settling urge (nest.pull) is not measured by any study: an assumption run at both ends',
   'give-up': 'giving up on a spot (entry 404, 27 Dec 2026): built and tested; its first run is entry 404. How strongly a spot paying nothing pushes an ape off it, and over what time the usual rate is judged, are not measured (forage.*): assumptions run at both ends',
