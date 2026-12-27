@@ -6443,6 +6443,50 @@ and why, against the real encounter-to-attack ratio.
 **Lesson.** Stop judging single-seed end days for small changes; judge the attack rate and the kill share, which are stable, and use
 several seeds for survival.
 
+### 412. Going to a friend's cry works but comes too late, and the census finds the valley held 144 times too much prey: the fix from entry 148 was never put in the real world - 27 Dec 2026
+
+**Version.** Branch patchy-rain, commit `715a1f2` (`--help-cry`, `--hurt-retreat`, `--solo-hunt`, and `--confront` on in the real world;
+`tests/rescue.test.js` 3 of 3, `tests/features-really-run.test.js` 2 of 2). The prey fix after it: `tests/valley-prey-real.test.js`.
+**Data.** `data/findings/412-rescue/` (`result-seed11.json`: every try at a hominin, every hunter-hominin meeting, every hunter attack on
+any prey, confrontations, rescue pulls, a census every 30 days; `run.js`, `run.sh`, `run.log`, `prediction-written-before.txt`).
+**Added** (the owner: "make fixes for the one you suggested"). (1) `--help-cry`: a grown awake hominin who hears a cry of pain, or the
+scream of one seized, from another hominin is drawn toward where it came from, by closeness (mother-child 1, sibling 0.6, mate by the pair
+bond, any community member `LAWS.illness.rescueGroup` 0.35) times its inherited feeling for others; beside the one in pain with a hunter
+there, drawn to go at the hunter. (2) `--hurt-retreat`: a hunter struck by a hominin backs away from the blow, as strongly as it hurts.
+(3) `--solo-hunt`: leopards get no 'pack' help from another leopard (entry 410 found leopards counted as packs). (4) `--confront` on.
+**Real-world basis.** Boesch 1991 (11 rushes to a screaming chimpanzee, 9 leopard chases; rescuers were mothers and adult males of the
+community); Cowlishaw 1994 (baboon males' retaliation deters leopards, 4 of 11 killed); Zuberbuhler, Jenny & Bshary 1999 (leopards met by
+alarm calls left sooner; second-hand via Isbell & Bidner 2016); the nociceptive withdrawal reflex; leopards solitary.
+**Test.** Seed 11, real world + dusk-nest + hunger-law + dig-net + give-up + attack-scream, one world. Baseline: entry 411 follow 0.
+**Result.**
+
+| run | died out on day | attacks per ape-year | share that kill | kills with no awake adult beside | time alone |
+|---|---|---|---|---|---|
+| 411 follow 0 | 83 | 58 | 29% | 83% | 69% |
+| 412 | 91 | 53 | 26% | 86% | 76% |
+
+Of 21 killed by predators, 16 were killed outright by the first strike and 5 bitten to death. Rescue pulls: 393 times a hominin was drawn
+toward a cry, 53 times drawn to go at a hunter beside the one in pain; but only 13 goes at a hunter happened, 2 blows landed, 1 hominin was
+hurt. **Meetings:** 1,035 hunter-hominin-days with an awake hunter within one square of a hominin; in 127 the hunter chose to attack, 55
+became a try at a hominin (the rest were dropped by the hunters' preference for other prey), 11 killed. Hyenas met hominins 357 times and
+tried 3; leopards met them 369 times and tried 24. **All hunter attacks:** 4,502, of which 81 were at hominins (2%); the rest at antelope and
+buffalo (2,924), rhino, hippo and monkeys (*Theropithecus*, *Papio*), and 60 at their own kind (a starving hunter may, by design).
+**The census found a bug.** The valley held **701,579 kg of antelope and buffalo per km2**, against the real level of 5,000 (Coe, Cumming
+& Phillipson 1976). Entry 148 had found this unit slip (a 250 m square scaled as a 3 km one: 144 times too much), built
+`--valley-prey-scale`, and wrote that it should be on - but it was never put in the real-world preset. Fixed now; the new test fails on
+the old preset (701,579) and passes on the new. **Monkeys:** the valley does have them (I said it did not: wrong) - *Theropithecus* 135,
+*Papio* 35, *Rhinocolobus* 27 at the start - and they collapsed with the hominins: 4, 14 and 2 left on day 90.
+**Predictions scored.** Kill share below 29%: right (26%). Attacks still above 20 a year: right (53). Lasts longer than 83 days: right, by
+8 days (noise). More than 50 goes at a hunter, one backing off: **wrong** (13). Predators the largest cause: right. Hominins over 20% of
+leopard attacks: **wrong** (about 2.5%). Four of six.
+**Interpretation.** Help is now called and comes, as at Tai, but a rescue follows the strike and three kills in four are made by the first
+strike, so it saves few. Hunters do not single hominins out: they attack everything they meet, and hominins are only 2% of their
+attacks; the hominins' trouble is how many hunters they meet (1,035 meetings in 1.5 ape-years) and how many of those turn into a strike.
+Monkeys dying as fast as hominins says the same: primates in this valley are hunted at many times the real rate. Whether 144 times too
+much prey was feeding that (more hunters fed near the band, or fewer) is the next test.
+**Strength.** Moderate for the bug (direct measurement, a failing test); weak for survival (one seed).
+**Lesson.** A fix that is built but not switched on in the preset is not a fix. Read the census, not just the deaths.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
