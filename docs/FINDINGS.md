@@ -6399,6 +6399,50 @@ al. 1997), but here any two hunters of a kind side by side help each other. To v
 **Strength.** Weak to moderate: one seed, 22 kills, but the pattern (alone, at water, open ground) holds in both arms.
 **Lesson.** The scream is now heard, but nobody is pulled toward it yet: the rescue pull is the piece that gives it meaning.
 
+### 411. The orienting reflex, stillness and the child kept to its mother change little: one seed swings widely, and the real fault is unchanged - hunters attack each ape 45-90 times a year, against a real 0.3-0.6 - 27 Dec 2026
+
+**Version.** Branch patchy-rain, commit `ac42f15` (`--orient`, `--still-hidden`, `--nest-share`, on in the real world;
+`tests/orient-still-nest.test.js` 3 of 3, `tests/features-really-run.test.js` 2 of 2).
+**Data.** `data/findings/411-instincts/` (`result-seed11-follow0.json`, `result-seed11-follow3.json`, `run.js`, `run.sh`, `run.log`,
+`prediction-written-before.txt`).
+**Added** Three instincts, each a pull or a reflex with the choice left to the creature (the owner: "all this should be choice"):
+(1) the orienting reflex: a new sound (a scream, an alarm, a kill, a roar, thunder) makes an awake creature look all round and turn its head
+to it, fading as the sound repeats (Pavlov; Sokolov 1963); (2) a creature that is not travelling is seen at half strength
+(`LAWS.rate.stillSeen` 0.5, an assumption; motion gives prey away and prey freeze: Bedore et al. 2015); (3) a child of 2 to about 4 (no
+longer carried, not yet weaned) keeps to its mother and climbs to her nest - closing a gap: before, nothing drew a child of that age to its
+mother (chimpanzees nest alone only after weaning at 3-5 years). Already present and checked: cover hides (60% at full cover), a hunter in
+one's own 250 m square is felt and pulls to bolt (rustling carries metres, not 250 m), fear with a hunter in sight pulls to climb.
+**Real-world basis.** As above; Boesch (1991) for attack rates.
+**Test.** Seed 11, real world + dusk-nest + hunger-law + dig-net + give-up + attack-scream + the three, follow 0 then 3. Baseline: entry 410
+scream-on (the same world without the three): died out day 151.
+**Result.**
+
+| run | died out on day | attacks per ape-year | share that kill | time alone | nearest adult | kills alone |
+|---|---|---|---|---|---|---|
+| 410 scream off | 82 | 53 | 29% | 68% | 8.7 sq | 83% |
+| 410 scream on | 151 | 45 | 30% | 73% | 8.2 sq | 95% |
+| 411 follow 0 | 83 | 58 | 29% | 69% | 16.7 sq | 83% |
+| 411 follow 3 | 53 | 92 | 29% | 36% | 2.7 sq | 64% |
+
+Predators killed 22-23 of 25 in every run. 411 follow 0: kills by *Homotherium* 9, sabre-tooth 7, leopard 4, *Dinofelis* 2, hyena 1; 96%
+within 500 m of water. Children under 5 were still killed: Eo (3) asleep on the ground with no awake adult beside him in follow 0; in follow 3
+Eo was killed going at a hunter with 4 awake adults beside him, and Sooe (4) asleep with 3 awake adults beside him.
+**Predictions scored.** Follow 0 lasts longer than 151 days: **wrong**, 83 (60%). Fewer attacks per ape-year than 410: **wrong**, 58
+against 45 (55%). No child of 2-4 killed asleep alone on the ground while its mother lives: **not settled** - Eo was killed so, but whether
+his mother was alive was not recorded (70%). Follow 3 better than follow 0: **wrong**, 53 against 83 (50%). Predators the largest cause:
+right (80%). Nobody born: right (85%). Two of five scored.
+**Interpretation.** Two lessons. First, one seed cannot judge effects this size: changes that should be small (the kill noise in entry 410,
+these three instincts) move the end day between 53 and 220, because every change reshuffles who meets whom. Effects smaller than that need
+several seeds. Second, the one number that does not move is the attack rate: 45-92 attacks per ape per year in every run since the
+predator zone was fixed, 100-300 times the Taï rate, and about 29% of attacks kill against a real 9-18%. Alerting, hiding and keeping
+children close cannot answer that, because almost every attack still finds an ape that nobody comes to help, and the hunters attack whatever
+they meet. What keeps real attack rates low is not yet in the model: predators that mostly ignore primates in favour of easier prey, and
+bands that strike back so that attacking them hurts. The next step is to measure, for each hunter-ape meeting, whether the hunter attacked
+and why, against the real encounter-to-attack ratio.
+**Strength.** Weak: one seed; the instincts are verified to act (tests), not shown to help.
+**Lesson.** Stop judging single-seed end days for small changes; judge the attack rate and the kill share, which are stable, and use
+several seeds for survival.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

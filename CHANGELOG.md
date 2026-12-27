@@ -4,6 +4,7 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
+- **Alert, still and close to mother (27 Dec 2026, entry 411; `--orient`, `--still-hidden`, `--nest-share`, on in the real world; tests/orient-still-nest.test.js):** a new sound makes an awake creature look round (the orienting reflex); a still creature is harder to see; a child of 2-4 keeps to its mother and her nest (a gap closed). On seed 11 they change little; the attack rate stays 45-92 per ape-year against a real 0.3-0.6.
 - **Seized, they scream; every kill is heard (27 Dec 2026, entry 410; `--attack-scream`, on in the real world; tests/attack-scream.test.js):** a creature seized or bitten gives its loudest call at once, an innate call; outright kills were silent before (a bug). The kill record now shows who, where and doing what: mostly at the water's edge in open ground, or asleep on the ground, alone.
 - **Staying together, tested (27 Dec 2026, entry 409):** the existing `--follow` pull keeps them closer (time alone 69% → 39%) but they die faster (day 220 → 44): together and defenceless they draw more attacks; with real hunter numbers each ape is attacked 50-90 times a year against a real 0.3-0.6.
 - **Where the hunters are (27 Dec 2026, entry 408; recording only):** by water (72% of hunter-days within 500 m, against 22% at random) and near prey, not drawn to the apes; the fault is on the apes' side.
