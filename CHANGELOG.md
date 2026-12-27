@@ -4,6 +4,7 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
+- **Buffalo back, closeness rule not set (27 Dec 2026, entry 416; `--herd-round` on in the real world):** part-animals now round fairly, so buffalo appear at 250 m squares. On seeds 11-14 `--company-km 0.25` does not help (mean 119 days against 163); attacks stay 41-62 per ape-year in every world.
 - **Company by closeness (27 Dec 2026, entry 415; `--company-km`, needs a value):** at 0.25 km seed 11 lasted 215 days (16 attacks per ape-year), but the apes spread wider and lived in open country; not yet set.
 - **Mobbing and backing off (27 Dec 2026, entry 414; `--mob`, `--charge-retreat`, `--fair-pick` on in the real world):** little change on seed 11. Every run since 409 shows company lowers an ape's risk 2-7 times; with Isbell et al. 2018 this points to group size (a troop shares the risk of each meeting) as the main gap.
 - **Real prey level (27 Dec 2026, entry 413):** with the prey fix, seed 11 lasts 101 days (91 before) and attacks fall from 53 to 35 per ape-year, still far above real; buffalo herds no longer appear at 250 m squares (to fix).

@@ -6592,6 +6592,42 @@ loneliness that rises slowly is a weak teacher against hunger and thirst. Seven 
 **Strength.** Weak: one seed per arm, and the arms differ in where they went. **Next.** Run K = 0 and K = 0.25 on several seeds before
 setting a value; and fix the buffalo that cannot appear at 250 m squares (entry 413) first, so both arms share it.
 
+### 416. On four seeds, company that comforts only within 0.25 km does not help (entry 415 was chance), buffalo are back in the hunt, and the attack rate stays 41-62 per ape-year in every world - 27 Dec 2026
+
+**Version.** Branch patchy-rain, commit `b735629` (`--herd-round` on in the real world, commit `e8c2684`, `tests/herd-round.test.js` 2 of 2:
+buffalo appear, the prey ledger balances). **Data.** `data/findings/416-seeds/` (`result-seed{11..14}-km{0,0.25}.json`, `run.js`, `run.sh`,
+`run.log`, `prediction-written-before.txt`). The buffalo fix's patch: `data/findings/416-herd-round/herd-round.patch`.
+**The buffalo fix.** The prey map showed only whole animals a square held and dropped the rest; at the real level a 250 m square holds about
+36 kg of buffalo, so none ever appeared (entry 413: 0 attacks on buffalo). Now the leftover fraction is the chance of one more animal, its
+missing weight taken from the squares within 750 m. On average exactly the square's weight is shown; nothing is made or lost.
+**Test.** Seeds 11-14, `--company-km` 0 (the old rule) and 0.25, at most 365 days, as entries 413-415 otherwise, one world at a time.
+**Result.**
+
+| seed | K | died out on day | predator deaths | thirst + hunger | attacks per ape-year | hunter meetings per ape-year | alone | attacks on buffalo |
+|---|---|---|---|---|---|---|---|---|
+| 11 | 0 | 155 | 24 | 1 | 50 | 647 | 76% | 510 |
+| 11 | 0.25 | 108 | 23 | 2 | 48 | 695 | 75% | 578 |
+| 12 | 0 | 125 | 22 | 2 | 47 | 403 | 77% | 579 |
+| 12 | 0.25 | 147 | 22 | 2 | 62 | 767 | 82% | 496 |
+| 13 | 0 | 68 | 23 | 0 | 41 | 438 | 64% | 216 |
+| 13 | 0.25 | 89 | 21 | 4 | 43 | 790 | 60% | 335 |
+| 14 | 0 | 303 | 19 | 5 | 43 | 341 | 72% | 1,980 |
+| 14 | 0.25 | 133 | 19 | 5 | 42 | 478 | 77% | 747 |
+
+Mean days: K = 0, 163; K = 0.25, 119. Nobody was born in any world.
+**Predictions scored.** K = 0.25 outlasts on at least 3 seeds: **wrong** (2). Fewer meetings with K = 0.25 on at least 3: **wrong** (more on
+all 4). More thirst and hunger with K = 0.25: right (13 against 8). No world reaches 365 days: right. Hunters attack buffalo again: right
+(5,441). Nobody born: right. Four of six.
+**Interpretation.** Entry 415's 215 days were where that one band happened to go, not the rule: on four seeds the closeness rule makes apes
+roam more (more meetings with hunters, more thirst and hunger) and does not bring them together (alone 60-82% either way). It stays unset
+(NEEDS_A_VALUE) and off. The one number no change on the apes' side has moved, across 20 worlds since entry 409, is the attack rate: 35-62
+per ape-year (real 0.3-0.6). By entry 414's reading the main missing piece is the troop: a real meeting with a leopard is shared by a group
+of 5-60, and ours is borne by one ape. Pulling apes toward others far away (`--follow`, entry 409) and making far company feel lonely
+(`--company-km`) both made them walk more, not stay together. Real groups move as one: baboon troops go where several members head in
+agreement (Strandburg-Peshkin et al. 2015, Science 348:1358) - a rule about moving together, not about finding each other again. That is the
+next thing to read and build.
+**Strength.** Moderate: four seeds per arm, the same direction in three of four on meetings and every one on the attack rate.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
