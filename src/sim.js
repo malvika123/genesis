@@ -872,7 +872,10 @@ function sim() {
       // Bowlby): a small child to its mother — or, if she is gone or out of sight, to the nearest grown person
       // of its band — and an older child at least within reach of the band. The pull grows with the distance
       // and with fear. Alone, with nobody near, it is drawn toward any people it can see.
-      if (young && !baby && SOC.care) {
+      // --nest-share (entry 411) also closes a GAP found 27 Dec 2026: this pull ran only for WEANED children (!baby: from about 4 years), and
+      // a baby is carried only to SOC.carryAge (2 years), so a child of 2-4 had no pull toward its mother at all. Eo, aged 2.9, was killed
+      // asleep alone on the ground (entry 410). Unweaned chimpanzees travel with their mother and share her nest until weaning at 3-5 years.
+      if (young && (!baby || (SOC.nestShare && !carried(a))) && SOC.care) {
         const yrs = a.age / TY,
           m = a.mom && !a.mom.gone && !a.mom.dead ? a.mom : null;
         let c = null,
@@ -897,6 +900,16 @@ function sim() {
             for (let s = 0; s < 8; s++) RF[s] += (k * (MV[s][0] * dx + MV[s][1] * dy)) / (L * Math.hypot(MV[s][0], MV[s][1]));
           }
         } else for (let s = 0; s < 8; s++) RF[s] += 1.5 * x[s * NCH + 4];
+        // --nest-share (entry 411): closeness includes height. A child not yet weaned shares its mother's night nest: chimpanzees build their
+        // first nests in play at 8-12 months but make their own night nests only after weaning at 3-5 years (wild immature chimpanzee nest
+        // studies, Am J Primatol 2025; gorillas likewise nest with the mother until about 3). So when its mother is up a tree in its own square
+        // and it is on the ground - or the other way round - the same attachment pull (3, the strength already used for a child under 5) draws
+        // it to climb to her. Climbing is still its own act and its own choice.
+        if (SOC.nestShare && m && m.x === a.x && m.y === a.y && a.age < a.S.mat * a.S.wn) used('nestShare:weighed'); // an unweaned child beside its mother: weighed (tests/features-really-run)
+        if (SOC.nestShare && m && m.x === a.x && m.y === a.y && !!m.up !== !!a.up && a.age < a.S.mat * a.S.wn && (a.up || tree[idx(a.x, a.y)] >= SOC.treeMin)) {
+          used('nestShare');
+          RF[A_CLIMB] += 3 * SOC.kidPull * (1 + a.fear);
+        }
       }
     }
     // The withdrawal reflex: everyone pulls away from painful heat without having to learn it, so the

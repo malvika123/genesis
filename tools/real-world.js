@@ -159,6 +159,9 @@ const ANIMALS = {
   'african-megantereon': true, // the African Megantereon at 66.6 kg, not the 110 kg European one
   'giant-hyena': false, // NOT found at the Awash: it would be an animal in the wrong place
   'real-densities': true, // hunters at real densities near people (Carbone & Gittleman 2002)
+  orient: true, // the orienting reflex to a new sound (Pavlov; Sokolov 1963); entry 411
+  'still-hidden': true, // a creature not travelling is harder to see (Bedore et al. 2015); entry 411
+  'nest-share': true, // an unweaned child shares its mother's night nest (chimpanzees: own nests after weaning at 3-5 yr); entry 411
   'attack-scream': true, // seized or bitten, it screams at once: an innate midbrain-gated call (Juergens 1994, 2002); entry 410
   'dens-zone': 18, // the zone that holds them is about 4.5 km (the globe's 3x3 squares, entry 133) = 18 valley squares; unset, it was the globe's 1 square = 250 m (entry 407)
   'prey-map': true, // the land carries antelope and buffalo as kg per square

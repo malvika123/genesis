@@ -1,0 +1,21 @@
+Entry 411 - the orienting reflex, stillness hiding, and the child kept to its mother. Written 27 Dec 2026 BEFORE the run.
+
+Why: entry 410 - kills at the water's edge in open ground, or asleep on the ground, alone; a child of 2.9 killed asleep alone because
+nothing drew a child of 2-4 to its mother (a gap). The owner: when one screams, others become alert, look for friends, and choose to flee
+or stay; hominins alert to movement and hiding where they can watch - all as choices, verified first.
+
+Built (all on in the real world now): --orient (a new sound makes an awake creature look all round and turn to it; Pavlov, Sokolov 1963),
+--still-hidden (a creature not travelling is seen at 0.5; for every eye), --nest-share (a child of 2-4 keeps to its mother and climbs to
+her nest). Baseline: entry 410 scream-on (same world without these three): died out day 151, 22 killed by predators.
+
+The run: seed 11, real world + dusk-nest + hunger-law + dig-net + give-up + attack-scream + the three, follow 0 then follow 3.
+
+Guesses (mine, before any number):
+- 60% follow 0 with the three lasts longer than 410's 151 days.
+- 55% fewer attacks per ape-year than in 410 (stillness hides them; and hunters lying still are also harder for apes to see, so it may cut
+  both ways).
+- 70% no child of 2-4 is killed asleep alone on the ground while its mother is alive.
+- 50% follow 3 does better than follow 0 now that screams make others look round (entry 409 found it worse without them).
+- 80% predators still the largest cause of death in both arms.
+- 85% nobody is born.
+What would change the plan: if alerting changes nothing, the next piece is the pull toward a friend in trouble (rescue) and striking back.

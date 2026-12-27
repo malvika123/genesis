@@ -199,9 +199,43 @@ function learnSight(a, c, amount = 0.1) {
 // meadow as food. Until 11 Nov 2026 their eyes counted grass as half as good as fruit — a leftover from before they
 // stopped eating it, which drew hungry ones out onto grassland; SOC.grassEye brings it back for comparison.
 let GRASSEYE = 0;
+// --orient (entry 411): the orienting reflex. A sound that was not there the step before - a scream, an alarm call, a kill, a roar, thunder,
+// a stone struck - makes an awake creature lift its head and turn its eyes and ears toward it: Pavlov's "what is it?" reaction, involuntary,
+// present from birth, and fading as the same sound repeats (habituation), coming back when it changes (Sokolov 1963). So in that step it
+// looks all round, even with its head down eating or drinking, and its head turns toward the newest sound. What it then does - flee, stay,
+// climb, call, go to look - is its own choice. Only sounds it can actually hear count (above its own hearing floor at that pitch).
+function orientNow(a) {
+  if (!SOC.orient || a.asleep || a.sp === 3) return false;
+  const keys = new Set(), old = a.orKeys || null, j = idx(a.x, a.y);
+  let best = 0, bx = 0, by = 0, any = false;
+  const take = (c, L, f, key) => {
+    const over = L - (SOC.ears ? hearFloor(a.sp, j, f) : ambient(j));
+    if (over <= 0) return;
+    keys.add(key);
+    if (old && old.has(key)) return; // heard last step too: habituated
+    any = true;
+    if (over > best) { best = over; bx = dxw(c.x - a.x); by = c.y - a.y; }
+  };
+  for (const c of HEARD) {
+    if (c.a === a || Math.abs(dxw(c.x - a.x)) > 48 || Math.abs(c.y - a.y) > 48) continue;
+    take(c, received(c, a.x, a.y), c.f, (c.a ? c.a.id : 'n') + ':' + (c.an !== undefined ? 'a' + c.an : 'v' + c.k));
+  }
+  if (typeof STRIKEHEARD !== 'undefined')
+    for (const c of STRIKEHEARD) {
+      if (c.a === a || (c.k !== 'thunder' && (Math.abs(dxw(c.x - a.x)) > 12 || Math.abs(c.y - a.y) > 12))) continue;
+      take(c, received(c, a.x, a.y), c.f, 's:' + c.k + ':' + c.x + ':' + c.y);
+    }
+  a.orKeys = keys;
+  if (!any) return false;
+  used('orient');
+  if (bx || by) a.hd = (Math.round(Math.atan2(by, bx) / (Math.PI / 4)) + 8) % 8;
+  if (globalThis.__OR) globalThis.__OR[a.sp] = (globalThis.__OR[a.sp] || 0) + 1; // diagnostics only
+  return true;
+}
 function sense(a, x, night) {
   GRASSEYE = SOC.grassEye ? 0.5 : 0;
   x.fill(0);
+  const oriented = orientNow(a);
   const tw = 1 - a.w / 100,
     te = 1 - a.e / 100,
     // the eye does not report how much the body needs a thing (SOC.needEye off: it reports only how much is there)
@@ -228,7 +262,7 @@ function sense(a, x, night) {
     // several vigilance studies "excluded sampling vigilance use during travel" altogether, so the measured support for travel scanning is thin.
     // NOT SETTLED BY THIS: a real animal scans sequentially, and this gives it every direction at once. At 15 minutes a step that is defensible;
     // at a shorter step it would not be, and the step length is not itself evidence about necks.
-    look = a.sp === 3 || a.act === A_STAY || (SOC.lookWalking && a.act < A_STAY && (used('lookWalking'), true)),
+    look = a.sp === 3 || a.act === A_STAY || (SOC.lookWalking && a.act < A_STAY && (used('lookWalking'), true)) || oriented, // --orient: a new sound turns the head and it looks all round
     eyes = !a.asleep,
     h0 = Math.max(0, alt[here0]);
   for (let s = 0; s < 8; s++) {
@@ -329,7 +363,12 @@ function sense(a, x, night) {
         // calls carry over 1 km), at a fraction of the strength. Before, anything within 2 squares was sensed in full, hidden or in the dark.
         if (!seen && LW('senses') && d >= 1 && !(o.k === a.k && o.sp === a.sp)) continue;
         // anyone among thick trees is harder to spot
-        const hid = (1 - 0.6 * cover(i)) * (!seen && LW('senses') ? LV(LAWS.rate.unseenSense) : 1);
+        // --still-hidden (entry 411): a creature that is not travelling (not walking, attacking or climbing) is harder to see than one on the
+        // move - for every eye and every creature: a leopard lying in ambush and an ape that freezes alike. Motion gives prey away to predators,
+        // and prey freeze to avoid notice (Bedore et al. 2015; Web Ecology 2024). How much harder is LAWS.rate.stillSeen, an assumption.
+        const still = SOC.stillHidden && o.act >= A_STAY && o.act !== A_ATK && o.act !== A_CLIMB;
+        if (still) used('stillHidden');
+        const hid = (1 - 0.6 * cover(i)) * (!seen && LW('senses') ? LV(LAWS.rate.unseenSense) : 1) * (still ? LV(LAWS.rate.stillSeen) : 1);
         if (LW('perceive')) {
           // --laws perception (entry 296): another creature is seen by what the eye takes in, not by its kind: one's own kind (bodies and
           // faces of one's own species are recognised: input 4); an animal in the water (8); otherwise by its eyes and its movement - front-
