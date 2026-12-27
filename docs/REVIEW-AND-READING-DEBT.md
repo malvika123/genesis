@@ -415,3 +415,9 @@ moving, and what an unfollowed initiator does.
   where leopards were already the main killer. Neither the hunters' numbers (held at real densities, entry 419) nor the per-attack kill share
   (about 25%, near Taï's 2 deaths in 7 wounded plus the outright kills) is off by that much; the gap is in how often a meeting becomes an
   attack.
+- **Fruth & Hohmann 1996, "Nest building behavior in the great apes: the great leap forward?", in *Great Ape Societies* (McGrew,
+  Marchant & Nishida, eds; Cambridge UP), pp. 225-240 (the owner's PDF).** Chimpanzees: night nests in trees only, 10-20 m up, built daily by
+  all weaned individuals (table, p. 228); infants start practising in their first years, and gorilla and orangutan infants make their own
+  night nests at 3-4 years, a little earlier than chimpanzees and bonobos (p. 227); all apes rest from dusk to dawn.
+- **Goodall 1963 (the owner's PDF) is a scan without a text layer**; the carrying age of infants (`--carry-age`, 2 years, tested 0.6-4)
+  still has no source in hand.

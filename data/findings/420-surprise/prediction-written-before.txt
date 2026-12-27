@@ -1,0 +1,13 @@
+Entry 420 - surprise lost: a spotted stalking cat does not attack and moves elsewhere (--surprise), on top of --dusk-tree. Written
+27 Dec 2026 BEFORE the run.
+Why: apes are attacked 35-62 times per ape-year against 0.30-0.60 at Tai (Boesch 1991, p. 229). Gazelles that had detected a cheetah were
+not attacked, risk under 1 in 8,926 (FitzGibbon 1994, p. 144). In entry 416, 131 of 192 cat attacks on awake apes were on apes already afraid.
+Baseline: entry 418 (dusk-tree): days 95, 90, 121, 139; attacks 37, 46, 91, 38 per ape-year; ape-years 2.29, 1.66, 1.07, 2.13.
+Guesses (mine):
+- 75% attacks per ape-year fall on at least 3 of 4 seeds.
+- 55% attacks fall by at least half on average.
+- 50% day kills by cats fall by at least half (day: the apes see; night: they mostly do not).
+- 50% ape-years rise on at least 3 of 4.
+- 35% at least one band reaches day 365.
+- 85% nobody is born.
+- 60% hyena attacks rise (coursers are unaffected and cats' prey is left to them).
