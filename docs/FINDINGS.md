@@ -6698,6 +6698,88 @@ troop is, nobody has measured that I have found: this is the open question, not 
 **Next.** Count "alone" with companions asleep or awake in future runs; look for daytime leopard predation on lone chimpanzees or other
 large primates (Boesch 1991, Taï) before touching hunter behaviour.
 
+### 418. Going to the trees at dusk: apes spent less of the night asleep on the ground on 3 of 4 seeds and night kills on the ground fell by a third (27 to 18), but the bands did not live longer - 27 Dec 2026
+
+**Version.** Branch night-ground (worktree genesis-arch3), commit `6a350e7` (`--dusk-tree`, on in the real world; `tests/dusk-tree.test.js`).
+**Data.** `data/findings/418-night-ground/` (the probes: `probe.js`, `probe-seed11*.json`, `*.log`), `data/findings/418-dusk-tree/`
+(`result-seed{11..14}-dusktree.json`, `run.js`, `run.sh`, `run.log`, `run-wrong-copy.log`, `prediction-written-before.txt`).
+**Why.** In entry 416's baseline worlds 27 of 88 kills were apes on the ground at night, 18 of them asleep. At Issa, one of the driest and
+most open chimpanzee habitats, with lion, leopard, spotted hyena and wild dog, not one of 2,167 nests was on the ground (Hernandez-Aguilar et
+al. 2013, p. 980), and weaned chimpanzees begin their night nests about 18:00 (Khayer et al. 2025, p. 4).
+**The probe (seed 11, 30 days).** 265 night sleeps on the ground; 171 of them one square (250 m) from a climbable tree and 71 under one;
+`--dusk-nest` only sent an ape up a tree standing in its own square at the moment it dropped off. Of 15 grown apes falling asleep on the
+ground at night in 10 days, all 15 were one square from a climbable tree, 9 of them worn out (the body's sleep reflex dropped them there).
+**The fix (`--dusk-tree`).** As the light falls (the same light rule), a grown ape on the ground is pulled to the nearest climbable tree
+within 1 km, and under one is pulled to climb it, at the strength of the existing climb pull; about to drop off with a climbable tree in the
+next square, it walks there first. It yields to a starving or parched body. Grown apes' share of night steps on the ground, seed 11, 10 days:
+22% before, 18% with the pull alone, 12% with the walk, 9% with the climb pull too; children 33% to 24%.
+**A run-script fault, found and fixed.** The first run of this entry named the other worktree by full path, so it ran the old code and
+reproduced entry 416's seed 11 to the last number (a check that the world is deterministic and that the code added since changes nothing
+while off). `tools/before-run.js` now refuses a run whose scripts name another copy of the project.
+**Result.**
+
+| seed | rule | died out on day | ape-years | predator deaths | thirst + hunger | attacks per ape-year | asleep on the ground at night (share of grown steps) | kills on the ground at night | in trees at night | by day |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 11 | old | 155 | 1.94 | 24 | 1 | 50 | 9.7% | 9 | 5 | 10 |
+| 11 | dusk-tree | 95 | 2.29 | 22 | 1 | 37 | 4.6% | 6 | 5 | 10 |
+| 12 | old | 125 | 1.56 | 22 | 2 | 47 | 9.6% | 9 | 7 | 6 |
+| 12 | dusk-tree | 90 | 1.66 | 20 | 4 | 46 | 9.2% | 4 | 7 | 8 |
+| 13 | old | 68 | 1.74 | 23 | 0 | 41 | 8.0% | 5 | 5 | 13 |
+| 13 | dusk-tree | 121 | 1.07 | 20 | 2 | 91 | 2.1% | 4 | 8 | 8 |
+| 14 | old | 303 | 1.98 | 19 | 5 | 43 | 9.8% | 4 | 6 | 9 |
+| 14 | dusk-tree | 139 | 2.13 | 17 | 7 | 38 | 11.8% | 4 | 5 | 8 |
+
+**Predictions scored.** Night ground kills halve on seed 11: **wrong** (9 to 6). Seed 11 outlasts 155: **wrong** (95). Attacks below 50 on
+seed 11: right (37). Tree kills at night rise on seed 11: did not (5 and 5). Nobody born: right. Seeds 12-14: attacks fall on at least 2:
+right (12, 14). Ape-years rise on at least 2: right (12, 14). Outlasts on at least 2: **wrong** (13 only). Five of eight.
+**Interpretation.** The fix does what it was built for - less of the night on the ground on three seeds, a third fewer kills there (27 to 18
+over the four) - and it is kept on: sleeping on the ground under predators is what the evidence rules out. But night ground kills were only
+a third of the deaths, the leopards that took apes from trees and by day are untouched, and the bands did not last longer (mean 111 days
+against 163; ape-years 1.79 against 1.81). Seed 14 shows its limit: there the share asleep on the ground rose, as apes far from trees
+went on sleeping where they were. The predation gap is elsewhere (entries 419-420).
+**Strength.** Moderate: four seeds, consistent on the mechanism, mixed on survival.
+
+### 420. A spotted stalking cat gives up (FitzGibbon's rule): bands a little longer-lived (mean 139 days against 111), attacks down a fifth, but most cats reach an ape unseen, so the rule rarely gets its chance - 27 Dec 2026
+
+**Version.** Branch patchy-rain, commit `cdd04e1` (`--surprise`, on in the real world, commit `f5002a0`; `tests/surprise.test.js` 2 of 2;
+night-ground merged in, so `--dusk-tree` is on too). **Data.** `data/findings/420-surprise/` (`result-seed{11..14}-surprise.json`,
+`run.js`, `run.sh`, `run-{11..14}.log`, `prediction-written-before.txt`); baseline entry 418 (`data/findings/418-dusk-tree/`).
+**Why.** Apes are attacked 35-62 times per ape-year; Tai chimpanzees 0.30-0.60 (Boesch 1991, p. 229). Stalking cats depend on surprise:
+gazelles that had detected a cheetah were not attacked (211 groups, 7,385 gazelles; risk under 1 in 8,926), detected cheetahs moved on,
+and coursers (wild dogs, spotted hyenas) are unaffected by alertness (FitzGibbon 1994, Behav Ecol Sociobiol 34:139-148, pp. 144-146);
+a detected leopard left monkeys sooner (Zuberbuhler et al. 1999). In entry 416, 131 of 192 cat tries on awake apes were on apes already afraid.
+**The rule.** An awake animal that sees a hunter remembers when. A hunter marked `stalk` - the leopard (a living stalker), the sabre-tooth
+(Megantereon, powerful grappling forequarters) and Dinofelis (no running build known) - does not go at prey that is awake and saw a hunter
+in the last 30 minutes, and is pulled away from it for an hour. Homotherium (a more efficient runner) and hyenas keep the old rule.
+**Result.**
+
+| seed | rule | died out on day | ape-years | predator deaths | thirst + hunger | attacks per ape-year | kills per ape-year | cat kills by day |
+|---|---|---|---|---|---|---|---|---|
+| 11 | dusk-tree | 95 | 2.29 | 22 | 1 | 37 | 9.2 | 10 |
+| 11 | + surprise | 132 | 2.07 | 23 | 2 | 43 | 10.6 | 11 |
+| 12 | dusk-tree | 90 | 1.66 | 20 | 4 | 46 | 11.5 | 8 |
+| 12 | + surprise | 86 | 1.66 | 22 | 2 | 55 | 13.3 | 5 |
+| 13 | dusk-tree | 121 | 1.07 | 20 | 2 | 91 | 18.7 | 7 |
+| 13 | + surprise | 166 | 1.69 | 21 | 4 | 44 | 11.9 | 10 |
+| 14 | dusk-tree | 139 | 2.13 | 17 | 7 | 38 | 8.0 | 8 |
+| 14 | + surprise | 173 | 2.56 | 19 | 6 | 27 | 7.0 | 5 |
+
+Means: days 111 to 139; ape-years 1.79 to 2.00; attacks 53 to 42 per ape-year; kills 11.9 to 10.7. Nobody was born. Awake and with no grown
+companion within one square (the corrected measure, seeds 12 and 14): 62% of awake steps.
+**Why so little (a probe, seed 11, 10 days).** Awake apes had seen some hunter in the last half hour in 57% of their waking steps, yet when an
+awake stalking cat was within one square they had seen it only 62 times in 174 (36%): most cats came up unseen - at night, from behind, or
+through cover - and the rule turned a cat away from an ape 18 times in 10 days (and from other prey 372 times). Hunters' activity is not
+the cause: leopards were awake 38% of daylight steps and 65% of night steps, mostly active after dark as real ones are.
+**Predictions scored.** Attacks fall on at least 3 seeds: **wrong** (2). Attacks halve on average: **wrong** (a fifth). Day cat kills
+halve: **wrong** (33 to 31). Ape-years rise on at least 3: **wrong** (2, one equal). A band reaches day 365: **wrong**. Hyena attacks rise:
+**wrong** (19 to 16). Nobody born: right. One of seven - my guesses were too hopeful.
+**Interpretation.** The rule is real and stays on, but it works only where the prey sees the cat first, and here the cats mostly win the
+seeing. What is left: (1) whether a lone ape's eyes are too poor, or a cat too hard to see, against the real chance of spotting a stalker;
+(2) apes in a party see for each other (FitzGibbon: once one gazelle follows the cheetah, all nearby are alerted) - our apes are alone on
+62% of their waking steps; (3) night, when sight fails and only sleeping high and in company protects (Busse 1980; Hernandez-Aguilar 2013).
+The gap to Tai is still about 100-fold in attacks and 200-fold in deaths.
+**Strength.** Moderate: four seeds, mixed, with a probe explaining the small effect.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
