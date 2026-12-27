@@ -6487,6 +6487,36 @@ much prey was feeding that (more hunters fed near the band, or fewer) is the nex
 **Strength.** Moderate for the bug (direct measurement, a failing test); weak for survival (one seed).
 **Lesson.** A fix that is built but not switched on in the preset is not a fix. Read the census, not just the deaths.
 
+### 413. With the prey at the real level the band lives a little longer and is attacked a third less, but still 60-120 times the real rate; every ape meets an awake hunter within a square about twice a day - 27 Dec 2026
+
+**Version.** Branch patchy-rain, commit `4b17c87` (`--valley-prey-scale` now in the real world). **Data.** `data/findings/413-real-prey/`
+(`result-seed11.json`, `run.js`, `run.sh`, `run.log`, `prediction-written-before.txt`).
+**Question.** Entry 412's census found 144 times too much hoofed prey. With the real level, what changes?
+**Test.** Seed 11, entry 412's world with the prey fix, one world.
+**Result.**
+
+| run | died out on day | ape-years lived | attacks per ape-year | share that kill | meetings per ape-year | hunter attacks at hominins |
+|---|---|---|---|---|---|---|
+| 412 (144x prey) | 91 | 1.52 | 53 | 26% | 681 | 81 of 4,502 (1.8%) |
+| 413 (real prey) | 101 | 2.23 | 35 | 26% | 839 | 77 of 2,747 (2.8%) |
+
+The map now holds about 4,870 kg of hoofed prey per km2 (real level 5,000). Hunters near the band were as many as before (day 30: 31
+hyenas, 29 leopards, 6 each of the other three), so the prey level was not what set their numbers. Kills: leopard 8, *Homotherium* 5,
+*Dinofelis* 3, hyena 3, sabre-tooth 1; 15 of 20 by the first strike; 90% with no awake adult beside. Going at hunters rose (35 goes, 6
+blows landed, 3 hominins hurt). Monkeys still fell: *Theropithecus* 135 to 27, *Papio* 35 to 11, *Rhinocolobus* 27 to 9 by day 90.
+**A side effect to fix next:** at the real level a 250 m square holds on average about 36 kg of buffalo - less than one 600 kg animal - so
+no buffalo herd is ever shown and buffalo vanish from the hunt (0 attacks, against 1,300 in 412). Real buffalo live in big herds over big
+ranges; the one-herd-per-square rule cannot show that at 250 m.
+**Predictions scored.** Hunters hungrier and hominins a larger share of attacks: half right (share 1.8% to 2.8%; hunger not measured).
+Attacks above 53: **wrong** (35). Dies sooner than day 91: **wrong** (101). Monkeys below a quarter: right, just (24% left in all). Predators
+the largest cause and nobody born: right. Three and a half of six.
+**Interpretation.** The prey fix is right and helps a little, and it shows where the excess comes from: not hunters singling hominins out
+(under 3% of their attacks), and not too many hunters for the area (their numbers match the living species' densities), but how often each
+ape is within a square of an awake hunter - 839 hunter-days a year, more than two a day - and that one strike in four kills. Real figures
+for how often leopards come close to primates exist (GPS-collared leopards and primates at Mpala, Isbell et al. 2018, JHE): that is the
+next check, together with why hunters and apes keep meeting (both drawn to the same water: entry 408).
+**Strength.** Moderate for the fix and the census; weak for survival (one seed).
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
