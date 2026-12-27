@@ -2276,6 +2276,7 @@ function sim() {
       // --alarm-call (entry 421): a stalker called at, by an animal with it in sight within one square, in the last step, knows it is detected
       // and gives up there (Zuberbuhler, Jenny & Bshary 1999, Ethology 105: a radio-collared leopard, once monkeys detected it and called, left
       // its hiding place and the group sooner than chance) - so a companion's call guards an ape that did not see the cat itself.
+      if (SOC.groundSabres && a.sp === 2 && a.S.climbUnknown) used('groundSabres:weighed');
       if (SOC.alarmCall && a.sp === 2 && a.S.stalk && !a.asleep) {
         used('alarmCall:weighed');
         for (const c of HEARD)
@@ -2726,7 +2727,10 @@ function fireMade(a, how) {
 //     only the hard way, as about one person in five does in experiments (Molleman et al. 2014).
 // What exactly it learns is left to its own brain.
 // which hunters can climb a tree after a sleeper (config.js: climb): big cats, leopards, bears, sabre-tooths; not wolves or hyenas
-const climbs = (a) => a.sp === 2 && !!a.S.climb;
+// --ground-sabres (entry 422, a test arm): a hunter that climbs only by assumption (S.climbUnknown: Megantereon and Dinofelis - the fossils
+// leave it open: Megantereon's robust forelimbs made it an ambusher, 'if a capable climber' it could have taken kills up, as leopards do -
+// Christiansen & Adolfssen 2007, Zool J Linn Soc 151; climbing is rarer in bigger cats) does not climb. Off: both climb, as before.
+const climbs = (a) => a.sp === 2 && !!a.S.climb && !(SOC.groundSabres && a.S.climbUnknown && (used('groundSabres'), true));
 // Still of an age to have young: until fert of its own life (people: about 60%, around 50), and for kinds
 // with a fixed upper limit (early hominins, as chimpanzees: fertility approaches zero at about 50; Emery
 // Thompson et al. 2007) not beyond it.

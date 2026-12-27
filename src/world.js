@@ -461,6 +461,7 @@ function buildWorld(cfg) {
   SOC.daylight = !!cfg.daylight; // --daylight (26 Dec 2026): eyes and the sense of darkness follow the real light (LAWS.light)
   SOC.foundersKnow = !!cfg.foundersKnow; // --founders-know (26 Dec 2026): knowledge in built-in pulls goes to the founders only
   SOC.herdRound = !!cfg.herdRound; // --herd-round (entry 416): the leftover part of an animal is a chance of one more
+  SOC.groundSabres = !!cfg.groundSabres; // --ground-sabres (entry 422, a test arm): Megantereon and Dinofelis do not climb
   SOC.alarmPull = cfg.alarmPull ?? 3; // its strength (an assumption, the pain scream's 3; tested 1.5-6)
   SOC.alarmCall = !!cfg.alarmCall; // --alarm-call (entry 421): an inborn call at a hunter in sight; a stalker called at gives up
   SOC.surprise = !!cfg.surprise; // --surprise (entry 420): a stalking hunter does not go at prey that has seen it, and moves elsewhere
