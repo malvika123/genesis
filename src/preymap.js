@@ -160,8 +160,32 @@ function preyTick() {
     for (let c = 0; c < 2; c++) {
       const key = i * 2 + c;
       if (has.has(key)) continue;
-      const mass = headKg(c),
-        n = Math.floor(PREY[c][i] / mass);
+      const mass = headKg(c);
+      let n = Math.floor(PREY[c][i] / mass);
+      // --herd-round (entry 416): the part of an animal left over in a square is not thrown away. The old rule showed only whole animals
+      // the square itself held, so at the real level (a 250 m square holds about 36 kg of buffalo, a sixteenth of one) no buffalo ever
+      // appeared and buffalo dropped out of the hunt (entry 413), and every antelope square lost on average half an animal. Now the fraction
+      // left is the chance that one more animal is here, its missing weight taken from the squares around (an animal walking in from nearby:
+      // real buffalo range over tens to hundreds of km2). On average exactly the square's own weight is shown, and nothing is made or lost.
+      if (SOC.herdRound) {
+        const frac = PREY[c][i] / mass - n;
+        if (frac > 0 && rnd2() < frac) {
+          let need = (n + 1) * mass - PREY[c][i], have = 0;
+          const nb = [];
+          for (let dy = -3; dy <= 3; dy++)
+            for (let dx = -3; dx <= 3; dx++) {
+              if (!dx && !dy) continue;
+              const j = idx(wx(i % W + dx), clamp(((i / W) | 0) + dy, 0, H - 1));
+              if (j !== i && PREY[c][j] > 0) { nb.push(j); have += PREY[c][j]; }
+            }
+          if (have >= need) {
+            used('herdRound');
+            for (const j of nb) PREY[c][j] -= (PREY[c][j] / have) * need;
+            PREY[c][i] += need;
+            n++;
+          }
+        }
+      }
       let a = PARK.get(key);
       if (!a && n < 1) continue;
       if (a) PARK.delete(key);

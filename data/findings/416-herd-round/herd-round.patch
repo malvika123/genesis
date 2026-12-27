@@ -1,0 +1,88 @@
+diff --git a/src/preymap.js b/src/preymap.js
+index e7f2b78..c38998a 100644
+--- a/src/preymap.js
++++ b/src/preymap.js
+@@ -160,8 +160,32 @@ function preyTick() {
+     for (let c = 0; c < 2; c++) {
+       const key = i * 2 + c;
+       if (has.has(key)) continue;
+-      const mass = headKg(c),
+-        n = Math.floor(PREY[c][i] / mass);
++      const mass = headKg(c);
++      let n = Math.floor(PREY[c][i] / mass);
++      // --herd-round (entry 416): the part of an animal left over in a square is not thrown away. The old rule showed only whole animals
++      // the square itself held, so at the real level (a 250 m square holds about 36 kg of buffalo, a sixteenth of one) no buffalo ever
++      // appeared and buffalo dropped out of the hunt (entry 413), and every antelope square lost on average half an animal. Now the fraction
++      // left is the chance that one more animal is here, its missing weight taken from the squares around (an animal walking in from nearby:
++      // real buffalo range over tens to hundreds of km2). On average exactly the square's own weight is shown, and nothing is made or lost.
++      if (SOC.herdRound) {
++        const frac = PREY[c][i] / mass - n;
++        if (frac > 0 && rnd2() < frac) {
++          let need = (n + 1) * mass - PREY[c][i], have = 0;
++          const nb = [];
++          for (let dy = -3; dy <= 3; dy++)
++            for (let dx = -3; dx <= 3; dx++) {
++              if (!dx && !dy) continue;
++              const j = idx(wx(i % W + dx), clamp(((i / W) | 0) + dy, 0, H - 1));
++              if (j !== i && PREY[c][j] > 0) { nb.push(j); have += PREY[c][j]; }
++            }
++          if (have >= need) {
++            used('herdRound');
++            for (const j of nb) PREY[c][j] -= (PREY[c][j] / have) * need;
++            PREY[c][i] += need;
++            n++;
++          }
++        }
++      }
+       let a = PARK.get(key);
+       if (!a && n < 1) continue;
+       if (a) PARK.delete(key);
+diff --git a/src/world.js b/src/world.js
+index 42b8a89..0a3dff6 100644
+--- a/src/world.js
++++ b/src/world.js
+@@ -460,6 +460,7 @@ function buildWorld(cfg) {
+   SOC.mateChoice = !!cfg.mateChoice;
+   SOC.daylight = !!cfg.daylight; // --daylight (26 Dec 2026): eyes and the sense of darkness follow the real light (LAWS.light)
+   SOC.foundersKnow = !!cfg.foundersKnow; // --founders-know (26 Dec 2026): knowledge in built-in pulls goes to the founders only
++  SOC.herdRound = !!cfg.herdRound; // --herd-round (entry 416): the leftover part of an animal is a chance of one more
+   SOC.companyKm = cfg.companyKm ?? 0; // --company-km (entry 415): company comforts by closeness
+   SOC.mob = !!cfg.mob; // --mob (entry 414)
+   SOC.chargeRetreat = !!cfg.chargeRetreat; // --charge-retreat (entry 414)
+diff --git a/tests/features-really-run.test.js b/tests/features-really-run.test.js
+index df05aa3..e853409 100644
+--- a/tests/features-really-run.test.js
++++ b/tests/features-really-run.test.js
+@@ -11,7 +11,7 @@ const FEATURES = {
+   malaria: 'malaria', helminths: 'helminths', snakes: 'snakes', 'carcass-disease': 'carcassDisease',
+   cancer: 'cancer', 'kin-distress': 'kinDistress', 'effort-counts': 'effortCounts',
+   'water-camp': 'waterCamp', orbital: 'orbital', 'gut-kcal': 'gutKcal',
+-  'patchy-rain': 'patchyRain', 'mate-choice': 'mateChoice', 'dusk-nest': 'duskNest', 'founders-know': 'foundersKnow', daylight: 'daylight', 'hunger-law': 'hungerLaw', 'give-up': 'giveUp', 'attack-scream': 'attackScream', orient: 'orient', 'help-cry': 'helpCry', 'fair-pick': 'fairPick', mob: 'mob', 'company-km': 'companyKm', confront: 'confront', 'charge-retreat': 'chargeRetreat', 'hurt-retreat': 'hurtRetreat', 'solo-hunt': 'soloHunt', 'still-hidden': 'stillHidden', 'nest-share': 'nestShare',
++  'patchy-rain': 'patchyRain', 'mate-choice': 'mateChoice', 'dusk-nest': 'duskNest', 'founders-know': 'foundersKnow', daylight: 'daylight', 'hunger-law': 'hungerLaw', 'give-up': 'giveUp', 'attack-scream': 'attackScream', orient: 'orient', 'help-cry': 'helpCry', 'fair-pick': 'fairPick', mob: 'mob', 'company-km': 'companyKm', 'herd-round': 'herdRound', confront: 'confront', 'charge-retreat': 'chargeRetreat', 'hurt-retreat': 'hurtRetreat', 'solo-hunt': 'soloHunt', 'still-hidden': 'stillHidden', 'nest-share': 'nestShare',
+ };
+ 
+ test('with every switch on, every feature really runs', () => {
+diff --git a/tools/experiment-core.js b/tools/experiment-core.js
+index fe5c678..4c4807b 100644
+--- a/tools/experiment-core.js
++++ b/tools/experiment-core.js
+@@ -129,6 +129,7 @@
+     },
+     { key: 'daylight', kind: 'on', def: false, flag: 'daylight', label: 'Real light: the sun by latitude, season and hour, twilight, the moon by phase, and cloud where it rains (LAWS.light); eyes and the sense of darkness follow it, and in the valley night is when the sun is down, in place of a fixed 12-hour night switch', cfg: true },
+     { key: 'foundersKnow', kind: 'on', def: false, flag: 'founders-know', label: 'Only true instincts are born in: knowledge built into a pull (that shade or a cave cools you, that a tree is where you sleep) goes to the founders only, and everyone born in the world must find it (the owner, 26 Dec 2026)', cfg: true },
++    { key: 'herdRound', kind: 'on', def: false, flag: 'herd-round', label: 'The part of an animal left over in a square is the chance of one more being shown, its weight taken from around (else no buffalo ever appears at 250 m; entry 416)', cfg: true },
+     { key: 'companyKm', kind: 'num', def: undefined, min: 0, max: 5, flag: 'company-km', label: 'Loneliness eases only with a grown one of its kind within this many km; one seen farther off only slows its growth, by km/distance (off = 0: any one in sight eases it; entry 415)', cfg: true },
+     { key: 'mob', kind: 'on', def: false, flag: 'mob', label: 'An awake grown hominin with a hunter in reach and a friend beside it is drawn to go at the hunter, by their weight against its (Crofoot 2012; Boesch 1991; entry 414)', cfg: true },
+     { key: 'chargeRetreat', kind: 'on', def: false, flag: 'charge-retreat', label: 'A hunter charged by hominins backs off, by their weight against its own, even if no blow lands (Isbell et al. 2018; entry 414)', cfg: true },
+diff --git a/tools/real-world.js b/tools/real-world.js
+index c5003ab..786f089 100644
+--- a/tools/real-world.js
++++ b/tools/real-world.js
+@@ -172,6 +172,7 @@ const ANIMALS = {
+   'attack-scream': true, // seized or bitten, it screams at once: an innate midbrain-gated call (Juergens 1994, 2002); entry 410
+   'dens-zone': 18, // the zone that holds them is about 4.5 km (the globe's 3x3 squares, entry 133) = 18 valley squares; unset, it was the globe's 1 square = 250 m (entry 407)
+   'prey-map': true, // the land carries antelope and buffalo as kg per square
++  'herd-round': true, // a part-animal left in a square is a chance of one more, its weight borrowed from around; without it no buffalo appear at 250 m (entry 416)
+   'valley-prey-scale': true, // a valley square is 0.0625 km2, not 9: without it the valley held 144 times too much prey (entry 148 built the fix and said it should be on; it was never put here - found 27 Dec 2026, entry 412; tests/valley-prey-real.test.js)
+   'adult-herds': false, // off = herds hold young as well as adults, which is the real case
+   'hard-prey-limit': true,

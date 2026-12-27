@@ -1,0 +1,100 @@
+diff --git a/src/sim.js b/src/sim.js
+index e505f56..af32f51 100644
+--- a/src/sim.js
++++ b/src/sim.js
+@@ -2155,6 +2155,10 @@ function sim() {
+           t.cause = a.sp === 0 ? 'caught by a person' : 'killed by a predator';
+           t.killedBy = a.S.n + (a.sp === 0 ? ' (caught)' : ''); // for the record (the ledger), changes nothing
+           t.killer = a; // the carcass knows whose kill it is (A35)
++          seizedCall(t); // --attack-scream (entry 410)
++          // BUG FIXED 27 Dec 2026 (entry 410): a kill is loud (the comment below, Kruuk 1972), but only a victim that died of its bites LATER
++          // made the noise; one killed outright - 15 of the 16 hominin kills in entry 406 - died in silence. Now both are heard.
++          if (SOC.noises) { STRIKESND.push({ x: t.x, y: t.y, a, L: 100, f: 800, k: 'kill' }); if (globalThis.__SS) globalThis.__SS.killMade = (globalThis.__SS.killMade || 0) + 1; }
+           if (a.sp === 2) t.eaten = gutOn(a) ? 0 : 0.6; // with a stomach, what it eats is counted below
+           if (a.sp === 2) kills[t.sp]++;
+           else if (t.sp === 1) {
+@@ -2236,6 +2240,7 @@ function sim() {
+                 : 1);
+           t.painA = Math.min(1, t.painA + 0.8);
+           ouch(t, 0.8, 'bitten');
++          seizedCall(t); // --attack-scream (entry 410): bitten, it screams at once
+           t.rage = 1; // attacked, it is angry as well as afraid
+           learnSight(t, 5, 0.15); // and now it knows what a hunter looks like
+           t.ev[0] = 'it was bitten by a predator on day ' + dn;
+@@ -3578,6 +3583,27 @@ function packMother(f) {
+ // at night, and others of its pack who hear it often join in (a chorus); lions roar at night and at
+ // dawn to claim their ground; deer and bison snort an alarm when they see a hunter and are afraid.
+ // Hearers are told nothing about what a call means; they hear only how loud it is and from where.
++// --attack-scream (entry 410, the owner 27 Dec 2026: "on top of their lungs they must call if they are being attacked"). A creature seized or
++// bitten gives its kind's loudest call in that same moment: a hominin its scream (SND.voice[1], 105 dB at 1 m), a plant-eater its alarm call.
++// It is not a choice the brain weighs: mammal calls are innate patterns gated by the midbrain's periaqueductal grey (stimulating it gives
++// species-typical calls at short latency; blocking it silences them: Juergens 1994, 2002), and primate call types are "only slightly
++// modifiable fixed-action patterns". A kill takes minutes, not an instant (Kruuk 1972 found hyenas and lions by the noise of kills), so the
++// victim is heard even when it dies. Before this, 15 of 16 kills in entry 406 were made in silence. Who hears it, and what they do, is theirs.
++function seizedCall(t) {
++  if (!SOC.attackScream || t.sp === 3 || t.sp === 2) return;
++  used('attackScream');
++  if (t.sp === 0) {
++    const v = SND.voice[1];
++    CALLS.push({ x: t.x, y: t.y, k: 1, a: t, t: tick, L: v.L, f: v.f, w: null, word: SAYN[1], p: pitchOf(t) });
++    t.said = 1;
++    t.saidT = tick;
++  } else {
++    const s = SND.animal[2];
++    CALLS.push({ x: t.x, y: t.y, an: 2, a: t, t: tick, L: s.L, f: s.f });
++    t.callT = tick;
++    t.callK = 2;
++  }
++}
+ function animalCalls(a, x, seeOwn) {
+   if (!SOC.calls) return;
+   if (a.asleep || a.age < a.S.mat * 0.5) return;
+diff --git a/src/world.js b/src/world.js
+index f6b65fc..f14415b 100644
+--- a/src/world.js
++++ b/src/world.js
+@@ -460,6 +460,7 @@ function buildWorld(cfg) {
+   SOC.mateChoice = !!cfg.mateChoice;
+   SOC.daylight = !!cfg.daylight; // --daylight (26 Dec 2026): eyes and the sense of darkness follow the real light (LAWS.light)
+   SOC.foundersKnow = !!cfg.foundersKnow; // --founders-know (26 Dec 2026): knowledge in built-in pulls goes to the founders only
++  SOC.attackScream = !!cfg.attackScream; // --attack-scream (27 Dec 2026, entry 410): seized or bitten, it calls at the top of its voice
+   SOC.giveUp = !!cfg.giveUp; // --give-up (27 Dec 2026, off): leave a spot that has stopped paying (LAWS.forage; Charnov 1976)
+   SOC.hungerLaw = !!cfg.hungerLaw; // --hunger-law (27 Dec 2026, off): a stomach damps hunger only once well filled, and less when the store is low (LAWS.hunger)
+   SOC.duskNest = !!cfg.duskNest; // --dusk-nest (26 Dec 2026): the light, not tiredness, sends an ape up a tree, and safety outranks eating after dark // --mate-choice (entry 393, off): attraction, not bond alone - it falls between those who grew up together (Pusey 1980) and rises toward an older female (Muller et al. 2006)
+diff --git a/tests/features-really-run.test.js b/tests/features-really-run.test.js
+index c181f57..2325bb8 100644
+--- a/tests/features-really-run.test.js
++++ b/tests/features-really-run.test.js
+@@ -11,7 +11,7 @@ const FEATURES = {
+   malaria: 'malaria', helminths: 'helminths', snakes: 'snakes', 'carcass-disease': 'carcassDisease',
+   cancer: 'cancer', 'kin-distress': 'kinDistress', 'effort-counts': 'effortCounts',
+   'water-camp': 'waterCamp', orbital: 'orbital', 'gut-kcal': 'gutKcal',
+-  'patchy-rain': 'patchyRain', 'mate-choice': 'mateChoice', 'dusk-nest': 'duskNest', 'founders-know': 'foundersKnow', daylight: 'daylight', 'hunger-law': 'hungerLaw', 'give-up': 'giveUp',
++  'patchy-rain': 'patchyRain', 'mate-choice': 'mateChoice', 'dusk-nest': 'duskNest', 'founders-know': 'foundersKnow', daylight: 'daylight', 'hunger-law': 'hungerLaw', 'give-up': 'giveUp', 'attack-scream': 'attackScream',
+ };
+ 
+ test('with every switch on, every feature really runs', () => {
+diff --git a/tools/experiment-core.js b/tools/experiment-core.js
+index d7d2d91..d28a166 100644
+--- a/tools/experiment-core.js
++++ b/tools/experiment-core.js
+@@ -129,6 +129,7 @@
+     },
+     { key: 'daylight', kind: 'on', def: false, flag: 'daylight', label: 'Real light: the sun by latitude, season and hour, twilight, the moon by phase, and cloud where it rains (LAWS.light); eyes and the sense of darkness follow it, and in the valley night is when the sun is down, in place of a fixed 12-hour night switch', cfg: true },
+     { key: 'foundersKnow', kind: 'on', def: false, flag: 'founders-know', label: 'Only true instincts are born in: knowledge built into a pull (that shade or a cave cools you, that a tree is where you sleep) goes to the founders only, and everyone born in the world must find it (the owner, 26 Dec 2026)', cfg: true },
++    { key: 'attackScream', kind: 'on', def: false, flag: 'attack-scream', label: 'Seized or bitten, a creature gives its kind\'s loudest call at once (an ape its scream, a plant-eater its alarm): an innate call gated in the midbrain, not chosen (Juergens; entry 410)', cfg: true },
+     { key: 'giveUp', kind: 'on', def: false, flag: 'give-up', label: 'Giving up: an ape leaves a spot whose food has stopped paying against what foraging usually pays it (Charnov 1976); where to go is still its own', cfg: true },
+     { key: 'hungerLaw', kind: 'on', def: false, flag: 'hunger-law', label: 'Hunger as bodies feel it: a stomach damps hunger only once well filled, and a run-down body feels it through a fuller stomach', cfg: true },
+     { key: 'duskNest', kind: 'on', def: false, flag: 'dusk-nest', label: 'Nest at dusk: the light, not tiredness, sends an ape up a tree, and safety outranks eating after dark', cfg: true },
+diff --git a/tools/real-world.js b/tools/real-world.js
+index 9365c31..b3493b6 100644
+--- a/tools/real-world.js
++++ b/tools/real-world.js
+@@ -159,6 +159,7 @@ const ANIMALS = {
+   'african-megantereon': true, // the African Megantereon at 66.6 kg, not the 110 kg European one
+   'giant-hyena': false, // NOT found at the Awash: it would be an animal in the wrong place
+   'real-densities': true, // hunters at real densities near people (Carbone & Gittleman 2002)
++  'attack-scream': true, // seized or bitten, it screams at once: an innate midbrain-gated call (Juergens 1994, 2002); entry 410
+   'dens-zone': 18, // the zone that holds them is about 4.5 km (the globe's 3x3 squares, entry 133) = 18 valley squares; unset, it was the globe's 1 square = 250 m (entry 407)
+   'prey-map': true, // the land carries antelope and buffalo as kg per square
+   'adult-herds': false, // off = herds hold young as well as adults, which is the real case
