@@ -433,3 +433,19 @@ moving, and what an unfollowed initiator does.
   not be applied far outside its data. **For us:** the valley holds about 4,300 kg/km2 of 19-49 kg antelope - roughly ten times the richest
   site's prey of that size. Whether that is real for Pliocene East Africa needs checking by size class (Coe 1976's 1,000-20,000 is all
   large herbivores together, mostly in big animals). Baboon density at the Greater Addo site: 1.58 per km2; vervets 26 per km2 (Table 2).
+- **Augustine 2010, "Response of native ungulates to drought in semi-arid Kenyan rangeland", *Afr J Ecol* 48:1009-1020 (the owner's PDF,
+  read 28 Dec 2026).** Mpala, Laikipia, Acacia bushland, five surveys 2000-2002 (Table 1, p. 1013): native ungulates 5,282 kg/km2, of it
+  elephant 2,882; impala 20.3 per km2 (813 kg/km2), dik-dik 138.7 (693), warthog 9, bushbuck 6, steenbuck 5 - **all ungulates of 5-60 kg
+  together about 1,530 kg/km2**; zebra 263, giraffe 244, eland 125, buffalo 51. Impala 12-16 per km2 in drought, 24-29 after rains (abstract).
+  **For us:** the valley's 19-49 kg antelope at about 4,300 kg/km2 are near three times Mpala's small-and-medium total, and Mpala is a rich
+  site for impala. Big grazers and browsers are where real biomass sits.
+- **Carbone & Gittleman 2002, "A common rule for the scaling of carnivore density", *Science* 295:2273-2276 (the owner's PDF).** 25 carnivore
+  species: about 90 kg of a carnivore species per 10,000 kg of its prey, whatever its size; carnivores per 10,000 kg of prey fall as
+  (carnivore mass)^-1.03 (R2 0.83); unadjusted density per 100 km2 = 197.6 x mass^-0.88 (R2 0.63). Prey biomass here is the carnivore's own
+  main prey, per site.
+- **Cheney et al. 2004, "Factors affecting reproduction and mortality among baboons in the Okavango Delta, Botswana", *Int J Primatol* 25:401-428
+  (the owner's PDF).** A high-predation site. Adult females, 1992-2002: annual mortality 0.09 (sd 0.04; 0.04-0.16 by year), almost all from
+  predation (Table I, p. 414: of 24 adult female deaths, 4 confirmed and 6 suspected predation, 13 disappeared healthy, 1 ill); in 2002, 7 of
+  29 females (24%), apparently all to predators, in a year of drought and fires. Juveniles 0.04 a year (p. 416). All 7 confirmed or suspected
+  leopard kills came at night, dusk or dawn; one midday kill, of a lone male (p. 407). **For us:** a second real yardstick beside Tai's
+  0.055 a year for chimpanzees: our baboons are killed about 0.7 times per head-year (entry 423), our hominins about 10.
