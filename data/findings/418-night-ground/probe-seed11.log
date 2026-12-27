@@ -1,0 +1,4 @@
+events 576 {"fell asleep on ground (night)":164,"fell asleep on ground (day)":311,"asleep on ground as night came (night)":101}
+night ground sleep: climbable here {"false":194,"true":71} nearest tree sq {"0":71,"1":171,"3":1,"4":1,"5":21} grown {"true":160,"false":105} founder {"false":265}
+night: prev act {"0":14,"1":13,"2":8,"3":3,"4":20,"5":5,"6":11,"7":6,"8":5,"9":9,"10":6,"11":101,"13":9,"14":4,"15":5,"16":5,"17":9,"18":32} kids: mother up {"false/samefalse":42,"false/sametrue":23,"true/samefalse":40}
+night with tree here: e<20 or w<20 {"false":71} hp<40 {"false":71}

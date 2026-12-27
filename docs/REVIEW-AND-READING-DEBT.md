@@ -377,6 +377,30 @@ ones; with initiators less than about 90 degrees apart they compromise, with mor
 Wanted from the full text: troop size and collar count, the follow probability by number of initiators and angle, group spread while
 moving, and what an unfollowed initiator does.
 
+### Night sleeping places (read 27 Dec 2026, entry 418)
+
+- **Hernandez-Aguilar, Moore & Stanford 2013, *Am J Primatol* 75:979-994 (Issa, Ugalla, Tanzania).** One of the driest, most open,
+  most seasonal chimpanzee habitats, with lion, leopard, spotted hyena and wild dog (p. 981). 2,167 nests: mean height 12.15 m
+  (SD 4.19, range 1.17-33.0; only 16 at 4 m or less, p. 983); ground nests never found (p. 980); nesting trees' lowest branch averaged
+  8.11 m and only 4% of nests were in trees with a branch under 3 m (Assirik 33%) (p. 988). At every dry site with predators nests are
+  higher than at Fongoli, where predation is almost absent and the only dry site with night ground nests (p. 987).
+- **Khayer et al. 2025, *Am J Primatol* 87:e70011 (Ngogo, 72 immatures).** Infants start nest-building practice around 6 months and can
+  build well by about 3 years, but keep sharing their mother's night nest at least until weaned, 4-5 years in chimpanzees
+  (van Lawick-Goodall 1968; Fruth & Hohmann 1996) (p. 2); weaning at Ngogo by 4-4.5 years (p. 3); weaned chimpanzees start their night
+  nests around 18:00 (p. 4). Females build more and earlier than males.
+- **For Genesis.** A grown ape should not sleep on the ground at night where predators live; a child under weaning age sleeps in its
+  mother's nest, not at the foot of her tree.
+- **Busse 1980, *Botswana Notes & Records* 12 (Moremi, chacma baboons, 30 months).** Lions and leopards are the main cause of adult
+  deaths: 14 attacks seen, 5 kills (abstract). Lions attacked 8 times, by day, on the ground, 2 kills, and gave up after a failed ambush;
+  leopards attacked sleeping roosts 6 times at night and killed 3, staying all night at a roost, two kills an hour or more after the first
+  attack (pp. 1-3). Baboons flee to the outer, thin end branches of the tallest trees, where a leopard on a thick branch near the trunk could
+  not follow; one kill was 15 m up. One roost: 3 attacks and 1 kill in 45 nights. Troops 20-100.
+- **Bidner et al. 2018, *Am J Primatol* 80:e22932 (Mpala, Kenya; 4 leopards and 6 baboons collared, 14 months, fixes every 15 min).**
+  Baboons are most often killed by leopards at or near sleeping sites; they prefer cliffs; leopards stayed longer near occupied sites than
+  empty ones (abstract).
+- **For Genesis.** Per attack on a tree roost our leopards kill about 20% of the time (entry 416: 23 of 115 tree attacks at night); Busse's
+  roosts lost one baboon in half the attacks, but out of a troop of 20-100. The per-attack figure is not too high; again the gap is that a
+  troop shares each attack, and our apes sleep one or two to a tree.
 ### Boesch 1991, "The effects of leopard predation on grouping patterns in forest chimpanzees", *Behaviour* 117:220-242 (read 27 Dec 2026, the author's PDF; this is the source of the "0.3-0.6 attacks per ape-year" figure used since entry 409)
 
 - **Attacks seen (pp. 224-227).** In 5 years, 7 chimpanzees bore fresh leopard wounds (5-19 each); 4 of them were attacked while in a party

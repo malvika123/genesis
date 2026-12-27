@@ -1,0 +1,10 @@
+Entry 418 - going to the trees at dusk (--dusk-tree), seed 11. Written 27 Dec 2026 BEFORE the run.
+Why: entry 416 - 27 of 88 kills were apes on the ground at night; the probe (entry 418) found grown apes on the ground 22% of the night,
+9% with --dusk-tree in 10 days. Issa chimpanzees never sleep on the ground (0 of 2,167 nests).
+Baseline: entry 416 seed 11 K = 0 - died out on day 155; 24 predator deaths; 50 attacks per ape-year.
+Guesses (mine):
+- 60% kills on the ground at night fall by at least half against the baseline's share (seed 11 alone).
+- 50% the band outlasts day 155.
+- 45% attacks per ape-year fall below 50.
+- 40% kills in trees at night rise (more apes up for leopards to find).
+- 85% nobody is born.

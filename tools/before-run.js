@@ -147,6 +147,13 @@ if (folder) {
     const r = fs.readFileSync(runSh, 'utf8');
     const cd = r.match(/^cd (.+)$/m);
     if (cd && !cd[1].includes(path.basename(folder))) fail('run.sh changes into ' + cd[1] + ', not this folder: it will write its results somewhere else');
+    if (cd && path.isAbsolute(cd[1]) && !path.resolve(cd[1]).startsWith(path.resolve(ROOT) + path.sep)) fail('run.sh changes into ' + cd[1] + ', which is outside this copy of the project (' + ROOT + '): it would run there');
+  }
+  // the run's own scripts must load THIS copy's code (entry 418: a run.js copied from another worktree named it by full path, so a test of a
+  // new fix ran the old code and reproduced the baseline to the last number)
+  for (const f of fs.existsSync(folder) ? fs.readdirSync(folder).filter((n) => /\.(js|sh)$/.test(n)) : []) {
+    const t = fs.readFileSync(path.join(folder, f), 'utf8');
+    for (const m of t.matchAll(/['"`](\/Users\/[^'"`]*?genesis[^/'"`]*)/g)) if (path.resolve(m[1]) !== path.resolve(ROOT) && !path.resolve(m[1]).startsWith(path.resolve(ROOT) + path.sep)) fail(f + ' names ' + m[1] + ', another copy of the project: it would run that copy\'s code, not this one');
   }
 }
 
