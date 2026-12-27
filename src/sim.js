@@ -395,6 +395,8 @@ function sim() {
     const lastAct = a.act;
     if (SOC.traces && a.sp === 0) traceStep(a);
     sense(a, a.xi, night);
+    // --surprise (entry 420): an awake animal that sees a hunter remembers when (read by a stalking hunter: a spotted cat gives up)
+    if (SOC.surprise && a.sp !== 2 && !a.asleep && hunterSeen(a.xi)) a.sawH = tick;
     const x = a.xi,
       own = a.sp === 3 ? 8 : a.sp === 1 ? 3 : a.sp === 0 ? 4 : 5;
     if (a.sp === 0 && (tick + a.id) % 4 === 0) tally(BASE, context(a));
@@ -837,6 +839,16 @@ function sim() {
     // 10) - and one leopard moved fast away after baboons may have chased it (Isbell et al. 2018, pp. 4-6); leopards met by alarm calls left
     // sooner (Zuberbuhler et al. 1999). The pull lasts an hour, as the hurt one does.
     if (SOC.chargeRetreat && a.sp === 2 && !a.asleep) used('chargeRetreat:weighed');
+    // --surprise (entry 420): a stalker that was spotted moves elsewhere (FitzGibbon 1994: detected cheetahs left to find less wary prey), a pull
+    // away from where its spotter was, for an hour, at 3 - the strength of the other inborn pulls (an assumption)
+    if (SOC.surprise && a.sp === 2 && a.S.stalk && !a.asleep) {
+      used('surprise:weighed');
+      if (a.spotT !== undefined && tick - a.spotT <= 4) {
+        const dx = dxw(a.x - a.spotX), dy = a.y - a.spotY, L0 = Math.hypot(dx, dy);
+        RF[A_ATK] -= 3;
+        if (L0 > 0) for (let s = 0; s < 8; s++) RF[s] += (3 * (MV[s][0] * dx + MV[s][1] * dy)) / (Math.hypot(MV[s][0], MV[s][1]) * L0);
+      }
+    }
     const thr = SOC.chargeRetreat && a.sp === 2 && a.threatT !== undefined && tick - a.threatT <= 4 ? a.threat || 0 : 0;
     if (SOC.hurtRetreat && a.sp === 2 && !a.asleep && ((a.hurtT !== undefined && tick - a.hurtT <= 4 && (a.painA || 0) > 0.05) || thr > 0.05)) {
       used('hurtRetreat');
@@ -2209,7 +2221,14 @@ function sim() {
       // meet individual animals; a leopard takes prey 'in proportion to availability' adjusted by its preferences (Hayward et al. 2006, J Zool
       // 270: preference indices from prey abundance), and its preference against primates is applied after (--hom-avoid). So with the switch,
       // every animal in reach is equally likely to be the one it meets: a herd counts by its heads. The same for a hominin hunting.
-      const canTake = (o) => Math.abs(dxw(o.x - a.x)) <= 1 && Math.abs(o.y - a.y) <= 1 && edible(a, o) && (!o.up || climbs(a)) && !(SOC.passFix && a.sp === 2 && o.sp === 0 && tick < (a.homCd || 0)) && !(SOC.noBigAtk && a.sp === 0 && o.sp === 1 && o.S.mass && preyKg(o) > SOC.maxPreyKg);
+      // --surprise (entry 420): a hunter that stalks (S.stalk: it must get close unseen) does not go at prey that is awake and has seen a
+      // hunter in the last half hour. THE EVIDENCE: Thomson's gazelles that had detected a cheetah were not attacked - 211 groups, 7,385
+      // gazelles, a risk of death under 1 in 8,926 - and cheetahs, once detected, moved elsewhere; stalking predators rarely succeed once
+      // prey is alert, while coursers (wild dogs, spotted hyenas) do not depend on surprise (FitzGibbon 1994, Behav Ecol Sociobiol 34:139-148,
+      // pp. 144-146); a radio-tracked leopard detected and alarm-called at by monkeys left sooner than chance (Zuberbuhler, Jenny & Bshary 1999,
+      // Ethology 105). It reads only what the prey's own senses gave it (darkness and sleep already blind them), and the prey's kind does not matter.
+      const spotted = (o) => SOC.surprise && a.sp === 2 && a.S.stalk && !o.asleep && o.sawH !== undefined && tick - o.sawH <= 2;
+      const canTake = (o) => Math.abs(dxw(o.x - a.x)) <= 1 && Math.abs(o.y - a.y) <= 1 && edible(a, o) && (!o.up || climbs(a)) && !(spotted(o) && ((a.spotT = tick), (a.spotX = o.x), (a.spotY = o.y), used('surprise'), globalThis.__SUR && (globalThis.__SUR[o.sp === 0 ? 'hom' : 'other'] = (globalThis.__SUR[o.sp === 0 ? 'hom' : 'other'] || 0) + 1), true)) && !(SOC.passFix && a.sp === 2 && o.sp === 0 && tick < (a.homCd || 0)) && !(SOC.noBigAtk && a.sp === 0 && o.sp === 1 && o.S.mass && preyKg(o) > SOC.maxPreyKg);
       let t = null;
       if (SOC.fairPick) {
         used('fairPick');

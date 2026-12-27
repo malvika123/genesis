@@ -172,6 +172,7 @@ const ANIMALS = {
   'attack-scream': true, // seized or bitten, it screams at once: an innate midbrain-gated call (Juergens 1994, 2002); entry 410
   'dens-zone': 18, // the zone that holds them is about 4.5 km (the globe's 3x3 squares, entry 133) = 18 valley squares; unset, it was the globe's 1 square = 250 m (entry 407)
   'prey-map': true, // the land carries antelope and buffalo as kg per square
+  surprise: true, // a stalking cat does not go at prey that has seen it, and moves elsewhere (FitzGibbon 1994: detected cheetahs did not attack, under 1 in 8,926; entry 420)
   'herd-round': true, // a part-animal left in a square is a chance of one more, its weight borrowed from around; without it no buffalo appear at 250 m (entry 416)
   'valley-prey-scale': true, // a valley square is 0.0625 km2, not 9: without it the valley held 144 times too much prey (entry 148 built the fix and said it should be on; it was never put here - found 27 Dec 2026, entry 412; tests/valley-prey-real.test.js)
   'adult-herds': false, // off = herds hold young as well as adults, which is the real case

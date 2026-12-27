@@ -461,6 +461,7 @@ function buildWorld(cfg) {
   SOC.daylight = !!cfg.daylight; // --daylight (26 Dec 2026): eyes and the sense of darkness follow the real light (LAWS.light)
   SOC.foundersKnow = !!cfg.foundersKnow; // --founders-know (26 Dec 2026): knowledge in built-in pulls goes to the founders only
   SOC.herdRound = !!cfg.herdRound; // --herd-round (entry 416): the leftover part of an animal is a chance of one more
+  SOC.surprise = !!cfg.surprise; // --surprise (entry 420): a stalking hunter does not go at prey that has seen it, and moves elsewhere
   SOC.moveTogether = cfg.moveTogether ?? 0; // --move-together W (entry 417): primates move as one by local pulls
   SOC.companyKm = cfg.companyKm ?? 0; // --company-km (entry 415): company comforts by closeness
   SOC.mob = !!cfg.mob; // --mob (entry 414)
