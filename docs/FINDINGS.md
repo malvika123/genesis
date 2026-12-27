@@ -6846,6 +6846,43 @@ Stalkers turned away over 50 a world: wrong (3-14). No band to day 365: right. N
 by only about ten times in a world. What the probes for entry 423 found matters more - see there.
 **Strength.** Moderate: four seeds each way, same direction on three, small effect against large seed-to-seed spread.
 
+### 423. Why the hunters find the apes: hominins are not singled out - every primate is attacked far too often, and round the apes there is little else to eat; more woodland prey did not help (27 Dec 2026)
+
+**Version.** Branch patchy-rain, commit `53c4022` (entry 422's world, alarm on, `--forest-prey 3000`). **Data.** `data/findings/423-forest-prey/`
+(`result-seed{11..14}-alarm3-fp3000.json`, logs, `prediction-written-before.txt`); probes and their outputs in `data/findings/423-forest-prey/probes/`
+(`encprobe.js`, `atkprobe.js`, `outputs-27dec.txt`). Baseline: entry 422, alarm-on arm.
+**The diagnosis (probes, seed 14, 20 days, and the hunt logs of entry 420).**
+- *The hunters behave like real ones.* A leopard makes 0.47 attacks and 0.16 kills a day: a kill every 6.3 days, 31 kg a kill.
+- *Their diet is near real.* Primates are 5.4-12.1% of leopard kills (seeds 11-14) against 2.8% in Hayward et al.'s prey-preference work.
+- *Closeness is chance.* An awake hunter is within one square of a hominin in 3.9% of hours, of a baboon in 3.1%: about what hunters at their
+  real densities give by chance.
+- *Hominins are not singled out up close.* Per 100 hunter-steps with one beside, hominins were attacked 0.72 times, baboons 1.27, geladas 0.94,
+  antelope 4.11. Over those 20 days baboons were attacked about 15 times per head-year and hominins 26: every primate in this valley is
+  attacked at many times the real rate (Tai chimpanzees 0.30-0.60 a year; Boesch 1991, p. 229).
+- *There is little else to eat where the apes are.* The prey map carries 382-541 kg/km2 in the squares round the apes against 4,916 across the
+  valley - the apes live in woodland too thick for the open-country antelope, where only the forest prey (`--forest-prey`, 1,000 kg/km2, an
+  assumption, 300-3,000) lives. In 68% of the hunter-steps beside a hominin no other prey animal was in reach.
+**The test.** The forest prey at the top of its range, 3,000 kg/km2 (round the apes: 1,545 kg/km2).
+
+| seed | 422 days | 423 days | 422 ape-years | 423 ape-years | 422 attacks/ape-yr | 423 attacks/ape-yr | 422 kills/ape-yr | 423 kills/ape-yr |
+|---|---|---|---|---|---|---|---|---|
+| 11 | 117 | 107 | 2.13 | 2.08 | 36 | 48 | 9.4 | 10.6 |
+| 12 | 225 | 105 | 1.68 | 1.99 | 58 | 41 | 12.5 | 12.1 |
+| 13 | 82 | 101 | 1.08 | 0.85 | 78 | 94 | 21.3 | 23.6 |
+| 14 | 105 | 80 | 2.21 | 1.21 | 42 | 68 | 8.6 | 17.3 |
+
+Means: ape-years 1.78 to 1.53, attacks 54 to 63, kills 13.0 to 15.9 - worse. Nobody born. Mean hunters in the census over the first 60 days
+rose on two seeds (leopards 11.0 to 15.0 and 10.0 to 16.0; hyenas 9.3 to 15.7 and 9.7 to 14.7) and fell on one (17.0 to 9.0).
+**Predictions scored.** Attacks lower on 3 of 4: wrong (1). Kills 25% lower: wrong. Ape-years higher: wrong. No band to day 365: right.
+Nobody born: right. The probe guess was not run. Two of five.
+**Interpretation.** More prey round the apes kept more hunters round them, which is what real carnivores do: their numbers follow their prey
+(10,000 kg of prey supports about 90 kg of a carnivore species, Carbone & Gittleman 2002; preferred-prey biomass predicts leopard, lion,
+hyena and wild-dog densities, Hayward, O'Brien & Kerley 2007). Here the zone's hunters are held at fixed densities however little prey there
+is, so the thin woodland round the apes carries a savanna's worth of hunters - and the apes are what they find. A density that follows the
+local prey is the next candidate (BACKLOG), but its numbers must come from the regression in Hayward et al. 2007, which I have not been able to
+read; it is not built.
+**Strength.** Moderate for the diagnosis (several independent measures agree); the test itself is clear on direction (3 of 4 worse).
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
