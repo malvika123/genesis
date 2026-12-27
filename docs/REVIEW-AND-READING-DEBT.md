@@ -427,7 +427,7 @@ moving, and what an unfollowed initiator does.
   buffalo, gemsbok, giraffe, zebra, 190-550 kg. Table 4 (p. 224): log10 prey biomass (kg/km2) against log10 predator density (per km2):
   leopard, preferred species y = 2.248 + 0.405x (r2 0.833, n 11), preferred weight y = 2.455 + 0.456x (r2 0.775); hyaena, weight
   y = 2.195 + 0.467x (r2 0.487, n 17); lion, species y = 2.158 + 0.377x (r2 0.626, n 23). The paper also gives Carbone & Gittleman's form,
-  predator density = (94.54 x^-1.03) x prey biomass / 10,000 (p. 228, the note to Table 5). **Range matters:** the sites' prey in the
+  predator density = (94.54 x^-1.03) x prey biomass / 10,000 (in a table note; page not checked). **Range matters:** the sites' prey in the
   leopard's weight range is in the low hundreds of kg/km2 (Table 2, p. 223: the richest, Shamwari, has impala 2.5-5.2, bushbuck about 5,
   common duiker about 5 per km2); inverting the leopard line at 1,000 kg/km2 gives about 16 leopards per km2, which is nonsense - it must
   not be applied far outside its data. **For us:** the valley holds about 4,300 kg/km2 of 19-49 kg antelope - roughly ten times the richest
