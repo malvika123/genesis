@@ -6780,6 +6780,39 @@ seeing. What is left: (1) whether a lone ape's eyes are too poor, or a cat too h
 The gap to Tai is still about 100-fold in attacks and 200-fold in deaths.
 **Strength.** Moderate: four seeds, mixed, with a probe explaining the small effect.
 
+### 421. An alarm call given as a scream draws the hunters: bands died sooner on 3 of 4 seeds - a dead end, and why (27 Dec 2026)
+
+**Version.** Branch patchy-rain, commit `451b2c7` (`--alarm-call`, the scream version; on in the real world for this run). **Data.**
+`data/findings/421-alarm-call/scream-version/` (`result-seed{11..14}-alarm3.json`, `run-*-p3.log`), `run.js`, `run.sh`,
+`prediction-written-before.txt`; baseline entry 420.
+**Why.** Entry 420 showed that most cats reach an ape unseen. In real groups one animal that sees the cat warns the rest: chimpanzees give loud
+alarm barks and 'SOS' screams on finding a leopard (Crockford et al. 2012, Curr Biol 22:142-146, p. 142, the owner's PDF), and a radio-collared
+leopard that monkeys had detected and called at left its hiding place and the group sooner than chance (Zuberbuhler, Jenny & Bshary 1999,
+Ethology 105). The form of primate calls is inherited (Fischer & Hammerschmidt 2020).
+**The rule built.** An inborn pull of 3 (the pain scream's strength, an assumption) to give the scream when a hunter is in sight; a stalker
+within one square of such a call, in the step before, does not attack awake prey there and moves away for an hour.
+**Result.**
+
+| seed | 420 days | 421 days | 420 ape-years | 421 ape-years | 420 attacks/ape-yr | 421 attacks/ape-yr | 420 kills/ape-yr | 421 kills/ape-yr | deterred |
+|---|---|---|---|---|---|---|---|---|---|
+| 11 | 132 | 365 (one ape left from day 150) | 2.07 | 1.08 | 43 | 72 | 10.6 | 18.5 | 9 |
+| 12 | 86 | 104 | 1.66 | 1.77 | 55 | 46 | 13.3 | 11.3 | 11 |
+| 13 | 166 | 61 | 1.69 | 1.31 | 44 | 70 | 11.9 | 17.6 | 10 |
+| 14 | 173 | 68 | 2.56 | 1.16 | 27 | 73 | 7.0 | 20.6 | 13 |
+
+Worse on 3 of 4 seeds; deterrence happened only 9-13 times a world.
+**Why (two probes).** Hunters did not walk toward a scream within one step (seed 11, 15 days: 429 moved closer, 467 farther, 718 stayed), but over
+days they gathered round the band: on seed 14, 20 days, a hunter was within three squares of a grown ape in 26% of steps with the alarm against
+9% without, and attacks rose from 2 to 18. Hunters have no inborn pull toward sounds; their learning brains had learned it: in this world the
+scream was also the sound of an ape being seized (`--attack-scream`), so a scream meant food. The plant-eaters had the same fault - their
+alarm snort was also their distress call when seized. Real animals make two different sounds, and predators answer distress calls
+(prey-distress playbacks are used to call in lions, spotted hyenas and leopards) while a detected leopard leaves.
+**Fixed (entry 422).** The alarm bark and the distress call are now sounds of their own (four animal calls instead of three).
+**Predictions scored.** Attacks fall on at least 3 of 4: wrong (1). Kills fall 10%: wrong (rose). Ape-years rise: wrong. Deterrence under 100 a
+world: right. No band reaches day 365: wrong by the letter (one ape alone on seed 11). Nobody born: right. Ends at pull 1.5 and 6: not run - the
+design was wrong first.
+**Strength.** Strong for the direction (3 of 4 seeds, a probe showing the cause); the scream version is withdrawn.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
