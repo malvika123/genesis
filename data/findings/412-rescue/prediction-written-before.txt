@@ -1,0 +1,22 @@
+Entry 412 - going to a friend's cry, striking back, and a struck hunter backing off; plus a census of the valley. Written 27 Dec 2026
+BEFORE the run.
+
+Why: entry 411 - attacks 45-92 per ape-year (real 0.3-0.6), ~29% kill (real 9-18%); nobody came to help (Eo and Sooe killed with adults
+awake beside them). Entries 242-243: going at a hunter did not drive it off, because nothing made being struck a reason to leave.
+Built (on in the real world now): --help-cry (a grown hominin who hears a cry of pain from kin, mate or community member is drawn to it,
+weighted by its inherited feeling for others; beside it with a hunter there, drawn to go at the hunter), --hurt-retreat (a struck hunter
+backs away from the blow, as strongly as it hurts), --solo-hunt (no 'pack' help for leopards), and --confront switched on.
+Baseline: entry 411 follow 0 (same world without these four): died out day 83, 58 attacks per ape-year, 29% kill, 23 predator kills.
+
+The run: seed 11, one world, follow 0.
+
+Guesses (mine, before any number):
+- 70% the share of attacks that kill falls below 29% (help arrives for some bitten ones; no pack help for leopards).
+- 60% attacks per ape-year still above 20 (rescue comes after the strike; it cannot stop the first attack).
+- 55% lasts longer than 83 days.
+- 75% more than 50 goes at a hunter, and at least one hunter backs off after being struck (seen as moving away).
+- 80% predators remain the largest cause of death.
+- 65% the census shows leopards attacking hominins far more than their share of the leopard-sized prey (10-40 kg) around them would
+  predict, i.e. hominins are a large share of leopard attacks (over 20%), against about 10% primates in real leopard diets.
+What would change the plan: if attack rates stay ~50/yr whatever the apes do, the fault is in the hunters' side (their numbers, their
+prey, or how often they choose an ape), not in the apes' behaviour - which the census is there to check.

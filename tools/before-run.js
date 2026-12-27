@@ -216,7 +216,7 @@ if (folder) {
   // 23 Dec 2026: four. MAY ONLY FALL — the same ratchet as the LW() forks and the hand-typed substances. These are not gaps in the evidence
   // and not old rules: they are real mechanisms, written and switched off, that nobody has given a reason for. The gate names them before
   // every single run so they cannot go on being found by autopsy.
-  const OFF_BUDGET = 4;
+  const OFF_BUDGET = 3;
   notes.push(off.length + ' switches are off and not set by the real world; ' + off.filter(excused).length + ' are old rules or test arms, '
     + off.filter(inverse).length + ' take an ability away, '
     + off.filter(dial).length + ' are dials on another switch, ' + off.filter(offIsReal).length + ' are off because off is the real record, '

@@ -460,6 +460,9 @@ function buildWorld(cfg) {
   SOC.mateChoice = !!cfg.mateChoice;
   SOC.daylight = !!cfg.daylight; // --daylight (26 Dec 2026): eyes and the sense of darkness follow the real light (LAWS.light)
   SOC.foundersKnow = !!cfg.foundersKnow; // --founders-know (26 Dec 2026): knowledge in built-in pulls goes to the founders only
+  SOC.helpCry = !!cfg.helpCry; // --help-cry (entry 412): the urge to go to a friend's cry
+  SOC.hurtRetreat = !!cfg.hurtRetreat; // --hurt-retreat (entry 412)
+  SOC.soloHunt = !!cfg.soloHunt; // --solo-hunt (entry 412)
   SOC.orient = !!cfg.orient; // --orient (entry 411): the orienting reflex
   SOC.stillHidden = !!cfg.stillHidden; // --still-hidden (entry 411)
   SOC.nestShare = !!cfg.nestShare; // --nest-share (entry 411)

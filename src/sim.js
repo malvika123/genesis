@@ -519,6 +519,46 @@ function sim() {
       }
       // --follow K (entry 161): while it sees others of its own kind a little way off, it is drawn toward them, harder the farther they are, and not at all once they are close (primate groups travel together by followers matching neighbours' moves; baboons follow near neighbours). A pull, not a command; off = 0.
       // --follow-cap N (entry 163): no pull once others are seen in N or more of the 8 directions (a stand-in for a party of about N): small parties, not one crowd and not alone (fission-fusion: chimpanzees feed in small parties that split and join)
+      // --help-cry (entry 412): the urge to go to a friend in trouble. At Tai, chimpanzees ran to a screaming group member 11 times in 5 years -
+      // once three mothers and then five adult males at once to a female a leopard had seized; she lived (Boesch 1991, Behaviour 117, pp.
+      // 223-226). Baboon males go at leopards and deter them (Cowlishaw 1994). So an awake grown hominin who HEARS a cry of pain from someone it
+      // cares for is drawn toward it, as strongly as it cares (careFor) and as its own inborn feeling for others (feelsOthers, inherited);
+      // and once beside the one in pain with a hunter in reach, drawn to go at the hunter (A_ATK: the --confront fight). Only pulls: its own
+      // fear pulls the other way, and the brain decides. The strength 3 is the one the attachment and mother pulls use (an assumption).
+      if (SOC.helpCry && a.age >= S.mat) {
+        const flr = LV(LAWS.illness.kinDistressFloor);
+        let best = 0, bx = 0, by = 0, beside = 0;
+        for (const c of HEARD) {
+          const o = c.a;
+          // a scream of one seized counts even if the caller has died since: the hearer cannot know that, and goes to where it heard it
+          if (!o || o === a || o.sp !== 0 || !(c.seized || (!o.dead && (o.painA || 0) > flr))) continue;
+          if (received(c, a.x, a.y) - hearFloor(a.sp, idx(a.x, a.y), c.f) <= 0) continue; // not heard
+          // how close it is to the one crying: mother and child 1, brother or sister 0.6 (the weights careFor uses), a mate by the pair bond,
+          // any other of its community LAWS.illness.rescueGroup - at Tai the rescuers were mothers and adult males of the community, not only kin
+          const kin = o.mom === a || a.mom === o ? 1 : a.mom && o.mom === a.mom ? 0.6 : 0,
+            w = Math.max(kin, bondOf(a, o), LV(LAWS.illness.rescueGroup)) * feelsOthers(a);
+          if (w <= 0) continue;
+          const dx = dxw(c.x - a.x), dy = c.y - a.y; // toward where the cry came from
+          if (Math.max(Math.abs(dx), Math.abs(dy)) <= 1) beside = Math.max(beside, w);
+          else if (w > best) (best = w), (bx = dx), (by = dy);
+        }
+        if (best > 0 || beside > 0) used('helpCry:weighed');
+        if (best > 0) {
+          used('helpCry');
+          const L0 = Math.hypot(bx, by);
+          for (let s = 0; s < 8; s++) RF[s] += (3 * best * (MV[s][0] * bx + MV[s][1] * by)) / (Math.hypot(MV[s][0], MV[s][1]) * L0);
+          if (globalThis.__RSC) globalThis.__RSC.pulled++;
+        }
+        if (beside > 0 && SOC.confront) {
+          let h = false;
+          for (let yy = -1; yy <= 1 && !h; yy++)
+            for (let xx = -1; xx <= 1 && !h; xx++) {
+              const l = G[idx(wx(a.x + xx), clamp(a.y + yy, 0, H - 1))];
+              if (l && l.some((o) => o.sp === 2 && !o.dead)) h = true;
+            }
+          if (h) { used('helpCry'); RF[A_ATK] += 3 * beside; if (globalThis.__RSC) globalThis.__RSC.atk++; }
+        }
+      }
       // --infant-pull K (entry 274, off = 0): young females who have not yet borne young are drawn to other mothers' infants. At Mahale,
       // nulliparous subadult females are the most earnest caretakers of others' infants, while mothers are mostly indifferent to infants not
       // their own (Nishida 1983, Folia Primatol; "learning to mother"); adolescent female bonobos handle infants most (2018); juvenile rhesus
@@ -694,6 +734,28 @@ function sim() {
       RF[A_STAY] -= SOC.starve * need;
     }
     if (a.sp === 2) RF[A_ATK] = (5 + (SOC.huntPull ? 7 * (1 - SOC.atkFixed) : 0)) * hu * x[HB + 2]; // the hungry part of the pull to attack (A32)
+    // diagnostics only (entry 412): every meeting of an awake hunter with a hominin within one square, by hunter, hominin and day - recording
+    if (globalThis.__ENC && a.sp === 2 && !a.asleep)
+      for (let yy = -1; yy <= 1; yy++)
+        for (let xx = -1; xx <= 1; xx++) {
+          const l = G[idx(wx(a.x + xx), clamp(a.y + yy, 0, H - 1))];
+          if (l) for (const o of l) if (o.sp === 0 && !o.dead && !o.gone) { const k = a.id + ':' + o.id + ':' + ((tick / DAY) | 0); if (!globalThis.__ENC[k]) globalThis.__ENC[k] = { hunter: a.S.n, day: (tick / DAY) | 0, asleep: o.asleep ? 1 : 0, up: o.up ? 1 : 0, tried: 0, killed: 0, struck: 0 }; }
+        }
+    // --hurt-retreat (entry 412): an animal hurt by another backs away from it. Withdrawal from what injures is inborn in mammals (the
+    // nociceptive withdrawal reflex, present from birth: Sherrington; reviews), and predators avoid prey that fights back: baboon males'
+    // retaliation deters leopards, killing them in 4 of 11 recorded cases (Cowlishaw 1994, Behaviour 131), Tai chimpanzees chased leopards
+    // off 9 times (Boesch 1991), and leopards met by alarm calls left sooner and gave up hunting there (Zuberbuhler, Jenny & Bshary 1999,
+    // Ethology 105). So a hunter struck by a hominin within the last hour feels a pull away from where the blow came from, and against
+    // attacking, as strong as its pain (painA, 0-1) times 3, the strength of the other inborn pulls (an assumption). A pull: a starving hunter
+    // may still choose to stay.
+    if (SOC.hurtRetreat && a.sp === 2 && !a.asleep) used('hurtRetreat:weighed'); // checked for every awake hunter (tests/features-really-run: rare by nature)
+    if (SOC.hurtRetreat && a.sp === 2 && !a.asleep && a.hurtT !== undefined && tick - a.hurtT <= 4 && (a.painA || 0) > 0.05) {
+      used('hurtRetreat');
+      const k = 3 * a.painA, dx = dxw(a.x - a.hurtX), dy = a.y - a.hurtY, L0 = Math.hypot(dx, dy);
+      RF[A_ATK] -= k;
+      if (L0 > 0) for (let s = 0; s < 8; s++) RF[s] += (k * (MV[s][0] * dx + MV[s][1] * dy)) / (Math.hypot(MV[s][0], MV[s][1]) * L0);
+      else for (let s = 0; s < 8; s++) RF[s] += k * 0.5;
+    }
     // The satiety brake (entry 92; --no-full-brake: none): a full stomach damps the urge to attack, as a gorged cat lets prey pass and a
     // bigger meal delays a leopard's next kill (Wilmers et al. 2017). Felt hunger is scaled to the long store, so it hardly falls after a
     // meal; this pull is keyed to the stomach. Its size borrows the hungry pull's (SOC.fullBrake 12, an assumption tested 6 and 24).
@@ -2088,6 +2150,8 @@ function sim() {
             h.hp -= 12 * Math.min(1, (bodyKg(a) * (1 + 0.6 * help)) / (HS.mass || 50));
             h.painA = Math.min(1, h.painA + 0.8);
             h.rage = 1;
+            h.hurtT = tick; h.hurtX = a.x; h.hurtY = a.y; // --hurt-retreat: where the blow came from
+            if (globalThis.__ENC) for (const k in globalThis.__ENC) if (k.startsWith(h.id + ':') && k.endsWith(':' + ((tick / DAY) | 0))) globalThis.__ENC[k].struck++;
             CF.hit = (CF.hit || 0) + 1;
             if (h.hp <= 0) {
               CF.hunterKilled = (CF.hunterKilled || 0) + 1;
@@ -2112,6 +2176,7 @@ function sim() {
       }
       // Hunters take primates less than their share of the available prey (Hayward et al. prey-preference papers: leopard 2.8% of kills against 5.1% of prey, ratio 0.55; spotted hyena 0.75% against 26.1%, ratio 0.03): a try at a hominin is dropped with chance 1 - homAvoid (--hom-avoid)
       // --hom-try X (entry 151): of the tries at a hominin that remain, only this share go ahead (a calibration of an unknown, the hunters' stalking, against the real attack rate on chimpanzees)
+      if (globalThis.__ENC && t && a.sp === 2 && t.sp === 0) { const e = globalThis.__ENC[a.id + ':' + t.id + ':' + ((tick / DAY) | 0)]; if (e) e.chose = (e.chose || 0) + 1; } // diagnostics (entry 412)
       if (t && a.sp === 2 && t.sp === 0 && SOC.homTry < 1 && rnd() >= SOC.homTry) {
         if (SOC.passFix) a.homCd = tick + SOC.passCd; else a.kcd = SOC.passCd; // --pass-fix (entry 249): passing a hominin by leaves only hominins alone, not all prey; --pass-cd (entry 152): how many steps the hunter leaves it alone after passing it by (4 = the old retry within the hour)
         t = null;
@@ -2134,6 +2199,10 @@ function sim() {
                 for (const o of l)
                   if (o !== a && o.k === a.k && !o.dead && !o.asleep && o.age >= o.S.mat) help++;
             }
+        // --solo-hunt (entry 412): a hunter of a kind that hunts alone gets no help from another of its kind beside it. Adult leopards are
+        // solitary, meeting only to mate or as a mother with cubs (fact sheets and reviews; entry 410 counted a second leopard as a 'pack' in
+        // kills). Kinds whose hunting is unknown (Dinofelis, Homotherium, the sabre-tooth) keep the old rule; hyenas hunt in groups.
+        if (SOC.soloHunt && a.sp === 2 && a.S.solo && help) { used('soloHunt'); help = 0; }
         // diagnostics only (entry 406): every hunter try at a hominin, with its circumstances - recording, changes nothing
         let pkc = null;
         if (globalThis.__PK && a.sp === 2 && t.sp === 0) {
@@ -2165,6 +2234,7 @@ function sim() {
                 : (t.sp === 0 ? (t.asleep || t.age < T.mat * T.wn ? SOC.atkHomEasy : SOC.atkHom) : t.asleep || t.age < T.mat * T.wn ? SOC.atkEasy : SOC.atkP) * Math.min(1, odds) * (t.up ? 0.35 : 1) * (bigRule === 'soft' && over > 1 ? over ** -SOC.bigK : 1);
         const hit = rnd() < pc;
         if (pkc) { pkc.pc = +pc.toFixed(3); pkc.res = hit ? 'killed outright' : 'missed'; } // diagnostics only (entry 406)
+        if (globalThis.__ENC && a.sp === 2 && t.sp === 0) { const e = globalThis.__ENC[a.id + ':' + t.id + ':' + ((tick / DAY) | 0)]; if (e) { e.tried++; if (hit) e.killed = 1; } }
         if (hit) {
           t.dead = true;
           t.cause = a.sp === 0 ? 'caught by a person' : 'killed by a predator';
@@ -3610,12 +3680,12 @@ function seizedCall(t) {
   if (globalThis.__SCR) globalThis.__SCR[t.sp ? 1 : 0]++; // diagnostics only (entry 410): screams given
   if (t.sp === 0) {
     const v = SND.voice[1];
-    CALLS.push({ x: t.x, y: t.y, k: 1, a: t, t: tick, L: v.L, f: v.f, w: null, word: SAYN[1], p: pitchOf(t) });
+    CALLS.push({ x: t.x, y: t.y, k: 1, a: t, t: tick, L: v.L, f: v.f, w: null, word: SAYN[1], p: pitchOf(t), seized: 1 });
     t.said = 1;
     t.saidT = tick;
   } else {
     const s = SND.animal[2];
-    CALLS.push({ x: t.x, y: t.y, an: 2, a: t, t: tick, L: s.L, f: s.f });
+    CALLS.push({ x: t.x, y: t.y, an: 2, a: t, t: tick, L: s.L, f: s.f, seized: 1 });
     t.callT = tick;
     t.callK = 2;
   }

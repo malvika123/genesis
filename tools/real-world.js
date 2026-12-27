@@ -159,6 +159,10 @@ const ANIMALS = {
   'african-megantereon': true, // the African Megantereon at 66.6 kg, not the 110 kg European one
   'giant-hyena': false, // NOT found at the Awash: it would be an animal in the wrong place
   'real-densities': true, // hunters at real densities near people (Carbone & Gittleman 2002)
+  'help-cry': true, // the urge to go to a friend in pain (Boesch 1991: 11 rushes to help in 5 years); entry 412
+  'hurt-retreat': true, // a struck hunter backs off (withdrawal; Cowlishaw 1994; Zuberbuhler et al. 1999); entry 412
+  'solo-hunt': true, // adult leopards hunt alone; entry 412
+  confront: true, // a hominin can go at a hunter beside it (Boesch 1991; baboon males: Cowlishaw 1994); entry 412 - off before for want of a reason (entries 242-243: hunters did not leave; --hurt-retreat now gives them a cause to)
   orient: true, // the orienting reflex to a new sound (Pavlov; Sokolov 1963); entry 411
   'still-hidden': true, // a creature not travelling is harder to see (Bedore et al. 2015); entry 411
   'nest-share': true, // an unweaned child shares its mother's night nest (chimpanzees: own nests after weaning at 3-5 yr); entry 411
