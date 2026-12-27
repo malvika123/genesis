@@ -346,3 +346,12 @@ Notes in my own words, with page numbers. Mpala, Laikipia, Kenya (0.29 N; 443 mm
 `~/Downloads/MAN_THE_HUNTED_..._2005.txt` (17 KB) is an automatic transcript of a YouTube reading of the preface and blurbs only
 (Tattersall's preface, pp. 1-16). No data in it. The book's content is still unread; Boesch 1991, Isbell 1994 and Isbell et al. 2018 cover
 the numbers needed so far.
+
+### Wanted next (27 Dec 2026): Strandburg-Peshkin, Farine, Couzin & Crofoot 2015, "Shared decision-making drives collective movement in wild baboons", *Science* 348:1358-1361
+
+Needed before building "moving together" (entry 416's next step). Both open copies (Konstanz KOPS, Smithsonian repository) refused
+automated access (403); PMC (PMC4801504) blocks the fetch agent. **The owner is asked to fetch the PDF.** Known only from the abstract
+and press summaries so far (not yet usable as numbers): baboons follow when several initiators agree rather than following dominant
+ones; with initiators less than about 90 degrees apart they compromise, with more they pick one side; directed movers are followed more.
+Wanted from the full text: troop size and collar count, the follow probability by number of initiators and angle, group spread while
+moving, and what an unfollowed initiator does.
