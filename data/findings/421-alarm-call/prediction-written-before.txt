@@ -1,0 +1,14 @@
+Entry 421, --alarm-call (inborn scream at a hunter in sight; a stalker called at within one square gives up), written before the run, 27 Dec 2026.
+Baseline: entry 420 (surprise on), seeds 11-14: days 132/86/166/173 (mean 139), ape-years 2.07/1.66/1.69/2.56, attacks 43/55/44/27 per ape-year,
+kills 10.6/13.3/11.9/7.0 per ape-year.
+A 10-day probe on seed 11 found apes screamed in 16% of the steps they had a hunter in sight, 25% with a stalker within one square, and the
+rule deterred a stalker only 5 times in 10 days - so I expect a small effect.
+
+Guesses (pull 3, four seeds):
+- Attacks per ape-year fall on at least 3 of 4 seeds: 35%.
+- Mean kills per ape-year fall by at least 10% (below 9.6): 30%.
+- Mean ape-years rise (above 2.00): 45%.
+- Stalkers are deterred fewer than 100 times per world: 75%.
+- No band reaches day 365: 90%.
+- Nobody is born: 85%.
+- Ends (seed 11 only): pull 6 makes more alarm calls than pull 1.5 (90%), and more deterrences (80%); attacks at pull 6 below pull 1.5: 50%.

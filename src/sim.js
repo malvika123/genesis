@@ -589,6 +589,11 @@ function sim() {
       // drawn toward the cry of its own young child.
       if (young && (hu > 0.5 || a.painA > 0.3 || a.cold > 0.6)) RFV[1] += 4;
       if (a.painA > 0.5) RFV[2] += 3;
+      // --alarm-call (entry 421): an inborn pull to call out at a hunter in sight. Chimpanzees give loud alarm barks and 'SOS' screams on
+      // finding a deadly ambush threat such as a leopard (Crockford et al. 2012, Curr Biol 22:142-146, p. 142, the owner's PDF), and the form of
+      // primate calls is inherited, learning shifting it only within tight limits (Fischer & Hammerschmidt 2020, Phil Trans R Soc B 375).
+      // Here the scream (105 dB) stands for both; a pull of 3, the strength of the pain scream (an assumption; --alarm-pull, tested 1.5-6). Whether it calls is still its choice.
+      if (SOC.alarmCall && hunterSeen(a.xi)) { RFV[2] += SOC.alarmPull; used('alarmCall'); }
       // babbling: from about six months, a baby who is fed, warm and calm plays with its voice, and
       // young children keep talking to themselves and others
       if (young && a.age > S.mat * 0.04 && hu < 0.5 && a.painA < 0.2 && a.fear < 0.3)
@@ -872,8 +877,8 @@ function sim() {
     if (SOC.chargeRetreat && a.sp === 2 && !a.asleep) used('chargeRetreat:weighed');
     // --surprise (entry 420): a stalker that was spotted moves elsewhere (FitzGibbon 1994: detected cheetahs left to find less wary prey), a pull
     // away from where its spotter was, for an hour, at 3 - the strength of the other inborn pulls (an assumption)
-    if (SOC.surprise && a.sp === 2 && a.S.stalk && !a.asleep) {
-      used('surprise:weighed');
+    if ((SOC.surprise || SOC.alarmCall) && a.sp === 2 && a.S.stalk && !a.asleep) {
+      if (SOC.surprise) used('surprise:weighed');
       if (a.spotT !== undefined && tick - a.spotT <= 4) {
         const dx = dxw(a.x - a.spotX), dy = a.y - a.spotY, L0 = Math.hypot(dx, dy);
         RF[A_ATK] -= 3;
@@ -1418,7 +1423,7 @@ function sim() {
       a.saidT = tick;
       a.word = word;
       { const e0_ = a.e; a.e -= SOC.actPhys && a.sp === 0 ? actCost(a, 1, 10) : 0.02; el(a, a.e - e0_, 1041); } if (globalThis.__LED && a.sp === 0) { const O = a._ot || (a._ot = {}); O['call'] = (O['call'] || 0) + (SOC.actPhys ? actCost(a, 1, 10) : 0.02); O.calls = (O.calls || 0) + 1; } // diagnostics only (entry 244)
-      CALLS.push({ x: a.x, y: a.y, k, a, t: tick, L: SND.voice[k].L, f: SND.voice[k].f, w, word, p: pitchOf(a) });
+      CALLS.push({ x: a.x, y: a.y, k, a, t: tick, L: SND.voice[k].L, f: SND.voice[k].f, w, word, p: pitchOf(a), alarm: SOC.alarmCall && k === 1 && hunterSeen(a.xi) ? 1 : 0 });
       let st = k < 2 ? SNDSTAT[k] : WSTAT.get(word);
       if (!st) {
         st = { n: 0, pred: 0, food: 0, kin: 0, alone: 0, hungry: 0, hurt: 0, hear: 0, come: 0, flee: 0, answer: 0, who: new Set(), first: tick };
@@ -2268,7 +2273,19 @@ function sim() {
       // pp. 144-146); a radio-tracked leopard detected and alarm-called at by monkeys left sooner than chance (Zuberbuhler, Jenny & Bshary 1999,
       // Ethology 105). It reads only what the prey's own senses gave it (darkness and sleep already blind them), and the prey's kind does not matter.
       const spotted = (o) => SOC.surprise && a.sp === 2 && a.S.stalk && !o.asleep && o.sawH !== undefined && tick - o.sawH <= 2;
-      const canTake = (o) => Math.abs(dxw(o.x - a.x)) <= 1 && Math.abs(o.y - a.y) <= 1 && edible(a, o) && (!o.up || climbs(a)) && !(spotted(o) && ((a.spotT = tick), (a.spotX = o.x), (a.spotY = o.y), used('surprise'), globalThis.__SUR && (globalThis.__SUR[o.sp === 0 ? 'hom' : 'other'] = (globalThis.__SUR[o.sp === 0 ? 'hom' : 'other'] || 0) + 1), true)) && !(SOC.passFix && a.sp === 2 && o.sp === 0 && tick < (a.homCd || 0)) && !(SOC.noBigAtk && a.sp === 0 && o.sp === 1 && o.S.mass && preyKg(o) > SOC.maxPreyKg);
+      // --alarm-call (entry 421): a stalker called at, by an animal with it in sight within one square, in the last step, knows it is detected
+      // and gives up there (Zuberbuhler, Jenny & Bshary 1999, Ethology 105: a radio-collared leopard, once monkeys detected it and called, left
+      // its hiding place and the group sooner than chance) - so a companion's call guards an ape that did not see the cat itself.
+      if (SOC.alarmCall && a.sp === 2 && a.S.stalk && !a.asleep) {
+        used('alarmCall:weighed');
+        for (const c of HEARD)
+          if (c.alarm && c.a !== a && Math.abs(dxw(c.x - a.x)) <= 1 && Math.abs(c.y - a.y) <= 1) {
+            a.spotT = tick; a.spotX = c.x; a.spotY = c.y; a.alarmedT = tick; used('alarmCall:deterred');
+            if (globalThis.__ALM) globalThis.__ALM.deterred = (globalThis.__ALM.deterred || 0) + 1;
+            break;
+          }
+      }
+      const canTake = (o) => Math.abs(dxw(o.x - a.x)) <= 1 && Math.abs(o.y - a.y) <= 1 && edible(a, o) && (!o.up || climbs(a)) && !(a.alarmedT === tick && !o.asleep) && !(spotted(o) && ((a.spotT = tick), (a.spotX = o.x), (a.spotY = o.y), used('surprise'), globalThis.__SUR && (globalThis.__SUR[o.sp === 0 ? 'hom' : 'other'] = (globalThis.__SUR[o.sp === 0 ? 'hom' : 'other'] || 0) + 1), true)) && !(SOC.passFix && a.sp === 2 && o.sp === 0 && tick < (a.homCd || 0)) && !(SOC.noBigAtk && a.sp === 0 && o.sp === 1 && o.S.mass && preyKg(o) > SOC.maxPreyKg);
       let t = null;
       if (SOC.fairPick) {
         used('fairPick');

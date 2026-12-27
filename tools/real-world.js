@@ -172,6 +172,8 @@ const ANIMALS = {
   'attack-scream': true, // seized or bitten, it screams at once: an innate midbrain-gated call (Juergens 1994, 2002); entry 410
   'dens-zone': 18, // the zone that holds them is about 4.5 km (the globe's 3x3 squares, entry 133) = 18 valley squares; unset, it was the globe's 1 square = 250 m (entry 407)
   'prey-map': true, // the land carries antelope and buffalo as kg per square
+  'alarm-pull': 3, // the alarm call's pull: the pain scream's strength, the nearest inborn call we have (an assumption; tested 1.5-6, entry 421)
+  'alarm-call': true, // an inborn scream at a hunter in sight; a stalker called at gives up (Crockford et al. 2012; Zuberbuhler et al. 1999; entry 421)
   surprise: true, // a stalking cat does not go at prey that has seen it, and moves elsewhere (FitzGibbon 1994: detected cheetahs did not attack, under 1 in 8,926; entry 420)
   'dusk-tree': true, // at falling light a grown ape goes to the nearest climbable tree (Issa: 0 of 2,167 nests on the ground; night nests begun ~18:00; entry 418)
   'herd-round': true, // a part-animal left in a square is a chance of one more, its weight borrowed from around; without it no buffalo appear at 250 m (entry 416)
