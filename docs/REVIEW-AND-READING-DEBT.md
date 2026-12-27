@@ -401,3 +401,17 @@ moving, and what an unfollowed initiator does.
 - **For Genesis.** Per attack on a tree roost our leopards kill about 20% of the time (entry 416: 23 of 115 tree attacks at night); Busse's
   roosts lost one baboon in half the attacks, but out of a troop of 20-100. The per-attack figure is not too high; again the gap is that a
   troop shares each attack, and our apes sleep one or two to a tree.
+### Boesch 1991, "The effects of leopard predation on grouping patterns in forest chimpanzees", *Behaviour* 117:220-242 (read 27 Dec 2026, the author's PDF; this is the source of the "0.3-0.6 attacks per ape-year" figure used since entry 409)
+
+- **Attacks seen (pp. 224-227).** In 5 years, 7 chimpanzees bore fresh leopard wounds (5-19 each); 4 of them were attacked while in a party
+  within a large, noisy group; one female was attacked when out of sight of others with her 5-year-old son, and the leopard took the son.
+  Others were killed outright (a juvenile female by a throat bite; an adult female of 32 kg). Chimpanzees chased leopards away 9 times.
+- **The rates (pp. 228-229).** Predation risk 0.30 attacks per individual per year (0.30-0.60 allowing for unseen failed attacks); mortality
+  0.055 per individual per year - attacked once in 3 years 4 months, killed within 18 years. Group of about 60 (72% in earshot of each other),
+  corrected for observers' presence (x1.08) and for being watched only 36% of daylight time (x2.78). Leopards were the first cause of death
+  at Taï, about 16-17 of 43 deaths in 5 years (39%) (p. 230).
+- **Grouping (pp. 231-233, Table 1).** Under more predation, Taï chimpanzees foraged less alone and in larger, more mixed parties.
+- **For Genesis.** The model's apes are attacked 35-62 times per ape-year and killed about 12 times (entries 413-417): 100-200 times Taï,
+  where leopards were already the main killer. Neither the hunters' numbers (held at real densities, entry 419) nor the per-attack kill share
+  (about 25%, near Taï's 2 deaths in 7 wounded plus the outright kills) is off by that much; the gap is in how often a meeting becomes an
+  attack.

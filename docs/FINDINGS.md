@@ -6628,6 +6628,76 @@ agreement (Strandburg-Peshkin et al. 2015, Science 348:1358) - a rule about movi
 next thing to read and build.
 **Strength.** Moderate: four seeds per arm, the same direction in three of four on meetings and every one on the attack rate.
 
+### 417. Moving together by the baboon rules: at strength 3 a little safer (attacks 40 against 45 per ape-year, more ape-years on 3 of 4 seeds), but the band still scatters and no world lasts longer on the whole - 27 Dec 2026
+
+**Version.** Branch patchy-rain, commit `9a14e5e` (`--move-together W`, commit `1e03e13`, NEEDS_A_VALUE; `tests/move-together.test.js` 2 of 2).
+**Data.** `data/findings/417-together/` (`result-seed{11..14}-w{1,3}.json`, `run.js`, `run.sh`, `run.log`, `prediction-written-before.txt`);
+baseline `data/findings/416-seeds/result-seed{11..14}-km0.json` (the same code with the switch off: entry 418's mistaken first run
+reproduced seed 11's baseline to the last number, so the added code changes nothing while off).
+**Question.** Real troops move as one: those who stay hold you, those who leave draw you after them, a lone leaver comes back, and the
+majority wins (Strandburg-Peshkin et al. 2015, pp. 2-3). Does that keep our apes together, and does sharing each meeting cut the risk?
+**The rule.** For a grown awake primate: those of its kind staying in its square pull it to stay; those who left the square in the last
+two steps pull it after them (each direction weighted by max(0, cos), so leavers 90 degrees apart are averaged and 135 apart are chosen
+between); stayers and leavers share one pull by their numbers; with none in its own square, it is drawn to the fullest square next door.
+Hunger shrinks the pull. Strength W, unknown (the mother-to-child pull is 3): W = 1 and 3.
+**Result.**
+
+| seed | W | died out on day | ape-years | predator deaths | thirst + hunger | attacks per ape-year | alone | nearest grown companion (squares) | in a square with others (share of weighed steps) |
+|---|---|---|---|---|---|---|---|---|---|
+| 11 | 0 | 155 | 1.94 | 24 | 1 | 50 | 76% | 16.5 | - |
+| 11 | 1 | 100 | 1.41 | 20 | 2 | 51 | 65% | 13.8 | 9% |
+| 11 | 3 | 128 | 1.98 | 22 | 2 | 38 | 64% | 13.8 | 13% |
+| 12 | 0 | 125 | 1.56 | 22 | 2 | 47 | 77% | 10.5 | - |
+| 12 | 1 | 88 | 0.92 | 22 | 2 | 79 | 68% | 6.1 | 12% |
+| 12 | 3 | 125 | 1.92 | 23 | 2 | 44 | 76% | 14.7 | 19% |
+| 13 | 0 | 68 | 1.74 | 23 | 0 | 41 | 64% | 5.1 | - |
+| 13 | 1 | 68 | 1.40 | 22 | 2 | 57 | 68% | 20.1 | 18% |
+| 13 | 3 | 107 | 2.60 | 24 | 1 | 33 | 69% | 11.3 | 24% |
+| 14 | 0 | 303 | 1.98 | 19 | 5 | 43 | 72% | 11.5 | - |
+| 14 | 1 | 105 | 1.87 | 18 | 3 | 36 | 82% | 20.4 | 13% |
+| 14 | 3 | 92 | 1.64 | 18 | 2 | 47 | 57% | 10.9 | 18% |
+
+Means: W = 0, 163 days, 1.81 ape-years, 45 attacks per ape-year; W = 1, 90 days, 1.40, 56; W = 3, 113 days, 2.04, 40. Nobody was born.
+**Predictions scored.** Alone lower at W = 3 on at least 3 seeds: **wrong** (2: 64 v 76, 57 v 72). Attacks lower on at least 3: right
+(38 v 50, 44 v 47, 33 v 41). W = 3 outlasts on at least 3: **wrong** (1). Thirst and hunger rise: did not (7 against 8). No world reaches
+365 days: right. Nobody born: right. Three of six.
+**Interpretation.** At W = 3 the rule makes the apes a little safer per year lived, but it does not make a troop: the 25 founders start
+within about 1.5 km (12 squares, at most 5 in one) and are 11-15 squares (3-4 km) apart within weeks whatever W is, sharing a square with
+another only 13-24% of the time. W = 1 is worse than nothing, probably because a weak pull to the next square sets apes walking without
+holding them. The question is no longer what keeps a troop together, but what pulls the band apart so fast: the next probe follows the
+first days, step by step, and records which pull wins when an ape leaves the last companion beside it.
+**Strength.** Moderate: four seeds per arm, mixed directions. `--move-together` stays unset (NEEDS_A_VALUE).
+
+### 419. What pulls the band apart? Not much: it is a fission-fusion band, about as often alone as real chimpanzees - and "alone" in entries 409-417 counted sleeping companions as absent - 27 Dec 2026
+
+**Version.** Branch patchy-rain, commit `1d4ed04` (probe only, no change to the world). **Data.** `data/findings/419-scatter/`
+(`probe.js`, `probe-seed11.json`, `prediction-written-before.txt`); entry 416's results for the hunter tables.
+**Question.** Entry 417: the 25 founders start within about 1.5 km and are 3-4 km apart within weeks. Which pull wins when an ape leaves
+the last companion beside it?
+**Result (seed 11, 15 days, 17 grown founders).** The middle ape's nearest grown companion stays 0-2 squares away every day; the band's
+span grows from 7 x 5 to 27 x 35 squares (about 7 x 9 km) and 4-9 of the 17 are without a companion within one square at noon (day 7:
+7 of 17). 534 separations in 15 days, about two per ape a day, and mostly undone again: 408 by the leaver walking off (427 were moves), 327
+of them leaving a single companion; 52% with energy under half, 21% with fear over 0.3, none thirsty; the ones left behind were asleep in
+about a quarter.
+**Predictions scored.** Separations mostly while companions sleep or are up: **wrong** (about a quarter). Mostly the leaver hungry or
+thirsty: half right (52% hungry, none thirsty). Fear behind most: **wrong** (21%). Half alone by day 7: **wrong** (7 of 17). One of four.
+**Interpretation.** The band does not break up into loners: it splits and rejoins in small parties, which is how chimpanzees live
+(fission-fusion). Awake at noon about 41% are without a companion within 250-350 m; Gombe females spend 39-48% (earlier up to 65%) of their
+time alone with their young, males 14-29% (Pusey & Schroepfer-Walker 2013, citing Gombe studies), and at savanna Ugalla 9 of 52 sightings
+were of a lone chimpanzee (Yoshikawa & Ogawa 2019). **A measuring fault, corrected here:** the "alone" share in entries 409-417 counted an
+ape as alone whenever no AWAKE grown one was within one square, so every sleeping ape whose companions slept was "alone"; that is why it read
+60-82%. The comparisons between arms stand (all used the same measure), but the level does not: our apes are not two-thirds solitary.
+**So the predation gap is not group size alone.** What the census and the hunt records show (entry 416's four baseline worlds): hunters are
+held at their real densities inside a zone 4.5 km round the apes (leopards 6.8 per 100 km2, hyenas 7, three extinct cats 1.4 each), so
+by day 10 about 12 leopards and 11 hyenas are within 5 km of the band - by design, from real densities; a meeting is a hunter within one
+square (about 7 times the area of Isbell et al.'s 160 m); leopards made 51 of 88 kills, 19 of them by day, and by day they attacked lone
+apes four times as often as apes with company (45 against 11). Leopards hunting baboons attacked only at night in Busse 1980 (6 roost
+attacks, 3 kills) and kept away from troops by day (Isbell et al. 2018). Whether a lone ape foraging by day is as safe from a leopard as a
+troop is, nobody has measured that I have found: this is the open question, not a fault yet.
+**Strength.** One seed, 15 days; the measuring fault is certain (it is in the code of the run scripts).
+**Next.** Count "alone" with companions asleep or awake in future runs; look for daytime leopard predation on lone chimpanzees or other
+large primates (Boesch 1991, Taï) before touching hunter behaviour.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
