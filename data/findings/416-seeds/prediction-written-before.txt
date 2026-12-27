@@ -1,0 +1,19 @@
+Entry 416 - company that comforts only within 0.25 km against the old rule (any ape in sight), on four seeds, with buffalo now able to
+appear (--herd-round). Written 27 Dec 2026 BEFORE the run.
+
+Why: entry 415 - on seed 11, K = 0.25 lasted 215 days against 74-101 for other settings, but its apes lived in open country and met
+hunters five times less; one seed cannot say whether the rule or chance did that. --herd-round fixes the prey map's rounding (no buffalo
+were ever shown at 250 m squares: entry 413).
+
+The run: seeds 11, 12, 13, 14; company-km 0 and 0.25; at most 365 days each; real world + dusk-nest + hunger-law + dig-net + give-up +
+attack-scream (as entries 413-415).
+
+Guesses (mine, before any number):
+- 55% K = 0.25 outlasts K = 0 on at least 3 of the 4 seeds.
+- 60% K = 0.25 has fewer hunter meetings per ape-year than K = 0 on at least 3 seeds (lonely apes roam into open country).
+- 50% K = 0.25 has more deaths from thirst or hunger than K = 0 summed over the seeds.
+- 70% no world reaches 365 days with anyone alive.
+- 75% hunters attack buffalo again (at least 50 attacks summed), against 0 in entry 413.
+- 85% nobody is born in any world.
+What would change the plan: if K = 0.25 wins on most seeds, set it in the real world and study why (open country); if not, entry 415 was
+chance and the grouping question goes back to why apes walk off alone.
