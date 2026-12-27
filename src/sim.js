@@ -559,6 +559,26 @@ function sim() {
           if (h) { used('helpCry'); RF[A_ATK] += 3 * beside; if (globalThis.__RSC) globalThis.__RSC.atk++; }
         }
       }
+      // --mob (entry 414): ganging up on a hunter. Harassing predators is found across many primate taxa and the harassers are rarely hurt
+      // (Crofoot 2012, Folia Primatol 83, review); Tai chimpanzees moved together toward a leopard and chased it off 9 times (Boesch 1991);
+      // baboon males go at leopards (Cowlishaw 1994), and at Mpala adult males chased a leopard from their sleeping site by day (Isbell et al.
+      // 2018, JHE 118, p. 5). So an awake grown hominin with an awake hunter in reach and at least one other awake grown hominin beside it feels a
+      // pull to go at the hunter (A_ATK, the --confront fight), as strong as the weight of the grown hominins there against the hunter's own
+      // (capped at 1) times 3 (the strength of the other inborn pulls; an assumption). Alone it feels none. Its own fear pulls away; it decides.
+      if (SOC.mob && SOC.confront && a.age >= S.mat) {
+        used('mob:weighed'); // checked for every awake grown hominin (tests/features-really-run: rare by nature)
+        let hk = 0, kg = 0, allies = 0;
+        for (let yy = -1; yy <= 1; yy++)
+          for (let xx = -1; xx <= 1; xx++) {
+            const l = G[idx(wx(a.x + xx), clamp(a.y + yy, 0, H - 1))];
+            if (l) for (const o of l) {
+              if (o.dead) continue;
+              if (o.sp === 2 && !o.asleep) hk = Math.max(hk, o.S.mass || 50);
+              else if (o.sp === 0 && !o.asleep && o.age >= o.S.mat) { kg += bodyKg(o); if (o !== a) allies++; }
+            }
+          }
+        if (hk > 0 && allies > 0) { used('mob'); RF[A_ATK] += 3 * Math.min(1, kg / hk); if (globalThis.__MOB) globalThis.__MOB.pulled++; }
+      }
       // --infant-pull K (entry 274, off = 0): young females who have not yet borne young are drawn to other mothers' infants. At Mahale,
       // nulliparous subadult females are the most earnest caretakers of others' infants, while mothers are mostly indifferent to infants not
       // their own (Nishida 1983, Folia Primatol; "learning to mother"); adolescent female bonobos handle infants most (2018); juvenile rhesus
@@ -749,9 +769,15 @@ function sim() {
     // attacking, as strong as its pain (painA, 0-1) times 3, the strength of the other inborn pulls (an assumption). A pull: a starving hunter
     // may still choose to stay.
     if (SOC.hurtRetreat && a.sp === 2 && !a.asleep) used('hurtRetreat:weighed'); // checked for every awake hunter (tests/features-really-run: rare by nature)
-    if (SOC.hurtRetreat && a.sp === 2 && !a.asleep && a.hurtT !== undefined && tick - a.hurtT <= 4 && (a.painA || 0) > 0.05) {
+    // --charge-retreat (entry 414): a hunter charged by hominins backs off the same way, as strongly as the weight that came at it against its
+    // own (h.threat, 0-1): at Mpala leopards kept away from baboons by day - baboons, not leopards, made most changes in distance (Brown index
+    // 10) - and one leopard moved fast away after baboons may have chased it (Isbell et al. 2018, pp. 4-6); leopards met by alarm calls left
+    // sooner (Zuberbuhler et al. 1999). The pull lasts an hour, as the hurt one does.
+    if (SOC.chargeRetreat && a.sp === 2 && !a.asleep) used('chargeRetreat:weighed');
+    const thr = SOC.chargeRetreat && a.sp === 2 && a.threatT !== undefined && tick - a.threatT <= 4 ? a.threat || 0 : 0;
+    if (SOC.hurtRetreat && a.sp === 2 && !a.asleep && ((a.hurtT !== undefined && tick - a.hurtT <= 4 && (a.painA || 0) > 0.05) || thr > 0.05)) {
       used('hurtRetreat');
-      const k = 3 * a.painA, dx = dxw(a.x - a.hurtX), dy = a.y - a.hurtY, L0 = Math.hypot(dx, dy);
+      const k = 3 * Math.max(a.hurtT !== undefined && tick - a.hurtT <= 4 ? a.painA || 0 : 0, thr), dx = dxw(a.x - a.hurtX), dy = a.y - a.hurtY, L0 = Math.hypot(dx, dy);
       RF[A_ATK] -= k;
       if (L0 > 0) for (let s = 0; s < 8; s++) RF[s] += (k * (MV[s][0] * dx + MV[s][1] * dy)) / (Math.hypot(MV[s][0], MV[s][1]) * L0);
       else for (let s = 0; s < 8; s++) RF[s] += k * 0.5;
@@ -2110,18 +2136,33 @@ function sim() {
     } else if (act === A_ATK && (a.sp === 2 || a.sp === 0) && a.kcd === 0 && !a.asleep && !(a.sp === 0 && SOC.babyNoAttack && carried(a))) {
       // (entry 100) a carried infant cannot attack: before, an infant riding its mother could take on an antelope or a buffalo in reach and be hurt by
       // it — most of the old eye's infant deaths (entry 99). Chimpanzee infants cling and nurse; hunting is by adolescents and adults. --babies-attack: the old rule
+      // --fair-pick (entry 414): WHICH animal a hunter goes for. The old search took the FIRST edible one in its list - the neighbouring squares
+      // in a fixed order, and inside a square the order creatures were made, so the founders, made first, were always ahead of any herd: a
+      // hominin standing beside a whole herd was picked every time, and one hominin counted for as much as the herd's every head. Real hunters
+      // meet individual animals; a leopard takes prey 'in proportion to availability' adjusted by its preferences (Hayward et al. 2006, J Zool
+      // 270: preference indices from prey abundance), and its preference against primates is applied after (--hom-avoid). So with the switch,
+      // every animal in reach is equally likely to be the one it meets: a herd counts by its heads. The same for a hominin hunting.
+      const canTake = (o) => Math.abs(dxw(o.x - a.x)) <= 1 && Math.abs(o.y - a.y) <= 1 && edible(a, o) && (!o.up || climbs(a)) && !(SOC.passFix && a.sp === 2 && o.sp === 0 && tick < (a.homCd || 0)) && !(SOC.noBigAtk && a.sp === 0 && o.sp === 1 && o.S.mass && preyKg(o) > SOC.maxPreyKg);
       let t = null;
+      if (SOC.fairPick) {
+        used('fairPick');
+        let tot = 0;
+        const C = [];
+        for (let yy = -1; yy <= 1; yy++)
+          for (let xx = -1; xx <= 1; xx++) {
+            const l = G[idx(a.x + xx, clamp(a.y + yy, 0, H - 1))];
+            if (l) for (const o of l) if (canTake(o)) { const w = o.herd ? Math.max(1, o.head || 1) : 1; C.push(o, w); tot += w; }
+          }
+        if (tot > 0) { let r = rnd() * tot; for (let q = 0; q < C.length; q += 2) if ((r -= C[q + 1]) < 0) { t = C[q]; break; } if (!t) t = C[C.length - 2]; }
+        if (globalThis.__PICK && a.sp === 2 && tot > 0) { const P = globalThis.__PICK; P.n++; let hw = 0; for (let q = 0; q < C.length; q += 2) if (C[q].sp === 0) hw += C[q + 1]; P.homW += hw; P.totW += tot; P.exp = (P.exp || 0) + hw / tot; if (t && t.sp === 0) P.homPicked++; }
+      } else
       for (let yy = -1; yy <= 1 && !t; yy++)
         for (let xx = -1; xx <= 1 && !t; xx++) {
           const l = G[idx(a.x + xx, clamp(a.y + yy, 0, H - 1))];
-          // a sleeper up a tree is out of reach of a hunter that cannot climb
-          // STALE GRID (25 Dec 2026, an outside review, confirmed): G is built once at the top of the tick, before any
-          // agent moves, and agents act in creation order - hominins before predators. So a hominin that already moved
-          // away this tick was still sitting in this cell's list, and could be struck where it used to be, at any
-          // distance. Nothing in the predicate looked at where the prey IS. The attack now revalidates reach against
-          // the prey's current square, the same wrap-aware test used for a hominin's neighbours at line 280.
-          if (l) t = l.find((o) => Math.abs(dxw(o.x - a.x)) <= 1 && Math.abs(o.y - a.y) <= 1 && edible(a, o) && (!o.up || climbs(a)) && !(SOC.passFix && a.sp === 2 && o.sp === 0 && tick < (a.homCd || 0)) && !(SOC.noBigAtk && a.sp === 0 && o.sp === 1 && o.S.mass && preyKg(o) > SOC.maxPreyKg)) || null; // --no-big-attacks: a hominin does not take on prey it cannot bring down (entry 144)
+          if (l) t = l.find(canTake) || null;
+          if (globalThis.__PICK && a.sp === 2 && t) { /* counted below */ }
         }
+      if (globalThis.__PICK && a.sp === 2 && !SOC.fairPick) { const P = globalThis.__PICK; let tot = 0, hw = 0; for (let yy = -1; yy <= 1; yy++) for (let xx = -1; xx <= 1; xx++) { const l = G[idx(a.x + xx, clamp(a.y + yy, 0, H - 1))]; if (l) for (const o of l) if (canTake(o)) { const w = o.herd ? Math.max(1, o.head || 1) : 1; tot += w; if (o.sp === 0) hw += w; } } if (tot > 0) { P.n++; P.homW += hw; P.totW += tot; P.exp = (P.exp || 0) + hw / tot; if (t && t.sp === 0) P.homPicked++; } } // diagnostics only (entry 414)
       // --confront (docs/design/heat-and-defence.md, off): a hominin can go at a hunter beside it, as chimpanzees mob, chase and
       // sometimes rob leopards (Tai, Boesch 1991) and a big male pulled an infant from a leopard (Gombe). No pull to do it is
       // added: the brain chooses A_ATK or not. The fight uses the rules already in place for a hominin striking an animal:
@@ -2129,6 +2170,7 @@ function sim() {
       // hunter) against the hunter's, and the same 0.3 chance to be hurt back by size. The hunter feels the pain and learns
       // from it like any creature; nothing makes it give up.
       if (!t && SOC.confront && a.sp === 0) {
+        used('confront:weighed'); // a hominin chose to attack with nothing else in reach: is there a hunter to go at?
         let h = null;
         for (let yy = -1; yy <= 1 && !h; yy++)
           for (let xx = -1; xx <= 1 && !h; xx++) {
@@ -2136,6 +2178,7 @@ function sim() {
             if (l) h = l.find((o) => o.sp === 2 && !o.dead && (!o.up || climbs(a))) || null;
           }
         if (h) {
+          used('confront');
           a.kcd = 4;
           let help = 0;
           for (let yy = -1; yy <= 1; yy++)
@@ -2145,6 +2188,11 @@ function sim() {
             }
           const HS = h.S;
           globalThis.__CF = globalThis.__CF || {}; const CF = globalThis.__CF; // diagnostics only (entry 242): what confrontations do
+          if (SOC.chargeRetreat) { // --charge-retreat (entry 414): being charged is a threat whether or not a blow lands: the weight coming at it against its own
+            let kg = 0;
+            for (let yy = -1; yy <= 1; yy++) for (let xx = -1; xx <= 1; xx++) { const l = G[idx(wx(h.x + xx), clamp(h.y + yy, 0, H - 1))]; if (l) for (const o of l) if (o.sp === 0 && !o.dead && !o.asleep && o.age >= o.S.mat) kg += bodyKg(o); }
+            h.threat = Math.min(1, kg / (HS.mass || 50)); h.threatT = tick; h.hurtX = a.x; h.hurtY = a.y; used('chargeRetreat');
+          }
           CF.tries = (CF.tries || 0) + 1; h.cfT = tick; if (h.asleep) CF.asleep = (CF.asleep || 0) + 1; CF['k' + h.k] = (CF['k' + h.k] || 0) + 1; CF.help = (CF.help || 0) + help;
           if (rnd() < SOC.huntP * (a.hand === 2 ? 1.5 : a.hand === 3 ? 1.25 : 1) * (h.asleep ? 0.8 : 0.35)) {
             h.hp -= 12 * Math.min(1, (bodyKg(a) * (1 + 0.6 * help)) / (HS.mass || 50));

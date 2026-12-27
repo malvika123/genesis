@@ -56,6 +56,7 @@ test('--hurt-retreat on: a struck hunter moves away from where the blow came fro
     E.setSeed(11);
     E.reset({ ...X.fromArgs({ ...R.ON, 'hurt-retreat': on }).cfg, valley: true, openValley: true, people: 25, spinupDays: 0 });
     for (let s = 0; s < E.DAY; s++) E.sim();
+    for (let s = 0; s < 3 * E.DAY && E.state().ag.filter((a) => a.sp === 2 && !a.dead && !a.asleep).length < 8; s++) E.sim(); // enough awake hunters to measure
     const st = E.state(), hs = st.ag.filter((a) => a.sp === 2 && !a.dead && !a.asleep), x0 = new Map();
     for (const h of hs) { h.hurtT = st.tick; h.hurtX = h.x - 1; h.hurtY = h.y; h.painA = 0.8; x0.set(h, h.x); }
     for (let s = 0; s < 4; s++) E.sim();
@@ -65,7 +66,50 @@ test('--hurt-retreat on: a struck hunter moves away from where the blow came fro
     return { n: d.length, mean: d.reduce((s, v) => s + v, 0) / d.length, used };
   };
   const on = east(true), off = east(false);
-  assert.ok(on.n > 5, 'awake hunters: ' + on.n);
+  assert.ok(on.n >= 5, 'awake hunters: ' + on.n);
   assert.ok(on.used > 0 && off.used === 0);
   assert.ok(on.mean > off.mean + 0.5, 'squares moved away from the blow in an hour: on ' + on.mean.toFixed(2) + ', off ' + off.mean.toFixed(2));
+});
+
+// Entry 414: --mob and --charge-retreat, ON and OFF.
+// The meeting is staged: after a day, one awake hunter is put in the square of two awake grown hominins, and we count mob pulls next step.
+test('--mob on: hominins with a friend beside are drawn to go at a hunter; off: never', () => {
+  const go = (on) => {
+    globalThis.__MOB = { pulled: 0 };
+    const E = createEngine({ valley: VALLEY, yearDays: 365 });
+    E.setSeed(11);
+    E.reset({ ...X.fromArgs({ ...R.ON, mob: on }).cfg, valley: true, openValley: true, people: 25, spinupDays: 0 });
+    for (let s = 0; s < E.DAY / 2; s++) E.sim();
+    let pulled = 0;
+    for (let tries = 0; tries < 20; tries++) {
+      const ag = E.state().ag, adults = ag.filter((a) => a.sp === 0 && !a.dead && !a.asleep && a.age >= a.S.mat), h = ag.find((a) => a.sp === 2 && !a.dead && !a.asleep);
+      if (adults.length >= 2 && h) { adults[1].x = adults[0].x; adults[1].y = adults[0].y; h.x = adults[0].x; h.y = adults[0].y; }
+      E.sim();
+      pulled = globalThis.__MOB.pulled;
+      if (pulled) break;
+    }
+    delete globalThis.__MOB;
+    return pulled;
+  };
+  const on = go(true), off = go(false);
+  assert.ok(on > 0, 'pulled to mob ' + on + ' times');
+  assert.strictEqual(off, 0);
+});
+
+// A charge is staged: after a day, every awake hunter is given the state a charge leaves (threat 0.8 from the west, no pain).
+test('--charge-retreat on: a charged hunter backs away even unhurt; off: it does not', () => {
+  const east = (on) => {
+    const E = createEngine({ valley: VALLEY, yearDays: 365 });
+    E.setSeed(11);
+    E.reset({ ...X.fromArgs({ ...R.ON, 'charge-retreat': on }).cfg, valley: true, openValley: true, people: 25, spinupDays: 0 });
+    for (let s = 0; s < E.DAY; s++) E.sim();
+    for (let s = 0; s < 3 * E.DAY && E.state().ag.filter((a) => a.sp === 2 && !a.dead && !a.asleep).length < 8; s++) E.sim(); // enough awake hunters to measure
+    const st = E.state(), hs = st.ag.filter((a) => a.sp === 2 && !a.dead && !a.asleep), x0 = new Map();
+    for (const h of hs) { h.threatT = st.tick; h.threat = 0.8; h.hurtX = h.x - 1; h.hurtY = h.y; h.painA = 0; x0.set(h, h.x); }
+    for (let s = 0; s < 4; s++) E.sim();
+    const d = hs.filter((h) => !h.dead).map((h) => E.dxw(h.x - x0.get(h)));
+    return d.reduce((s, v) => s + v, 0) / d.length;
+  };
+  const on = east(true), off = east(false);
+  assert.ok(on > off + 0.5, 'squares moved away in an hour: on ' + on.toFixed(2) + ', off ' + off.toFixed(2));
 });

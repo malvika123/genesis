@@ -1,0 +1,21 @@
+Entry 414 - ganging up on a hunter (--mob), a charged hunter backing off (--charge-retreat), and a fair pick of prey (--fair-pick).
+Written 27 Dec 2026 BEFORE the run.
+
+Why: entry 413 - 35 attacks per ape-year, 26% kill, each ape within a square of an awake hunter ~839 hunter-days a year; apes alone ~76% of
+the time; rescues came after the first strike. Isbell et al. 2018 (GPS leopards and primates, Mpala): leopards avoided baboons by day
+because baboons attack them, and hunted them at night at sleeping sites; predation 2-5% a year. Measured before this run: the old prey
+pick was not biased toward hominins in practice (15 picks against 14.3 expected).
+
+The run: seed 11, one world, real world (now also mob, charge-retreat, fair-pick) + dusk-nest + hunger-law + dig-net + give-up +
+attack-scream. Baseline: entry 413 (died out day 101, 35 attacks per ape-year, 26% kill, 35 goes at a hunter).
+
+Guesses (mine, before any number):
+- 70% more goes at a hunter than 413's 35.
+- 55% attacks per ape-year fall below 35 (charged hunters back off), but 80% they stay above 5 (apes are alone most of the time, and
+  mobbing needs two together).
+- 60% a larger share of kills happen at night or asleep than in 413 (day attacks deterred, night ones not - as at Mpala).
+- 50% the band lasts longer than day 101.
+- 30% more hominins are hurt by hunters they go at (mobbing has a cost).
+- 85% nobody is born.
+What would change the plan: if mobbing rarely happens because apes are seldom two together, being alone is the fault to study next
+(why each ape walks off on its own, against Laetoli and chimpanzee parties).
