@@ -4,6 +4,7 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
+- **Mobbing and backing off (27 Dec 2026, entry 414; `--mob`, `--charge-retreat`, `--fair-pick` on in the real world):** little change on seed 11. Every run since 409 shows company lowers an ape's risk 2-7 times; with Isbell et al. 2018 this points to group size (a troop shares the risk of each meeting) as the main gap.
 - **Real prey level (27 Dec 2026, entry 413):** with the prey fix, seed 11 lasts 101 days (91 before) and attacks fall from 53 to 35 per ape-year, still far above real; buffalo herds no longer appear at 250 m squares (to fix).
 - **Help, striking back, and a prey bug (27 Dec 2026, entry 412; `--help-cry`, `--hurt-retreat`, `--solo-hunt`, `--confront` on in the real world):** hominins go to a friend's cry and may strike the hunter; a struck hunter backs off; leopards hunt alone. A census found the valley held 144 times too much prey because entry 148's fix (`--valley-prey-scale`) was never in the real-world preset; now it is (tests/valley-prey-real.test.js).
 - **Alert, still and close to mother (27 Dec 2026, entry 411; `--orient`, `--still-hidden`, `--nest-share`, on in the real world; tests/orient-still-nest.test.js):** a new sound makes an awake creature look round (the orienting reflex); a still creature is harder to see; a child of 2-4 keeps to its mother and her nest (a gap closed). On seed 11 they change little; the attack rate stays 45-92 per ape-year against a real 0.3-0.6.

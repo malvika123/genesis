@@ -6517,6 +6517,53 @@ for how often leopards come close to primates exist (GPS-collared leopards and p
 next check, together with why hunters and apes keep meeting (both drawn to the same water: entry 408).
 **Strength.** Moderate for the fix and the census; weak for survival (one seed).
 
+### 414. Mobbing and a charged hunter backing off change little on one seed; the real gap is group size - a real leopard meets a whole troop as often as ours meets one lone ape - 27 Dec 2026
+
+**Version.** Branch patchy-rain, commit `1c58a72` (`--mob`, `--charge-retreat`, `--fair-pick`, on in the real world; `--confront` given its
+`used()` mark; `tests/rescue.test.js` 5 of 5, `tests/features-really-run.test.js` 2 of 2). **Data.** `data/findings/414-mob/`
+(`result-seed11.json`, `run.js`, `run.sh`, `run.log`, `prediction-written-before.txt`).
+**Read first.** Isbell et al. 2018, GPS-collared leopards, vervets and baboons at Mpala (notes in `docs/REVIEW-AND-READING-DEBT.md`):
+leopards met primate groups "relatively rarely" (vervets 1.3-7.7, baboons 0.09-1.7 meetings within 160 m per 100 days per leopard); they
+kept away from baboons by day and hunted them at night at sleeping sites; a day with a leopard near killed at least 0.02 (vervets) to 0.09
+(baboons) of a GROUP; predation 0.02-0.05 a year.
+**A dead end, measured.** I suspected hunters always picked a founder first (the old search took the first edible animal in a list ordered
+by creation). Counted choice by choice in a 10-day world it was not so: 15 hominin picks against 14.3 expected if every animal in reach were
+equally likely. `--fair-pick` is kept as the cleaner rule; it was not the fault.
+**Added.** `--mob`: an awake grown hominin with a hunter in reach and another awake grown hominin beside it is drawn to go at the hunter, by
+their weight against the hunter's (Crofoot 2012 review: harassment across many primates, harassers rarely hurt; Boesch 1991; Cowlishaw 1994;
+Isbell et al. 2018). `--charge-retreat`: a hunter gone at backs off for an hour by the weight against it, even if no blow lands (Isbell et
+al. 2018; Zuberbuhler et al. 1999).
+**Test.** Seed 11, one world, as 413 plus the three. **Result.** Died out on day 76 (413: 101); 50 attacks per ape-year (35); 28% killed (26%);
+21 killed by predators and 4 by thirst. Mob pulls 864 times, but only 32 goes at a hunter, 8 blows landed, 6 hominins hurt; 27 hunters
+struck that day. Kills at night 43% (45%), asleep 38% (40%).
+**What every run since 409 shows (per ape, per year).**
+
+| run | alone: attacks | alone: killed | with an awake adult beside: attacks | with one: killed |
+|---|---|---|---|---|
+| 409 follow 0 | 67 | 19.1 | 24 | 6.7 |
+| 409 follow 3 | 122 | 31.7 | 75 | 17.1 |
+| 410 scream on | 58 | 17.6 | 9 | 2.3 |
+| 411 follow 0 | 69 | 19.9 | 31 | 9.5 |
+| 412 | 60 | 15.5 | 33 | 8.2 |
+| 413 | 40 | 10.7 | 18 | 3.6 |
+| 414 | 56 | 18.5 | 37 | 5.8 |
+
+Company always lowers the risk two to seven times, but even with company an ape is killed 2-17 times a year, against 0.02-0.05.
+**Predictions scored.** More goes at a hunter than 35: **wrong** (32). Attacks below 35: **wrong** (50). Attacks above 5: right. More kills at
+night or asleep: **wrong** (43% against 45%). Lasts beyond day 101: **wrong** (76). More hominins hurt going at hunters: right (6 against 3).
+Nobody born: right. Three of seven.
+**Interpretation.** Per meeting, our leopards are about as deadly as real ones (412: 5 kills in 369 leopard-hominin days, 0.014; Mpala: at
+least 0.02 a group per day near), and per ape our leopard meetings (about 240 a year within 1-2 squares, about 35 a year scaled to a 160 m
+radius) are like a real vervet GROUP's (10-100 a year). The difference is what one meeting costs one animal: at Mpala a leopard near a troop
+of 20-60 takes at most one, so each animal's risk is divided by the troop; our apes are alone two thirds of the time and in twos or threes
+the rest, so each bears the whole risk. That accounts for most of the hundredfold gap. The apes' instincts built in entries 410-414 (scream,
+look round, keep children close, go to a cry, gang up) all need others close by to work, and the apes are not close by. Entry 409 found the
+`--follow` pull made things worse: being pulled toward others far away keeps an ape on the move, and an ape on the move meets more hunters.
+Real primate groups do not drift apart and re-gather; they move together (baboons: collective movement by following, Strandburg-Peshkin et
+al. 2015, Science, to be read and verified). **Next:** why each ape walks off on its own, and moving together as real groups do.
+**Strength.** Moderate for the group-size reading (seven runs agree on the direction; Isbell's numbers fit it); weak for any one survival
+figure (one seed each).
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
