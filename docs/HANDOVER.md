@@ -14,6 +14,13 @@ night ground kills 27 to 18); a spotted stalking cat gives up (`--surprise`, 420
 1 in 8,926) - being tested on seeds 11-14 in `data/findings/420-surprise/`.
 **Built, needs a value (off):** `--company-km` (415-416: does not help), `--move-together` (417: strength 3 a little safer, band still splits).
 **Fixed:** the valley held 144x too much prey (413); a run script that named the other worktree ran its code (418; the gate now refuses it).
+**Late 27 Dec (entries 421-424):** the alarm call as a scream drew hunters (421, withdrawn); as a bark of its own, with a separate distress call
+(four animal calls - every world redrawn, so 422's off arm is the new baseline), kills fell 13% (422, on). The main diagnosis (423): hominins are
+not singled out up close - baboons are attacked as often per head - but round the apes the prey map holds 392 kg/km2 against 4,916 in the valley,
+and in 68% of hunter-steps beside a hominin nothing else is in reach; hunters are held at fixed densities whatever the local prey. More woodland
+prey (3,000) kept more hunters there and was worse. If Megantereon and Dinofelis could not climb, kills fall 22% (424; an unknown, left off).
+**Next:** a hunter density that follows local prey, from Hayward et al. 2007's Table 4 (read; notes in REVIEW-AND-READING-DEBT) - but its lines
+must not be used outside their data; and check the valley's medium-antelope biomass, which looks 3-8 times real (BACKLOG).
 **Books the owner can borrow:** Man the Hunted (Hart & Sussman 2005, archive.org) - its predation-rate tables; Brain 1981, The Hunters or
 the Hunted? (Swartkrans). Reading notes for every paper read are in `docs/REVIEW-AND-READING-DEBT.md`.
 
