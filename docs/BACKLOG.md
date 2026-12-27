@@ -2521,3 +2521,13 @@ The owner: "its still a choice, that how some people dont give up and achieve su
 and the learned brain can outweigh it. Next: make its strength (forage.giveUpPull) vary by an inherited persistence gene, mutated
 like the others, so selection decides between stubborn and easy-quitting apes. To verify first: individual and heritable differences in
 persistence (animal temperament studies; human twin estimates of grit, recalled as about a third heritable - not yet checked).
+
+### Hunters held at fixed densities whatever the prey (found 27 Dec 2026, entry 423 probes)
+- `realDensities` keeps each hunter kind at its real density (leopard 6.8 per 100 km2, hyena 7, extinct cats 1.4) inside the zone round
+  the apes, however little prey is there. Round the apes the prey map carries 392 kg/km2 against a valley mean of 4,916, and in 68% of
+  the hunter-steps beside a hominin no other prey animal is in reach. Real carnivore numbers follow prey: 10,000 kg of prey supports about
+  90 kg of a given carnivore species (Carbone & Gittleman 2002, Science 295:2273), and the preferred-prey biomass predicts the densities of
+  lion, leopard, spotted hyena and wild dog (Hayward, O'Brien & Kerley 2007, Biol Conserv 139:219). Later work finds the slope varies a
+  lot between populations. Candidate law: a hunter kind's density in the zone scaled by the zone's prey biomass over the valley mean (a
+  leopard's home range, 10-60 km2, is about the zone's size; a hyena clan's is larger, so for hyenas the valley mean is the right scale).
+  Verify the regression before building; entry 423 first tests the woodland prey level (an unknown) at its top end.
