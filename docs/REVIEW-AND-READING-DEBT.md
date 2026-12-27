@@ -347,7 +347,28 @@ Notes in my own words, with page numbers. Mpala, Laikipia, Kenya (0.29 N; 443 mm
 (Tattersall's preface, pp. 1-16). No data in it. The book's content is still unread; Boesch 1991, Isbell 1994 and Isbell et al. 2018 cover
 the numbers needed so far.
 
-### Wanted next (27 Dec 2026): Strandburg-Peshkin, Farine, Couzin & Crofoot 2015, "Shared decision-making drives collective movement in wild baboons", *Science* 348:1358-1361
+### Strandburg-Peshkin, Farine, Couzin & Crofoot 2015, "Shared decision-making drives collective movement in wild baboons", *Science* 348:1358-1361 (read 27 Dec 2026, the NIH author manuscript the owner downloaded, nihms764616.pdf)
+
+Notes in my own words, with manuscript page numbers.
+
+- **Design (p. 2).** One troop of olive baboons at Mpala, Kenya; 25 GPS collars (about 80% of adults and subadults) logging every second.
+  Troops of up to 100 stay "highly cohesive", travelling long distances each day as a unit while foraging on scattered food (p. 2).
+- **What a decision is (p. 2).** One animal moves away from another. Either the other follows (a "pull") or it does not, and the one who
+  left comes back (an "anchor"). Failed initiators end up moving the majority's way, keeping the troop together (p. 3).
+- **Who is followed (pp. 2-3, Fig. 2).** Following rises with the number of initiators AND their agreement (1 minus the circular variance
+  of the directions from the follower to each initiator). With low agreement, more initiators make following less likely: decisions wait
+  when opinion is split. Animals moving in a directed way are followed more (Fig. S2).
+- **No leader (p. 3).** The dominant male was not followed most; rank did not predict success; no sex difference.
+- **Compromise or choose (p. 3, Fig. 3).** Two initiators less than about 90 degrees apart: followers go between them. More than about
+  90 degrees: followers pick one, more often the larger subgroup, the more so the bigger the difference (Fig. 4), moving or resting (Fig. S6).
+- **Not in this file.** The fitted coefficients (Table S2) and group spread are in the online supplement
+  (https://www.science.org/doi/suppl/10.1126/science.aaa5099/suppl_file/aaa5099-strandburg-peshkin-sm.pdf; it is free, but Chrome shows it
+  only as images, so the owner is asked to download it). Isbell et al. 2018 (p. 3) gives
+  the spread for Mpala: collared baboons in a group averaged 40-52 m apart; a group's mean diameter about 59-68 m; vervet groups about 160 m.
+- **For Genesis.** A rule about moving together, not finding each other again: others who leave pull you after them, others who stay hold
+  you, and you go where most go. At 250 m squares, "together" is the same square.
+
+### (Done 27 Dec 2026, see above) Wanted: Strandburg-Peshkin, Farine, Couzin & Crofoot 2015, "Shared decision-making drives collective movement in wild baboons", *Science* 348:1358-1361
 
 Needed before building "moving together" (entry 416's next step). Both open copies (Konstanz KOPS, Smithsonian repository) refused
 automated access (403); PMC (PMC4801504) blocks the fetch agent. **The owner is asked to fetch the PDF.** Known only from the abstract
