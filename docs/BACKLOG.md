@@ -147,6 +147,16 @@ Worked in the roadmap's order; status kept here.
 | A28 | **Realism audit (13 Nov, the owner's aim)**: 15 gaps from real 2.5 Ma hominins, ranked, with fixes and an order — `docs/reviews/2026-11-13-fable-realism-audit.md`. Biggest: ice-age animals by default; one body for all ages and sexes; human pair bonds; fire-making; unregistered flake/hunting/fishing numbers; diet; free walking; fur/sweat contradiction | Fable audit | Work through in the audit's order; verify each citation before building; one change at a time with a switch |
 | A29 | **Insects in the diet** (realism audit, gap 6, not yet built): termites and other insects are part of the C4 signal and of every ape's diet; chimpanzees fish termites with probes (Gombe); bone tools at Swartkrans and Sterkfontein were used to dig termite mounds (Backwell & d'Errico 2001, about 1.8–1.0 Ma) | Needs a new food (mounds), a way to sense it, and probing as a use of a stick | After the scale step |
 
+- **Night safety, what remains after --dusk-tree (entry 418, 27 Dec 2026).** (a) Grown apes still spend about 9% of the night on the ground
+  (Issa chimpanzees: 0 of 2,167 nests on the ground; Hernandez-Aguilar et al. 2013), mostly asleep with no tree in reach or awake walking.
+  (b) Children spend about 24%: under weaning (4 years) they share the mother's nest only if she is up in their own square (--nest-share);
+  a child in another square from its mother sleeps where it is. (c) 23 of 88 kills in entry 416 were apes up a tree at night, 18 by
+  leopards: real chimpanzees pick trees with high first branches (Issa: mean 8.1 m, 92% above 4 m), which a cat must climb the trunk to
+  reach; the model's tree has no height or first branch, so a leopard reaches any sleeper. Read: leopard success on primates in trees at
+  night (Isbell et al. 2018: baboons are killed at sleeping sites; Busse 1980; Cowlishaw 1994) before building anything.
+- **Group movement (--move-together, entry 417)** - built and being tested; the fitted numbers of Strandburg-Peshkin et al. 2015 (Table S2,
+  troop spread) are in its free supplement, which Chrome shows only as images: the owner is asked to download it.
+
 ## 3b. The real world of 2.5 million years ago — must be added (the owner, 12 Nov 2026)
 
 Genesis must not be a safe world: the pressures that shaped hominins are what we are trying to understand. Each item is
