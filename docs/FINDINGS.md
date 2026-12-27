@@ -6628,6 +6628,46 @@ agreement (Strandburg-Peshkin et al. 2015, Science 348:1358) - a rule about movi
 next thing to read and build.
 **Strength.** Moderate: four seeds per arm, the same direction in three of four on meetings and every one on the attack rate.
 
+### 417. Moving together by the baboon rules: at strength 3 a little safer (attacks 40 against 45 per ape-year, more ape-years on 3 of 4 seeds), but the band still scatters and no world lasts longer on the whole - 27 Dec 2026
+
+**Version.** Branch patchy-rain, commit `9a14e5e` (`--move-together W`, commit `1e03e13`, NEEDS_A_VALUE; `tests/move-together.test.js` 2 of 2).
+**Data.** `data/findings/417-together/` (`result-seed{11..14}-w{1,3}.json`, `run.js`, `run.sh`, `run.log`, `prediction-written-before.txt`);
+baseline `data/findings/416-seeds/result-seed{11..14}-km0.json` (the same code with the switch off: entry 418's mistaken first run
+reproduced seed 11's baseline to the last number, so the added code changes nothing while off).
+**Question.** Real troops move as one: those who stay hold you, those who leave draw you after them, a lone leaver comes back, and the
+majority wins (Strandburg-Peshkin et al. 2015, pp. 2-3). Does that keep our apes together, and does sharing each meeting cut the risk?
+**The rule.** For a grown awake primate: those of its kind staying in its square pull it to stay; those who left the square in the last
+two steps pull it after them (each direction weighted by max(0, cos), so leavers 90 degrees apart are averaged and 135 apart are chosen
+between); stayers and leavers share one pull by their numbers; with none in its own square, it is drawn to the fullest square next door.
+Hunger shrinks the pull. Strength W, unknown (the mother-to-child pull is 3): W = 1 and 3.
+**Result.**
+
+| seed | W | died out on day | ape-years | predator deaths | thirst + hunger | attacks per ape-year | alone | nearest grown companion (squares) | in a square with others (share of weighed steps) |
+|---|---|---|---|---|---|---|---|---|---|
+| 11 | 0 | 155 | 1.94 | 24 | 1 | 50 | 76% | 16.5 | - |
+| 11 | 1 | 100 | 1.41 | 20 | 2 | 51 | 65% | 13.8 | 9% |
+| 11 | 3 | 128 | 1.98 | 22 | 2 | 38 | 64% | 13.8 | 13% |
+| 12 | 0 | 125 | 1.56 | 22 | 2 | 47 | 77% | 10.5 | - |
+| 12 | 1 | 88 | 0.92 | 22 | 2 | 79 | 68% | 6.1 | 12% |
+| 12 | 3 | 125 | 1.92 | 23 | 2 | 44 | 76% | 14.7 | 19% |
+| 13 | 0 | 68 | 1.74 | 23 | 0 | 41 | 64% | 5.1 | - |
+| 13 | 1 | 68 | 1.40 | 22 | 2 | 57 | 68% | 20.1 | 18% |
+| 13 | 3 | 107 | 2.60 | 24 | 1 | 33 | 69% | 11.3 | 24% |
+| 14 | 0 | 303 | 1.98 | 19 | 5 | 43 | 72% | 11.5 | - |
+| 14 | 1 | 105 | 1.87 | 18 | 3 | 36 | 82% | 20.4 | 13% |
+| 14 | 3 | 92 | 1.64 | 18 | 2 | 47 | 57% | 10.9 | 18% |
+
+Means: W = 0, 163 days, 1.81 ape-years, 45 attacks per ape-year; W = 1, 90 days, 1.40, 56; W = 3, 113 days, 2.04, 40. Nobody was born.
+**Predictions scored.** Alone lower at W = 3 on at least 3 seeds: **wrong** (2: 64 v 76, 57 v 72). Attacks lower on at least 3: right
+(38 v 50, 44 v 47, 33 v 41). W = 3 outlasts on at least 3: **wrong** (1). Thirst and hunger rise: did not (7 against 8). No world reaches
+365 days: right. Nobody born: right. Three of six.
+**Interpretation.** At W = 3 the rule makes the apes a little safer per year lived, but it does not make a troop: the 25 founders start
+within about 1.5 km (12 squares, at most 5 in one) and are 11-15 squares (3-4 km) apart within weeks whatever W is, sharing a square with
+another only 13-24% of the time. W = 1 is worse than nothing, probably because a weak pull to the next square sets apes walking without
+holding them. The question is no longer what keeps a troop together, but what pulls the band apart so fast: the next probe follows the
+first days, step by step, and records which pull wins when an ape leaves the last companion beside it.
+**Strength.** Moderate: four seeds per arm, mixed directions. `--move-together` stays unset (NEEDS_A_VALUE).
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
