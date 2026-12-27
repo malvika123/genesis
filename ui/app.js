@@ -1151,7 +1151,7 @@ function drawFire(g, P) {
 // faster in warm air), fading as it weakens, out to about where it can no longer be heard. At real-time
 // speed a howl takes half a minute to cross 10 km; sped up, a ring flashes out in a blink. Animals'
 // calls get a small word too (howl, roar, snort).
-const RING_KM = { voice: 2.5, 0: 9, 1: 8, 2: 1 };
+const RING_KM = { voice: 2.5, 0: 9, 1: 8, 2: 1, 3: 1 }; // 3: a distress call (an ape's alarm bark carries as its scream: voice)
 function drawSounds(g, P) {
   const now = worldT();
   for (const c of [...HEARD, ...CALLS]) {
@@ -1161,12 +1161,12 @@ function drawSounds(g, P) {
     const T = cellT(idx(c.x, c.y)),
       secs = (now - c.t) * STEP_S,
       km = ((331.3 + 0.606 * T) * secs) / 1000,
-      maxKm = c.an !== undefined ? RING_KM[c.an] : RING_KM.voice;
+      maxKm = c.an !== undefined && !c.alarm ? RING_KM[c.an] : RING_KM.voice;
     if (km > maxKm || km <= 0) continue;
     const r = (km / 3) * Q[2],
       f = 1 - km / maxKm;
     g.globalAlpha = 0.45 * f;
-    g.strokeStyle = c.an === undefined ? '#fff6d8' : c.an === 2 ? '#ffe2a8' : '#f4f0ff';
+    g.strokeStyle = c.an === undefined ? '#fff6d8' : c.an === 2 ? '#ffe2a8' : c.an === 3 ? '#ffb0a0' : '#f4f0ff'; // 2: an alarm call, 3: a seized animal's distress call (--alarm-call)
     g.lineWidth = Math.max(1, Q[2] * 0.04);
     g.beginPath();
     g.arc(Q[0], Q[1], r, 0, 7);

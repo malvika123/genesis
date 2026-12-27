@@ -42,6 +42,10 @@ const SND = {
     { L: 112, f: 300, n: 'howl' },
     { L: 106, f: 125, n: 'roar' },
     { L: 85, f: 1500, n: 'alarm snort' },
+    // --alarm-call (entry 421): a seized animal's distress call, a sound of its own - prey alarm calls and distress calls differ, and
+    // predators answer distress calls (prey-distress playbacks draw lions, spotted hyenas and leopards in call-in surveys), while a detected
+    // leopard leaves (Zuberbuhler et al. 1999). Loudness and pitch: the alarm snort's, as before the split (an assumption).
+    { L: 85, f: 1500, n: 'distress call' },
   ],
 };
 // absorption in air, dB per km, by pitch, between dry (10%) and moist (50%) air at 20 °C

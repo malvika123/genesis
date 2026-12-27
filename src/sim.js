@@ -1423,7 +1423,12 @@ function sim() {
       a.saidT = tick;
       a.word = word;
       { const e0_ = a.e; a.e -= SOC.actPhys && a.sp === 0 ? actCost(a, 1, 10) : 0.02; el(a, a.e - e0_, 1041); } if (globalThis.__LED && a.sp === 0) { const O = a._ot || (a._ot = {}); O['call'] = (O['call'] || 0) + (SOC.actPhys ? actCost(a, 1, 10) : 0.02); O.calls = (O.calls || 0) + 1; } // diagnostics only (entry 244)
-      CALLS.push({ x: a.x, y: a.y, k, a, t: tick, L: SND.voice[k].L, f: SND.voice[k].f, w, word, p: pitchOf(a), alarm: SOC.alarmCall && k === 1 && hunterSeen(a.xi) ? 1 : 0 });
+      // --alarm-call (entry 421): a loud call with a hunter in sight and not in pain is the alarm bark, a sound of its own (chimpanzees: 'loud
+      // alarm barks', not the scream; Crockford et al. 2012, p. 142), heard as an alarm call, the channel of the plant-eaters' alarm snort.
+      // Its loudness and pitch are the scream's (an assumption). Without this split, hunters learned that any scream meant a seized ape, and
+      // came to the alarm (entry 421: a hunter within three squares 26% of the time against 9%).
+      if (SOC.alarmCall && k === 1 && hunterSeen(a.xi) && (a.painA || 0) <= 0.5) CALLS.push({ x: a.x, y: a.y, an: 2, a, t: tick, L: SND.voice[1].L, f: SND.voice[1].f, alarm: 1 });
+      else CALLS.push({ x: a.x, y: a.y, k, a, t: tick, L: SND.voice[k].L, f: SND.voice[k].f, w, word, p: pitchOf(a) });
       let st = k < 2 ? SNDSTAT[k] : WSTAT.get(word);
       if (!st) {
         st = { n: 0, pred: 0, food: 0, kin: 0, alone: 0, hungry: 0, hurt: 0, hear: 0, come: 0, flee: 0, answer: 0, who: new Set(), first: tick };
@@ -2280,7 +2285,7 @@ function sim() {
       if (SOC.alarmCall && a.sp === 2 && a.S.stalk && !a.asleep) {
         used('alarmCall:weighed');
         for (const c of HEARD)
-          if (c.alarm && c.a !== a && Math.abs(dxw(c.x - a.x)) <= 1 && Math.abs(c.y - a.y) <= 1) {
+          if (c.an === 2 && !c.seized && c.a !== a && Math.abs(dxw(c.x - a.x)) <= 1 && Math.abs(c.y - a.y) <= 1) { // any alarm call: an ape's bark or a plant-eater's snort
             a.spotT = tick; a.spotX = c.x; a.spotY = c.y; a.alarmedT = tick; used('alarmCall:deterred');
             if (globalThis.__ALM) globalThis.__ALM.deterred = (globalThis.__ALM.deterred || 0) + 1;
             break;
@@ -3880,8 +3885,8 @@ function seizedCall(t) {
     t.said = 1;
     t.saidT = tick;
   } else {
-    const s = SND.animal[2];
-    CALLS.push({ x: t.x, y: t.y, an: 2, a: t, t: tick, L: s.L, f: s.f, seized: 1 });
+    const dk = SOC.alarmCall ? 3 : 2, s = SND.animal[dk]; // --alarm-call (entry 421): distress has its own sound, not the alarm's
+    CALLS.push({ x: t.x, y: t.y, an: dk, a: t, t: tick, L: s.L, f: s.f, seized: 1 });
     t.callT = tick;
     t.callK = 2;
   }

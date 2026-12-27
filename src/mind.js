@@ -78,7 +78,7 @@ for (let k = 0; k < 12; k++) INNER[SPEECH - IB + k] = 'the sound of the word it 
 for (let k = 0; k < 3; k++) INNER[SEEPT - IB + k] = 'someone close pointing';
 for (let k = 3; k < 5; k++) INNER[SEEPT - IB + k] = 'where someone close is looking';
 for (let k = 0; k < NAC; k++)
-  for (let q = 0; q < 3; q++) INNER[ACALL - IB + 3 * k + q] = 'hearing a ' + ['howl', 'roar', 'snort of alarm'][k];
+  for (let q = 0; q < 3; q++) INNER[ACALL - IB + 3 * k + q] = 'hearing a ' + ['howl', 'roar', 'call of alarm', 'cry of distress'][k];
 function featName(i) {
   if (i < NS) return CHN[i % NCH] + ' to the ' + CP[(i / NCH) | 0];
   if (i < IB) return BODY[i - HB];
