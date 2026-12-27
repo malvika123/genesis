@@ -154,6 +154,14 @@ Worked in the roadmap's order; status kept here.
   leopards: real chimpanzees pick trees with high first branches (Issa: mean 8.1 m, 92% above 4 m), which a cat must climb the trunk to
   reach; the model's tree has no height or first branch, so a leopard reaches any sleeper. Read: leopard success on primates in trees at
   night (Isbell et al. 2018: baboons are killed at sleeping sites; Busse 1980; Cowlishaw 1994) before building anything.
+- **Surprise lost: a spotted cat gives up (lead, 27 Dec 2026, entry 419).** The attack gap (35-62 attacks per ape-year against 0.30-0.60
+  at Tai, Boesch 1991 p. 229; known since entry 150) is in how often a meeting becomes an attack. Cats hunt by surprise; a radio-collared
+  leopard that monkeys detected and alarm-called at left its hiding place and the group sooner than chance (Zuberbuhler, Jenny & Bshary
+  1999, Ethology 105:477, abstract); Tai chimpanzees chased leopards off 9 times (Boesch 1991). In the model a cat's try ignores whether its
+  target has seen it: of 192 cat tries on awake apes in entry 416, 131 were on apes already afraid, and those were killed MORE often (28%)
+  than unafraid ones (15%). Needed before building: a measured figure for how much detection cuts a stalking cat's success (FitzGibbon on
+  cheetahs and gazelles; Caro 1994; the full text of Zuberbuhler et al. 1999 - the open copies found were other papers).
+
 - **Group movement (--move-together, entry 417)** - built and being tested; the fitted numbers of Strandburg-Peshkin et al. 2015 (Table S2,
   troop spread) are in its free supplement, which Chrome shows only as images: the owner is asked to download it.
 
