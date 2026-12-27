@@ -2531,3 +2531,11 @@ persistence (animal temperament studies; human twin estimates of grit, recalled 
   lot between populations. Candidate law: a hunter kind's density in the zone scaled by the zone's prey biomass over the valley mean (a
   leopard's home range, 10-60 km2, is about the zone's size; a hyena clan's is larger, so for hyenas the valley mean is the right scale).
   Verify the regression before building; entry 423 first tests the woodland prey level (an unknown) at its top end.
+
+### Too much medium-sized prey? (lead, 27 Dec 2026; not yet verified from a paper read in full)
+- The valley's antelope classes (19-49 kg) hold about 4,300 kg/km2 (entry 416). Hayward et al. 2007 (read, Table 2): the richest South African
+  reserve, Shamwari, carries impala, bushbuck and common duiker at about 5 per km2 each - a few hundred kg/km2 in a leopard's 10-40 kg range.
+  A search snippet of Augustine 2010 (Afr J Ecol, Laikipia, Kenya, semi-arid savanna; NOT read in full): native ungulates averaged 5,282 kg/km2,
+  dominated by elephant, impala and dik-dik, impala 12-29 per km2 (about 500-1,300 kg/km2). Coe 1976's 1,000-20,000 kg/km2 counts all large
+  herbivores, mostly big ones. So our medium antelope may be 3-8 times too dense, the big herbivores too few. Read Augustine 2010 and a
+  size-class table (Lake Nakuru counts; Sinclair, Mduma & Bukombe) before changing anything; this feeds every hunter in the valley.
