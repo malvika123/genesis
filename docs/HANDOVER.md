@@ -1,5 +1,22 @@
 # Handover — read this first
 
+## Update, 27 Dec 2026 evening (entries 411-420; branch patchy-rain, night-ground merged in)
+
+**The one gap that matters now: predation.** Our apes are attacked 35-62 times per ape-year and killed about 12 times; Tai chimpanzees,
+where leopards are already the first cause of death, are attacked 0.30-0.60 times and killed 0.055 times per year (Boesch 1991, p. 229,
+read from the PDF). Bands of 25 founders die out in 70-300 days. Nobody has been born in any world since entry 409.
+**What has been ruled out, by measurement:** too few herbivores (hunters' attacks are 66% antelope, 20% buffalo, 2% apes; prey 4,870 kg/km2,
+mid-range for East African savanna; the "decline" in the map census is kg moving into herds - entry 420 notes); too many hunters (held at
+real densities in a 4.5 km zone, entry 419); a biased target pick (entry 414); apes too solitary (the "alone" share counted sleeping
+companions as absent; awake at noon about 41% are alone, within the chimpanzee range - entry 419).
+**What was built and is on in the real world:** buffalo herds can form (`--herd-round`, 416); apes go to trees at dusk (`--dusk-tree`, 418:
+night ground kills 27 to 18); a spotted stalking cat gives up (`--surprise`, 420, FitzGibbon 1994: detected cheetahs did not attack, under
+1 in 8,926) - being tested on seeds 11-14 in `data/findings/420-surprise/`.
+**Built, needs a value (off):** `--company-km` (415-416: does not help), `--move-together` (417: strength 3 a little safer, band still splits).
+**Fixed:** the valley held 144x too much prey (413); a run script that named the other worktree ran its code (418; the gate now refuses it).
+**Books the owner can borrow:** Man the Hunted (Hart & Sussman 2005, archive.org) - its predation-rate tables; Brain 1981, The Hunters or
+the Hunted? (Swartkrans). Reading notes for every paper read are in `docs/REVIEW-AND-READING-DEBT.md`.
+
 Last written 22 Dec 2026, 09:00, at the end of a long session. Everything below is committed and pushed.
 
 ## Where the work stands
