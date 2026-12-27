@@ -449,3 +449,11 @@ moving, and what an unfollowed initiator does.
   29 females (24%), apparently all to predators, in a year of drought and fires. Juveniles 0.04 a year (p. 416). All 7 confirmed or suspected
   leopard kills came at night, dusk or dawn; one midday kill, of a lone male (p. 407). **For us:** a second real yardstick beside Tai's
   0.055 a year for chimpanzees: our baboons are killed about 0.7 times per head-year (entry 423), our hominins about 10.
+- **Goodall 1986, *The Chimpanzees of Gombe: Patterns of Behavior* (Harvard UP) - borrowed by the owner on archive.org
+  (`chimpanzeesofgom0000good`), NOT YET READ (28 Dec 2026).** The search-inside tool failed for the borrowed copy; read by page. From the
+  contents (the owner's screenshots): ch. 5 Demographic Changes p. 79 - Age at Reproductive Maturity 84, Gestation and Birth 85, Health and
+  Morbidity 92, Mortality Rates 109 (Causes of Death; Differential Mortality); ch. 7 A Unique Society - Sociability 159 (Changes over the Life
+  Cycle); ch. 9 Ranging Patterns - Daily Travel Patterns 209; ch. 12 Aggression - Causes 319 (Interspecific Aggression); ch. 13 Friendly
+  Behavior - Helping and Altruism 376; Index of Subjects 663 (look up weaning, dorsal riding, nest, infant). Wanted: the age riding ends, the
+  age a child first sleeps in its own nest, weaning age, the age of travelling alone (`--carry-age` still unsourced), and Gombe's causes of
+  death. Tell the owner when done so the book can be returned.
