@@ -313,3 +313,36 @@ Notes in my own words, with page numbers. Taï forest, Ivory Coast, Nov 1985 - O
 kill **about 0-6% of the adults a year**. Gombe is about 0 (Goodall 1986). Taï, the worst known chimpanzee site, is 5.5% (Boesch
 1991). The median for primates is about 3% (Isbell 1994). Entry 404 (seed 11, with give-up) lost 16 of 25 adults to predators in
 344 days, **about 64% in under a year, roughly 12 times Taï**. Most real attacks fail (Boesch: 82-91%), and the band runs in to help.
+
+### Isbell, Bidner, Van Cleave, Matsumoto-Oda & Crofoot 2018, "GPS-identified vulnerabilities of savannah-woodland primates to leopard predation and their implications for early hominins", *J Hum Evol* 118:1-13 (read 27 Dec 2026, free PDF on the first author's university page)
+
+Notes in my own words, with page numbers. Mpala, Laikipia, Kenya (0.29 N; 443 mm rain in 2014), Dec 2013 - Jan 2015.
+
+- **Design (pp. 2-3).** GPS collars every 15 min on 4 leopards (24-34 kg), 12 vervets in 5 groups and 6 olive baboons in 4 groups (groups
+  of 43-65). An encounter = a leopard within 160 m of a group (about a group's spread; primates saw a leopard model at 163 m).
+- **How often they meet (pp. 4-5).** 688 leopard-primate days: 142 encounters with vervet groups, only 49 with baboon groups. Allowing
+  for range overlap: 1.3-7.7 encounters per 100 days per leopard for vervets, 0.09-1.7 for baboons. Leopards and primates met "relatively
+  rarely" (p. 9). Note: these are counts per GROUP, and only for the 4 collared leopards (more lived there: p. 9).
+- **Who avoids whom (pp. 4-5).** By day, baboons, not leopards, made almost all the changes in distance (Brown index 10); leopards stayed
+  put when baboons came near (18 of 21) - hiding to avoid being found, since baboons attack and kill leopards. Adult male baboons chased a
+  leopard from bushes near their sleeping site by day. No female leopard hunted baboons by day.
+- **When they kill (pp. 4-8).** All 3 vervet kills by day in open bushland or a glade; 3 of 4 baboon kills at night and all 4 at sleeping
+  sites. One leopard began approaching a vervet at 234 m, closed 144 m in 15 min to 9 m, and struck at 12:48 (Fig. 2).
+- **How deadly a meeting is (p. 8).** Per day with a leopard near: vervets at least 0.02 (3 deaths in 118 days near), and 0.05 per daytime
+  near; baboons at least 0.09 (4 in 45), and 0.18 per night near.
+- **Predation rates (p. 8).** Vervets 0.02-0.05 a year; baboons 0.02-0.03 a year (minimum, the whole population 0.02).
+- **What did not matter (pp. 1, 9-10).** Group size, body size, encounter rate and distance to refuges did not predict who was killed;
+  larger groups did not detect leopards more often ("more eyes" may fail against an ambush hunter). In trees helps vervets; once on the
+  ground distance to a tree matters little.
+- **For hominins (pp. 9-10).** Hominins of 28-52 kg sat in the leopard's preferred prey range (10-40 kg, Hayward et al. 2006, p. 2).
+  Like baboons they were probably fairly safe by day, able to attack a leopard, and most at risk at night. The authors propose ground
+  sleepers later built thorny Acacia enclosures ('bomas'); that is a hypothesis, and for about 1.8 Ma Homo, not 2.5 Ma.
+- **Against Genesis.** Our apes are within a square of an awake hunter about 839 hunter-days a year EACH, most of them alone; a real
+  baboon GROUP meets a given leopard a few times a year. Our hunters have nothing that makes them keep away from apes by day (entry 414
+  builds that from mobbing and backing off).
+
+### Man the Hunted (Hart & Sussman 2005): the local file is not the book
+
+`~/Downloads/MAN_THE_HUNTED_..._2005.txt` (17 KB) is an automatic transcript of a YouTube reading of the preface and blurbs only
+(Tattersall's preface, pp. 1-16). No data in it. The book's content is still unread; Boesch 1991, Isbell 1994 and Isbell et al. 2018 cover
+the numbers needed so far.
