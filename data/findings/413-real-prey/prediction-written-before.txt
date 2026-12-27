@@ -1,0 +1,17 @@
+Entry 413 - the same world as entry 412, with the valley's antelope and buffalo at the real level (5,000 kg per km2) instead of 144 times
+it. Written 27 Dec 2026 BEFORE the run.
+
+Why: the census in 412 found 701,579 kg of hoofed prey per km2; entry 148's fix was never in the real-world preset. Entry 148 (old setup)
+found the fix changed little: hunters stayed well fed and deaths did not fall.
+
+The run: seed 11, real world (now with --valley-prey-scale) + dusk-nest + hunger-law + dig-net + give-up + attack-scream, one world.
+Baseline: entry 412 (died out day 91, 53 attacks per ape-year, 26% kill, 4,502 hunter attacks of which 81 at hominins).
+
+Guesses (mine, before any number):
+- 60% hunters are hungrier (more of them below half energy) and hominins become a larger share of their attacks than 412's 2%.
+- 55% attacks per ape-year rise above 53 (hungrier hunters, less other prey to take).
+- 50% the band dies out sooner than day 91.
+- 70% the monkeys still collapse (fewer than a quarter left by day 90).
+- 80% predators remain the largest cause of death; 85% nobody born.
+What would change the plan: if real prey makes things worse, the hunters' numbers near the band are the next thing to check against
+real densities and the Carbone & Gittleman (2002) rule; if better, run the other seeds.
