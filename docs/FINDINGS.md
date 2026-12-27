@@ -6564,6 +6564,34 @@ al. 2015, Science, to be read and verified). **Next:** why each ape walks off on
 **Strength.** Moderate for the group-size reading (seven runs agree on the direction; Isbell's numbers fit it); weak for any one survival
 figure (one seed each).
 
+### 415. Company that comforts only within 0.25 km: the longest-lived band since the predator zone was fixed (day 215), but not because the apes kept together - they spread wider and lived in open country, where hunters were met five times less - 27 Dec 2026
+
+**Version.** Branch patchy-rain, commit `11417e5` (`--company-km`, listed in NEEDS_A_VALUE; `tests/company-km.test.js`). **Data.**
+`data/findings/415-company/` (`result-seed11-km0.25.json`, `result-seed11-km1.json`, `run.js`, `run.sh`, `run.log`,
+`prediction-written-before.txt`).
+**Question.** In the model loneliness was eased by seeing any other ape at all, however far. If company comforts only within K km (seen
+farther off, loneliness still grows, slowed by K/distance - partial contact blunts isolation distress in primates), do the apes keep closer,
+and does that cut the risk the way a troop shares it (entry 414)?
+**Test.** Seed 11, one world each, K = 0.25 km and K = 1 km (the unknown's two ends); otherwise entry 414's world.
+**Result.**
+
+| run | died out on day | ape-years | attacks per ape-year | share that kill | alone | nearest adult | hunter meetings per ape-year | in a square with a climbable tree | mean loneliness |
+|---|---|---|---|---|---|---|---|---|---|
+| 414 (old rule) | 76 | 1.49 | 50 | 28% | 65% | - | 1,022 | 59% | - |
+| K = 0.25 km | **215** | 4.07 | **16** | 28% | 79% | 17.9 sq | **212** | 21% | 0.32 |
+| K = 1 km | 74 | 1.49 | 58 | 24% | 70% | 8.7 sq | 804 | 47% | 0.21 |
+
+Deaths at K = 0.25: predators 18, thirst 4, hunger 3. Kills per ape-year: alone 5.0, with an awake adult beside 2.3 (K = 1: 19.2 and 2.2).
+**Predictions scored.** Alone below 65% at K = 0.25: **wrong** (79%). Attacks below 50 in an arm: right (16). K = 0.25 outlasts K = 1:
+right. An arm beyond day 101: right (215). Loneliness higher at K = 0.25: right (0.32 against 0.21). Nobody born: right. Five of six.
+**Interpretation.** The band lived three times longer, and the reason is where it lived, not how close it kept: at K = 0.25 the apes were
+farther apart than ever (nearest grown companion about 4.5 km) and spent most of their time in open squares without a climbable tree, where
+they met awake hunters five times less often (hunters keep near water and tree cover: entry 408). Whether lonelier apes roam more and so
+drift into open country, or this seed's band simply went there, one seed cannot tell. The closeness rule did not bring them together: a
+loneliness that rises slowly is a weak teacher against hunger and thirst. Seven deaths from thirst and hunger in open country are a cost.
+**Strength.** Weak: one seed per arm, and the arms differ in where they went. **Next.** Run K = 0 and K = 0.25 on several seeds before
+setting a value; and fix the buffalo that cannot appear at 250 m squares (entry 413) first, so both arms share it.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
