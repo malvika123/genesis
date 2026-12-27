@@ -457,3 +457,21 @@ moving, and what an unfollowed initiator does.
   Behavior - Helping and Altruism 376; Index of Subjects 663 (look up weaning, dorsal riding, nest, infant). Wanted: the age riding ends, the
   age a child first sleeps in its own nest, weaning age, the age of travelling alone (`--carry-age` still unsourced), and Gombe's causes of
   death. Tell the owner when done so the book can be returned.
+- **Hart & Sussman 2005, *Man the Hunted* (Westview; the owner's Perlego loan, read 28 Dec 2026), ch. 3 "Who's Eating Whom?"** (ebook; print
+  pages not shown, so cited by chapter and section). Notes in my own words:
+  - *Rates on apes (section "A Tale of Two Families").* Lions killed an estimated 6% of Tsukahara's Mahale chimpanzees a year (chimpanzee
+    remains in 4 of 11 lion scats); Boesch's Tai leopards over one in twenty (5.5%) a year. Assirik chimpanzees, with lion, leopard, hyena
+    and wild dog about day and night, nested higher, never hunted, and were nervous on the ground (Tutin's team).
+  - *Predators hunt when hungry and do not kill more than they eat; prey numbers set predator numbers, not the reverse* ("The Prey Flee").
+  - *The key point for us ("The James Carville Approach").* A predator's range covers many groups of many primate species, so a study group is
+    attacked only now and then: one fossa cycled through four sifaka groups, each over 1 km apart, taking a year; Mahale's lions pass through the
+    park as part of a larger range. Leopard ranges 4-8 to 250 square miles (one Kalahari male 500); hyena clans 6-25 square miles.
+  - *Their survey (same section).* About 3,600 predation records, over 550 eyewitness accounts; 176 predator species; raptors 41% of records, wild
+    cats 35%, dogs and hyenas 7%, reptiles 5%. No primate free of predation in any region. Estimated predation rates up to 25% a year, higher in
+    small, nocturnal, arboreal species than in large, diurnal, terrestrial ones. Primates may be as much a food source as ungulates sharing the
+    same predators. The leopard is one of four "primate specialists".
+  - *Rates and reproduction ("Predation Risk versus Predation Rate").* Terborgh: a capuchin troop can sustain about one loss to predators a year
+    (its births are one or two). The mouse lemur bears 25% a year only because it breeds fast (about four young per female per year).
+  - **For us:** real big-bodied, diurnal apes lose about 5-6% a year to predators (Tai, Mahale), and a primate group cannot sustain more than
+    about its yearly births. Our band loses its whole number in months. The book's argument - a predator spreads its hunting over many groups -
+    matches entry 423: our hunters near the band have one primate group to find.
