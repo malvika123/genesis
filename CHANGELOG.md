@@ -4,6 +4,7 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
+- **The alarm bark (27 Dec 2026, entries 421-422; `--alarm-call`, on in the real world):** an inborn bark at a hunter in sight; a stalker called at from close by gives up (Zuberbuhler et al. 1999). Given as the scream it drew hunters (421); as a sound of its own, with a separate distress call, kills fell 13%.
 - **A spotted stalking cat gives up (27 Dec 2026, entry 420; `--surprise`, on in the real world):** FitzGibbon 1994's rule for stalkers. Bands lived a little longer (mean 139 days against 111) and attacks fell a fifth; most cats still reach an ape unseen.
 - **Going to the trees at dusk (27 Dec 2026, entry 418; `--dusk-tree`, on in the real world):** apes walk to a climbable tree as the light falls instead of dropping asleep on the ground beside one; night kills on the ground fell from 27 to 18 over four seeds, survival unchanged. The pre-run gate now refuses scripts that run another copy of the project.
 - **The band is fission-fusion, not scattered loners (27 Dec 2026, entry 419):** the 'alone' share in entries 409-417 counted sleeping companions as absent; awake at noon about 41% are alone, within the chimpanzee range.

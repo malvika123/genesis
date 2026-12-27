@@ -6814,6 +6814,38 @@ world: right. No band reaches day 365: wrong by the letter (one ape alone on see
 design was wrong first.
 **Strength.** Strong for the direction (3 of 4 seeds, a probe showing the cause); the scream version is withdrawn.
 
+### 422. The alarm bark as a sound of its own: a small gain - kills 13% fewer, ape-years 12% more - but stalkers are turned away only about 10 times a world (27 Dec 2026)
+
+**Version.** Branch patchy-rain, commit `53c4022` (`--alarm-call` with the alarm bark and the distress call split; four animal calls). **Data.**
+`data/findings/422-alarm-bark/` (`result-seed{11..14}-{off,alarm3}.json`, `run-*-a{0,1}.log`, `run.js`, `run.sh`, `prediction-written-before.txt`);
+probes in `data/findings/421-alarm-call/probes/`.
+**Why.** Entry 421 gave the alarm as the scream, and hunters learned to come to it. Chimpanzees bark at a leopard, a call of its own (Crockford et
+al. 2012, p. 142); a seized animal's distress call is another (and call-in surveys draw lions and hyenas with prey-distress playbacks: Ogutu &
+Dublin 1998). Now an ape with a hunter in sight and not in pain barks (heard on the alarm channel, with the plant-eaters' snort), a seized
+animal gives a distress call of its own, and a stalker within one square of any alarm call does not attack awake prey there.
+**A new baseline.** The brain gained three inputs (the fourth animal call), so every world is drawn anew: the off arm is the baseline, not 420.
+**Result.**
+
+| seed | arm | died out on day | ape-years | predator deaths | attacks per ape-year | kills per ape-year | cat kills by day | stalkers turned away |
+|---|---|---|---|---|---|---|---|---|
+| 11 | off | 243 | 1.59 | 22 | 50 | 13.8 | 11 | - |
+| 11 | alarm | 117 | 2.13 | 20 | 36 | 9.4 | 7 | 3 |
+| 12 | off | 56 | 1.36 | 24 | 65 | 17.7 | 14 | - |
+| 12 | alarm | 225 | 1.68 | 21 | 58 | 12.5 | 10 | 11 |
+| 13 | off | 177 | 1.25 | 24 | 91 | 17.6 | 4 | - |
+| 13 | alarm | 82 | 1.08 | 23 | 78 | 21.3 | 9 | 13 |
+| 14 | off | 101 | 2.16 | 24 | 40 | 10.6 | 7 | - |
+| 14 | alarm | 105 | 2.21 | 19 | 42 | 8.6 | 4 | 14 |
+
+Means, off against alarm: ape-years 1.59 / 1.78; attacks 62 / 54 per ape-year; kills 14.9 / 13.0; days 144 / 132 (the last day is set by
+one or two survivors and says little). Nobody born. The off arm is itself worse than entry 420 (kills 7.0-13.3): with a new draw of every
+world, four seeds differ by as much as the rule does.
+**Predictions scored.** Attacks lower on at least 3 of 4: right (3). Kills at least 10% lower: right (13%). Ape-years higher: right.
+Stalkers turned away over 50 a world: wrong (3-14). No band to day 365: right. Nobody born: right. Five of six.
+**Interpretation.** The bark helps a little and stays on, but it cannot close a gap of a hundredfold: a stalker is called at from close
+by only about ten times in a world. What the probes for entry 423 found matters more - see there.
+**Strength.** Moderate: four seeds each way, same direction on three, small effect against large seed-to-seed spread.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
