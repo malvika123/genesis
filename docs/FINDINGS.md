@@ -7237,6 +7237,38 @@ play; a fall teaches the seat); then bending branches with the hands (step 7, co
 world per arm, and arms that should match differ by a factor of two). **Version.** branch patchy-rain, 28 Dec 2026. **Data.**
 `data/findings/433-falls-caused/`.
 
+### 434. A child learns the tree, nothing given: the pieces run and do no visible harm; whether a born child learns cannot show in 120 days (28 Dec 2026)
+
+**Why (the owner).** "Kids don't get it from DNA, they learn it"; "no labels to kids, they are curious as usual."
+**What was built (`--child-trees`, `LAWS.inTree.dependYears`).** Only a carried infant (under 2, clinging: the grasp reflex) goes up and
+down with its mother without choosing; before, every child under weaning age (about 4) was simply put where its mother was, so its own
+brain never chose a climb. An older child climbs by its own choice; one climbing where its mother is up goes up her tree. The pull to be
+where she is, up or down, lasts while it depends on her (8 years, 5-10: chimpanzee young are behaviourally dependent to at least 8), not
+only to weaning. Climbing is play, with the small reward walking, handling and striking already gave (young apes are the most arboreal of
+any age; locomotor play peaks first: Saers et al. 2023). A climb is a visible act, and its visible result is that the climber got up, so a
+child can copy it through honest watching. And the body feels the tree: two new raw inputs, being up off the ground, and a single limb
+giving and swaying under it (before, a brain could not feel that it was up a tree at all, so it could never have learned from a fall).
+**Result (seeds 11, 12; real-trees and falls-caused on in both arms; 120 days).**
+| | seed 11 off | seed 11 on | seed 12 off | seed 12 on |
+|---|---|---|---|---|
+| deaths (all) / killed by a hunter / fell | 24 / 16 / 3 | 25 / 18 / 2 | 25 / 17 / 5 | 24 / 17 / 4 |
+| band ended (day) | 120, 1 alive | 113, 0 | 113, 0 | 120, 1 alive |
+| children under 8: sleeping steps up a tree | 77% | 79% | 64% | 71% |
+| ... of those, in the mother's tree | 85% | 90% | 44% | 17% |
+| children's falls | 6 | 5 | 5 | 5 |
+| children who died, of them killed by a hunter | 7, 4 | 8, 6 | 8, 8 | 8, 4 |
+Climbing as play was weighed 191 and 224 times; a child climbed its mother's tree 22 and 58 times.
+**Against the guesses written before.** Children asleep up a tree 50-90% and within 15 points of off: right (77/79, 64/71). In the
+mother's tree at least 30% on and under 20% off: wrong (off 85% and 44%, because an infant placed with its mother shares her tree; on 90%
+and 17%). At least one more child fall with it on: wrong (6 to 5, 5 to 5). All children die in both arms: right. All deaths within 4 of
+off: right.
+**What it means.** The pieces run and change nothing that one world per arm can tell apart. Adding two senses changed every brain's size,
+so even the off arm is a different world from entry 433's (seed 11's hunter deaths 12 there, 16 here: noise). Every child at the start is a
+founder, which knows; none born here reaches weaning in 120 days. Whether a born child learns to sleep up a tree needs a band that lives for
+years, and the band dies first: the children die by day on the ground (entry 435).
+**Strength.** Weak: one world per arm, and the question it is for is not reached. **Version.** branch patchy-rain, 28 Dec 2026. **Data.**
+`data/findings/434-child-trees/`.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
