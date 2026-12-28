@@ -1,0 +1,6 @@
+Entry 444 probe: are the grown-ups within earshot (1 km) of another grown-up as often as Taï male chimpanzees (70% of the time; Eckhardt,
+Polansky & Boesch 2015)? Run world after entry 443, seeds 11 and 12, 30 days. Written 29 Dec 2026 before it ran.
+
+- Awake grown-ups by day are within 1 km of another grown-up 60-85% of the time (near Taï), on both seeds.
+- They are in the same 250 m square as another grown-up under 40% of the time by day.
+- Over 2 km from every other grown-up: under 15% of awake time.

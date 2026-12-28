@@ -1,0 +1,37 @@
+{
+ "seed": 12,
+ "day": {
+  "n": 13045,
+  "same": 14,
+  "within1km": 68,
+  "over2km": 22
+ },
+ "night": {
+  "n": 8313,
+  "same": 20,
+  "within1km": 69,
+  "over2km": 23
+ },
+ "byWeek": [
+  {
+   "adults": 15,
+   "within1km": 91
+  },
+  {
+   "adults": 13,
+   "within1km": 77
+  },
+  {
+   "adults": 11,
+   "within1km": 48
+  },
+  {
+   "adults": 10,
+   "within1km": 46
+  },
+  {
+   "adults": 9,
+   "within1km": 45
+  }
+ ]
+}

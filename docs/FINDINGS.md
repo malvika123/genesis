@@ -7506,6 +7506,29 @@ stay at 45-58 a world in every arm. The guessed cats change who does the killing
 not hang on that guess. One world per arm: the differences between arms are within what one world's chance gives. **Data.**
 `data/findings/443-extinct-cats/`.
 
+### 444. Checked before building contact calls: the grown-ups are already within earshot of one another as often as Taï chimpanzees (29 Dec 2026)
+
+**Why (the owner).** Build "parties keep within earshot", but as the hominins' own choice. Before building adult contact barks and a felt
+unease at hearing nobody: are they out of touch more than real apes? **Evidence.** Baboons give loud contact barks when separated from the
+group, and females answer relatives' barks mainly when they are themselves separated (Cheney, Seyfarth & Palombit 1996, Anim Behav 52:507-518,
+abstract); chimpanzee pant-hoots keep contact within and between parties (Mitani & Nishida 1993, Anim Behav 45:735-746, abstract); at Taï,
+male chimpanzees were out of sight of others almost half the time but within auditory range (under 1 km) 70% of the time (Eckhardt,
+Polansky & Boesch 2015, as cited in PMC8532989; not read in the original).
+**Probe** (`probes/touch.js`, run world after entry 443, seeds 11 and 12, 30 days): each step, for each awake grown-up, the distance to the
+nearest other grown-up. Sight already reaches about 5 squares (1.2 km) by day in the open (`g.v` 4.3-6.9), and seeing one eases loneliness.
+| | within 1 km | same 250 m square | over 2 km |
+|---|---|---|---|
+| seed 11, day / night | 76% / 78% | 15% / 19% | 13% / 12% |
+| seed 12, day / night | 68% / 69% | 14% / 20% | 22% / 23% |
+By week (within 1 km): 96, 86, 68, 36, 33% on seed 11 and 91, 77, 48, 46, 45% on seed 12, falling as the grown-ups die (16 to 6, 15 to 9).
+**Against the guesses written before.** Within 1 km 60-85% by day on both seeds: right (76%, 68%). Same square under 40%: right (14-15%). Over
+2 km under 15%: right on seed 11 (13%), wrong on seed 12 (22%).
+**What it means.** In the first weeks, when most of the killing happens, the grown-ups are within earshot more often than Taï males (86-96%).
+Contact calls would keep together apes who are already together; they are not built now. The gap with the real attack rate is the product of
+several factors of about two each, found in entries 437-443: leopards gather near the band (2.5x), both sides walk far (relative speed about
+2x a savanna estimate), a 250 m square makes a meeting wider than a real one, and a try kills 24-30% here against 9-18% at Taï.
+**Data.** `data/findings/444-in-touch/`.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
