@@ -661,3 +661,16 @@ from age 5 to 750 m. A mother with a new baby had no pull at all toward her 5-ye
 | How strongly | 3 (her inborn care, as before) x (1 - its age / 8) x (1 + her fear + its fear) | the Hinde index: early on the mother does most of keeping close, the youngster more as it grows (Hinde & Atkinson 1970); fear (an alarm call, a hunter seen) draws them together. Fear doubling the pull is an **assumption** |
 | A child's own pull | while under 8, to its mother's square (before: free within 250 m, and from 5 within 750 m) | the same evidence. Its strength is the existing attachment pull, unchanged |
 | Not built | males standing by the young (baboon male-infant friendships; chimpanzee males defend the group, Boesch 1991); a mother picking up a child of 2-4 at an alarm | gaps |
+
+## Remembering where it was frightened (29 Dec 2026, entry 446, `--danger-places`)
+
+The owner: "they remember safe places?" Before, a hominin remembered only places that fed it (`--traces`); a place where a leopard
+bit it was walked back into with no memory.
+
+| What | Value | Evidence, and what is assumed |
+|---|---|---|
+| What makes a memory | its own senses, with fear of 0.25 or more felt: a hunter in sight, a bite or blow from one, or a scream heard | samango monkeys avoided places of high perceived eagle risk even where food was (Willems & Hill 2009; Coleman & Hill 2014); desert baboons fed in poorer, safer places (Cowlishaw 1997); baboons move sleeping site after an attack (Bidner et al. 2018). **Assumption:** the 0.25 fear threshold is the one the flight pull already uses |
+| How strong | the fear felt there at its worst (0-1) | **assumption**: fear-strength as memory strength; single-trial fear learning (Mineka) says one fright can be enough |
+| How long | fades with the food-trace time constant, 120 days (`SOC.traceTau`), at most 6 places | **assumption**: one law of place memory, not a second number; chimpanzees remember food trees for months to years (Janmaat et al. 2013). How long primates avoid a place of danger was not found measured |
+| What it does | felt as a sense input where it is (a memory that feeds fear, the brain decides); within 4 squares (1 km), the same inborn pull away as from a hunter in sight, weighed by fear, falling to nothing at 5 squares | **assumption**: the reach; the pull is the existing flight pull, not a new size |
+| Not built | remembering safe sleeping sites as safe (baboons reuse preferred sites but switch after 1-2 nights, every ~45 nights per group, Kenya); hunters avoiding places full of apes | gaps |

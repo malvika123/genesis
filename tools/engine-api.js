@@ -13,6 +13,7 @@ return {
   idx, inb, dxw, isNightAt, tempAt, cellTemp, updateClimate, iced, liquid, growth, coldOf, heatOf, W, H,
   forest: () => ({ tree, fruit, fkind, tcap, meanTemp, cover }),
   laws: () => LAWS,
+  danger: () => ({ dangerAt, dangerNote, dangerCue, dangerFade, DANGERIN }),
   carried: (a) => carried(a), carriedBy: (m) => carriedBy(m), // a carried infant and who carries it (for tests)
   soc: () => SOC, // the settings a world was made with (read only, for tests) // for sensitivity runs: set one law's value (its .v) inside its own range, to test an unknown at both ends
   trees: () => ({ treesIn, treeAt, limbLoad, TREES, limbDiam, limbRatio, farthestOut, treeOf, climbInto, treeReach, sleepStageOf, heldWhenSlack, settleInFork, goOutOnLimb, fallHurt }),

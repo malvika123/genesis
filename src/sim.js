@@ -394,6 +394,7 @@ function sim() {
     a.xl.set(a.xi); // what it sensed when it made its last choice
     const lastAct = a.act;
     if (SOC.traces && a.sp === 0) traceStep(a);
+    if (SOC.dangerPlaces && a.sp === 0) dangerFade(a);
     sense(a, a.xi, night);
     // --surprise (entry 420): an awake animal that sees a hunter remembers when (read by a stalking hunter: a spotted cat gives up)
     if (SOC.surprise && a.sp !== 2 && !a.asleep && hunterSeen(a.xi)) a.sawH = tick;
@@ -1072,6 +1073,18 @@ function sim() {
       const dryTether = SOC.waterCamp && a.sp === 0 && a.found && !a.raw && a.mw && wsee < 0.05 && typeof MOIST !== 'undefined' && MOIST && MOIST[idx(a.x, a.y)] < LV(LAWS.illness.dryTetherSoil) ? LV(LAWS.illness.dryTetherPull) : 0;
       const recall = (SOC.waterRecall > 0 && wsee < 0.05 && a.mw && th > 0.3 ? SOC.waterRecall * thr(th) : 0) + dryTether,
         rmx = recall ? dxw(a.mw.x - a.x) : 0, rmy = recall ? a.mw.y - a.y : 0, rmd = Math.hypot(rmx, rmy) || 1;
+      // --danger-places: shying away from where it was frightened, as from a hunter in sight (the same inborn escape and the same weight,
+      // wary): each remembered place within 4 squares pushes it the other way, by its strength and by how near it is
+      if (SOC.dangerPlaces && a.td && a.td.length) {
+        for (const o of a.td) {
+          const ox = dxw(o.x - a.x), oy = o.y - a.y, od = Math.hypot(ox, oy);
+          if (od > 4) continue;
+          const p = o.s * (1 - od / 5);
+          if (od < 0.5) continue; // standing on it: no way is 'away' (the unease itself is in the senses)
+          for (let s = 0; s < 8; s++) { const c = (MV[s][0] * ox + MV[s][1] * oy) / (od * Math.hypot(MV[s][0], MV[s][1])); RF[s] -= wary * p * c; }
+          used('dangerPlaces:shy');
+        }
+      }
       for (let s = 0; s < 8; s++) {
         RF[s] += seek * x[s * NCH + 1] + 2.5 * thr(th) * x[s * NCH] + (recall ? recall * Math.max(0, (MV[s][0] * rmx + MV[s][1] * rmy) / (rmd * Math.hypot(MV[s][0], MV[s][1]))) : 0);
         const p = x[s * NCH + 5];
@@ -1246,6 +1259,7 @@ function sim() {
       if (SOC.calmValue) learnStep(a, d, pl * mod * (a.g.lr ?? 1), pl * (tick - (a.novel ?? -9) < 2 ? 1.25 : 1) * (a.stress > 0.5 ? 0.7 : 1) * (a.g.lr ?? 1));
       else learnStep(a, d, pl * mod * (a.g.lr ?? 1));
       a.fear = clamp(a.fear * 0.9 + 0.4 * Math.max(0, -d) * temper(a), 0, 1);
+      if (SOC.dangerPlaces) dangerNote(a);
       for (let k = 0; k < 9; k++) a.cz[k] = a.cz[k] * 0.995 + Math.abs(a.rk[k]) * Math.abs(d);
     }
     a.V = V;
@@ -3801,6 +3815,40 @@ function traceGain(a, gain) {
     T.push((t = { x: a.x, y: a.y, s: add }));
     if (T.length > SOC.traceMax) T.splice(T.indexOf(T.reduce((m, o) => (o.s < m.s ? o : m))), 1);
   }
+}
+// --danger-places (entry 446): a place where it was frightened is remembered too, in the same kind of trace and fading at the same rate as a
+// place that fed it (SOC.traceTau): one law of place memory. Monkeys avoid where they have met danger even when food is there (samango
+// monkeys and eagles: Willems & Hill 2009; Coleman & Hill 2014); desert baboons fed in poorer, safer places (Cowlishaw 1997); baboons leave a
+// sleeping site after an attack (Bidner et al. 2018). What makes a trace is only what its own senses gave it, with fear felt: a hunter in
+// sight, a bite or blow from one, or another's scream heard. Its strength is the fear felt there at its worst. What it then does near that
+// place is its own choice; the shying away is the same inborn escape as from a hunter in sight, weighed by its fear (below).
+function dangerCue(a) {
+  return hunterSeen(a.xi) || (tick - (a.hurtT ?? -9) <= 1 && (a.hurtK === 'bitten' || a.hurtK === 'hunter')) || a.heardK === 1;
+}
+function dangerNote(a) {
+  if (!SOC.dangerPlaces || a.sp !== 0 || a.asleep && !(tick - (a.hurtT ?? -9) <= 1)) return;
+  used('dangerPlaces:weighed');
+  if (a.fear < 0.25 || !dangerCue(a)) return;
+  const T = a.td || (a.td = []);
+  let t = T.find((o) => Math.hypot(dxw(o.x - a.x), o.y - a.y) <= 1.5);
+  if (t) t.s = Math.max(t.s, a.fear);
+  else {
+    T.push({ x: a.x, y: a.y, s: a.fear });
+    if (T.length > SOC.traceMax) T.splice(T.indexOf(T.reduce((m, o) => (o.s < m.s ? o : m))), 1);
+  }
+  used('dangerPlaces');
+}
+// the remembered fear at a square: the strongest trace within 1.5 squares (the reach of a food trace), and the pull away from those within 4
+function dangerAt(a, X, Y) {
+  let v = 0;
+  if (a.td) for (const o of a.td) if (Math.hypot(dxw(o.x - X), o.y - Y) <= 1.5) v = Math.max(v, o.s);
+  return v;
+}
+function dangerFade(a) {
+  if (!a.td || !a.td.length || (tick + a.id) % DAY !== 0) return;
+  const f = Math.exp(-1 / SOC.traceTau);
+  for (const o of a.td) o.s *= f;
+  a.td = a.td.filter((o) => o.s > 0.03);
 }
 function traceStep(a) {
   const T = a.tr;

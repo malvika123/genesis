@@ -1,0 +1,5 @@
+Written before the run, 29 Dec 2026. Seeds 11 and 12, 120 days, run world (R.RUN_WORLD), --danger-places off and on.
+- Most grown-ups (over 60%) will hold at least one remembered frightening place by day 30.
+- Tries at grown-ups will fall by less than 20%: the memory only keeps them from places, while hunters roam 11 km a day.
+- Ape-years lived will change by less than 20% on each seed (no rescue expected).
+- If anything, foraging suffers: hunger deaths will not fall, and may rise by up to 1 or 2.

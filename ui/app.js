@@ -623,6 +623,7 @@ function doingText(a) {
   return (
     now +
     call +
+    (SOC.dangerPlaces && a.td && a.td.length ? ', remembers ' + a.td.length + (a.td.length === 1 ? ' place' : ' places') + ' where it was frightened' + (a.td.some((o) => Math.hypot(o.x - a.x, o.y - a.y) <= 1.5) ? ' (one is here)' : '') : '') +
     (SOC.keepClose && a.kcT !== undefined && tick - a.kcT <= 1 ? (a.age < a.S.mat ? ', keeping close to its mother' : ', going back to keep its young one close') : '') +
     (a.up ? (SOC.duskNest && !a.asleep && duskK(a) >= 1 && knows(a) ? ', up a tree, keeping its nest for the night' : ', up a tree') : '') +
     (a.up && SOC.realTrees && a.inTree && typeof treeOf === 'function' && treeOf(a) ? ' (' + treeOf(a).heightM.toFixed(0) + ' m tall, ' + (a.hM || 0).toFixed(0) + ' m up, ' + (a.outM || 0).toFixed(1) + ' m out on a limb about ' + Math.round(100 * limbDiam(treeOf(a), a.outM || 0)) + ' cm thick)' : '') +

@@ -180,6 +180,7 @@ const ANIMALS = {
   'alarm-pull': 3, // the alarm call's pull: the pain scream's strength, the nearest inborn call we have (an assumption; tested 1.5-6, entry 421)
   'loss-stress': true, // missing and grief raise stress (monkey separation cortisol, Coe, Levine et al.; Engh et al. 2006; entry 426)
   'carry-age': 4, // infants ride more than they walk until about 3.5-4.5 (Gombe, Lonsdorf et al. 2014, Table 1); tested 3.5 and 4.5 (identical, entry 439); before, 2
+  'danger-places': true, // monkeys avoid where they met danger even when food is there (samango monkeys: Willems & Hill 2009, Coleman & Hill 2014); baboons leave a sleeping site after an attack (Bidner et al. 2018); the owner, 29 Dec 2026
   'keep-close': true, // young primates keep close to their mother for years and mothers keep them close (chimpanzees: travel with her to at least 8; Hinde & Atkinson 1970); the owner, 28 Dec 2026
   'child-trees': true, // children learn the tree by climbing, play, following and watching, not by being placed (the owner, 28 Dec 2026: no labels for kids; chimpanzee young: Khayer et al. 2025, Saers et al. 2023)
   'falls-caused': true, // falls have causes, not a dice: slack muscles in dreaming sleep on a single limb (sleep stages: Freemon, McNew & Adey 1971), hurt by height (human free-fall data); the owner, 28 Dec 2026
