@@ -9,6 +9,8 @@
 - **Do not build "hunters follow prey" as planned** (427): Carbone & Gittleman and Hayward both fit the zone's 6.8 leopards per 100 km2 to its
   392 kg/km2. Next: the ape community size and density each leopard hunts among (Tai; 2.5 Ma hominins), and why primates are 2-4x their real
   share of leopard kills. Check Hayward Table 4's density unit first.
+  Same night: savanna chimpanzees (~30 per community, 0.05-0.4 per km2, ~3.6 leopards per 100 km2 at Assirik) match our numbers - so the gap is
+  per encounter, not in band size or leopard count (427 addendum).
 - `momPull` lets a mother walk to her child out of sight (a hidden gift; BACKLOG "Cries and comfort").
 - *Man the Hunted* is on the owner's Perlego loan until about 27 Jan 2027 (ch. 3 noted; ch. 3 end and ch. 4 to read).
 

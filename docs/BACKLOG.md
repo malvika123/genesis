@@ -2537,6 +2537,8 @@ persistence (animal temperament studies; human twin estimates of grit, recalled 
 - **28 Dec 2026, entry 427: checked on paper, do not build as it stands.** Carbone & Gittleman 2002 and (if per 100 km2) Hayward et al.
   2007 both put 2-10 leopards per 100 km2 on the zone's 392 kg/km2 - the 6.8 used now. Next: the size and density of the ape community
   each leopard hunts among (Tai chimpanzees; 2.5 Ma hominins), and why primates are 2-4 times their real share of leopard kills.
+  **Addendum:** savanna chimpanzees live ~30 to a community at 0.05-0.4 per km2 beside ~3.6 leopards per 100 km2 (Assirik, Niokolo-Koba):
+  our numbers match. The gap is per encounter - why a leopard that meets an ape here takes it so often.
 - `realDensities` keeps each hunter kind at its real density (leopard 6.8 per 100 km2, hyena 7, extinct cats 1.4) inside the zone round
   the apes, however little prey is there. Round the apes the prey map carries 392 kg/km2 against a valley mean of 4,916, and in 68% of
   the hunter-steps beside a hominin no other prey animal is in reach. Real carnivore numbers follow prey: 10,000 kg of prey supports about

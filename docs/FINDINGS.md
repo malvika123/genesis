@@ -7004,6 +7004,17 @@ has to choose from:
   for Tai chimpanzees with their leopards, must be read from sources before anything is built.
 **Strength.** Moderate: two independent laws agree, one of them with a unit to confirm.
 **Version.** branch patchy-rain, 28 Dec 2026. **Data.** none (the sums are in this entry).
+**ADDENDUM, same night: the "band too small" guess above is probably wrong.** Searched (abstract and table level): savanna chimpanzees -
+the closest living case to apes in open woodland with a full set of hunters - live in communities of about 30 at very low density: Fongoli
+32 at about 0.4 per km2; Mt Assirik 25-30 at 0.1 per km2 over 250-300 km2, beside lion, leopard, spotted hyena and wild dog (Tutin and
+colleagues); Ugalla about 30 per community at 0.05 per km2 (site comparison tables, PMC6612355 and PLoS ONE 0246628). Niokolo-Koba, the park
+that holds Mt Assirik, has a preliminary 3.6 +/- 0.9 leopards per 100 km2 (CMS West Africa leopard status presentation). So a band of 25 at
+about 0.25 per km2 with 6.8 leopards per 100 km2 is close to the real savanna case in numbers: about 0.3 leopards per ape here, about 0.4 at
+Assirik. Real savanna chimpanzees persist there; ours die in months. The gap is therefore in **what each leopard does with an ape it
+meets** - real leopards must take chimpanzees far more rarely than their share of encounters - not in how many apes or leopards there are.
+Group size for 2.5 Ma hominins has no independent estimate: the only method is the primate brain-to-group regression (Aiello & Dunbar 1993),
+and a reanalysis gives humans themselves a 95% interval of 4-292. Leave the band at 25. Next: measure, per encounter, why an ape is so easy
+to take here (sight, nesting height, group defence, the leopard's own risk) against what real leopard-chimpanzee encounters show.
 
 ## Open questions (next tests)
 
