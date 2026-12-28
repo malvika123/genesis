@@ -8,6 +8,13 @@ real sim tree, real movement, real grasp."
 57% of attacks fall on sleeping apes, 53% on apes up a tree - where real chimpanzees seem safest (no night-nest attack found; Tai's attacks
 came by day, Boesch 1991 pp. 225-226).
 
+**The page and the simulation must be one world (the owner, 28 Dec 2026: "why simulation is different from ui? it shouldn't be").** Today
+the 3D page invents trees, their sizes and positions, and creatures walking round trunks, from numbers the simulation never uses: the
+simulation holds only a tree cover per 250 m square. So the page shows a world the hominins do not live in. The rule from here: **the
+simulation owns every tree, and the page draws only what the simulation holds.** Step 1 below moves the trees the page draws into the
+simulation, so that a trunk a creature walks round on screen is a trunk it really walks round. Until then, the page must label invented
+detail as "drawn, not simulated".
+
 **What a real tree is, for an animal in it (evidence, abstract level unless marked read).**
 - *Shape.* Savanna chimpanzee nesting trees: 17.7 m tall (3-44), first branch at 8.1 m (1.1-17), crown 10.9 m; nests 12.2 m up and 3.4 m
   out from the trunk (Hernandez-Aguilar et al. 2013, Table I p. 983, read). Branch diameters thin outward: Leonardo's rule (area kept at each
