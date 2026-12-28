@@ -7269,6 +7269,53 @@ years, and the band dies first: the children die by day on the ground (entry 435
 **Strength.** Weak: one world per arm, and the question it is for is not reached. **Version.** branch patchy-rain, 28 Dec 2026. **Data.**
 `data/findings/434-child-trees/`.
 
+### 435. Children are killed alone: those of 5-8 are in their mother's square 4% of the time, and 8 of 11 killed by hunters had no grown-up in their square (28 Dec 2026)
+
+**Why (the owner).** "How do monkey babies and young ones always accompany an adult till they grow muscle and feel they can go about
+themselves?" The child's pull to its mother stopped within 1 square (250 m) under 5 and within 3 (750 m) from 5; the mother's pull to her
+child held only for her latest, only to weaning, and only beyond 1 square.
+**Probe** (`probes/alone.js`, real-world settings plus entries 433-434, seeds 11 and 12, 120 days): each step, each child's distance to its
+mother and to the nearest grown-up (squares of 250 m), and the same at its death.
+| age | seed | in mother's square | mother 1-2 squares | farther | no mother | no grown-up within 2 squares |
+|---|---|---|---|---|---|---|
+| 0-2 | 11 / 12 | 95% / 65% | 0 / 0 | 0 / 0 | 5% / 35% | 1% / 2% |
+| 2-5 | 12 | 26% | 70% | 1% | 2% | 2% |
+| 5-8 | 11 / 12 | 4% / 4% | 66% / 12% | 31% / 85% | 0 / 0 | 14% / 53% |
+| 8-12 | 11 / 12 | 21% / 5% | 48% / 16% | 22% / 21% | 9% / 59% | 12% / 40% |
+Of 11 children killed by a hunter, 8 had no grown-up in their square (3 of 6 on seed 11, 5 of 5 on seed 12). Real juvenile chimpanzees
+travel with their mother through the juvenile years, to at least 8.
+**Against the guesses written before.** Children of 5-8 more than 2 squares from every grown-up in at least 10% of steps: right (14%, 53%).
+Under 5 in their mother's square at least 70%: right for the carried (95%) on seed 11, wrong on seed 12 (65% of 0-2, many orphans; 26% of
+2-5). At least half of children killed by a hunter alone: right (8 of 11).
+**What it means.** The children are not killed for lack of a skill but for lack of company: the simulation let them wander where no real
+young ape goes. Built at once: `--keep-close` (entry 436). **Data.** `data/findings/435-children-alone/`.
+
+### 436. Keeping the young close: children are with their mother 3-6 times as often, but no fewer are killed (28 Dec 2026)
+
+**Why (the owner).** "Mothers of monkeys, they are super protective of their kids"; "so we have so many pointers, we doing nothing?
+... ok go, build it." Entry 435 found children of 5-8 in their mother's square 4% of the time.
+**What was built (`--keep-close`).** A mother is drawn to each of her young while it depends on her (to 8, `LAWS.inTree.dependYears`), not
+only her latest until weaning, as soon as it leaves her square, at her inborn care (3) x (1 - its age / 8) x (1 + her fear + its fear); a
+child under 8 keeps to its mother's square (before: free within 250 m, from 5 within 750 m). The page says "keeping close to its mother" or
+"going back to keep its young one close".
+**Result (seeds 11, 12; 120 days; entry 435's probe measures).**
+| | seed 11 off | seed 11 on | seed 12 off | seed 12 on |
+|---|---|---|---|---|
+| 2-5 in mother's square | - | - | 26% | 49% |
+| 5-8 in mother's square | 4% | 27% | 4% | 24% |
+| 5-8 with no grown-up within 2 squares | 14% | 4% | 53% | 30% |
+| children who died / killed by a hunter / of those, no grown-up in their square | 9 / 6 / 3 | 9 / 8 / 5 | 8 / 5 / 5 | 8 / 6 / 5 |
+| deaths of everyone / band ended | 25, day 113 | 24, 120 (1 alive) | 24, 120 (1) | 24, 120 (1) |
+**Against the guesses written before.** Children of 2-8 in their mother's square at least 40%: wrong (24-49%). Children of 5-8 alone under
+10%: right on seed 11 (4%), wrong on 12 (30%). At least 2 fewer children killed by a hunter on each seed: wrong (6 to 8, 5 to 6). Grown-ups'
+hunger and thirst deaths up 0-3: right (2 to 1; 0 to 3). Deaths of everyone within 5: right.
+**What it means.** The pull works in the direction of the evidence but is weak against everything else a body is pulled by, and being
+beside a grown-up does not save a child when a leopard comes: on seed 11, 3 of the 8 killed had a grown-up in their square. Real young are
+saved by company only where the danger is at the level the company can handle. Here it is not: a leopard meets the band 8-140 times as
+often as at Mpala (entry 429), and is near the band without hunting it down (entry 431). That is now the first thing to find.
+**Strength.** Moderate for the measured closeness (large changes, both seeds); weak for deaths (one world per arm). **Version.** branch
+patchy-rain, 28 Dec 2026. **Data.** `data/findings/436-keep-close/`.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
