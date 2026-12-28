@@ -29,6 +29,7 @@
 
 const TREES = {
   patchM: 10, // the page's tree patches, m
+  minCover: 0.02, // below this cover a square holds no tree here (about 20 trees per square at 2%)
   perSide: 25, // patches per 250 m square side
   crownMeanM: 7.65,
   crownSdM: 3.5,
@@ -67,7 +68,7 @@ function treeLogn(mean, sd, z, lo, hi) {
 function treeAt(i, gxA, gzA) {
   if (typeof tree === 'undefined' || !tree || water[i]) return null;
   const cover = tree[i];
-  if (cover < 0.02) return null;
+  if (cover < TREES.minCover) return null;
   const p = Math.min(0.95, (cover * TREES.patchM * TREES.patchM) / TREE_CROWN_AREA);
   if (treeHash(gxA, gzA, 1) >= p) return null;
   const zc = treeZ(treeHash(gxA, gzA, 21), treeHash(gxA, gzA, 22)),

@@ -527,7 +527,7 @@ function buildWorld(cfg) {
   SOC.atkHomEasy = cfg.atkHomEasy ?? (cfg.valley ? 0.35 : 0.9); // valley (entry 244): an assumption, the top of the measured 9-35% (gelada 1 kill in 3 attempts); // the same on a sleeping or young hominin
   SOC.realDens = cfg.realDensities === true; // hunters at real densities near people, no rescue floor or caps (plan item 29)
   SOC.densMul = cfg.densMul ?? 1; // all hunter densities times this (sensitivity; the extinct kinds' densities are assumptions)
-  SOC.treeMin = cfg.treeMin ?? 0.4; // the cover a square needs for a hominin to climb a tree in it
+  SOC.treeMin = cfg.treeMin ?? (cfg.realTrees ? TREES.minCover : 0.4); // the cover a square needs for a hominin to climb a tree in it. 0.4 had no source; with --real-trees a square can be climbed wherever it holds a tree (src/trees.js), as savanna chimpanzees nest in open woodland
   SOC.nestPull = cfg.nestPull ?? 1; // times the dusk pull to climb
   SOC.valleySpeed = cfg.valleySpeed ?? 12; // valley only: multiplies every kind's speed in squares per step (see sim.js)
   // squares around each hominin that hold their real share of hunters. The zone is a DISTANCE, about 4.5 km (the globe's 3x3 squares, entry
