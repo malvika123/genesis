@@ -77,6 +77,12 @@ hand and mouth acts, by their visible result). The plan, each piece a cause the 
 3. Where to sit is learned, not known: a child settles where it has seen its mother settle (it slept beside her in the crotch), and one
    that has fallen from a limb settles in the crotch after (single-trial fear learning, CLAUDE.md "fear is the teacher"). One with
    neither experience sleeps where it climbed to, and can fall.
+4. Curiosity, as for everything else a child learns (the owner, 28 Dec: "no labels to kids, they are curious as usual"). Climbing
+   counts as play, as walking, handling and striking already do (sim.js, the play reward): young apes are the most arboreal of all ages
+   and solitary locomotor play is the first kind of play to peak (Saers et al. 2023, Front Ecol Evol; Cordoni & Palagi, cited there).
+   A child that plays in trees by day learns what a tree is good for. Nothing tells it to sleep there.
+5. A child stays near its mother past weaning: chimpanzee young depend on her behaviourally until at least 8 (reviews), so the pull to
+   be near her does not stop at weaning; following her at dusk takes it to her tree.
 Needs a source for each: how close weaned juveniles nest to the mother; whether young apes fall more than adults.
 
 ## Step 7: bending branches with the hands (planned, contested: a switch tested both ways)
