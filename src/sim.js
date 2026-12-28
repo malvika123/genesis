@@ -589,6 +589,19 @@ function sim() {
       // drawn toward the cry of its own young child.
       if (young && (hu > 0.5 || a.painA > 0.3 || a.cold > 0.6)) RFV[1] += 4;
       if (a.painA > 0.5) RFV[2] += 3;
+      // --contact-call (entry 425): missing is felt (feelLoss: a.miss, up to 0.6) but had no voice; a lost young primate calls. Chimpanzee
+      // infants give whimpers on losing contact with the mother (Plooij 1984, as reviewed in PMC4322583); baboon females give loud contact
+      // barks when separated from the group or from their dependent infants (Cheney, Seyfarth & Silk 1996, Anim Behav; Rendall et al. 2000);
+      // infant distress calls are shared across mammals and mothers go to them (Lingle & Riede 2014, Am Nat 184:510-522). So a young one
+      // missing its mother, or a mother missing her young child out of sight, is pulled to cry, as strongly as it misses: at most 4, the
+      // strength of the baby's cry (an assumption). Not for a mate, and not at a body: no evidence was found of primates calling in grief.
+      // The cry stands for whimper and contact bark alike; whether it calls is still its choice, and the relief at finding them is already felt.
+      if (SOC.contactCall && (a.miss || 0) > 0) {
+        const kid = a.kid && a.kid.mom === a && !a.kid.dead && !a.kid.gone && a.kid.age < a.kid.S.mat ? a.kid : null,
+          r = Math.max(2, Math.round(a.g.v)),
+          kidAway = kid && (Math.abs(dxw(kid.x - a.x)) > r || Math.abs(kid.y - a.y) > r);
+        if (young ? a.mom && !a.mom.dead : kidAway) { RFV[1] += 4 * Math.min(1, a.miss / 0.6); used('contactCall'); }
+      }
       // --alarm-call (entry 421): an inborn pull to call out at a hunter in sight. Chimpanzees give loud alarm barks and 'SOS' screams on
       // finding a deadly ambush threat such as a leopard (Crockford et al. 2012, Curr Biol 22:142-146, p. 142, the owner's PDF), and the form of
       // primate calls is inherited, learning shifting it only within tight limits (Fischer & Hammerschmidt 2020, Phil Trans R Soc B 375).

@@ -56,6 +56,18 @@ Oldowan stays much the same for some 700,000 years (Morgan et al. 2015). So the 
 *tradition without piling-up*. E5 belongs far down the relay, if anywhere. A world that shows E5 quickly is more likely wrong
 than wonderful.
 
+### The owner's ladder (28 Dec 2026)
+
+"We will complete them all." The owner's five steps, in order; each stands on the one before, and each is one more piece of evidence that
+beings in a simulation can grow human-like ways that nobody wrote into them (the first premise of Bostrom 2003's simulation argument):
+
+1. **Children are born and grow up**, down the generations (now: the population work). Nothing else can be observed without generations.
+2. **They learn from each other** (E2, E3).
+3. **A tradition** (E4).
+4. **Calls with meaning**: a sound comes to mean "leopard" or "food" because the hearers learned it, not because the code names it.
+5. **Care and grief**: one cries out at a loss and others come close, without a rule telling them to. Crying is never scripted as the goal;
+   only the distress a young primate really shows (its cause and its relief) may be an instinct, verified first.
+
 ### What would be a fake success
 
 - A "first" that is one random act meeting a rule in the code.

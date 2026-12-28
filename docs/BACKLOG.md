@@ -165,6 +165,17 @@ Worked in the roadmap's order; status kept here.
 - **Group movement (--move-together, entry 417)** - built and being tested; the fitted numbers of Strandburg-Peshkin et al. 2015 (Table S2,
   troop spread) are in its free supplement, which Chrome shows only as images: the owner is asked to download it.
 
+- **Cries and comfort (the owner, 28 Dec 2026: "not only children but adults too, even animals cry"; entry 425).** Leads, verified at abstract level:
+  - *A mother finds her young by its call, not by knowing where it is.* `momPull` reads the child's true position even out of sight - a
+    hidden gift. The honest version: she is drawn toward the cry of her own child she HEARS (Lingle & Riede 2014: mothers approach infant
+    distress calls; baboon mothers answer, Rendall et al. 2000). Build as a switch that replaces the out-of-sight part of momPull.
+  - *Grown ones separated from the band call* (baboon contact barks by females, Cheney, Seyfarth & Silk 1996; male "contact wahoos",
+    Fischer et al. 2002). Built only for mothers missing their young so far.
+  - *Grief is met by seeking company, not by calling*: bereaved baboon females' stress hormones rose, then they widened their grooming
+    and the hormones fell back (Engh et al. 2006, Proc R Soc B 273:707-712). Lead: the loss should push the bereaved toward others.
+  - *Animals*: infant distress calls are shared across mammals and deer mothers come to them (Lingle & Riede 2014). Herds here are maps
+    with no mothers and young, so this waits for animal families.
+
 ## 3b. The real world of 2.5 million years ago — must be added (the owner, 12 Nov 2026)
 
 Genesis must not be a safe world: the pressures that shaped hominins are what we are trying to understand. Each item is

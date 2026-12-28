@@ -1,0 +1,7 @@
+Entry 425, written before the run (28 Dec 2026). Seed 11, one year at most, --contact-call off against on, entry 422's world.
+Probe before building (60 days, seed 11, call off): a young one missing its mother cried in 1.3% of awake steps, no more than young ones overall (1.9%);
+it cried in 22% of steps when hurt. So missing and grief are felt inside (the drive) but had no voice.
+- With the call on, young ones missing their mother cry in at least 10% of their awake missing steps (against 1.3% off).
+- Missing episodes end in finding the mother again in a larger share with the call on than off, by at least 10% of episodes (mothers are drawn by momPull already, so the gain may be small).
+- Child deaths change by less than 20% either way: crying draws hunters too (entry 421 showed hunters learn calls mean food), so I expect no clear survival gain.
+- The band's life (days until none are left) changes by less than 15%.

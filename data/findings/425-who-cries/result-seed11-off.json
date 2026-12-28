@@ -1,0 +1,187 @@
+{
+ "seed": 11,
+ "settings": {
+  "dusk-nest": true,
+  "hunger-law": true,
+  "dig-net": true,
+  "give-up": true,
+  "attack-scream": true,
+  "company-km": 0,
+  "alarm-call": true,
+  "alarm-pull": 3,
+  "contact-call": false
+ },
+ "endedDay": 117,
+ "births": 0,
+ "deaths": {
+  "thirst": 4,
+  "killed by a predator": 20,
+  "hunger": 1
+ },
+ "kidDeaths": [
+  {
+   "day": 1,
+   "ageY": 0.83,
+   "born": 0,
+   "cause": "thirst",
+   "momAlive": 1,
+   "missing": 0.1
+  },
+  {
+   "day": 23,
+   "ageY": 9.4,
+   "born": 0,
+   "cause": "killed by a predator",
+   "momAlive": 1,
+   "missing": 0
+  },
+  {
+   "day": 24,
+   "ageY": 5.98,
+   "born": 0,
+   "cause": "killed by a predator",
+   "momAlive": 1,
+   "missing": 0.35
+  },
+  {
+   "day": 28,
+   "ageY": 8.95,
+   "born": 0,
+   "cause": "killed by a predator",
+   "momAlive": 1,
+   "missing": 0.11
+  },
+  {
+   "day": 45,
+   "ageY": 0.68,
+   "born": 0,
+   "cause": "killed by a predator",
+   "momAlive": 0,
+   "missing": 0.18
+  },
+  {
+   "day": 57,
+   "ageY": 0.29,
+   "born": 0,
+   "cause": "killed by a predator",
+   "momAlive": 1,
+   "missing": 0
+  },
+  {
+   "day": 70,
+   "ageY": 5.38,
+   "born": 0,
+   "cause": "killed by a predator",
+   "momAlive": 1,
+   "missing": 0
+  },
+  {
+   "day": 116,
+   "ageY": 6.39,
+   "born": 0,
+   "cause": "killed by a predator",
+   "momAlive": 0,
+   "missing": 0
+  }
+ ],
+ "cries": {
+  "youngMissing": 41,
+  "youngAll": 400,
+  "momMissing": 7
+ },
+ "steps": {
+  "youngMissing": 2825,
+  "youngAll": 20367
+ },
+ "episodes": [
+  {
+   "id": 6,
+   "t": 161,
+   "ageY": 0.83,
+   "cried": 7,
+   "end": "died",
+   "days": 0.31
+  },
+  {
+   "id": 7,
+   "t": 474,
+   "ageY": 5.2,
+   "cried": 0,
+   "end": "found",
+   "days": 0.3
+  },
+  {
+   "id": 10,
+   "t": 1136,
+   "ageY": 5.95,
+   "cried": 0,
+   "end": "found",
+   "days": 0.16
+  },
+  {
+   "id": 7,
+   "t": 1130,
+   "ageY": 5.22,
+   "cried": 9,
+   "end": "found",
+   "days": 4.38
+  },
+  {
+   "id": 10,
+   "t": 1232,
+   "ageY": 5.95,
+   "cried": 3,
+   "end": "found",
+   "days": 4.11
+  },
+  {
+   "id": 7,
+   "t": 1722,
+   "ageY": 5.23,
+   "cried": 1,
+   "end": "found",
+   "days": 3.86
+  },
+  {
+   "id": 10,
+   "t": 2171,
+   "ageY": 5.98,
+   "cried": 1,
+   "end": "died",
+   "days": 1.98
+  },
+  {
+   "id": 3,
+   "t": 2678,
+   "ageY": 8.95,
+   "cried": 0,
+   "end": "died",
+   "days": 0.36
+  },
+  {
+   "id": 7,
+   "t": 3918,
+   "ageY": 5.29,
+   "cried": 7,
+   "end": "found",
+   "days": 4.39
+  },
+  {
+   "id": 8,
+   "t": 2976,
+   "ageY": 0.64,
+   "cried": 7,
+   "end": "died",
+   "days": 14.54
+  },
+  {
+   "id": 4,
+   "t": 3432,
+   "ageY": 6.17,
+   "cried": 6,
+   "end": "mother gone",
+   "days": 17.92
+  }
+ ],
+ "used": 0
+}

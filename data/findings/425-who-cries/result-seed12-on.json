@@ -1,0 +1,148 @@
+{
+ "seed": 12,
+ "settings": {
+  "dusk-nest": true,
+  "hunger-law": true,
+  "dig-net": true,
+  "give-up": true,
+  "attack-scream": true,
+  "company-km": 0,
+  "alarm-call": true,
+  "alarm-pull": 3,
+  "contact-call": true
+ },
+ "endedDay": 118,
+ "births": 0,
+ "deaths": {
+  "killed by a predator": 20,
+  "its wounds": 1,
+  "thirst": 1,
+  "hunger": 3
+ },
+ "kidDeaths": [
+  {
+   "day": 11,
+   "ageY": 1.86,
+   "born": 0,
+   "cause": "killed by a predator",
+   "momAlive": 1,
+   "missing": 0
+  },
+  {
+   "day": 13,
+   "ageY": 3.18,
+   "born": 0,
+   "cause": "killed by a predator",
+   "momAlive": 1,
+   "missing": 0
+  },
+  {
+   "day": 24,
+   "ageY": 7.61,
+   "born": 0,
+   "cause": "killed by a predator",
+   "momAlive": 1,
+   "missing": 0
+  },
+  {
+   "day": 34,
+   "ageY": 6.22,
+   "born": 0,
+   "cause": "killed by a predator",
+   "momAlive": 0,
+   "missing": 0.07
+  },
+  {
+   "day": 36,
+   "ageY": 6.78,
+   "born": 0,
+   "cause": "thirst",
+   "momAlive": 0,
+   "missing": 0.01
+  },
+  {
+   "day": 38,
+   "ageY": 6.76,
+   "born": 0,
+   "cause": "killed by a predator",
+   "momAlive": 0,
+   "missing": 0
+  },
+  {
+   "day": 51,
+   "ageY": 5.49,
+   "born": 0,
+   "cause": "killed by a predator",
+   "momAlive": 1,
+   "missing": 0.53
+  },
+  {
+   "day": 61,
+   "ageY": 4.47,
+   "born": 0,
+   "cause": "killed by a predator",
+   "momAlive": 1,
+   "missing": 0.46
+  }
+ ],
+ "cries": {
+  "youngMissing": 375,
+  "youngAll": 517,
+  "momMissing": 58
+ },
+ "steps": {
+  "youngMissing": 3729,
+  "youngAll": 15110
+ },
+ "episodes": [
+  {
+   "id": 7,
+   "t": 773,
+   "ageY": 6.14,
+   "cried": 1,
+   "end": "found",
+   "days": 0.99
+  },
+  {
+   "id": 7,
+   "t": 1610,
+   "ageY": 6.17,
+   "cried": 118,
+   "end": "died",
+   "days": 17.36
+  },
+  {
+   "id": 3,
+   "t": 1612,
+   "ageY": 6.7,
+   "cried": 84,
+   "end": "mother gone",
+   "days": 17.92
+  },
+  {
+   "id": 6,
+   "t": 1711,
+   "ageY": 6.73,
+   "cried": 76,
+   "end": "mother gone",
+   "days": 17.92
+  },
+  {
+   "id": 8,
+   "t": 4383,
+   "ageY": 5.47,
+   "cried": 38,
+   "end": "died",
+   "days": 5.85
+  },
+  {
+   "id": 5,
+   "t": 5185,
+   "ageY": 4.45,
+   "cried": 58,
+   "end": "died",
+   "days": 7.7
+  }
+ ],
+ "used": 4562
+}

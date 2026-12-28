@@ -463,6 +463,7 @@ function buildWorld(cfg) {
   SOC.herdRound = !!cfg.herdRound; // --herd-round (entry 416): the leftover part of an animal is a chance of one more
   SOC.groundSabres = !!cfg.groundSabres; // --ground-sabres (entry 422, a test arm): Megantereon and Dinofelis do not climb
   SOC.alarmPull = cfg.alarmPull ?? 3; // its strength (an assumption, the pain scream's 3; tested 1.5-6)
+  SOC.contactCall = !!cfg.contactCall; // --contact-call (entry 425): a young one missing its mother, or a mother her young, is pulled to cry
   SOC.alarmCall = !!cfg.alarmCall; // --alarm-call (entry 421): an inborn call at a hunter in sight; a stalker called at gives up
   SOC.surprise = !!cfg.surprise; // --surprise (entry 420): a stalking hunter does not go at prey that has seen it, and moves elsewhere
   SOC.duskTree = !!cfg.duskTree; // --dusk-tree (entry 418): at falling light, a grown ape on the ground is drawn to the nearest climbable tree

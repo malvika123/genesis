@@ -6908,6 +6908,49 @@ Leopard attacks rise: wrong (2 of 4, mean lower). No band to day 365: right. Nob
 cats climbed". It does not close the gap: kills of 10 per ape-year against Tai's 0.055 are still about 200 times too many.
 **Strength.** Strong for the direction (attacks fell on 4 of 4, kills on 3 of 4).
 
+### 425. Do the hominins cry? They felt missing and grief inside but never voiced them; a contact call now lets them - and the real block on generations is that every founder child is killed before anyone can be born (28 Dec 2026)
+
+**Question (the owner).** "Are our hominin kids crying, did they even cry, do they feel distress, do they miss? ... not only children
+but adults too, even animals cry." Crying is not to be scripted as a goal; it should show what they feel, and stop when they feel better.
+**What was already there.** Missing (`a.miss`, grows after half a day without sight of mother, mate or young child) and grief (`a.grief`,
+set on finding the body of a bonded one) are felt: both enter the social drive, so they feel worse, and better when it eases. A baby cried
+only when hungry, hurt or cold; anyone screamed only in pain.
+**Probe (60 days, seed 11, before building).** Young ones missing their mother cried in 1.3% of awake steps, against 1.9% for all young
+ones and 22% when hurt. Twelve times a hominin found a bonded one's body. So: they missed and grieved, silently.
+**Evidence.** Chimpanzee infants whimper on losing contact with the mother (Plooij 1984, via review PMC4322583); baboon females give
+contact barks when separated from the group or their infants (Cheney, Seyfarth & Silk 1996; Rendall et al. 2000); infant distress calls
+are shared across mammals and deer mothers go to them, even to other species' (Lingle & Riede 2014, Am Nat 184:510-522). No source found
+for primates calling in grief: bereaved baboon females' stress hormones rose and they widened their grooming instead (Engh et al. 2006,
+Proc R Soc B 273:707-712). All at abstract level.
+**Built.** `--contact-call` (ON in the real world, with those sources): a young one missing its living mother, or a mother missing her own
+young child out of sight, feels a pull to cry as strong as it misses (at most 4, the baby's-cry pull; an assumption). Not for a mate, not
+at a body. Test `tests/contact-call.test.js`.
+**Run.** Seeds 11 and 12, one year at most, entry 422's world, call off against on. (The first version of the counter missed every death:
+the dead leave the list the step they die. Fixed and re-run; first results kept in `first-version/`.)
+
+| | seed 11 off | seed 11 on | seed 12 off | seed 12 on |
+|---|---|---|---|---|
+| young cry while missing mother | 1.5% | **8.1%** | 1.9% | **10.1%** |
+| mothers' cries while missing young | 7 | 117 | 2 | 58 |
+| missing spells ending in reunion | 6 of 11 | 4 of 10 | 1 of 8 | 1 of 6 |
+| founder children dead (of 8) | 8 | 8 | 8 | 8 |
+| of them killed by a predator | 7 | 5 | 6 | 7 |
+| band gone by day | 117 | 97 | 225 | 118 |
+| births | 0 | 0 | 0 | 0 |
+
+**Predictions.** Cry share at least 10% on: half right (8.1, 10.1). More reunions: wrong (no gain). Child deaths within 20%: right (8 of
+8 every time). Band life within 15%: wrong - shorter on both seeds (97 against 117; 118 against 225, where the off world's tail was one
+lone survivor). One of four clearly right.
+**Interpretation.** Their feelings now have a voice: a lost young one cries five to seven times as often as before. It did not help them
+find each other - the mother already walks toward her child by knowing where it is (`momPull` reads its true position even out of sight,
+a hidden gift now in the backlog). Whether the cry costs lives (by telling hunters where a lone child is) cannot be read from two seeds;
+predator deaths were 20-21 in every world. The call stays on because the evidence supports it, not because of the result.
+**The real finding for generations.** In all four worlds all 8 founder children died, mostly to predators, and the whole band was gone
+in 97-225 days - before any pregnancy could come to term (gestation is about 8 months). No generation can begin until the predation gap
+closes: that is the work (entries 420-424; next, prey at real density and hunters that follow their prey).
+**Strength.** Strong for "they cry now" (both seeds); weak for any survival effect (two seeds, small numbers).
+**Version.** branch patchy-rain, 28 Dec 2026. **Data.** `data/findings/425-who-cries/` (run.js, probes/cryprobe.js, result-seed1{1,2}-{off,on}.json).
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

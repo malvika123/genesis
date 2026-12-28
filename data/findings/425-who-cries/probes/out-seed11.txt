@@ -1,0 +1,14 @@
+seed 11 days 60 found-a-body events 12
+grown ONLY-grieving      awake steps     104  cried 0.00%  screamed 8.65%
+grown ONLY-missing       awake steps     470  cried 0.64%  screamed 7.66%
+grown all                awake steps   34980  cried 0.52%  screamed 4.45%
+grown grieving           awake steps     104  cried 0.00%  screamed 8.65%
+grown hungry             awake steps    1061  cried 0.75%  screamed 4.24%
+grown hurt               awake steps    1992  cried 0.30%  screamed 15.36%
+grown missing-someone    awake steps     489  cried 0.61%  screamed 7.36%
+young ONLY-grieving      awake steps     436  cried 1.38%  screamed 1.15%
+young ONLY-missing       awake steps    2143  cried 1.31%  screamed 5.13%
+young all                awake steps   16743  cried 1.86%  screamed 6.01%
+young grieving           awake steps     475  cried 3.37%  screamed 1.89%
+young hurt               awake steps     533  cried 22.14%  screamed 15.95%
+young missing-someone    awake steps    2154  cried 1.30%  screamed 5.25%
