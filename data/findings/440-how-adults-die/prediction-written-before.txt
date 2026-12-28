@@ -1,0 +1,8 @@
+Entry 440 probe: how grown-ups are killed. Seeds 11 and 12, 120 days, real-world settings after entry 439. Written 28 Dec 2026 before it ran.
+
+- Over 60% of grown-ups killed by a hunter are asleep on the ground (not up a tree) when struck.
+- Over 50% of the kills are by leopards, and over 70% happen at night.
+- In over 70% of the kills no other grown-up is awake within 1 square.
+- Of the grown-ups who die of a hunter, over 25% die of wounds later rather than at the strike.
+
+Rerun in R.RUN_WORLD (the first run used R.ON by mistake; kept in wrong-world/). Same guesses.

@@ -481,3 +481,11 @@ moving, and what an unfollowed initiator does.
   - **For us:** real big-bodied, diurnal apes lose about 5-6% a year to predators (Tai, Mahale), and a primate group cannot sustain more than
     about its yearly births. Our band loses its whole number in months. The book's argument - a predator spreads its hunting over many groups -
     matches entry 423: our hunters near the band have one primate group to find.
+
+### Boesch 1991, leopard predation on Taï chimpanzees (Behaviour 117:220-242; read 28 Dec 2026, pp. 229-231)
+
+A community of 51-68 chimpanzees in Taï forest, followed 5 years. Boesch corrects his encounter and death counts for time not watched
+(they saw the chimpanzees 36% of daylight) and for parties his team's presence protected. His estimates: a chimpanzee is attacked by a
+leopard 0.30-0.60 times a year (once every 1.7-3.3 years) and killed by one at 0.055 a year, so 9-18% of attacks kill. Leopards were the
+first cause of death there: about 16-17 of 43 deaths in 5 years (39%). Taï is among the heaviest leopard pressures known on an ape, so
+these are a high target, not a typical one. Attacks happened by day while the team watched; nights were not observed.

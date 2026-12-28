@@ -151,8 +151,14 @@ if (folder) {
   }
   // the run's own scripts must load THIS copy's code (entry 418: a run.js copied from another worktree named it by full path, so a test of a
   // new fix ran the old code and reproduced the baseline to the last number)
-  for (const f of fs.existsSync(folder) ? fs.readdirSync(folder).filter((n) => /\.(js|sh)$/.test(n)) : []) {
+  const scripts = (fs.existsSync(folder) ? fs.readdirSync(folder).filter((n) => /\.(js|sh)$/.test(n)) : []).concat(
+    fs.existsSync(path.join(folder, 'probes')) ? fs.readdirSync(path.join(folder, 'probes')).filter((n) => /\.js$/.test(n)).map((n) => 'probes/' + n) : []);
+  for (const f of scripts) {
     const t = fs.readFileSync(path.join(folder, f), 'utf8');
+    // entry 440: a probe built on R.ON runs without the switches every main run has (RUN_WORLD: dusk-nest, hunger-law, give-up, dig-net),
+    // so apes did not climb at dusk and entries 437-438 measured a different world from the runs they were read against
+    if (/\bR\.ON\b/.test(t) && !/RUN_WORLD/.test(t) && !/'dusk-nest'/.test(t) && !/world: ON on purpose/.test(t))
+      fail(f + ' builds its world from R.ON, not R.RUN_WORLD: it would run without the switches every main run uses (write "world: ON on purpose" in it if that is meant)');
     for (const m of t.matchAll(/['"`](\/Users\/[^'"`]*?genesis[^/'"`]*)/g)) if (path.resolve(m[1]) !== path.resolve(ROOT) && !path.resolve(m[1]).startsWith(path.resolve(ROOT) + path.sep)) fail(f + ' names ' + m[1] + ', another copy of the project: it would run that copy\'s code, not this one');
   }
 }

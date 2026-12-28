@@ -1,0 +1,2 @@
+These ran in R.ON, not R.RUN_WORLD: without dusk-nest (climbing a tree at dusk), hunger-law, give-up and dig-net, which every main run since
+entry 398 uses (tools/real-world.js RUN_WORLD). Kept for the record, not used. The same mistake was in entries 437 and 438's probes.

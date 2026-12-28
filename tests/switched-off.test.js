@@ -116,3 +116,17 @@ test('an invented switch with no reason is caught, and the gate stops the run', 
   // and the file is back as it was, or every later run is wrong
   assert.strictEqual(fs.readFileSync(p, 'utf8'), before, 'the test did not restore experiment-core.js');
 });
+
+// entry 440: probes for entries 437-438 built their world from R.ON, without the switches every main run uses (RUN_WORLD), so they measured
+// a world where apes did not climb at dusk. The gate now refuses such a probe unless it says the choice is meant.
+test('the gate refuses a probe built on R.ON instead of R.RUN_WORLD', () => {
+  const os = require('os'), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gate-world-'));
+  fs.mkdirSync(path.join(dir, 'probes'));
+  fs.writeFileSync(path.join(dir, 'prediction-written-before.txt'), 'A test folder for the gate.\n\n- guess one, over 50% of something measurable in the run, written down before it.\n- guess two, under 10% of something else measurable, also written down before it, so that there are two.\n');
+  fs.writeFileSync(path.join(dir, 'probes', 'p.js'), "E.reset({ ...X.fromArgs({ ...R.ON }).cfg });\n");
+  const bad = gate(dir);
+  assert.ok(/builds its world from R\.ON/.test(bad.out), bad.out);
+  fs.writeFileSync(path.join(dir, 'probes', 'p.js'), "E.reset({ ...X.fromArgs({ ...R.RUN_WORLD }).cfg });\n");
+  assert.ok(!/builds its world from R\.ON/.test(gate(dir).out));
+  fs.rmSync(dir, { recursive: true });
+});
