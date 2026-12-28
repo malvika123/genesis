@@ -1486,6 +1486,7 @@ function sim() {
     const sleepy = a.sl;
     const wasAsleep = a.asleep;
     a.asleep = act === A_SLEEP;
+    if (a.asleep && !wasAsleep) a.sleptAt = tick; // --falls-caused: where it is in its sleep cycle counts from here (trees.js sleepStageOf)
     // Early hominins can climb, as their arms and fingers, still built for it, suggest; all great apes sleep up in
     // trees. Climbing is a choice the brain makes, like eating: sleepiness under a big tree and fear of a hunter in
     // sight pull toward it (below), but each one decides, and learns what it is worth. Only a baby's clinging to its
@@ -1521,7 +1522,26 @@ function sim() {
         } else if (a.up) a.up = false;
       } else if (a.up && act < 8) a.up = false; // it climbs down to go anywhere
       if (a.up && tree[here] < SOC.treeMin) a.up = false;
-      if (a.up && a.asleep && rnd() < (SOC.fallsReal ? perStep(LV(LAWS.illness.fallPerNight) / 10) : 0.00005)) { // --falls-real (entry 303): the rate seen in wild chimpanzees (a night's chance over about 10 sleeping hours)
+      // --falls-caused (entry 433, the owner: "I don't want chance; everything has a cause"): no dice. One who knows settles to sleep in the
+      // crotch of its tree; in dreaming sleep the muscles go slack, and a slack body out on a single limb has nothing to hold it, so it falls
+      // then, from the height it sits at, and the fall hurts in line with that height (trees.js). In the crotch it is held from two sides.
+      const fc = SOC.fallsCaused && SOC.realTrees;
+      if (fc && a.up && a.asleep && !wasAsleep && a.tr && !baby && knows(a) && settleInFork(a)) used('fallsCaused:fork');
+      if (fc && a.up && a.asleep && a.tr && !baby) used('fallsCaused'); // weighed: the rule looked at a sleeper up a tree (tests/features-really-run)
+      if (fc && a.up && a.asleep && a.tr && !baby && sleepStageOf(a) === 'rem' && !heldWhenSlack(a)) {
+        used('fallsCaused:fell');
+        const hM = a.hM || 0, hurt = fallHurt(hM), ck = carriedBy(a);
+        if (globalThis.__FALLS) globalThis.__FALLS.push({ id: a.id, tick, sleptAt: a.sleptAt, day: dn, hM, outM: a.outM || 0, hurt, found: !!a.found, age: a.age / TY, kid: !!ck });
+        for (const o of ck ? [a, ck] : [a]) { // a clinging infant comes down with her
+          o.up = false; o.asleep = false; o.tr = null; o.outM = 0;
+          o.hp -= hurt;
+          o.painA = Math.min(1, o.painA + 0.7);
+          ouch(o, Math.min(1, hurt / 40), 'fall');
+          o.ev[0] = 'it fell ' + hM.toFixed(0) + ' m out of a tree in its sleep on day ' + dn + ', from a limb ' + (a.outM || 0).toFixed(1) + ' m out from the trunk';
+          if (o.hp <= 0) { o.dead = true; o.cause = 'fell from a tree'; }
+        }
+      }
+      if (!fc && a.up && a.asleep && rnd() < (SOC.fallsReal ? perStep(LV(LAWS.illness.fallPerNight) / 10) : 0.00005)) { // --falls-real (entry 303): the rate seen in wild chimpanzees (a night's chance over about 10 sleeping hours)
         a.up = false;
         a.asleep = false;
         a.hp -= 12;
@@ -2407,11 +2427,22 @@ function sim() {
         if (R) {
           const TS = globalThis.__TREES;
           if (TS) { TS.tries = (TS.tries || 0) + 1; if (t.asleep) TS.asleep = (TS.asleep || 0) + 1; }
-          if (t.asleep && rnd() < LV(LAWS.inTree.wake)) {
+          // --falls-caused: whether the sleeper wakes is not a dice but where it is in its sleep: deep (slow-wave) sleep is the hardest to
+          // wake from; in light or dreaming sleep the claws on bark and the tree moving wake it (LAWS.sleepStage). Woken in the crotch, it
+          // goes out along its limb as far as the wood holds it, and only then is the hunter's reach weighed.
+          const fcW = SOC.fallsCaused, stg = fcW ? sleepStageOf(who) : null;
+          if (t.asleep && (fcW ? stg !== 'deep' : rnd() < LV(LAWS.inTree.wake))) {
             for (const o of [t, who, ck]) if (o) ((o.asleep = false), (o.sawH = tick));
             used('realTrees:woke');
             if (TS) TS.woke = (TS.woke || 0) + 1;
+            if (fcW && heldWhenSlack(who) && goOutOnLimb(who, bodyKg(who) + (ck ? bodyKg(ck) : 0))) {
+              used('fallsCaused:outOnLimb');
+              if (ck) ((ck.outM = who.outM), (ck.hM = who.hM));
+              const R2 = treeReach(a, bodyKg(a), who, bodyKg(who) + (ck ? bodyKg(ck) : 0));
+              if (R2) ((R.reach = R2.reach), (R.hx = R2.hx), (R.ox = R2.ox));
+            }
           }
+          if (fcW && TS && t.asleep) TS.deepAsleep = (TS.deepAsleep || 0) + 1;
           if (!R.reach) {
             used('realTrees:outOfReach');
             if (TS) TS.outOfReach = (TS.outOfReach || 0) + 1;

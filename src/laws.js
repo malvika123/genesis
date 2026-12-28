@@ -792,7 +792,19 @@ const LAWS = (() => {
     safety: v(2, 'how many times over a body keeps a limb from breaking: it goes out only where the limb could hold this many times its load. No measurement of how close animals load a branch was found: an assumption, the same for every body (ape and hunter), tested at both ends. Tree branches are built with safety factors of about 2-4 against their own loads', 1, 3),
     strikeM: v(1.0, 'how far a hunter on a limb can reach to seize an ape beyond where it stands, m: forelimb and head of a 45 kg leopard; no measurement found: an assumption', 0.5, 1.5),
     wake: v(0.5, 'the chance a sleeping ape wakes as a hunter climbs its tree, from the sound of claws on bark and the tree moving: no measurement found, an assumption tested at both ends (0: never, 1: always)', 0, 1),
+    forkM: v(0.5, 'how far out from the trunk a body still sits in the crotch, back against the trunk and seat in the angle of the limb, so that a slack body is held from two sides (--falls-caused). An assumption: about a hip width', 0.3, 1.0),
+    fallLethalM: v(15, 'the height of a free fall that takes a whole healthy body\'s health (--falls-caused); the hurt grows in a straight line with the height, as the energy of the fall does (m g h). Humans onto hard ground: half die at about 12-15 m, up to 20 m if storeys are taken as 3.7 m (a trauma-centre review of free falls; Spearpoint & Hopkin: 50% at 15 m, 90% at 23.8 m). ASSUMPTION: an ape as a human, earth as hard ground', 12, 20),
     treesSeen: v(8, 'how many trees in its square an ape compares when it picks one to climb, taking the tallest (savanna chimpanzees nest in trees taller than those around: Hernandez-Aguilar et al. 2013): an assumption', 1, 25),
+  };
+  // SLEEP COMES IN CYCLES (--falls-caused, 28 Dec 2026; the owner: "our world doesn't work on chance, everything has a cause"). A sleeper's
+  // night is a run of cycles; each goes from light sleep into deep (slow-wave) sleep and ends in dreaming (REM) sleep, when the body's
+  // muscles go slack. The stage at any moment follows from how long it has been asleep, not from a dice. Measured in unrestrained
+  // chimpanzees by telemetry: Freemon, McNew & Adey 1971 (Electroencephalogr Clin Neurophysiol 31:485-489): REM 23% of sleep, stages
+  // 1-4 8%, 44%, 15%, 10%, seven to nine REM periods a night; the companion cycle paper: a mean cycle of 86 minutes, REM 19.3%.
+  const sleepStage = {
+    cycleMin: v(86, 'minutes from the start of one sleep cycle to the next in chimpanzees (86, and 85 from one REM onset to the next: Freemon et al. 1971, two companion papers; measured on 2-3 captive animals)', 75, 100),
+    remShare: v(0.23, 'share of each cycle in dreaming (REM) sleep, when the muscles go slack: 23% (Freemon, McNew & Adey 1971), 19.3% in the companion paper', 0.19, 0.25),
+    deepShare: v(0.25, 'share of each cycle in deep (slow-wave, stages 3-4) sleep, the stage hardest to wake from: 15% + 10% (Freemon, McNew & Adey 1971). Waking is hardest in slow-wave sleep; stage 2 and REM are about equal (Zeitlin; a 2010 study of tonic and phasic REM, J Sleep Res 19:400). ASSUMPTION: every cycle has the same make-up; in life deep sleep comes early in the night and REM late', 0.2, 0.3),
   };
   const nest = {
     startLux: v(
@@ -826,7 +838,7 @@ const LAWS = (() => {
       1
     )
   };
-  const ALL = { phys, fall, fruitKinds: FRUITKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness, attract, light, nest, inTree, hunger, forage };
+  const ALL = { phys, fall, fruitKinds: FRUITKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness, attract, light, nest, inTree, sleepStage, hunger, forage };
   // A sensitivity run may set an unknown inside its own range before the laws are frozen (entry 432): globalThis.__LAWSET = { 'inTree.wake': 0 }.
   // Outside its range, or on a number that is not a law entry, it refuses. Frozen afterwards, as always. Normal runs and the page never set it.
   const LS = typeof globalThis !== 'undefined' && globalThis.__LAWSET;

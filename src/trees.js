@@ -202,6 +202,37 @@ function climbInto(a, kg) {
   a.outM = farthestOut(best, kg, []);
   return true;
 }
+// SLEEP STAGES AND FALLS (--falls-caused, 28 Dec 2026; the owner: "I don't want chance; everything has a cause"). Where a sleeper is in its
+// sleep follows from how long it has slept (LAWS.sleepStage): each cycle runs light, then deep, then dreaming (REM) sleep, when the muscles
+// go slack. The stage of a step is the stage at its middle; a REM window (about 20 minutes) is longer than a step (15), so every cycle has one.
+// Returns 'light', 'deep' or 'rem', or null if not asleep.
+function sleepStageOf(a) {
+  if (!a.asleep || a.sleptAt === undefined) return null;
+  const L = LAWS.sleepStage, C = LV(L.cycleMin), stepMin = 1440 / DAY,
+    p = ((((tick - a.sleptAt) + 0.5) * stepMin) % C) / C;
+  return p >= 1 - LV(L.remShare) ? 'rem' : p >= 1 - LV(L.remShare) - LV(L.deepShare) ? 'deep' : 'light';
+}
+// A slack body is held only where it rests against two things: in the crotch, back to the trunk and seat in the angle of the limb
+// (within LAWS.inTree.forkM of the trunk). Out on a single limb nothing holds a body whose muscles have let go.
+function heldWhenSlack(a) { return (a.outM || 0) <= LV(LAWS.inTree.forkM); }
+// Settling to sleep: one who knows (the founders, --founders-know) moves in to the crotch, where the limb meets the trunk.
+function settleInFork(a) {
+  const t = treeOf(a);
+  if (!t) return false;
+  a.outM = 0;
+  a.hM = t.firstBranchM;
+  return true;
+}
+// Woken in the crotch by a hunter, an ape goes out along its limb as far as the wood holds it and what it carries.
+function goOutOnLimb(a, kg) {
+  const t = treeOf(a);
+  if (!t) return false;
+  a.outM = farthestOut(t, kg, []);
+  a.hM = Math.max(t.firstBranchM, LV(LAWS.inTree.nestHeightShare) * t.heightM);
+  return true;
+}
+// How much of a body's health a fall from h metres takes: in a straight line with the height, as the energy of the fall (m g h) per kg.
+function fallHurt(hM) { return (100 * hM) / LV(LAWS.inTree.fallLethalM); }
 // Can a climbing hunter (h, of kg hkg) get to an ape (o, with its carried young: okg) in its tree? It climbs the trunk and goes out along
 // the same limb as far as the limb holds both (the same safety as the ape keeps), and seizes it if the ape is within a strike of there.
 // The climb can wake a sleeper (LAWS.inTree.wake): awake, it has seen the hunter, and the --surprise law then tells a stalker it is detected.

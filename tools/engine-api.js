@@ -14,7 +14,7 @@ return {
   forest: () => ({ tree, fruit, fkind, tcap, meanTemp, cover }),
   laws: () => LAWS,
   soc: () => SOC, // the settings a world was made with (read only, for tests) // for sensitivity runs: set one law's value (its .v) inside its own range, to test an unknown at both ends
-  trees: () => ({ treesIn, treeAt, limbLoad, TREES, limbDiam, limbRatio, farthestOut, treeOf, climbInto, treeReach }),
+  trees: () => ({ treesIn, treeAt, limbLoad, TREES, limbDiam, limbRatio, farthestOut, treeOf, climbInto, treeReach, sleepStageOf, heldWhenSlack, settleInFork, goOutOnLimb, fallHurt }),
   wx: () => ({ MOISTY, HUM, CLD, RAIN, MOIST, PUD, PW, SPRING, SAND, SUB, SEEP, TH, PANS, CONV, THUNDER, STRIKES, TOPS, CURE, WDEEP, SHELL, LOOSE, FALLEN, FRKIND, PITH, MOSQ, MOSQE, MOSQI, SNAKE, SNAKET, capacity, wetness, drinkable }),
   setTick: (t) => { tick = t; updateClimate(); },
   whisper: (a, text) => { a.wh = text; },

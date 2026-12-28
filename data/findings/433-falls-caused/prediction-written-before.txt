@@ -1,0 +1,7 @@
+Entry 433, --falls-caused off vs on (real-trees on in both), seeds 11 and 12, 120 days. Written 28 Dec 2026 before any run.
+
+- Falls: with it on, the founders settle in the crotch, so almost nobody falls: 0-3 falls a seed (off: the chimpanzee dice gives about 25 x 120/3300 = about 1). Under 10% of sleeping steps up a tree are out on a limb.
+- Where sleepers sit: with it on, at about 4 m (the first branch, 46% of 8.8 m), down from about 10 m; over 90% of sleeping steps in the crotch.
+- Tree attacks: the share out of reach falls from 70-77% to 30-60%, because a sleeper in the crotch is reached unless it wakes and goes out; about a quarter of tries find it in deep sleep (deepShare 25%).
+- Deaths to hunters: within 4 of the off arm on each seed (off about 17), because more waking (75% against 50%) offsets being lower and nearer the trunk; I do not know which way.
+- Children: all still die in both arms (falls-caused does not touch why they die, which is mostly on the ground).

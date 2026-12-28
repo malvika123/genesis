@@ -625,6 +625,8 @@ function doingText(a) {
     call +
     (a.up ? (SOC.duskNest && !a.asleep && duskK(a) >= 1 && knows(a) ? ', up a tree, keeping its nest for the night' : ', up a tree') : '') +
     (a.up && SOC.realTrees && a.tr && typeof treeOf === 'function' && treeOf(a) ? ' (' + treeOf(a).heightM.toFixed(0) + ' m tall, ' + (a.hM || 0).toFixed(0) + ' m up, ' + (a.outM || 0).toFixed(1) + ' m out on a limb about ' + Math.round(100 * limbDiam(treeOf(a), a.outM || 0)) + ' cm thick)' : '') +
+    (SOC.fallsCaused && a.up && a.tr && typeof heldWhenSlack === 'function' ? (heldWhenSlack(a) ? ', sitting in the crotch against the trunk' : ', out on a single limb') : '') +
+    (SOC.fallsCaused && a.asleep && typeof sleepStageOf === 'function' && sleepStageOf(a) ? ({ light: ', in light sleep', deep: ', in deep sleep', rem: ', dreaming, its muscles slack' })[sleepStageOf(a)] : '') +
     (SOC.duskNest && a.sp === 0 && !a.up && !a.asleep && duskK(a) > 0 && knows(a) ? (tree[i] >= SOC.treeMin ? ', dusk is falling: it wants to climb this tree for the night' : ', dusk is falling: it wants to reach the trees for the night') : '') +
     ', ' +
     placeOf(a) +

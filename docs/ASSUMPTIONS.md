@@ -617,3 +617,19 @@ One source of trees for the simulation and the page. Not yet used by any creatur
 | A hunter's strike on a limb | 1.0 m beyond where it stands (0.5-1.5) | **Assumption**: forelimb and head of a 45 kg leopard; no measurement found |
 | A sleeper wakes as a hunter climbs | 0.5 (0-1) | **Assumption**, tested at both ends: no measurement of how often a sleeping primate hears a climbing cat. Awake, it has seen the hunter, and `--surprise` (FitzGibbon 1994) applies |
 | Not modelled yet | several branches woven into one nest sharing the load (Samson & Hunt 2014: frame branches 4.1 +/- 1.1 cm, bent and interwoven); a minimum branch an ape can grip; falls hurting by height; a hunter coming from another limb or from below | Each is a gap: the first would let apes go farther out, the last two would let hunters reach more |
+
+## Falls have causes (28 Dec 2026, entry 433, `--falls-caused`, `LAWS.sleepStage`, `LAWS.inTree`, `src/trees.js`)
+
+The owner: "I don't want chance. Our world doesn't work on chance; everything has a cause." This replaces the fall dice (`--falls-real`, a
+wild chimpanzee rate of about one fall in 9 years, taken from apes that sleep in nests) with the causes of a fall.
+
+| What | Value (range) | Evidence, and what is assumed |
+|---|---|---|
+| A sleep cycle | 86 min (75-100) | Unrestrained chimpanzees by telemetry: 86 min, and 85 from one REM onset to the next (Freemon, McNew & Adey 1971, two companion papers; 2-3 animals). The wide range is for a hominin that is not a chimpanzee |
+| Dreaming (REM) sleep, when the muscles go slack | the last 23% of each cycle (19-25%) | 23% (Freemon, McNew & Adey 1971), 19.3% in the companion paper; seven to nine REM periods a night (the model gives 8 in a 652-minute night). **Assumption**: every cycle has the same make-up and order (light, deep, REM); in life deep sleep comes early and REM late |
+| Deep (slow-wave) sleep | 25% of each cycle (20-30%) | stages 3 + 4: 15% + 10% (Freemon, McNew & Adey 1971) |
+| Who wakes as a hunter climbs | all but those in deep sleep (replaces the 0.5 dice) | Waking is hardest in slow-wave sleep; stage 2 and REM about equal (Zeitlin's auditory study; tonic REM like stage 2, phasic REM like slow-wave: J Sleep Res 2010, 19:400). **Assumption**: phasic and tonic REM are not split |
+| What holds a slack body | the crotch: within 0.5 m of the trunk (0.3-1.0), back against the trunk, seat in the angle of the limb | **Assumption** (a hip width). Out on a single limb nothing holds it. Monkeys sleep sitting upright on their seat pads (baboons: guarded upright posture, no material added); apes are heavier and lie down, and REM's slack muscles are thought to be the danger nests answer (Fruth et al. 2018 review). NOT FOUND: how often an ape or monkey falls from a bare branch |
+| Where one who knows sleeps | it moves in to the crotch when it falls asleep up a tree (founders, `--founders-know`); woken by a hunter there, it goes out along its limb as far as the wood holds it | knowledge, not a reflex: a born child does not get it (see the backlog: it has to learn) |
+| The hurt of a fall | 100 health at 15 m (12-20), in a straight line with the height | Humans onto hard ground: half die at about 12-15 m, up to 20 m with 3.7 m storeys (trauma-centre review of free falls; Spearpoint & Hopkin 2020: 50% at 15 m, 90% at 23.8 m); falls over 5 m raise injury severity. **Assumption**: an ape as a human, earth as hard ground; a clinging infant takes the same hurt |
+| Not modelled yet | the wind moving the tree (the valley's wind is the globe's steady prevailing wind, with no gusts and no night calm); waking because a limb shifts; the child of 2-4 beside its mother coming down without a fall when she falls | gaps |

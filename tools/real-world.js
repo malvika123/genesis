@@ -179,6 +179,7 @@ const ANIMALS = {
   'prey-map': true, // the land carries antelope and buffalo as kg per square
   'alarm-pull': 3, // the alarm call's pull: the pain scream's strength, the nearest inborn call we have (an assumption; tested 1.5-6, entry 421)
   'loss-stress': true, // missing and grief raise stress (monkey separation cortisol, Coe, Levine et al.; Engh et al. 2006; entry 426)
+  'falls-caused': true, // falls have causes, not a dice: slack muscles in dreaming sleep on a single limb (sleep stages: Freemon, McNew & Adey 1971), hurt by height (human free-fall data); the owner, 28 Dec 2026
   'real-trees': true, // an ape sits on a real limb of a real tree; a hunter gets only as far as the limb holds both (tree sizes: Alimo et al. 2026; nests: Hernandez-Aguilar et al. 2013; wood: Wood Handbook, checked against Samson & Hunt 2014; entry 432)
   'contact-call': true, // a lost young one, or a mother missing her young, cries (Plooij 1984; Cheney et al. 1996; Lingle & Riede 2014; entry 425)
   'alarm-call': true, // an inborn scream at a hunter in sight; a stalker called at gives up (Crockford et al. 2012; Zuberbuhler et al. 1999; entry 421)
