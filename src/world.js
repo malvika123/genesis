@@ -465,6 +465,7 @@ function buildWorld(cfg) {
   SOC.alarmPull = cfg.alarmPull ?? 3; // its strength (an assumption, the pain scream's 3; tested 1.5-6)
   SOC.lossStress = !!cfg.lossStress; // --loss-stress (entry 426): missing and grief raise stress, as fear and pain do
   SOC.contactCall = !!cfg.contactCall; // --contact-call (entry 425): a young one missing its mother, or a mother her young, is pulled to cry
+  SOC.keepClose = !!cfg.keepClose; // --keep-close (entry 436): a mother keeps each dependent young one (to 8) in her square, more so when afraid; a child keeps to her square
   SOC.childTrees = !!cfg.childTrees; // --child-trees (entry 434): a child learns the tree: only a clinging infant is taken up; older ones climb by choice, to their mother's tree, as play, copy a climb they see, and feel a branch swaying
   if (typeof VIS_ACT !== 'undefined') { if (SOC.childTrees) VIS_ACT.add(A_CLIMB); else VIS_ACT.delete(A_CLIMB); } // a climb is plain to see, and so is its result: it got up
   SOC.fallsCaused = !!cfg.fallsCaused; // --falls-caused (entry 433): no fall dice; a sleeper falls when its sleep turns to dreaming (slack muscles) out on a single limb, hurt by the height; it wakes to a hunter unless in deep sleep. Needs --real-trees

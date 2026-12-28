@@ -617,7 +617,26 @@ function sim() {
       // the youngster takes it over as it grows (monkeys: the Hinde index; Hinde & Atkinson 1970, reviews). A pull toward
       // her own child when it is out of reach, strongest while it is nursing and fading as it is weaned, as strong as
       // her inborn parental care (creatures.js: pc) — a pull, never a command.
-      if (SOC.momPull && a.sex && a.kid && !a.kid.gone && !a.kid.dead && a.kid.mom === a && a.kid.age < a.kid.S.mat * a.kid.S.wn) {
+      // --keep-close (entry 436; the owner: "mothers of monkeys are super protective of their kids"): a mother keeps EACH of her young near
+      // her while it depends on her (to about 8: chimpanzee young travel with their mother through the juvenile years, and mothers with a
+      // juvenile range less far, held to its pace: Kanyawara), not only her latest until weaning; she is drawn back as soon as it is out of
+      // her square, the more so the younger it is and the more afraid she is (an alarm, a hunter seen).
+      if (SOC.keepClose && SOC.momPull && a.sex && a.sp === 0) {
+        const dep = LV(LAWS.inTree.dependYears) * TY;
+        for (const k of ag) {
+          if (k.mom !== a || k.dead || k.gone || k.age >= dep || carried(k)) continue;
+          used('keepClose:weighed');
+          const dx = dxw(k.x - a.x), dy = k.y - a.y, dd = Math.max(Math.abs(dx), Math.abs(dy));
+          if (dd < 1 || dd > 8) continue;
+          used('keepClose'); a.kcT = tick;
+          const w = 3 * (1 - k.age / dep) * (SOC.pcare ? a.g.pc ?? 1 : 1) * (1 + a.fear + (k.fear || 0)) * clamp(dd / 3, 0.34, 1),
+            L0 = Math.hypot(dx, dy);
+          for (let s = 0; s < 8; s++) {
+            const L = Math.hypot(MV[s][0], MV[s][1]);
+            RF[s] += (w * (MV[s][0] * dx + MV[s][1] * dy)) / (L * L0);
+          }
+        }
+      } else if (SOC.momPull && a.sex && a.kid && !a.kid.gone && !a.kid.dead && a.kid.mom === a && a.kid.age < a.kid.S.mat * a.kid.S.wn) {
         const k = a.kid,
           dx = dxw(k.x - a.x),
           dy = k.y - a.y,
@@ -1112,9 +1131,11 @@ function sim() {
               if (d < cd) (c = o), (cd = d);
             }
         if (c) {
-          const close = yrs < 5 ? 1 : 3,
+          // --keep-close: while it depends on its mother (to about 8) it keeps to her square, not within 250 m to 5 and 750 m after
+          const close = SOC.keepClose && c === m && a.age < LV(LAWS.inTree.dependYears) * TY ? 0 : yrs < 5 ? 1 : 3,
             k = (yrs < 5 ? 3 : 1.5) * SOC.kidPull * (1 + a.fear) * clamp((cd - close) / 3, 0, 1); // SOC.kidPull: --kid-pull (entry 146), 1 = the old strength
           if (k > 0) {
+            if (SOC.keepClose && close === 0) { used('keepClose:child'); a.kcT = tick; }
             const dx = dxw(c.x - a.x),
               dy = c.y - a.y,
               L = Math.hypot(dx, dy) || 1;

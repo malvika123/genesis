@@ -647,3 +647,17 @@ in a tree; each piece is something it can live through.
 | Climbing is play | the same small play reward as walking, handling and striking (0.02), for the young, fed, safe and near others | young apes are the most arboreal of any age, and solitary locomotor play peaks first (Saers et al. 2023, Front Ecol Evol; Cordoni & Palagi, cited there). The size of the reward is the existing play reward's, an assumption |
 | A climb can be seen | climbing joins eating and striking as a visible act, and its visible result is that the climber got up | honest watching copies a hand or mouth act by its result in plain sight; a climb is as plain as a meal. **Assumption**: "it got up" counts as a success to the watcher, as "it cracked" does for a strike |
 | Feeling the tree | two raw inputs: being up off the ground; a single limb giving and swaying under it (out on the limb, not in the crotch) | touch and balance, as cold, heat and pain are felt. What they mean is learned |
+
+## Keeping the young close (28 Dec 2026, entry 436, `--keep-close`)
+
+The owner: "mothers of monkeys are super protective of their kids, even men too." Before, a mother was drawn back only to her latest
+young and only until it was weaned (about 4), once it was more than one square (250 m) off; a child was free to be 250 m from her, and
+from age 5 to 750 m. A mother with a new baby had no pull at all toward her 5-year-old.
+
+| What | Value | Evidence, and what is assumed |
+|---|---|---|
+| Whom a mother keeps near | each of her young while it depends on her: to 8 years (`LAWS.inTree.dependYears`, 5-10), not her latest until weaning | chimpanzee young travel with their mother through the juvenile years, to at least 8; mothers with a juvenile have smaller day ranges, held to its pace (Kanyawara; reviews of Gombe development) |
+| When she is drawn back | as soon as it is out of her square (up to 8 squares, 2 km, as before) | **assumption**: the grid's 250 m square is the closest "beside her" the model can say; real young are within metres |
+| How strongly | 3 (her inborn care, as before) x (1 - its age / 8) x (1 + her fear + its fear) | the Hinde index: early on the mother does most of keeping close, the youngster more as it grows (Hinde & Atkinson 1970); fear (an alarm call, a hunter seen) draws them together. Fear doubling the pull is an **assumption** |
+| A child's own pull | while under 8, to its mother's square (before: free within 250 m, and from 5 within 750 m) | the same evidence. Its strength is the existing attachment pull, unchanged |
+| Not built | males standing by the young (baboon male-infant friendships; chimpanzee males defend the group, Boesch 1991); a mother picking up a child of 2-4 at an alarm | gaps |

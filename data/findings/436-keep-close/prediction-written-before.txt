@@ -1,0 +1,8 @@
+Entry 436, --keep-close off vs on, seeds 11 and 12, 120 days, real-world settings plus entries 433-434. Written 28 Dec 2026 before any run,
+after reading entry 435 (children of 5-8 in their mother's square 4% of steps; 8 of 11 children killed by hunters had no grown-up in their
+square).
+
+- Children of 2-8 in their mother's square: with it on, at least 40% of their steps, against 4-26% off.
+- Children of 5-8 with no grown-up within 2 squares: with it on, under 10% of their steps (off 14% and 53%).
+- Children killed by a hunter: with it on, at least 2 fewer on each seed than off (off about 5-6).
+- Mothers held back by their young eat less: hunger and thirst deaths of grown-ups rise by 0-3; deaths of everyone within 5 of off.
