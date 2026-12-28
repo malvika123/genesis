@@ -46,3 +46,8 @@ detail as "drawn, not simulated".
 
 **Unknowns to find before step 4:** a leopard's climbing speed; the sound of claws on bark at a distance; grip limits of an australopith hand
 and foot (curved fingers, Alba et al. 2003; `docs/design/hands.md`); measured branch taper for East African savanna trees (Acacia, Combretum).
+
+## Status (28 Dec 2026)
+
+Steps 1-4 are built: the trees (entry 430), where a body is in its tree and the attack in the tree (`--real-trees`, entry 432). Grasp is
+covered only by the bending law (how far out a weight can go), not yet by grip size. Step 5's tests are in entry 432; open items in BACKLOG.

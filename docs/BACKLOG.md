@@ -2560,3 +2560,13 @@ persistence (animal temperament studies; human twin estimates of grit, recalled 
   dominated by elephant, impala and dik-dik, impala 12-29 per km2 (about 500-1,300 kg/km2). Coe 1976's 1,000-20,000 kg/km2 counts all large
   herbivores, mostly big ones. So our medium antelope may be 3-8 times too dense, the big herbivores too few. Read Augustine 2010 and a
   size-class table (Lake Nakuru counts; Sinclair, Mduma & Bukombe) before changing anything; this feeds every hunter in the valley.
+
+## Real trees: what is left (entry 432, 28 Dec 2026)
+
+- **A leopard's reach on a branch** decides the most (0.5 m: no ape in a tree ever reached; 1.5 m: a third). Find a measurement (forelimb length
+  of Panthera pardus; video studies of leopards in trees).
+- **A nest is several branches woven together** (Samson & Hunt 2014: frame branches 4.1 cm, bent and interwoven): the load shared would let an
+  ape sit farther out. Not modelled: one limb carries it.
+- **Grip:** the smallest branch a hand or foot can hold (and a cat's claws on a thin one); **falls** that hurt by height (a tree is now 5-27 m);
+  a hunter coming from **below or another limb**.
+- **Ground deaths:** most killing is still on the ground by day (entries 429, 431).
