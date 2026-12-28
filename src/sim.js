@@ -3095,7 +3095,10 @@ const bodySize = (a) => (a.sp === 0 && SOC.growBodies && a.S.growF ? bodyKg(a) /
 // Infants cling to their mother and are carried (realism audit, gap 8): chimpanzee infants are in near-constant belly-to-belly
 // contact until about 7 months and travel with her for years; weaning at 3-5 (reviews of Gombe studies). Carried until
 // SOC.carryAge years (2: an assumption, tested 0.6-4). The grasp is a true reflex (CLAUDE.md). --no-carrying: the old rule.
-const carried = (a) => SOC.carry && ERA === 'hominin' && a.sp === 0 && a.age < SOC.carryAge * TY && a.mom && !a.mom.dead && !a.mom.gone;
+// FIX 28 Dec 2026 (entry 439): only her LATEST young is carried (m.kid, the one carriedBy moves with her). Before, an older child still under
+// carryAge was 'carried' too: held still (mvv 0) but never moved with her, so it stood where she left it - with carrying to 4 years, children
+// of 2 died of thirst 11 squares from their mother. A mother carries one infant; the older one walks.
+const carried = (a) => SOC.carry && ERA === 'hominin' && a.sp === 0 && a.age < SOC.carryAge * TY && a.mom && !a.mom.dead && !a.mom.gone && a.mom.kid === a;
 const carriedBy = (m) => (m.kid && m.kid.mom === m && !m.kid.dead && !m.kid.gone && carried(m.kid) ? m.kid : null);
 // Prey a hominin can bring down (realism audit, gap 7): chimpanzees prefer prey of about 7.6 kg or less (young bushbuck,
 // red colobus), and the bushbuck and bushpig they kill are young (Bugir et al. 2021; reviews). A young animal's weight is

@@ -7,3 +7,5 @@ seed 11. Written 28 Dec 2026 before the runs.
 - Carrying to 4: children of 2-4 in their mother's square rise to over 90% (entry 436: 49% of 2-5 on seed 12), and children under 4 killed
   by a hunter are at most 1 per seed.
 - Carrying to 4 costs the mothers: grown-up deaths of hunger or thirst rise by 0-4 per seed against carry 2.
+
+Rerun after the sibling fix (same guesses; the ends 3.5 and 4.5 moved to seed 12, since seed 11 has no child of 2-4).

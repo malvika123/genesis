@@ -1,0 +1,120 @@
+{
+ "seed": 11,
+ "carryAge": 3.5,
+ "endedDay": 60,
+ "alive": 0,
+ "deathsAll": {
+  "fell from a tree": 5,
+  "killed by a predator": 18,
+  "its wounds": 1,
+  "hunger": 1
+ },
+ "byAge": {
+  "8-12": {
+   "steps": 10017,
+   "momSame": 805,
+   "momNear": 2670,
+   "momFar": 5024,
+   "noMom": 1518,
+   "adultSame": 1613,
+   "alone": 3900
+  },
+  "0-2": {
+   "steps": 15490,
+   "momSame": 12477,
+   "momNear": 0,
+   "momFar": 0,
+   "noMom": 3013,
+   "adultSame": 12789,
+   "alone": 1316
+  },
+  "5-8": {
+   "steps": 1977,
+   "momSame": 522,
+   "momNear": 1269,
+   "momFar": 186,
+   "noMom": 0,
+   "adultSame": 803,
+   "alone": 57
+  }
+ },
+ "deaths": [
+  {
+   "day": 8,
+   "ageY": 9.4,
+   "cause": "killed by a predator",
+   "momSq": 9,
+   "adultSq": 2,
+   "up": false
+  },
+  {
+   "day": 16,
+   "ageY": 8.3,
+   "cause": "fell from a tree",
+   "momSq": 15,
+   "adultSq": 3,
+   "up": true
+  },
+  {
+   "day": 20,
+   "ageY": 7.9,
+   "cause": "fell from a tree",
+   "momSq": 0,
+   "adultSq": 0,
+   "up": true
+  },
+  {
+   "day": 23,
+   "ageY": 1.5,
+   "cause": "killed by a predator",
+   "momSq": null,
+   "adultSq": 1,
+   "up": false
+  },
+  {
+   "day": 30,
+   "ageY": 8.1,
+   "cause": "killed by a predator",
+   "momSq": 0,
+   "adultSq": 0,
+   "up": true
+  },
+  {
+   "day": 33,
+   "ageY": 0.5,
+   "cause": "killed by a predator",
+   "momSq": null,
+   "adultSq": 12,
+   "up": true
+  },
+  {
+   "day": 45,
+   "ageY": 1.6,
+   "cause": "killed by a predator",
+   "momSq": null,
+   "adultSq": 1,
+   "up": false
+  },
+  {
+   "day": 48,
+   "ageY": 10.5,
+   "cause": "fell from a tree",
+   "momSq": null,
+   "adultSq": 27,
+   "up": true
+  },
+  {
+   "day": 59,
+   "ageY": 1.4,
+   "cause": "killed by a predator",
+   "momSq": null,
+   "adultSq": 99,
+   "up": true
+  }
+ ],
+ "used": {
+  "keepClose:weighed": 1052,
+  "keepClose:child": 881,
+  "keepClose": 753
+ }
+}

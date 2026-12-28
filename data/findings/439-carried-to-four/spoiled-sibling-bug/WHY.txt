@@ -1,0 +1,4 @@
+These runs had the second bug found by them: an older child still under the carrying age was counted as carried once a younger sibling
+was born, held still but never moved with its mother (on seed 12 with carrying to 4, children of 2 died of thirst 11 squares from her).
+Fixed 28 Dec 2026 (carried() now requires a.mom.kid === a; test in tests/carried-not-picked.test.js). Seed 11's four arms are identical
+because no child there reaches 2 before the band ended on day 60, so the carrying age never acted. Rerun in the folder above.

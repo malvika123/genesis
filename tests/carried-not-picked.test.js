@@ -11,3 +11,20 @@ test('no hunter try is ever at an infant being carried', () => {
   assert.ok(P.length > 0, 'hunters tried hominins');
   assert.strictEqual(P.filter((p) => p.carried).length, 0);
 });
+
+// Only a mother's latest young is carried (fix, entry 439): with carrying to 4 years an older child under 4 was held still but never moved
+// with her, and children of 2 died of thirst 11 squares from their mother (data/findings/439-carried-to-four, seed 12).
+test('an older child is not carried once a younger one is born, and every carried infant is with its mother', () => {
+  const E = createEngine({ valley: { W: 200, H: 240, lat: -0.122 }, yearDays: 365 }); E.setSeed(12);
+  E.reset({ ...X.fromArgs({ ...R.ON, 'carry-age': 4 }).cfg, valley: true, openValley: true, people: 25, spinupDays: 0 });
+  const TY = 365 * E.DAY, hum = () => E.state().ag.filter((a) => a.sp === 0 && !a.dead && !a.gone);
+  const mom = hum().find((m) => m.kid && hum().some((o) => o.mom === m && o !== m.kid && o.age < 4 * TY));
+  assert.ok(mom, 'seed 12 has a mother with two young under 4');
+  const older = hum().find((o) => o.mom === mom && o !== mom.kid && o.age < 4 * TY);
+  assert.strictEqual(E.carried(mom.kid), true);
+  assert.strictEqual(E.carried(older), false);
+  for (let s = 0; s < 2 * E.DAY; s++) {
+    E.sim();
+    for (const a of hum()) if (E.carried(a)) assert.ok(a.x === a.mom.x && a.y === a.mom.y, 'a carried infant is where its mother is');
+  }
+});
