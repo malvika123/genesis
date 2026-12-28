@@ -1,0 +1,7 @@
+Entry 443: the extinct hunters' stand-in densities (sabre-tooth, Dinofelis, Homotherium, giant hyena) at 0.25, 1 and 2 times; leopards and
+hyenas unchanged. Run world after entry 442, seeds 11 and 12, 120 days. Written 29 Dec 2026 before the runs.
+
+- At 0.25, grown-ups killed by a hunter fall by 25-45% against 1 (entry 440: extinct cats made 10 of 21 adult kills), on both seeds.
+- At 0.25, tries at hominins by leopards rise by 0-30% (fewer competitors for the same prey), so total tries fall by less than half.
+- At 0.25 the band lasts longer than at 1 on both seeds, but neither reaches day 120 with over 10 alive.
+- At 2, the band ends sooner than at 1 on both seeds.

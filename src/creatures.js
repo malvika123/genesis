@@ -395,7 +395,10 @@ function realDensities() {
     for (let k = 0; k < KINDS.length; k++) {
       const K = KINDS[k];
       if (K.sp !== 2 || !K.dens || !ring.length) continue;
-      const want = (K.dens * SOC.densMul * Z * (SOC.valley ? 0.0625 : SQKM)) / 100,
+      // --guess-dens-mul (entry 443): the extinct kinds' densities (densGuess) are a stand-in, not a count - nothing measures them - so they
+      // can be scaled on their own, to test that unknown at both ends; the measured kinds (leopard, spotted hyena) are untouched
+      if (K.densGuess && SOC.guessDensMul !== 1) used('guessDensMul');
+      const want = (K.dens * SOC.densMul * (K.densGuess ? SOC.guessDensMul : 1) * Z * (SOC.valley ? 0.0625 : SQKM)) / 100,
         gap = want - (n[k] || 0);
       if (gap <= 0) continue;
       const e = tick < DAY ? gap : gap / SOC.densTau,
