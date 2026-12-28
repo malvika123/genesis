@@ -2563,6 +2563,14 @@ persistence (animal temperament studies; human twin estimates of grit, recalled 
 
 ## Real trees: what is left (entry 432, 28 Dec 2026)
 
+- **A born child never learns to nest (the owner, 28 Dec: "if it's to the founders, kids have to learn it, right?").** Under
+  --founders-know, every dusk pull to climb (dusk-nest, dusk-tree, the sleepy climb pull) goes through knows(), so only founders get it.
+  An unweaned child sleeps in its mother's tree only through the attachment pull (nest-share). After weaning (about 3-4 years) a
+  born ape has no pull to go up at dusk, and no route to learn one by watching: honest watching copies eating and striking only. Its
+  only routes are trial and error and fear of a hunter it can see. In 120-day runs no born child reaches weaning, so this has never shown.
+  The evidence: chimpanzee young practise nest building from about year 1 and get better with age; captive-born ones raised without
+  the experience never build full nests (Videan 2006, as cited by the Kyoto bed-building study; Fongoli review). Build: learning to
+  sleep up a tree from sleeping beside the mother and from practice, not given.
 - **A leopard's reach on a branch** decides the most (0.5 m: no ape in a tree ever reached; 1.5 m: a third). Find a measurement (forelimb length
   of Panthera pardus; video studies of leopards in trees).
 - **A nest is several branches woven together** (Samson & Hunt 2014: frame branches 4.1 cm, bent and interwoven): the load shared would let an
