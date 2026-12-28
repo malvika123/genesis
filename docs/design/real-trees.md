@@ -51,3 +51,37 @@ and foot (curved fingers, Alba et al. 2003; `docs/design/hands.md`); measured br
 
 Steps 1-4 are built: the trees (entry 430), where a body is in its tree and the attack in the tree (`--real-trees`, entry 432). Grasp is
 covered only by the bending law (how far out a weight can go), not yet by grip size. Step 5's tests are in entry 432; open items in BACKLOG.
+
+## Step 5: falls from causes (28 Dec 2026, entry 433, `--falls-caused`, built)
+
+The owner: "I don't want chance; everything has a cause." Sleep runs in 86-minute cycles, light then deep then dreaming (REM, 23%), from
+how long the body has slept (Freemon, McNew & Adey 1971). In dreaming sleep the muscles go slack, and a slack body out on a single limb
+falls; in the crotch (within 0.5 m of the trunk) it is held from two sides. The hurt grows with the height: a whole body's health at 15 m
+(human free falls onto hard ground). One who knows (a founder) settles in the crotch when it falls asleep; a hunter climbing the tree wakes
+a sleeper unless it is in deep sleep, and woken in the crotch it goes out along its limb. The trade-off that a nest answers is now real: the
+crotch holds a sleeper but is where a leopard reaches; out on the limb a leopard cannot follow, but nothing holds a slack body.
+
+Bug found while building it: the tree position (a.tr) was the same field as place memory (a.tr, --traces). Fixed (a.inTree), with a test.
+
+## Step 6: a child learns to sleep up a tree (planned)
+
+The owner: "kids don't get it from DNA, they learn it." Chimpanzee young practise nests by day from 8-12 months and make their own night
+nests only after weaning at 3-5 years (Fongoli 2020, after Goodall 1968; Ngogo: Khayer et al. 2025, older infants build more). What a child
+of the simulation has today: under weaning age it is simply put where its mother is, up or down (sim.js `if (baby) a.up = ...`), so its own
+brain never chooses to climb and learns nothing from it; after weaning nothing pulls it up at dusk and it cannot copy a climb (copying is of
+hand and mouth acts, by their visible result). The plan, each piece a cause the child lives through:
+1. Only a carried infant (under 2, clinging: the grasp reflex) goes up with its mother without choosing. A child of 2-4 climbs by its own
+   choice, pulled by the attachment it already has (--nest-share), so its brain is the one that climbs and learns what the nights bring.
+2. Climbing is visible: a child that sees an elder in its square climb at dusk can copy the climb, by what visibly came of it (the elder
+   up and out of reach, sleeping), through the existing copying path.
+3. Where to sit is learned, not known: a child settles where it has seen its mother settle (it slept beside her in the crotch), and one
+   that has fallen from a limb settles in the crotch after (single-trial fear learning, CLAUDE.md "fear is the teacher"). One with
+   neither experience sleeps where it climbed to, and can fall.
+Needs a source for each: how close weaned juveniles nest to the mother; whether young apes fall more than adults.
+
+## Step 7: bending branches with the hands (planned, contested: a switch tested both ways)
+
+A body in a tree bends a branch within arm's reach if its arm and grip give the bending moment the wood law asks for that branch at that
+reach; the bent branch stays and shares the load, so a platform holds a slack body out on the limb. Founders start knowing; a child sees
+the bending and the platform and practises. Needs: grip and pull force for a 30-45 kg hominin; branches per nest and their thickness
+(Samson & Hunt 2014: frame branches 4.1 +/- 1.1 cm); minutes to build.
