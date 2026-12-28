@@ -2563,6 +2563,20 @@ persistence (animal temperament studies; human twin estimates of grit, recalled 
 
 ## Real trees: what is left (entry 432, 28 Dec 2026)
 
+- **Falls borrow a nest-sleeper's rate (found 28 Dec, the owner: "why don't they fall while sleeping?").** --falls-real gives every
+  sleeper up a tree the wild chimpanzee rate (LAWS.illness.fallPerNight, about one fall in 9 years), and chimpanzees sleep in NESTS.
+  So a hominin sitting on a bare limb falls as rarely as a chimpanzee lying in a nest, and every fall costs 12 hp whatever the height.
+  That hides the very cost a nest is thought to answer (REM sleep relaxes the muscles; a branch sleeper risks falling: Fruth et al.
+  2018 review; baboons sleep sitting upright on their seat pads and add nothing: baboon sleep study). The simulation cannot show that
+  nests are unneeded while this stands. Build: the fall chance from what holds the body (bare limb, sitting, against a
+  platform), with the bare-limb rate CONTESTED (no measured number found yet: test both ends), and the hurt from the height (m g h).
+- **Weaving as a hand action (the owner, 28 Dec: "it should be an action, not just a label").** A body in a tree bends a branch it can
+  reach (armReachM) if its arm and grip can supply the bending moment the wood law gives for that branch at that reach; the bent
+  branch stays and shares the load, so a platform of bent branches holds more, farther out, and lets the body lie down. Founders' brains
+  start knowing it (--founders-know); a child sees the bending and the platform and practises, as chimpanzee young do from about year 1.
+  Needs real numbers: grip and pulling force for a 30-45 kg hominin, branches per nest (Samson & Hunt 2014), minutes to build.
+  Weaving itself is CONTESTED for 2.5 Ma hominins (the owner): a switch, tested on and off. Comes after the falls above, since
+  without a real cost to a bare limb no brain would ever learn to weave.
 - **A born child never learns to nest (the owner, 28 Dec: "if it's to the founders, kids have to learn it, right?").** Under
   --founders-know, every dusk pull to climb (dusk-nest, dusk-tree, the sleepy climb pull) goes through knows(), so only founders get it.
   An unweaned child sleeps in its mother's tree only through the attachment pull (nest-share). After weaning (about 3-4 years) a
