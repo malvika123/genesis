@@ -1126,8 +1126,9 @@ function sim() {
         // studies, Am J Primatol 2025; gorillas likewise nest with the mother until about 3). So when its mother is up a tree in its own square
         // and it is on the ground - or the other way round - the same attachment pull (3, the strength already used for a child under 5) draws
         // it to climb to her. Climbing is still its own act and its own choice.
-        if (SOC.nestShare && m && m.x === a.x && m.y === a.y && a.age < a.S.mat * a.S.wn) used('nestShare:weighed'); // an unweaned child beside its mother: weighed (tests/features-really-run)
-        if (SOC.nestShare && m && m.x === a.x && m.y === a.y && !!m.up !== !!a.up && a.age < a.S.mat * a.S.wn && (a.up || tree[idx(a.x, a.y)] >= SOC.treeMin) && !(SOC.fallsCaused && SOC.realTrees && a.up)) {
+        const dep = SOC.childTrees ? LV(LAWS.inTree.dependYears) * TY : a.S.mat * a.S.wn; // --child-trees: while it still depends on her (chimpanzees: to about 8), not only to weaning
+        if (SOC.nestShare && m && m.x === a.x && m.y === a.y && a.age < dep) used('nestShare:weighed'); // an unweaned child beside its mother: weighed (tests/features-really-run)
+        if (SOC.nestShare && m && m.x === a.x && m.y === a.y && !!m.up !== !!a.up && a.age < dep && (a.up || tree[idx(a.x, a.y)] >= SOC.treeMin) && !(SOC.fallsCaused && SOC.realTrees && a.up)) {
           used('nestShare');
           RF[A_CLIMB] += 3 * SOC.kidPull * (1 + a.fear);
         }
@@ -1215,7 +1216,7 @@ function sim() {
       // (honest watching) what others can SEE of the last step: the act if a hand or mouth act, and its result in plain sight: it ate, its blow cracked,
       // dug or cut something (+1), it was hurt (−1), nothing to see (0). Recorded always (no random numbers); read only with --honest-what
       a.visAct = lastAct;
-      a.visRes = (lastAct === A_EAT && a.ateT === tick - 1) || (lastAct === A_STRIKE && a.stkOk === tick - 1) ? 1 : tick - (a.hurtT ?? -9) <= 1 ? -1 : 0;
+      a.visRes = (lastAct === A_EAT && a.ateT === tick - 1) || (lastAct === A_STRIKE && a.stkOk === tick - 1) || (SOC.childTrees && lastAct === A_CLIMB && a.climbOk === tick - 1) ? 1 : tick - (a.hurtT ?? -9) <= 1 ? -1 : 0;
       a.visT = tick;
       a.mod = mod;
       // The one-try boost and fear make a striking moment shape what the brain does — but its estimate of how good things are
@@ -1397,10 +1398,11 @@ function sim() {
       a.fear < 0.2 &&
       a.painA < 0.1 &&
       seeOwn &&
-      (act < 8 || act === A_TAKE || act === A_STRIKE)
+      (act < 8 || act === A_TAKE || act === A_STRIKE || (SOC.childTrees && act === A_CLIMB && a.sp === 0)) // --child-trees: climbing is play too (young apes are the most arboreal of any age; solitary locomotor play peaks first: Saers et al. 2023, Cordoni & Palagi)
     ) {
       a.bonus[6] += 0.02;
       a.play = 1;
+      if (SOC.childTrees && act === A_CLIMB) used('childTrees:play');
     }
     if (act >= 8) a.mvv = 0; // not walking this step
     // How it responded to the loudest sound it heard: came closer, moved away, or answered. Answering
@@ -1504,14 +1506,24 @@ function sim() {
     // real danger for apes; one may have killed "Lucy": Kappelman et al. 2016).
     if (a.sp === 0 && ERA === 'hominin' && SOC.trees) {
       const here = idx(a.x, a.y);
-      if (baby) a.up = !!(a.mom && a.mom.up && a.mom.x === a.x && a.mom.y === a.y && tree[here] >= SOC.treeMin);
-      if (baby && a.up && SOC.realTrees) ((a.inTree = a.mom.inTree), (a.hM = a.mom.hM), (a.outM = a.mom.outM), (a.limb = a.mom.limb)); // --real-trees: a clinging infant is where its mother is
+      // --child-trees (entry 434): only a clinging infant (carried, the grasp reflex) goes up and down with its mother without choosing; an
+      // older child climbs by its own choice, so that its own brain is the one that climbs and learns what the tree is for.
+      const clings = baby && (!SOC.childTrees || carried(a));
+      if (SOC.childTrees && baby && !clings) used('childTrees');
+      if (clings) a.up = !!(a.mom && a.mom.up && a.mom.x === a.x && a.mom.y === a.y && tree[here] >= SOC.treeMin);
+      if (clings && a.up && SOC.realTrees) ((a.inTree = a.mom.inTree), (a.hM = a.mom.hM), (a.outM = a.mom.outM), (a.limb = a.mom.limb)); // --real-trees: a clinging infant is where its mother is
       else if (act === A_CLIMB) {
         if (!a.up && tree[here] >= SOC.treeMin) {
           a.up = true;
           if (SOC.realTrees) { // --real-trees (entry 432): it climbs a real tree, to nest height, and out along a limb as far as the wood holds it and what it carries
-            const ck = carriedBy(a);
-            if (climbInto(a, bodyKg(a) + (ck ? bodyKg(ck) : 0))) used('realTrees');
+            const ck = carriedBy(a), mo = a.mom;
+            if (SOC.childTrees && a.age < a.S.mat && mo && !mo.dead && mo.up && mo.inTree && mo.x === a.x && mo.y === a.y) {
+              // --child-trees: a young one climbing where its mother is up goes up HER tree: it climbs toward her, it does not pick a tree
+              a.inTree = mo.inTree; a.limb = mo.limb;
+              const t = treeOf(a);
+              if (t) { a.hM = Math.max(t.firstBranchM, LV(LAWS.inTree.nestHeightShare) * t.heightM); a.outM = farthestOut(t, bodyKg(a) + (ck ? bodyKg(ck) : 0), []); used('realTrees'); used('childTrees:mother'); }
+            } else if (climbInto(a, bodyKg(a) + (ck ? bodyKg(ck) : 0))) used('realTrees');
+            a.climbOk = tick; // what others can see came of it: it got up (honest watching, --child-trees)
             if (SOC.fallsCaused && a.inTree && settleInFork(a)) used('fallsCaused:arrive'); // --falls-caused: up the trunk, it arrives in the crotch
           }
           { const c = SOC.climbPhys && a.sp === 0 ? climbCost(a) : 0.2; { const e0_ = a.e; a.e -= c; el(a, a.e - e0_, 1093); } ledgerWork(a, c); if (SOC.workHeat > 0 || SOC.bodyHeat) a.wk = (a.wk || 0) + c; } // climbing is work (--climb-physics, entry 237: lifting the body to a nest, from physics)
@@ -1542,8 +1554,8 @@ function sim() {
       // its own choice (above); in dreaming sleep the muscles go slack, and a slack body out on a single limb has nothing to hold it, so it falls
       // then, from the height it sits at, and the fall hurts in line with that height (trees.js). In the crotch it is held from two sides.
       const fc = SOC.fallsCaused && SOC.realTrees;
-      if (fc && a.up && a.asleep && a.inTree && !baby) used('fallsCaused'); // weighed: the rule looked at a sleeper up a tree (tests/features-really-run)
-      if (fc && a.up && a.asleep && a.inTree && !baby && sleepStageOf(a) === 'rem' && !heldWhenSlack(a)) {
+      if (fc && a.up && a.asleep && a.inTree && !clings) used('fallsCaused'); // weighed: the rule looked at a sleeper up a tree (tests/features-really-run)
+      if (fc && a.up && a.asleep && a.inTree && !clings && sleepStageOf(a) === 'rem' && !heldWhenSlack(a)) {
         used('fallsCaused:fell');
         const hM = a.hM || 0, hurt = fallHurt(hM), ck = carriedBy(a);
         if (globalThis.__FALLS) globalThis.__FALLS.push({ id: a.id, tick, sleptAt: a.sleptAt, day: dn, hM, outM: a.outM || 0, hurt, found: !!a.found, age: a.age / TY, kid: !!ck });

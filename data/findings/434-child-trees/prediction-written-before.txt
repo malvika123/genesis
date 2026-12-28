@@ -1,0 +1,9 @@
+Entry 434, --child-trees off vs on (real-trees and falls-caused on in both), seeds 11 and 12, 120 days. Written 28 Dec 2026 before any run.
+Every child at the start is a founder (it knows, --founders-know), and no child born here reaches weaning in 120 days, so this run can show
+whether the pieces work and do no harm, not whether a born child learns the tree (that needs years).
+
+- Children under 8 asleep up a tree: with it on, 50-90% of their sleeping steps, within 15 points of the off arm (they know, and follow the mother either way).
+- Children asleep up the same tree as their mother: with it on, at least 30% of their sleeping steps up a tree; off, under 20% (off, a child of 4-8 picks its own tree).
+- Children's falls: with it on, at least 1 more than off on each seed (children of 2-4 now climb and sit by their own choice and can be out on a limb).
+- Children's deaths: all still die in both arms (child-trees does not touch the daytime ground deaths).
+- Deaths of everyone: within 4 of the off arm on each seed.

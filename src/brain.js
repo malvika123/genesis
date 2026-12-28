@@ -36,7 +36,8 @@ for (const k of [3, 4, 5, 11, 26]) FEAR_IN[IB + k] = 1; // pain, injury, darknes
 for (const k of [9, 11, 12, 13, 14, 15]) MEM_IN[IB + k] = 1; // loneliness, memories of water and food
 for (let j = 0; j < NM; j++) MEM_IN[IB + 27 + j] = 1; // what it was just thinking
 for (let i = HEAR; i < FIREIN; i++) WORD_IN[i] = 1; // voices, and what words sound like
-for (let i = ACALL; i < NI; i++) WORD_IN[i] = 1; // animals' calls, others pointing and looking
+for (let i = ACALL; i < SEEPT + 5; i++) WORD_IN[i] = 1; // animals' calls, others pointing and looking
+FEAR_IN[TREEIN] = FEAR_IN[TREEIN + 1] = 1; // being up off the ground, and a thin limb swaying under it
 WORD_IN[IB + 11] = 1;
 // the layout our ape-like ancestors start with: 1 unit in 8 fear, 1 in 8 memory, 1 in 16 sound and
 // words, the rest general

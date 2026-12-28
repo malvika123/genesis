@@ -532,6 +532,9 @@ function sense(a, x, night) {
   x[IB + 18] = a.cold;
   x[IB + 25] = a.heat;
   x[IB + 26] = a.rage;
+  // --child-trees (entry 434): touch and balance tell a body it is up off the ground, and whether what holds it is the solid crotch or a
+  // single limb that gives and sways under it. A raw feeling, not a label: what it means, the body learns (a fall, a night that passed).
+  if (SOC.childTrees && a.sp === 0 && a.up) { x[TREEIN] = 1; if (a.inTree && !heldWhenSlack(a)) x[TREEIN + 1] = 1; }
   x[FIREIN] = Math.min(1, fireNear(a.x, a.y) * 2 + (a.hand === 4 ? 0.3 : 0));
   // short-term memory: what its brain was doing a moment ago
   for (let j = 0; j < NM; j++) x[IB + 27 + j] = a.hm[j];
