@@ -7361,6 +7361,39 @@ on the ground. So the first question is why a child sleeps on the ground at nigh
 awake beside 10 of the 11. Five of the 11 were taken by cats that are extinct (Dinofelis, Homotherium, Megantereon), whose numbers at
 2.5 Ma rest on the fossil record, not on counts. **Data.** `data/findings/438-how-children-die/`.
 
+### 439. Small children: three bugs, and carrying to 4 keeps children of 2-4 with their mother 99% of the time; but most children killed had already lost their mother (28 Dec 2026)
+
+**Why (the owner).** "2 to 4 years is still small, shouldn't kids be cared for and not left alone by females?" At Gombe, infants ride on
+the mother (belly or back) more of the time than they walk until about 3.5-4.5 years (Lonsdorf et al. 2014, PLoS ONE 9:e99099, Table 1;
+the crossover is my arithmetic from its 6-month blocks), are weaned at 3-5, and at Ngogo share the mother's night nest for years after
+they can build one at about 3 (Am J Primatol 87:e70011, 2025). Here a mother carried to 2.
+**Three bugs found on the way, each fixed with a test that fails on the old code.**
+1. A hunter could pick a carried infant off its mother as a separate animal, at the easy rate, and leave her untouched: 10 of 11 tries at
+   children under 4 on seed 11 in 25 days. Now it meets the mother, as it already did up a tree (`tests/carried-not-picked.test.js`).
+2. Only the mother's latest young moves with her, but an older child under the carrying age was also counted as carried and held still:
+   with carrying to 4, children of 2 died of thirst 11 squares from their mother. Now only her latest is carried (same test file).
+3. The founding band gave each child to any woman old enough, with no spacing: a mother with children of 2.1 and 1.8, another with 8.1 and
+   7.8. Now a founding mother's children are at least this model's own birth interval apart (S.gest + S.cd, about 4.6 years; chimpanzees
+   5.2-5.7, foragers 3.2-4.1). A few more children start without a mother: mostly 15-17, a few 10-12, one of 5 (seed 13)
+   (`tests/founder-families.test.js`). The runs spoiled by bugs 2 and 3 are kept, labelled, in `spoiled-*/`.
+**Result after all three fixes** (real-world settings, 120 days; seed 11 has no child of 2-4, so its arms are identical; on seed 12 carrying
+to 3.5, 4 and 4.5 gave the same world).
+| seed 12 | carry to 2 | carry to 4 |
+|---|---|---|
+| children of 2-5 in their mother's square | 40% | 99% |
+| children who died / killed by a hunter / of those, mother already dead | 8 / 4 / 3 | 8 / 3 / 3 |
+| grown-ups' hunger and thirst deaths | 5 | 2 |
+| deaths of everyone / band ended | 25, day 107 | 25, day 100 |
+On seed 11 (all arms) 9 children died, 7 by hunters, 6 of them after their mother was dead; children of 5-8 had no living mother 49% of the
+time; on seed 12, 72% (carry 2).
+**Against the guesses written before.** With the fix alone, under-2s killed by a hunter 0-1 a seed: wrong (seed 11: 4, all after their
+mother died). Carrying to 4, children of 2-4 with their mother over 90%: right (99%). Under-4s killed by a hunter at most 1 a seed: right (1).
+Grown-ups' hunger and thirst up 0-4: wrong in direction (5 to 2).
+**What it means.** The care is now there: a small child stays on its mother. The children die because the mothers die: most children killed
+by a hunter had already lost her. So the question is no longer "why are the children alone" but "why are so many grown-ups killed" -
+14-18 deaths by hunters in a band of 25 in 3-4 months. Back to entry 429: leopards meet the apes 8-140 times as often as at Mpala.
+**Setting.** `'carry-age': 4` in `tools/real-world.js`. **Version.** branch patchy-rain, 28 Dec 2026. **Data.** `data/findings/439-carried-to-four/`.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
