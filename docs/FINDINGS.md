@@ -7050,6 +7050,34 @@ pattern, not the fault. The fault is the rate: baboons lost 0.02-0.03 a year, an
 still holds for chimpanzees; which of the two our hominins resemble at night is itself an open question.
 **Version.** branch patchy-rain, 28 Dec 2026. **Data.** `data/findings/422-alarm-bark/`, `data/findings/424-ground-sabres/` (existing results).
 
+### 429. How often a hunter comes close: a leopard meets one hominin 13 times per 100 days - 8 to 140 times what a leopard meets a baboon group at Mpala (28 Dec 2026)
+
+**Question (the owner: "measure hunter closer to band").** Isbell et al. 2018 (J Hum Evol 118, pp. 2-5, read) counted an encounter as a
+leopard within 160 m of a primate group, consecutive 15-minute GPS fixes counted once, per leopard per 100 days: baboon groups 0.09-1.7,
+vervet groups 1.3-7.7. The same measure here.
+**Method.** `data/findings/429-encounters/encounters.js`, seed 11, 60 days, entry 426's real world. A square is 250 m, so "close" is the
+same square (an upper bound on 160 m) or, wider, within one square (~375 m). "The group" is one tracked hominin (the oldest living
+grown one, as a collared animal stands for its group) or any hominin (wider than a real group, since the band spreads out).
+| per hunter per 100 days | one hominin, same square | (day / night) | one, within 1 sq | any hominin, same sq | any, within 1 sq | minutes per spell |
+|---|---|---|---|---|---|---|
+| Leopard (1,195 hunter-days, ~20 present) | **12.8** | 11.5 / 1.3 | 60.6 | 45.2 | 105.5 | 25 |
+| Hyena | 0.2 | 0.2 / 0 | 1.4 | 54.6 | 157.0 | 60 |
+| Sabre-tooth | 1.2 | 0 / 1.2 | 5.5 | 5.1 | 19.9 | 20 |
+| Dinofelis | 1.1 | 0.4 / 0.8 | 24.9 | 85.3 | 140.3 | 20 |
+| Homotherium | 2.4 | 1.4 / 1.0 | 15.2 | 29.5 | 80.0 | 147 |
+**Against the record.** A leopard meets one tracked hominin 12.8 times per 100 days, against 0.09-1.7 for a baboon group at Mpala - **8 to 140
+times as often** - and that is the narrower measure. With about 20 leopards present round a spread-out band, the tracked hominin meets a
+leopard about 2.6 times a day; a Mpala baboon group, with 4 collared leopards, about once in 25 days. Spells are short (25 minutes against
+about an hour by day at Mpala), and most leopard meetings here are by day (11.5 of 12.8), where Mpala's leopards avoided baboons.
+**Finding.** The gap is first in how often hunters come close, not only in what happens in the tree. Leopards here walk into the apes by
+day far more than real leopards walk into baboons; the night tree attacks (entry 428) are then the ones that succeed.
+**Next.** Find what brings leopards so close: how they move (any pull toward apes they sense: smell, sound, sight), how the zone places
+newcomers (2.5-4.5 km from a hominin), and whether hominins walk into them. Compare a leopard's daily path length and range with collared
+leopards (Isbell's 4 leopards, 24-34 kg).
+**Strength.** Moderate: one seed and 60 days, and the square makes "same square" a looser test than 160 m, which can only overstate
+closeness by a modest factor, not by 8-140.
+**Version.** branch patchy-rain, 28 Dec 2026. **Data.** `data/findings/429-encounters/` (encounters.js, out-seed11.txt).
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
