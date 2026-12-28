@@ -124,3 +124,91 @@ function limbLoad(dM, xM, kg) {
     strengthNm = (morPa * Math.PI * dM * dM * dM) / 32;
   return (kg * 9.81 * xM) / strengthNm;
 }
+
+// ---------------------------------------------------------------------------------------------------------------------------------
+// A body in a tree (--real-trees, entry 432). Steps 2-4 of docs/design/real-trees.md: where an ape is in its tree, and whether a
+// climbing hunter can get to it. Laws in LAWS.inTree; every number there has its source or is marked an assumption.
+
+// A limb's diameter at p m out from the fork: it thins as (length left to a virtual tip)^k (McMahon & Kronauer 1976), from its base
+// diameter at the fork to a twig of tipM at the crown's edge.
+function limbDiam(t, p) {
+  const I = LAWS.inTree,
+    k = LV(I.taperExp),
+    d0 = t.limbBaseM,
+    tip = Math.min(LV(I.tipM), d0 * 0.99),
+    L = t.limbReachM,
+    L0 = (L * Math.pow(tip / d0, 1 / k)) / (1 - Math.pow(tip / d0, 1 / k)); // the virtual tip beyond the real one
+  return d0 * Math.pow((L + L0 - Math.min(p, L)) / (L + L0), k);
+}
+// How many times over the limb is loaded at its weakest point by bodies [[kg, x m out], ...]: at each point p the bending moment of every
+// body beyond p (kg g (x - p)) against the wood's strength there (MOR pi d(p)^3 / 32, the one wood law). Under 1: it holds.
+function limbRatio(t, loads) {
+  const WG = LAWS.woodGreen,
+    G = LV(LAWS.subst.wood.density) / 1000,
+    mor = LV(WG.morKPaPerG) * 1000 * Math.pow(G, LV(WG.morExp));
+  let worst = 0;
+  const far = Math.max(...loads.map((l) => l[1]));
+  for (let p = 0; p < far; p += 0.05) {
+    let M = 0;
+    for (const [kg, x] of loads) if (x > p) M += kg * 9.81 * (x - p);
+    const d = limbDiam(t, p),
+      r = M / ((mor * Math.PI * d * d * d) / 32);
+    if (r > worst) worst = r;
+  }
+  return worst;
+}
+// The farthest out a body of kg can go on this limb, with others already on it, keeping the limb within its safety (LAWS.inTree.safety).
+function farthestOut(t, kg, others) {
+  const lim = 1 / LV(LAWS.inTree.safety);
+  let best = 0;
+  for (let x = 0.1; x <= t.limbReachM + 1e-9; x += 0.1) {
+    if (limbRatio(t, [...(others || []), [kg, x]]) > lim) break;
+    best = x;
+  }
+  return best;
+}
+// The tree an ape is in, from its absolute patch (kept on the ape as a.tr = [gxA, gzA], so it is the same tree whatever window is watched)
+function treeOf(a) {
+  if (!a.tr) return null;
+  const x = Math.floor(a.tr[0] / TREES.perSide) - (typeof OX !== 'undefined' ? OX : 0),
+    y = Math.floor(a.tr[1] / TREES.perSide) - (typeof OY !== 'undefined' ? OY : 0);
+  if (x < 0 || y < 0 || x >= W || y >= H) return null;
+  return treeAt(y * W + x, a.tr[0], a.tr[1]);
+}
+// An ape climbs: it looks at a few of the trees about it (LAWS.inTree.treesSeen) and takes the tallest, climbs to nest height, and goes
+// out along a limb as far as the wood holds it and whatever it carries. Sets a.tr, a.hM (m up), a.outM (m out along the limb), a.limb.
+function climbInto(a, kg) {
+  const ox = typeof OX !== 'undefined' ? OX : 0,
+    oy = typeof OY !== 'undefined' ? OY : 0,
+    i = a.y * W + a.x,
+    n = Math.round(LV(LAWS.inTree.treesSeen));
+  let best = null,
+    at = null;
+  for (let tries = 0, seen = 0; tries < 200 && seen < n; tries++) {
+    const u = (rnd() * TREES.perSide) | 0,
+      v = (rnd() * TREES.perSide) | 0,
+      gx = (ox + a.x) * TREES.perSide + u,
+      gz = (oy + a.y) * TREES.perSide + v,
+      t = treeAt(i, gx, gz);
+    if (!t) continue;
+    seen++;
+    if (!best || t.heightM > best.heightM) ((best = t), (at = [gx, gz]));
+  }
+  if (!best) return false;
+  a.tr = at;
+  a.limb = (rnd() * best.limbs) | 0;
+  a.hM = Math.max(best.firstBranchM, LV(LAWS.inTree.nestHeightShare) * best.heightM);
+  a.outM = farthestOut(best, kg, []);
+  return true;
+}
+// Can a climbing hunter (h, of kg hkg) get to an ape (o, with its carried young: okg) in its tree? It climbs the trunk and goes out along
+// the same limb as far as the limb holds both (the same safety as the ape keeps), and seizes it if the ape is within a strike of there.
+// The climb can wake a sleeper (LAWS.inTree.wake): awake, it has seen the hunter, and the --surprise law then tells a stalker it is detected.
+// Returns { reach, hx, ox } or null if the ape is not in a known tree.
+function treeReach(h, hkg, o, okg) {
+  const t = treeOf(o);
+  if (!t) return null;
+  const hx = farthestOut(t, hkg, [[okg, o.outM || 0]]),
+    reach = hx + LV(LAWS.inTree.strikeM) >= (o.outM || 0);
+  return { reach, hx, ox: o.outM || 0, t };
+}

@@ -1187,6 +1187,7 @@
         var get = function (f) {
             var x = new XMLHttpRequest();
             x.open('GET', f, false);
+            x.setRequestHeader('Cache-Control', 'no-cache'); // always this version of the engine, never a stale copy beside new page code (as ui/lab-worker.js does)
             x.send();
             if (x.status !== 200) throw new Error('could not load ' + f);
             return x.responseText;
@@ -1201,8 +1202,10 @@
     <script src="vendor/three.min.js"></script>
     <script src="ui/figtex.js"></script>
     <script src="ui/globe3d.js"></script>
-    <script src="ui/valley3d.js"></script>
-    <script src="ui/app.js?v=settle3"></script>
+    <script src="ui/valley3d.js?v=trees1"></script>
+    <script src="tools/experiment-core.js"></script>
+    <script src="tools/real-world.js"></script>
+    <script src="ui/app.js?v=trees2"></script>
     <dialog id="readme" aria-labelledby="rm-title">
       <div class="rm-body">
         <button class="rm-x" id="readme-close" aria-label="Close">Close</button>

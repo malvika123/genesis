@@ -605,3 +605,15 @@ One source of trees for the simulation and the page. Not yet used by any creatur
 | Main limbs | acacia 3, round-crowned 4; each limb's base = trunk / sqrt(n); reaches the crown's edge | Leonardo's rule, area kept at a fork, roughly (Eloy 2011, PRL 107:258101). **Assumption:** the number of limbs (the old drawing's) |
 | Kind | acacia on the open floor (3 in 4), round-crowned by rivers, on the plateau and 1 in 4 elsewhere | Hadar pollen has both (Bonnefille et al. 2004); the share is the old drawing choice, kept. **Assumption** |
 | Limb holding a weight | holds while kg x 9.81 x distance < MOR x pi d^3 / 32 | Beam bending; MOR from the one wood law `LAWS.woodGreen` at wood's derived density. Limbs taper, so using the base diameter far out overstates strength: step 3 must taper them |
+
+## A body in a tree (28 Dec 2026, entry 432, `--real-trees`, `LAWS.inTree`, `src/trees.js`)
+
+| What | Value (range) | Source and what is assumed |
+|---|---|---|
+| Height an ape settles at | 0.69 of the tree's height, at least the first branch (0.4-0.9) | Issa nests 12.15 m up in 17.69 m trees (Hernandez-Aguilar et al. 2013, Table I). A daytime flight up a tree uses the same height: **assumption** |
+| Which tree | the tallest of 8 it looks at in its square (1-25) | Savanna chimpanzees nest in trees taller than those around them (Hernandez-Aguilar et al. 2013). The 8: **assumption** |
+| How a limb thins | diameter as (length left to a virtual tip)^1.5 (1-2), down to a 1 cm twig at the crown edge (0.5-2 cm) | Elastic similarity in measured branches (McMahon & Kronauer 1976, J Theor Biol 59:443-466, via later papers); geometric 1, static stress 2. Twig size: **assumption** |
+| How far out a body goes | as far as the limb would hold 2 times its load (1-3), the same for ape and hunter | The bending law with the one wood law (`LAWS.woodGreen`), checked against chimpanzee nest branches: a 3-5 cm branch broke at about 530 at 1 m (Samson & Hunt 2014, PLoS ONE, Table 2; units not printed, N m fits), the law gives 490 for 4 cm. The safety factor: **assumption** (no measurement of how near animals load a branch) |
+| A hunter's strike on a limb | 1.0 m beyond where it stands (0.5-1.5) | **Assumption**: forelimb and head of a 45 kg leopard; no measurement found |
+| A sleeper wakes as a hunter climbs | 0.5 (0-1) | **Assumption**, tested at both ends: no measurement of how often a sleeping primate hears a climbing cat. Awake, it has seen the hunter, and `--surprise` (FitzGibbon 1994) applies |
+| Not modelled yet | several branches woven into one nest sharing the load (Samson & Hunt 2014: frame branches 4.1 +/- 1.1 cm, bent and interwoven); a minimum branch an ape can grip; falls hurting by height; a hunter coming from another limb or from below | Each is a gap: the first would let apes go farther out, the last two would let hunters reach more |

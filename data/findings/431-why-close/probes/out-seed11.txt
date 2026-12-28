@@ -1,0 +1,14 @@
+seed 11 days 30  leopard awake steps 20322  share of steps it changed square 0.91
+hominin day 4-12sq             n   6564  closer 0.25  away 0.23  bias (closer-away)/(closer+away) 0.04
+hominin day <=3sq              n   3154  closer 0.21  away 0.22  bias (closer-away)/(closer+away) -0.03
+hominin night 4-12sq           n   4071  closer 0.09  away 0.08  bias (closer-away)/(closer+away) 0.04
+hominin night <=3sq            n   1691  closer 0.07  away 0.11  bias (closer-away)/(closer+away) -0.19
+leopard fed day 4-12sq         n   2200  closer 0.35  away 0.27  bias (closer-away)/(closer+away) 0.13
+leopard fed day <=3sq          n   2146  closer 0.23  away 0.19  bias (closer-away)/(closer+away) 0.10
+leopard fed night 4-12sq       n   4810  closer 0.38  away 0.32  bias (closer-away)/(closer+away) 0.09
+leopard fed night <=3sq        n   4880  closer 0.19  away 0.20  bias (closer-away)/(closer+away) -0.04
+leopard hungry day 4-12sq      n    969  closer 0.32  away 0.28  bias (closer-away)/(closer+away) 0.07
+leopard hungry day <=3sq       n    104  closer 0.10  away 0.09  bias (closer-away)/(closer+away) 0.05
+leopard hungry night 4-12sq    n   2456  closer 0.38  away 0.38  bias (closer-away)/(closer+away) -0.01
+leopard hungry night <=3sq     n    215  closer 0.07  away 0.10  bias (closer-away)/(closer+away) -0.14
+awake leopards by distance to nearest hominin (squares 0..19+): 1.8 13.3 14.1 8.8 7.1 4.9 6.3 5.3 6.3 9.2 6.1 3.6 2.6 1.1 1.3 1.8 1.3 1.1 1.0 3.1

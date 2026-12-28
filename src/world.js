@@ -465,6 +465,7 @@ function buildWorld(cfg) {
   SOC.alarmPull = cfg.alarmPull ?? 3; // its strength (an assumption, the pain scream's 3; tested 1.5-6)
   SOC.lossStress = !!cfg.lossStress; // --loss-stress (entry 426): missing and grief raise stress, as fear and pain do
   SOC.contactCall = !!cfg.contactCall; // --contact-call (entry 425): a young one missing its mother, or a mother her young, is pulled to cry
+  SOC.realTrees = !!cfg.realTrees; // --real-trees (entry 432): an ape sits on a real limb of a real tree; a hunter reaches it only if the limb holds it near enough
   SOC.alarmCall = !!cfg.alarmCall; // --alarm-call (entry 421): an inborn call at a hunter in sight; a stalker called at gives up
   SOC.surprise = !!cfg.surprise; // --surprise (entry 420): a stalking hunter does not go at prey that has seen it, and moves elsewhere
   SOC.duskTree = !!cfg.duskTree; // --dusk-tree (entry 418): at falling light, a grown ape on the ground is drawn to the nearest climbable tree

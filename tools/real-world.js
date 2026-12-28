@@ -18,6 +18,11 @@
 // NEEDS_A_VALUE at the end, so the gap is visible instead of being filled with something invented.
 //
 // Copyright (c) 2026 Malvika Sen. MIT License.
+// Loads in Node (require) and in the browser (window.GenesisRealWorld), so the page runs this same world.
+(function (root, make) {
+  if (typeof module === 'object' && module.exports) module.exports = make();
+  else root.GenesisRealWorld = make();
+})(typeof self !== 'undefined' ? self : this, function () {
 
 // --- the world itself -------------------------------------------------------------------------------------------
 const WORLD = {
@@ -174,6 +179,7 @@ const ANIMALS = {
   'prey-map': true, // the land carries antelope and buffalo as kg per square
   'alarm-pull': 3, // the alarm call's pull: the pain scream's strength, the nearest inborn call we have (an assumption; tested 1.5-6, entry 421)
   'loss-stress': true, // missing and grief raise stress (monkey separation cortisol, Coe, Levine et al.; Engh et al. 2006; entry 426)
+  'real-trees': true, // an ape sits on a real limb of a real tree; a hunter gets only as far as the limb holds both (tree sizes: Alimo et al. 2026; nests: Hernandez-Aguilar et al. 2013; wood: Wood Handbook, checked against Samson & Hunt 2014; entry 432)
   'contact-call': true, // a lost young one, or a mother missing her young, cries (Plooij 1984; Cheney et al. 1996; Lingle & Riede 2014; entry 425)
   'alarm-call': true, // an inborn scream at a hunter in sight; a stalker called at gives up (Crockford et al. 2012; Zuberbuhler et al. 1999; entry 421)
   surprise: true, // a stalking cat does not go at prey that has seen it, and moves elsewhere (FitzGibbon 1994: detected cheetahs did not attack, under 1 in 8,926; entry 420)
@@ -366,4 +372,10 @@ const REAL_WORLD = { ...WORLD, ...PLANTS, ...BODY, ...ILLNESS, ...ANIMALS, ...MI
 // anything set to 0 or false above is a declared gap or a deliberate exclusion, not a setting to pass on
 const ON = Object.fromEntries(Object.entries(REAL_WORLD).filter(([, v]) => v !== 0 && v !== false));
 
-module.exports = { REAL_WORLD, ON, NEEDS_A_VALUE, CHOSEN_INSIDE_A_GAP, SETTLED_BY_EVIDENCE, WORLD, PLANTS, BODY, ILLNESS, ANIMALS, MIND, SOCIAL };
+// The world the current runs use (entries 398-432): the real world above plus the switches whose mechanism is built and tested but whose
+// strength is still an open number (NEEDS_A_VALUE: dusk-nest, hunger-law, give-up, company-km), and dig-net (off with no reason given,
+// in the budget). One place, so the page and the runs are the same world (the owner, 28 Dec 2026: "why simulation is different from ui?").
+const RUN_WORLD = { ...ON, 'dusk-nest': true, 'hunger-law': true, 'dig-net': true, 'give-up': true, 'company-km': 0 };
+
+return { REAL_WORLD, ON, RUN_WORLD, NEEDS_A_VALUE, CHOSEN_INSIDE_A_GAP, SETTLED_BY_EVIDENCE, WORLD, PLANTS, BODY, ILLNESS, ANIMALS, MIND, SOCIAL };
+});

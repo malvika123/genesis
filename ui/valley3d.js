@@ -696,12 +696,20 @@
       sp.material.needsUpdate = true;
       const s = a.sp === 0 ? HOM : ANI;
       let [X, Z] = a.asleep || a.up ? [px + 0.5, pz + 0.5] : pushFromTrees(px + 0.5, pz + 0.5);
+      // --real-trees: up a tree it is where the simulation holds it - on its own tree, out along its limb, at its height
+      const inT = a.up && a.tr && typeof treeOf === 'function' ? treeOf(a) : null;
+      if (inT) {
+        const ang = inT.yaw + ((a.limb || 0) * 2 * Math.PI) / inT.limbs;
+        X = Math.floor(a.tr[0] / NT) - ox() + inT.u + Math.cos(ang) * (a.outM || 0) * M;
+        Z = Math.floor(a.tr[1] / NT) - oy() + inT.v + Math.sin(ang) * (a.outM || 0) * M;
+      }
       let y = ground(X, Z);
       const ci = idx(Math.round(a.rx), Math.round(a.ry));
       if (water[ci])
         y -= (deep[ci] ? 0.78 : 0.3) * s * 0.82; // in water the body is in it, not on it
+      else if (inT) y += (a.hM || 4) * M; // its real height in its tree (--real-trees)
       else if (a.up)
-        y += 4 * M; // asleep up a tree: in the crown (about 4 m up)
+        y += 4 * M; // up a tree without --real-trees: drawn in the crown, about 4 m up (drawing only, not simulated)
       else {
         const lift = a.sp === 0 && typeof carried === 'function' && carried(a) ? (a.asleep ? 0.06 : 0.27) * s * 0.7 : 0,
           bob = a.moving && !a.asleep && a.sp === 0 ? Math.abs(Math.sin(a.ph || 0)) * 0.02 * s : 0;

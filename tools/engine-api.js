@@ -12,7 +12,8 @@ return {
   setSeed, reset, sim, ov: () => ({ OX, OY, OVSEED, OVSHIFTS }), openAltAt: (X, Y) => openAltAt(X, Y), shiftWindow, maybeShiftWindow, windowArrays, era: () => ERA, word, interpret, mind, child, mk, gene, perceive, newPerception, testScore, iqTable, probe, replay, remember, forward, NM, NA, NH, OI, hOf, grownUnits, prune, connections, regionOf,
   idx, inb, dxw, isNightAt, tempAt, cellTemp, updateClimate, iced, liquid, growth, coldOf, heatOf, W, H,
   forest: () => ({ tree, fruit, fkind, tcap, meanTemp, cover }),
-  trees: () => ({ treesIn, treeAt, limbLoad, TREES }),
+  laws: () => LAWS, // for sensitivity runs: set one law's value (its .v) inside its own range, to test an unknown at both ends
+  trees: () => ({ treesIn, treeAt, limbLoad, TREES, limbDiam, limbRatio, farthestOut, treeOf, climbInto, treeReach }),
   wx: () => ({ MOISTY, HUM, CLD, RAIN, MOIST, PUD, PW, SPRING, SAND, SUB, SEEP, TH, PANS, CONV, THUNDER, STRIKES, TOPS, CURE, WDEEP, SHELL, LOOSE, FALLEN, FRKIND, PITH, MOSQ, MOSQE, MOSQI, SNAKE, SNAKET, capacity, wetness, drinkable }),
   setTick: (t) => { tick = t; updateClimate(); },
   whisper: (a, text) => { a.wh = text; },

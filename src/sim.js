@@ -1495,9 +1495,14 @@ function sim() {
     if (a.sp === 0 && ERA === 'hominin' && SOC.trees) {
       const here = idx(a.x, a.y);
       if (baby) a.up = !!(a.mom && a.mom.up && a.mom.x === a.x && a.mom.y === a.y && tree[here] >= SOC.treeMin);
+      if (baby && a.up && SOC.realTrees) ((a.tr = a.mom.tr), (a.hM = a.mom.hM), (a.outM = a.mom.outM), (a.limb = a.mom.limb)); // --real-trees: a clinging infant is where its mother is
       else if (act === A_CLIMB) {
         if (!a.up && tree[here] >= SOC.treeMin) {
           a.up = true;
+          if (SOC.realTrees) { // --real-trees (entry 432): it climbs a real tree, to nest height, and out along a limb as far as the wood holds it and what it carries
+            const ck = carriedBy(a);
+            if (climbInto(a, bodyKg(a) + (ck ? bodyKg(ck) : 0))) used('realTrees');
+          }
           { const c = SOC.climbPhys && a.sp === 0 ? climbCost(a) : 0.2; { const e0_ = a.e; a.e -= c; el(a, a.e - e0_, 1093); } ledgerWork(a, c); if (SOC.workHeat > 0 || SOC.bodyHeat) a.wk = (a.wk || 0) + c; } // climbing is work (--climb-physics, entry 237: lifting the body to a nest, from physics)
           did(a, 'tree');
           if (!firsts.tree) {
@@ -2390,6 +2395,37 @@ function sim() {
           globalThis.__CONF = (globalThis.__CONF || 0) + 1; // diagnostics only: how often it happened
         }
       }
+      // --real-trees (entry 432): an ape up a tree is not simply 'taken by a climber'. The hunter climbs the trunk and goes out along the ape's
+      // limb only as far as the limb holds both of them (the bending law, the same safety the ape keeps); it seizes the ape only if that is
+      // within a strike. The climb may wake a sleeper (sound of claws, the tree moving): awake, the ape has seen it, and a stalker that has
+      // been seen gives up (--surprise, FitzGibbon 1994). Out of reach, the hunter passes it by, as it passes by any hominin it leaves alone.
+      if (SOC.realTrees && t && a.sp === 2 && t.sp === 0 && t.up && climbs(a)) {
+        used('realTrees:weighed');
+        const who = carried(t) && t.mom.up ? t.mom : t,
+          ck = carriedBy(who),
+          R = who.tr ? treeReach(a, bodyKg(a), who, bodyKg(who) + (ck ? bodyKg(ck) : 0)) : null;
+        if (R) {
+          const TS = globalThis.__TREES;
+          if (TS) { TS.tries = (TS.tries || 0) + 1; if (t.asleep) TS.asleep = (TS.asleep || 0) + 1; }
+          if (t.asleep && rnd() < LV(LAWS.inTree.wake)) {
+            for (const o of [t, who, ck]) if (o) ((o.asleep = false), (o.sawH = tick));
+            used('realTrees:woke');
+            if (TS) TS.woke = (TS.woke || 0) + 1;
+          }
+          if (!R.reach) {
+            used('realTrees:outOfReach');
+            if (TS) TS.outOfReach = (TS.outOfReach || 0) + 1;
+            t.ev[0] = 'a ' + a.S.n.toLowerCase() + ' climbed its tree on day ' + dn + ' but the limb would not hold it near enough (' + R.ox.toFixed(1) + ' m out; it got to ' + R.hx.toFixed(1) + ' m)';
+            if (SOC.passFix) a.homCd = tick + SOC.passCd; else a.kcd = SOC.passCd;
+            t = null;
+          } else if (SOC.surprise && a.S.stalk && !t.asleep && t.sawH === tick) {
+            used('surprise');
+            if (TS) TS.detected = (TS.detected || 0) + 1;
+            a.spotT = tick; a.spotX = t.x; a.spotY = t.y;
+            t = null;
+          } else if (TS) TS.reached = (TS.reached || 0) + 1;
+        }
+      }
       // Hunters take primates less than their share of the available prey (Hayward et al. prey-preference papers: leopard 2.8% of kills against 5.1% of prey, ratio 0.55; spotted hyena 0.75% against 26.1%, ratio 0.03): a try at a hominin is dropped with chance 1 - homAvoid (--hom-avoid)
       // --hom-try X (entry 151): of the tries at a hominin that remain, only this share go ahead (a calibration of an unknown, the hunters' stalking, against the real attack rate on chimpanzees)
       if (globalThis.__ENC && t && a.sp === 2 && t.sp === 0) { const e = globalThis.__ENC[a.id + ':' + t.id + ':' + ((tick / DAY) | 0)]; if (e) e.chose = (e.chose || 0) + 1; } // diagnostics (entry 412)
@@ -3096,7 +3132,7 @@ const actCost = (a, extraX, secs) => (a.S.dE * BURN(a) * ((extraX * secs) / 8640
 function climbCost(a) {
   const ck = SOC.carry ? carriedBy(a) : null,
     kg = bodyKg(a) + (ck ? bodyKg(ck) : 0),
-    kcal = (kg * 9.81 * SOC.nestM) / 0.25 / 4184,
+    kcal = (kg * 9.81 * (SOC.realTrees && a.hM ? a.hM : SOC.nestM)) / 0.25 / 4184, // --real-trees: to the height it really climbed
     day = SOC.pal * 70 * bodyKg(a) ** 0.75;
   return a.S.dE * BURN(a) * (kcal / day);
 }

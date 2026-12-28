@@ -783,6 +783,17 @@ const LAWS = (() => {
       12
     )
   };
+  // A body in a tree (--real-trees, entry 432; docs/design/real-trees.md steps 2-4). Where an ape sits in a tree and whether a climbing
+  // hunter can reach it follow from the tree (src/trees.js), the weights and the bending law, not from a flag.
+  const inTree = {
+    nestHeightShare: v(0.69, 'how high in its tree an ape settles, as a share of the tree height: savanna chimpanzee nests at Issa 12.15 m up in trees 17.69 m tall (Hernandez-Aguilar, Moore & Stanford 2013, Table I p. 983). Nests, chosen for sleeping; for a daytime flight it is an assumption', 0.4, 0.9),
+    taperExp: v(1.5, 'how a limb thins toward its tip: diameter goes as (length from the tip)^k; k 1.5 is elastic similarity, which McMahon & Kronauer 1976 (J Theor Biol 59:443-466) found in measured branches with a virtual tip; geometric similarity is 1, static-stress similarity 2', 1, 2),
+    tipM: v(0.01, 'the diameter of the twigs at a crown edge, m, where the limb ends (it sets the virtual tip): an assumption, 0.5-2 cm', 0.005, 0.02),
+    safety: v(2, 'how many times over a body keeps a limb from breaking: it goes out only where the limb could hold this many times its load. No measurement of how close animals load a branch was found: an assumption, the same for every body (ape and hunter), tested at both ends. Tree branches are built with safety factors of about 2-4 against their own loads', 1, 3),
+    strikeM: v(1.0, 'how far a hunter on a limb can reach to seize an ape beyond where it stands, m: forelimb and head of a 45 kg leopard; no measurement found: an assumption', 0.5, 1.5),
+    wake: v(0.5, 'the chance a sleeping ape wakes as a hunter climbs its tree, from the sound of claws on bark and the tree moving: no measurement found, an assumption tested at both ends (0: never, 1: always)', 0, 1),
+    treesSeen: v(8, 'how many trees in its square an ape compares when it picks one to climb, taking the tallest (savanna chimpanzees nest in trees taller than those around: Hernandez-Aguilar et al. 2013): an assumption', 1, 25),
+  };
   const nest = {
     startLux: v(
       8000,
@@ -815,7 +826,7 @@ const LAWS = (() => {
       1
     )
   };
-  return deep({ phys, fall, fruitKinds: FRUITKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness, attract, light, nest, hunger, forage });
+  return deep({ phys, fall, fruitKinds: FRUITKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness, attract, light, nest, inTree, hunger, forage });
 })();
 const LV = (o) => o.v; // the value of a law entry
 // which areas run under the laws (--laws, and --laws-mask to switch areas one at a time for attribution tests): body 1, food 2,

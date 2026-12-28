@@ -624,6 +624,7 @@ function doingText(a) {
     now +
     call +
     (a.up ? (SOC.duskNest && !a.asleep && duskK(a) >= 1 && knows(a) ? ', up a tree, keeping its nest for the night' : ', up a tree') : '') +
+    (a.up && SOC.realTrees && a.tr && typeof treeOf === 'function' && treeOf(a) ? ' (' + treeOf(a).heightM.toFixed(0) + ' m tall, ' + (a.hM || 0).toFixed(0) + ' m up, ' + (a.outM || 0).toFixed(1) + ' m out on a limb about ' + Math.round(100 * limbDiam(treeOf(a), a.outM || 0)) + ' cm thick)' : '') +
     (SOC.duskNest && a.sp === 0 && !a.up && !a.asleep && duskK(a) > 0 && knows(a) ? (tree[i] >= SOC.treeMin ? ', dusk is falling: it wants to climb this tree for the night' : ', dusk is falling: it wants to reach the trees for the night') : '') +
     ', ' +
     placeOf(a) +
@@ -1832,7 +1833,7 @@ function drawPerson(g, a, X, Y, k, gr, col) {
   const ape = typeof ERA !== 'undefined' && ERA === 'hominin',
     h = (5.5 + 6 * gr) * k * (ape ? 0.85 : 1) * (SOC.bodyModel && a.sp === 0 ? Math.cbrt(a.g.sz ?? 1) : 1), // full height (with the body model: taller or shorter by inherited size)
     // build (with the body model): broader with muscle, thinner when poorly fed: widths of body and limbs
-    bd = SOC.bodyModel && a.sp === 0 ? clamp(0.78 + 0.22 * (a.msc ?? 1) + 0.12 * ((a.g.st ?? 1) - 1), 0.7, 1.3) * (0.82 + 0.18 * clamp(((a.eAvg ?? a.e) - 20) / 50, 0, 1)) : 1,
+    bd = SOC.bodyModel && a.sp === 0 && (a.eAvg ?? a.e) !== undefined ? clamp(0.78 + 0.22 * (a.msc ?? 1) + 0.12 * ((a.g.st ?? 1) - 1), 0.7, 1.3) * (0.82 + 0.18 * clamp(((a.eAvg ?? a.e) - 20) / 50, 0, 1)) : 1,
     tone = a.skv ?? skinOf(a),
     skin = ape ? '#4a3526' : skinCol(tone),
     shade = ape ? '#33241a' : skinCol(tone, 0.22),
@@ -3482,7 +3483,18 @@ const readCfg = () => ({
   fromPage: true, // the page's checkbox may turn the prey map off (the runner's preyMap default of false does not)
   earth: $('land').value === 'earth',
   sapiens: $('era').value === 'sapiens',
+  ...realWorldCfg(),
 });
+// The valley page runs the same world as the experiments (the owner, 28 Dec 2026: "why simulation is different from ui? it shouldn't be"):
+// every setting the run world (tools/real-world.js RUN_WORLD) changes from its default is set here too, over the form's own switches.
+function realWorldCfg() {
+  if (!VALLEY_MODE || typeof GenesisExperiment === 'undefined' || typeof GenesisRealWorld === 'undefined') return {};
+  const base = GenesisExperiment.fromArgs({}).cfg,
+    rw = GenesisExperiment.fromArgs(GenesisRealWorld.RUN_WORLD).cfg,
+    out = {};
+  for (const k of Object.keys(rw)) if (JSON.stringify(rw[k]) !== JSON.stringify(base[k])) out[k] = rw[k];
+  return out;
+}
 // What's happening: the latest events float over the world, newest on top; new ones pop in and glow
 // for a moment. It can be folded away; folded, it counts what you've missed.
 let feedTop = null,

@@ -1,0 +1,4 @@
+Written after seed 11's first result (91% out of reach, predator deaths 21 -> 19) and before the end runs (28 Dec 2026):
+- With strikeM 1.5 (a longer reach) the share out of reach falls to 60-85%; with 0.5 it rises over 95%.
+- safety 1 (both load a limb to breaking) changes the out-of-reach share by less than 10 points, since ape and hunter both go farther.
+- In every arm predator deaths stay within 15% of the off arm (21), because most deaths happen on the ground.
