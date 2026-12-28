@@ -517,3 +517,13 @@ places, different times. A 3-year, 10-site study (USGS-listed, "lions and leopar
 effects"): lions kill leopards but leave no trace on where or when leopards move. Madikwe: no lion-leopard partitioning. So "a leopard
 keeps away from bigger hunters" is contested: small at most. Lions at 2.5 Ma in East Africa: the record is a few late Pliocene finds, and
 the oldest Panthera (P. principialis, Laetoli, 3.7 Ma) was once called lion; nothing found for Hadar.
+
+### Wound healing and care: what is measured (search summaries, 29 Dec 2026; not read in full)
+
+Wild male anubis baboons in Kenya: median healing 13 days over 16 measured wounds; larger wounds took longer, a knocked-off scab set it
+back; wounds under 800 mm2 had little effect on survival (PLoS ONE 2018, PMC6177146). Across vervets, Sykes' monkeys, baboons and
+chimpanzees healing rates did not differ, about 0.6 mm a day, wild baboons the same as captive ones; humans about 0.25 mm a day (an
+inter-species comparison, Montpellier). Bite wounds in people: 15-20% of dog bites become infected (AAFP review 2001), cleaning is
+recommended but no measured reduction was found. Saliva closes scratch wounds in cell culture through histatins (Oudhoff et al. 2008,
+FASEB J), and helps in rodent models; no clinical evidence that licking speeds healing. Boesch 1991 saw chimpanzees clean and lick wounds
+and wrote that this healed head and back wounds fast, an observation without a comparison.

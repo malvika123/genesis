@@ -7529,6 +7529,30 @@ several factors of about two each, found in entries 437-443: leopards gather nea
 2x a savanna estimate), a 250 m square makes a meeting wider than a real one, and a try kills 24-30% here against 9-18% at Taï.
 **Data.** `data/findings/444-in-touch/`.
 
+### 445. Why a try kills more often here than at Taï: two-thirds of the grown-ups killed were already wounded - but the wounds heal at a real pace, so wound care would not change it much (29 Dec 2026; from entry 440's records and reading, no run)
+
+**Why.** Entry 444: a try kills 24-30% of the time here against 9-18% at Taï (Boesch 1991). The strike chance itself is set from Taï (0.18
+awake; 0.35 asleep or young, an assumption).
+**From entry 440's 78 tries at grown-ups (run world, seeds 11 and 12).**
+| | tries | killed |
+|---|---|---|
+| awake, on the ground | 25 | 9 (36%) |
+| asleep, on the ground | 18 | 7 (38%) |
+| up a tree | 35 | 5 (14%) |
+| at full health (100) | 19 | 4 (21%) |
+| already hurt (health under 50) | 24 | 14 (58%) |
+| awake, on the ground, health 50 or more | 18 | 4 (22%) |
+A healthy grown-up dies in about one try in five, near Taï; 14 of the 21 killed were already hurt, and 6 of those were worn down by bites.
+**Wound care, checked before building (the owner: provide the equipment, let them decide).** Boesch 1991 (pp. 225-226) saw a wounded female
+tended by at least 15 for two hours and escorted by at least 5 for four more, wounds cleaned and licked, care given for up to two months.
+But the healing here (health +0.05 a step when fed and watered: about 16 days from 25 to 100) is close to wild baboons' median of 13 days
+(PLoS ONE 2018), and nothing measured shows cleaning or licking shortens it in primates (saliva helps only in cell culture and rodents;
+bite infection is 15-20% in people). So wounds stay open about as long as real ones; the apes are wounded again because they are attacked
+again within that time, about once a month (entry 440). Wound care goes to the BACKLOG as equipment (a wound that can be dirtied and
+cleaned), not as a fix.
+**Next.** A hunter here can take an ape anywhere in the 3 x 3 squares round it (up to about 350 m away, 0.56 km2) in one 15-minute step: how
+that compares with a real leopard's stalk and rush is the next thing to check.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
