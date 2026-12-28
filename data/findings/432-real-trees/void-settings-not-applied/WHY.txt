@@ -1,0 +1,1 @@
+These runs are void: the law settings did nothing (the laws are frozen, and the run script's change was silently ignored) and --real-trees still climbed only at 40% cover (the registry default 0.4 pinned it). Every arm came out identical to the first version. Both fixed with tests on 28 Dec 2026 (tests/real-trees.test.js).

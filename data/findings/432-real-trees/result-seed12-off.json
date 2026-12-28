@@ -1,0 +1,63 @@
+{
+ "seed": 12,
+ "on": false,
+ "endedDay": 94,
+ "alive": 0,
+ "deaths": {
+  "killed by a predator": 21,
+  "thirst": 1,
+  "hunger": 3
+ },
+ "kidDeaths": [
+  {
+   "day": 14,
+   "ageY": 6.69,
+   "cause": "killed by a predator"
+  },
+  {
+   "day": 17,
+   "ageY": 3.19,
+   "cause": "killed by a predator"
+  },
+  {
+   "day": 22,
+   "ageY": 6.18,
+   "cause": "killed by a predator"
+  },
+  {
+   "day": 36,
+   "ageY": 6.78,
+   "cause": "thirst"
+  },
+  {
+   "day": 39,
+   "ageY": 7.65,
+   "cause": "killed by a predator"
+  },
+  {
+   "day": 53,
+   "ageY": 4.45,
+   "cause": "killed by a predator"
+  },
+  {
+   "day": 60,
+   "ageY": 2,
+   "cause": "killed by a predator"
+  },
+  {
+   "day": 93,
+   "ageY": 5.6,
+   "cause": "killed by a predator"
+  }
+ ],
+ "trees": {},
+ "upKilledOrBitten": {
+  "attacks": 9,
+  "killed": 9
+ },
+ "sitting": null,
+ "used": {
+  "surprise:weighed": 114566,
+  "surprise": 2666
+ }
+}

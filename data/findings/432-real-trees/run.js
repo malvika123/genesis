@@ -9,8 +9,8 @@ const SET = { 'dusk-nest': true, 'hunger-law': true, 'dig-net': true, 'give-up':
 const LAWSET = (process.argv[5] || '').split(',').filter(Boolean).map((kv) => kv.split('=')); // e.g. safety=1,strikeM=0.5 (LAWS.inTree, within each range)
 const OUT = __dirname + '/result-seed' + SEED + (ON ? '-on' : '-off') + (LAWSET.length ? '-' + LAWSET.map(([k, v]) => k + v).join('-') : '') + '.json';
 globalThis.__USED = {}; globalThis.__TREES = {};
+globalThis.__LAWSET = Object.fromEntries(LAWSET.map(([k, v]) => ['inTree.' + k, +v])); // set before the engine is built: the laws freeze when they are made
 const E = createEngine({ valley: V, yearDays: 365 }); E.setSeed(SEED);
-for (const [k, v] of LAWSET) { const L = E.laws().inTree[k]; if (!L || +v < L.lo || +v > L.hi) throw new Error('inTree.' + k + ' = ' + v + ' is outside its range'); L.v = +v; }
 E.reset({ ...X.fromArgs({ ...R.ON, ...SET }).cfg, valley: true, openValley: true, people: 25, spinupDays: 0 });
 const LIVING = new Set(), KID = [], UP = { steps: 0, hM: 0, outM: 0 };
 let prevD = {}, day = 0, upAttacks = 0, upKilled = 0;

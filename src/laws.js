@@ -826,7 +826,18 @@ const LAWS = (() => {
       1
     )
   };
-  return deep({ phys, fall, fruitKinds: FRUITKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness, attract, light, nest, inTree, hunger, forage });
+  const ALL = { phys, fall, fruitKinds: FRUITKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness, attract, light, nest, inTree, hunger, forage };
+  // A sensitivity run may set an unknown inside its own range before the laws are frozen (entry 432): globalThis.__LAWSET = { 'inTree.wake': 0 }.
+  // Outside its range, or on a number that is not a law entry, it refuses. Frozen afterwards, as always. Normal runs and the page never set it.
+  const LS = typeof globalThis !== 'undefined' && globalThis.__LAWSET;
+  if (LS)
+    for (const [path, val] of Object.entries(LS)) {
+      const L = path.split('.').reduce((o, k) => (o ? o[k] : undefined), ALL);
+      if (!L || typeof L.v !== 'number') throw new Error('__LAWSET: ' + path + ' is not a law entry');
+      if (!(+val >= L.lo && +val <= L.hi)) throw new Error('__LAWSET: ' + path + ' = ' + val + ' is outside its range ' + L.lo + '-' + L.hi);
+      L.v = +val;
+    }
+  return deep(ALL);
 })();
 const LV = (o) => o.v; // the value of a law entry
 // which areas run under the laws (--laws, and --laws-mask to switch areas one at a time for attribution tests): body 1, food 2,
