@@ -7042,6 +7042,12 @@ on why our apes are attacked 100 times too often.
 whether, and how often, leopards take apes from night nests (the nest-height papers in full; Boesch & Boesch-Achermann 2000; *Man the
 Hunted* ch. 4). Whether early hominins nested like chimpanzees is itself unknown: if contested, test both ends.
 **Strength.** Strong for the pattern (351 attacks); the comparison rests on an absence of reports, which is weaker than a measured rate.
+**CORRECTION, same day.** I wrote this without checking my own reading notes. Isbell et al. 2018 (J Hum Evol 118:1-13, read 27 Dec; notes in
+`docs/REVIEW-AND-READING-DEBT.md`) found at Mpala that 3 of 4 baboons killed by leopards died at night and all 4 at their sleeping sites, and
+the authors expect early hominins to have been hunted the same way. So for savanna-woodland primates, night in the trees is the real
+pattern, not the fault. The fault is the rate: baboons lost 0.02-0.03 a year, and a leopard came within 160 m of a baboon group only
+0.09-1.7 times per 100 days (pp. 4-5, 8). The next measure is Genesis's encounter rate against that. The chimpanzee comparison above
+still holds for chimpanzees; which of the two our hominins resemble at night is itself an open question.
 **Version.** branch patchy-rain, 28 Dec 2026. **Data.** `data/findings/422-alarm-bark/`, `data/findings/424-ground-sabres/` (existing results).
 
 ## Open questions (next tests)
