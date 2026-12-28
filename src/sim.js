@@ -2383,7 +2383,11 @@ function sim() {
             break;
           }
       }
-      const canTake = (o) => Math.abs(dxw(o.x - a.x)) <= 1 && Math.abs(o.y - a.y) <= 1 && edible(a, o) && (!o.up || climbs(a)) && !(a.alarmedT === tick && !o.asleep) && !(spotted(o) && ((a.spotT = tick), (a.spotX = o.x), (a.spotY = o.y), used('surprise'), globalThis.__SUR && (globalThis.__SUR[o.sp === 0 ? 'hom' : 'other'] = (globalThis.__SUR[o.sp === 0 ? 'hom' : 'other'] || 0) + 1), true)) && !(SOC.passFix && a.sp === 2 && o.sp === 0 && tick < (a.homCd || 0)) && !(SOC.noBigAtk && a.sp === 0 && o.sp === 1 && o.S.mass && preyKg(o) > SOC.maxPreyKg);
+      // FIX 28 Dec 2026 (entry 439): an infant clinging to its mother is not a separate animal for a hunter to pick. Before, the pick ran over
+      // every body in reach, so a cat took a carried infant off a sleeping mother's belly at the easy rate and left her untouched: 10 of the
+      // 11 tries at children under 4 on seed 11 were at infants being carried. The tree case already met the mother first (below); now the
+      // ground does too: the hunter meets the mother, with the infant on her.
+      const canTake = (o) => !(a.sp === 2 && o.sp === 0 && carried(o)) && Math.abs(dxw(o.x - a.x)) <= 1 && Math.abs(o.y - a.y) <= 1 && edible(a, o) && (!o.up || climbs(a)) && !(a.alarmedT === tick && !o.asleep) && !(spotted(o) && ((a.spotT = tick), (a.spotX = o.x), (a.spotY = o.y), used('surprise'), globalThis.__SUR && (globalThis.__SUR[o.sp === 0 ? 'hom' : 'other'] = (globalThis.__SUR[o.sp === 0 ? 'hom' : 'other'] || 0) + 1), true)) && !(SOC.passFix && a.sp === 2 && o.sp === 0 && tick < (a.homCd || 0)) && !(SOC.noBigAtk && a.sp === 0 && o.sp === 1 && o.S.mass && preyKg(o) > SOC.maxPreyKg);
       let t = null;
       if (SOC.fairPick) {
         used('fairPick');
@@ -2535,7 +2539,7 @@ function sim() {
           let n1 = 0, n3 = 0;
           for (const o of ag) if (o !== t && o.sp === 0 && !o.dead && !o.gone && o.age >= o.S.mat) { const d = Math.max(Math.abs(dxw(o.x - t.x)), Math.abs(o.y - t.y)); if (d <= 1 && !o.asleep) n1++; if (d <= 3) n3++; }
           pkc = { day: (tick / DAY) | 0, hour: +(((tick % DAY) / DAY) * 24).toFixed(2), night: isNightAt(t.x) ? 1 : 0, asleep: t.asleep ? 1 : 0, up: t.up ? 1 : 0,
-            awakeAdultsNear1: n1, adultsWithin3: n3, hunter: a.S.n, pack: help, victimAge: +(t.age / TY).toFixed(1), victimHp: +t.hp.toFixed(0), victimKg: +bodyKg(t).toFixed(0), res: 'pending',
+            awakeAdultsNear1: n1, adultsWithin3: n3, hunter: a.S.n, pack: help, victimAge: +(t.age / TY).toFixed(1), carried: carried(t) ? 1 : 0, momAsleep: carried(t) && t.mom.asleep ? 1 : 0, victimHp: +t.hp.toFixed(0), victimKg: +bodyKg(t).toFixed(0), res: 'pending',
             name: t.name, fem: t.sex ? 1 : 0, founder: t.found ? 1 : 0, x: t.x, y: t.y, act: t.act, e: +t.e.toFixed(0), w: +t.w.toFixed(0), fear: +(t.fear || 0).toFixed(2),
             localHour: +((((tick % DAY) / DAY + 0.5) % 1) * 24).toFixed(1) }; // entry 410: who, where, doing what (the valley clock: local = tick/DAY + 0.5)
           globalThis.__PK.push(pkc);

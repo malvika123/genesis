@@ -1,0 +1,9 @@
+Entry 439: after the fix that stops hunters picking a carried infant off its mother, carrying to 2 years (as before) against 4 years
+(Lonsdorf et al. 2014, Gombe, Table 1: infants ride more than they walk until about 3.5-4.5). Seeds 11 and 12, 120 days; ends 3.5 and 4.5 on
+seed 11. Written 28 Dec 2026 before the runs.
+
+- With the fix alone (carry 2), children under 2 killed by a hunter fall to 0-1 per seed (entry 438: 4 on seed 11), and mothers of infants
+  killed by a hunter rise by 0-3.
+- Carrying to 4: children of 2-4 in their mother's square rise to over 90% (entry 436: 49% of 2-5 on seed 12), and children under 4 killed
+  by a hunter are at most 1 per seed.
+- Carrying to 4 costs the mothers: grown-up deaths of hunger or thirst rise by 0-4 per seed against carry 2.
