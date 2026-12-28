@@ -2563,6 +2563,13 @@ persistence (animal temperament studies; human twin estimates of grit, recalled 
 
 ## Real trees: what is left (entry 432, 28 Dec 2026)
 
+- **Who is who is given, not recognised (the owner, 28 Dec: "they have no face, then how will the kids recognise each other").**
+  The senses mark mother, own child and own mother's child by the program's own link (senses.js: o === a.mom, o.mom === a), and
+  bonds, copying and grief all key on that link. Only the skill of seeing a kind (perception channel 7, 'the mother') is learned.
+  Real apes recognise individuals by face, voice and smell; chimpanzees match unfamiliar mothers to their sons' faces, so faces
+  carry family likeness (Parr & de Waal 1999, Nature; replicated with human judges, Vokey et al. 2004). voiceGenes already give
+  each a voice. Build: inherited face traits (and a smell), drawn on the page; a child ties a face and voice to what that one
+  does for it (fed, carried, groomed); mix-ups at a distance and in the dark; family likeness inherited, so it can be seen.
 - **Falls borrow a nest-sleeper's rate (found 28 Dec, the owner: "why don't they fall while sleeping?").** --falls-real gives every
   sleeper up a tree the wild chimpanzee rate (LAWS.illness.fallPerNight, about one fall in 9 years), and chimpanzees sleep in NESTS.
   So a hominin sitting on a bare limb falls as rarely as a chimpanzee lying in a nest, and every fall costs 12 hp whatever the height.
