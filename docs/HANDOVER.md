@@ -1,5 +1,17 @@
 # Handover — read this first
 
+## Update, 28 Dec 2026 night (entries 425-427; branch patchy-rain)
+
+- **The owner's ladder** is in `docs/MASTER-PLAN.md` (grow up, learn, tradition, meaningful calls, care and grief). Step 1, generations, is
+  blocked by predation: all 8 founder children die in every world, the band is gone in 95-225 days, before any birth.
+- **On in the real world now:** `--contact-call` (425: a lost young one or a mother missing her young cries) and `--loss-stress` (426:
+  missing and grief raise stress). Neither changes who dies.
+- **Do not build "hunters follow prey" as planned** (427): Carbone & Gittleman and Hayward both fit the zone's 6.8 leopards per 100 km2 to its
+  392 kg/km2. Next: the ape community size and density each leopard hunts among (Tai; 2.5 Ma hominins), and why primates are 2-4x their real
+  share of leopard kills. Check Hayward Table 4's density unit first.
+- `momPull` lets a mother walk to her child out of sight (a hidden gift; BACKLOG "Cries and comfort").
+- *Man the Hunted* is on the owner's Perlego loan until about 27 Jan 2027 (ch. 3 noted; ch. 3 end and ch. 4 to read).
+
 ## Update, 27 Dec 2026 evening (entries 411-420; branch patchy-rain, night-ground merged in)
 
 **The one gap that matters now: predation.** Our apes are attacked 35-62 times per ape-year and killed about 12 times; Tai chimpanzees,
