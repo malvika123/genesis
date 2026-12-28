@@ -7168,6 +7168,74 @@ a hand can grip, falls that hurt by height, a hunter coming from below or anothe
 **Strength.** Moderate for the mechanism (sizes and the wood law from measurements, the law checked against nest branches); weak for the
 numbers of deaths (one world per arm). **Version.** branch patchy-rain, 28 Dec 2026. **Data.** `data/findings/432-real-trees/`.
 
+### 433. Falls with causes, not a dice: out of a leopard's reach on a bare limb, a sleeping ape falls; in the crotch it is held but reachable. Entry 432's "on" arms ran with a bug (28 Dec 2026)
+
+**Why (the owner).** "So we decide who falls? It should be them naturally falling"; "I don't want chance. Our world doesn't work on chance,
+does it? Everything has a cause"; and, when the first version put the apes in place, "so we force them? It's their choice."
+**What was built (`--falls-caused`, `LAWS.sleepStage`, `LAWS.inTree.forkM`, `LAWS.inTree.fallLethalM`, `src/trees.js`).** Sleep runs in
+cycles of 86 minutes, light then deep then dreaming (REM, the last 23%), counted from when the ape fell asleep (unrestrained chimpanzees by
+telemetry: Freemon, McNew & Adey 1971; the model gives 8 REM periods in a 652-minute night, measured 7-9). In dreaming sleep the muscles go
+slack, and a slack body out on a single limb falls; in the crotch (within 0.5 m of the trunk: back to the trunk, seat in the angle of the
+limb) it is held from two sides. A fall hurts in a straight line with its height, a whole body's health at 15 m (human free falls onto hard
+ground: half die at 12-15 m). A climbing hunter wakes a sleeper unless it is in deep sleep (waking is hardest in slow-wave sleep), which
+replaces the 0.5 dice. Where it sits is its own choice: up the trunk it arrives in the crotch; up a tree, climbing moves it out along the limb
+(as far as the wood holds it) or back in; walking off brings it down. Founders are drawn back in to the crotch at dusk and when sleepy
+(knowledge, --founders-know); fear of a hunter in sight draws it out on the limb. The old dice (--falls-real, the chimpanzee rate of about
+one fall in 9 years) was a rate from apes that sleep in nests, given to apes that have none. The page says where a sleeper sits and what
+stage of sleep it is in.
+**Bug found on the way (fixed, with a test that fails on the old code).** The tree an ape was in (`a.tr`, --real-trees) and its remembered
+food places (`a.tr`, --traces, on in the real world) were one field. Each climb wiped the ape's place memory; every 6 hours the memory code
+emptied the tree position, and later hunter attacks on it fell back to the old rule. **Entry 432's "on" arms ran with this bug.** The clean
+rerun is the "off" arm below (real-trees on, falls-caused off): out of reach 61% and 81% of tree attacks (entry 432: 77% and 70%), killed
+by a hunter 19 and 15 (entry 432: 17 and 17; its off arms, with no climbing tree, 21 and 21), hunger deaths 0 and 5. Entry 432's
+conclusion stands in direction (trees protect, for a physical reason); its numbers are replaced by these.
+Two earlier versions were stopped: one on the bug (unread), and one where the code put the ape in the crotch at sleep and moved it out when
+woken (seed 11 read, then replaced at the owner's word; kept in `stopped-forced-seat/`).
+**Result, entry 432's world with the bug fixed, 120 days, real-trees on in both arms.**
+| | seed 11 off | seed 11 on | seed 12 off | seed 12 on |
+|---|---|---|---|---|
+| killed by a hunter | 19 | 12 | 15 | 15 |
+| fell from a tree / died later of wounds | 0 / 0 | 3 / 5 | 0 / 1 | 5 / 4 |
+| hunger / thirst | 0 / 3 | 1 / 3 | 5 / 2 | 1 / 0 |
+| band ended (day) | 120, 3 alive | 120, 1 alive | 120, 2 alive | 108, 0 alive |
+| falls (all founders, none with an infant) | 0 | 10 | 0 | 19 |
+| sleeping time up a tree spent in the crotch | 2% | 99% | 1% | 99% |
+| mean height of a sleeper up a tree | 10.2 m | 6.9 m | 10.1 m | 6.8 m |
+| hunters' tries at an ape up a tree | 174 | 541 | 126 | 132 |
+| ... out of reach / seen, so the stalker gave up / reached | 61% / 26 / 42 | 1% / 498 / 40 | 81% / 11 / 13 | 3% / 59 / 69 |
+Every one of the 29 falls came at the sleeper's first dreaming sleep, 4 steps (an hour) after it fell asleep out on its limb, from 5-19 m
+(mean 10-11 m), 1.5-11 m out. The same apes fell again and again: one three times, one twice in a day. A fall teaches nothing yet.
+**Both ends of the unknowns (seed 11, on).**
+| arm | falls | fell / wounds | killed by a hunter | out of reach | band ended |
+|---|---|---|---|---|---|
+| default | 10 | 3 / 5 | 12 | 1% | 120, 1 alive |
+| crotch 0.3 m / 1.0 m (0.5) | 20 / 18 | 3 / 1, 7 / 1 | 17 / 14 | 2% / 3% | 96 / 72 |
+| lethal height 12 m / 20 m (15) | 17 / 24 | 10 / 0, 3 / 1 | 14 / 13 | 0% / 0% | 95 / 118 |
+| cycle 75 / 100 min (86) | 15 / 15 | 4 / 3, 2 / 2 | 12 / 16 | 0% / 2% | 120 / 120 |
+| dreaming share 0.19 / 0.25 (0.23) | 19 / 10 | 2 / 2, 3 / 5 | 19 / 12 | 6% / 1% | 109 / 120 |
+| deep share 0.2 / 0.3 (0.25) | 10 / 12 | 3 / 5, 3 / 4 | 12 / 13 | 1% / 1% | 120 / 120 |
+Dreaming share 0.25 and deep share 0.2 gave the default world exactly: with 15-minute steps those changes move no step's stage. Across all
+eleven arms falls run 10-24 and hunter deaths 12-19, and arms that should barely differ (the crotch's width, when nearly every sleeper sits
+at 0 m or about 4 m out) differ by as much as any: one world per arm is mostly noise here. Only the lethal height moves something in its
+own direction: 10 dead of falls at 12 m, 3 at 15 and 20.
+**Against the guesses written before.** Main: 1-15 falls a seed: right on 11 (10), wrong on 12 (19); under 30% of sleep out on a limb:
+right (1%); sleepers at 4-7 m: right (6.8-6.9); out of reach 20-50% on and 55-75% off: wrong both (1-3% on; 61% and 81% off); hunter deaths
+within 5 of off: wrong on 11 (12 against 19), right on 12 (15 = 15); all children die in both arms: right. Ends: the crotch's width moves
+falls by under 3: wrong (+8, +10); lethal height leaves falls at 8-12: wrong (17, 24); deaths of falls and wounds 10-12 at 12 m: right
+(10), 4-7 at 20 m: right (4); cycle length within 3: wrong (15, 15); dreaming share within 3: right at 0.25, wrong at 0.19 (19); out of reach
+under 5%: right but for 0.19 (6%); deep share moves hunter kills by under 4: right (0, 1).
+**What it means.** Without a nest an ape in a tree is caught between two dangers, for physical reasons: in the crotch it is held asleep but
+a climbing leopard reaches it (it lives because the climb wakes it and a seen stalker gives up); out on the limb no leopard follows, but
+nothing holds a sleeping body, and it falls at its first dream. That is the trade a nest answers (a nest lets a slack body lie out on the
+limb). The band does no better for it: total deaths 22 against 24, 23 against 25. Two limits: that a slack body on a bare limb falls at once,
+every time, is the harshest reading (no measurement of how often an ape or monkey falls from a bare branch was found), and the seen
+stalker giving up (--surprise, FitzGibbon 1994, from gazelles and cheetahs) now carries most of the protection in the crotch.
+**Next.** Children learning the tree by their own choice, play and falls (design step 6: only a clinging infant is carried up; climbing is
+play; a fall teaches the seat); then bending branches with the hands (step 7, contested, tested both ways).
+**Strength.** Moderate for the mechanism (stages, cycle and fall hurt from measurements); weak for the numbers of deaths and falls (one
+world per arm, and arms that should match differ by a factor of two). **Version.** branch patchy-rain, 28 Dec 2026. **Data.**
+`data/findings/433-falls-caused/`.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

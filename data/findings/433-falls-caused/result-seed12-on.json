@@ -1,0 +1,322 @@
+{
+ "seed": 12,
+ "on": true,
+ "laws": {},
+ "endedDay": 108,
+ "alive": 0,
+ "deaths": {
+  "killed by a predator": 15,
+  "its wounds": 4,
+  "fell from a tree": 5,
+  "hunger": 1
+ },
+ "kidDeaths": [
+  {
+   "day": 5,
+   "ageY": 6.7,
+   "cause": "killed by a predator"
+  },
+  {
+   "day": 7,
+   "ageY": 5.37,
+   "cause": "its wounds"
+  },
+  {
+   "day": 10,
+   "ageY": 1.86,
+   "cause": "killed by a predator"
+  },
+  {
+   "day": 22,
+   "ageY": 7.61,
+   "cause": "its wounds"
+  },
+  {
+   "day": 24,
+   "ageY": 3.21,
+   "cause": "killed by a predator"
+  },
+  {
+   "day": 41,
+   "ageY": 4.42,
+   "cause": "killed by a predator"
+  },
+  {
+   "day": 47,
+   "ageY": 6.25,
+   "cause": "fell from a tree"
+  },
+  {
+   "day": 107,
+   "ageY": 6.94,
+   "cause": "fell from a tree"
+  }
+ ],
+ "trees": {
+  "tries": 132,
+  "outOfReach": 4,
+  "asleep": 74,
+  "deepAsleep": 14,
+  "reached": 69,
+  "woke": 60,
+  "detected": 59
+ },
+ "falls": {
+  "n": 19,
+  "founders": 19,
+  "withInfant": 0,
+  "meanHM": 9.9,
+  "list": [
+   {
+    "id": 6,
+    "tick": 74,
+    "sleptAt": 70,
+    "day": 1,
+    "hM": 10.406954555642688,
+    "outM": 11.399999999999975,
+    "hurt": 69.37969703761792,
+    "found": true,
+    "age": 6.684503424657534,
+    "kid": false
+   },
+   {
+    "id": 19,
+    "tick": 548,
+    "sleptAt": 544,
+    "day": 6,
+    "hM": 11.714856541226068,
+    "outM": 3.600000000000002,
+    "hurt": 78.09904360817379,
+    "found": true,
+    "age": 31.583276255707762,
+    "kid": false
+   },
+   {
+    "id": 8,
+    "tick": 631,
+    "sleptAt": 627,
+    "day": 7,
+    "hM": 13.344153052905675,
+    "outM": 4.699999999999999,
+    "hurt": 88.9610203527045,
+    "found": true,
+    "age": 5.364155251141552,
+    "kid": false
+   },
+   {
+    "id": 2,
+    "tick": 654,
+    "sleptAt": 650,
+    "day": 7,
+    "hM": 8.759054272609589,
+    "outM": 2.9000000000000012,
+    "hurt": 58.3936951507306,
+    "found": true,
+    "age": 48.39146689497717,
+    "kid": false
+   },
+   {
+    "id": 16,
+    "tick": 701,
+    "sleptAt": 697,
+    "day": 8,
+    "hM": 12.742570377922911,
+    "outM": 7.999999999999988,
+    "hurt": 84.95046918615274,
+    "found": true,
+    "age": 33.151883561643835,
+    "kid": false
+   },
+   {
+    "id": 19,
+    "tick": 914,
+    "sleptAt": 910,
+    "day": 10,
+    "hM": 7.233102278725785,
+    "outM": 4.6,
+    "hurt": 48.2206818581719,
+    "found": true,
+    "age": 31.593721461187215,
+    "kid": false
+   },
+   {
+    "id": 11,
+    "tick": 1023,
+    "sleptAt": 1019,
+    "day": 11,
+    "hM": 5.292111944284303,
+    "outM": 1.9000000000000006,
+    "hurt": 35.28074629522869,
+    "found": true,
+    "age": 13.0650399543379,
+    "kid": false
+   },
+   {
+    "id": 17,
+    "tick": 1187,
+    "sleptAt": 1183,
+    "day": 13,
+    "hM": 10.644910037872181,
+    "outM": 5.1999999999999975,
+    "hurt": 70.96606691914788,
+    "found": true,
+    "age": 19.126883561643837,
+    "kid": false
+   },
+   {
+    "id": 13,
+    "tick": 1209,
+    "sleptAt": 1205,
+    "day": 13,
+    "hM": 7.971572103476273,
+    "outM": 2.500000000000001,
+    "hurt": 53.14381402317515,
+    "found": true,
+    "age": 10.172631278538812,
+    "kid": false
+   },
+   {
+    "id": 18,
+    "tick": 1759,
+    "sleptAt": 1755,
+    "day": 19,
+    "hM": 11.625089093676229,
+    "outM": 2.400000000000001,
+    "hurt": 77.50059395784153,
+    "found": true,
+    "age": 23.580736301369864,
+    "kid": false
+   },
+   {
+    "id": 7,
+    "tick": 2176,
+    "sleptAt": 2172,
+    "day": 23,
+    "hM": 9.68647571862796,
+    "outM": 4.300000000000001,
+    "hurt": 64.57650479085306,
+    "found": true,
+    "age": 6.18384703196347,
+    "kid": false
+   },
+   {
+    "id": 12,
+    "tick": 2378,
+    "sleptAt": 2374,
+    "day": 25,
+    "hM": 9.864350265012515,
+    "outM": 3.1000000000000014,
+    "hurt": 65.76233510008343,
+    "found": true,
+    "age": 11.228025114155251,
+    "kid": false
+   },
+   {
+    "id": 21,
+    "tick": 2814,
+    "sleptAt": 2810,
+    "day": 30,
+    "hM": 6.766696647348093,
+    "outM": 5.599999999999996,
+    "hurt": 45.111310982320624,
+    "found": true,
+    "age": 19.608133561643836,
+    "kid": false
+   },
+   {
+    "id": 21,
+    "tick": 2841,
+    "sleptAt": 2837,
+    "day": 30,
+    "hM": 9.656530118245504,
+    "outM": 4.899999999999999,
+    "hurt": 64.37686745497003,
+    "found": true,
+    "age": 19.60890410958904,
+    "kid": false
+   },
+   {
+    "id": 3,
+    "tick": 3388,
+    "sleptAt": 3384,
+    "day": 36,
+    "hM": 8.739835449707371,
+    "outM": 4.000000000000002,
+    "hurt": 58.265569664715805,
+    "found": true,
+    "age": 6.747003424657534,
+    "kid": false
+   },
+   {
+    "id": 7,
+    "tick": 3496,
+    "sleptAt": 3492,
+    "day": 37,
+    "hM": 8.32719821110219,
+    "outM": 2.600000000000001,
+    "hurt": 55.514654740681266,
+    "found": true,
+    "age": 6.221518264840182,
+    "kid": false
+   },
+   {
+    "id": 7,
+    "tick": 4587,
+    "sleptAt": 4583,
+    "day": 48,
+    "hM": 13.541587681112913,
+    "outM": 2.700000000000001,
+    "hurt": 90.27725120741941,
+    "found": true,
+    "age": 6.252654109589041,
+    "kid": false
+   },
+   {
+    "id": 13,
+    "tick": 6006,
+    "sleptAt": 6002,
+    "day": 63,
+    "hM": 13.63072329656036,
+    "outM": 1.5000000000000002,
+    "hurt": 90.87148864373573,
+    "found": true,
+    "age": 10.30953196347032,
+    "kid": false
+   },
+   {
+    "id": 3,
+    "tick": 10308,
+    "sleptAt": 10304,
+    "day": 108,
+    "hM": 7.354031069905498,
+    "outM": 4.100000000000001,
+    "hurt": 49.026873799369994,
+    "found": true,
+    "age": 6.9444920091324205,
+    "kid": false
+   }
+  ]
+ },
+ "sleepingUp": {
+  "steps": 26217,
+  "forkShare": 0.99,
+  "meanHeightM": 6.8,
+  "light": 15371,
+  "deep": 5673,
+  "rem": 5173
+ },
+ "used": {
+  "realTrees": 1456,
+  "fallsCaused:arrive": 1456,
+  "surprise:weighed": 125413,
+  "surprise": 2145,
+  "fallsCaused:out": 458,
+  "fallsCaused": 25689,
+  "fallsCaused:pullIn": 808,
+  "fallsCaused:in": 383,
+  "fallsCaused:fell": 19,
+  "realTrees:weighed": 132,
+  "realTrees:outOfReach": 4,
+  "realTrees:woke": 60
+ }
+}
