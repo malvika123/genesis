@@ -7429,6 +7429,14 @@ it goes at one it meets, and what stops it), against what real leopards do - and
 
 ### 441. Hunters here mostly do not attack when they meet an ape; they meet them far too often: each ape meets a hunter 1-3 times a day, leopards walk twice as far as collared ones, and the apes are spread out alone (29 Dec 2026)
 
+**Correction (29 Dec 2026, same day).** "Leopards walk about twice as far as real ones" holds only against Mpala's collared FEMALES (median
+about 5.6 km a day). Males elsewhere walk farther: 12.2 and 14.3 km a day in two Kalahari studies and 11 km on GPS in the Okavango (a review
+and a 4-male GPS study, found by search, not yet read in full). Leopards here (11.2 km, both sexes) walk like males, so their pace is inside
+the real range, if at its top. The hominins' 7.2 km a day has only one figure to stand against: about 3.3 km for savanna chimpanzees at
+Fongoli, a rainy-season estimate (a table citing a personal communication). Every kind's pace here comes from one shared multiplier
+(`valleySpeed` 12, docs/design/valley-speed.md), not from each kind's own record: that is the open item (BACKLOG). A day's budget (seed 11,
+20 days, `budget-seed11.txt`): leopards asleep 46% of steps, awake and still 10%, moving 44% (66-74% of night hours, 10-20% of midday ones).
+
 **Why.** Entry 440: grown-ups attacked 20-45 times as often as at Taï, though a try is no deadlier. Is it what a hunter does on meeting an
 ape, or how often they meet?
 **Probes** (run world after entry 440). `probes/meet.js`, seeds 11 and 12, 60 days: every meeting (a hunter within 1 square of a hominin

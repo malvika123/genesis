@@ -2599,3 +2599,4 @@ persistence (animal temperament studies; human twin estimates of grit, recalled 
 - **Grip:** the smallest branch a hand or foot can hold (and a cat's claws on a thin one); **falls** that hurt by height (a tree is now 5-27 m);
   a hunter coming from **below or another limb**.
 - **Ground deaths:** most killing is still on the ground by day (entries 429, 431).
+- **Each kind's pace from its own record (entry 441).** Every kind's valley speed is the globe's speed x one shared `valleySpeed` (12). Leopards then walk 11.2 km a day (collared Mpala females about 5.6, males elsewhere 11-14), hominins 7.2 (savanna chimpanzees at Fongoli about 3.3, one rainy-season estimate). Needs: hominin/chimpanzee day-range lengths read in full (Pontzer & Wrangham 2004, J Hum Evol 46:317, paywalled), and leopard by sex.
