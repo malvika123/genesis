@@ -1,0 +1,5 @@
+Entry 438 probe: how children are killed. Seeds 11 and 12, 120 days, real-world settings. Written 28 Dec 2026 before the probe ran.
+
+- Most attacks that kill a child are by leopards (over 60%), in daylight (over 60%), on the ground (over 90%), with the child awake.
+- In over 40% of child kills an awake grown-up is within 1 square: company does not stop the attack.
+- Over 80% of child kills are outright on the first try (the catch chance), not by bites over time.

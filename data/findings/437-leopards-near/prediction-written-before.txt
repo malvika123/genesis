@@ -1,0 +1,5 @@
+Entry 437 probe, seed 11, 30 days, real-world settings. Written 28 Dec 2026 before the probe ran.
+
+- Uniform random squares in the leopards' zone have under 5% within 2 squares of a hominin; awake leopards have over 20% (as entry 431).
+- Plant-eaters are also concentrated near the band: over 15% within 2 squares, so leopards near the band follow their prey there.
+- Newcomers start 10 or more squares from the nearest hominin in over 90% of arrivals.

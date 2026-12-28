@@ -7316,6 +7316,51 @@ often as at Mpala (entry 429), and is near the band without hunting it down (ent
 **Strength.** Moderate for the measured closeness (large changes, both seeds); weak for deaths (one world per arm). **Version.** branch
 patchy-rain, 28 Dec 2026. **Data.** `data/findings/436-keep-close/`.
 
+### 437. Leopards are 2.5 times as common near the band as chance, and not because prey gathers there (28 Dec 2026)
+
+**Why.** Entry 431's open question: 29% of awake leopards were within 1-2 squares of a hominin, yet they leaned only weakly toward the band.
+Is it the zone the hunters are kept in (built round the hominins), the prey, or the leopards themselves?
+**Probe** (`probes/where.js`, real-world settings, seed 11, 30 days). Every 4 steps, the distance (squares, larger of dx and dy) to the
+nearest hominin of every leopard and every plant-eater, against random squares drawn uniformly from the zone the leopards are kept in
+(within 18 squares of a hominin), and where each newcomer leopard first appears.
+| | within 2 squares (500 m) | at 1 / 2 / 3 squares | beyond the zone (19+) |
+|---|---|---|---|
+| awake leopards | 22.5% | 11.5 / 9.8 / 7.8% | 6% |
+| uniform random squares in the zone | 9.1% | 3.5 / 5.0 / 5.8% | 0% |
+| plant-eaters | 3.6% | 1.6 / 1.6 / 1.3% | 75% (most live outside the zone) |
+Inside the zone, plant-eaters are spread about as uniform squares are (scaled to the quarter of them in it: 6.3, 6.3, 5.1 against 3.5,
+5.0, 5.8). All 26 newcomer leopards first appeared 11-18 squares from the nearest hominin, as the zone rule intends.
+**Against the guesses written before.** Uniform under 5% within 2 squares: wrong (9.1%: the band is spread out). Awake leopards over 20%:
+right (22.5%). Plant-eaters gathered near the band, over 15%: wrong (3.6%). Newcomers 10+ squares out in over 90%: right (100%).
+**Correction.** In the last reports I said leopards sat "20 to 30 times closer than chance". That was arithmetic from one point, not a
+measurement; measured against the zone, it is 2.5 times.
+**What it means.** The concentration is real but modest, and not the prey's doing; with leopards kept at their real density (6.8 per 100
+km2) it cannot alone make encounters 8-140 times as common as at Mpala (entry 429). What remains: how an "encounter" is counted here (the
+same 250 m square) against Isbell et al.'s collar data, the leopards' own slight lean toward the band accumulating over many steps, and
+what a leopard does on meeting a hominin. **Data.** `data/findings/437-leopards-near/`.
+
+### 438. How the children die: asleep on the ground, mostly at night, with no grown-up awake beside them, in one strike; 5 of 11 by extinct cats (28 Dec 2026)
+
+**Why (the owner).** "So how are they getting killed?"
+**Probe** (`probes/attacks.js`: every hunter try at a hominin, the `__PK` record of entries 406 and 410; real-world settings including
+entries 433-436; seeds 11 and 12, 120 days; the bands ended on days 73 and 92).
+| | tries | killed (all on the first try) | asleep | up a tree | at night | an awake grown-up within 1 square |
+|---|---|---|---|---|---|---|
+| children (under 12), seed 11 / 12 | 21 / 8 | 8 / 3 | 12 / 6 | 3 / 0 | 15 / 6 | 4 / 1 |
+| of the 11 children killed | - | 11 | 7 | 0 | 7 | 1 |
+| grown-ups, seed 11 / 12 | 29 / 32 | 10 / 9 | 14 / 16 | 3 / 0 | 17 / 19 | 0 / 1 |
+Killers of the 11 children: leopard 4, hyena 2, Dinofelis 2, Homotherium 2, the sabre-tooth (Megantereon) 1. Ages 0.4-10.4. Every kill was
+outright on the first try (the catch chance, 0.35 or 0.18 here), none by bites over time. Two of the daytime kills were children asleep on
+the ground at 9 and 10 in the morning.
+**Against the guesses written before.** Leopards over 60%: wrong (4 of 11). Daylight over 60%: wrong (7 of 11 at night). On the ground over
+90%: right (11 of 11). Awake: wrong (7 asleep). An awake grown-up within 1 square in over 40%: wrong (1 of 11). Outright on the first try
+over 80%: right (11 of 11).
+**What it means.** The children are not killed walking about by day, as I had said in reports, but mostly asleep on the ground, with nobody
+awake near them. Children asleep up a tree were attacked 3 times and killed none. In entry 434, 21-36% of children's sleeping steps were
+on the ground. So the first question is why a child sleeps on the ground at night at all, and the second is a guard: no grown-up was
+awake beside 10 of the 11. Five of the 11 were taken by cats that are extinct (Dinofelis, Homotherium, Megantereon), whose numbers at
+2.5 Ma rest on the fossil record, not on counts. **Data.** `data/findings/438-how-children-die/`.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
