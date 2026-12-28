@@ -7123,6 +7123,7 @@ woodland.
 
 ### 432. Real trees, real limbs: a climbing hunter fails to get within reach of an ape in 70-77% of tree attacks; deaths by hunters fall from 21 to 17 of 25 (28 Dec 2026)
 
+**Correction (entry 433).** The "on" arms here ran with a bug: the tree position and place memory shared one field (`a.tr`). Rerun clean in entry 433: out of reach 61% and 81%, killed by a hunter 19 and 15.
 **Why (the owner).** "A tree in Genesis is just 'up'? ... real sim tree, real movement, real grasp"; and "we need the simulation and no labels,
 but real action". Steps 2-4 of `docs/design/real-trees.md`.
 **What was built (`--real-trees`, `LAWS.inTree`, `src/trees.js`).** An ape that climbs picks the tallest of 8 trees it looks at in its square
