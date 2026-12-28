@@ -6981,6 +6981,30 @@ built (backlog). Seed 11's off run reproduces entry 425's call-on world exactly 
 **Strength.** Strong for the stress effect (both seeds); none for survival.
 **Version.** branch patchy-rain, 28 Dec 2026. **Data.** `data/findings/426-loss-stress/` (run.js, result-seed1{1,2}-{off,on}.json).
 
+### 427. Checked before building: "hunters follow their prey" would not lower the leopards round the band - the real equations say 6.8 per 100 km2 already fits the little prey there (28 Dec 2026; a calculation, no run)
+
+**Question.** Entries 423 and 425 named the next step for generations: make the hunters near the band follow the local prey (BACKLOG,
+"Hunters held at fixed densities"). Before building it, what do the real predator-prey laws predict for the zone round the apes?
+**Numbers.** `realDensities` holds leopards at 6.8 per 100 km2 in the zone. The prey map there carries about 392 kg/km2 (entry 423).
+- Carbone & Gittleman 2002 (Science 295:2273, the owner's PDF; the form 94.54 x mass^-1.03 per 10,000 kg of prey as quoted by Hayward et
+  al. 2007): 39,200 kg of prey in 100 km2 supports **6.6 leopards** (50 kg) **to 9.5** (35 kg).
+- Hayward, O'Brien & Kerley 2007 (Table 4, p. 224), the leopard lines inverted at 392 kg/km2: **7.1** (preferred species) and **2.0**
+  (preferred weight) - if the density is per 100 km2. My reading note took it as per km2 and called a value nonsense; read this way the
+  two papers agree. The unit must be checked in the table before any use.
+**Finding.** Both say the zone's leopards are about right for its prey - not 10 times too many. A density that follows the prey would
+leave them where they are, so it is not built (a dead end found on paper, which is cheaper than in a run). Step 1 of the plan (lowering the
+valley's medium antelope toward Augustine 2010's 1,530 kg/km2 of small and medium ungulates) would not touch the zone either: round the
+apes there is already less prey than Mpala's impala alone (813 kg/km2).
+**What that leaves (to measure next, not built).** The gap is in what each leopard does with the apes, and in how many apes each leopard
+has to choose from:
+- primates are 5-12% of leopard kills here against 2.8% in Hayward's reserves (entry 423): 2-4 times;
+- a rough count - 6.8 leopards x 58 kills a year x 3% primates is still about 12 kills a year from a band of 25, near half of it a year,
+  against Tai's 5.5% - says a band of 25 alone in 100 km2 of hunters is itself the problem: real apes live in larger communities, at
+  higher local densities, so each leopard's share falls on more of them. The real community size and density for 2.5 Ma hominins, and
+  for Tai chimpanzees with their leopards, must be read from sources before anything is built.
+**Strength.** Moderate: two independent laws agree, one of them with a unit to confirm.
+**Version.** branch patchy-rain, 28 Dec 2026. **Data.** none (the sums are in this entry).
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

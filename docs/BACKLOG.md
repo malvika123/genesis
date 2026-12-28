@@ -2534,6 +2534,9 @@ like the others, so selection decides between stubborn and easy-quitting apes. T
 persistence (animal temperament studies; human twin estimates of grit, recalled as about a third heritable - not yet checked).
 
 ### Hunters held at fixed densities whatever the prey (found 27 Dec 2026, entry 423 probes)
+- **28 Dec 2026, entry 427: checked on paper, do not build as it stands.** Carbone & Gittleman 2002 and (if per 100 km2) Hayward et al.
+  2007 both put 2-10 leopards per 100 km2 on the zone's 392 kg/km2 - the 6.8 used now. Next: the size and density of the ape community
+  each leopard hunts among (Tai chimpanzees; 2.5 Ma hominins), and why primates are 2-4 times their real share of leopard kills.
 - `realDensities` keeps each hunter kind at its real density (leopard 6.8 per 100 km2, hyena 7, extinct cats 1.4) inside the zone round
   the apes, however little prey is there. Round the apes the prey map carries 392 kg/km2 against a valley mean of 4,916, and in 68% of
   the hunter-steps beside a hominin no other prey animal is in reach. Real carnivore numbers follow prey: 10,000 kg of prey supports about
