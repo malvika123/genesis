@@ -4,6 +4,7 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
+- `--real-trees` (entry 432, ON in the real world): apes climb real trees and sit out on real limbs; a climbing hunter gets only as far as the limb holds both (out of reach in 70-77% of tree attacks; deaths by hunters 21 to 17 of 25). The valley page now runs the same world as the experiments (`RUN_WORLD`), fetches the engine fresh, and shows where a climber sits. Entry 431: leopards are near the band rather than hunting it down. Fixed: law settings in sensitivity runs were silently ignored; the climbing threshold was pinned at 0.4.
 - Trees are things (entry 430): `src/trees.js` holds every tree, at sizes from 3,493 measured East African trees; the 3D page draws the simulation's trees instead of its own. Entry 429: a leopard meets one hominin 13 times per 100 days, 8-140 times what leopards meet baboon groups.
 - `--loss-stress` (on in the real world; entry 426): missing someone and grief raise stress, as in separated infant monkeys and bereaved baboon females (Engh et al. 2006). Lost or grieving hominins are now worn down about 86% of that time (8% before); no change in who dies.
 - `--contact-call` (on in the real world; entry 425): a young one missing its mother, or a mother missing her young child, is pulled to cry (Plooij 1984; Cheney et al. 1996; Lingle & Riede 2014). They cried five to seven times as often when lost; it did not bring reunions. All 8 founder children died in every world, mostly to predators, before anyone could be born.

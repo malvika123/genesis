@@ -1,0 +1,81 @@
+{
+ "seed": 11,
+ "on": true,
+ "inTree": {
+  "nestHeightShare": 0.69,
+  "taperExp": 1.5,
+  "tipM": 0.01,
+  "safety": 1,
+  "strikeM": 1,
+  "wake": 0.5,
+  "treesSeen": 8
+ },
+ "endedDay": 120,
+ "alive": 2,
+ "deaths": {
+  "thirst": 3,
+  "killed by a predator": 14,
+  "hunger": 6
+ },
+ "kidDeaths": [
+  {
+   "day": 2,
+   "ageY": 0.83,
+   "cause": "thirst"
+  },
+  {
+   "day": 19,
+   "ageY": 6.13,
+   "cause": "killed by a predator"
+  },
+  {
+   "day": 35,
+   "ageY": 0.66,
+   "cause": "killed by a predator"
+  },
+  {
+   "day": 58,
+   "ageY": 6.07,
+   "cause": "killed by a predator"
+  },
+  {
+   "day": 62,
+   "ageY": 9.51,
+   "cause": "killed by a predator"
+  },
+  {
+   "day": 66,
+   "ageY": 0.32,
+   "cause": "hunger"
+  },
+  {
+   "day": 92,
+   "ageY": 5.44,
+   "cause": "hunger"
+  }
+ ],
+ "trees": {
+  "tries": 246,
+  "asleep": 201,
+  "outOfReach": 214,
+  "woke": 97,
+  "detected": 11,
+  "reached": 21
+ },
+ "upKilledOrBitten": {
+  "attacks": 4,
+  "killed": 4
+ },
+ "sitting": {
+  "meanHeightM": 10.1,
+  "meanOutM": 4.15
+ },
+ "used": {
+  "realTrees": 2147,
+  "surprise:weighed": 152382,
+  "surprise": 3040,
+  "realTrees:weighed": 246,
+  "realTrees:outOfReach": 214,
+  "realTrees:woke": 97
+ }
+}

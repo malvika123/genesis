@@ -7107,6 +7107,67 @@ come next, each behind a switch.
 **Strength.** The sizes rest on restoration and farm land in East Africa standing in for Pliocene Hadar - no measurement can give Hadar's
 trees. **Version.** branch patchy-rain, 28 Dec 2026. **Data.** `src/trees.js`, `tests/trees.test.js`; source extracted to the scratchpad.
 
+### 431. Why leopards come so close: they barely steer toward the band, yet 29% of awake leopards sit within 500 m of a hominin (28 Dec 2026)
+
+**Question.** Entry 429 found leopards meet one hominin 8-140 times as often as Mpala leopards meet a baboon group. Is it a pull toward the apes?
+**Method.** `data/findings/431-why-close/probes/approach.js`, seed 11, 30 days: for every awake leopard step and every awake hominin step
+within 12 squares (3 km) of the other kind, did it step closer or away?
+**Result.** Leopards step closer slightly more often than away: a lean of +0.07 to +0.13 by day (hungry or fed), about 0 at night. Hominins do
+not walk toward leopards (-0.19 to +0.04). But the leopards are already near: 1.8% of awake leopard steps are in a hominin's square, 13.3% one
+square off and 14.1% two off (250-750 m), falling away beyond. A blind walker spread over the zone would rarely be that close.
+**Finding.** The closeness is mostly where the leopards are, not that they hunt the band down. The zone that holds hunters is built round
+the hominins (4.5 km round each one) and removes any hunter that walks out of it, while newcomers enter 2.5-4.5 km out; leopards and apes may
+also share the same wooded strips. Not settled here; next: compare a leopard's place with a random place in the same zone, and in the same
+woodland.
+**Version.** branch patchy-rain, 28 Dec 2026. **Data.** `data/findings/431-why-close/probes/`.
+
+### 432. Real trees, real limbs: a climbing hunter fails to get within reach of an ape in 70-77% of tree attacks; deaths by hunters fall from 21 to 17 of 25 (28 Dec 2026)
+
+**Why (the owner).** "A tree in Genesis is just 'up'? ... real sim tree, real movement, real grasp"; and "we need the simulation and no labels,
+but real action". Steps 2-4 of `docs/design/real-trees.md`.
+**What was built (`--real-trees`, `LAWS.inTree`, `src/trees.js`).** An ape that climbs picks the tallest of 8 trees it looks at in its square
+(entry 430's trees), settles at 0.69 of its height (Issa nests: Hernandez-Aguilar et al. 2013) and goes out along a limb as far as the wood
+holds twice its weight and whatever it carries. Limbs thin toward the tip (elastic similarity, McMahon & Kronauer 1976). The bending law
+is the one wood law, and it matched chimpanzee nest branches it was not fitted to: a 3-5 cm branch broke at about 530 (N m, at 1 m), the law
+gives 490 for 4 cm; 1,494 measured for 5-7 cm, 1,650 from the law for 6 cm (Samson & Hunt 2014, PLoS ONE, Table 2). A climbing hunter goes
+up the same tree and out along the same limb only as far as the limb holds both; it can seize the ape only within a strike (1 m) of there.
+Its climb may wake a sleeper (0.5); awake, the ape has seen it, and a stalker that has been seen gives up (--surprise). With real trees a
+square can be climbed wherever it holds a tree (2% cover), not only at 40% cover (that 0.4 had no source). The valley page draws a climber at
+its height and on its limb and says so ("up a tree (14 m tall, 10 m up, 4.2 m out on a limb about 3 cm thick)").
+**Bugs found on the way (fixed, with tests).** The run script's law settings were silently ignored (the laws are frozen), and the registry's
+default pinned the climbing threshold at 0.4, so a first set of runs came out identical to the 40% version (kept in `void-settings-not-applied/`).
+Laws can now be set for a sensitivity run inside their own range before they freeze (`globalThis.__LAWSET`), refused outside it.
+**Result, entry 426's world, 120 days.**
+| | seed 11 off | seed 11 on | seed 12 off | seed 12 on |
+|---|---|---|---|---|
+| killed by a hunter (of 25 founders; children are in deaths too) | 21 | 17 | 21 | 17 |
+| hunters' tries at an ape up a tree | - | 319 | - | 210 |
+| ... out of reach / woke and seen / reached | - | 77% / 24 / 50 | - | 70% / 18 / 44 |
+| died while up a tree | 5 | 6 | 9 | 9 |
+| band ended (day) | 120, 1 alive | 80, 0 alive | 94, 0 alive | 120, 2 alive |
+| where they sit | - | 10.0 m up, 3.8 m out | - | 10.2 m up, 3.85 m out |
+**Both ends of the unknowns (seed 11, switch on).**
+| arm | out of reach | killed by a hunter | band ended |
+|---|---|---|---|
+| safety 1 / 3 (default 2) | 87% / 73% | 14 / 16 | 120 / 120 |
+| strike 0.5 m / 1.5 m (default 1) | 100% / 65% | 15 / 21 | 92 / 70 |
+| wake 0 / 1 (default 0.5) | 80% / 91% | 17 / 15 | 103 / 120 |
+The hunter's reach on a limb is the unknown that matters most: at 0.5 m no ape in a tree is ever reached, at 1.5 m a third are. No
+measurement of it was found.
+**Against the guesses written before.** Out of reach 20-60%: wrong, it is 70-77% (65-100% across the ends). Deaths by hunters fall by at
+least 15% and under 60%: right (19% on both seeds). Apes 9-16 m up and 1.5-5 m out: right (10 m, 3.8 m; Issa 12.2 m and 3.4 m). After the
+first result: strike 1.5 gives 60-85% (right, 65%), 0.5 over 95% (right, 100%); safety 1 moves it under 10 points (wrong, 10); every arm
+within 15% of the off arm's 21 deaths (wrong: 14-17 in most arms) - the trees matter more than I guessed.
+**What it means.** Trees now protect for a physical reason (thin wood will not carry a 45 kg cat out to where a 35 kg ape sits), and the
+apes sit where real chimpanzees nest. But most killing is still on the ground: of 17 deaths by hunters only 6-9 happen up a tree. All 7-8
+children still die in every arm, and with fewer killed, more die of hunger (3-6 against 0-3). Each arm is one world, and worlds of the same
+settings differ a lot (seed 11 on ended at day 80, most of its end arms at 120), so single differences of 2-3 deaths are within noise.
+**Next.** The day: entry 429 (leopards meet apes 8-140 times as often as at Mpala) and 431 (leopards are near the band, not hunting it down).
+In the tree: a leopard's reach on a branch (a measurement to find), several branches woven into one nest sharing the load, a minimum branch
+a hand can grip, falls that hurt by height, a hunter coming from below or another limb.
+**Strength.** Moderate for the mechanism (sizes and the wood law from measurements, the law checked against nest branches); weak for the
+numbers of deaths (one world per arm). **Version.** branch patchy-rain, 28 Dec 2026. **Data.** `data/findings/432-real-trees/`.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
