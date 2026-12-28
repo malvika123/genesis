@@ -1,0 +1,103 @@
+{
+ "seed": 12,
+ "mul": 1,
+ "endedDay": 99,
+ "alive": 0,
+ "apeYears": 2.42,
+ "adultYears": 1.64,
+ "byCause": {
+  "its wounds": 3,
+  "killed by a predator": 14,
+  "fell from a tree": 5,
+  "illness": 1,
+  "hunger": 2
+ },
+ "byKiller": {
+  "Homotherium (wounds)": 1,
+  "Leopard": 7,
+  "Sabre-tooth": 2,
+  "Dinofelis (wounds)": 1,
+  "Leopard (wounds)": 2,
+  "Homotherium": 1
+ },
+ "tries": 56,
+ "adultTries": 37,
+ "adultKilled": 11,
+ "triesByHunter": {
+  "Leopard": 36,
+  "Dinofelis": 10,
+  "Homotherium": 5,
+  "Sabre-tooth": 4,
+  "Hyena": 1
+ },
+ "census": {
+  "0": {
+   "Leopard": 3,
+   "Hyena": 2,
+   "Dinofelis": 1
+  },
+  "10": {
+   "Hyena": 17,
+   "Leopard": 18,
+   "Dinofelis": 3,
+   "Homotherium": 3,
+   "Sabre-tooth": 1
+  },
+  "20": {
+   "Hyena": 26,
+   "Leopard": 27,
+   "Dinofelis": 5,
+   "Homotherium": 5,
+   "Sabre-tooth": 5
+  },
+  "30": {
+   "Hyena": 42,
+   "Leopard": 39,
+   "Dinofelis": 8,
+   "Homotherium": 6,
+   "Sabre-tooth": 9
+  },
+  "40": {
+   "Hyena": 32,
+   "Dinofelis": 8,
+   "Leopard": 26,
+   "Homotherium": 8,
+   "Sabre-tooth": 8
+  },
+  "50": {
+   "Dinofelis": 7,
+   "Homotherium": 2,
+   "Leopard": 17,
+   "Hyena": 15,
+   "Sabre-tooth": 2
+  },
+  "60": {
+   "Homotherium": 3,
+   "Hyena": 9,
+   "Leopard": 10,
+   "Dinofelis": 1,
+   "Sabre-tooth": 2
+  },
+  "70": {
+   "Homotherium": 4,
+   "Hyena": 13,
+   "Leopard": 11,
+   "Sabre-tooth": 3,
+   "Dinofelis": 2
+  },
+  "80": {
+   "Leopard": 9,
+   "Hyena": 6,
+   "Sabre-tooth": 2,
+   "Homotherium": 2
+  },
+  "90": {
+   "Hyena": 6,
+   "Sabre-tooth": 2,
+   "Homotherium": 4,
+   "Leopard": 5,
+   "Dinofelis": 1
+  }
+ },
+ "used": 95
+}

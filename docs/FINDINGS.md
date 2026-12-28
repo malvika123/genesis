@@ -7482,6 +7482,30 @@ avoidance at Ruaha. Lions at Hadar 2.5 Ma: not found in the record; not added.
 fewer; hoisting would cut that. Fear between hunters has too little evidence to be built as more than a neutral switch. Neither is likely to
 save the band on its own; theft is the better-founded one and is a real missing piece, so it goes to the BACKLOG to build with hoisting.
 
+### 443. The extinct cats are not the key: at a quarter of their stand-in numbers leopards take their place; at double, no band dies sooner (29 Dec 2026)
+
+**Why.** Entry 440: the extinct cats (Dinofelis, Homotherium, Megantereon) made 10 of 21 grown-up kills, and their densities are a
+stand-in (a lion's 1.4 per 100 km2 at Awash), not a count. How much rests on that guess?
+**Built.** `--guess-dens-mul X` scales only the kinds marked `densGuess` (the three cats and the giant hyena); leopards and spotted hyenas
+keep their measured densities (`tests/guess-dens.test.js`). **Run.** Run world after entry 442, seeds 11 and 12, 120 days, X = 0.25, 1, 2
+(the first attempt's summary step crashed on a script bug after the runs; rerun).
+| seed, X | band ended (alive) | ape-years | tries at hominins (by leopards) | grown-ups killed by a try | deaths by hunters (incl. of wounds) |
+|---|---|---|---|---|---|
+| 11, 0.25 | day 75 (0) | 2.24 | 50 (35) | 9 | 17 |
+| 11, 1 | day 74 (0) | 2.07 | 58 (24) | 10 | 23 |
+| 11, 2 | day 103 (0) | 1.71 | 54 (36) | 8 | 20 |
+| 12, 0.25 | day 120 (4) | 3.40 | 45 (28) | 5 | 11 |
+| 12, 1 | day 99 (0) | 2.42 | 56 (36) | 11 | 17 |
+| 12, 2 | day 120 (2) | 2.63 | 46 (5) | 7 | 14 |
+Hunters within the zone at day 30 (X = 1): leopards 21 and 39, hyenas 22 and 42, extinct cats 10 and 23.
+**Against the guesses written before.** At 0.25, grown-ups killed down 25-45% on both seeds: wrong (10%, 55%). Leopard tries up 0-30%: wrong
+(+46%, -22%). At 0.25 the band lasts longer on both seeds: right, barely on seed 11 (75 against 74). No arm reaches day 120 with over 10
+alive: right. At 2 the band ends sooner: wrong on both (it ended later).
+**What it means.** Fewer extinct cats leave more prey to the leopards, and on seed 11 the leopards made up the difference. Tries at hominins
+stay at 45-58 a world in every arm. The guessed cats change who does the killing more than how much killing is done, so the band's fate does
+not hang on that guess. One world per arm: the differences between arms are within what one world's chance gives. **Data.**
+`data/findings/443-extinct-cats/`.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

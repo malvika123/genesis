@@ -4,6 +4,7 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
+- **`--guess-dens-mul` (entry 443).** Scales only the extinct hunters' stand-in densities. At a quarter or double, tries at hominins stay at 45-58 a world: leopards take the cats' place. The band's fate does not hang on that guess.
 - **Meetings (entry 441).** A hunter meeting an ape here tries in only 4-6% of meetings, but each ape meets a hunter 1-3 times a day: leopards walk about twice as far as collared ones (Van Cleave et al. 2018) and the apes are spread out alone.
 - **How the grown-ups die (entry 440).** Alone, mostly by day, attacked 20-45 times as often as Taï chimpanzees (Boesch 1991), though a try is no deadlier than there. Entries 437-438 ran in the wrong world (R.ON, without climbing at dusk) and are corrected; the run gate now refuses such a probe.
 - **Small children (entry 439).** Three fixes: a hunter can no longer pick a carried infant off its mother; only a mother's latest young is carried (an older one was held still and left behind); founding mothers' children are spaced by a real birth interval. Infants are carried to 4 in the real world (Gombe: they ride more than they walk until about 3.5-4.5), and children of 2-4 are with their mother 99% of the time. Most children killed by hunters had already lost their mother.

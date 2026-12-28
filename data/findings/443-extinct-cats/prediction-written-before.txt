@@ -5,3 +5,5 @@ hyenas unchanged. Run world after entry 442, seeds 11 and 12, 120 days. Written 
 - At 0.25, tries at hominins by leopards rise by 0-30% (fewer competitors for the same prey), so total tries fall by less than half.
 - At 0.25 the band lasts longer than at 1 on both seeds, but neither reaches day 120 with over 10 alive.
 - At 2, the band ends sooner than at 1 on both seeds.
+
+Rerun 29 Dec 2026: the first run's summary step crashed after the runs (a script bug, no results written); same guesses.
