@@ -11,6 +11,8 @@
   share of leopard kills. Check Hayward Table 4's density unit first.
   Same night: savanna chimpanzees (~30 per community, 0.05-0.4 per km2, ~3.6 leopards per 100 km2 at Assirik) match our numbers - so the gap is
   per encounter, not in band size or leopard count (427 addendum).
+- **Strongest lead (428):** 57% of attacks fall on apes asleep, 53% up a tree, 62% at night; Tai's attacks came by day and no night-nest
+  attack on chimpanzees was found. Next: how a hunter reaches an ape up a tree (`climbs`, `canTake`), and evidence on nests.
 - `momPull` lets a mother walk to her child out of sight (a hidden gift; BACKLOG "Cries and comfort").
 - *Man the Hunted* is on the owner's Perlego loan until about 27 Jan 2027 (ch. 3 noted; ch. 3 end and ch. 4 to read).
 

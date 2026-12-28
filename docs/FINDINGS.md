@@ -7016,6 +7016,34 @@ Group size for 2.5 Ma hominins has no independent estimate: the only method is t
 and a reanalysis gives humans themselves a 95% interval of 4-292. Leave the band at 25. Next: measure, per encounter, why an ape is so easy
 to take here (sight, nesting height, group defence, the leopard's own risk) against what real leopard-chimpanzee encounters show.
 
+### 428. Encounter by encounter: most attacks fall on apes asleep in trees at night - which real chimpanzees are not known to suffer (28 Dec 2026; from recorded attacks, no new run)
+
+**Question.** After 427: our band and leopard numbers match savanna chimpanzees', so what is different about each encounter?
+**Data.** All 351 recorded attacks on hominins in entry 422's alarm-on worlds and entry 424's same-world arms (`tries` in the result files).
+| | attacks | share killed |
+|---|---|---|
+| by leopard / sabre-tooth / Dinofelis / Homotherium / hyena | 215 / 61 / 48 / 20 / 7 | |
+| all | 351 | 24% (53 killed outright, 30 bitten to death) |
+| asleep | **201 (57%)** | |
+| up a tree | **185 (53%)** | lower than on the ground |
+| at night | 218 (62%) | |
+| on children under 12 | 150 (43%) | |
+| awake, with no awake grown one beside | 124 of 150 | |
+**Against the record.** Boesch 1991 (pp. 225-226): the Tai attacks came in **daytime**, often on a chimpanzee out of sight of its spread-out
+party; 9-18% of attacks killed (p. 236). Here 24% kill, close enough; the share per attack is not the gap. A search found no documented
+case of a leopard attacking chimpanzees in their night nests; nest height, and the height of the lowest branch, varies with predator
+presence (Senegal sites, mean nest height about 8 m, 2-20 m: Hernandez and colleagues; Pruetz and colleagues), and a camera-trap study in
+West Africa found leopards and chimpanzees avoiding each other in time, more so in savanna (UVic thesis 2025) - all at abstract level.
+Baboons differ: their leopard kills at Okavango came at night, dusk or dawn (Cheney et al. 2004, p. 407) - but baboons build no nests.
+**Finding.** More than half of all attacks here fall on apes asleep in trees, at night - the very place real chimpanzees seem safest. A
+tree here is a tree: nothing in it stands for a nest on thin outer branches high above the lowest bough. This is the strongest lead so far
+on why our apes are attacked 100 times too often.
+**Next.** Read how a hunter reaches an ape up a tree (`climbs`, `canTake`) and what height and branch strength stand for; find evidence on
+whether, and how often, leopards take apes from night nests (the nest-height papers in full; Boesch & Boesch-Achermann 2000; *Man the
+Hunted* ch. 4). Whether early hominins nested like chimpanzees is itself unknown: if contested, test both ends.
+**Strength.** Strong for the pattern (351 attacks); the comparison rests on an absence of reports, which is weaker than a measured rate.
+**Version.** branch patchy-rain, 28 Dec 2026. **Data.** `data/findings/422-alarm-bark/`, `data/findings/424-ground-sabres/` (existing results).
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
