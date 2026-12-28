@@ -1,12 +1,12 @@
-Entry 433, --falls-caused off vs on (real-trees on in both), seeds 11 and 12, 120 days. Written 28 Dec 2026 before any run.
+Entry 433, --falls-caused off vs on (real-trees on in both), seeds 11 and 12, 120 days. Written 28 Dec 2026 before the runs of this version.
 
-- Falls: with it on, the founders settle in the crotch, so almost nobody falls: 0-3 falls a seed (off: the chimpanzee dice gives about 25 x 120/3300 = about 1). Under 10% of sleeping steps up a tree are out on a limb.
-- Where sleepers sit: with it on, at about 4 m (the first branch, 46% of 8.8 m), down from about 10 m; over 90% of sleeping steps in the crotch.
-- Tree attacks: the share out of reach falls from 70-77% to 30-60%, because a sleeper in the crotch is reached unless it wakes and goes out; about a quarter of tries find it in deep sleep (deepShare 25%).
-- Deaths to hunters: within 4 of the off arm on each seed (off about 17), because more waking (75% against 50%) offsets being lower and nearer the trunk; I do not know which way.
-- Children: all still die in both arms (falls-caused does not touch why they die, which is mostly on the ground).
+HONEST NOTE: I have already seen seed 11 of an earlier version (stopped-forced-seat/: the code put founders in the crotch at sleep and moved
+them out when woken; 0 falls, 99% of sleeping steps in the crotch, 17 killed by hunters against 19 with it off, out of reach 30% of tries
+against 61%). In this version where it sits is its own choice. The guesses below are made knowing that, which weakens them for seed 11;
+seed 12 is unseen in every version.
 
-Added 28 Dec before the valid runs: a bug was found and fixed before any result was read. The tree an ape is in (a.tr) and its place
-memory (a.tr, --traces, on in the real world) were the same field: each climb wiped the ape's remembered food places, and every 6 hours
-the memory code emptied the tree position. Entry 432's "on" arms ran with it. The first 433 runs were stopped unread. So the "off about
-17" above comes from a spoiled arm; the off arm here (real-trees on, falls-caused off) is the clean rerun of entry 432's "on".
+- Falls: some apes choose to sleep out on the limb and fall; 1-15 falls a seed (off: about 1 by the chimpanzee dice). Under 30% of sleeping steps up a tree are out on a limb.
+- Where sleepers sit: most in the crotch, at 4-7 m mean height up (off: about 10 m).
+- Tree attacks: the share out of reach is 20-50% with it on, against 55-75% off.
+- Deaths to hunters: within 5 of the off arm on each seed; I do not know which way.
+- Children: all still die in both arms on both seeds.

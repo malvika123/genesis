@@ -215,7 +215,7 @@ function sleepStageOf(a) {
 // A slack body is held only where it rests against two things: in the crotch, back to the trunk and seat in the angle of the limb
 // (within LAWS.inTree.forkM of the trunk). Out on a single limb nothing holds a body whose muscles have let go.
 function heldWhenSlack(a) { return (a.outM || 0) <= LV(LAWS.inTree.forkM); }
-// Settling to sleep: one who knows (the founders, --founders-know) moves in to the crotch, where the limb meets the trunk.
+// In the crotch, where the limb meets the trunk: where a climber arrives up the trunk, and where it comes back to from the limb (its choice: sim.js).
 function settleInFork(a) {
   const t = treeOf(a);
   if (!t) return false;
@@ -223,7 +223,7 @@ function settleInFork(a) {
   a.hM = t.firstBranchM;
   return true;
 }
-// Woken in the crotch by a hunter, an ape goes out along its limb as far as the wood holds it and what it carries.
+// Out along its limb, by its own choice, as far as the wood holds it and what it carries.
 function goOutOnLimb(a, kg) {
   const t = treeOf(a);
   if (!t) return false;

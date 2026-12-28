@@ -941,6 +941,12 @@ function sim() {
         else for (let s = 0; s < 8; s++) RF[s] += pl * x[s * NCH + 12];
       }
     }
+    // --falls-caused: where it sits in its tree is its own choice (A_CLIMB, up a tree, moves it between the crotch and out on the limb). One
+    // who knows (a founder) is drawn in to the crotch for the night, at the same strength as the dusk pull up the tree: knowledge, not a reflex.
+    if (SOC.duskNest && SOC.fallsCaused && SOC.realTrees && a.sp === 0 && ERA === 'hominin' && !a.asleep && a.up && a.inTree && !heldWhenSlack(a) && knows(a)) {
+      const d = duskK(a);
+      if (d > 0) { RF[A_CLIMB] += LV(LAWS.nest.pull) * d; used('fallsCaused:pullIn'); }
+    }
     if (a.sp !== 3 && !a.asleep && a.sl > 0.45) {
       const kn = knows(a),
         k = (a.sl - 0.45) * 3,
@@ -959,6 +965,7 @@ function sim() {
       const here = idx(a.x, a.y);
       // apes settle for the night up a tree: under a big one, a pull to climb it first
       if (a.sp === 0 && ERA === 'hominin' && SOC.trees && !a.up && tree[here] >= SOC.treeMin && kn) RF[A_CLIMB] += 2 * k * SOC.nestPull; // a tree to sleep in: knowledge
+      if (SOC.fallsCaused && SOC.realTrees && a.sp === 0 && a.up && a.inTree && !heldWhenSlack(a) && kn) RF[A_CLIMB] += 2 * k * SOC.nestPull; // --falls-caused: the crotch to sleep in, the same knowledge
       // --water-camp (entry 322; the owner asked why they do not shelter near the river): a place to settle for the night was judged by tree
       // cover and company alone - water counted for nothing. Primates in dry habitats sleep close to drinking water, and savanna chimpanzees
       // sleep in the valley forests where water pools through the dry season. So water in sight now counts toward a place being worth
@@ -1065,7 +1072,9 @@ function sim() {
         if (pmax > 0.1) {
           for (let s = 0; s < 8; s++) RF[s] += wary * pmax * x[s * NCH + 12];
           // under a big tree, a pull to climb it; up one, a pull to stay (the brain may still choose otherwise)
-          if (ERA === 'hominin' && SOC.trees) RF[A_CLIMB] += (a.up ? -1 : 1) * wary * pmax * (a.up || tree[idx(a.x, a.y)] >= SOC.treeMin ? 1 : 0);
+          // --falls-caused: up a tree, climbing moves it along the tree, so the escape pull is to go out along the limb from the crotch (away
+          // from the trunk a hunter climbs) and, once out, to stay there
+          if (ERA === 'hominin' && SOC.trees) RF[A_CLIMB] += (a.up ? (SOC.fallsCaused && SOC.realTrees && a.inTree && heldWhenSlack(a) ? 1 : -1) : 1) * wary * pmax * (a.up || tree[idx(a.x, a.y)] >= SOC.treeMin ? 1 : 0);
         }
       }
       // and a grown person with food in its belly is moved to feed a hungry child close by: its own young
@@ -1118,7 +1127,7 @@ function sim() {
         // and it is on the ground - or the other way round - the same attachment pull (3, the strength already used for a child under 5) draws
         // it to climb to her. Climbing is still its own act and its own choice.
         if (SOC.nestShare && m && m.x === a.x && m.y === a.y && a.age < a.S.mat * a.S.wn) used('nestShare:weighed'); // an unweaned child beside its mother: weighed (tests/features-really-run)
-        if (SOC.nestShare && m && m.x === a.x && m.y === a.y && !!m.up !== !!a.up && a.age < a.S.mat * a.S.wn && (a.up || tree[idx(a.x, a.y)] >= SOC.treeMin)) {
+        if (SOC.nestShare && m && m.x === a.x && m.y === a.y && !!m.up !== !!a.up && a.age < a.S.mat * a.S.wn && (a.up || tree[idx(a.x, a.y)] >= SOC.treeMin) && !(SOC.fallsCaused && SOC.realTrees && a.up)) {
           used('nestShare');
           RF[A_CLIMB] += 3 * SOC.kidPull * (1 + a.fear);
         }
@@ -1239,7 +1248,7 @@ function sim() {
         if (kb >= 0) { act = kb; used('duskTreeWalk'); if (globalThis.__DT) globalThis.__DT.walked = (globalThis.__DT.walked || 0) + 1; }
       }
       // and once up at night it keeps the nest: no climbing down to wander, unless hurt, starving or parched
-      else if (a.up && !a.asleep && (act < 8 || act === A_CLIMB) && duskK(a) >= 1 && a.painA < 0.3 && a.painW < 0.3 && a.hp > 40 && a.e >= 20 && a.w >= 20) { act = A_STAY; used('duskNestStay'); }
+      else if (a.up && !a.asleep && (act < 8 || (act === A_CLIMB && !(SOC.fallsCaused && SOC.realTrees))) && duskK(a) >= 1 && a.painA < 0.3 && a.painW < 0.3 && a.hp > 40 && a.e >= 20 && a.w >= 20) { act = A_STAY; used('duskNestStay'); }
     }
     if (a.whO === 'berries' && x[IB + 16] && hu > 0.4 && act !== A_EAT)
       followed(a, 'berries', 'walked past the red berries, hungry as it was');
@@ -1503,6 +1512,7 @@ function sim() {
           if (SOC.realTrees) { // --real-trees (entry 432): it climbs a real tree, to nest height, and out along a limb as far as the wood holds it and what it carries
             const ck = carriedBy(a);
             if (climbInto(a, bodyKg(a) + (ck ? bodyKg(ck) : 0))) used('realTrees');
+            if (SOC.fallsCaused && a.inTree && settleInFork(a)) used('fallsCaused:arrive'); // --falls-caused: up the trunk, it arrives in the crotch
           }
           { const c = SOC.climbPhys && a.sp === 0 ? climbCost(a) : 0.2; { const e0_ = a.e; a.e -= c; el(a, a.e - e0_, 1093); } ledgerWork(a, c); if (SOC.workHeat > 0 || SOC.bodyHeat) a.wk = (a.wk || 0) + c; } // climbing is work (--climb-physics, entry 237: lifting the body to a nest, from physics)
           did(a, 'tree');
@@ -1519,14 +1529,19 @@ function sim() {
             firsts.treeflee = 1;
             log(a.name + ' climbed a tree with a hunter in sight.');
           }
+        } else if (a.up && SOC.fallsCaused && SOC.realTrees && a.inTree) {
+          // --falls-caused: up a tree, climbing is moving along it, by its own choice: from the crotch out along the limb as far as the wood
+          // holds it and what it carries, or from the limb back in to the crotch. To come down it walks off (below).
+          const ck = carriedBy(a);
+          if (heldWhenSlack(a)) { if (goOutOnLimb(a, bodyKg(a) + (ck ? bodyKg(ck) : 0))) used('fallsCaused:out'); }
+          else if (settleInFork(a)) used('fallsCaused:in');
         } else if (a.up) a.up = false;
       } else if (a.up && act < 8) a.up = false; // it climbs down to go anywhere
       if (a.up && tree[here] < SOC.treeMin) a.up = false;
-      // --falls-caused (entry 433, the owner: "I don't want chance; everything has a cause"): no dice. One who knows settles to sleep in the
-      // crotch of its tree; in dreaming sleep the muscles go slack, and a slack body out on a single limb has nothing to hold it, so it falls
+      // --falls-caused (entry 433, the owner: "I don't want chance; everything has a cause"): no dice. Where it sleeps in its tree is
+      // its own choice (above); in dreaming sleep the muscles go slack, and a slack body out on a single limb has nothing to hold it, so it falls
       // then, from the height it sits at, and the fall hurts in line with that height (trees.js). In the crotch it is held from two sides.
       const fc = SOC.fallsCaused && SOC.realTrees;
-      if (fc && a.up && a.asleep && !wasAsleep && a.inTree && !baby && knows(a) && settleInFork(a)) used('fallsCaused:fork');
       if (fc && a.up && a.asleep && a.inTree && !baby) used('fallsCaused'); // weighed: the rule looked at a sleeper up a tree (tests/features-really-run)
       if (fc && a.up && a.asleep && a.inTree && !baby && sleepStageOf(a) === 'rem' && !heldWhenSlack(a)) {
         used('fallsCaused:fell');
@@ -2428,19 +2443,13 @@ function sim() {
           const TS = globalThis.__TREES;
           if (TS) { TS.tries = (TS.tries || 0) + 1; if (t.asleep) TS.asleep = (TS.asleep || 0) + 1; }
           // --falls-caused: whether the sleeper wakes is not a dice but where it is in its sleep: deep (slow-wave) sleep is the hardest to
-          // wake from; in light or dreaming sleep the claws on bark and the tree moving wake it (LAWS.sleepStage). Woken in the crotch, it
-          // goes out along its limb as far as the wood holds it, and only then is the hunter's reach weighed.
+          // wake from; in light or dreaming sleep the claws on bark and the tree moving wake it (LAWS.sleepStage). Woken, it has seen the
+          // hunter, and a stalker that has been seen gives up (--surprise); where it sits is where it chose to sit.
           const fcW = SOC.fallsCaused, stg = fcW ? sleepStageOf(who) : null;
           if (t.asleep && (fcW ? stg !== 'deep' : rnd() < LV(LAWS.inTree.wake))) {
             for (const o of [t, who, ck]) if (o) ((o.asleep = false), (o.sawH = tick));
             used('realTrees:woke');
             if (TS) TS.woke = (TS.woke || 0) + 1;
-            if (fcW && heldWhenSlack(who) && goOutOnLimb(who, bodyKg(who) + (ck ? bodyKg(ck) : 0))) {
-              used('fallsCaused:outOnLimb');
-              if (ck) ((ck.outM = who.outM), (ck.hM = who.hM));
-              const R2 = treeReach(a, bodyKg(a), who, bodyKg(who) + (ck ? bodyKg(ck) : 0));
-              if (R2) ((R.reach = R2.reach), (R.hx = R2.hx), (R.ox = R2.ox));
-            }
           }
           if (fcW && TS && t.asleep) TS.deepAsleep = (TS.deepAsleep || 0) + 1;
           if (!R.reach) {

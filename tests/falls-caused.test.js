@@ -24,12 +24,13 @@ test('the hurt grows with the height: a whole body at the lethal height', () => 
   assert.equal(T.fallHurt(15), 100);
   assert.ok(Math.abs(T.fallHurt(4) - 26.67) < 0.01);
 });
-test('one who knows sleeps in the crotch; forced out on a limb, a sleeper falls only in dreaming sleep', () => {
+test('a climber arrives in the crotch and sits only there or out on its limb; forced out on a limb, a sleeper falls only in dreaming sleep', () => {
   const E = world(true, 60), T = E.trees(), now = E.state().tick;
   const up = E.state().ag.filter((a) => a.sp === 0 && a.up && a.asleep && !a.dead && a.inTree && a.age >= a.S.mat * a.S.wn);
   assert.ok(globalThis.__USED.fallsCaused, 'the rule weighed a sleeper');
   assert.ok(up.length > 0, 'someone asleep up a tree on the first night');
-  for (const a of up) assert.ok(T.heldWhenSlack(a), a.name + ' settled ' + a.outM + ' m out');
+  assert.ok(globalThis.__USED['fallsCaused:arrive'], 'a climber arrived in the crotch');
+  for (const a of up) { const t = T.treeOf(a); assert.ok(a.outM === 0 ? a.hM === t.firstBranchM : a.hM >= t.firstBranchM, a.name + ' seat'); }
   globalThis.__FALLS = [];
   for (const a of up) { T.goOutOnLimb(a, 40); assert.ok(!T.heldWhenSlack(a)); }
   for (let s = 0; s < 8; s++) {
