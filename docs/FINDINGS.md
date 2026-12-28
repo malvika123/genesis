@@ -7602,6 +7602,22 @@ but not farther than by day. **Fixed** in the one sight law (sightShare, src/sen
 far as by day, still far better than apes (0.4). That is generous - their sight should fall with the light from a lower threshold - and the
 threshold law goes to the BACKLOG. tests/night-sight.test.js checks every kind at midnight; it fails on the old law.
 
+### 449. Does the danger memory pull apes apart? No - with it on, grown-ups were within 1 km of another more often, not less (29 Dec 2026)
+
+**Why.** Entry 446 guessed that remembered frightening places, being the band's own haunts, might push apes away from the band.
+**Version.** 94a9c97 (patchy-rain). **Data.** data/findings/449-memory-apart/ (probe from entry 444). Run world, first 30 days.
+| awake grown-up steps by day | seed 11 off | seed 11 on | seed 12 off | seed 12 on |
+|---|---|---|---|---|
+| another grown-up within 1 km | 75% | 86% | 75% | 83% |
+| in the same square | 24% | 26% | 22% | 19% |
+| none within 2 km | 16% | 6% | 18% | 10% |
+| grown-ups alive in week 5 | 7 | 13 | 10 | 9 |
+**Against the predictions.** A fall of 5 points or more if it pulls them apart: no. Under 5 points either way (my 60% guess): wrong too -
+it rose by 8 and 11. Same-square share within 10 points: right.
+**What it means.** The guess is ruled out: the memory does not scatter the band, and if anything keeps it closer (fleeing from the same
+places, the apes end up fleeing the same way). It stays on. Entry 446's lower ape-years are not explained by scattering; with 30-day runs
+here seed 11 kept more grown-ups alive with it, so the 120-day difference is most likely the ordinary spread between runs.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

@@ -527,3 +527,13 @@ inter-species comparison, Montpellier). Bite wounds in people: 15-20% of dog bit
 recommended but no measured reduction was found. Saliva closes scratch wounds in cell culture through histatins (Oudhoff et al. 2008,
 FASEB J), and helps in rodent models; no clinical evidence that licking speeds healing. Boesch 1991 saw chimpanzees clean and lick wounds
 and wrote that this healed head and back wounds fast, an observation without a comparison.
+
+### Goerlitz, Greif & Siemers 2008, J Exp Biol 211: 2799-2806 (read through a fetch, 29 Dec 2026; figures 2 and 5 not readable)
+
+Beetles and cockroaches walking on natural ground, recorded and converted to 10 cm. Rustling is a train of clicks from foot on ground,
+body on ground and pieces of the ground moving against each other. Dry ground was 6-8 dB louder than the same ground wetted. On dry ground,
+leaf litter beat cut meadow by 12-15 dB and bare soil by about 18 dB; leaves beat bark by 4-6; meadow beat soil by 3-4; sand was quietest
+(its grains barely move against each other). Walking twice as fast added 3-8 dB; heavier animals were louder, most of all on leaves.
+Detection distance by spherical spreading plus air absorption (about 0.1-0.25 dB a metre at 12 kHz) down to a threshold 10 dB under the
+background: a 60 dB source at 10 cm carries about 8 m in a quiet night (30 dB background) and under 1 m in noisy tropical forest (50 dB).
+6 dB less halves the distance. Not found anywhere yet: the level of a mammal's footstep on these grounds, and of wading.
