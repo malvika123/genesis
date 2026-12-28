@@ -7318,6 +7318,8 @@ patchy-rain, 28 Dec 2026. **Data.** `data/findings/436-keep-close/`.
 
 ### 437. Leopards are 2.5 times as common near the band as chance, and not because prey gathers there (28 Dec 2026)
 
+**Correction (28 Dec 2026, entry 440).** This probe ran in `R.ON`, not the run world (`R.RUN_WORLD`: dusk-nest, hunger-law, give-up, dig-net), so the apes did not climb at dusk; read its numbers as that world's. Entry 440 redoes the attack record in the run world.
+
 **Why.** Entry 431's open question: 29% of awake leopards were within 1-2 squares of a hominin, yet they leaned only weakly toward the band.
 Is it the zone the hunters are kept in (built round the hominins), the prey, or the leopards themselves?
 **Probe** (`probes/where.js`, real-world settings, seed 11, 30 days). Every 4 steps, the distance (squares, larger of dx and dy) to the
@@ -7340,6 +7342,8 @@ same 250 m square) against Isbell et al.'s collar data, the leopards' own slight
 what a leopard does on meeting a hominin. **Data.** `data/findings/437-leopards-near/`.
 
 ### 438. How the children die: asleep on the ground, mostly at night, with no grown-up awake beside them, in one strike; 5 of 11 by extinct cats (28 Dec 2026)
+
+**Correction (28 Dec 2026, entry 440).** This probe ran in `R.ON`, not the run world (`R.RUN_WORLD`: dusk-nest, hunger-law, give-up, dig-net), so the apes did not climb at dusk; read its numbers as that world's. Entry 440 redoes the attack record in the run world.
 
 **Why (the owner).** "So how are they getting killed?"
 **Probe** (`probes/attacks.js`: every hunter try at a hominin, the `__PK` record of entries 406 and 410; real-world settings including
@@ -7393,6 +7397,35 @@ Grown-ups' hunger and thirst up 0-4: wrong in direction (5 to 2).
 by a hunter had already lost her. So the question is no longer "why are the children alone" but "why are so many grown-ups killed" -
 14-18 deaths by hunters in a band of 25 in 3-4 months. Back to entry 429: leopards meet the apes 8-140 times as often as at Mpala.
 **Setting.** `'carry-age': 4` in `tools/real-world.js`. **Version.** branch patchy-rain, 28 Dec 2026. **Data.** `data/findings/439-carried-to-four/`.
+
+### 440. How the grown-ups die: alone, mostly by day, attacked 20-45 times as often as Taï chimpanzees; and a correction to entries 437-438 (28 Dec 2026)
+
+**Why.** Entry 439: most children killed had already lost their mother; 14-18 grown-ups a band are killed by hunters in 3-4 months.
+**Correction first.** Entries 437 and 438's probes built their world from `R.ON`, not `R.RUN_WORLD`, so they ran without the switches every
+main run uses (dusk-nest, hunger-law, give-up, dig-net): the apes did not climb at dusk. Entry 438's "children die asleep on the ground at
+night" was measured in that world and does not hold in the run world (below). The first run of this probe made the same mistake; it is kept in
+`wrong-world/`. `tools/before-run.js` now refuses a probe built on `R.ON` unless it says so (test in `tests/switched-off.test.js`).
+**Probe** (`probes/attacks.js`, every hunter try at a hominin, run world after entry 439; seeds 11 and 12, 120 days; the bands ended on
+days 74 and 99).
+| | tries | killed | asleep | up a tree | at night | no other grown-up within 3 squares (750 m) |
+|---|---|---|---|---|---|---|
+| grown-ups, seed 11 / 12 | 41 / 37 | 10 / 11 | 17 / 12 | 19 / 16 | 18 / 19 | 27 / 31 |
+| of the 21 killed | - | 21 | 7 | 5 | 5 | 16 |
+| children (under 12), seed 11 / 12 | 17 / 19 | 8 / 3 | - | - | - | - |
+Of the 21 grown-ups killed: 16 by day (7 asleep on the ground by day, from 6.5 to 16.3 h), 11 by leopards, 6 by Dinofelis, the rest by
+Homotherium and the sabre-tooth; 13 had already been hurt (health under 50 of 100) by an earlier attack; one had an awake grown-up within
+a square. Of the 11 children killed in the run world, 4 were at night and 2 asleep: entry 438's picture was the wrong world's.
+**Against the record.** Boesch 1991 (Behaviour 117, pp. 229-231), Taï forest, among the heaviest leopard pressure known on an ape: a
+chimpanzee is attacked 0.30-0.60 times a year and killed at 0.055 a year, so 9-18% of attacks kill. Here, with about 15 grown-ups, 41
+tries in 74 days is about 13.5 attacks per grown-up per year (seed 12: 37 in 99 days, about 9): **20-45 times Taï**. A try kills 24-30%
+here, near Taï's 9-18%. So the excess is in how often a hunter goes at an ape, not in how deadly it is once it does.
+**Against the guesses written before.** Over 60% asleep on the ground: wrong (7 of 21). Over 50% by leopards: right (11 of 21). Over 70% at
+night: wrong (5 of 21). Over 70% with no awake grown-up within a square: right (20 of 21). Over 25% worn down by repeated bites rather than
+killed outright: right (6 of 21 'bitten to death'; 13 of 21 already hurt).
+**What it means.** The apes are taken alone, by day, far from the rest (16 of 21 had nobody within 750 m), often after being hurt before.
+Real chimpanzees at Taï are attacked once in 2-3 years; ours about once a month. Next: what a hunter does on meeting an ape here (how often
+it goes at one it meets, and what stops it), against what real leopards do - and how far apart the grown-ups keep. **Data.**
+`data/findings/440-how-adults-die/`.
 
 ## Open questions (next tests)
 
