@@ -326,16 +326,7 @@
   };
   const ox = () => (typeof OX !== 'undefined' ? OX : 0),
     oy = () => (typeof OY !== 'undefined' ? OY : 0);
-  // Tree cover is the share of ground under crowns. A crown here covers about 60 m2 (8 to 9 m across), so a 10 x 10 m patch holds a tree
-  // with chance cover x 1.6: the number of trees follows the square's cover. (Crown size: a drawing assumption from the shapes above.)
-  const NT = 25; // tree patches per square side (10 m)
-  function treeIn(i, gxA, gzA) {
-    const t = tree[i];
-    if (t < 0.02) return 0;
-    const p = Math.min(0.95, t * 1.6),
-      u = fh(gxA, gzA, 1);
-    return u < p ? clamp((p - u) / 0.06, 0.35, 1) : 0; // a tree just at the edge of the cover is young and small, so cover that changes grows or loses trees one at a time
-  }
+  const NT = 25; // tree patches per square side (10 m); the trees themselves come from src/trees.js
   // the order squares are visited: nearest first
   const RINGS = [];
   for (let dy = -8; dy <= 8; dy++) for (let dx = -8; dx <= 8; dx++) if (Math.hypot(dx, dy) <= 8.5) RINGS.push([dx, dy, Math.hypot(dx, dy)]);
@@ -352,6 +343,17 @@
     mtx.compose(pv, q, sv);
     mesh.setMatrixAt(k, mtx);
     mesh.instanceColor.setXYZ(k, tint, tint, tint);
+  };
+  // a tree at its own height and crown width (src/trees.js): the acacia shape is about 6 m tall and 8 m wide at scale 1, the round one 8 by 5.5
+  const putTree = (mesh, k, X, Z, t) => {
+    const sy = t.heightM / (t.kind === 'acacia' ? 6 : 8),
+      sxz = t.crownM / (t.kind === 'acacia' ? 8 : 5.5);
+    pv.set(X, ground(X, Z) - 0.04 * M * sy, Z);
+    q.setFromAxisAngle(Y, t.yaw);
+    sv.set(sxz * M, sy * M, sxz * M);
+    mtx.compose(pv, q, sv);
+    mesh.setMatrixAt(k, mtx);
+    mesh.instanceColor.setXYZ(k, t.tint, t.tint, t.tint);
   };
   let plantedAt = null,
     plantFrame = 0;
@@ -382,22 +384,18 @@
           plateau = alt[i] > 1.2,
           nearRiver = river[i] || (x > 0 && river[i - 1]) || (x < W - 1 && river[i + 1]),
           cell = (u, v) => Math.hypot(x + (u + 0.5) / NT - cX, y + (v + 0.5) / NT - cZ);
-        // trees: acacias on the open floor; round-crowned trees by the river and on the plateau, and one in four elsewhere (Commiphora, Grewia ...). Which tree is which: a drawing choice.
+        // trees: the simulation's own trees (src/trees.js) - the same ones its climbers will use - at their measured sizes
         if (r <= rTree + 1)
           for (let v = 0; v < NT; v++)
             for (let u = 0; u < NT; u++) {
-              const gxA = ax * NT + u,
-                gzA = az * NT + v,
-                grow = treeIn(i, gxA, gzA);
-              if (!grow || cell(u, v) > rTree) continue;
-              const X = x + (u + 0.2 + 0.6 * fh(gxA, gzA, 2)) / NT,
-                Z = y + (v + 0.2 + 0.6 * fh(gxA, gzA, 3)) / NT,
-                size = (0.8 + 0.8 * fh(gxA, gzA, 4)) * grow,
-                yaw = fh(gxA, gzA, 5) * 6.283,
-                tint = 0.85 + 0.3 * fh(gxA, gzA, 6);
-              if (!nearRiver && !plateau && fh(gxA, gzA, 7) < 0.75) {
-                if (na < acacias.instanceMatrix.count) put(acacias, na++, X, Z, size, yaw, tint);
-              } else if (nr < rounds.instanceMatrix.count) put(rounds, nr++, X, Z, size * (nearRiver ? 1.25 : 1), yaw, tint);
+              if (cell(u, v) > rTree) continue;
+              const t = treeAt(i, ax * NT + u, az * NT + v);
+              if (!t) continue;
+              const X = x + t.u,
+                Z = y + t.v;
+              if (t.kind === 'acacia') {
+                if (na < acacias.instanceMatrix.count) putTree(acacias, na++, X, Z, t);
+              } else if (nr < rounds.instanceMatrix.count) putTree(rounds, nr++, X, Z, t);
             }
         // bushes (10 m patches): most in thin cover, an understory under woodland; grass clumps (5 m patches) where the grass is thick (30% of squares, the Hadar C4 grass share);
         // boulders on bare rock and stony ground. How many: drawing choices (no densities found).
@@ -456,13 +454,11 @@
           const i = y * W + x,
             u = gx - x * NT,
             v = gz - y * NT,
-            gxA = (X0 + x) * NT + u,
-            gzA = (Z0 + y) * NT + v,
-            grow = water[i] ? 0 : treeIn(i, gxA, gzA);
-          if (!grow) continue;
-          const tx = x + (u + 0.2 + 0.6 * fh(gxA, gzA, 2)) / NT,
-            tz = y + (v + 0.2 + 0.6 * fh(gxA, gzA, 3)) / NT,
-            rad = 0.7 * M * (0.8 + 0.8 * fh(gxA, gzA, 4)) * grow,
+            t = treeAt(i, (X0 + x) * NT + u, (Z0 + y) * NT + v);
+          if (!t) continue;
+          const tx = x + t.u,
+            tz = y + t.v,
+            rad = (t.dbhM / 2 + 0.3) * M, // the trunk's own radius and a body's half-width
             dd = Math.hypot(X - tx, Z - tz);
           if (dd < rad && dd > 1e-7) ((X = tx + ((X - tx) / dd) * rad), (Z = tz + ((Z - tz) / dd) * rad));
         }

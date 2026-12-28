@@ -7078,6 +7078,35 @@ leopards (Isbell's 4 leopards, 24-34 kg).
 closeness by a modest factor, not by 8-140.
 **Version.** branch patchy-rain, 28 Dec 2026. **Data.** `data/findings/429-encounters/` (encounters.js, out-seed11.txt).
 
+### 430. Trees as things: the simulation now owns every tree, and the page draws the simulation's trees at measured sizes (28 Dec 2026)
+
+**Why (the owner).** "A tree in Genesis is just 'up'? ... i want realness, real sim tree, real movement, real grasp", and "why simulation is
+different from ui? it shouldn't be". Until now the simulation held only a tree cover per 250 m square; the 3D page invented trees of its own
+(about 6 m acacias, all near one size) that no creature could know. Step 1 of `docs/design/real-trees.md`.
+**What was built.** `src/trees.js`: every 10 m patch of the valley holds a tree or not, fixed by its absolute place, with enough trees that
+crowns add up to the square's cover. Each tree has a height, crown width, trunk diameter, first-branch height, 3 or 4 main limbs (base
+diameter by Leonardo's rule) and the limb law (beam bending with the one wood law, `LAWS.woodGreen`). Sizes come from 3,493 measured trees in
+Kenya, Ghana, Rwanda and Malawi (Alimo et al. 2026, ESSD preprint essd-2026-756): Kenyan sizes (Table 4), Kenyan correlations (Fig. 5), and
+the trunk-from-crown fit of the driest Acacia site, Turkana (Table 5). The 3D page (`ui/valley3d.js`) lost its own tree generator and draws
+these trees, each at its own height and width; walking figures pass round each trunk's real radius.
+**Checked against the sources (one seed, 134,573 trees).**
+| | built | measured (Kenya) |
+|---|---|---|
+| height | 8.8 +/- 3.6 m | 8.8 +/- 3.6 m |
+| crown diameter | 7.7 +/- 3.5 m | 8.1 / 7.2 +/- 3.7 / 3.4 m |
+| trunk (DBH) | 20.3 +/- 12.0 cm | 24.7 +/- 14.2 cm (Turkana's dry trees are thinner) |
+| r crown area - height | 0.32 | 0.37 |
+| r crown area - trunk | 0.80 | 0.74 |
+| r height - trunk | 0.30 | 0.51 (too weak: trunk is drawn from crown only) |
+Two first versions were caught by printing and comparing: drawn on its own, height gave tall poles with tiny tops (the page showed them);
+without the fit's scatter, trunk followed crown at r 0.96. A second copy of the wood law, typed into trees.js, was replaced by the one law.
+**What the limb law says** (base diameter, weight 3 m out): a 5 cm limb breaks under a 35 kg ape (1.1 times over), an 8 cm one holds it
+(0.27) and a 45 kg leopard (0.34); median first-limb base here 9.7 cm. Limbs taper, so this overstates strength far out: step 3 must taper.
+**Not yet.** No creature uses these trees: "up" is still a flag. Steps 2-4 (climbing as movement, grasp and weight, the attack in the tree)
+come next, each behind a switch.
+**Strength.** The sizes rest on restoration and farm land in East Africa standing in for Pliocene Hadar - no measurement can give Hadar's
+trees. **Version.** branch patchy-rain, 28 Dec 2026. **Data.** `src/trees.js`, `tests/trees.test.js`; source extracted to the scratchpad.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
