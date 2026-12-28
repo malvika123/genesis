@@ -7553,6 +7553,25 @@ cleaned), not as a fix.
 **Next.** A hunter here can take an ape anywhere in the 3 x 3 squares round it (up to about 350 m away, 0.56 km2) in one 15-minute step: how
 that compares with a real leopard's stalk and rush is the next thing to check.
 
+### 447. Do they dream? Yes: sleep replays the day's striking moments - but only as they happened, never a new path (29 Dec 2026; reading the code and the evidence, no run)
+
+**Why.** The owner asked "do they dream?" and then "we need dreaming too, lets add that in log".
+**What is built (src/brain.js, `replay`, since early on; research log entry 51 for its backward twin).** Each hominin keeps its 24 most
+striking recent moments (what it sensed, what it chose, how it turned out against what it expected); the least striking is forgotten
+when a stronger one comes. Asleep, every other 15-minute step, one moment is replayed, the most striking most often, and the brain learns
+from it again at half the waking rate. The page shows the moment being replayed ("dreaming of ..."). Sleep has stages (LAWS.sleepStage):
+in dreaming sleep the muscles go slack, which is a cause of falls from a thin limb (entry 433), and claws on bark wake a light or dreaming
+sleeper. Evidence: the hippocampus replays the day in sleep, rewarding moments more often (Ambrose et al. 2016, cited in the code).
+**What it cannot do.** It replays only what happened. It cannot teach an ape that has never escaped a hunter, it cannot help one killed at
+the first attack (most killed grown-ups, entry 440), and it cannot put two remembered pieces together into a way never taken.
+**What the evidence says about more (search summaries, not read in full).** Rats' hippocampal replay can trace paths the animal never ran,
+"shortcuts" stitched from a backward run of one stretch and a forward run of another (Gupta et al. 2010, Neuron 65: 695-705, "Hippocampal
+replay is not a simple function of experience"); whether these were in sleep or in waking rest was not confirmed. A human study found replay
+supports learning about danger by simulating states never met directly. The threat-simulation theory of dreams (Revonsuo) was not found
+in this search and stays unverified.
+**Next.** BACKLOG: replay that can join two remembered stretches into a path never taken, once its timing (sleep or rest) and rate are read
+from the sources. Not a fix for the deaths: a lesson still needs a survivor to learn it.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
