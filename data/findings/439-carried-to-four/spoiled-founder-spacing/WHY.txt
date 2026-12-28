@@ -1,0 +1,4 @@
+These runs came after the sibling fix but before the founder-spacing fix. Seed 12's carry 3.5, 4 and 4.5 are identical because every
+child of 2-4 there had a younger sibling at the start: the founding band gave children to any woman old enough, with no spacing (a mother
+with children of 2.1 and 1.8), so the carrying age never reached them. Fixed 28 Dec 2026 in src/world.js (children at least S.gest + S.cd,
+about 4.6 years, apart; tests/founder-families.test.js). Rerun in the folder above.

@@ -18,9 +18,11 @@ test('an older child is not carried once a younger one is born, and every carrie
   const E = createEngine({ valley: { W: 200, H: 240, lat: -0.122 }, yearDays: 365 }); E.setSeed(12);
   E.reset({ ...X.fromArgs({ ...R.ON, 'carry-age': 4 }).cfg, valley: true, openValley: true, people: 25, spinupDays: 0 });
   const TY = 365 * E.DAY, hum = () => E.state().ag.filter((a) => a.sp === 0 && !a.dead && !a.gone);
-  const mom = hum().find((m) => m.kid && hum().some((o) => o.mom === m && o !== m.kid && o.age < 4 * TY));
-  assert.ok(mom, 'seed 12 has a mother with two young under 4');
-  const older = hum().find((o) => o.mom === mom && o !== mom.kid && o.age < 4 * TY);
+  // founding families are now spaced (entry 439), so the case is made by hand: a mother whose older child is 3 and younger 0.5
+  const mom = hum().find((m) => m.kid && hum().some((o) => o.mom === m && o !== m.kid));
+  assert.ok(mom, 'seed 12 has a mother with two young');
+  const older = hum().find((o) => o.mom === mom && o !== mom.kid);
+  older.age = 3 * TY; mom.kid.age = 0.5 * TY;
   assert.strictEqual(E.carried(mom.kid), true);
   assert.strictEqual(E.carried(older), false);
   for (let s = 0; s < 2 * E.DAY; s++) {

@@ -766,7 +766,12 @@ function makeBand(ppl = ag.filter((a) => a.sp === 0)) {
   }
   // every child and teenager belongs to a mother old enough to be theirs
   for (const c of ppl.filter((a) => a.age < 18 * yr)) {
-    const ok = women.filter((w) => w.age - c.age >= 15 * yr);
+    // FIX 28 Dec 2026 (entry 439): a founding mother's children must be as far apart as births can be. Before, each child went to any woman
+    // old enough, so one had children of 2.1 and 1.8, another 8.1 and 7.8 - four months apart, less than a pregnancy - and the older of two
+    // under 4 could not be carried. Every founding child is alive, so the one before it outlived infancy, and the next birth came at least a
+    // pregnancy and a nursing time later (this model's own law, S.gest + S.cd: about 4.6 years; chimpanzees 5.2-5.7, foragers 3.2-4.1).
+    const gap = (S.gest || 0) + (S.cd || 0),
+      ok = women.filter((w) => w.age - c.age >= 15 * yr && ppl.every((o) => o.mom !== w || Math.abs(o.age - c.age) >= gap));
     const mo = ok.length ? ok[(rnd() * ok.length) | 0] : null;
     if (!mo) continue;
     c.mom = mo;
