@@ -165,6 +165,11 @@ Worked in the roadmap's order; status kept here.
 - **Group movement (--move-together, entry 417)** - built and being tested; the fitted numbers of Strandburg-Peshkin et al. 2015 (Table S2,
   troop spread) are in its free supplement, which Chrome shows only as images: the owner is asked to download it.
 
+- **The climb to a nest (entry 428; Hernandez-Aguilar et al. 2013).** An ape up a tree is taken in the same step by any climbing hunter
+  (`canTake`: `!o.up || climbs(a)`). Real nests are about 12 m up, above a bare trunk to about 8 m, 3.4 m out from it; a leopard can climb
+  that (Gandini & Baldwin 1978) but must take time and make noise, during which the ape can hear it, flee or call. Build the climb as time
+  and sound (a leopard's climbing speed and the sound of claws on bark must be found first), not as a lower chance. Whether 2.5 Ma hominins
+  nested like chimpanzees is unknown: test both ends.
 - **Cries and comfort (the owner, 28 Dec 2026: "not only children but adults too, even animals cry"; entry 425).** Leads, verified at abstract level:
   - *A mother finds her young by its call, not by knowing where it is.* `momPull` reads the child's true position even out of sight - a
     hidden gift. The honest version: she is drawn toward the cry of her own child she HEARS (Lingle & Riede 2014: mothers approach infant

@@ -384,6 +384,12 @@ moving, and what an unfollowed initiator does.
   (SD 4.19, range 1.17-33.0; only 16 at 4 m or less, p. 983); ground nests never found (p. 980); nesting trees' lowest branch averaged
   8.11 m and only 4% of nests were in trees with a branch under 3 m (Assirik 33%) (p. 988). At every dry site with predators nests are
   higher than at Fongoli, where predation is almost absent and the only dry site with night ground nests (p. 987).
+  *Added 28 Dec 2026 (entry 428), on leopards:* nests are 3.42 m out from the trunk (Table I, p. 983); primates pick sleeping places a
+  predator finds hard to reach, as far from the trunk as body weight allows (Anderson 1984, p. 980). Chimpanzees have met leopards in trees,
+  and a young leopard was seen climbing a bare trunk to a first branch at 8 m (Gandini & Baldwin 1978) (pp. 980, 988-989). The authors'
+  reasoning, not a measurement: a cat must work harder up a high bare trunk, and the higher it climbs the longer the ape has to hear it and
+  flee or confront it. No rate of attacks on nests is given. **For us:** in Genesis an ape "up" is reached in the same step by any climbing
+  hunter; the climb itself - time and sound in which the ape can wake - is missing.
 - **Khayer et al. 2025, *Am J Primatol* 87:e70011 (Ngogo, 72 immatures).** Infants start nest-building practice around 6 months and can
   build well by about 3 years, but keep sharing their mother's night nest at least until weaned, 4-5 years in chimpanzees
   (van Lawick-Goodall 1968; Fruth & Hohmann 1996) (p. 2); weaning at Ngogo by 4-4.5 years (p. 3); weaned chimpanzees start their night
