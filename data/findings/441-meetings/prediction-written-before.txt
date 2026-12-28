@@ -1,0 +1,6 @@
+Entry 441 probe: what happens when a hunter meets a hominin. Run world after entry 440, seeds 11 and 12, 60 days. Written 29 Dec 2026.
+
+- Over 30% of meetings (a hunter within 1 square of a hominin) lead to at least one try that goes ahead (real leopards near primates mostly
+  do not attack; at Taï an ape is attacked 0.3-0.6 times a year).
+- Meetings where the hominin has an awake grown-up within 1 square lead to a try less often than meetings alone, but by under half.
+- Meetings in which a try went ahead had on average over 1.5 tries (the hunter retries after passing by).

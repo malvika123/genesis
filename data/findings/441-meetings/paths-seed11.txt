@@ -1,0 +1,6 @@
+Hominin      animal-days 416  km a day: mean 7.2  median 6.8  90th 11.8
+Hyena        animal-days 239  km a day: mean 12.4  median 13.6  90th 17.8
+Leopard      animal-days 259  km a day: mean 11.2  median 11.7  90th 16.4
+Sabre-tooth  animal-days 47  km a day: mean 7.8  median 8.8  90th 11.0
+Homotherium  animal-days 33  km a day: mean 8.2  median 8.1  90th 11.8
+Dinofelis    animal-days 39  km a day: mean 10.1  median 10.4  90th 15.4

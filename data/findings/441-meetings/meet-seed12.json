@@ -1,0 +1,98 @@
+{
+ "seed": 12,
+ "days": 60,
+ "homininDays": 840,
+ "all": {
+  "n": 1143,
+  "meanSteps": 5.8,
+  "chose": 132,
+  "tried": 73,
+  "killed": 10,
+  "triesPerTried": 1.21,
+  "hungryShare": 0.09,
+  "withCompany": 323,
+  "triedWithCompany": 21,
+  "triedAlone": 52,
+  "alone": 820
+ },
+ "adults": {
+  "n": 731,
+  "meanSteps": 5.3,
+  "chose": 88,
+  "tried": 41,
+  "killed": 10,
+  "triesPerTried": 1.24,
+  "hungryShare": 0.08,
+  "withCompany": 111,
+  "triedWithCompany": 6,
+  "triedAlone": 35,
+  "alone": 620
+ },
+ "byHunter": {
+  "Dinofelis": {
+   "n": 257,
+   "meanSteps": 4,
+   "chose": 39,
+   "tried": 24,
+   "killed": 0,
+   "triesPerTried": 1,
+   "hungryShare": 0.04,
+   "withCompany": 91,
+   "triedWithCompany": 7,
+   "triedAlone": 17,
+   "alone": 166
+  },
+  "Leopard": {
+   "n": 547,
+   "meanSteps": 7.9,
+   "chose": 59,
+   "tried": 31,
+   "killed": 7,
+   "triesPerTried": 1.48,
+   "hungryShare": 0.1,
+   "withCompany": 172,
+   "triedWithCompany": 8,
+   "triedAlone": 23,
+   "alone": 375
+  },
+  "Homotherium": {
+   "n": 171,
+   "meanSteps": 3.4,
+   "chose": 17,
+   "tried": 13,
+   "killed": 1,
+   "triesPerTried": 1,
+   "hungryShare": 0.01,
+   "withCompany": 35,
+   "triedWithCompany": 5,
+   "triedAlone": 8,
+   "alone": 136
+  },
+  "Hyena": {
+   "n": 98,
+   "meanSteps": 4.5,
+   "chose": 7,
+   "tried": 0,
+   "killed": 0,
+   "triesPerTried": 0,
+   "hungryShare": 0.02,
+   "withCompany": 19,
+   "triedWithCompany": 0,
+   "triedAlone": 0,
+   "alone": 79
+  },
+  "Sabre-tooth": {
+   "n": 70,
+   "meanSteps": 4.6,
+   "chose": 10,
+   "tried": 5,
+   "killed": 2,
+   "triesPerTried": 1,
+   "hungryShare": 0.26,
+   "withCompany": 6,
+   "triedWithCompany": 1,
+   "triedAlone": 4,
+   "alone": 64
+  }
+ }
+}

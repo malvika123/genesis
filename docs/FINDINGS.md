@@ -7427,6 +7427,36 @@ Real chimpanzees at Taï are attacked once in 2-3 years; ours about once a month
 it goes at one it meets, and what stops it), against what real leopards do - and how far apart the grown-ups keep. **Data.**
 `data/findings/440-how-adults-die/`.
 
+### 441. Hunters here mostly do not attack when they meet an ape; they meet them far too often: each ape meets a hunter 1-3 times a day, leopards walk twice as far as collared ones, and the apes are spread out alone (29 Dec 2026)
+
+**Why.** Entry 440: grown-ups attacked 20-45 times as often as at Taï, though a try is no deadlier. Is it what a hunter does on meeting an
+ape, or how often they meet?
+**Probes** (run world after entry 440). `probes/meet.js`, seeds 11 and 12, 60 days: every meeting (a hunter within 1 square of a hominin
+on consecutive steps), whether the hunter picked that ape, whether a try went ahead, whether it killed; whether the ape had an awake
+grown-up within 1 square. `probes/paths.js`, seed 11, 20 days: distance walked in a day (square to square, 250 m, diagonals 354 m).
+| | seed 11 | seed 12 |
+|---|---|---|
+| meetings / hominin-days | 2,339 / 752 (3.1 a day) | 1,143 / 840 (1.4 a day) |
+| of them with a leopard | 528 (0.7 a day) | 547 (0.65 a day) |
+| meetings with a try that went ahead | 86 (3.7%) | 73 (6.4%) |
+| leopard meetings with a try | 47 (8.9%) | 31 (5.7%) |
+| meetings ending in a kill | 15 | 10 |
+| tries per meeting with any | 1.17 | 1.21 |
+| ape alone (no awake grown-up within 1 square): share of meetings / share of those with a try | 55% / 4.9% | 72% / 6.3% |
+| ape with company: share with a try | 2.2% | 6.5% |
+Leopards here are hungry (energy under 50) in only 6-10% of meeting steps. Daily travel (km, mean / median): leopard 11.2 / 11.7, Dinofelis
+10.1, hyena 12.4, hominin 7.2 / 6.8.
+**Against the record.** Collared female leopards at Mpala, on the same 15-minute fixes as a step here, moved 1.9-4.2 km by day and 1.4-8.9
+km by night (means for 7 animals; Van Cleave et al. 2018, Biol Conserv 226, Table 3): about 3.4-11.7 km a day, median about 5.6. So
+leopards here walk about twice as far. A leopard meets a whole baboon group within 160 m 0.09-1.7 times per 100 days at Mpala (Isbell et
+al. 2018); here each single ape meets a leopard within about 375 m 0.65-0.7 times a day.
+**Against the guesses written before.** Over 30% of meetings with a try: wrong (3.7-6.4%: hunters here pass most apes by). Company cuts tries
+but by under half: wrong both ways (seed 11 by more than half, seed 12 not at all). Over 1.5 tries per meeting: wrong (1.17-1.21).
+**What it means.** Once it meets an ape, a hunter here is as restrained as the evidence allows; the excess is in meetings. Three causes
+found, each partial: leopards walk about twice as far as real ones; the apes walk 7 km a day; and the band is spread out, so 25 apes are
+25 separate targets, where a real group is met once as a group and an attack falls on one of many. Next: how far apart the grown-ups keep,
+against real primate group spreads, and why. **Data.** `data/findings/441-meetings/`.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

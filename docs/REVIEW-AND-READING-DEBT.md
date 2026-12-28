@@ -489,3 +489,16 @@ A community of 51-68 chimpanzees in Taï forest, followed 5 years. Boesch correc
 leopard 0.30-0.60 times a year (once every 1.7-3.3 years) and killed by one at 0.055 a year, so 9-18% of attacks kill. Leopards were the
 first cause of death there: about 16-17 of 43 deaths in 5 years (39%). Taï is among the heaviest leopard pressures known on an ape, so
 these are a high target, not a typical one. Attacks happened by day while the team watched; nights were not observed.
+
+### Isbell et al. 2018, leopards and primates at Mpala, section 3.7 (J Hum Evol 118, about p. 8; read 29 Dec 2026)
+
+GPS collars on leopards, vervets and baboons together. Yearly leopard predation: vervets 0.02-0.05 a head, baboons 0.02-0.03 a head (as low
+as 0.02 over the whole baboon population). Measured only over the times a collared leopard was close: for vervets, at least a 1 in 20
+chance of a death on a day a leopard was near; for baboons, at least 1 in 6 on a night one was near. All baboon kills happened at their
+sleeping refuges, one of them by day. So a savanna primate loses 2-5% a year to leopards; Taï chimpanzees (Boesch 1991) lose about 5.5%.
+
+### Van Cleave et al. 2018, leopard movement at Mpala (Biol Conserv 226:224-237; read 29 Dec 2026, Table 3)
+
+Seven female leopards with GPS collars fixing every 15 minutes. Distance moved, summed fix to fix, per 12 hours: by day means 1.9-4.2 km,
+by night 1.4-8.9 km (one female much more at night). Per 24 hours that is about 3.4-11.7 km, median about 5.6. Much of the spread is within
+each animal from day to day, not between animals.
