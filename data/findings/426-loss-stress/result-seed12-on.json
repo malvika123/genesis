@@ -1,0 +1,164 @@
+{
+ "seed": 12,
+ "settings": {
+  "dusk-nest": true,
+  "hunger-law": true,
+  "dig-net": true,
+  "give-up": true,
+  "attack-scream": true,
+  "company-km": 0,
+  "alarm-call": true,
+  "alarm-pull": 3,
+  "contact-call": true,
+  "loss-stress": true
+ },
+ "endedDay": 95,
+ "births": 0,
+ "deaths": {
+  "killed by a predator": 19,
+  "thirst": 1,
+  "its wounds": 1,
+  "hunger": 4
+ },
+ "kidDeaths": [
+  {
+   "day": 11,
+   "ageY": 1.86,
+   "born": 0,
+   "cause": "killed by a predator",
+   "momAlive": 1,
+   "missing": 0
+  },
+  {
+   "day": 13,
+   "ageY": 3.18,
+   "born": 0,
+   "cause": "killed by a predator",
+   "momAlive": 1,
+   "missing": 0
+  },
+  {
+   "day": 21,
+   "ageY": 6.18,
+   "born": 0,
+   "cause": "killed by a predator",
+   "momAlive": 1,
+   "missing": 0.42
+  },
+  {
+   "day": 23,
+   "ageY": 6.75,
+   "born": 0,
+   "cause": "thirst",
+   "momAlive": 1,
+   "missing": 0
+  },
+  {
+   "day": 26,
+   "ageY": 4.38,
+   "born": 0,
+   "cause": "killed by a predator",
+   "momAlive": 1,
+   "missing": 0
+  },
+  {
+   "day": 28,
+   "ageY": 5.42,
+   "born": 0,
+   "cause": "killed by a predator",
+   "momAlive": 1,
+   "missing": 0
+  },
+  {
+   "day": 37,
+   "ageY": 7.65,
+   "born": 0,
+   "cause": "killed by a predator",
+   "momAlive": 0,
+   "missing": 0.25
+  },
+  {
+   "day": 45,
+   "ageY": 6.78,
+   "born": 0,
+   "cause": "killed by a predator",
+   "momAlive": 0,
+   "missing": 0
+  }
+ ],
+ "cries": {
+  "youngMissing": 273,
+  "youngAll": 457,
+  "momMissing": 15
+ },
+ "steps": {
+  "youngMissing": 2133,
+  "youngAll": 11730
+ },
+ "episodes": [
+  {
+   "id": 7,
+   "t": 773,
+   "ageY": 6.14,
+   "cried": 1,
+   "end": "found",
+   "days": 0.99
+  },
+  {
+   "id": 7,
+   "t": 1603,
+   "ageY": 6.17,
+   "cried": 2,
+   "end": "found",
+   "days": 1.45
+  },
+  {
+   "id": 6,
+   "t": 1604,
+   "ageY": 6.73,
+   "cried": 4,
+   "end": "found",
+   "days": 1.74
+  },
+  {
+   "id": 6,
+   "t": 1928,
+   "ageY": 6.74,
+   "cried": 0,
+   "end": "found",
+   "days": 0.22
+  },
+  {
+   "id": 7,
+   "t": 1824,
+   "ageY": 6.17,
+   "cried": 28,
+   "end": "died",
+   "days": 2.43
+  },
+  {
+   "id": 3,
+   "t": 1604,
+   "ageY": 6.7,
+   "cried": 192,
+   "end": "found",
+   "days": 17.92
+  },
+  {
+   "id": 4,
+   "t": 2396,
+   "ageY": 7.61,
+   "cried": 46,
+   "end": "died",
+   "days": 12.81
+  }
+ ],
+ "used": 11777,
+ "stressed": {
+  "steps": 87379,
+  "over": 18116,
+  "sum": 31392.349859444228,
+  "grieving": 6812,
+  "grievingOver": 5818
+ }
+}

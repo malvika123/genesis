@@ -6951,6 +6951,36 @@ closes: that is the work (entries 420-424; next, prey at real density and hunter
 **Strength.** Strong for "they cry now" (both seeds); weak for any survival effect (two seeds, small numbers).
 **Version.** branch patchy-rain, 28 Dec 2026. **Data.** `data/findings/425-who-cries/` (run.js, probes/cryprobe.js, result-seed1{1,2}-{off,on}.json).
 
+### 426. Missing and grief now raise stress: lost or grieving hominins are worn down most of the time, as separated monkeys are - no change to who dies (28 Dec 2026)
+
+**Question (the owner).** "Can we add missing?" - after entry 425 found that grief and missing were felt but, unlike in real primates,
+did not raise stress.
+**Evidence.** Infant squirrel monkeys' and rhesus infants' cortisol rises on separation from the mother, more when wholly isolated, and
+still rises after many repeated separations (Coe, Levine and colleagues; Kalin and colleagues; abstracts). Bereaved adult baboon females'
+glucocorticoids rose in the weeks after a close relative was killed, then fell back as they widened their grooming (Engh et al. 2006,
+Proc R Soc B 273:707-712).
+**Built.** `--loss-stress` (ON in the real world): `a.miss` and `a.grief` are added to what builds stress, beside fear, pain, hunger and
+thirst, weight 1 each (an assumption). Stress over 0.5 slows learning by 0.7 and is shown on the page as "worn down by long stress".
+Test `tests/loss-stress.test.js`; features-really-run, settings-names and registry pass.
+
+| | seed 11 off | seed 11 on | seed 12 off | seed 12 on |
+|---|---|---|---|---|
+| worn down (stress > 0.5) while missing or grieving | 7.4% | **87.9%** | 9.6% | **85.4%** |
+| worn down, all hominin steps | 10.6% | 23.0% | 15.1% | 20.7% |
+| mean stress | 0.30 | 0.40 | 0.30 | 0.36 |
+| band gone by day | 97 | 136 | 118 | 95 |
+| killed by a predator (of 25) | 21 | 21 | 20 | 19 |
+| founder children dead (of 8) | 8 | 8 | 8 | 8 |
+
+**Predictions.** Worn down while missing or grieving up by 10+ points: right (about +78 points). Overall up by under 10 points: half right
+(+12.4, +5.6). Band life and deaths within 15%: deaths right, band life wrong in both directions (+40%, -19%) - no direction, so noise.
+**Interpretation.** A lost or grieving hominin is now worn down most of the time and learns more slowly, as a separated monkey's stress
+hormones say it should be. It moves nothing about survival: the same 19-21 of 25 are killed by hunters, all 8 children die. Two gaps
+stay open: grief here fades in days, the baboons' stress in weeks; and the relief the baboons found - widening their grooming - is not
+built (backlog). Seed 11's off run reproduces entry 425's call-on world exactly (day 97), so the runs are deterministic as expected.
+**Strength.** Strong for the stress effect (both seeds); none for survival.
+**Version.** branch patchy-rain, 28 Dec 2026. **Data.** `data/findings/426-loss-stress/` (run.js, result-seed1{1,2}-{off,on}.json).
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

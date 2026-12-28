@@ -1176,7 +1176,13 @@ function sim() {
     if (a.asleep && a.mem.length && tick % 2 === 0) replay(a, pl * 0.5);
     else if (!a.asleep) a.dream = null;
     // stress builds up under fear, pain, hunger and thirst, and fades when things are calm
-    a.stress = a.stress * 0.99 + 0.01 * clamp(a.fear + a.painA + (a.e < 20) + (a.w < 20), 0, 2);
+    // --loss-stress (entry 426): missing and grief raise stress too, as fear and pain do. Infant squirrel monkeys' and rhesus infants'
+    // cortisol rises when separated from the mother, more when wholly alone (Coe, Levine and colleagues; Kalin and colleagues); adult
+    // baboon females' stress hormones rose in the weeks after a close relative was killed, then fell back as they widened their grooming
+    // (Engh et al. 2006, Proc R Soc B 273:707-712). Weight 1 each, as fear's (an assumption). It eases as missing and grief fade.
+    const lossS = SOC.lossStress ? (a.miss || 0) + (a.grief || 0) : 0;
+    if (lossS > 0.05) used('lossStress');
+    a.stress = a.stress * 0.99 + 0.01 * clamp(a.fear + a.painA + (a.e < 20) + (a.w < 20) + lossS, 0, 2);
     if (a.has) {
       // d is the dopamine-like signal: how much better (or worse) things went than it expected
       // Mood (Eldar et al. 2016): a running average of how recent things went against expectation; a good mood makes

@@ -4,6 +4,7 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
+- `--loss-stress` (on in the real world; entry 426): missing someone and grief raise stress, as in separated infant monkeys and bereaved baboon females (Engh et al. 2006). Lost or grieving hominins are now worn down about 86% of that time (8% before); no change in who dies.
 - `--contact-call` (on in the real world; entry 425): a young one missing its mother, or a mother missing her young child, is pulled to cry (Plooij 1984; Cheney et al. 1996; Lingle & Riede 2014). They cried five to seven times as often when lost; it did not bring reunions. All 8 founder children died in every world, mostly to predators, before anyone could be born.
 - **Diagnosis and two tests (28 Dec 2026, entries 423-424):** hominins are not singled out - every primate is attacked far too often, and round the apes there is little else to eat; more woodland prey kept more hunters there (423). If the two extinct cats could not climb, kills fall 22% (`--ground-sabres`, a test arm, 424).
 - **The alarm bark (27 Dec 2026, entries 421-422; `--alarm-call`, on in the real world):** an inborn bark at a hunter in sight; a stalker called at from close by gives up (Zuberbuhler et al. 1999). Given as the scream it drew hunters (421); as a sound of its own, with a separate distress call, kills fell 13%.

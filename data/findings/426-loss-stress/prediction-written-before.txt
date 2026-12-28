@@ -1,0 +1,5 @@
+Entry 426, written before the run (28 Dec 2026). Seeds 11 and 12, one year at most, --loss-stress off against on, entry 425's world (contact call on).
+Stress over 0.5 only slows learning (x0.7); nothing else reads it.
+- Among hominins missing or grieving, the share of steps worn down by stress (over 0.5) rises by at least 10 points with the switch on.
+- Over all hominin steps the share worn down rises by less than 10 points (missing and grief are a small part of their time).
+- Deaths and the day the band is gone change by less than 15% (slower learning is a small effect over months).
