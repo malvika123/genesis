@@ -168,16 +168,16 @@ function farthestOut(t, kg, others) {
   }
   return best;
 }
-// The tree an ape is in, from its absolute patch (kept on the ape as a.tr = [gxA, gzA], so it is the same tree whatever window is watched)
+// The tree an ape is in, from its absolute patch (kept on the ape as a.inTree = [gxA, gzA], so it is the same tree whatever window is watched)
 function treeOf(a) {
-  if (!a.tr) return null;
-  const x = Math.floor(a.tr[0] / TREES.perSide) - (typeof OX !== 'undefined' ? OX : 0),
-    y = Math.floor(a.tr[1] / TREES.perSide) - (typeof OY !== 'undefined' ? OY : 0);
+  if (!a.inTree) return null;
+  const x = Math.floor(a.inTree[0] / TREES.perSide) - (typeof OX !== 'undefined' ? OX : 0),
+    y = Math.floor(a.inTree[1] / TREES.perSide) - (typeof OY !== 'undefined' ? OY : 0);
   if (x < 0 || y < 0 || x >= W || y >= H) return null;
-  return treeAt(y * W + x, a.tr[0], a.tr[1]);
+  return treeAt(y * W + x, a.inTree[0], a.inTree[1]);
 }
 // An ape climbs: it looks at a few of the trees about it (LAWS.inTree.treesSeen) and takes the tallest, climbs to nest height, and goes
-// out along a limb as far as the wood holds it and whatever it carries. Sets a.tr, a.hM (m up), a.outM (m out along the limb), a.limb.
+// out along a limb as far as the wood holds it and whatever it carries. Sets a.inTree, a.hM (m up), a.outM (m out along the limb), a.limb.
 function climbInto(a, kg) {
   const ox = typeof OX !== 'undefined' ? OX : 0,
     oy = typeof OY !== 'undefined' ? OY : 0,
@@ -196,7 +196,7 @@ function climbInto(a, kg) {
     if (!best || t.heightM > best.heightM) ((best = t), (at = [gx, gz]));
   }
   if (!best) return false;
-  a.tr = at;
+  a.inTree = at;
   a.limb = (rnd() * best.limbs) | 0;
   a.hM = Math.max(best.firstBranchM, LV(LAWS.inTree.nestHeightShare) * best.heightM);
   a.outM = farthestOut(best, kg, []);

@@ -5,3 +5,8 @@ Entry 433, --falls-caused off vs on (real-trees on in both), seeds 11 and 12, 12
 - Tree attacks: the share out of reach falls from 70-77% to 30-60%, because a sleeper in the crotch is reached unless it wakes and goes out; about a quarter of tries find it in deep sleep (deepShare 25%).
 - Deaths to hunters: within 4 of the off arm on each seed (off about 17), because more waking (75% against 50%) offsets being lower and nearer the trunk; I do not know which way.
 - Children: all still die in both arms (falls-caused does not touch why they die, which is mostly on the ground).
+
+Added 28 Dec before the valid runs: a bug was found and fixed before any result was read. The tree an ape is in (a.tr) and its place
+memory (a.tr, --traces, on in the real world) were the same field: each climb wiped the ape's remembered food places, and every 6 hours
+the memory code emptied the tree position. Entry 432's "on" arms ran with it. The first 433 runs were stopped unread. So the "off about
+17" above comes from a spoiled arm; the off arm here (real-trees on, falls-caused off) is the clean rerun of entry 432's "on".

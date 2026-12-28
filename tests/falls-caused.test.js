@@ -26,7 +26,7 @@ test('the hurt grows with the height: a whole body at the lethal height', () => 
 });
 test('one who knows sleeps in the crotch; forced out on a limb, a sleeper falls only in dreaming sleep', () => {
   const E = world(true, 60), T = E.trees(), now = E.state().tick;
-  const up = E.state().ag.filter((a) => a.sp === 0 && a.up && a.asleep && !a.dead && a.tr && a.age >= a.S.mat * a.S.wn);
+  const up = E.state().ag.filter((a) => a.sp === 0 && a.up && a.asleep && !a.dead && a.inTree && a.age >= a.S.mat * a.S.wn);
   assert.ok(globalThis.__USED.fallsCaused, 'the rule weighed a sleeper');
   assert.ok(up.length > 0, 'someone asleep up a tree on the first night');
   for (const a of up) assert.ok(T.heldWhenSlack(a), a.name + ' settled ' + a.outM + ' m out');

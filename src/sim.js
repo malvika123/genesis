@@ -1496,7 +1496,7 @@ function sim() {
     if (a.sp === 0 && ERA === 'hominin' && SOC.trees) {
       const here = idx(a.x, a.y);
       if (baby) a.up = !!(a.mom && a.mom.up && a.mom.x === a.x && a.mom.y === a.y && tree[here] >= SOC.treeMin);
-      if (baby && a.up && SOC.realTrees) ((a.tr = a.mom.tr), (a.hM = a.mom.hM), (a.outM = a.mom.outM), (a.limb = a.mom.limb)); // --real-trees: a clinging infant is where its mother is
+      if (baby && a.up && SOC.realTrees) ((a.inTree = a.mom.inTree), (a.hM = a.mom.hM), (a.outM = a.mom.outM), (a.limb = a.mom.limb)); // --real-trees: a clinging infant is where its mother is
       else if (act === A_CLIMB) {
         if (!a.up && tree[here] >= SOC.treeMin) {
           a.up = true;
@@ -1526,14 +1526,14 @@ function sim() {
       // crotch of its tree; in dreaming sleep the muscles go slack, and a slack body out on a single limb has nothing to hold it, so it falls
       // then, from the height it sits at, and the fall hurts in line with that height (trees.js). In the crotch it is held from two sides.
       const fc = SOC.fallsCaused && SOC.realTrees;
-      if (fc && a.up && a.asleep && !wasAsleep && a.tr && !baby && knows(a) && settleInFork(a)) used('fallsCaused:fork');
-      if (fc && a.up && a.asleep && a.tr && !baby) used('fallsCaused'); // weighed: the rule looked at a sleeper up a tree (tests/features-really-run)
-      if (fc && a.up && a.asleep && a.tr && !baby && sleepStageOf(a) === 'rem' && !heldWhenSlack(a)) {
+      if (fc && a.up && a.asleep && !wasAsleep && a.inTree && !baby && knows(a) && settleInFork(a)) used('fallsCaused:fork');
+      if (fc && a.up && a.asleep && a.inTree && !baby) used('fallsCaused'); // weighed: the rule looked at a sleeper up a tree (tests/features-really-run)
+      if (fc && a.up && a.asleep && a.inTree && !baby && sleepStageOf(a) === 'rem' && !heldWhenSlack(a)) {
         used('fallsCaused:fell');
         const hM = a.hM || 0, hurt = fallHurt(hM), ck = carriedBy(a);
         if (globalThis.__FALLS) globalThis.__FALLS.push({ id: a.id, tick, sleptAt: a.sleptAt, day: dn, hM, outM: a.outM || 0, hurt, found: !!a.found, age: a.age / TY, kid: !!ck });
         for (const o of ck ? [a, ck] : [a]) { // a clinging infant comes down with her
-          o.up = false; o.asleep = false; o.tr = null; o.outM = 0;
+          o.up = false; o.asleep = false; o.inTree = null; o.outM = 0;
           o.hp -= hurt;
           o.painA = Math.min(1, o.painA + 0.7);
           ouch(o, Math.min(1, hurt / 40), 'fall');
@@ -2423,7 +2423,7 @@ function sim() {
         used('realTrees:weighed');
         const who = carried(t) && t.mom.up ? t.mom : t,
           ck = carriedBy(who),
-          R = who.tr ? treeReach(a, bodyKg(a), who, bodyKg(who) + (ck ? bodyKg(ck) : 0)) : null;
+          R = who.inTree ? treeReach(a, bodyKg(a), who, bodyKg(who) + (ck ? bodyKg(ck) : 0)) : null;
         if (R) {
           const TS = globalThis.__TREES;
           if (TS) { TS.tries = (TS.tries || 0) + 1; if (t.asleep) TS.asleep = (TS.asleep || 0) + 1; }

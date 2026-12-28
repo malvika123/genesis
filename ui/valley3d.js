@@ -697,11 +697,11 @@
       const s = a.sp === 0 ? HOM : ANI;
       let [X, Z] = a.asleep || a.up ? [px + 0.5, pz + 0.5] : pushFromTrees(px + 0.5, pz + 0.5);
       // --real-trees: up a tree it is where the simulation holds it - on its own tree, out along its limb, at its height
-      const inT = a.up && a.tr && typeof treeOf === 'function' ? treeOf(a) : null;
+      const inT = a.up && a.inTree && typeof treeOf === 'function' ? treeOf(a) : null;
       if (inT) {
         const ang = inT.yaw + ((a.limb || 0) * 2 * Math.PI) / inT.limbs;
-        X = Math.floor(a.tr[0] / NT) - ox() + inT.u + Math.cos(ang) * (a.outM || 0) * M;
-        Z = Math.floor(a.tr[1] / NT) - oy() + inT.v + Math.sin(ang) * (a.outM || 0) * M;
+        X = Math.floor(a.inTree[0] / NT) - ox() + inT.u + Math.cos(ang) * (a.outM || 0) * M;
+        Z = Math.floor(a.inTree[1] / NT) - oy() + inT.v + Math.sin(ang) * (a.outM || 0) * M;
       }
       let y = ground(X, Z);
       const ci = idx(Math.round(a.rx), Math.round(a.ry));

@@ -25,7 +25,7 @@ while (day < MAX_DAYS) {
     prevD = D;
     const now = new Set(st.ag);
     for (const a of before) if ((a.dead || !now.has(a)) && !a._rec && a.age < a.S.mat) { a._rec = 1; KID.push({ day, ageY: +(a.age / (365 * E.DAY)).toFixed(2), cause: a.cause || causes[0] || '?' }); }
-    for (const a of st.ag) if (a.sp === 0 && a.up && a.asleep && !a.dead && a.tr) {
+    for (const a of st.ag) if (a.sp === 0 && a.up && a.asleep && !a.dead && a.inTree) {
       SLEEP.steps++; SLEEP.hM += a.hM || 0; if (T.heldWhenSlack(a)) SLEEP.fork++;
       const g = ON ? T.sleepStageOf(a) : null; if (g) SLEEP[g]++;
     }

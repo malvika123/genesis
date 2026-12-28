@@ -9,7 +9,7 @@ function world(on, steps) {
   return E;
 }
 test('with the switch, an ape that climbs is in a real tree, up and out on a limb', () => {
-  const E = world(true, 60), up = E.state().ag.filter((a) => a.sp === 0 && a.up && !a.dead && a.tr); // 60 steps in: the first night, when most are up
+  const E = world(true, 60), up = E.state().ag.filter((a) => a.sp === 0 && a.up && !a.dead && a.inTree); // 60 steps in: the first night, when most are up
   assert.ok(globalThis.__USED.realTrees, 'climbInto ran');
   assert.ok(up.length > 0);
   for (const a of up) { const t = E.trees().treeOf(a); assert.ok(t); assert.ok(a.hM >= t.firstBranchM && a.hM <= t.heightM); assert.ok(a.outM >= 0 && a.outM <= t.limbReachM + 1e-9); }
@@ -35,4 +35,19 @@ test('a sensitivity run can set an unknown inside its range before the laws free
     globalThis.__LAWSET = { 'inTree.wake': 2 };
     assert.throws(() => createEngine({ valley: { W: 200, H: 240, lat: -0.122 }, yearDays: 365 }), /outside its range/);
   } finally { delete globalThis.__LAWSET; }
+});
+test('the tree an ape is in and its remembered food places are kept apart (bug found 28 Dec 2026: both were a.tr)', () => {
+  globalThis.__USED = {};
+  const E = createEngine({ valley: { W: 200, H: 240, lat: -0.122 }, yearDays: 365 }); E.setSeed(11);
+  E.reset({ ...X.fromArgs({ 'real-trees': true, 'dusk-nest': true, traces: true }).cfg, valley: true, openValley: true, people: 25, spinupDays: 0 });
+  let checked = 0;
+  for (let s = 0; s < 2 * E.DAY; s++) {
+    E.sim();
+    for (const a of E.state().ag) {
+      if (a.sp !== 0 || a.dead) continue;
+      if (a.up && a.inTree) { assert.ok(E.trees().treeOf(a), a.name + ' up a tree that cannot be found'); checked++; }
+      if (a.tr) for (const o of a.tr) assert.equal(typeof o, 'object', a.name + "'s place memory holds a non-place");
+    }
+  }
+  assert.ok(checked > 100, 'apes were up trees long enough for the memory to tick: ' + checked);
 });
