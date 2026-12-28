@@ -227,7 +227,7 @@ fertility (entry 19), grass seen as food, food needed for body size, the next bi
 | Digging roots: chance a step 0.15 bare-handed, 0.55 with a stick | — | Hadza dig with sticks; no measured rate | **assumption** |
 | Walking and running | both 0.15 | Checked: relative to the hunters, australopiths' top speed (Bates et al. 2024) was about walking pace on this scale (see the escape rows above); for modern people (top speed about 7.9 m/s) running should be faster — not yet changed | sourced for hominins; **to fix** for modern people |
 | Fleeing a hunter (inborn) | 0.8 | Fear of big predators is inborn in primates; strength not measured | direction; strength **assumption** |
-| Night vision | 0.4 (big cats 1.3) | Primates see poorly in the dark compared with cats | direction |
+| Night vision | 0.4 (big cats 1.3, hyenas 1.2, used as 1 since entry 448: a share of daylight range cannot pass 1) | Primates see poorly in the dark compared with cats; cats see with about a sixth of the light people need, but never farther than by day | direction |
 | Most of a kind the world can hold | 120 people | A fixed cap stops mating when reached; real populations are limited by food, disease and fertility, not a number. Not reached by hominin bands of about 25 | **deviation**, to remove |
 | Learning settings (plasticity, curiosity, imitation, memory) | — | Properties of the model's networks; no real-world numbers in these units | model settings, not biology |
 

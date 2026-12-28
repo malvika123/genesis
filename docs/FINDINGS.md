@@ -7572,6 +7572,36 @@ in this search and stays unverified.
 **Next.** BACKLOG: replay that can join two remembered stretches into a path never taken, once its timing (sleep or rest) and rate are read
 from the sources. Not a fix for the deaths: a lesson still needs a survivor to learn it.
 
+### 446. Remembering where they were frightened (--danger-places): every grown-up came to hold such places, and the band did no better - a little worse on both seeds (29 Dec 2026)
+
+**Why.** The owner: "they remember safe places?" Before, a hominin remembered only places that fed it. Built: a place where it felt fear of
+0.25 or more with a cause in its own senses (a hunter in sight, a bite, a scream heard) is kept as a fading trace (120 days, at most 6), felt
+there as a sense input, and pushes it away within 1 km with the same pull as a hunter in sight (docs/ASSUMPTIONS.md; samango monkeys:
+Willems & Hill 2009; baboons: Bidner et al. 2018). Tests: tests/danger-places.test.js. Adding a sense input changes every brain's layout, so
+the off arms here are new runs, not entry 443's.
+**Version.** c7704e3 (patchy-rain). **Data.** data/findings/446-danger-places/. Run world, seeds 11 and 12, 120 days.
+| | ended (alive) | ape-years | tries at grown-ups | grown-ups killed | grown-ups with a memory, day 30 |
+|---|---|---|---|---|---|
+| seed 11, off | day 120 (1) | 2.30 | 42 | 10 | 0 of 6 |
+| seed 11, on | day 73 (0) | 1.61 | 36 | 11 | 3 of 3 |
+| seed 12, off | day 120 (2) | 3.34 | 40 | 9 | 0 of 8 |
+| seed 12, on | day 120 (1) | 2.62 | 46 | 9 | 7 of 7 |
+**Against the predictions.** Most grown-ups holding a memory by day 30: right (all of them). Tries falling by under 20%: right (-14% and
++15%). Ape-years within 20%: wrong, -30% and -22%. Hunger deaths not falling: right (2 to 1 on both, too few to read).
+**What it means.** The memory is real and used, and it saves nobody: the hunters are not waiting at fixed places, so avoiding where one was
+seen does not avoid the next. The fall in ape-years is on two seeds only and runs differ this much between themselves (entry 443: seed 11
+ran 2.07 to 2.30 in near-identical worlds), so it is not shown to harm. A guess to test, not a finding: the frightening places are the band's
+own haunts, so shying from them may pull apes apart from the band. Next: time alone with the memory on and off.
+
+### 448. Fault fixed: big cats and hyenas saw farther at night than at noon (29 Dec 2026)
+
+**Found** while answering the owner's "how are hunters finding them?" Sight range is each kind's daylight range times a share for the light
+where it stands; at night the share was the kind's night value, and big cats had 1.3, hyenas 1.2. So in the dark a leopard saw up to about
+2.3 km over open ground, 30% beyond its noon range. Less light never sharpens an eye: cats see with about a sixth of the light people need,
+but not farther than by day. **Fixed** in the one sight law (sightShare, src/senses.js): the share is capped at 1, so cats see at night as
+far as by day, still far better than apes (0.4). That is generous - their sight should fall with the light from a lower threshold - and the
+threshold law goes to the BACKLOG. tests/night-sight.test.js checks every kind at midnight; it fails on the old law.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

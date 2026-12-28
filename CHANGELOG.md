@@ -4,6 +4,8 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
+- Fix: no eye sees farther at night than by day; big cats and hyenas did (entry 448).
+- `--danger-places`: a hominin remembers where it was frightened, on in the real world; it saved nobody (entry 446).
 - **`--guess-dens-mul` (entry 443).** Scales only the extinct hunters' stand-in densities. At a quarter or double, tries at hominins stay at 45-58 a world: leopards take the cats' place. The band's fate does not hang on that guess.
 - **Meetings (entry 441).** A hunter meeting an ape here tries in only 4-6% of meetings, but each ape meets a hunter 1-3 times a day: leopards walk about twice as far as collared ones (Van Cleave et al. 2018) and the apes are spread out alone.
 - **How the grown-ups die (entry 440).** Alone, mostly by day, attacked 20-45 times as often as Taï chimpanzees (Boesch 1991), though a try is no deadlier than there. Entries 437-438 ran in the wrong world (R.ON, without climbing at dusk) and are corrected; the run gate now refuses such a probe.

@@ -1,0 +1,123 @@
+{
+ "seed": 12,
+ "on": 0,
+ "mem30": {
+  "grownUps": 8,
+  "withMemory": 0
+ },
+ "endedDay": 120,
+ "alive": 2,
+ "apeYears": 3.34,
+ "adultYears": 1.87,
+ "byCause": {
+  "thirst": 1,
+  "killed by a predator": 15,
+  "fell from a tree": 3,
+  "its wounds": 2,
+  "hunger": 2
+ },
+ "byKiller": {
+  "Sabre-tooth (wounds)": 1,
+  "Sabre-tooth": 5,
+  "Leopard": 3,
+  "Dinofelis (wounds)": 1,
+  "Dinofelis": 1,
+  "Leopard (wounds)": 1,
+  "Homotherium (wounds)": 1,
+  "Homotherium": 2
+ },
+ "tries": 58,
+ "adultTries": 40,
+ "adultKilled": 9,
+ "triesByHunter": {
+  "Homotherium": 13,
+  "Leopard": 13,
+  "Sabre-tooth": 19,
+  "Dinofelis": 13
+ },
+ "census": {
+  "0": {
+   "Hyena": 4,
+   "Leopard": 3,
+   "Sabre-tooth": 1,
+   "Homotherium": 1
+  },
+  "10": {
+   "Hyena": 16,
+   "Leopard": 14,
+   "Homotherium": 4,
+   "Sabre-tooth": 3,
+   "Dinofelis": 3
+  },
+  "20": {
+   "Hyena": 22,
+   "Leopard": 19,
+   "Homotherium": 5,
+   "Sabre-tooth": 4,
+   "Dinofelis": 5
+  },
+  "30": {
+   "Hyena": 25,
+   "Leopard": 22,
+   "Homotherium": 6,
+   "Sabre-tooth": 6,
+   "Dinofelis": 5
+  },
+  "40": {
+   "Hyena": 30,
+   "Homotherium": 5,
+   "Leopard": 26,
+   "Sabre-tooth": 6,
+   "Dinofelis": 7
+  },
+  "50": {
+   "Sabre-tooth": 9,
+   "Hyena": 24,
+   "Dinofelis": 6,
+   "Leopard": 24,
+   "Homotherium": 5
+  },
+  "60": {
+   "Hyena": 17,
+   "Leopard": 18,
+   "Homotherium": 2,
+   "Dinofelis": 3
+  },
+  "70": {
+   "Hyena": 17,
+   "Leopard": 21,
+   "Dinofelis": 5,
+   "Homotherium": 2,
+   "Sabre-tooth": 4
+  },
+  "80": {
+   "Hyena": 17,
+   "Leopard": 12,
+   "Dinofelis": 4,
+   "Homotherium": 3,
+   "Sabre-tooth": 4
+  },
+  "90": {
+   "Hyena": 16,
+   "Leopard": 10,
+   "Dinofelis": 2,
+   "Sabre-tooth": 3,
+   "Homotherium": 1
+  },
+  "100": {
+   "Hyena": 18,
+   "Leopard": 15,
+   "Sabre-tooth": 3,
+   "Homotherium": 3,
+   "Dinofelis": 2
+  },
+  "110": {
+   "Hyena": 12,
+   "Leopard": 10,
+   "Sabre-tooth": 3,
+   "Dinofelis": 2
+  }
+ },
+ "usedDanger": false,
+ "usedShy": false
+}

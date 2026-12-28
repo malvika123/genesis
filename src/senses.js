@@ -232,6 +232,11 @@ function orientNow(a) {
   if (globalThis.__OR) globalThis.__OR[a.sp] = (globalThis.__OR[a.sp] || 0) + 1; // diagnostics only
   return true;
 }
+// how far an eye sees, as a share of its own daylight range, in the light where it stands (entry 448: never more than 1)
+function sightShare(S, X, Y, night) {
+  const nvK = Math.min(1, S.nv);
+  return SOC.daylight ? nvK + (1 - nvK) * seeK(lightAt(X, Y)) : night ? nvK : 1;
+}
 function sense(a, x, night) {
   GRASSEYE = SOC.grassEye ? 0.5 : 0;
   x.fill(0);
@@ -245,7 +250,11 @@ function sense(a, x, night) {
     here0 = idx(a.x, a.y),
     // in thick forest you can't see far, and at night only as far as the eyes allow
     lit = night && (a.hand === 4 || fireNear(a.x, a.y) > 0.05), // firelight lets it see at night
-    sk = SOC.daylight ? S.nv + (1 - S.nv) * seeK(lightAt(a.x, a.y)) : night ? S.nv : 1, // --daylight: sight fades through twilight and comes back under a bright moon
+    // FIX 29 Dec 2026 (entry 448): night sight is a share of daylight sight and can never pass it. Big cats had 1.3 and hyenas 1.2, so in the
+    // dark they saw 20-30% FARTHER than at noon (a leopard up to about 2.3 km): less light never sharpens an eye. Cats see with about a sixth of
+    // the light people need (Live Science; the cat's threshold is nearly one log unit lower), but their sight in the dark is still worse than
+    // their own by day. The share is capped at 1 in sightShare, the one law, so no kind can be given more again.
+    sk = sightShare(S, a.x, a.y, night), // --daylight: sight fades through twilight and comes back under a bright moon
     r = Math.max(1.5, a.g.v * (lit ? Math.max(sk, 0.8) : sk) * (1 - 0.35 * cover(here0))),
     // Eyes see only in front, over each kind's real field of view: about 200° for people, most of
     // the way round for deer, bison and rabbits, whose eyes are on the sides of the head. Having just
