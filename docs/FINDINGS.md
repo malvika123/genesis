@@ -7465,6 +7465,23 @@ found, each partial: leopards walk about twice as far as real ones; the apes wal
 25 separate targets, where a real group is met once as a group and an attack falls on one of many. Next: how far apart the grown-ups keep,
 against real primate group spreads, and why. **Data.** `data/findings/441-meetings/`.
 
+### 442. Checked before building: do the hunters here fear bigger hunters, lose kills to them, or have other food? (29 Dec 2026; reading and code, no run)
+
+**Why (the owner).** "Are there no other animals in the valley that can be a feed for them ... are the former hominins scaring the animals,
+and these carnivores should also have other bigger animals they fear off. No?"
+**What the model has.** Other prey: antelope, hare, buffalo, pig, giraffe, hipparion, hippo, rhino, elephant, baboons, geladas, and forest
+prey; but round the apes the prey map carries about a tenth of the valley's prey per km2 (entry 423), and more woodland prey drew more
+hunters (entry 423). Apes deter hunters only through company: alarm calls, being seen (`--surprise`), mobbing (`--confront`,
+`--charge-retreat`), the primate-avoidance preference (`--hom-avoid`). Between hunters: nothing. Any hunter eats from any carcass beside any
+other, none is driven off, none takes a kill up a tree, and none fears another.
+**What the evidence says.** Kill theft is real and large: at least 21% of leopard kills stolen, mostly by spotted hyenas, at Sabi Sand;
+51% of kills hoisted into trees, which protects them; females who lost more kills raised fewer young (Balme et al. 2017). Fear of bigger
+hunters is weak and inconsistent: lions kill leopards, but across 10 sites left no trace on where or when leopards moved; minor temporal
+avoidance at Ruaha. Lions at Hadar 2.5 Ma: not found in the record; not added.
+**What it means, before any run.** Theft would make a leopard hunt more often to eat the same, which points to more attacks on apes, not
+fewer; hoisting would cut that. Fear between hunters has too little evidence to be built as more than a neutral switch. Neither is likely to
+save the band on its own; theft is the better-founded one and is a real missing piece, so it goes to the BACKLOG to build with hoisting.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

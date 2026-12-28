@@ -502,3 +502,18 @@ sleeping refuges, one of them by day. So a savanna primate loses 2-5% a year to 
 Seven female leopards with GPS collars fixing every 15 minutes. Distance moved, summed fix to fix, per 12 hours: by day means 1.9-4.2 km,
 by night 1.4-8.9 km (one female much more at night). Per 24 hours that is about 3.4-11.7 km, median about 5.6. Much of the spread is within
 each animal from day to day, not between animals.
+
+### Balme, Miller, Pitman & Hunter 2017, leopards caching kills (J Anim Ecol 86:634-644; abstract read 29 Dec 2026)
+
+Sabi Sand, South Africa: 2,032 prey items killed by 104 leopards, 2013-2015. Leopards hoisted 51% of kills into trees. At least 21% of
+kills were stolen, mostly by spotted hyenas. Theft was more likely for bigger prey, kills left on the ground, cooler weather, and where
+hyenas were most likely to be met. Hoisted kills were fed on longer. Females who lost more kills raised fewer young each year. Full text
+paywalled: what a leopard does when a hyena arrives is not in the abstract.
+
+### Lions and leopards: avoidance is weak and inconsistent (search summaries, 29 Dec 2026; not read in full)
+
+Ruaha (Searle et al. 2021, PLoS ONE): minor temporal avoidance of lions, absent where people disturb most. Hwange camera survey: same
+places, different times. A 3-year, 10-site study (USGS-listed, "lions and leopards coexist without spatial, temporal or demographic
+effects"): lions kill leopards but leave no trace on where or when leopards move. Madikwe: no lion-leopard partitioning. So "a leopard
+keeps away from bigger hunters" is contested: small at most. Lions at 2.5 Ma in East Africa: the record is a few late Pliocene finds, and
+the oldest Panthera (P. principialis, Laetoli, 3.7 Ma) was once called lion; nothing found for Hadar.
