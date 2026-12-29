@@ -7691,6 +7691,40 @@ today too (checked in a separate worktree at 0a0e6d5).
    test steps on (up to two more days) until someone is, since it tests the senses, not who climbs when.
 **Full suite after these fixes:** 345 of 347 passed, 1 todo (malaria), the one failure above; that test then passed.
 
+### 453. Footsteps heard: a stalker's last creep can be heard, by what lies underfoot. It saves nobody at the middle of the unknown (29 Dec 2026)
+
+**Why.** The owner: footsteps on ground, stones, sticks and dry leaves sound different, and "dry leaf inherits from dryness, which gives it
+colour and sound"; and, going out: find what kills them, gift nothing, give them equipment to discover. The attack records (entries 439-440)
+say the hunters arrive unnoticed: of 78 tries at grown-ups, 29 came while asleep and 25 while eating. A real leopard creeps to about 5 m
+before its rush (Stander et al. 1997), and that last approach is where prey can hear it. The world had no such sound.
+**Built (--footsteps, on in the real world).** A step's loudness at 1 m comes from what lies underfoot: bare soil (an ASSUMPTION, 10-35 dB,
+default 20: no mammal footstep level was found), grass +4.5 dB, fallen leaves +18 dB (Goerlitz, Greif & Siemers 2008), mixed by how much of
+the ground each covers (the leaves' own area per kg says when the ground is covered); 7 dB quieter when moist, read from the dead-leaf
+moisture of the fire law (Simard 1968), rain or water. Whether it is heard at 5 m is the sound law already in the world (spreading, air,
+leaves in the way, background noise, the prey's own hearing). Heard: an awake prey sees the hunter; a sleeper wakes unless it is in deep
+sleep; a stalker that has been seen gives up (--surprise, FitzGibbon 1994). Nothing is a chance. Tests: tests/footsteps.test.js.
+**Prediction (written before).** At 10 and 20 dB under 5% of tries heard; at 35 dB 10-60%, ape-years within 20% of off on at least one
+seed; predators the main cause in every arm.
+**Result** (seeds 11 and 12, 120 days, run world; data/findings/453-footsteps):
+
+| Arm | Seed 11: tries heard | ape-years | ended day | Seed 12: tries heard | ape-years | ended day |
+|---|---|---|---|---|---|---|
+| off | - | 2.12 | 94 | - | 2.53 | 98 |
+| 10 dB | 0 of 1,246 | 2.12 | 94 | 0 of 1,514 | 2.53 | 98 |
+| 20 dB (default) | 0 of 1,246 | 2.12 | 94 | 0 of 1,514 | 2.53 | 98 |
+| 35 dB | 1,418 of 2,378 (60%) | 2.35 | 115 | 1,596 of 2,755 (58%) | 2.81 | 101 |
+
+(Tries are all stalkers' tries at prey on the ground, plant-eaters included.) At 10 and 20 dB a creeping step at 5 m was on average 22-33 dB
+under the hearing floor and nothing was heard: the world is the same as off, to the ape. At 35 dB, 6 in 10 creeps were heard and the band
+lived about 11% longer on both seeds, but every ape still died. Grown-ups were still killed asleep (6 of 10 on seed 11) - deep sleep does
+not wake - and eating; on seed 12 tries at grown-ups went up from 25 to 40: with more hunts on plant-eaters given up, the hunters came back
+to the apes more often. Predators stayed the main cause (13-15); falls from trees 4-7 a run, hunger 2-4.
+**All three guesses held** (under 5% at 10-20; 58-60% at 35, inside 10-60%; ape-years +11%, under 20%; predators first).
+**What it means.** Hearing a stalker is now equipment the apes have; whether it matters turns on a number nobody has measured, and at the
+middle of its range it does not. Also seen: fallen leaves start at zero on day 1 and cover about 2% of the ground under the apes at day 30,
+far barer than a real woodland (BACKLOG), and the hunter count in the band's window rose from 2-5 at the start to 12-19 by day 90.
+**Version.** 59de891 (patchy-rain). **Data.** data/findings/453-footsteps.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

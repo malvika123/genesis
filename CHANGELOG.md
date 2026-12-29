@@ -4,6 +4,7 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
+- --footsteps (entry 453, on): a stalker's last creep can be heard; a step's loudness comes from what lies underfoot (bare soil, grass, fallen leaves, dry or moist). At the middle of the unknown bare-soil level nothing is heard; at the loud end 6 in 10 creeps are heard and the band lives about 11% longer.
 - Tests: the two failures that blocked release were faults in the tests (window moves; a dry-season start); founders' families spaced in the grandmother step too, and mothers found by search (entry 452).
 - Fix: the valley got about 100 times too much rain (the model globe's record replayed raw on a real year) and the soil store setting overrode its own correction; now 1,000 mm a year (Pliocene Hadar 800-1,200) and 180 mm (entry 451).
 - `--leaf-litter`: shed leaves land on the ground and rot there, on in the real world (entry 450).

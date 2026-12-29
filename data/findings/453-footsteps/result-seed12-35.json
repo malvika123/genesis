@@ -1,0 +1,132 @@
+{
+ "seed": 12,
+ "arm": "35",
+ "rainMm": 450,
+ "soilWetDays": 0,
+ "endedDay": 101,
+ "alive": 0,
+ "apeYears": 2.81,
+ "adultYears": 1.77,
+ "byCause": {
+  "its wounds": 2,
+  "fell from a tree": 4,
+  "killed by a predator": 15,
+  "hunger": 3,
+  "thirst": 1
+ },
+ "byKiller": {
+  "Sabre-tooth": 4,
+  "Leopard": 5,
+  "Leopard (wounds)": 1,
+  "Homotherium (wounds)": 1,
+  "Homotherium": 2,
+  "Dinofelis": 2
+ },
+ "tries": 56,
+ "adultTries": 40,
+ "adultKilled": 11,
+ "footsteps": {
+  "tries": 2755,
+  "over": -16773.040212819877,
+  "asleep": 415,
+  "heard": 1596,
+  "gaveUp": 1596,
+  "woke": 178
+ },
+ "killedDoing": [
+  "9",
+  "11s",
+  "9",
+  "3",
+  "3",
+  "5",
+  "11s",
+  "9",
+  "11s",
+  "9",
+  "11s"
+ ],
+ "triesByHunter": {
+  "Leopard": 25,
+  "Sabre-tooth": 10,
+  "Hyena": 4,
+  "Dinofelis": 8,
+  "Homotherium": 9
+ },
+ "census": {
+  "0": {
+   "Hyena": 1,
+   "Leopard": 1
+  },
+  "10": {
+   "Hyena": 14,
+   "Homotherium": 4,
+   "Leopard": 13,
+   "Sabre-tooth": 3,
+   "Dinofelis": 2
+  },
+  "20": {
+   "Hyena": 19,
+   "Homotherium": 4,
+   "Leopard": 24,
+   "Sabre-tooth": 4,
+   "Dinofelis": 3
+  },
+  "30": {
+   "Hyena": 24,
+   "Homotherium": 4,
+   "Leopard": 27,
+   "Sabre-tooth": 5,
+   "Dinofelis": 5
+  },
+  "40": {
+   "Hyena": 25,
+   "Leopard": 32,
+   "Sabre-tooth": 6,
+   "Homotherium": 5,
+   "Dinofelis": 8
+  },
+  "50": {
+   "Sabre-tooth": 7,
+   "Hyena": 30,
+   "Homotherium": 9,
+   "Dinofelis": 10,
+   "Leopard": 21
+  },
+  "60": {
+   "Hyena": 25,
+   "Sabre-tooth": 3,
+   "Leopard": 25,
+   "Homotherium": 5,
+   "Dinofelis": 3
+  },
+  "70": {
+   "Hyena": 23,
+   "Leopard": 26,
+   "Homotherium": 4,
+   "Dinofelis": 3,
+   "Sabre-tooth": 3
+  },
+  "80": {
+   "Hyena": 21,
+   "Leopard": 19,
+   "Dinofelis": 7,
+   "Homotherium": 3,
+   "Sabre-tooth": 3
+  },
+  "90": {
+   "Leopard": 10,
+   "Dinofelis": 2,
+   "Sabre-tooth": 1,
+   "Homotherium": 1,
+   "Hyena": 9
+  },
+  "100": {
+   "Dinofelis": 2,
+   "Hyena": 5,
+   "Leopard": 7,
+   "Homotherium": 2,
+   "Sabre-tooth": 1
+  }
+ }
+}

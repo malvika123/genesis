@@ -1,0 +1,135 @@
+{
+ "seed": 11,
+ "arm": "35",
+ "rainMm": 525,
+ "soilWetDays": 0,
+ "endedDay": 115,
+ "alive": 0,
+ "apeYears": 2.35,
+ "adultYears": 1.55,
+ "byCause": {
+  "fell from a tree": 6,
+  "its wounds": 2,
+  "killed by a predator": 13,
+  "thirst": 2,
+  "hunger": 2
+ },
+ "byKiller": {
+  "Leopard": 4,
+  "Homotherium": 4,
+  "Dinofelis": 1,
+  "Leopard (wounds)": 2,
+  "Sabre-tooth": 1,
+  "Dinofelis (wounds)": 1
+ },
+ "tries": 47,
+ "adultTries": 41,
+ "adultKilled": 10,
+ "footsteps": {
+  "tries": 2378,
+  "over": -4526.0862100752,
+  "asleep": 321,
+  "heard": 1418,
+  "gaveUp": 1418,
+  "woke": 121
+ },
+ "killedDoing": [
+  "11s",
+  "11s",
+  "4",
+  "3",
+  "11s",
+  "11s",
+  "18",
+  "4",
+  "11s",
+  "11s"
+ ],
+ "triesByHunter": {
+  "Leopard": 27,
+  "Dinofelis": 5,
+  "Homotherium": 13,
+  "Sabre-tooth": 2
+ },
+ "census": {
+  "0": {
+   "Hyena": 3,
+   "Leopard": 2
+  },
+  "10": {
+   "Hyena": 15,
+   "Leopard": 15,
+   "Sabre-tooth": 3,
+   "Dinofelis": 3,
+   "Homotherium": 3
+  },
+  "20": {
+   "Hyena": 26,
+   "Leopard": 24,
+   "Dinofelis": 5,
+   "Homotherium": 6,
+   "Sabre-tooth": 5
+  },
+  "30": {
+   "Hyena": 30,
+   "Leopard": 31,
+   "Dinofelis": 7,
+   "Homotherium": 4,
+   "Sabre-tooth": 8
+  },
+  "40": {
+   "Leopard": 18,
+   "Dinofelis": 6,
+   "Hyena": 21,
+   "Sabre-tooth": 7,
+   "Homotherium": 4
+  },
+  "50": {
+   "Dinofelis": 3,
+   "Hyena": 22,
+   "Sabre-tooth": 4,
+   "Leopard": 20,
+   "Homotherium": 3
+  },
+  "60": {
+   "Hyena": 14,
+   "Sabre-tooth": 3,
+   "Leopard": 11,
+   "Homotherium": 4,
+   "Dinofelis": 1
+  },
+  "70": {
+   "Hyena": 16,
+   "Leopard": 15,
+   "Homotherium": 4,
+   "Dinofelis": 3,
+   "Sabre-tooth": 1
+  },
+  "80": {
+   "Sabre-tooth": 1,
+   "Leopard": 10,
+   "Dinofelis": 3,
+   "Hyena": 9,
+   "Homotherium": 2
+  },
+  "90": {
+   "Hyena": 6,
+   "Dinofelis": 2,
+   "Leopard": 5,
+   "Sabre-tooth": 2,
+   "Homotherium": 1
+  },
+  "100": {
+   "Hyena": 6,
+   "Leopard": 6,
+   "Homotherium": 2,
+   "Sabre-tooth": 1
+  },
+  "110": {
+   "Hyena": 6,
+   "Leopard": 3,
+   "Sabre-tooth": 1,
+   "Homotherium": 2
+  }
+ }
+}
