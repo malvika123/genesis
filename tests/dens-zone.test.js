@@ -21,7 +21,7 @@ const VALLEY = { W: 200, H: 240, lat: -0.122 };
 function newcomerGaps(extra, days) {
   const E = createEngine({ valley: VALLEY, yearDays: 365 });
   E.setSeed(11);
-  E.reset({ ...X.fromArgs({ ...R.ON, ...extra }).cfg, valley: true, openValley: true, people: 25, spinupDays: 0 });
+  E.reset({ ...X.fromArgs({ ...R.ON, 'hunters-walk-in': false, ...extra }).cfg, valley: true, openValley: true, people: 25, spinupDays: 0 });
   const seen = new Set(), gaps = [];
   for (const a of E.state().ag) seen.add(a.id);
   for (let s = 0; s < days * E.DAY; s++) {

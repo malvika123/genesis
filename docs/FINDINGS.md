@@ -7793,6 +7793,68 @@ see a hunter within 1.5 squares (about 375 m) in full darkness (BACKLOG, entry 4
 **Next.** That night-sight floor; then what they do awake with a hunter in sight.
 **Version.** the commit that adds this entry (patchy-rain). **Data.** data/findings/455-night-sleep.
 
+### 456. Seeing in the dark, made honest for hunter and hunted alike: about the same on one seed (30 Dec 2026)
+
+**Why.** The owner: "fix seeing in dark, I want truthfulness". A hominin in pitch darkness kept 40% of its daylight range and never less than
+375 m; a cat kept all of its own. Entry 455's gain might have rested on that.
+**Built (--dark-sight, on in the real world).** One law for every eye: how far off a thing can be made out grows with its size and the light. By
+starlight a human eye makes out a tank at about 200 m, under a full moon at 500-1500 m (Das & Singh 2007, read in full; a photon-noise
+model, not a field test). So a hominin makes out a leopard at about 57 m by starlight and 355 m under a full moon; a cat makes out a hominin at
+85 m and 529 m. Raw vision of those born here follows the same law. Assumptions in docs/ASSUMPTIONS.md. Tests: tests/dark-sight.test.js.
+**Result** (seed 11, 120 days, night wakings on in both; the off arm repeated entry 455 exactly):
+
+| | Off | On |
+|---|---|---|
+| ape-years | 2.50 | 2.60 |
+| last ape gone, day | 99 | 80 |
+| deaths: hunters, wounds, falls, hunger, thirst | 18, 2, 3, 1, 1 | 14, 5, 6, 0, 0 |
+| tries at grown-ups / killed at once (asleep) | 53 / 13 (2) | 52 / 8 (2) |
+| brief wakings alarmed, a hunter seen | 603 of 5,203 (11.6%) | 485 of 5,761 (8.4%) |
+| awake grown-ups tried for with no awake grown-up in reach | 39 of 41 | 37 of 42 |
+| times an ape went at a hunter / landed a blow | 31 / 6 | 14 / 4 |
+
+**Guesses.** Off the same, held. Wakings with a hunter seen down by more than half, wrong (down 27% as a share). Ape-years down 5-30%, wrong (up 4%: the
+hunters lost their daylight eyes too). Hunters over half of deaths, held (56%). All dead before day 120, held. 70% or more of awake grown-ups
+hunted had nobody beside them, held (88%).
+**What it means.** The gain of entry 455 did not rest on impossible sight, on this seed. Grown-ups are still met alone, and seldom fight back.
+**Strength.** Weak: one seed; 2.50 against 2.60 is no difference, and the last day moved the other way.
+**Not in it.** A hunter still goes at prey in the next square whether or not it has sensed it (BACKLOG). Why so many wakings still show a hunter
+is not known: the sense counts any forward-eyed animal, so some may be monkeys.
+**Version.** the commit that adds this entry. **Data.** data/findings/456-dark-sight.
+
+### 457. No hunter appears out of nowhere any more: they live on the land and walk in and out over its edge; about the same for the apes on one seed (30 Dec 2026)
+
+**Why.** The owner: "what if the carnivores, their ability or number or mechanism, are more hostile than real ones?", then "I remember we add
+carnivores magically if the number goes below some threshold", then "I don't want the animals to just appear, there should always be a cause".
+They remembered rightly. The threshold rule went on 22 Dec, but its replacement still counted the hunters round the band once a day and put the
+missing ones down 2.5-4.5 km from the apes.
+**Measured first** (seed 11, 60 days; data/findings/457-hunter-numbers). Hunters round the band stood 11-25% UNDER the density aimed for, not over it
+(leopard 5.55 per 100 km2 against 6.8). 182 newcomers were put down in 60 days: they wander out of the zone and are replaced. Kills per hunter
+a year: leopard 92, hyena 107, Megantereon 158, Dinofelis 215, Homotherium 273 (40 days: 111, 105, 191, 300, 241). Real leopards make about
+40-60 (secondary reports of Bailey 1993, Schaller 1972, le Roux & Skinner 1989). Entry 423's kill every 6.3 days (58 a year) was of an older world.
+**Guesses.** Leopards, and all hunters, over 15% above the aim: both wrong. More leopards than aimed for on over half of days: wrong (15%). At least 5
+arrivals for each death: not tested, the probe looked for the dead too late to see them.
+**Built (--hunters-walk-in, on in the real world).** Every hunter lives somewhere on the land (about 2,640 km2) from the first moment, at its kind's
+real density: 424 of them. They leave by walking over the edge; others walk in there as often as ours walked out in the last day. No count of those
+inside is read. Three forms failed first: at the map's own edge hunters turned back from what they could not sense (240 in, 116 out in 2
+days); an edge 3 km further in, with the rate from pace and density, 478 in and 325 out in 5 days; the same as counted since the start, 201 and 161. The
+form kept: 146 and 136. Tests: tests/hunters-walk-in.test.js.
+**Result** (seed 11, up to 120 days; the off arm repeated entry 456 exactly; data/findings/457-walk-in):
+
+| | Off | On |
+|---|---|---|
+| ape-years | 2.60 | 2.16 |
+| last ape gone, day | 80 | 105 |
+| deaths: hunters, wounds, falls, hunger | 14, 5, 6, 0 | 19, 0, 4, 2 |
+| tries at grown-ups (per ape-year) / killed at once | 52 (20) / 8 | 46 (21) / 13 |
+
+**Guesses.** Ape-years within 30%: held (-17%). Tries per ape-year within 40%: held (+7%). Hunters and wounds over half of deaths: held (76%). All
+gone before day 120: held.
+**What it means.** The old rule was dishonest but was not what kills the apes. Hunters still go for each grown-up about as often.
+**Strength.** Weak for survival (one seed). Strong for the mechanism (tests).
+**Open.** The land held 424 hunters at the start and 316 at the end; why is not yet known. A world runs about 5 times slower.
+**Version.** the commit that adds this entry.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

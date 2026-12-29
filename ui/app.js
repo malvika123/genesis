@@ -388,6 +388,7 @@ function doingHTML(a, S, stage, night) {
   if (a.sp === 0 && SOC.leafSeason && typeof MOIST !== 'undefined' && MOIST) o += '<br>Leaves here are about ' + Math.round(100 * (0.55 + 0.23 * Math.min(1, Math.max(0, MOIST[idx(a.x, a.y)] / 0.5)))) + '% water';
   if (SOC.lightningReal && a.ev && /lightning/.test(a.ev[0] || '')) o += '<br>' + a.ev[0];
   if (SOC.nightWakings && a.ev && /woke for a moment/.test(a.ev[0] || '')) o += '<br>' + a.ev[0]; // --night-wakings (entry 455)
+  if (SOC.walkIn && a.sp === 2) o += '<br>' + (a.cameT !== undefined ? 'It walked in over the edge of this land on day ' + (Math.floor(a.cameT / DAY) + 1) + '.' : 'It was already living on this land when we first saw it.'); // --hunters-walk-in (entry 457)
   if (SOC.footsteps && a.ev && /creeping close/.test(a.ev[0] || '')) o += '<br>' + a.ev[0]; // --footsteps (entry 453): heard a hunter's last approach
   if (a.sp === 0) o += '<br>In its hand: ' + HAND[a.hand] + (a.nuts ? ' · nuts cracked: ' + a.nuts : '') + ' · swimming: ' + ((a.swim || 0) < 0.1 ? 'cannot swim' : Math.round(100 * a.swim) + '%');
   // the body ledger (entry 123; only with the switch on): what it has eaten and spent lately, in plain words
@@ -678,7 +679,9 @@ function sightRange(a, night) {
   // must match the range used in senses.js: night vision (graded by the real light with --daylight), firelight, and thick cover
   // (the forest and firelight terms were missing here until 26 Dec 2026, so the page showed a longer sight than the creature had)
   const lit = night && (a.hand === 4 || fireNear(a.x, a.y) > 0.05),
+    dk = SOC.darkSight && a.sp !== 3 && !lit,
     sk = SOC.daylight ? a.S.nv + (1 - a.S.nv) * seeK(lightAt(a.x, a.y)) : night ? a.S.nv : 1;
+  if (dk) return Math.max(1.5, Math.min(a.g.v, darkReach(a.S, LV(LAWS.light.landmarkM), lightAt(a.x, a.y))) * (1 - 0.35 * cover(idx(a.x, a.y)))) * (a.asleep ? 0.3 : 1);
   return Math.max(1.5, a.g.v * (lit ? Math.max(sk, 0.8) : sk) * (1 - 0.35 * cover(idx(a.x, a.y)))) * (a.asleep ? 0.3 : 1);
 }
 // --daylight: the light where a creature stands, in plain words
@@ -686,7 +689,9 @@ function lightWords(a) {
   const L = lightAt(a.x, a.y), cloudy = cloudK(a.x, a.y) < 1,
     n = L >= 10 ? Math.round(L).toLocaleString() : L >= 0.01 ? L.toFixed(2) : L.toFixed(4);
   const w = L >= 500 ? (cloudy ? 'overcast daylight' : 'daylight') : L >= 3 ? (cloudy ? 'dusk under cloud' : 'twilight') : L >= 0.02 ? 'moonlight' : 'dark night';
-  return w + ' (' + n + ' lux)';
+  // --dark-sight: how near a leopard-sized thing must be for its eyes to make it out in this light
+  const m = SOC.darkSight && a.sp !== 3 ? Math.min(a.g.v, darkReach(a.S, LV(LAWS.light.sizePerKg) * Math.cbrt(45), L)) * sqM() : 0;
+  return w + ' (' + n + ' lux' + (m ? '; its eyes would make out a leopard at about ' + (m >= 1000 ? (m / 1000).toFixed(1) + ' km' : Math.round(m / 10) * 10 + ' m') : '') + ')';
 }
 // ---------- drawing the world: shared pieces ----------
 // Terrain into any 2D context, in map units (one cell = C units).

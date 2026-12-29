@@ -205,7 +205,7 @@ function shiftWindowInner(dx, dy) {
       a.ry -= dy;
     }
     for (const m of [a.mw, a.mf, a.hf, ...(a.tr || []), ...(a.wp || [])]) if (m) ((m.x -= dx), (m.y -= dy));
-    if (!inside(a)) a.left = true;
+    if (!inside(a) || (SOC.walkIn && a.sp === 2 && offLand(a.x, a.y))) { a.left = true; if (SOC.walkIn && a.sp === 2) CROSSED.out[a.k] = (CROSSED.out[a.k] || 0) + 1; }
   }
   ag = ag.filter((a) => !a.left || ((a.left = false), false));
   BODIES = bodies.filter((b) => ((b.x -= dx), (b.y -= dy), inside(b)));
@@ -223,6 +223,15 @@ function shiftWindowInner(dx, dy) {
   OUCH.length = 0;
   STRIKES.length = 0;
   OVSHIFTS++;
+  // --hunters-walk-in: the land that has just come into view already had its hunters on it, as it had its trees and herds
+  if (SOC.walkIn) {
+    const fresh = [];
+    for (let i = 0; i < W * H; i++) { const x = (i % W) + dx, y = ((i / W) | 0) + dy; if (offLand(x, y)) fresh.push(i); }
+    EDGESQ = null;
+    const n = ag.length;
+    huntersOfTheLand(fresh);
+    for (const a of ag.slice(n)) CROSSED.in[a.k] = (CROSSED.in[a.k] || 0) + 1;
+  }
   return true;
 }
 // once a day: if any hominin is within OVMARGIN squares of an edge, move the window so that the band is in the middle (as far as keeps every hominin 4 squares inside)

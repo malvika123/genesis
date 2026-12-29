@@ -1,0 +1,4 @@
+zone 250 day 0 5.3s {"Hyena":2,"Leopard":2,"Sabre-tooth":2,"Dinofelis":2,"Homotherium":2} herds 246 at edge 0 apes 25 mem 508MB
+zone 250 day 1 4.4s {"Hyena":2,"Leopard":2,"Sabre-tooth":2,"Dinofelis":2,"Homotherium":2} herds 235 at edge 0 apes 24 mem 546MB
+zone 250 day 2 4.5s {"Hyena":2,"Leopard":2,"Sabre-tooth":2,"Dinofelis":2,"Homotherium":2} herds 236 at edge 0 apes 24 mem 562MB
+zone 250 day 3 4.6s {"Hyena":2,"Leopard":2,"Sabre-tooth":2,"Dinofelis":2,"Homotherium":2} herds 225 at edge 0 apes 24 mem 587MB

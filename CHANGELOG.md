@@ -4,6 +4,8 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
+- --hunters-walk-in (entry 457, on): no hunter appears from nowhere. They live across the land from the start and come and go over its edge; the page says which. Survival about the same on one seed.
+- --dark-sight (entry 456, on): how far any eye sees at night follows the light and the size of the thing, for hunters and hunted; before, hominins saw 375 m or more in full darkness and cats as far as by day. About the same survival on one seed.
 - --night-wakings (entry 455, on): a hominin wakes for a moment at the end of each sleep cycle, eyes and ears open, and sleeps on unless alarmed. One seed: 2 grown-ups killed asleep instead of 6, more killed awake, the band lived 18% longer.
 - Fix: choosing a creature while the valley was still settling left the map blank for good; the view now follows its square until it has been drawn.
 - --footsteps (entry 453, on): a stalker's last creep can be heard; a step's loudness comes from what lies underfoot (bare soil, grass, fallen leaves, dry or moist). At the middle of the unknown bare-soil level nothing is heard; at the loud end 6 in 10 creeps are heard and the band lives about 11% longer.

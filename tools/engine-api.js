@@ -13,6 +13,7 @@ return {
   idx, inb, dxw, isNightAt, tempAt, cellTemp, updateClimate, iced, liquid, growth, coldOf, heatOf, W, H,
   forest: () => ({ tree, fruit, fkind, tcap, meanTemp, cover, YL }),
   laws: () => LAWS,
+  darkReach: (S, m, L) => darkReach(S, m, L), lookSizeM: (o) => lookSizeM(o), // --dark-sight (entry 456)
   sightShare: (S, X, Y, night) => sightShare(S, X, Y, night),
   stepDbAt: (i) => stepDbAt(i), stepOver: (o) => stepOver(o), // --footsteps (entry 453)
   hands: () => ({ pickUp, graspableHere }),

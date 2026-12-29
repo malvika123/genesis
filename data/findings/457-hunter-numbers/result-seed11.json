@@ -1,0 +1,850 @@
+{
+ "seed": 11,
+ "days": 60,
+ "kinds": {
+  "Hyena": {
+   "aim": 7,
+   "found": 5.8,
+   "ratio": 0.83,
+   "daysOver": 0.09
+  },
+  "Leopard": {
+   "aim": 6.8,
+   "found": 5.55,
+   "ratio": 0.82,
+   "daysOver": 0.15
+  },
+  "Sabre-tooth": {
+   "aim": 1.4,
+   "found": 1.21,
+   "ratio": 0.86,
+   "daysOver": 0.24
+  },
+  "Dinofelis": {
+   "aim": 1.4,
+   "found": 1.25,
+   "ratio": 0.89,
+   "daysOver": 0.24
+  },
+  "Homotherium": {
+   "aim": 1.4,
+   "found": 1.05,
+   "ratio": 0.75,
+   "daysOver": 0.13
+  }
+ },
+ "hunts": {
+  "Leopard": {
+   "tries": 1172,
+   "kills": 358,
+   "hominins": 18,
+   "hunterYears": 3.9,
+   "triesPerYear": 301,
+   "killsPerYear": 92
+  },
+  "Dinofelis": {
+   "tries": 338,
+   "kills": 153,
+   "hominins": 27,
+   "hunterYears": 0.71,
+   "triesPerYear": 475,
+   "killsPerYear": 215
+  },
+  "Sabre-tooth": {
+   "tries": 222,
+   "kills": 111,
+   "hominins": 5,
+   "hunterYears": 0.7,
+   "triesPerYear": 315,
+   "killsPerYear": 158
+  },
+  "Homotherium": {
+   "tries": 412,
+   "kills": 171,
+   "hominins": 7,
+   "hunterYears": 0.63,
+   "triesPerYear": 657,
+   "killsPerYear": 273
+  },
+  "Hyena": {
+   "tries": 1016,
+   "kills": 350,
+   "hominins": 5,
+   "hunterYears": 3.27,
+   "triesPerYear": 311,
+   "killsPerYear": 107
+  }
+ },
+ "newcomers": 182,
+ "died": {},
+ "perDay": [
+  {
+   "d": 0,
+   "apes": 25,
+   "km2": 135,
+   "n": {
+    "Hyena": 4,
+    "Dinofelis": 1
+   },
+   "young": 0
+  },
+  {
+   "d": 1,
+   "apes": 25,
+   "km2": 160,
+   "n": {
+    "Hyena": 5,
+    "Leopard": 4,
+    "Dinofelis": 1
+   },
+   "young": 0
+  },
+  {
+   "d": 2,
+   "apes": 25,
+   "km2": 150,
+   "n": {
+    "Hyena": 6,
+    "Leopard": 2,
+    "Sabre-tooth": 1
+   },
+   "young": 0
+  },
+  {
+   "d": 3,
+   "apes": 25,
+   "km2": 165,
+   "n": {
+    "Hyena": 8,
+    "Leopard": 7,
+    "Dinofelis": 2
+   },
+   "young": 0
+  },
+  {
+   "d": 4,
+   "apes": 25,
+   "km2": 163,
+   "n": {
+    "Hyena": 9,
+    "Leopard": 7,
+    "Dinofelis": 2,
+    "Sabre-tooth": 1
+   },
+   "young": 0
+  },
+  {
+   "d": 5,
+   "apes": 25,
+   "km2": 194,
+   "n": {
+    "Hyena": 10,
+    "Leopard": 8,
+    "Sabre-tooth": 2,
+    "Dinofelis": 1
+   },
+   "young": 0
+  },
+  {
+   "d": 6,
+   "apes": 25,
+   "km2": 198,
+   "n": {
+    "Hyena": 11,
+    "Leopard": 9,
+    "Dinofelis": 1,
+    "Sabre-tooth": 1,
+    "Homotherium": 1
+   },
+   "young": 0
+  },
+  {
+   "d": 7,
+   "apes": 25,
+   "km2": 226,
+   "n": {
+    "Hyena": 12,
+    "Leopard": 10,
+    "Dinofelis": 2,
+    "Sabre-tooth": 2
+   },
+   "young": 0
+  },
+  {
+   "d": 8,
+   "apes": 25,
+   "km2": 258,
+   "n": {
+    "Hyena": 13,
+    "Leopard": 12,
+    "Dinofelis": 3,
+    "Sabre-tooth": 2,
+    "Homotherium": 1
+   },
+   "young": 0
+  },
+  {
+   "d": 9,
+   "apes": 23,
+   "km2": 271,
+   "n": {
+    "Hyena": 14,
+    "Leopard": 14,
+    "Dinofelis": 3,
+    "Sabre-tooth": 3,
+    "Homotherium": 2
+   },
+   "young": 0
+  },
+  {
+   "d": 10,
+   "apes": 23,
+   "km2": 260,
+   "n": {
+    "Hyena": 15,
+    "Leopard": 14,
+    "Dinofelis": 3,
+    "Sabre-tooth": 2,
+    "Homotherium": 2
+   },
+   "young": 0
+  },
+  {
+   "d": 11,
+   "apes": 23,
+   "km2": 265,
+   "n": {
+    "Hyena": 16,
+    "Leopard": 14,
+    "Dinofelis": 3,
+    "Sabre-tooth": 2,
+    "Homotherium": 2
+   },
+   "young": 0
+  },
+  {
+   "d": 12,
+   "apes": 23,
+   "km2": 264,
+   "n": {
+    "Hyena": 16,
+    "Leopard": 14,
+    "Dinofelis": 3,
+    "Sabre-tooth": 2,
+    "Homotherium": 2
+   },
+   "young": 0
+  },
+  {
+   "d": 13,
+   "apes": 23,
+   "km2": 282,
+   "n": {
+    "Hyena": 16,
+    "Leopard": 18,
+    "Dinofelis": 3,
+    "Sabre-tooth": 3,
+    "Homotherium": 2
+   },
+   "young": 0
+  },
+  {
+   "d": 14,
+   "apes": 23,
+   "km2": 337,
+   "n": {
+    "Hyena": 17,
+    "Leopard": 16,
+    "Dinofelis": 3,
+    "Sabre-tooth": 4,
+    "Homotherium": 2
+   },
+   "young": 0
+  },
+  {
+   "d": 15,
+   "apes": 23,
+   "km2": 358,
+   "n": {
+    "Hyena": 19,
+    "Leopard": 20,
+    "Dinofelis": 3,
+    "Sabre-tooth": 4,
+    "Homotherium": 3
+   },
+   "young": 0
+  },
+  {
+   "d": 16,
+   "apes": 23,
+   "km2": 377,
+   "n": {
+    "Hyena": 21,
+    "Leopard": 21,
+    "Dinofelis": 3,
+    "Sabre-tooth": 5,
+    "Homotherium": 3
+   },
+   "young": 0
+  },
+  {
+   "d": 17,
+   "apes": 22,
+   "km2": 390,
+   "n": {
+    "Hyena": 23,
+    "Leopard": 22,
+    "Dinofelis": 3,
+    "Sabre-tooth": 5,
+    "Homotherium": 3
+   },
+   "young": 0
+  },
+  {
+   "d": 18,
+   "apes": 22,
+   "km2": 380,
+   "n": {
+    "Hyena": 24,
+    "Leopard": 19,
+    "Dinofelis": 4,
+    "Sabre-tooth": 5,
+    "Homotherium": 4
+   },
+   "young": 0
+  },
+  {
+   "d": 19,
+   "apes": 21,
+   "km2": 315,
+   "n": {
+    "Hyena": 23,
+    "Leopard": 22,
+    "Dinofelis": 3,
+    "Sabre-tooth": 5,
+    "Homotherium": 4
+   },
+   "young": 0
+  },
+  {
+   "d": 20,
+   "apes": 21,
+   "km2": 329,
+   "n": {
+    "Hyena": 23,
+    "Leopard": 22,
+    "Dinofelis": 4,
+    "Sabre-tooth": 5,
+    "Homotherium": 4
+   },
+   "young": 0
+  },
+  {
+   "d": 21,
+   "apes": 21,
+   "km2": 322,
+   "n": {
+    "Hyena": 22,
+    "Leopard": 22,
+    "Dinofelis": 4,
+    "Sabre-tooth": 5,
+    "Homotherium": 4
+   },
+   "young": 0
+  },
+  {
+   "d": 22,
+   "apes": 19,
+   "km2": 318,
+   "n": {
+    "Hyena": 22,
+    "Leopard": 22,
+    "Dinofelis": 3,
+    "Sabre-tooth": 5,
+    "Homotherium": 4
+   },
+   "young": 0
+  },
+  {
+   "d": 23,
+   "apes": 18,
+   "km2": 312,
+   "n": {
+    "Hyena": 22,
+    "Leopard": 22,
+    "Dinofelis": 4,
+    "Sabre-tooth": 5,
+    "Homotherium": 4
+   },
+   "young": 0
+  },
+  {
+   "d": 24,
+   "apes": 18,
+   "km2": 344,
+   "n": {
+    "Hyena": 22,
+    "Leopard": 23,
+    "Dinofelis": 4,
+    "Sabre-tooth": 5,
+    "Homotherium": 4
+   },
+   "young": 0
+  },
+  {
+   "d": 25,
+   "apes": 17,
+   "km2": 345,
+   "n": {
+    "Hyena": 23,
+    "Leopard": 22,
+    "Dinofelis": 4,
+    "Sabre-tooth": 5,
+    "Homotherium": 4
+   },
+   "young": 0
+  },
+  {
+   "d": 26,
+   "apes": 17,
+   "km2": 350,
+   "n": {
+    "Hyena": 23,
+    "Leopard": 24,
+    "Dinofelis": 4,
+    "Sabre-tooth": 5,
+    "Homotherium": 4
+   },
+   "young": 0
+  },
+  {
+   "d": 27,
+   "apes": 17,
+   "km2": 372,
+   "n": {
+    "Hyena": 24,
+    "Leopard": 22,
+    "Dinofelis": 4,
+    "Sabre-tooth": 5,
+    "Homotherium": 4
+   },
+   "young": 0
+  },
+  {
+   "d": 28,
+   "apes": 15,
+   "km2": 360,
+   "n": {
+    "Hyena": 24,
+    "Leopard": 20,
+    "Dinofelis": 4,
+    "Sabre-tooth": 5,
+    "Homotherium": 5
+   },
+   "young": 0
+  },
+  {
+   "d": 29,
+   "apes": 14,
+   "km2": 338,
+   "n": {
+    "Hyena": 24,
+    "Leopard": 10,
+    "Dinofelis": 4,
+    "Sabre-tooth": 5,
+    "Homotherium": 5
+   },
+   "young": 0
+  },
+  {
+   "d": 30,
+   "apes": 13,
+   "km2": 316,
+   "n": {
+    "Hyena": 24,
+    "Leopard": 12,
+    "Dinofelis": 4,
+    "Homotherium": 5,
+    "Sabre-tooth": 2
+   },
+   "young": 0
+  },
+  {
+   "d": 31,
+   "apes": 12,
+   "km2": 345,
+   "n": {
+    "Hyena": 24,
+    "Leopard": 19,
+    "Dinofelis": 4,
+    "Sabre-tooth": 5,
+    "Homotherium": 5
+   },
+   "young": 0
+  },
+  {
+   "d": 32,
+   "apes": 12,
+   "km2": 355,
+   "n": {
+    "Hyena": 24,
+    "Dinofelis": 4,
+    "Leopard": 18,
+    "Homotherium": 5,
+    "Sabre-tooth": 3
+   },
+   "young": 0
+  },
+  {
+   "d": 33,
+   "apes": 12,
+   "km2": 381,
+   "n": {
+    "Hyena": 22,
+    "Dinofelis": 4,
+    "Leopard": 18,
+    "Homotherium": 5,
+    "Sabre-tooth": 4
+   },
+   "young": 0
+  },
+  {
+   "d": 34,
+   "apes": 12,
+   "km2": 412,
+   "n": {
+    "Hyena": 23,
+    "Leopard": 23,
+    "Dinofelis": 4,
+    "Homotherium": 5,
+    "Sabre-tooth": 5
+   },
+   "young": 0
+  },
+  {
+   "d": 35,
+   "apes": 11,
+   "km2": 410,
+   "n": {
+    "Hyena": 24,
+    "Leopard": 29,
+    "Dinofelis": 4,
+    "Homotherium": 5,
+    "Sabre-tooth": 5
+   },
+   "young": 0
+  },
+  {
+   "d": 36,
+   "apes": 11,
+   "km2": 423,
+   "n": {
+    "Hyena": 25,
+    "Leopard": 26,
+    "Dinofelis": 5,
+    "Homotherium": 5,
+    "Sabre-tooth": 5
+   },
+   "young": 0
+  },
+  {
+   "d": 37,
+   "apes": 11,
+   "km2": 424,
+   "n": {
+    "Hyena": 26,
+    "Dinofelis": 5,
+    "Homotherium": 5,
+    "Leopard": 16,
+    "Sabre-tooth": 6
+   },
+   "young": 0
+  },
+  {
+   "d": 38,
+   "apes": 11,
+   "km2": 433,
+   "n": {
+    "Hyena": 27,
+    "Leopard": 23,
+    "Dinofelis": 5,
+    "Homotherium": 5,
+    "Sabre-tooth": 6
+   },
+   "young": 0
+  },
+  {
+   "d": 39,
+   "apes": 11,
+   "km2": 444,
+   "n": {
+    "Hyena": 26,
+    "Dinofelis": 5,
+    "Homotherium": 5,
+    "Sabre-tooth": 6,
+    "Leopard": 18
+   },
+   "young": 0
+  },
+  {
+   "d": 40,
+   "apes": 11,
+   "km2": 438,
+   "n": {
+    "Hyena": 26,
+    "Dinofelis": 5,
+    "Homotherium": 5,
+    "Sabre-tooth": 5,
+    "Leopard": 19
+   },
+   "young": 0
+  },
+  {
+   "d": 41,
+   "apes": 10,
+   "km2": 363,
+   "n": {
+    "Hyena": 26,
+    "Dinofelis": 5,
+    "Sabre-tooth": 5,
+    "Leopard": 13,
+    "Homotherium": 1
+   },
+   "young": 0
+  },
+  {
+   "d": 42,
+   "apes": 10,
+   "km2": 372,
+   "n": {
+    "Hyena": 25,
+    "Leopard": 22,
+    "Dinofelis": 5,
+    "Homotherium": 5,
+    "Sabre-tooth": 5
+   },
+   "young": 0
+  },
+  {
+   "d": 43,
+   "apes": 10,
+   "km2": 391,
+   "n": {
+    "Hyena": 27,
+    "Dinofelis": 5,
+    "Leopard": 20,
+    "Sabre-tooth": 5,
+    "Homotherium": 2
+   },
+   "young": 0
+  },
+  {
+   "d": 44,
+   "apes": 10,
+   "km2": 362,
+   "n": {
+    "Hyena": 25,
+    "Dinofelis": 5,
+    "Leopard": 21,
+    "Sabre-tooth": 5,
+    "Homotherium": 3
+   },
+   "young": 0
+  },
+  {
+   "d": 45,
+   "apes": 10,
+   "km2": 394,
+   "n": {
+    "Hyena": 25,
+    "Dinofelis": 5,
+    "Leopard": 23,
+    "Sabre-tooth": 5,
+    "Homotherium": 4
+   },
+   "young": 0
+  },
+  {
+   "d": 46,
+   "apes": 10,
+   "km2": 381,
+   "n": {
+    "Hyena": 7,
+    "Dinofelis": 6,
+    "Leopard": 24,
+    "Sabre-tooth": 5,
+    "Homotherium": 4
+   },
+   "young": 0
+  },
+  {
+   "d": 47,
+   "apes": 9,
+   "km2": 376,
+   "n": {
+    "Hyena": 14,
+    "Dinofelis": 6,
+    "Leopard": 24,
+    "Sabre-tooth": 5,
+    "Homotherium": 5
+   },
+   "young": 0
+  },
+  {
+   "d": 48,
+   "apes": 8,
+   "km2": 307,
+   "n": {
+    "Dinofelis": 5,
+    "Leopard": 21,
+    "Hyena": 8,
+    "Sabre-tooth": 3,
+    "Homotherium": 3
+   },
+   "young": 0
+  },
+  {
+   "d": 49,
+   "apes": 6,
+   "km2": 322,
+   "n": {
+    "Dinofelis": 6,
+    "Leopard": 21,
+    "Hyena": 10,
+    "Sabre-tooth": 3,
+    "Homotherium": 4
+   },
+   "young": 0
+  },
+  {
+   "d": 50,
+   "apes": 6,
+   "km2": 320,
+   "n": {
+    "Hyena": 13,
+    "Dinofelis": 6,
+    "Leopard": 15,
+    "Sabre-tooth": 3,
+    "Homotherium": 2
+   },
+   "young": 0
+  },
+  {
+   "d": 51,
+   "apes": 6,
+   "km2": 327,
+   "n": {
+    "Hyena": 14,
+    "Dinofelis": 6,
+    "Leopard": 17,
+    "Sabre-tooth": 3,
+    "Homotherium": 3
+   },
+   "young": 0
+  },
+  {
+   "d": 52,
+   "apes": 6,
+   "km2": 325,
+   "n": {
+    "Hyena": 15,
+    "Dinofelis": 6,
+    "Leopard": 16,
+    "Sabre-tooth": 4,
+    "Homotherium": 2
+   },
+   "young": 0
+  },
+  {
+   "d": 53,
+   "apes": 6,
+   "km2": 327,
+   "n": {
+    "Hyena": 16,
+    "Dinofelis": 6,
+    "Leopard": 17,
+    "Sabre-tooth": 5,
+    "Homotherium": 3
+   },
+   "young": 0
+  },
+  {
+   "d": 54,
+   "apes": 6,
+   "km2": 322,
+   "n": {
+    "Hyena": 17,
+    "Dinofelis": 6,
+    "Leopard": 18,
+    "Sabre-tooth": 5,
+    "Homotherium": 3
+   },
+   "young": 0
+  },
+  {
+   "d": 55,
+   "apes": 5,
+   "km2": 305,
+   "n": {
+    "Hyena": 17,
+    "Dinofelis": 6,
+    "Leopard": 19,
+    "Sabre-tooth": 4,
+    "Homotherium": 4
+   },
+   "young": 0
+  },
+  {
+   "d": 56,
+   "apes": 5,
+   "km2": 307,
+   "n": {
+    "Hyena": 18,
+    "Dinofelis": 6,
+    "Leopard": 20,
+    "Sabre-tooth": 3,
+    "Homotherium": 5
+   },
+   "young": 0
+  },
+  {
+   "d": 57,
+   "apes": 5,
+   "km2": 327,
+   "n": {
+    "Hyena": 17,
+    "Dinofelis": 5,
+    "Leopard": 17,
+    "Homotherium": 5,
+    "Sabre-tooth": 1
+   },
+   "young": 0
+  },
+  {
+   "d": 58,
+   "apes": 5,
+   "km2": 330,
+   "n": {
+    "Hyena": 18,
+    "Dinofelis": 5,
+    "Leopard": 20,
+    "Sabre-tooth": 4,
+    "Homotherium": 5
+   },
+   "young": 0
+  },
+  {
+   "d": 59,
+   "apes": 4,
+   "km2": 302,
+   "n": {
+    "Hyena": 18,
+    "Dinofelis": 4,
+    "Leopard": 21,
+    "Sabre-tooth": 3,
+    "Homotherium": 4
+   },
+   "young": 0
+  }
+ ]
+}

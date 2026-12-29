@@ -1,0 +1,13 @@
+{"seed":11,"days":60,"kinds":{"Hyena":{"aim":7,"found":5.8,"ratio":0.83,"daysOver":0.09},"Leopard":{"aim":6.8,"found":5.55,"ratio":0.82,"daysOver":0.15},"Sabre-tooth":{"aim":1.4,"found":1.21,"ratio":0.86,"daysOver":0.24},"Dinofelis":{"aim":1.4,"found":1.25,"ratio":0.89,"daysOver":0.24},"Homotherium":{"aim":1.4,"found":1.05,"ratio":0.75,"daysOver":0.13}},"hunts":{"Leopard":{"tries":1172,"kills":358,"hominins":18,"hunterYears":3.9,"triesPerYear":301,"killsPerYear":92},"Dinofelis":{"tries":338,"kills":153,"hominins":27,"hunterYears":0.71,"triesPerYear":475,"killsPerYear":215},"Sabre-tooth":{"tries":222,"kills":111,"hominins":5,"hunterYears":0.7,"triesPerYear":315,"killsPerYear":158},"Homotherium":{"tries":412,"kills":171,"hominins":7,"hunterYears":0.63,"triesPerYear":657,"killsPerYear":273},"Hyena":{"tries":1016,"kills":350,"hominins":5,"hunterYears":3.27,"triesPerYear":311,"killsPerYear":107}},"newcomers":182,"died":{}}
+d0 25 apes 135km2 {"Hyena":4,"Dinofelis":1} young 0
+d5 25 apes 194km2 {"Hyena":10,"Leopard":8,"Sabre-tooth":2,"Dinofelis":1} young 0
+d10 23 apes 260km2 {"Hyena":15,"Leopard":14,"Dinofelis":3,"Sabre-tooth":2,"Homotherium":2} young 0
+d15 23 apes 358km2 {"Hyena":19,"Leopard":20,"Dinofelis":3,"Sabre-tooth":4,"Homotherium":3} young 0
+d20 21 apes 329km2 {"Hyena":23,"Leopard":22,"Dinofelis":4,"Sabre-tooth":5,"Homotherium":4} young 0
+d25 17 apes 345km2 {"Hyena":23,"Leopard":22,"Dinofelis":4,"Sabre-tooth":5,"Homotherium":4} young 0
+d30 13 apes 316km2 {"Hyena":24,"Leopard":12,"Dinofelis":4,"Homotherium":5,"Sabre-tooth":2} young 0
+d35 11 apes 410km2 {"Hyena":24,"Leopard":29,"Dinofelis":4,"Homotherium":5,"Sabre-tooth":5} young 0
+d40 11 apes 438km2 {"Hyena":26,"Dinofelis":5,"Homotherium":5,"Sabre-tooth":5,"Leopard":19} young 0
+d45 10 apes 394km2 {"Hyena":25,"Dinofelis":5,"Leopard":23,"Sabre-tooth":5,"Homotherium":4} young 0
+d50 6 apes 320km2 {"Hyena":13,"Dinofelis":6,"Leopard":15,"Sabre-tooth":3,"Homotherium":2} young 0
+d55 5 apes 305km2 {"Hyena":17,"Dinofelis":6,"Leopard":19,"Sabre-tooth":4,"Homotherium":4} young 0

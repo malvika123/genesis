@@ -1,0 +1,4 @@
+zone 18 day 0 5.1s {"Hyena":4,"Leopard":2,"Dinofelis":1} herds 278 at edge 0 apes 25 mem 508MB
+zone 18 day 1 4.3s {"Hyena":5,"Leopard":4,"Dinofelis":1} herds 249 at edge 0 apes 25 mem 577MB
+zone 18 day 2 4.5s {"Hyena":7,"Leopard":6,"Dinofelis":1,"Sabre-tooth":1} herds 288 at edge 0 apes 25 mem 633MB
+zone 18 day 3 4.8s {"Hyena":8,"Leopard":7,"Dinofelis":2,"Sabre-tooth":1} herds 252 at edge 0 apes 25 mem 715MB

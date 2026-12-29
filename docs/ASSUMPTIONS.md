@@ -227,7 +227,7 @@ fertility (entry 19), grass seen as food, food needed for body size, the next bi
 | Digging roots: chance a step 0.15 bare-handed, 0.55 with a stick | — | Hadza dig with sticks; no measured rate | **assumption** |
 | Walking and running | both 0.15 | Checked: relative to the hunters, australopiths' top speed (Bates et al. 2024) was about walking pace on this scale (see the escape rows above); for modern people (top speed about 7.9 m/s) running should be faster — not yet changed | sourced for hominins; **to fix** for modern people |
 | Fleeing a hunter (inborn) | 0.8 | Fear of big predators is inborn in primates; strength not measured | direction; strength **assumption** |
-| Night vision | 0.4 (big cats 1.3, hyenas 1.2, used as 1 since entry 448: a share of daylight range cannot pass 1) | Primates see poorly in the dark compared with cats; cats see with about a sixth of the light people need, but never farther than by day | direction |
+| Night vision (only without `--dark-sight`, entry 456) | 0.4 (big cats 1.3, hyenas 1.2, used as 1 since entry 448: a share of daylight range cannot pass 1) | Primates see poorly in the dark compared with cats; cats see with about a sixth of the light people need, but never farther than by day | direction |
 | Most of a kind the world can hold | 120 people | A fixed cap stops mating when reached; real populations are limited by food, disease and fertility, not a number. Not reached by hominin bands of about 25 | **deviation**, to remove |
 | Learning settings (plasticity, curiosity, imitation, memory) | — | Properties of the model's networks; no real-world numbers in these units | model settings, not biology |
 
@@ -674,6 +674,31 @@ bit it was walked back into with no memory.
 | How long | fades with the food-trace time constant, 120 days (`SOC.traceTau`), at most 6 places | **assumption**: one law of place memory, not a second number; chimpanzees remember food trees for months to years (Janmaat et al. 2013). How long primates avoid a place of danger was not found measured |
 | What it does | felt as a sense input where it is (a memory that feeds fear, the brain decides); within 4 squares (1 km), the same inborn pull away as from a hunter in sight, weighed by fear, falling to nothing at 5 squares | **assumption**: the reach; the pull is the existing flight pull, not a new size |
 | Not built | remembering safe sleeping sites as safe (baboons reuse preferred sites but switch after 1-2 nights, every ~45 nights per group, Kenya); hunters avoiding places full of apes | gaps |
+
+## Hunters come and go over the land's edge (30 Dec 2026, entry 457, `--hunters-walk-in`, `SOC.walkIn`)
+
+| What | Value | Evidence, and what is assumed |
+|---|---|---|
+| How many live on the land at the start | each kind's real density (the table for `--real-densities`), across the whole land, wherever its warmth suits | the densities are as before: leopard and hyena measured, the extinct cats a stand-in. **Assumption**: spread evenly, not by prey |
+| How many walk in | as often as one of ours walked out in the last day, for as many as live on an equal piece of land outside | **Assumption**: the land beyond is like this land and holds its hunters at the same density |
+| Where the edge is | 3 km (12 squares) inside the map's own edge | so that what lies beyond can be seen and smelled; a choice, not a measurement |
+| State of one that walks in | as fed and watered as one of its kind here; a young grown-up | **Assumption** |
+| **Not in it** | home ranges (hunters here wander; real leopards are residents); births of hunters; the old ones' places when the map moves on and comes back; herds are still shown from a map of weights | gaps |
+
+## Seeing in the dark (29 Dec 2026, entry 456, `--dark-sight`, `LAWS.light.starReach` and the four after it)
+
+Before, a hominin in full darkness kept 40% of its daylight range and never less than 1.5 squares (375 m), and a cat kept all of its own. Now one
+law for every kind: range = size of the thing x reach in that light, the light multiplied by how little of it that eye needs.
+
+| Number | Value (range) | Source or reason |
+|---|---|---|
+| Reach by starlight | 80 m per metre of size (40-120) | Das & Singh 2007, Defence Science Journal 57:323-331 (read in full): a tank, 2.5 m, at about 200 m. A photon-noise model, not a field test; the range is an ASSUMPTION |
+| Reach under a full moon | 500 m per metre (200-600) | the same paper gives about 1500 m at 50% probability in one place and only about 500 m for sure in another; both ends are its own |
+| Between and beyond | straight line in log-log | ASSUMPTION; by sunset light it is past the daylight range, which then limits |
+| Light a four-footed eye needs | 5.5 times less than a primate's (3-8) | 0.74 log units, cat against human (secondary report); the same for hyenas and plant-eaters is an ASSUMPTION |
+| Size to the eye | 0.2 m x cube root of kg (0.16-0.25) | ASSUMPTION; a 45 kg leopard 0.71 m |
+| Size of the land's marks | 5 m (3-15) | ASSUMPTION |
+| **Not in it** | the shade under a crown at night; contrast; firelight (keeps the old rule); a hunter still goes at prey in the next square whether or not it has sensed it | gaps |
 
 ## Brief wakings in the night (29 Dec 2026, entry 455, `--night-wakings`)
 

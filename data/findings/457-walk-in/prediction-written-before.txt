@@ -1,0 +1,6 @@
+Entry 457, written before the run (30 Dec 2026). Seed 11 only, up to 120 days, --hunters-walk-in off and on, everything else the run world.
+Off should repeat entry 456's on arm exactly (2.60 ape-years, last ape gone day 80).
+- Ape-years change by less than 30% either way: the old rule held hunters about 18% under their real density, so the honest rule does not thin them.
+- Tries at grown-ups per ape-year change by less than 40%.
+- Hunters and wounds are still more than 50% of deaths.
+- All apes gone before day 120.

@@ -1,0 +1,122 @@
+{
+ "Hyena": {
+  "hunterYears": 2.04,
+  "killsPerYear": 105,
+  "kgKilledPerDay": 9.7,
+  "shareOfTimeNeverFedHere": 0.01,
+  "killsBeforeFirstMeal": 33,
+  "kills": 214,
+  "killsWithin24hOfMeal": 33,
+  "medianGutAtTry": 0,
+  "medianEnergyAtTry": 68.9,
+  "hominTries": 5,
+  "hominTriesNeverFed": 0,
+  "hominTriesWithin24h": 0,
+  "newcomers": 32,
+  "medianStayDays": 24,
+  "prey": {
+   "Antelope": "171 x 36kg",
+   "Theropithecus": "22 x 35kg",
+   "Papio": "15 x 17kg",
+   "Hare": "2 x 2kg",
+   "Rhinocolobus": "2 x 25kg",
+   "Fish": "1 x 0kg",
+   "Hominin": "1 x 6kg"
+  }
+ },
+ "Leopard": {
+  "hunterYears": 2.35,
+  "killsPerYear": 111,
+  "kgKilledPerDay": 9.5,
+  "shareOfTimeNeverFedHere": 0.04,
+  "killsBeforeFirstMeal": 56,
+  "kills": 262,
+  "killsWithin24hOfMeal": 48,
+  "medianGutAtTry": 0,
+  "medianEnergyAtTry": 77.45,
+  "hominTries": 5,
+  "hominTriesNeverFed": 0,
+  "hominTriesWithin24h": 0,
+  "newcomers": 59,
+  "medianStayDays": 9,
+  "prey": {
+   "Antelope": "245 x 31kg",
+   "Theropithecus": "11 x 35kg",
+   "Leopard": "3 x 45kg",
+   "Rhinocolobus": "2 x 25kg",
+   "Hominin": "1 x 25kg"
+  }
+ },
+ "Sabre-tooth": {
+  "hunterYears": 0.41,
+  "killsPerYear": 191,
+  "kgKilledPerDay": 18.6,
+  "shareOfTimeNeverFedHere": 0.02,
+  "killsBeforeFirstMeal": 13,
+  "kills": 79,
+  "killsWithin24hOfMeal": 15,
+  "medianGutAtTry": 0,
+  "medianEnergyAtTry": 87.31,
+  "hominTries": 3,
+  "hominTriesNeverFed": 0,
+  "hominTriesWithin24h": 0,
+  "newcomers": 11,
+  "medianStayDays": 8,
+  "prey": {
+   "Antelope": "54 x 38kg",
+   "Theropithecus": "17 x 35kg",
+   "Fish": "3 x 0kg",
+   "Rhinocolobus": "3 x 25kg",
+   "Pig": "1 x 100kg",
+   "Papio": "1 x 17kg"
+  }
+ },
+ "Dinofelis": {
+  "hunterYears": 0.4,
+  "killsPerYear": 300,
+  "kgKilledPerDay": 30.2,
+  "shareOfTimeNeverFedHere": 0.02,
+  "killsBeforeFirstMeal": 13,
+  "kills": 121,
+  "killsWithin24hOfMeal": 65,
+  "medianGutAtTry": 0,
+  "medianEnergyAtTry": 85.15,
+  "hominTries": 13,
+  "hominTriesNeverFed": 0,
+  "hominTriesWithin24h": 9,
+  "newcomers": 11,
+  "medianStayDays": 5,
+  "prey": {
+   "Antelope": "94 x 38kg",
+   "Theropithecus": "17 x 35kg",
+   "Papio": "5 x 17kg",
+   "Hominin": "2 x 23kg",
+   "Fish": "1 x 0kg",
+   "Rhinocolobus": "1 x 25kg",
+   "Pig": "1 x 100kg"
+  }
+ },
+ "Homotherium": {
+  "hunterYears": 0.33,
+  "killsPerYear": 241,
+  "kgKilledPerDay": 22.6,
+  "shareOfTimeNeverFedHere": 0.01,
+  "killsBeforeFirstMeal": 9,
+  "kills": 80,
+  "killsWithin24hOfMeal": 48,
+  "medianGutAtTry": 0,
+  "medianEnergyAtTry": 73.79,
+  "hominTries": 5,
+  "hominTriesNeverFed": 0,
+  "hominTriesWithin24h": 3,
+  "newcomers": 7,
+  "medianStayDays": 21,
+  "prey": {
+   "Antelope": "64 x 35kg",
+   "Theropithecus": "12 x 35kg",
+   "Papio": "2 x 17kg",
+   "Hare": "1 x 2kg",
+   "Hominin": "1 x 42kg"
+  }
+ }
+}

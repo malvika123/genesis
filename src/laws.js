@@ -749,7 +749,33 @@ const LAWS = (() => {
       'ASSUMPTION (docs/ASSUMPTIONS.md, daylight): light below which only night vision is left (see seeFullLux)',
       0.003,
       0.03
-    )
+    ),
+    // --dark-sight (entry 456): how far off a thing can be made out grows with its size and with the light (one law for every eye)
+    starReach: v(
+      80,
+      'metres of range per metre of size, for a human eye by starlight (nightLux): a tank (2.5 m) at about 200 m (Das & Singh 2007, Defence Science Journal 57:323-331, conclusion b; a photon-noise MODEL, not a field test). The range, 40-120, is an ASSUMPTION',
+      40,
+      120
+    ),
+    moonReach: v(
+      500,
+      'the same under a full moon (fullMoonLux): the paper says a tank at about 1500 m with 50% probability in its text (600 per metre) but surely only up to about 500 m (200), so the two ends are its own. Between starlight and full moon, and on toward day, the range grows as a straight line in log-log: an ASSUMPTION',
+      200,
+      600
+    ),
+    nightEyeGain: v(
+      5.5,
+      'how many times less light a cat needs than a person: 0.74 log units (secondary report of a cat-human comparison), about a sixth in popular sources. Given to every four-footed kind here, hunter or prey; hominins and monkeys, which have no mirror behind the eye, get 1. Giving hyenas and grazers the cat figure is an ASSUMPTION',
+      3,
+      8
+    ),
+    sizePerKg: v(
+      0.2,
+      'metres across per cube root of kg, the size the eye has to go on: a 45 kg leopard 0.71 m (about 0.6-0.7 m at the shoulder). ASSUMPTION: one body shape for all',
+      0.16,
+      0.25
+    ),
+    landmarkM: v(5, 'ASSUMPTION: the size of what is seen of the land (a tree crown, a bank, a sheet of water), the low end of the valley trees', 3, 15)
   };
   // --hunger-law (27 Dec 2026; the owner: "if food is there, i keep on stuffing"): how a hominin FEELS hunger from two signals, the
   // body's store running down and the stomach stretching. The old rule multiplied them, (1 - store) x (1 - fill), which was written for

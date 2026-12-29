@@ -354,6 +354,81 @@ function spawnKind(sp, k, n, inst) {
 // a kind the zone WOULD hold at the real density and tops up the difference, so the number inside is still steered toward a target
 // instead of following from animals moving. The honest form is a flux across the window's edge in both directions, set by the density
 // on each side and by how fast the kind travels, with nothing aimed at a number. That is the next build.
+//
+// --hunters-walk-in (entry 457; the owner, 30 Dec 2026: "I don't want the animals to just appear, there should always be a cause"): that
+// build. Every hunter lives somewhere on the watched land from the world's first moment (huntersOfTheLand, the same standing as the founders
+// and the trees), leaves by walking over the edge of it (the walking step, sim.js), and others come in only over that edge (edgeHunters).
+// Nothing counts how many are left inside and nothing aims at a number: a hunter that dies or is driven off is gone until another happens by.
+let EDGEK = [], // by kind: how many of its hunters have walked off this land, and over how many hunter-steps, in each step of the last day (a day, so that night and day both count)
+  EDGESQ = null, // the land squares along the edge
+  EDGELAND = []; // by kind: how many squares of this land suit it
+// The edge lies EDGEIN squares (3 km) inside the window's own, so that an animal walking up to it sees, smells and hears ordinary land
+// ahead. At the window's very edge there is nothing to sense, and hunters turned back from it as from a wall: twice as many came in as went out.
+const EDGEIN = 12,
+  offLand = (x, y) => x < EDGEIN || x >= W - EDGEIN || y < EDGEIN || y >= H - EDGEIN;
+const huntLand = (i) => !water[i] && !rock[i] && !pit[i] && alt[i] < 1.5,
+  huntDens = (K) => (K.dens * SOC.densMul * (K.densGuess ? SOC.guessDensMul : 1) * 0.0625) / 100, // hunters per valley square
+  huntSuits = (K, i) => { const T = K.hab ? meanTemp(i) : 0; return !K.hab || (T >= K.hab.t[0] - 6 && T <= K.hab.t[1] + 6); };
+function hunterAt(k, i) {
+  const c = mk(2, i % W, (i / W) | 0, rnd() < 0.5 ? 1 : 0, gene(2, true), 0, (KBIO[k].smat * (1 + rnd() * 0.3)) | 0, k);
+  if (c.per) c.per = newPerception(c);
+  ag.push(c);
+  return c;
+}
+// the hunters that live on these squares, at their real density: the whole land when the world begins, the new strip when the window moves
+function huntersOfTheLand(sq) {
+  const keep = USE2;
+  USE2 = true;
+  try {
+    for (let k = 0; k < KINDS.length; k++) {
+      const K = KINDS[k];
+      if (K.sp !== 2 || !K.dens) continue;
+      const L = sq.filter((i) => !offLand(i % W, (i / W) | 0) && huntLand(i) && huntSuits(K, i)), e = huntDens(K) * L.length, m = Math.floor(e) + (rnd() < e - Math.floor(e) ? 1 : 0);
+      for (let q = 0; q < m; q++) hunterAt(k, L[(rnd() * L.length) | 0]).found = tick === 0;
+    }
+  } finally { USE2 = keep; }
+}
+// Each step: those that walked over the edge are off this land, and others walk in over it. How many: a hunter out there is as likely to
+// step over the line as one of ours is, counted from what this kind has really done here; the land beyond holds the kind's real density. (Two
+// earlier forms worked the rate out from density and pace as if hunters walked evenly in all directions; they do not near the edge, where the
+// prey and the companions they can sense are all on this side, and over 5 days 478 came in against 325 out.)
+function edgeHunters() {
+  if (!EDGESQ) {
+    EDGESQ = [];
+    for (let i = 0; i < W * H; i++) { const x = i % W, y = (i / W) | 0; if (!offLand(x, y) && (x === EDGEIN || x === W - 1 - EDGEIN || y === EDGEIN || y === H - 1 - EDGEIN) && huntLand(i)) EDGESQ.push(i); }
+    EDGELAND = KINDS.map((K) => { let n = 0; if (K.sp === 2 && K.dens) for (let i = 0; i < W * H; i++) if (!offLand(i % W, (i / W) | 0) && huntLand(i) && huntSuits(K, i)) n++; return n; });
+  }
+  let out = false;
+  for (const a of ag) if (a.crossed) { out = true; if (EDGEK[a.k]) EDGEK[a.k].outs[(tick + DAY - 1) % DAY]++; CROSSED.out[a.k] = (CROSSED.out[a.k] || 0) + 1; }
+  if (out) ag = ag.filter((a) => !a.crossed);
+  used('huntersWalkIn:weighed');
+  const keep = USE2;
+  USE2 = true;
+  try {
+    for (let k = 0; k < KINDS.length; k++) {
+      const K = KINDS[k], P = EDGEK[k];
+      if (K.sp !== 2 || !K.dens || !P || !EDGESQ.length) continue;
+      let outs = 0, steps = 0;
+      for (let t = 0; t < DAY; t++) { outs += P.outs[t]; steps += P.steps[t]; }
+      P.outs[tick % DAY] = P.steps[tick % DAY] = 0; // this step's own count starts afresh
+      if (!steps) continue;
+      const e = huntDens(K) * EDGELAND[k] * (outs / steps), m = Math.floor(e) + (rnd() < e - Math.floor(e) ? 1 : 0);
+      for (let q = 0; q < m; q++) {
+        const i = EDGESQ[(rnd() * EDGESQ.length) | 0];
+        if (!huntSuits(K, i)) continue;
+        const like = ag.filter((o) => o.k === k && !o.dead), c = hunterAt(k, i);
+        // it has been living out there as its kind lives here: as fed and watered as one of them, not with a stomach that has never held a meal
+        if (like.length) { const o = like[(rnd() * like.length) | 0]; c.e = o.e; c.w = o.w; if (o.gut !== undefined) c.gut = o.gut; }
+        c.hd = c.x === EDGEIN ? MV.findIndex((d) => d[0] === 1 && d[1] === 0) : c.x === W - 1 - EDGEIN ? MV.findIndex((d) => d[0] === -1 && d[1] === 0) : MV.findIndex((d) => d[0] === 0 && d[1] === (c.y === EDGEIN ? 1 : -1));
+        c.acc = rnd(); // caught in mid-stride, not setting off from a standstill
+        c.newcomer = true;
+        c.cameT = tick;
+        CROSSED.in[k] = (CROSSED.in[k] || 0) + 1;
+        used('huntersWalkIn');
+      }
+    }
+  } finally { USE2 = keep; }
+}
 function realDensities() {
   const hum = ag.filter((a) => a.sp === 0 && !a.dead && !a.gone);
   if (!hum.length) return;

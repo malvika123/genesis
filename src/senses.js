@@ -145,7 +145,7 @@ const LOOKRGB = {
   Homotherium: [0.76, 0.62, 0.4],
   'Giant hyena': [0.58, 0.5, 0.36],
 };
-function retina(a, x, r, night) {
+function retina(a, x, r, night, dk = -1) {
   // no labelled view at all: only what is within reach (food underfoot, water to drink, someone
   // beside it) is still known, by touch, taste and smell
   x.fill(0, 0, NS);
@@ -169,7 +169,7 @@ function retina(a, x, r, night) {
         cl = 1 - t / (r + 1),
         l = G[i];
       let o = null;
-      if (l) for (const q of l) if (q !== a && !q.dead && q.sp !== 3) o = q;
+      if (l) for (const q of l) if (q !== a && !q.dead && q.sp !== 3 && (dk < 0 || t <= darkReach(a.S, lookSizeM(q), dk))) o = q;
       if (o) rgb = LOOKRGB[o.S.n] || LOOKRGB[o.S.look] || [0.5, 0.5, 0.5];
       else if (FIRE[i] > 0.03) rgb = [1, 0.55, 0.1];
       else if (tree[i] > 0.5) rgb = [0.2, 0.4, 0.2];
@@ -237,6 +237,16 @@ function sightShare(S, X, Y, night) {
   const nvK = Math.min(1, S.nv);
   return SOC.daylight ? nvK + (1 - nvK) * seeK(lightAt(X, Y)) : night ? nvK : 1;
 }
+// --dark-sight (entry 456): how far off, in squares, an eye of this kind makes out a thing of this size (m) in this light. Before, a hominin in
+// pitch darkness kept 40% of its daylight range (up to 700 m) and at least 1.5 squares (375 m), and a cat kept all of its own.
+const sqM = () => (SOC.valley ? LV(LAWS.phys.squareM) : 3000); // metres across a square
+function darkReach(S, sizeM, L) {
+  const Q = LAWS.light, L0 = LV(Q.nightLux), k0 = LV(Q.starReach),
+    p = Math.log(LV(Q.moonReach) / k0) / Math.log(LV(Q.fullMoonLux) / L0),
+    gain = S.sp === 0 || S.family === 'Primate' ? 1 : LV(Q.nightEyeGain);
+  return (sizeM * k0 * Math.pow((Math.max(L, 1e-9) * gain) / L0, p)) / sqM();
+}
+const lookSizeM = (o) => LV(LAWS.light.sizePerKg) * Math.cbrt(bodyKg(o) || (o.S && o.S.mass) || 20);
 function sense(a, x, night) {
   GRASSEYE = SOC.grassEye ? 0.5 : 0;
   x.fill(0);
@@ -254,8 +264,9 @@ function sense(a, x, night) {
     // dark they saw 20-30% FARTHER than at noon (a leopard up to about 2.3 km): less light never sharpens an eye. Cats see with about a sixth of
     // the light people need (Live Science; the cat's threshold is nearly one log unit lower), but their sight in the dark is still worse than
     // their own by day. The share is capped at 1 in sightShare, the one law, so no kind can be given more again.
+    dk = SOC.darkSight && a.sp !== 3 && !lit ? lightAt(a.x, a.y) : -1, // the light its eyes have (firelight keeps the old rule: BACKLOG)
     sk = sightShare(S, a.x, a.y, night), // --daylight: sight fades through twilight and comes back under a bright moon
-    r = Math.max(1.5, a.g.v * (lit ? Math.max(sk, 0.8) : sk) * (1 - 0.35 * cover(here0))),
+    r = dk >= 0 ? Math.max(1.5, Math.min(a.g.v, darkReach(S, LV(LAWS.light.landmarkM), dk)) * (1 - 0.35 * cover(here0))) : Math.max(1.5, a.g.v * (lit ? Math.max(sk, 0.8) : sk) * (1 - 0.35 * cover(here0))),
     // Eyes see only in front, over each kind's real field of view: about 200° for people, most of
     // the way round for deer, bison and rabbits, whose eyes are on the sides of the head. Having just
     // stood still, a creature has looked all around. Asleep, its eyes are shut. Fish see all round.
@@ -288,8 +299,9 @@ function sense(a, x, night) {
     if (!inb(X, Y)) continue;
     // seen: in the field of view, with nothing in the way (hills, thick trees). Near: close enough to
     // hear or smell, even behind it or in the dark.
-    const seen = eyes && VIEW[s] && (a.sp === 3 || inSight(a, k, h0)),
+    const seenLand = eyes && VIEW[s] && (a.sp === 3 || inSight(a, k, h0)),
       near = d <= 2;
+    const seen = seenLand;
     if (!seen && !near) continue;
     const i = idx(X, Y),
       cl = 1 - d / (r + 1),
@@ -370,6 +382,9 @@ function sense(a, x, night) {
         // by sight and at short range (a baboon troop first saw a leopard about 20 m off; leopards hunt primates at night: Isbell et al. 2018);
         // one in one's own square is still felt (the bolt pull, sim.js). One's own kind is still noticed unseen, by its calls (chimpanzee
         // calls carry over 1 km), at a fraction of the strength. Before, anything within 2 squares was sensed in full, hidden or in the dark.
+        // --dark-sight: a creature is small beside a tree, so it is lost in the dark sooner than the land is
+        const seen = seenLand && (dk < 0 || (used('darkSight:weighed'), d <= darkReach(S, lookSizeM(o), dk)));
+        if (seenLand && !seen) used('darkSight');
         if (!seen && LW('senses') && d >= 1 && !(o.k === a.k && o.sp === a.sp)) continue;
         // anyone among thick trees is harder to spot
         // --still-hidden (entry 411): a creature that is not travelling (not walking, attacking or climbing) is harder to see than one on the
@@ -407,7 +422,7 @@ function sense(a, x, night) {
         if (o.hand === 4 && x[b + 15] < cl * 0.6) x[b + 15] = cl * 0.6; // someone carrying fire
       }
   }
-  if (a.sp === 0 && (RETINA || a.raw)) retina(a, x, r, night); // entry 312: a.raw - born in this world, so no labelled view
+  if (a.sp === 0 && (RETINA || a.raw)) retina(a, x, r, night, dk); // entry 312: a.raw - born in this world, so no labelled view
   else if (a.sp === 0 && a.per) perceive(a, x);
   if (a.rd) {
     const hr = r * 6;
