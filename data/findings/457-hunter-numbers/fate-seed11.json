@@ -1,0 +1,177 @@
+{
+ "days": [
+  {
+   "d": 0,
+   "n": {
+    "Hyena": 165,
+    "Leopard": 160,
+    "Sabre-tooth": 33,
+    "Dinofelis": 33,
+    "Homotherium": 33
+   },
+   "in": 0,
+   "out": 0,
+   "apes": 25
+  },
+  {
+   "d": 5,
+   "n": {
+    "Hyena": 163,
+    "Leopard": 166,
+    "Sabre-tooth": 31,
+    "Dinofelis": 40,
+    "Homotherium": 34
+   },
+   "in": 146,
+   "out": 136,
+   "apes": 25
+  },
+  {
+   "d": 10,
+   "n": {
+    "Hyena": 166,
+    "Leopard": 166,
+    "Sabre-tooth": 30,
+    "Dinofelis": 39,
+    "Homotherium": 35
+   },
+   "in": 215,
+   "out": 203,
+   "apes": 23
+  },
+  {
+   "d": 15,
+   "n": {
+    "Hyena": 166,
+    "Leopard": 164,
+    "Sabre-tooth": 35,
+    "Dinofelis": 38,
+    "Homotherium": 34
+   },
+   "in": 253,
+   "out": 240,
+   "apes": 18
+  },
+  {
+   "d": 20,
+   "n": {
+    "Hyena": 166,
+    "Leopard": 162,
+    "Sabre-tooth": 36,
+    "Dinofelis": 38,
+    "Homotherium": 32
+   },
+   "in": 260,
+   "out": 250,
+   "apes": 15
+  },
+  {
+   "d": 25,
+   "n": {
+    "Hyena": 162,
+    "Leopard": 163,
+    "Sabre-tooth": 36,
+    "Dinofelis": 38,
+    "Homotherium": 34
+   },
+   "in": 327,
+   "out": 314,
+   "apes": 14
+  },
+  {
+   "d": 30,
+   "n": {
+    "Hyena": 164,
+    "Leopard": 164,
+    "Sabre-tooth": 34,
+    "Dinofelis": 38,
+    "Homotherium": 35
+   },
+   "in": 418,
+   "out": 395,
+   "apes": 10
+  },
+  {
+   "d": 35,
+   "n": {
+    "Hyena": 168,
+    "Leopard": 156,
+    "Sabre-tooth": 38,
+    "Dinofelis": 29,
+    "Homotherium": 36
+   },
+   "in": 542,
+   "out": 500,
+   "apes": 6
+  }
+ ],
+ "died": {
+  "Leopard: killed by a predator": 35,
+  "Hyena: killed by a predator": 5,
+  "Dinofelis: killed by a predator": 6,
+  "Homotherium: killed by a predator": 4,
+  "Sabre-tooth: killed by a predator": 1
+ },
+ "kinds": {
+  "Hyena": {
+   "hunterYears": 18,
+   "killsPerYear": 113,
+   "triesPerYear": 264,
+   "kgKilledPerDay": 11.5,
+   "kgEatenPerDay": 4.3,
+   "meanEnergy": 74,
+   "shareHungry": 0.03,
+   "energyAtKill": 80,
+   "hoursSinceMealAtKill": 33,
+   "killsWithFood": 0.14
+  },
+  "Leopard": {
+   "hunterYears": 17.7,
+   "killsPerYear": 109,
+   "triesPerYear": 424,
+   "kgKilledPerDay": 9.1,
+   "kgEatenPerDay": 3.3,
+   "meanEnergy": 63,
+   "shareHungry": 0.07,
+   "energyAtKill": 69.7,
+   "hoursSinceMealAtKill": 35.5,
+   "killsWithFood": 0.14
+  },
+  "Sabre-tooth": {
+   "hunterYears": 3.7,
+   "killsPerYear": 186,
+   "triesPerYear": 402,
+   "kgKilledPerDay": 18.8,
+   "kgEatenPerDay": 7.3,
+   "meanEnergy": 87,
+   "shareHungry": 0.01,
+   "energyAtKill": 93.5,
+   "hoursSinceMealAtKill": 30,
+   "killsWithFood": 0.12
+  },
+  "Dinofelis": {
+   "hunterYears": 4.1,
+   "killsPerYear": 206,
+   "triesPerYear": 448,
+   "kgKilledPerDay": 21.1,
+   "kgEatenPerDay": 10.3,
+   "meanEnergy": 73,
+   "shareHungry": 0.03,
+   "energyAtKill": 80.6,
+   "hoursSinceMealAtKill": 21.8,
+   "killsWithFood": 0.17
+  },
+  "Homotherium": {
+   "hunterYears": 3.7,
+   "killsPerYear": 355,
+   "triesPerYear": 691,
+   "kgKilledPerDay": 36.5,
+   "kgEatenPerDay": 17.6,
+   "meanEnergy": 79,
+   "shareHungry": 0.07,
+   "energyAtKill": 85.3,
+   "hoursSinceMealAtKill": 15,
+   "killsWithFood": 0.19
+  }
+ }
+}

@@ -19,7 +19,8 @@ test('with every switch on, every feature really runs', () => {
   for (const f of Object.keys(FEATURES)) flags[f] = true;
   const cfg = X.fromArgs({ 'weather-year': true, 'soil-cap-mm': 330, pans: true, 'leaf-cal': true, 'env-clock': true,
     'sand-streams': 12, parasites: true, feces: 36, 'water-places': 12, 'water-recall': 2.5, 'water-mem-days': 1095,
-    ears: true, noises: true, 'ears-all': true, 'hom-gut': 24, 'young-leaves': true /* --leaf-litter sheds what the canopy's leaves drop */, ...flags }).cfg;
+    ears: true, noises: true, 'ears-all': true, 'hom-gut': 24, 'young-leaves': true /* --leaf-litter sheds what the canopy's leaves drop */,
+    'real-densities': true /* --hunters-walk-in brings hunters at these densities */, ...flags }).cfg;
   const E = createEngine({ valley: { W: 200, H: 240, lat: -0.122 }, yearDays: 365, gam: 0.97 });
   E.setSeed(5);
   globalThis.__USED = {};
