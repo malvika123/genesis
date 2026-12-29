@@ -759,19 +759,19 @@ const LAWS = (() => {
     ),
     moonReach: v(
       500,
-      'the same under a full moon (fullMoonLux): the paper says a tank at about 1500 m with 50% probability in its text (600 per metre) but surely only up to about 500 m (200), so the two ends are its own. Between starlight and full moon, and on toward day, the range grows as a straight line in log-log: an ASSUMPTION',
+      'the same under a full moon (fullMoonLux): Das & Singh 2007 (as above) say a tank at about 1500 m with 50% probability in its text (600 per metre) but surely only up to about 500 m (200), so the two ends are its own. Between starlight and full moon, and on toward day, the range grows as a straight line in log-log: an ASSUMPTION',
       200,
       600
     ),
     nightEyeGain: v(
       5.5,
-      'how many times less light a cat needs than a person: 0.74 log units (secondary report of a cat-human comparison), about a sixth in popular sources. Given to every four-footed kind here, hunter or prey; hominins and monkeys, which have no mirror behind the eye, get 1. Giving hyenas and grazers the cat figure is an ASSUMPTION',
+      'ASSUMPTION (no dated source read): how many times less light a cat needs than a person: 0.74 log units (secondary report of a cat-human comparison), about a sixth in popular sources. Given to every four-footed kind here, hunter or prey; hominins and monkeys, which have no mirror behind the eye, get 1. Giving hyenas and grazers the cat figure is a further assumption',
       3,
       8
     ),
     sizePerKg: v(
       0.2,
-      'metres across per cube root of kg, the size the eye has to go on: a 45 kg leopard 0.71 m (about 0.6-0.7 m at the shoulder). ASSUMPTION: one body shape for all',
+      'ASSUMPTION, one body shape for all: metres across per cube root of kg, the size the eye has to go on: a 45 kg leopard 0.71 m (about 0.6-0.7 m at the shoulder)',
       0.16,
       0.25
     ),
