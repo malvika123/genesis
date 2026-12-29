@@ -531,6 +531,7 @@ function buildWorld(cfg) {
   SOC.atkHom = cfg.atkHom ?? (cfg.valley ? 0.18 : 0.6); // valley (entry 244): 4 of 22 leopard encounters with Taï chimpanzees fatal (Boesch 1991), 9-18% of attacks; // a hunter's base success per attack on a hominin (same as other prey, 0.6, until tuned against the measured rate)
   SOC.atkHomEasy = cfg.atkHomEasy ?? (cfg.valley ? 0.35 : 0.9); // valley (entry 244): an assumption, the top of the measured 9-35% (gelada 1 kill in 3 attempts); // the same on a sleeping or young hominin
   SOC.realDens = cfg.realDensities === true; // hunters at real densities near people, no rescue floor or caps (plan item 29)
+  SOC.stayByKill = cfg.stayByKill ?? 0; // --stay-by-kill K (entry 458): a hunter with meat left keeps to its kill
   SOC.walkIn = cfg.huntersWalkIn === true && SOC.realDens && !!cfg.valley && !!cfg.openValley; // --hunters-walk-in (entry 457): no hunter appears; they live on the land, and come and go over its edge
   SOC.densMul = cfg.densMul ?? 1; // all hunter densities times this (sensitivity; the extinct kinds' densities are assumptions)
   SOC.treeMin = cfg.treeMin ?? (cfg.realTrees ? TREES.minCover : 0.4); // the cover a square needs for a hominin to climb a tree in it. 0.4 had no source; with --real-trees a square can be climbed wherever it holds a tree (src/trees.js), as savanna chimpanzees nest in open woodland

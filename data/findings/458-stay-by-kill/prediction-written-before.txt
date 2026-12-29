@@ -1,0 +1,6 @@
+Entry 458, written before the run (30 Dec 2026). Seed 11, up to 120 days, --stay-by-kill 0 and 3, everything else the run world with the fix that
+bodies no longer vanish past 400.
+- Leopards make under 85 kills a leopard-year with it on (about 109 before; real about 40-60).
+- Leopards eaten by hungry leopards fall by more than 30% per leopard-year.
+- Tries at grown-up hominins per ape-year fall by more than 10%.
+- Hunters and wounds are still more than 50% of hominin deaths, and all are gone before day 120.

@@ -675,6 +675,16 @@ bit it was walked back into with no memory.
 | What it does | felt as a sense input where it is (a memory that feeds fear, the brain decides); within 4 squares (1 km), the same inborn pull away as from a hunter in sight, weighed by fear, falling to nothing at 5 squares | **assumption**: the reach; the pull is the existing flight pull, not a new size |
 | Not built | remembering safe sleeping sites as safe (baboons reuse preferred sites but switch after 1-2 nights, every ~45 nights per group, Kenya); hunters avoiding places full of apes | gaps |
 
+## A hunter keeps to a kill with meat left on it (30 Dec 2026, entry 458, `--stay-by-kill`, `SOC.stayByKill`)
+
+| What | Value | Evidence, and what is assumed |
+|---|---|---|
+| That it stays | a pull toward the kill, to rest there, and to eat again as its stomach empties | collared Persian leopards stayed within 200 m of a medium-sized kill 51.9 hours on average (SD 32.3; Movement Ecology 2020, search excerpt, paper not read in full); leopards feed on a kill for days (Balme et al. 2017) |
+| How strong | 3 (test 1.5 and 6) | **ASSUMPTION**: the strength of the other inborn pulls |
+| How it fades | with the meat left, below one stomachful | **ASSUMPTION**. It knows what is left only from having been beside it |
+| Which kinds | any hunter with meat left over | **ASSUMPTION** for the extinct cats and hyenas |
+| **Not in it** | hoisting into a tree (about half of leopard kills); hiding it under leaves; bigger hunters driving it off on purpose | gaps |
+
 ## Hunters come and go over the land's edge (30 Dec 2026, entry 457, `--hunters-walk-in`, `SOC.walkIn`)
 
 | What | Value | Evidence, and what is assumed |
