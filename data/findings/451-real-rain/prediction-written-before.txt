@@ -1,0 +1,6 @@
+Written before the run, 29 Dec 2026. Seeds 11 and 12, 120 days, run world; arms: old rain (about 50,000-90,000 mm a year, soil 330),
+800 and 1,200 mm a year (soil 180).
+- With the real rain, the soil under most trees is at full wetness on under 30% of days (old: over 60%).
+- Over these 120 days (from the dry start) the 800 and 1,200 arms get between 150 and 900 mm of rain.
+- Ape-years fall by more than 20% against the old arm on both seeds, from less food and more thirst (entry 230 saw hunger rise with 1,000 mm).
+- Hunger and thirst deaths together rise in both real-rain arms against the old arm.

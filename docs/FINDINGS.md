@@ -7642,6 +7642,30 @@ cannot be judged - the soil under the trees is dry only in two short spells, whi
 **Open.** Soil at full wetness under trees nine months of the year in a semi-arid valley: right for the gallery woodland on ground water,
 or too wet? To check against Hadar's climate before the footsteps law reads how dry the litter is.
 
+### 451. Fault fixed: the valley was getting about 100 times too much rain; with real rain the soil dries, and the band does about as before (29 Dec 2026)
+
+**Found** while checking why the soil under the trees stayed fully wet nine months a year (entry 450). The real world set
+`valley-rain-mm 0`, with the reason "the Gona station record itself, which is the real rain". It is not: world.js says the record is the
+model globe's own weather at Gona, never checked against real rain, and it was built for a 288-step year. Replayed on the 365-day year it
+poured about 50,000-90,000 mm a year (measured: 2,492 mm in ten days; 49,600 mm in the first 120 days). The same commit (25d6b54, 24 Dec)
+corrected the valley soil store to 180 mm (330 exceeds every published figure for Hadar's Vertisols) but set 330 in the real world, which
+kept overriding it. **Fixed:** rain 1,000 mm a year, the middle of Pliocene Hadar's 800-1,200 from pollen (Bonnefille et al. 2004, PNAS;
+today about 500, potential evaporation 1,750), now also the default with `--weather-year`; soil store 180. tests/real-rain.test.js.
+**Version.** patchy-rain after 0e647e1. **Data.** data/findings/451-real-rain/. Run world, seeds 11 and 12, 120 days from the dry start.
+| | rain in 120 days | days soil under trees mostly full | ended (alive) | ape-years | tries at grown-ups | hunger + thirst deaths |
+|---|---|---|---|---|---|---|
+| seed 11, old | 49,617 mm | 98 | 120 (1) | 3.15 | 38 | 1 |
+| seed 11, 800 | 437 mm | 0 | 120 (1) | 2.47 | 43 | 0 |
+| seed 11, 1,200 | 656 mm | 0 | 120 (1) | 2.19 | 33 | 0 |
+| seed 12, old | 49,505 mm | 98 | 120 (1) | 3.12 | 53 | 0 |
+| seed 12, 800 | 437 mm | 0 | 120 (2) | 2.54 | 52 | 1 |
+| seed 12, 1,200 | 656 mm | 0 | 120 (1) | 3.26 | 33 | 7 |
+**Against the predictions.** Soil full on under 30% of days: right (none). 150-900 mm in 120 days: right. Ape-years down more than 20% on
+both seeds: wrong - down 22% and 30% on seed 11, down 19% and up 4% on seed 12. Hunger and thirst deaths up in both arms: wrong on seed 11
+(1 to 0), right on seed 12. **What it means.** The world's water is now real and the band is not much changed: hunters still do most of the
+killing. The wet world was not what kept them alive, and it was hiding nothing big. Everything measured on the old rain since 24 Dec
+(entries 433-450) ran in a soaked valley; the hunting results are unlikely to depend on it, but the leaf, fire and soil results do.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

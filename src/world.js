@@ -341,7 +341,8 @@ function buildWorld(cfg) {
   SOC.aversionDays = cfg.berryAversion ?? 0; // days a person refuses the berries it got sick on (entry 155; 0 = never learns in one trial, the old rule; an assumption, duration not measured)
   SOC.company = cfg.company ?? 0; // entry 160: strength of the pull of a lonely person back to where it last saw its own kind (0 = none, the old rule; an assumption)
   SOC.follow = cfg.follow ?? 0; // entry 161: pull toward own kind seen a little way off, harder the farther (0 = none, the old rule; an assumption)
-  SOC.valleyRainMm = cfg.valleyRainMm ?? 0; // entry 229 (0 = as the record): millimetres of rain in a valley year, with --weather-year
+  SOC.valleyRainMm = cfg.valleyRainMm ?? 1000; // FIX entry 451: was 0 ('as recorded'), which on a 365-day year pours about 50,000-90,000 mm; Pliocene Hadar 800-1,200 (Bonnefille et al. 2004)
+  // (entry 229: millimetres of rain in a valley year, with --weather-year)
   SOC.petMm = cfg.petMm ?? 2000; // entry 229: potential evaporation, mm a year (central Afar about 2000, Copernicus 2024; Gona itself not found)
   SOC.soilCapMm = cfg.soilCapMm ?? (cfg.valley ? 180 : 120); // CORRECTED 24 Dec 2026 (the valley was 330, above every published figure): the Hadar
   // Formation floodplain paleosols are 'mostly Vertisols' (Campisano & Feibel), and plant-available water in the top metre of Vertisol profiles is

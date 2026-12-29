@@ -4,6 +4,7 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
+- Fix: the valley got about 100 times too much rain (the model globe's record replayed raw on a real year) and the soil store setting overrode its own correction; now 1,000 mm a year (Pliocene Hadar 800-1,200) and 180 mm (entry 451).
 - `--leaf-litter`: shed leaves land on the ground and rot there, on in the real world (entry 450).
 - Fix: a picked-up handful took a fixed share of the square (600 kg of leaves) and no store booked pick-ups; fallen leaves did not move with the valley window, and only fruit was booked when it moved (entry 450).
 - Fix: no eye sees farther at night than by day; big cats and hyenas did (entry 448).

@@ -28,8 +28,15 @@
 const WORLD = {
   laws: true, // substances, properties and processes under one set of laws: the design everything new is built in
   'weather-year': true, // the valley's weather on the real year (entry 229)
-  'valley-rain-mm': 0, // 0 = the Gona station record itself, which is the real rain; a made-up annual total would be less real
-  'soil-cap-mm': 330, // mm of plant-available water one unit of soil moisture stands for: fitted to Kruger evapotranspiration, e-fold ~59 d (entry 234)
+  // FIX 29 Dec 2026 (entry 451): 0 meant 'the record as it is', but the record is the model globe's own weather at Gona (world.js: never
+  // checked against real rain), built for a 288-step year and so pouring about 50,000-90,000 mm a year onto a 365-day year (measured: 2,492 mm
+  // in ten days). Pliocene Hadar's pollen gives 800-1,200 mm a year, about twice today's 500 (Bonnefille et al. 2004, PNAS 101: 12125); the
+  // middle of that range, with the record still giving the season's shape. Tested at 800 and 1,200.
+  'valley-rain-mm': 1000,
+  // FIX 29 Dec 2026 (entry 451): was 330, set in the same commit (25d6b54) that corrected the valley default to 180 because 330 exceeds every
+  // published figure for the Hadar Vertisols (plant-available water in the top metre about 110-250 mm, FAO citing Virmani et al. 1982;
+  // central Ethiopian mean 122 mm): the setting here kept overriding its own correction.
+  'soil-cap-mm': 180,
   'env-clock': true, // roots, grass and leaves regrow on real timescales, not in days (entry 233)
   'clock-roots': true,
   'clock-grass': true,
