@@ -30,8 +30,12 @@ test('with the switch: a child of 2 or more is not placed with its mother, it cl
 });
 test('the body feels being up a tree, and a limb swaying under it, as raw senses', () => {
   const { E } = world(true, 1), T = E.trees(), x = new Float32Array(E.NI);
-  const up = E.state().ag.find((a) => a.sp === 0 && a.up && a.inTree && !a.dead);
-  assert.ok(up, 'someone up a tree');
+  // the senses are tested, not who climbs when: step on until someone is up a tree (29 Dec 2026, entry 452: the founders' new pairing
+  // redrew the band, and at the end of day 1 on seed 11 nobody happened to be up)
+  const isUp = (a) => a.sp === 0 && a.up && a.inTree && !a.dead;
+  for (let s = 0; s < 2 * E.DAY && !E.state().ag.some(isUp); s++) E.sim();
+  const up = E.state().ag.find(isUp);
+  assert.ok(up, 'someone up a tree within three days');
   T.settleInFork(up); E.sense(up, x, false); assert.equal(x[E.TREEIN], 1); assert.equal(x[E.TREEIN + 1], 0);
   T.goOutOnLimb(up, 40); E.sense(up, x, false); assert.equal(x[E.TREEIN], 1); assert.equal(x[E.TREEIN + 1], 1);
   up.up = false; E.sense(up, x, false); assert.equal(x[E.TREEIN], 0);

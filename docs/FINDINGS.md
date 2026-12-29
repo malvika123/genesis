@@ -7687,6 +7687,9 @@ today too (checked in a separate worktree at 0a0e6d5).
    a pregnancy, and at most three motherless. BACKLOG: draw the founding band as families, not independent ages.
 5. *--nest-share* test: written when young were carried to 2; the real world now carries to 4 (entry 439), so no child of 2-4 was left
    uncarried. Carrying is held at 2 inside the test.
+6. *The body feels being up a tree* (tests/child-trees): the band redrawn by the new pairing had nobody up a tree at the end of day 1; the
+   test steps on (up to two more days) until someone is, since it tests the senses, not who climbs when.
+**Full suite after these fixes:** 345 of 347 passed, 1 todo (malaria), the one failure above; that test then passed.
 
 ## Open questions (next tests)
 

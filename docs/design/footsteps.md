@@ -49,3 +49,32 @@ documented thing in semi-arid land. Two real things are missing before it can be
    profile and the leaves catching on grass and each other. No measured start-up speed for leaf litter was found yet.
 
 Then: litter on open ground blows downwind into squares whose grass and shrubs trap it; litter under thick trees mostly stays.
+
+## Build plan, step 3 in detail (29 Dec 2026)
+
+What the records say (entries 439-440, 78 tries at grown-ups, 11 children killed): grown-ups were caught asleep (29 tries), eating (25)
+and walking (13); 26 of 78 were afraid at the time and almost none were hungry or thirsty. 10 of the 11 children had no awake adult
+within 250 m and the infants among them were walking alone: their mothers were already dead. The hunters arrive unnoticed.
+
+Today a hunter that sees an ape runs to the next square and can strike in the same step: the stalk itself is not in the world. A real
+leopard creeps to about 5 m and rushes about 10 m (Stander et al. 1997, as cited). That approach is where prey hears or sees it.
+
+**Equipment, not behaviour:**
+
+1. `stepDb(walker, i)`: a footstep's level at 1 m on square i, from properties. A base level for the walker on bare soil (`LAWS.rate.
+   stepBaseDb`, an ASSUMPTION with a wide range, tested at both ends: no mammal footstep level was found), plus what lies there:
+   - fallen leaves: up to +18 dB over bare soil, by how much litter lies there, less 6-8 dB when it is moist (Goerlitz et al. 2008); its
+     moisture from the dead-fuel equilibrium law already in fire.js (`emcDead`, Simard 1968);
+   - grass: +3-4 dB over soil (meadow against soil, same source);
+   - sand: below soil (quietest measured; grains barely move);
+   - loose stones and water: ASSUMPTIONS (no measurement found), registered as gaps.
+   - the walker: creeping is slower, and slower steps are quieter (twice the speed added 3-8 dB).
+2. The step is heard by the existing hearing law (`received`: spreading, air absorption, leaves in the way; `hearFloor`: background noise,
+   rain, each kind's hearing curve), at the stalker's closest approach of 5 m. No bare chance: it is heard or not, by the sound physics.
+3. What hearing it does is already in the world: a sudden sound makes an animal turn toward it (inborn orienting); an awake ape that turns
+   toward a stalker 5 m off sees it, by the sight law, and a stalker that has been seen gives up (--surprise; FitzGibbon 1994). A sleeper in
+   light or dreaming sleep wakes to it (LAWS.sleepStage, as for claws on bark). What the ape then does - flee, climb, call, confront - is its
+   own choice.
+
+Switch `--footsteps`, off by default; a page view ("heard something moving close by"); tests that dry litter is heard where bare soil is
+not, that rain masks it, and that the stalker gives up only when the ape could see it.
