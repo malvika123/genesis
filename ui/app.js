@@ -1165,6 +1165,7 @@ function drawFire(g, P) {
 // faster in warm air), fading as it weakens, out to about where it can no longer be heard. At real-time
 // speed a howl takes half a minute to cross 10 km; sped up, a ring flashes out in a blink. Animals'
 // calls get a small word too (howl, roar, snort).
+const CALLWORD = ['awoooo', 'ROAR', 'snort!', 'bleat!']; // a word for each animal sound in SND.animal (talk.js), in its order; the last is one that has been caught
 const RING_KM = { voice: 2.5, 0: 9, 1: 8, 2: 1, 3: 1 }; // 3: a distress call (an ape's alarm bark carries as its scream: voice)
 function drawSounds(g, P) {
   const now = worldT();
@@ -1200,7 +1201,7 @@ function drawSounds(g, P) {
     g.fillStyle = '#fffdf6';
     g.strokeStyle = 'rgba(0,0,0,.55)';
     g.lineWidth = 3;
-    const w = ['awoooo', 'ROAR', 'snort!'][c.an];
+    const w = CALLWORD[c.an];
     g.strokeText(w, Q[0], Q[1] - Q[2] - fs);
     g.fillText(w, Q[0], Q[1] - Q[2] - fs);
   }
