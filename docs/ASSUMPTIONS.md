@@ -675,6 +675,16 @@ bit it was walked back into with no memory.
 | What it does | felt as a sense input where it is (a memory that feeds fear, the brain decides); within 4 squares (1 km), the same inborn pull away as from a hunter in sight, weighed by fear, falling to nothing at 5 squares | **assumption**: the reach; the pull is the existing flight pull, not a new size |
 | Not built | remembering safe sleeping sites as safe (baboons reuse preferred sites but switch after 1-2 nights, every ~45 nights per group, Kenya); hunters avoiding places full of apes | gaps |
 
+## Brief wakings in the night (29 Dec 2026, entry 455, `--night-wakings`)
+
+| What | Value | Evidence, and what is assumed |
+|---|---|---|
+| When | at the end of each sleep cycle, 86 minutes (`LAWS.sleepStage.cycleMin`, already in the world) | dreaming sleep is followed by a brief waking in the rat, hedgehog, rabbit and rhesus monkey (Snyder 1966, read in secondary sources only). **Assumption**: hominins too, and only then |
+| How often | about 0.7 an hour of sleep | wild olive baboons: 2.0 an hour of sleep, 81-85% of the sleep period asleep (Loftus et al. 2022, 2024; abstracts and search excerpts, papers not read in full). Not raised to match: the cause of the other wakings is not modelled |
+| How long | less than one 15-minute step | **assumption**; about 7 minutes would follow from the baboon figures |
+| What it does | eyes and ears open for the moment; asleep again unless a hunter is seen, it is hurt, or a scream is heard | **assumption**: a sleepy body sinks back by itself; what an alarmed one does is its own choice |
+| Not built | neighbours stirring each other (baboons do; no loudness of a shifting body or distance found); wakings of other animals | gaps |
+
 ## Footsteps heard (29 Dec 2026, entry 453, `--footsteps`, `LAWS.rate.step*`, `LAWS.rate.stalkCloseM`)
 
 A stalking hunter's last creep to its prey on the ground makes a sound by what lies underfoot, heard or not by the sound physics already in

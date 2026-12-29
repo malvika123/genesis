@@ -1,0 +1,8 @@
+Entry 455, written before the run (29 Dec 2026). Seed 11 only, 120 days, the run world as it stands (no new mechanism yet). How do our
+apes sleep, against wild olive baboons (about 9.2 h asleep, 81-85% of the sleep period asleep, 2.0 awakenings per hour of sleep:
+Loftus et al. 2022, eLife; 2024, Proc R Soc B)?
+
+- Our grown-ups wake fewer than 0.5 times per hour of sleep, under 25% of the baboon rate.
+- More than 90% of the steps between falling asleep at night and the last waking are spent asleep (baboons 81-85%).
+- At least 40% of the grown-ups killed by hunters are killed asleep.
+- Of the sleeping grown-ups a hunter tries for, at least 25% are in deep sleep (deep sleep is 25% of each cycle; more if lighter stages wake).

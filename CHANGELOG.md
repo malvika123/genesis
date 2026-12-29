@@ -4,6 +4,7 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
+- --night-wakings (entry 455, on): a hominin wakes for a moment at the end of each sleep cycle, eyes and ears open, and sleeps on unless alarmed. One seed: 2 grown-ups killed asleep instead of 6, more killed awake, the band lived 18% longer.
 - Fix: choosing a creature while the valley was still settling left the map blank for good; the view now follows its square until it has been drawn.
 - --footsteps (entry 453, on): a stalker's last creep can be heard; a step's loudness comes from what lies underfoot (bare soil, grass, fallen leaves, dry or moist). At the middle of the unknown bare-soil level nothing is heard; at the loud end 6 in 10 creeps are heard and the band lives about 11% longer.
 - Tests: the two failures that blocked release were faults in the tests (window moves; a dry-season start); founders' families spaced in the grandmother step too, and mothers found by search (entry 452).

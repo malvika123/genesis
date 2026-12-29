@@ -1,0 +1,382 @@
+{
+ "seed": 11,
+ "arm": "off",
+ "apeYears": 2.12,
+ "byCause": {
+  "fell from a tree": 6,
+  "its wounds": 2,
+  "killed by a predator": 13,
+  "hunger": 3,
+  "thirst": 1
+ },
+ "wakings": {},
+ "endedDay": 94,
+ "hoursAsleepPerDay": 10.23,
+ "wakingsPerHourAsleep": 0.347,
+ "shareOfPeriodAsleep": 0.87,
+ "periods": 804,
+ "boutHours": {
+  "median": 0.25,
+  "p90": 6.75,
+  "max": 7.5
+ },
+ "sleepingWith": {
+  "alone": 11786,
+  "allAsleep": 3552,
+  "someoneAwake": 4716
+ },
+ "tries": 39,
+ "triesAsleep": 13,
+ "killed": 9,
+ "killedAsleep": 6,
+ "triesByStage": {
+  "deep": 5,
+  "light": 4,
+  "null": 3,
+  "rem": 1
+ },
+ "list": [
+  {
+   "day": 5,
+   "asleep": false,
+   "act": 8,
+   "res": "missed",
+   "hunter": "Leopard",
+   "stage": null
+  },
+  {
+   "day": 6,
+   "asleep": true,
+   "act": 11,
+   "res": "missed",
+   "hunter": "Dinofelis",
+   "stage": "deep"
+  },
+  {
+   "day": 9,
+   "asleep": false,
+   "act": 6,
+   "res": "missed",
+   "hunter": "Homotherium",
+   "stage": null
+  },
+  {
+   "day": 10,
+   "asleep": false,
+   "act": 2,
+   "res": "missed",
+   "hunter": "Homotherium",
+   "stage": null
+  },
+  {
+   "day": 11,
+   "asleep": false,
+   "act": 9,
+   "res": "missed",
+   "hunter": "Leopard",
+   "stage": null
+  },
+  {
+   "day": 12,
+   "asleep": true,
+   "act": 11,
+   "res": "missed",
+   "hunter": "Leopard",
+   "stage": "light"
+  },
+  {
+   "day": 12,
+   "asleep": false,
+   "act": 13,
+   "res": "missed",
+   "hunter": "Leopard",
+   "stage": null
+  },
+  {
+   "day": 12,
+   "asleep": true,
+   "act": 11,
+   "res": "killed outright",
+   "hunter": "Leopard",
+   "stage": "light"
+  },
+  {
+   "day": 13,
+   "asleep": true,
+   "act": 11,
+   "res": "killed outright",
+   "hunter": "Homotherium",
+   "stage": "deep"
+  },
+  {
+   "day": 14,
+   "asleep": false,
+   "act": 8,
+   "res": "missed",
+   "hunter": "Dinofelis",
+   "stage": null
+  },
+  {
+   "day": 15,
+   "asleep": false,
+   "act": 8,
+   "res": "missed",
+   "hunter": "Leopard",
+   "stage": null
+  },
+  {
+   "day": 17,
+   "asleep": true,
+   "act": 11,
+   "res": "missed",
+   "hunter": "Dinofelis",
+   "stage": "light"
+  },
+  {
+   "day": 18,
+   "asleep": false,
+   "act": 12,
+   "res": "missed",
+   "hunter": "Homotherium",
+   "stage": null
+  },
+  {
+   "day": 18,
+   "asleep": false,
+   "act": 18,
+   "res": "missed",
+   "hunter": "Dinofelis",
+   "stage": null
+  },
+  {
+   "day": 20,
+   "asleep": true,
+   "act": 11,
+   "res": "killed outright",
+   "hunter": "Dinofelis",
+   "stage": null
+  },
+  {
+   "day": 22,
+   "asleep": true,
+   "act": 11,
+   "res": "missed",
+   "hunter": "Leopard",
+   "stage": "deep"
+  },
+  {
+   "day": 22,
+   "asleep": true,
+   "act": 11,
+   "res": "killed outright",
+   "hunter": "Leopard",
+   "stage": "deep"
+  },
+  {
+   "day": 23,
+   "asleep": true,
+   "act": 11,
+   "res": "killed outright",
+   "hunter": "Leopard",
+   "stage": "light"
+  },
+  {
+   "day": 23,
+   "asleep": false,
+   "act": 17,
+   "res": "missed",
+   "hunter": "Leopard",
+   "stage": null
+  },
+  {
+   "day": 23,
+   "asleep": false,
+   "act": 17,
+   "res": "missed",
+   "hunter": "Leopard",
+   "stage": null
+  },
+  {
+   "day": 23,
+   "asleep": false,
+   "act": 2,
+   "res": "killed outright",
+   "hunter": "Leopard",
+   "stage": null
+  },
+  {
+   "day": 23,
+   "asleep": true,
+   "act": 11,
+   "res": "missed",
+   "hunter": "Leopard",
+   "stage": "rem"
+  },
+  {
+   "day": 23,
+   "asleep": false,
+   "act": 18,
+   "res": "missed",
+   "hunter": "Leopard",
+   "stage": null
+  },
+  {
+   "day": 23,
+   "asleep": false,
+   "act": 4,
+   "res": "missed",
+   "hunter": "Leopard",
+   "stage": null
+  },
+  {
+   "day": 23,
+   "asleep": false,
+   "act": 0,
+   "res": "missed",
+   "hunter": "Leopard",
+   "stage": null
+  },
+  {
+   "day": 24,
+   "asleep": false,
+   "act": 9,
+   "res": "missed",
+   "hunter": "Leopard",
+   "stage": null
+  },
+  {
+   "day": 24,
+   "asleep": false,
+   "act": 8,
+   "res": "missed",
+   "hunter": "Leopard",
+   "stage": null
+  },
+  {
+   "day": 24,
+   "asleep": false,
+   "act": 9,
+   "res": "missed",
+   "hunter": "Leopard",
+   "stage": null
+  },
+  {
+   "day": 25,
+   "asleep": false,
+   "act": 18,
+   "res": "bitten to death",
+   "hunter": "Leopard",
+   "stage": null
+  },
+  {
+   "day": 26,
+   "asleep": true,
+   "act": 11,
+   "res": "missed",
+   "hunter": "Leopard",
+   "stage": null
+  },
+  {
+   "day": 26,
+   "asleep": false,
+   "act": 2,
+   "res": "missed",
+   "hunter": "Homotherium",
+   "stage": null
+  },
+  {
+   "day": 31,
+   "asleep": false,
+   "act": 9,
+   "res": "missed",
+   "hunter": "Leopard",
+   "stage": null
+  },
+  {
+   "day": 31,
+   "asleep": false,
+   "act": 14,
+   "res": "missed",
+   "hunter": "Leopard",
+   "stage": null
+  },
+  {
+   "day": 31,
+   "asleep": false,
+   "act": 10,
+   "res": "missed",
+   "hunter": "Leopard",
+   "stage": null
+  },
+  {
+   "day": 32,
+   "asleep": true,
+   "act": 11,
+   "res": "missed",
+   "hunter": "Dinofelis",
+   "stage": "deep"
+  },
+  {
+   "day": 32,
+   "asleep": true,
+   "act": 11,
+   "res": "killed outright",
+   "hunter": "Homotherium",
+   "stage": null
+  },
+  {
+   "day": 43,
+   "asleep": false,
+   "act": 3,
+   "res": "missed",
+   "hunter": "Dinofelis",
+   "stage": null
+  },
+  {
+   "day": 49,
+   "asleep": false,
+   "act": 9,
+   "res": "missed",
+   "hunter": "Sabre-tooth",
+   "stage": null
+  },
+  {
+   "day": 49,
+   "asleep": false,
+   "act": 3,
+   "res": "bitten to death",
+   "hunter": "Sabre-tooth",
+   "stage": null
+  }
+ ],
+ "samplePK": {
+  "day": 5,
+  "hour": 13.5,
+  "night": 1,
+  "asleep": 0,
+  "up": 1,
+  "awakeAdultsNear1": 0,
+  "adultsWithin3": 1,
+  "hunter": "Leopard",
+  "pack": 0,
+  "victimAge": 26.8,
+  "carried": 0,
+  "momAsleep": 0,
+  "cover": 0.66,
+  "ripe": 0.3,
+  "victimHp": 91,
+  "victimKg": 29,
+  "res": "missed",
+  "name": "Mate",
+  "fem": 1,
+  "founder": 1,
+  "x": 110,
+  "y": 147,
+  "act": 8,
+  "e": 43,
+  "w": 94,
+  "fear": 0.04,
+  "localHour": 1.5,
+  "pc": 0.063
+ }
+}

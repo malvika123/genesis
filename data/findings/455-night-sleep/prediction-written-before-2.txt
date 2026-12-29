@@ -1,0 +1,9 @@
+Entry 455, second part, written before the run (29-30 Dec 2026). Seed 11 only, 120 days: --night-wakings off and on, run world.
+
+- The off arm repeats the first measurement exactly (0.347 wakings an hour of sleep, last ape gone on day 94): the switch off is the old world.
+- On: brief wakings come 0.5-0.8 times an hour of sleep (one per 86 minutes), and under 15% of them are alarmed.
+- Grown-ups killed asleep fall from 6 to 4 or fewer, but ape-years change by less than 20%: the moment open is short, and most of the
+  night a sleeper is still asleep.
+- Predators stay the main cause of death, over 40% of deaths, and every ape still dies before day 120.
+Caveat known before: the sight law lets any awake eye see a hunter within about 1.5 squares even in full darkness (BACKLOG, entry 453), so a
+waking may show an ape more than a real one would see. Any gain is an upper bound until that is checked.

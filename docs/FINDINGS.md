@@ -7758,6 +7758,41 @@ as a frightening place (--danger-places is written for hunters, bites and scream
 experience teaches a lasting fear) - check the code path; it may be a law already written that leaves falls out.
 **Version.** 45dd875 (patchy-rain). **Data.** data/findings/454-falls-learned.
 
+### 455. Our apes slept too soundly. A brief waking each sleep cycle: a third as many killed asleep, more killed awake, the band lived 18% longer on one seed (29 Dec 2026)
+
+**Why.** The owner: make fixes, add equipment, gift nothing, test in one world. Many grown-ups are caught asleep (entries 439-440, 453).
+**A dead end first.** Entry 454 asked whether a fall should be remembered as a frightening place. The evidence says no: in the Dunedin birth
+cohort, injurious falls before age 9 did not lead to fear of heights at 11 or 18, and falls between 5 and 9 were commoner in those without it
+(Poulton et al. 1998, abstract). Not built. An ape already feels a limb sway under it.
+**How they slept** (seed 11, 94 days, nothing new): 10.2 hours a day; 0.35 wakings an hour of sleep against 2.0 in wild olive baboons (Loftus
+et al. 2024); one in ten sleeps ran 6.75 hours or more unbroken. 6 of the 9 grown-ups killed were asleep. The cause was a rule: once asleep, a body
+stayed asleep, eyes shut, until its need for sleep was spent. In 59% of their sleeping time nobody else was in the same square.
+**Built (--night-wakings, on in the real world).** At the end of each sleep cycle (86 minutes, already in the world) it wakes for a moment, as
+after dreaming sleep in the rhesus monkey and other mammals (Snyder 1966, secondary sources). Its eyes and ears are open; with nothing
+alarming it sinks back. If it sees a hunter, is hurt or hears a scream, what it does is its own choice. No new number. Tests:
+tests/night-wakings.test.js.
+**Result** (seed 11, 120 days; the off arm repeated the first measurement exactly):
+
+| | Off | On |
+|---|---|---|
+| ape-years | 2.12 | 2.50 |
+| last ape gone, day | 94 | 99 |
+| hunters' tries at grown-ups / killed at once | 39 / 9 | 53 / 13 |
+| killed asleep / awake | 6 / 3 | 2 / 11 |
+| all deaths: hunters, wounds, falls, hunger, thirst | 13, 2, 6, 3, 1 | 18, 2, 3, 1, 1 |
+
+They stirred 5,203 times; 713 (14%) were alarmed, 603 by a hunter in sight.
+**Guesses.** Before the first run: wakings under 0.5 an hour, held; over 90% of the sleep period asleep, wrong (87%); 40% or more killed asleep,
+held (67%); a quarter or more of sleepers tried for in deep sleep, held (5 of 13). Before the second: off the same, held; under 15% alarmed,
+held; killed asleep 4 or fewer, held; ape-years within 20%, held (+18%); hunters over 40% of deaths and all dead before day 120, held. The
+guessed rate of brief wakings an hour (0.5-0.8) was not measured by the probe; by its design it is about 0.7.
+**What it means.** Fewer die in their sleep, but the hunters still kill: the deaths moved to waking hours, and more were killed in all, because more
+apes lived to be hunted and the hunters tried more often. What an ape does once it has seen a hunter is now the weak point.
+**Strength.** Weak: one seed, and one run of a chaotic world can differ by this much. And the gain is an upper bound: the sight law lets an awake eye
+see a hunter within 1.5 squares (about 375 m) in full darkness (BACKLOG, entry 453), so a waking may show more than a real ape would see.
+**Next.** That night-sight floor; then what they do awake with a hunter in sight.
+**Version.** the commit that adds this entry (patchy-rain). **Data.** data/findings/455-night-sleep.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

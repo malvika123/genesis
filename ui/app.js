@@ -387,6 +387,7 @@ function doingHTML(a, S, stage, night) {
   if (a.sp === 0 && SOC.treeHoles > 0 && typeof TH !== 'undefined' && TH && TH[idx(a.x, a.y)] > 0.05) o += '<br>Rainwater in the tree holes here' + (SOC.treeHoleL > 0 ? ' (about ' + Math.round(TH[idx(a.x, a.y)] * SOC.treeHoleL) + ' litres left)' : '');
   if (a.sp === 0 && SOC.leafSeason && typeof MOIST !== 'undefined' && MOIST) o += '<br>Leaves here are about ' + Math.round(100 * (0.55 + 0.23 * Math.min(1, Math.max(0, MOIST[idx(a.x, a.y)] / 0.5)))) + '% water';
   if (SOC.lightningReal && a.ev && /lightning/.test(a.ev[0] || '')) o += '<br>' + a.ev[0];
+  if (SOC.nightWakings && a.ev && /woke for a moment/.test(a.ev[0] || '')) o += '<br>' + a.ev[0]; // --night-wakings (entry 455)
   if (SOC.footsteps && a.ev && /creeping close/.test(a.ev[0] || '')) o += '<br>' + a.ev[0]; // --footsteps (entry 453): heard a hunter's last approach
   if (a.sp === 0) o += '<br>In its hand: ' + HAND[a.hand] + (a.nuts ? ' · nuts cracked: ' + a.nuts : '') + ' · swimming: ' + ((a.swim || 0) < 0.1 ? 'cannot swim' : Math.round(100 * a.swim) + '%');
   // the body ledger (entry 123; only with the switch on): what it has eaten and spent lately, in plain words
@@ -631,6 +632,7 @@ function doingText(a) {
     (a.up && SOC.realTrees && a.inTree && typeof treeOf === 'function' && treeOf(a) ? ' (' + treeOf(a).heightM.toFixed(0) + ' m tall, ' + (a.hM || 0).toFixed(0) + ' m up, ' + (a.outM || 0).toFixed(1) + ' m out on a limb about ' + Math.round(100 * limbDiam(treeOf(a), a.outM || 0)) + ' cm thick)' : '') +
     (SOC.fallsCaused && a.up && a.inTree && typeof heldWhenSlack === 'function' ? (heldWhenSlack(a) ? ', sitting in the crotch against the trunk' : ', out on a single limb') : '') +
     (SOC.fallsCaused && a.asleep && typeof sleepStageOf === 'function' && sleepStageOf(a) ? ({ light: ', in light sleep', deep: ', in deep sleep', rem: ', dreaming, its muscles slack' })[sleepStageOf(a)] : '') +
+    (SOC.nightWakings && a.stirT !== undefined && tick - a.stirT <= 1 ? (a.asleep ? ', it lifted its head, looked and went back to sleep' : ', it has just woken') : '') +
     (SOC.duskNest && a.sp === 0 && !a.up && !a.asleep && duskK(a) > 0 && knows(a) ? (tree[i] >= SOC.treeMin ? ', dusk is falling: it wants to climb this tree for the night' : ', dusk is falling: it wants to reach the trees for the night') : '') +
     ', ' +
     placeOf(a) +

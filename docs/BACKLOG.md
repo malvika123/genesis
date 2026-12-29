@@ -2615,3 +2615,6 @@ persistence (animal temperament studies; human twin estimates of grit, recalled 
 - **Seeing a hunter in the next square in full darkness (entry 453).** The sight law gives every awake eye at least 1.5 squares (about 375 m) whatever the light, as 'near enough to hear or smell'. So an ape that hears a stalker is counted as seeing it even on a moonless night. Check against primate night vision and split hearing/smelling from seeing.
 - **A sleeper's arousal threshold (entry 453).** A heard step wakes any sleeper outside deep sleep, however faintly heard; real arousal needs a sound some dB over the waking threshold, higher in deeper stages. Find primate or human arousal thresholds by sleep stage.
 
+- **Neighbours stirring each other at night (entry 455).** Baboon groups wake together (Loftus et al. 2022, 2024). Not built: no measured loudness of a shifting body, and the grid does not say how far apart sleepers in one square lie.
+- **Sleep: read the baboon papers in full (entry 455).** Loftus et al. 2022 (eLife 73695) and 2024 (Proc R Soc B) were read as abstracts and search excerpts only; Snyder 1966 through secondary sources.
+- **Awake with a hunter in sight, they still die (entry 455).** With the night wakings on, 11 of 13 grown-ups killed were awake. Look at what they chose and what they could have done.

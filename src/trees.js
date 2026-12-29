@@ -212,6 +212,13 @@ function sleepStageOf(a) {
     p = ((((tick - a.sleptAt) + 0.5) * stepMin) % C) / C;
   return p >= 1 - LV(L.remShare) ? 'rem' : p >= 1 - LV(L.remShare) - LV(L.deepShare) ? 'deep' : 'light';
 }
+// --night-wakings (entry 455): has a sleep cycle just ended for this sleeper? In several mammals, the rhesus monkey among them, dreaming (REM)
+// sleep is followed by a brief waking (Snyder 1966). The cycle is the one already in the world (LAWS.sleepStage.cycleMin): no new number.
+function cycleEnded(a) {
+  if (!a.asleep || a.sleptAt === undefined) return false;
+  const C = LV(LAWS.sleepStage.cycleMin), stepMin = 1440 / DAY, n = tick - a.sleptAt;
+  return n > 0 && Math.floor((n * stepMin) / C) > Math.floor(((n - 1) * stepMin) / C);
+}
 // A slack body is held only where it rests against two things: in the crotch, back to the trunk and seat in the angle of the limb
 // (within LAWS.inTree.forkM of the trunk). Out on a single limb nothing holds a body whose muscles have let go.
 function heldWhenSlack(a) { return (a.outM || 0) <= LV(LAWS.inTree.forkM); }
