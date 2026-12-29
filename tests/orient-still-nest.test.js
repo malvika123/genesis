@@ -48,15 +48,17 @@ test('--nest-share: an unweaned child no longer carried stays closer to its moth
   const has = (seed) => {
     const E = createEngine({ valley: VALLEY, yearDays: 365 });
     E.setSeed(seed);
-    E.reset({ ...X.fromArgs({ ...R.ON, 'nest-share': false }).cfg, valley: true, openValley: true, people: 25, spinupDays: 0 });
+    E.reset({ ...X.fromArgs({ ...R.ON, 'carry-age': 2, 'nest-share': false }).cfg, valley: true, openValley: true, people: 25, spinupDays: 0 });
     return E.state().ag.some((a) => a.sp === 0 && a.age >= 2 * E.TY && a.age < a.S.mat * a.S.wn && a.mom);
   };
+  // (29 Dec 2026, entry 452: the real world now carries young to 4 (entry 439), so in R.ON no child of 2-4 is left uncarried and both arms
+  // measured 0. The rule closes a gap that exists wherever carrying ends before weaning, so carrying is held at the default 2 here.)
   let SEED = 11;
   while (SEED < 31 && !has(SEED)) SEED++;
   const dist = (on) => {
     const E = createEngine({ valley: VALLEY, yearDays: 365 });
     E.setSeed(SEED);
-    E.reset({ ...X.fromArgs({ ...R.ON, 'nest-share': on }).cfg, valley: true, openValley: true, people: 25, spinupDays: 0 });
+    E.reset({ ...X.fromArgs({ ...R.ON, 'carry-age': 2, 'nest-share': on }).cfg, valley: true, openValley: true, people: 25, spinupDays: 0 });
     const kids = E.state().ag.filter((a) => a.sp === 0 && a.age >= 2 * E.TY && a.age < a.S.mat * a.S.wn && a.mom);
     let sum = 0, n = 0;
     for (let s = 0; s < 3 * E.DAY; s++) {

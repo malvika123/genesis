@@ -769,14 +769,30 @@ function makeBand(ppl = ag.filter((a) => a.sp === 0)) {
     m.mate = w;
   }
   // every child and teenager belongs to a mother old enough to be theirs
+  // FIX 29 Dec 2026 (entry 452): with the birth spacing below, picking a mother at random one child at a time left 1-3 children of 5-9
+  // motherless on most seeds although the women could hold them all: an early pick blocked a later child. So the pairing is tried in
+  // up to 40 random orders and the one leaving fewest children without a mother is kept. The law is the same; only the search changed.
+  const FAM = (() => {
+    const kids = ppl.filter((a) => a.age < 18 * yr), gap = (S.gest || 0) + (S.cd || 0);
+    let best = null, bestLeft = Infinity;
+    for (let t = 0; t < 40 && bestLeft > 0; t++) {
+      // the youngest first: an orphaned teenager is ordinary in a wild band, an orphaned small child is not; only those not yet grown count
+      const order = kids.slice().sort((x, y) => x.age - y.age), m = new Map();
+      let left = 0;
+      for (const c of order) {
+        const ok = women.filter((w) => w.age - c.age >= 15 * yr && [...m].every(([o, mw]) => mw !== w || Math.abs(o.age - c.age) >= gap));
+        if (ok.length) m.set(c, ok[(rnd() * ok.length) | 0]); else if (c.age < S.mat) left++;
+      }
+      if (left < bestLeft) { best = m; bestLeft = left; }
+    }
+    return best || new Map();
+  })();
   for (const c of ppl.filter((a) => a.age < 18 * yr)) {
     // FIX 28 Dec 2026 (entry 439): a founding mother's children must be as far apart as births can be. Before, each child went to any woman
     // old enough, so one had children of 2.1 and 1.8, another 8.1 and 7.8 - four months apart, less than a pregnancy - and the older of two
     // under 4 could not be carried. Every founding child is alive, so the one before it outlived infancy, and the next birth came at least a
     // pregnancy and a nursing time later (this model's own law, S.gest + S.cd: about 4.6 years; chimpanzees 5.2-5.7, foragers 3.2-4.1).
-    const gap = (S.gest || 0) + (S.cd || 0),
-      ok = women.filter((w) => w.age - c.age >= 15 * yr && ppl.every((o) => o.mom !== w || Math.abs(o.age - c.age) >= gap));
-    const mo = ok.length ? ok[(rnd() * ok.length) | 0] : null;
+    const mo = FAM.get(c) || null;
     if (!mo) continue;
     c.mom = mo;
     if (!mo.kid || mo.kid.age > c.age) mo.kid = c;
@@ -800,7 +816,9 @@ function makeBand(ppl = ag.filter((a) => a.sp === 0)) {
       // the age groups overlap by a year, so the pick could be the woman herself or barely older (bug B26: about 5% of worlds
       // had a woman who was her own mother); a mother must be at least 15 years older
       const g = grans[(rnd() * grans.length) | 0];
-      if (g !== w && g.age - w.age >= 15 * yr) w.mom = g;
+      // FIX 29 Dec 2026 (entry 452): the same birth spacing as for the children above - two sisters 2.3 years apart were given one mother
+      const gapG = (S.gest || 0) + (S.cd || 0);
+      if (g !== w && g.age - w.age >= 15 * yr && ppl.every((o) => o.mom !== g || Math.abs(o.age - w.age) >= gapG)) w.mom = g;
     }
 }
 // modern people's biology as written in config.js, kept to restore it when a world of Homo sapiens is chosen

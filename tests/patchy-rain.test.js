@@ -35,10 +35,16 @@ const mean = (a) => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i]; r
 test('patchy rain redistributes the recorded rain without changing its area-average', () => {
   const [A, B] = pair();
   let steps = 0, worst = 0, patchiest = 0, rained = 0;
+  let ma = A.ov().OVSHIFTS, mb = B.ov().OVSHIFTS, skipped = 0;
   for (let t = 0; t < 600; t++) {
     A.sim(); B.sim();
     const u = A.wx().RAIN, p = B.wx().RAIN;
     const flat = mean(u), got = mean(p);
+    // FIX 29 Dec 2026 (entry 452): on a step when either valley window moved to follow its band, the rain layer read here has already been
+    // scrolled with the land and the new strip holds no rain yet, so the two maps' averages differ by up to 0.15% though the rain that fell
+    // was the same (all 8 mismatches found were such steps; none on any other). Those steps are left out; every other is held to rounding.
+    const moved = A.ov().OVSHIFTS !== ma || B.ov().OVSHIFTS !== mb; ma = A.ov().OVSHIFTS; mb = B.ov().OVSHIFTS;
+    if (moved) { skipped++; continue; }
     // the uniform run really is uniform: that is the thing being replaced
     assert.ok(u[0] === u[u.length - 1] && u[0] === u[(u.length / 2) | 0], 'step ' + t + ': the no-switch run should be uniform');
     if (flat > 0) {
@@ -53,7 +59,8 @@ test('patchy rain redistributes the recorded rain without changing its area-aver
   }
   assert.ok(rained > 20, 'needs steps with rain in them to test anything: got ' + rained);
   // nothing created, nothing destroyed: the station record's total still falls on the valley, to floating-point rounding
-  assert.ok(worst < 1e-9, 'the area-average moved: worst relative error ' + worst + ' over ' + rained + ' raining steps');
+  // (the rain layer is stored in 32-bit floats, good to about 6e-8 of each value: 1e-9 could never be met; 1e-6 still catches a 0.1% leak)
+  assert.ok(worst < 1e-6, 'the area-average moved: worst relative error ' + worst + ' over ' + rained + ' raining steps (' + skipped + ' window-move steps left out)');
   // and it really is patchy - a test that passes with the feature deleted is worthless
   assert.ok(patchiest > 3, 'the rain is not patchy at all (wettest / driest square = ' + patchiest + '), so the feature did nothing');
   console.log('   ' + rained + ' raining steps of ' + steps + ': area-average held to ' + worst.toExponential(2) + ', wettest square ' + patchiest.toFixed(2) + 'x the driest');
@@ -113,6 +120,9 @@ test('lightning falls where the storm is, and the count still follows the rain',
     const E = createEngine({ valley: VALLEY, yearDays: 365 });
     E.setSeed(11);
     E.reset({ ...cfg, valley: true, openValley: true, spinupDays: 0 });
+    // FIX 29 Dec 2026 (entry 452): the clock starts on the record's dry spell, so 1,200 steps from tick 0 saw no storm and no strike at all.
+    // As in pair() above, wind forward until the record is raining, then count (both arms the same way: the count comparison still holds).
+    for (let t = 0; t < 365 * 96 && !(mean(E.wx().RAIN) > 0); t++) E.sim();
     let strikes = 0, inCell = 0, seen = 0;
     for (let t = 0; t < 1200; t++) {
       E.sim();

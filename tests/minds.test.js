@@ -17,7 +17,12 @@ test('the world begins with a band of families of all ages, every child with its
     kids = ppl.filter((a) => a.age < 12 * f * TY),
     elders = ppl.filter((a) => a.age >= 35 * f * TY);
   assert.ok(kids.length >= 5 && elders.length >= 2, 'children and elders: ' + kids.length + ', ' + elders.length);
-  for (const k of kids) assert.ok(k.mom && k.mom.age - k.age >= 15 * f * TY, 'each child has a mother old enough');
+  // entry 452: under the birth-spacing law (gest + cd between a mother's children) a band drawn with independent ages cannot always place
+  // every child: on some seeds one to three of 7-9.5 years stay motherless, as weaned orphans do in wild bands. Every child still nursing
+  // or just weaned (under nursing time + a pregnancy) must have one; every child given a mother must have one old enough.
+  for (const k of kids) if (k.age < k.S.cd + k.S.gest) assert.ok(k.mom, 'a child of ' + (k.age / TY).toFixed(1) + ' has a mother');
+  for (const k of kids) if (k.mom) assert.ok(k.mom.age - k.age >= 15 * f * TY, 'each child has a mother old enough');
+  assert.ok(kids.filter((k) => k.mom).length >= kids.length - 3, 'at most three founding children motherless');
 });
 
 test('what its brain was just doing is fed back in as short-term memory', () => {

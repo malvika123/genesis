@@ -7666,6 +7666,28 @@ both seeds: wrong - down 22% and 30% on seed 11, down 19% and up 4% on seed 12. 
 killing. The wet world was not what kept them alive, and it was hiding nothing big. Everything measured on the old rain since 24 Dec
 (entries 433-450) ran in a soaked valley; the hunting results are unlikely to depend on it, but the leaf, fire and soil results do.
 
+### 452. The two old test failures that blocked release were faults in the tests; three more failures fixed; founders' families mended (29 Dec 2026)
+
+**Why.** Release to develop had been blocked by two failing tests, and the full suite had not been run. Run in full (347 tests, two at a
+time): 343 passed, 1 todo (malaria does not yet sustain, a known open fault), 3 failed; the two old ones failed on the code from before
+today too (checked in a separate worktree at 0a0e6d5).
+**Fixed.**
+1. *Patchy rain keeps the area-average* (tests/patchy-rain.test.js). All 8 mismatches found came on steps when one of the two valley
+   windows moved to follow its band: the rain layer read after the step had been scrolled with the land and the new strip held no rain yet.
+   The rain that fell was the same. Those steps are now left out; the limit went from 1e-9, finer than the 32-bit rain layer can hold
+   (about 6e-8 a value; 8.8e-8 measured), to 1e-6, which still catches a 0.1% leak.
+2. *Lightning falls where the storm is*: it counted 1,200 steps from tick 0, which is the record's dry spell, so there was no storm. It now
+   winds forward to the rains, as its sibling tests do. Result: 60.9% of 3,115 strikes under a cell, against 60.3% expected from drawing in
+   proportion to the rain (27% if flat).
+3. *Founding mothers' children spaced* (entry 439's own test) failed again: the grandmother step gave elders grown daughters with no
+   spacing (two sisters 2.3 years apart). Same law there now.
+4. *Every child with its mother*: under the spacing law, picking mothers at random one child at a time left 1-3 children of 5-9 motherless.
+   The pairing is now searched (up to 40 tries, youngest first); every child under 6.9 has a mother on seeds 1-5 and 11-14, and one to three
+   of 6.9-9.5 stay motherless on some seeds, as weaned orphans do in wild bands. The test asks a mother of every child under nursing time +
+   a pregnancy, and at most three motherless. BACKLOG: draw the founding band as families, not independent ages.
+5. *--nest-share* test: written when young were carried to 2; the real world now carries to 4 (entry 439), so no child of 2-4 was left
+   uncarried. Carrying is held at 2 inside the test.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
