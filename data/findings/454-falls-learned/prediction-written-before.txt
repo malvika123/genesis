@@ -1,0 +1,8 @@
+Entry 454, written before the run (29 Dec 2026). Seeds 11 and 12, 120 days, the run world. Each time an ape falls asleep up a tree: in the
+crotch (held when slack) or out on a limb; for apes that fell, before against after their own first fall.
+
+- Apes that fell fall asleep out on a limb in more than 50% of their sleeps up a tree before their first fall, against under 20% for apes
+  that never fell (entry 433: 99% of sleeping time in the crotch overall).
+- After their first fall the share out on a limb falls by less than half (a fall comes about an hour after the choice, and the learning
+  trace keeps about a third of the credit over four steps): the fall teaches little.
+- At least one ape falls more than once on at least one seed.

@@ -7725,6 +7725,39 @@ middle of its range it does not. Also seen: fallen leaves start at zero on day 1
 far barer than a real woodland (BACKLOG), and the hunter count in the band's window rose from 2-5 at the start to 12-19 by day 90.
 **Version.** 59de891 (patchy-rain). **Data.** data/findings/453-footsteps.
 
+### 454. Does a fall teach? A little, on one seed: apes that fell slept out on a limb 8% of the time before, 5% and 8% after (29 Dec 2026)
+
+**Why.** Entry 453's runs: falls from trees killed 4-7 apes a run, about a quarter of all deaths, second only to hunters. Entry 433 saw
+the same apes fall again and again. The owner: what are they doing, and they must use their own brains. A fall is felt (pain, hurt); the
+brain's learning credits pain to earlier choices through its eligibility trace (fading by 0.97 x 0.8 a step, about a third left after the
+four steps between choosing to sleep out on a limb and falling at the first dreaming sleep). So a fall could teach the seat, or not.
+**Prediction (written before).** Fallers sleep out on a limb in more than half of their sleeps up a tree before their first fall, against
+under 20% for others; after it the share falls by less than half; at least one ape falls more than once.
+**Result** (seeds 11 and 12, 120 days, run world; each time an ape fell asleep up a tree, counted in the crotch or out on a limb):
+
+| | Seed 11 | Seed 12 |
+|---|---|---|
+| falls / apes that fell | 16 / 13 | 19 / 14 |
+| out on a limb, apes that fell, before their first fall | 8.2% (55 of 673) | 8.5% (77 of 908) |
+| ... after it | 4.7% (101 of 2,129) | 7.7% (198 of 2,563) |
+| out on a limb, apes that never fell | 2.2% | 3.6% |
+| falls in the first 30 days | 12 of 16 | 11 of 19 |
+| fell more than once | 3 apes (twice) | 3 apes (one three times) |
+
+Every fall came exactly four steps (an hour) after falling asleep, at the first dreaming sleep, from 7-15 m, 1-8 m out along the limb; all
+fallers were founders. Falls hurt 44-102 of 100 health; only 3 falls hurt 100 or more, so most fall deaths are of apes already hurt.
+**Guesses:** the first was wrong - apes that fell were not mostly limb sleepers: they slept out on a limb in only 8% of their sleeps, though
+that is 2-4 times as often as those that never fell; the second held (a drop of 43% on seed 11, 9% on seed 12); the third held.
+**What it means.** The apes already sleep in the crotch 92-98% of the time, by their own choices and the founders' knowledge; the falls come
+from the few sleeps out on a limb, most of them in the first month. A fall teaches a little on one seed and almost nothing on the other.
+That fits the learning: the pain comes an hour after the choice that caused it, and the brain has no input for "I fell" that it can tie back
+to where it sat. What would help is not a pull toward the crotch (that would be gifting) but what real apes have: a nest that lets a slack
+body lie out on a limb (BACKLOG: bending branches with the hands, step 7 of docs/design/real-trees.md), or a memory of the fall itself,
+as a frightening place (--danger-places is written for hunters, bites and screams, not for falls).
+**Next.** Whether a fall is a frightening moment the dangerPlaces memory should record (it is one by the same evidence: one painful
+experience teaches a lasting fear) - check the code path; it may be a law already written that leaves falls out.
+**Version.** 45dd875 (patchy-rain). **Data.** data/findings/454-falls-learned.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

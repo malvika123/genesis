@@ -1,0 +1,564 @@
+{
+ "seed": 11,
+ "endedDay": 94,
+ "falls": 16,
+ "fallers": 13,
+ "fallersBefore": {
+  "crotch": 618,
+  "limb": 55
+ },
+ "fallersAfter": {
+  "crotch": 2028,
+  "limb": 101
+ },
+ "others": {
+  "crotch": 672,
+  "limb": 15
+ },
+ "perApe": [
+  {
+   "name": "Ea",
+   "age": 2.9,
+   "found": true,
+   "before": {
+    "crotch": 186,
+    "limb": 5
+   },
+   "after": {
+    "crotch": 66,
+    "limb": 5
+   },
+   "falls": 1
+  },
+  {
+   "name": "Eko",
+   "age": 4.3,
+   "found": true,
+   "before": {
+    "crotch": 21,
+    "limb": 1
+   },
+   "after": {
+    "crotch": 141,
+    "limb": 0
+   },
+   "falls": 1
+  },
+  {
+   "name": "Rio",
+   "age": 26.2,
+   "found": true,
+   "before": {
+    "crotch": 33,
+    "limb": 8
+   },
+   "after": {
+    "crotch": 0,
+    "limb": 0
+   },
+   "falls": 1
+  },
+  {
+   "name": "Koko",
+   "age": 24.1,
+   "found": true,
+   "before": {
+    "crotch": 87,
+    "limb": 0
+   },
+   "after": {
+    "crotch": 0,
+    "limb": 0
+   },
+   "falls": 0
+  },
+  {
+   "name": "Satoo",
+   "age": 25,
+   "found": true,
+   "before": {
+    "crotch": 59,
+    "limb": 5
+   },
+   "after": {
+    "crotch": 0,
+    "limb": 0
+   },
+   "falls": 0
+  },
+  {
+   "name": "Oeso",
+   "age": 8.9,
+   "found": true,
+   "before": {
+    "crotch": 81,
+    "limb": 0
+   },
+   "after": {
+    "crotch": 0,
+    "limb": 0
+   },
+   "falls": 0
+  },
+  {
+   "name": "Erae",
+   "age": 24.5,
+   "found": true,
+   "before": {
+    "crotch": 43,
+    "limb": 0
+   },
+   "after": {
+    "crotch": 0,
+    "limb": 0
+   },
+   "falls": 0
+  },
+  {
+   "name": "Mate",
+   "age": 26.8,
+   "found": true,
+   "before": {
+    "crotch": 44,
+    "limb": 0
+   },
+   "after": {
+    "crotch": 0,
+    "limb": 0
+   },
+   "falls": 0
+  },
+  {
+   "name": "Rivi",
+   "age": 43.4,
+   "found": true,
+   "before": {
+    "crotch": 1,
+    "limb": 1
+   },
+   "after": {
+    "crotch": 133,
+    "limb": 13
+   },
+   "falls": 1
+  },
+  {
+   "name": "Koteni",
+   "age": 20.7,
+   "found": true,
+   "before": {
+    "crotch": 107,
+    "limb": 2
+   },
+   "after": {
+    "crotch": 0,
+    "limb": 0
+   },
+   "falls": 0
+  },
+  {
+   "name": "Vitoka",
+   "age": 1.8,
+   "found": true,
+   "before": {
+    "crotch": 41,
+    "limb": 1
+   },
+   "after": {
+    "crotch": 0,
+    "limb": 0
+   },
+   "falls": 0
+  },
+  {
+   "name": "Nika",
+   "age": 30.6,
+   "found": true,
+   "before": {
+    "crotch": 70,
+    "limb": 7
+   },
+   "after": {
+    "crotch": 0,
+    "limb": 0
+   },
+   "falls": 0
+  },
+  {
+   "name": "Lukora",
+   "age": 6.6,
+   "found": true,
+   "before": {
+    "crotch": 39,
+    "limb": 9
+   },
+   "after": {
+    "crotch": 18,
+    "limb": 0
+   },
+   "falls": 1
+  },
+  {
+   "name": "Too",
+   "age": 4.8,
+   "found": true,
+   "before": {
+    "crotch": 61,
+    "limb": 0
+   },
+   "after": {
+    "crotch": 0,
+    "limb": 0
+   },
+   "falls": 0
+  },
+  {
+   "name": "Mami",
+   "age": 41.2,
+   "found": true,
+   "before": {
+    "crotch": 24,
+    "limb": 1
+   },
+   "after": {
+    "crotch": 83,
+    "limb": 22
+   },
+   "falls": 2
+  },
+  {
+   "name": "Rama",
+   "age": 6.6,
+   "found": true,
+   "before": {
+    "crotch": 29,
+    "limb": 1
+   },
+   "after": {
+    "crotch": 795,
+    "limb": 3
+   },
+   "falls": 1
+  },
+  {
+   "name": "Soto",
+   "age": 16.1,
+   "found": true,
+   "before": {
+    "crotch": 3,
+    "limb": 1
+   },
+   "after": {
+    "crotch": 471,
+    "limb": 11
+   },
+   "falls": 2
+  },
+  {
+   "name": "Sodasa",
+   "age": 20.4,
+   "found": true,
+   "before": {
+    "crotch": 40,
+    "limb": 1
+   },
+   "after": {
+    "crotch": 0,
+    "limb": 0
+   },
+   "falls": 1
+  },
+  {
+   "name": "Rani",
+   "age": 27.4,
+   "found": true,
+   "before": {
+    "crotch": 156,
+    "limb": 22
+   },
+   "after": {
+    "crotch": 139,
+    "limb": 40
+   },
+   "falls": 1
+  },
+  {
+   "name": "Tee",
+   "age": 12.3,
+   "found": true,
+   "before": {
+    "crotch": 43,
+    "limb": 2
+   },
+   "after": {
+    "crotch": 0,
+    "limb": 0
+   },
+   "falls": 1
+  },
+  {
+   "name": "Rarari",
+   "age": 41.4,
+   "found": true,
+   "before": {
+    "crotch": 15,
+    "limb": 0
+   },
+   "after": {
+    "crotch": 0,
+    "limb": 0
+   },
+   "falls": 0
+  },
+  {
+   "name": "Erida",
+   "age": 1.8,
+   "found": true,
+   "before": {
+    "crotch": 24,
+    "limb": 0
+   },
+   "after": {
+    "crotch": 0,
+    "limb": 0
+   },
+   "falls": 0
+  },
+  {
+   "name": "Teka",
+   "age": 13.1,
+   "found": true,
+   "before": {
+    "crotch": 24,
+    "limb": 1
+   },
+   "after": {
+    "crotch": 182,
+    "limb": 7
+   },
+   "falls": 2
+  },
+  {
+   "name": "Somi",
+   "age": 25.1,
+   "found": true,
+   "before": {
+    "crotch": 40,
+    "limb": 0
+   },
+   "after": {
+    "crotch": 0,
+    "limb": 0
+   },
+   "falls": 0
+  },
+  {
+   "name": "Teete",
+   "age": 11.4,
+   "found": true,
+   "before": {
+    "crotch": 19,
+    "limb": 2
+   },
+   "after": {
+    "crotch": 0,
+    "limb": 0
+   },
+   "falls": 1
+  }
+ ],
+ "fallList": [
+  {
+   "id": 0,
+   "tick": 66,
+   "sleptAt": 62,
+   "day": 1,
+   "hM": 10.350365172136055,
+   "outM": 6.199999999999994,
+   "hurt": 69.00243448090704,
+   "found": true,
+   "age": 43.352939497716896,
+   "kid": false
+  },
+  {
+   "id": 21,
+   "tick": 164,
+   "sleptAt": 160,
+   "day": 2,
+   "hM": 10.347168329028188,
+   "outM": 3.5000000000000018,
+   "hurt": 68.98112219352126,
+   "found": true,
+   "age": 16.09800228310502,
+   "kid": true
+  },
+  {
+   "id": 13,
+   "tick": 355,
+   "sleptAt": 351,
+   "day": 4,
+   "hM": 13.780609876645768,
+   "outM": 3.0000000000000013,
+   "hurt": 91.87073251097178,
+   "found": true,
+   "age": 11.387100456621004,
+   "kid": false
+  },
+  {
+   "id": 4,
+   "tick": 1021,
+   "sleptAt": 1017,
+   "day": 11,
+   "hM": 7.97884880037157,
+   "outM": 2.3000000000000007,
+   "hurt": 53.192325335810466,
+   "found": true,
+   "age": 6.640068493150685,
+   "kid": false
+  },
+  {
+   "id": 8,
+   "tick": 1123,
+   "sleptAt": 1119,
+   "day": 12,
+   "hM": 7.739783757516728,
+   "outM": 2.9000000000000012,
+   "hurt": 51.598558383444846,
+   "found": true,
+   "age": 4.282305936073059,
+   "kid": false
+  },
+  {
+   "id": 7,
+   "tick": 1319,
+   "sleptAt": 1315,
+   "day": 14,
+   "hM": 8.311805403582747,
+   "outM": 4.000000000000002,
+   "hurt": 55.41203602388498,
+   "found": true,
+   "age": 6.664155251141553,
+   "kid": false
+  },
+  {
+   "id": 12,
+   "tick": 1413,
+   "sleptAt": 1409,
+   "day": 15,
+   "hM": 10.788129665010342,
+   "outM": 2.500000000000001,
+   "hurt": 71.92086443340229,
+   "found": true,
+   "age": 13.10037100456621,
+   "kid": false
+  },
+  {
+   "id": 1,
+   "tick": 1506,
+   "sleptAt": 1502,
+   "day": 16,
+   "hM": 12.372960348985718,
+   "outM": 3.5000000000000018,
+   "hurt": 82.48640232657145,
+   "found": true,
+   "age": 41.28279109589041,
+   "kid": false
+  },
+  {
+   "id": 17,
+   "tick": 1693,
+   "sleptAt": 1689,
+   "day": 18,
+   "hM": 15.273813387089165,
+   "outM": 2.1000000000000005,
+   "hurt": 101.82542258059443,
+   "found": true,
+   "age": 20.424828767123287,
+   "kid": true
+  },
+  {
+   "id": 14,
+   "tick": 1796,
+   "sleptAt": 1792,
+   "day": 19,
+   "hM": 12.324211638849023,
+   "outM": 3.900000000000002,
+   "hurt": 82.16141092566016,
+   "found": true,
+   "age": 26.26244292237443,
+   "kid": false
+  },
+  {
+   "id": 11,
+   "tick": 1797,
+   "sleptAt": 1793,
+   "day": 19,
+   "hM": 12.558854182423174,
+   "outM": 3.900000000000002,
+   "hurt": 83.72569454948783,
+   "found": true,
+   "age": 12.326255707762558,
+   "kid": false
+  },
+  {
+   "id": 1,
+   "tick": 1959,
+   "sleptAt": 1955,
+   "day": 21,
+   "hM": 12.385891941139691,
+   "outM": 1.8000000000000005,
+   "hurt": 82.57261294093128,
+   "found": true,
+   "age": 41.295719178082194,
+   "kid": false
+  },
+  {
+   "id": 18,
+   "tick": 4068,
+   "sleptAt": 4064,
+   "day": 43,
+   "hM": 6.858617550012742,
+   "outM": 1.7000000000000004,
+   "hurt": 45.724117000084945,
+   "found": true,
+   "age": 27.542579908675798,
+   "kid": false
+  },
+  {
+   "id": 21,
+   "tick": 4352,
+   "sleptAt": 4348,
+   "day": 46,
+   "hM": 8.371930238163829,
+   "outM": 2.0000000000000004,
+   "hurt": 55.81286825442553,
+   "found": true,
+   "age": 16.21752283105023,
+   "kid": true
+  },
+  {
+   "id": 12,
+   "tick": 4862,
+   "sleptAt": 4858,
+   "day": 51,
+   "hM": 8.245933391152116,
+   "outM": 2.400000000000001,
+   "hurt": 54.972889274347445,
+   "found": true,
+   "age": 13.198801369863014,
+   "kid": false
+  },
+  {
+   "id": 9,
+   "tick": 7264,
+   "sleptAt": 7260,
+   "day": 76,
+   "hM": 13.336326612242068,
+   "outM": 3.5000000000000018,
+   "hurt": 88.9088440816138,
+   "found": true,
+   "age": 3.0798230593607308,
+   "kid": false
+  }
+ ]
+}
