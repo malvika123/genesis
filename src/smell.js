@@ -7,6 +7,6 @@ function putridAt(i, x, y) {
   let p = 0;
   if (typeof DUNG !== 'undefined' && DUNG) p += DUNG[i] * P('dung');
   if (typeof SPILL !== 'undefined' && SPILL) { if (SPILL.urine) p += SPILL.urine[i] * P('urine'); if (SPILL.blood) p += SPILL.blood[i] * P('blood'); }
-  if (typeof BODIES !== 'undefined') for (const b of BODIES) if (b.x === x && b.y === y && b.meat > 0) p += Math.min(1, b.rot || 0) * b.meat * (b.kgU || 1) * 1000 * P('meat') * 0.01; // 1% of a rotting body's grams as gas-giving surface (an assumption)
+  if (typeof BODIES !== 'undefined') for (const b of bodiesAt(x, y)) if (b.meat > 0) p += Math.min(1, b.rot || 0) * b.meat * (b.kgU || 1) * 1000 * P('meat') * 0.01; // 1% of a rotting body's grams as gas-giving surface (an assumption)
   return p;
 }

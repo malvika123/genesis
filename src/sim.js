@@ -3199,7 +3199,7 @@ function gulp(a, kg) {
 // 30 kg, 1,660 at 42 kg), so a kg is worth that share of the day's energy (the day's burn of the store, before brain and genes).
 const homKgE = (a) => (a.S.dE * BURN(a) * SOC.meatKcal) / (SOC.meatSame ? SOC.pal * 70 * bodyKg(a) ** 0.75 : 86 * bodyKg(a) ** 0.792);
 const preyKg = (t) => (t.drawKg !== undefined ? t.drawKg : t.S.mass * (t.age < t.S.mat ? clamp(0.1 + (0.9 * t.age) / t.S.mat, 0.1, 1) : 1)); // drawKg: the animal met in a herd (A36)
-const marrowAt = (x, y) => BODIES.find((b) => b.x === x && b.y === y && b.marrow > 0.01) || null;
+const marrowAt = (x, y) => bodiesAt(x, y).find((b) => b.marrow > 0.01) || null;
 // --climb-physics (entry 237, off): the energy to lift the body to a nest SOC.nestM metres up (chimpanzee nests mostly 10-20 m;
 // 12 m an assumption), at about 25% muscle efficiency, as a share of the store (same accounting as walkCost). Off: 0.2 units, about 14 times this.
 // --body-heat (entry 248): each hominin has a body temperature, kept by a heat balance every 15-minute step (docs/design/body-heat.md).

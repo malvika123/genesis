@@ -4,6 +4,7 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
+- Fixed: a dead animal vanished, meat and all, once 400 others had died after it. Bodies now go only by being eaten, rotting and weathering.
 - --hunters-walk-in (entry 457, on): no hunter appears from nowhere. They live across the land from the start and come and go over its edge; the page says which. Survival about the same on one seed.
 - --dark-sight (entry 456, on): how far any eye sees at night follows the light and the size of the thing, for hunters and hunted; before, hominins saw 375 m or more in full darkness and cats as far as by day. About the same survival on one seed.
 - --night-wakings (entry 455, on): a hominin wakes for a moment at the end of each sleep cycle, eyes and ears open, and sleeps on unless alarmed. One seed: 2 grown-ups killed asleep instead of 6, more killed awake, the band lived 18% longer.

@@ -219,7 +219,8 @@ function leaveBody(a, cause) {
     kg0: a.S.mass ? preyKg(a) : a.sp === 0 && typeof bodyKg === 'function' ? bodyKg(a) : 0, // the body's weight at death (A39)
     marrowKg0: SOC.marrowKg && a.S.mass ? SOC.marrowFrac * preyKg(a) : 0, // the carcass's marrow at death, kg (one long bone is an eighth)
   });
-  if (BODIES.length > 400) BODIES.shift();
+  // FIX 30 Dec 2026 (entry 458): the list held 400 bodies at most and the oldest vanished, meat and all, when one more died. With hunters across
+  // the whole land (entry 457) that came within about 4 days. A body now goes only as it is eaten, rots and its bones weather (BODY_GONE).
 }
 // 0 = fresh body … 1 = bare bones; gone after bones have lain a long time
 const BODY_BONES = 14 * 96,
@@ -288,10 +289,23 @@ function updateBodies() {
 }
 // a body with meat on it lying at (x, y), freshest first; b.rot >= 1 means it has gone bad
 const rotten = (b) => (b.rot || 0) >= 1;
+// the bodies lying on one square, in the order they fell; the index is made afresh whenever the list has changed (bodies do not move in it:
+// when the window moves, the list is a new one)
+let BODYIX = null, BODYIXOF = null, BODYIXN = -1;
+const NOBODIES = [];
+function bodiesAt(x, y) {
+  if (BODYIXOF !== BODIES || BODYIXN !== BODIES.length) {
+    BODYIX = new Map();
+    for (const b of BODIES) { const k = b.y * W + b.x, l = BODYIX.get(k); if (l) l.push(b); else BODYIX.set(k, [b]); }
+    BODYIXOF = BODIES;
+    BODYIXN = BODIES.length;
+  }
+  return BODYIX.get(y * W + x) || NOBODIES;
+}
 function meatAt(x, y, notSp = -1) {
   let best = null;
-  for (const b of BODIES)
-    if (b.x === x && b.y === y && b.meat > 0.05 && b.sp !== notSp && (!best || b.t > best.t)) best = b;
+  for (const b of bodiesAt(x, y))
+    if (b.meat > 0.05 && b.sp !== notSp && (!best || b.t > best.t)) best = b;
   return best;
 }
 // the ground at a cell, as the hands meet it
