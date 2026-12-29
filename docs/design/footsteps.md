@@ -35,3 +35,17 @@ underfoot, and the --surprise rule (a stalker that has been detected gives up: F
 
 The level of a mammal's footstep on each ground; the mass slope beyond insect sizes; the splash of wading; how fast litter dries after rain
 in a savanna.
+
+## Leaves on the wind (the owner, 29 Dec 2026: "they can move with air, if they weigh lighter, according to aerodynamics")
+
+Yes, and by the drag law already in `fallShare` (half rho Cd A v squared, A from the specific leaf area): a leaf is a thin sheet of about
+10 m2 a kg, so wind moves it long before it moves a stick or a stone. Wind-blown litter piling up in shrub patches and hollows is a common,
+documented thing in semi-arid land. Two real things are missing before it can be built honestly:
+
+1. **The wind itself.** `windAt` is one steady prevailing breeze by latitude (about 4.6 m/s in the valley), never calm at night, never
+   gusting in the afternoon, never a storm squall. Leaves move in gusts, so a steady mean would move them all the time or never.
+2. **The wind at the ground.** A leaf lying flat sits in the slowest air, under grass and among other leaves. Taken naively the drag law
+   says a lying leaf slides at about 1 m/s of wind - printed and read, that is plainly too low, because it ignores the near-ground wind
+   profile and the leaves catching on grass and each other. No measured start-up speed for leaf litter was found yet.
+
+Then: litter on open ground blows downwind into squares whose grass and shrubs trap it; litter under thick trees mostly stays.

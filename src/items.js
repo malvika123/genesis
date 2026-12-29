@@ -59,6 +59,7 @@ function initItems() {
   SHELL = new Float32Array(W * H); SHELLT = new Int32Array(W * H);
   LOOSE = new Float32Array(W * H); LOOSET = new Int32Array(W * H);
   FALLEN = new Float32Array(W * H); FALLENT = new Int32Array(W * H);
+  LITTER = new Float32Array(W * H); // entry 450
   FRKIND = new Uint8Array(W * H).fill(255);
   PITH = new Float32Array(W * H);
   MOSQ = new Float32Array(W * H); MOSQE = new Float32Array(W * H); MOSQI = new Float32Array(W * H); // entry 332: the mosquitoes of a square
@@ -461,6 +462,10 @@ function pickUp(a) {
     const unit = took.thing.unit > 0 ? took.thing.unit : 0;
     const take = unit > 0 ? Math.min(took.thing.store[i], took.kg / unit) : Math.min(took.thing.store[i], took.thing.store[i] >= 1 ? 1 : 0.01);
     took.thing.store[i] -= take;
+    // FIX 29 Dec 2026 (entry 450): what is carried off the ground leaves the books by name, and comes back to them when put down (below).
+    // Before, a picked handful of fallen fruit simply left the ground with no record.
+    // (in the store's own units, as the plant books keep them; stores counted one by one - stones, branches - keep no such book)
+    if (typeof plantLog === 'function' && took.thing.store instanceof Float32Array) plantLog(took.thing.subName, -take, 'carried off');
   }
   // A bare hand reaching into grass for something else can close on an adder lying in it. Geometry again, not a guess: the hand goes to one
   // spot, and the share of the square where that spot is inside the snake's reach is a circle of that reach over the area of the square —
@@ -499,8 +504,9 @@ function putDown(a) {
     // Nothing is destroyed by being put down: it is on the ground again, or named as scattered.
     const F2 = FORMS[a.hand], i2 = idx(a.x, a.y);
     if (F2 && F2.generated) {
-      const back = stuffHere().find((t) => t.subName === F2.sub && t.store);
-      if (back) back.store[i2] += F2.kg > 0 && back.unit > 0 ? F2.kg / back.unit : 0.01;
+      // (entry 450: to a store on the GROUND: a handful of leaves went back into the young leaves on the tree)
+      const back = stuffHere().find((t) => t.subName === F2.sub && t.store && t.onGround);
+      if (back) { const put = F2.kg > 0 && back.unit > 0 ? F2.kg / back.unit : 0.01; back.store[i2] += put; if (typeof plantLog === 'function' && back.store instanceof Float32Array) plantLog(F2.sub, put, 'carried off'); }
       else if (typeof plantLog === 'function') plantLog(F2.sub, -F2.kg, 'scattered on the ground');
     }
     a.hand = 0;

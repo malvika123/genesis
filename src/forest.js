@@ -179,15 +179,27 @@ function updateDiet() {
   const n = W * H,
     // the same for every square this step: worked out once (speed, entry 297; the numbers are exactly as before)
     doYL = !!(YL && SOC.youngLeaves), lw = LW('plants'), cal = SOC.leafCal,
+    litOn = !!(SOC.leafLitter && LITTER), leafKgM2 = litOn ? LV(LAWS.rate.leafAreaCrown) / LV(LAWS.subst.leaf.areaPerKg) : 0,
+    ageK = litOn ? plantStep(LV(LAWS.rate.leafLifeMonths) * 30.4) : 0,
     upK = lw ? plantStep(LV(LAWS.rate.leafRiseDays)) : SOC.clkLeaf ? 1 / (30 * DAY) : SOC.ylRate,
     downK = lw ? plantStep(LV(LAWS.rate.leafFallDays)) : SOC.clkLeaf ? 1 / (15 * DAY) : 0.05;
+  let litShed = 0;
   for (let i = 0; i < n; i++) {
     if (doYL && tree[i] > 0.05) {
       const target = tree[i] * (0.15 + 0.85 * (cal ? Math.max(clamp(MOIST[i], 0, 1), LEAFCUE) : clamp(MOIST[i], 0, 1)));
+      const yl0 = YL[i];
       YL[i] += (target - YL[i]) * (target > YL[i] ? upK : downK); // --env-clock (entry 233): young leaves follow the rains over weeks (30 days to regrow, 15 to drop: my assumption, no figure found)
+      // --leaf-litter (entry 450): leaves the canopy lets go land on the ground under it, by weight, and lie there until they rot
+      // (rotEverything, by the leaf's own decay). Before, a canopy thinning in the dry season simply lost them: nothing fell anywhere.
+      // ASSUMPTION: the rise and fall of the young-leaf store, which follows the rains, stands for the whole canopy's leafing and shedding
+      // (savanna trees shed most of their leaves in the dry season; Acacia-Commiphora stands can stand leafless for up to nine months).
+      if (litOn && YL[i] < yl0 && !water[i]) { const kg = (yl0 - YL[i]) * leafKgM2; LITTER[i] += kg; litShed += kg; }
+      // and old leaves die of age and fall all year, replaced by new growth (LAWS.rate.leafLifeMonths): the evergreen part of leaf fall
+      if (litOn && !water[i]) { const kg = YL[i] * leafKgM2 * ageK; LITTER[i] += kg; litShed += kg; }
     }
     if (TERM && SOC.termites && TERMCAP[i] > 0 && TERM[i] < TERMCAP[i]) TERM[i] = Math.min(TERMCAP[i], TERM[i] + SOC.termRate * TERMCAP[i]);
   }
+  if (litOn) { used('leafLitter:weighed'); if (litShed > 0) { used('leafLitter'); plantLog('leaf', litShed, 'shedByTrees'); if (globalThis.__LIT) globalThis.__LIT.shed = (globalThis.__LIT.shed || 0) + litShed; } }
 }
 // The valley's woody cover (entry 117, docs/design/valley-spec.md; V1c): from the statistics of the Gona record, not from the globe's latitude guess. Woody cover on the floodplain is registered as a range
 // (SOC.valleyWoody, default 0.35: Cerling et al. 2011 found most eastern African hominin sites under 40%; Gona's floodplain about 50% grass: Quade et al. 2004; tested at 0.30 and 0.50);

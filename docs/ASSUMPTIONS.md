@@ -674,3 +674,16 @@ bit it was walked back into with no memory.
 | How long | fades with the food-trace time constant, 120 days (`SOC.traceTau`), at most 6 places | **assumption**: one law of place memory, not a second number; chimpanzees remember food trees for months to years (Janmaat et al. 2013). How long primates avoid a place of danger was not found measured |
 | What it does | felt as a sense input where it is (a memory that feeds fear, the brain decides); within 4 squares (1 km), the same inborn pull away as from a hunter in sight, weighed by fear, falling to nothing at 5 squares | **assumption**: the reach; the pull is the existing flight pull, not a new size |
 | Not built | remembering safe sleeping sites as safe (baboons reuse preferred sites but switch after 1-2 nights, every ~45 nights per group, Kenya); hunters avoiding places full of apes | gaps |
+
+## Fallen leaves (29 Dec 2026, entry 450, `--leaf-litter`, `LAWS.rate.leafAreaCrown`)
+
+The owner: footsteps on dry leaves, sticks, stones, sand and water should sound different, built from properties. First the leaves must
+be on the ground at all: before, a canopy thinning in the dry season lost its leaves to nowhere.
+
+| What | Value | Evidence, and what is assumed |
+|---|---|---|
+| What is shed | each fall of the young-leaf store (it follows the rains) lands under the tree, by weight | **assumption**: that store's seasonal rise and fall stands for the whole canopy's leafing and shedding; savanna trees shed mostly in the dry season, Acacia-Commiphora can be leafless up to nine months |
+| Weight | crown leaf area 2 m2 a m2 of crown (1-4) / specific leaf area 10 m2 a kg (`LAWS.subst.leaf.areaPerKg`, 5-20) = 0.2 kg a m2 of crown at full leaf | Australian eucalypt savanna: leaf area index about 1.0 over the ground at the end of the wet season, falling 30-40% in the dry; within-crown leaf area stable along an aridity gradient. Checked against the savanna leaf-fall record (1,500-3,000 kg a hectare a year; Nigeria 2,387), not fitted |
+| How it goes | rots by the leaf's own decay (`decayDaysAt20` 60, slower when cool and dry) in the one rotting sweep | East African grass litter loses 1-2% a week in the dry season, 7-11% in the wet (Ngatia et al. 2014) |
+| Leaves dying of age | all year, the leaves present x one step / leaf life (12 months, 4-26) | tropical tree leaves lived 4 to over 26 months (saplings); more than 20-fold spread in evergreen forests. **Assumption** in its value; added after the first year shed nothing for ten months on wet soil (entry 450) |
+| Not built | litter as fuel for fire, wind carrying leaves (needs a real changing wind) | gaps |

@@ -34,6 +34,9 @@ function stuffHere() {
   add('nutsOnTree', typeof nut !== 'undefined' ? nut : null, 'nut', false, 0);
   add('rootsInGround', typeof ROOT !== 'undefined' ? ROOT : null, 'root', false, 0);
   // lying on the ground
+  // entry 450: shed leaves, kept as kg a m2, so one unit of the store is a whole square's worth (squareM x squareM kg): a picked handful
+  // then takes off its own weight, not a fixed 0.01 of the square (about 600 kg)
+  add('leafLitter', typeof LITTER !== 'undefined' && SOC.leafLitter ? LITTER : null, 'leaf', true, LV(LAWS.phys.squareM) * LV(LAWS.phys.squareM));
   add('fallenFruit', typeof FALLEN !== 'undefined' ? FALLEN : null, 'fruit', true, 0);
   add('rootsDugUp', typeof DUG !== 'undefined' ? DUG : null, 'root', true, 0);
   add('fallenWood', typeof stick !== 'undefined' ? stick : null, 'wood', true, LAWS.fall && LAWS.fall.deadBranchKg ? LV(LAWS.fall.deadBranchKg) : 2);

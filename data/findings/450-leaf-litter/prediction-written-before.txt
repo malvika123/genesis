@@ -1,0 +1,4 @@
+Written before the run, 29 Dec 2026. Seed 11, one year (365 days), run world with --leaf-litter.
+- Leaf fall per hectare of tree crown will be within 1,500-3,000 kg a year (the savanna record), give or take 50%; I expect about 1,000-2,000 per hectare of crown.
+- Over 70% of the year's leaf fall will come in the dry months (the drying half of the year), as the savanna record says.
+- The leaf books balance: what fell minus what rotted equals what lies on the ground, to within 1%.

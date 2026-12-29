@@ -4,6 +4,8 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
+- `--leaf-litter`: shed leaves land on the ground and rot there, on in the real world (entry 450).
+- Fix: a picked-up handful took a fixed share of the square (600 kg of leaves) and no store booked pick-ups; fallen leaves did not move with the valley window, and only fruit was booked when it moved (entry 450).
 - Fix: no eye sees farther at night than by day; big cats and hyenas did (entry 448).
 - `--danger-places`: a hominin remembers where it was frightened, on in the real world; it saved nobody (entry 446).
 - **`--guess-dens-mul` (entry 443).** Scales only the extinct hunters' stand-in densities. At a quarter or double, tries at hominins stay at 45-58 a world: leopards take the cats' place. The band's fate does not hang on that guess.

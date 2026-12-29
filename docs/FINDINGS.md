@@ -7618,6 +7618,30 @@ it rose by 8 and 11. Same-square share within 10 points: right.
 places, the apes end up fleeing the same way). It stays on. Entry 446's lower ape-years are not explained by scattering; with 30-day runs
 here seed 11 kept more grown-ups alive with it, so the 120-day difference is most likely the ordinary spread between runs.
 
+### 450. Fallen leaves on the ground (--leaf-litter), and two book faults found on the way (29 Dec 2026)
+
+**Why.** The owner wants footsteps to sound by what is underfoot (dry leaves, sticks, stones, sand, water), built from properties
+(docs/design/footsteps.md). Before, the leaves a canopy let go went nowhere. Built: what the canopy sheds lands under it by weight
+(crown leaf area 2 / specific leaf area 10 = 0.2 kg a m2 of crown at full leaf) and lies there until it rots by the leaf's own decay.
+**Version.** patchy-rain after cadc15b. **Data.** data/findings/450-leaf-litter/ (one year, seed 11, run world; first, second and third
+runs kept as -first, -second, -third).
+**What the year showed, in order.**
+1. First run: 698 kg a hectare of crown a year, against the savanna record of 1,500-3,000 (Nigeria: 2,387), nearly all of it in one month.
+   The season probe (season-seed11.json) showed why: the soil under the trees is at full wetness for about nine months of the year, so the
+   canopy never sheds for drought. Leaves also die of age: added `LAWS.rate.leafLifeMonths` 12 (4-26 among tropical trees).
+2. Second run: 4,093 kg a hectare of crown (815 over the whole ground, mean tree cover 0.20) - 36% above the record's top, inside the
+   +/-50% band predicted. But a third of the leaves left the books with no name.
+3. Two faults, each fixed with a test (tests/leaf-litter.test.js): (a) a handful picked up took a fixed 0.01 of the square's store - for
+   leaves about 600 kg - and for every weighed store, fruit included, nothing booked the pick-up or the put-down; and a put-down handful of
+   leaves went back into the leaves on the tree. (b) When the valley window moves with the band, the fallen leaves were not on its list of
+   layers and did not move with the land, and only fruit was booked; now every weighed store in the one registry (stuff.js) is booked.
+4. Third run: the same leaf fall; the books balance to the gram (shed 3,911 = rotted 865 + moved out of the window or carried 1,260 +
+   lying 1,787, in store units).
+**Against the predictions.** Leaf fall within the record +/-50%: right (4,093 against 1,500-3,000). Over 70% of it in the dry months:
+cannot be judged - the soil under the trees is dry only in two short spells, which is the open question below. The books within 1%: right.
+**Open.** Soil at full wetness under trees nine months of the year in a semi-arid valley: right for the gallery woodland on ground water,
+or too wet? To check against Hadar's climate before the footsteps law reads how dry the litter is.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

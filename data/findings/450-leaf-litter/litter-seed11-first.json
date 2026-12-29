@@ -1,0 +1,76 @@
+{
+ "seed": 11,
+ "days": 365,
+ "meanTreeCover": 0.199,
+ "shedKgPerHaCrownYear": 698,
+ "shedKgPerHaGroundYear": 139,
+ "books": {
+  "shed": 666.52,
+  "rotted": 76.26,
+  "lying": 588.07,
+  "gapShare": 0.0033
+ },
+ "months": [
+  {
+   "day": 30,
+   "shedKgPerHaCrown": 0,
+   "lyingGPerM2": 0
+  },
+  {
+   "day": 60,
+   "shedKgPerHaCrown": 2,
+   "lyingGPerM2": 0
+  },
+  {
+   "day": 90,
+   "shedKgPerHaCrown": 1,
+   "lyingGPerM2": 0
+  },
+  {
+   "day": 120,
+   "shedKgPerHaCrown": 0,
+   "lyingGPerM2": 0
+  },
+  {
+   "day": 150,
+   "shedKgPerHaCrown": 0,
+   "lyingGPerM2": 0
+  },
+  {
+   "day": 180,
+   "shedKgPerHaCrown": 0,
+   "lyingGPerM2": 0
+  },
+  {
+   "day": 210,
+   "shedKgPerHaCrown": 0,
+   "lyingGPerM2": 0
+  },
+  {
+   "day": 240,
+   "shedKgPerHaCrown": 0,
+   "lyingGPerM2": 0
+  },
+  {
+   "day": 270,
+   "shedKgPerHaCrown": 0,
+   "lyingGPerM2": 0
+  },
+  {
+   "day": 300,
+   "shedKgPerHaCrown": 0,
+   "lyingGPerM2": 0
+  },
+  {
+   "day": 330,
+   "shedKgPerHaCrown": 30,
+   "lyingGPerM2": 0.6
+  },
+  {
+   "day": 360,
+   "shedKgPerHaCrown": 617,
+   "lyingGPerM2": 11.6
+  }
+ ],
+ "usedLitter": true
+}

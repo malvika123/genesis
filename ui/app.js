@@ -371,6 +371,7 @@ function doingHTML(a, S, stage, night) {
   if (a.sp === 0 && SOC.feces > 0 && DUNG && DUNG[idx(a.x, a.y)] > 5) o += '<br>It smells of dung here';
   if (a.sp === 0 && SOC.malaria) o += '<br>Malaria: ' + (a.mal > 0 ? 'has a fever now' : 'well') + ' (bouts so far: ' + (a.malN || 0) + ')';
   if (a.sp === 0 && SOC.helminths) o += '<br>Gut worms: ' + ((a.worm || 0) < 0.05 ? 'hardly any' : (a.worm || 0) < 0.3 ? 'a few' : (a.worm || 0) < 0.6 ? 'many' : 'heavy load');
+  if (SOC.leafLitter && typeof LITTER !== 'undefined' && LITTER && LITTER[idx(a.x, a.y)] > 0.01) { const L = LITTER[idx(a.x, a.y)]; o += '<br>Fallen leaves on the ground here: ' + (L > 0.2 ? 'a thick layer' : L > 0.05 ? 'a layer' : 'a scatter') + ' (' + Math.round(L * 1000) + ' g a square metre)'; }
   if (SOC.fallenFruit && typeof FALLEN !== 'undefined' && FALLEN && FALLEN[idx(a.x, a.y)] > 0.02) o += '<br>Fallen fruit on the ground here' + (FALLEN[idx(a.x, a.y)] > 0.2 ? ' (plenty)' : '');
   if (a.sp === 0 && SOC.fruitKinds && typeof FRKIND !== 'undefined' && FRKIND && FRKIND[idx(a.x, a.y)] !== 255) o += '<br>The tree here is ' + (LAWS.fruitKinds[FRKIND[idx(a.x, a.y)]] || 'fruit');
   if (a.sp === 0 && SOC.smellMemory && a.smelled) o += '<br>It can smell ' + a.smelled + ' on the wind' + (a.noseMem && a.noseMem[a.smelled] > 0.1 ? ' — and remembers it fed them' : a.noseMem && a.noseMem[a.smelled] < -0.1 ? ' — and remembers it made them ill' : '');

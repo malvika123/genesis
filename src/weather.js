@@ -26,6 +26,7 @@ let HUM, // water vapour in the air
   SNAKE = null, // entry 332: an adder lies in ambush on this square (days at a time)
   SNAKET = null, // when it settled there
   FRKIND = null, // --fruit-kinds (entry 327): which kind of fruit tree grows on this square (an index into LAWS.fruitKinds; 255 = none)
+  LITTER = null, // --leaf-litter (entry 450): dry leaves lying on the ground here, kg a m2
   FALLEN = null, FALLENT = null, // --fallen-fruit (entry 313): ripe fruit that fell to the ground here, and when it last fell
   WDEEP = null, WDEEPT = null, // --effort-counts (entry 306): how deep a scoop hole has been dug in a sand bed, and when it was last worked
   SHELL = null, SHELLT = null, // damage to the nuts lying here, and when last struck

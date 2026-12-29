@@ -11,7 +11,7 @@ const FEATURES = {
   malaria: 'malaria', helminths: 'helminths', snakes: 'snakes', 'carcass-disease': 'carcassDisease',
   cancer: 'cancer', 'kin-distress': 'kinDistress', 'effort-counts': 'effortCounts',
   'water-camp': 'waterCamp', orbital: 'orbital', 'gut-kcal': 'gutKcal',
-  'patchy-rain': 'patchyRain', 'mate-choice': 'mateChoice', 'dusk-nest': 'duskNest', 'founders-know': 'foundersKnow', daylight: 'daylight', 'hunger-law': 'hungerLaw', 'give-up': 'giveUp', 'attack-scream': 'attackScream', orient: 'orient', 'help-cry': 'helpCry', 'fair-pick': 'fairPick', mob: 'mob', 'company-km': 'companyKm', 'move-together': 'moveTogether', 'dusk-tree': 'duskTree', surprise: 'surprise', 'alarm-call': 'alarmCall', 'contact-call': 'contactCall', 'real-trees': 'realTrees', 'falls-caused': 'fallsCaused', 'child-trees': 'childTrees', 'keep-close': 'keepClose', 'danger-places': 'dangerPlaces', 'loss-stress': 'lossStress', 'ground-sabres': 'groundSabres', 'herd-round': 'herdRound', confront: 'confront', 'charge-retreat': 'chargeRetreat', 'hurt-retreat': 'hurtRetreat', 'solo-hunt': 'soloHunt', 'still-hidden': 'stillHidden', 'nest-share': 'nestShare',
+  'patchy-rain': 'patchyRain', 'mate-choice': 'mateChoice', 'dusk-nest': 'duskNest', 'founders-know': 'foundersKnow', daylight: 'daylight', 'hunger-law': 'hungerLaw', 'give-up': 'giveUp', 'attack-scream': 'attackScream', orient: 'orient', 'help-cry': 'helpCry', 'fair-pick': 'fairPick', mob: 'mob', 'company-km': 'companyKm', 'move-together': 'moveTogether', 'dusk-tree': 'duskTree', surprise: 'surprise', 'alarm-call': 'alarmCall', 'contact-call': 'contactCall', 'real-trees': 'realTrees', 'falls-caused': 'fallsCaused', 'child-trees': 'childTrees', 'keep-close': 'keepClose', 'danger-places': 'dangerPlaces', 'leaf-litter': 'leafLitter', 'loss-stress': 'lossStress', 'ground-sabres': 'groundSabres', 'herd-round': 'herdRound', confront: 'confront', 'charge-retreat': 'chargeRetreat', 'hurt-retreat': 'hurtRetreat', 'solo-hunt': 'soloHunt', 'still-hidden': 'stillHidden', 'nest-share': 'nestShare',
 };
 
 test('with every switch on, every feature really runs', () => {
@@ -19,7 +19,7 @@ test('with every switch on, every feature really runs', () => {
   for (const f of Object.keys(FEATURES)) flags[f] = true;
   const cfg = X.fromArgs({ 'weather-year': true, 'soil-cap-mm': 330, pans: true, 'leaf-cal': true, 'env-clock': true,
     'sand-streams': 12, parasites: true, feces: 36, 'water-places': 12, 'water-recall': 2.5, 'water-mem-days': 1095,
-    ears: true, noises: true, 'ears-all': true, 'hom-gut': 24, ...flags }).cfg;
+    ears: true, noises: true, 'ears-all': true, 'hom-gut': 24, 'young-leaves': true /* --leaf-litter sheds what the canopy's leaves drop */, ...flags }).cfg;
   const E = createEngine({ valley: { W: 200, H: 240, lat: -0.122 }, yearDays: 365, gam: 0.97 });
   E.setSeed(5);
   globalThis.__USED = {};

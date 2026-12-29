@@ -456,6 +456,12 @@ const LAWS = (() => {
     treeFallDays: v(1690, 'days for woody cover to thin toward a drier capacity', 700, 5000),
     leafRiseDays: v(30, 'days for young leaves to flush after the rains begin (weeks; entry 233)', 10, 60),
     leafFallDays: v(15, 'days for young leaves to harden or drop as the soil dries', 5, 40),
+    // --leaf-litter (entry 450): how much leaf a tree crown holds, to weigh what it sheds. Leaf area over the ground is the crown's leaf area
+    // index times the woody cover; the mass is that area divided by the specific leaf area (LAWS.subst.leaf.areaPerKg, read there, not typed
+    // twice). Checked, not fitted, against the leaf fall the savanna record gives: about 1,500-3,000 kg a hectare a year (Guinea savanna,
+    // Nigeria: 2,387).
+    leafLifeMonths: v(12, 'assumption: how long a leaf lives before it dies of age and falls, even on a tree that never sheds for drought. Among tropical tree species it ran from 4 months to over 26 (saplings), and varies more than 20-fold in evergreen forests; no figure found for the Ficus, Tamarix and acacias of Hadar. Entry 450: without it, trees on soil that stays wet dropped nothing for ten months', 4, 26),
+    leafAreaCrown: v(2, 'assumption: leaf area (m2) per m2 of tree crown at full leaf. An Australian eucalypt savanna held a leaf area index of about 1.0 over the whole ground at the end of the wet season, falling 30-40% through the dry season, and within-crown leaf area stayed roughly constant along an aridity gradient as cover fell from 50% to 20%; with cover near a half that is about 2 within the crowns', 1, 4),
     rootRegrowDays: v(792, 'days for a dug-out patch of roots and tubers to regrow fully (about 2 years; entry 233)', 365, 1500),
     grassGrowPerDay: v(0.0339, 'share a day grass spreads from what is left, in full growing weather (about 12 weeks to recover: entry 233)', 0.015, 0.06),
     // Fire (entry 290; fire.js with --fire-clock): how much a square's grass, trees and sticks carry a fire, how fast each burns, and how

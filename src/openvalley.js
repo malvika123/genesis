@@ -124,7 +124,7 @@ const OVMARGIN = 30; // squares (7.5 km)
 let OVSHIFTS = 0; // how many times the window has moved
 // every layer that holds one number per square (found by running a valley world and testing each name), as the engine keeps them
 const windowArrays = () =>
-  [alt, BURNT, cave, CLD, CONV, COOK, CT, deep, DUG, FIRE, fkind, flake, food, fruit, HUM, MOIST, nut, OLIFT, pit, poison, PUD, PW, pyrite, RAIN, river, rock, ROOT, salt, SEDGE, SLIFT, SMOL, soil, stick, stone, tcap, ter, TERM, TERMCAP, THUNDER, tree, water, YL, SPRING, TH, SAND, SUB, SEEP, TOPS, CURE, WDEEP, WDEEPT, SHELL, SHELLT, LOOSE, LOOSET, FALLEN, FALLENT, FRKIND, PITH, MOSQ, MOSQE, MOSQI, SNAKE, SNAKET, ...(PREY || []), ...(PCAP || [])].filter(
+  [alt, BURNT, cave, CLD, CONV, COOK, CT, deep, DUG, FIRE, fkind, flake, food, fruit, HUM, MOIST, nut, OLIFT, pit, poison, PUD, PW, pyrite, RAIN, river, rock, ROOT, salt, SEDGE, SLIFT, SMOL, soil, stick, stone, tcap, ter, TERM, TERMCAP, THUNDER, tree, water, YL, SPRING, TH, SAND, SUB, SEEP, TOPS, CURE, WDEEP, WDEEPT, SHELL, SHELLT, LOOSE, LOOSET, FALLEN, FALLENT, LITTER, FRKIND, PITH, MOSQ, MOSQE, MOSQI, SNAKE, SNAKET, ...(PREY || []), ...(PCAP || [])].filter(
     (a) => a && a.length === W * H
   );
 // entry 314, the plant books: the valley is a window onto a larger land. When it moves, fruit scrolls out of view and new ground scrolls
@@ -142,8 +142,14 @@ function shiftWindow(dx, dy) {
   const sumFruit = () => { let t = 0; for (let i = 0; i < fruit.length; i++) t += fruit[i] + (typeof FALLEN !== 'undefined' && FALLEN ? FALLEN[i] : 0); return t; };
   let before = 0;
   if (books) before = sumFruit();
+  // FIX 29 Dec 2026 (entry 450): every weighed plant store in the one registry (stuff.js) is booked when the window moves, not fruit
+  // alone; fallen leaves were neither moved with the land nor booked, so a third of a year's leaf fall vanished from the books.
+  const others = books ? stuffHere().filter((t) => t.store instanceof Float32Array && t.subName !== 'fruit') : [];
+  const sumOf = (s) => { let t = 0; for (let i = 0; i < s.length; i++) t += s[i]; return t; };
+  const was = others.map((t) => sumOf(t.store));
   const out = shiftWindowInner(dx, dy);
   if (books) plantLog('fruit', sumFruit() - before, 'beyondTheWindow');
+  if (books) { const now = stuffHere(); others.forEach((t, k) => { const n = now.find((o) => o.name === t.name); if (n) plantLog(t.onGround ? t.subName : t.name, sumOf(n.store) - was[k], 'beyondTheWindow'); }); } // (re-read: the move may replace the layers)
   if (wbooks) landWater('beyondTheWindow', sumSoil() - soilBefore);
   return out;
 }
