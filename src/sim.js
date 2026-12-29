@@ -2517,6 +2517,25 @@ function sim() {
           } else if (TS) TS.reached = (TS.reached || 0) + 1;
         }
       }
+      // --footsteps (entry 453): a stalker creeps the last metres to its prey on the ground (to about 5 m before the rush: Stander et al.
+      // 1997), and its steps make a sound by what lies underfoot (talk.js stepDbAt). Prey that has not already seen it may hear it, by the
+      // same sound physics as any call and its own ears (stepOver). Awake, the new sound turns its head (the orienting reflex) and it sees the
+      // hunter; asleep, it wakes unless it is in deep sleep (LAWS.sleepStage, as for claws on bark). A stalker that has been seen gives up
+      // (--surprise, FitzGibbon 1994). What the prey then does is its own choice. Nothing here is a chance.
+      if (SOC.footsteps && t && a.sp === 2 && a.S.stalk && !t.up && !(t.sawH !== undefined && tick - t.sawH <= 2)) {
+        used('footsteps:weighed');
+        const over = stepOver(t), FS = globalThis.__FS;
+        if (FS) { FS.tries = (FS.tries || 0) + 1; FS.over = (FS.over || 0) + over; if (t.asleep) FS.asleep = (FS.asleep || 0) + 1; }
+        if (over > 0 && !(t.asleep && sleepStageOf(t) === 'deep')) {
+          used('footsteps');
+          const woke = t.asleep;
+          if (woke) t.asleep = false;
+          t.sawH = tick;
+          if (FS) { FS.heard = (FS.heard || 0) + 1; if (woke) FS.woke = (FS.woke || 0) + 1; }
+          if (t.ev) t.ev[0] = (woke ? 'it woke to' : 'it heard') + ' a ' + a.S.n.toLowerCase() + ' creeping close on day ' + dn + ' and saw it';
+          if (SOC.surprise) { used('surprise'); a.spotT = tick; a.spotX = t.x; a.spotY = t.y; t = null; if (FS) FS.gaveUp = (FS.gaveUp || 0) + 1; }
+        }
+      }
       // Hunters take primates less than their share of the available prey (Hayward et al. prey-preference papers: leopard 2.8% of kills against 5.1% of prey, ratio 0.55; spotted hyena 0.75% against 26.1%, ratio 0.03): a try at a hominin is dropped with chance 1 - homAvoid (--hom-avoid)
       // --hom-try X (entry 151): of the tries at a hominin that remain, only this share go ahead (a calibration of an unknown, the hunters' stalking, against the real attack rate on chimpanzees)
       if (globalThis.__ENC && t && a.sp === 2 && t.sp === 0) { const e = globalThis.__ENC[a.id + ':' + t.id + ':' + ((tick / DAY) | 0)]; if (e) e.chose = (e.chose || 0) + 1; } // diagnostics (entry 412)

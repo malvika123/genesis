@@ -675,6 +675,27 @@ bit it was walked back into with no memory.
 | What it does | felt as a sense input where it is (a memory that feeds fear, the brain decides); within 4 squares (1 km), the same inborn pull away as from a hunter in sight, weighed by fear, falling to nothing at 5 squares | **assumption**: the reach; the pull is the existing flight pull, not a new size |
 | Not built | remembering safe sleeping sites as safe (baboons reuse preferred sites but switch after 1-2 nights, every ~45 nights per group, Kenya); hunters avoiding places full of apes | gaps |
 
+## Footsteps heard (29 Dec 2026, entry 453, `--footsteps`, `LAWS.rate.step*`, `LAWS.rate.stalkCloseM`)
+
+A stalking hunter's last creep to its prey on the ground makes a sound by what lies underfoot, heard or not by the sound physics already in
+the world (spreading, air absorption, leaves in the way, background noise, each kind's hearing curve). Heard: an awake prey sees the hunter
+and a sleeper not in deep sleep wakes; a stalker that has been seen gives up (--surprise).
+
+| Number | Value (range) | Source or reason |
+|---|---|---|
+| Creeping step on bare dry soil, at 1 m | 20 dB (10-35) | **ASSUMPTION.** No mammal footstep level found. A person walking on grass measured 28.5 dB(A) at the ear, on wood 48.6 (Fuda et al. 2015); a cat creeping on pads is quieter; twice the speed adds 3-8 dB (Goerlitz et al. 2008). Tested at both ends. |
+| Fallen leaves over bare soil | +18 dB (15-20) | Goerlitz, Greif & Siemers 2008, J Exp Biol 211 |
+| Meadow grass over bare soil | +4.5 dB (3-6) | same: leaves about 18 dB over soil, 12-15 over meadow |
+| Moist ground against dry | -7 dB (6-8) | same: dry substrates 6-8 dB louder |
+| Leaves count as dry / moist at | 0.05 / 0.30 of dry weight | **ASSUMPTION.** Read from the dead-fuel moisture law (Simard 1968); 0.30 is about fibre saturation |
+| Pitch of a rustle for the hearing law | 4 kHz (2-8 kHz) | **ASSUMPTION.** Rustling is broadband, much of it above 2 kHz (Goerlitz et al. 2008) |
+| Closest creep before the rush | 5 m (3-10) | Stander et al. 1997 (leopards approach to about 5 m and rush about 10 m), as cited |
+| Leaves cover the ground once | 1 / leaf area per kg | from the leaf's own property (LAWS.subst.leaf.areaPerKg) |
+
+**Not in it:** loose stones, sand and wading (no measurements found); a heavier walker's louder step (insects scale with size; no mammal
+figure); a sleeper's arousal threshold (it wakes to any heard step outside deep sleep, as for claws on bark). Litter starts at zero on day 1
+and builds up from leaf fall, so early in a run the floor is barer than a real woodland's.
+
 ## Fallen leaves (29 Dec 2026, entry 450, `--leaf-litter`, `LAWS.rate.leafAreaCrown`)
 
 The owner: footsteps on dry leaves, sticks, stones, sand and water should sound different, built from properties. First the leaves must

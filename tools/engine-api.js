@@ -14,6 +14,7 @@ return {
   forest: () => ({ tree, fruit, fkind, tcap, meanTemp, cover, YL }),
   laws: () => LAWS,
   sightShare: (S, X, Y, night) => sightShare(S, X, Y, night),
+  stepDbAt: (i) => stepDbAt(i), stepOver: (o) => stepOver(o), // --footsteps (entry 453)
   hands: () => ({ pickUp, graspableHere }),
   danger: () => ({ dangerAt, dangerNote, dangerCue, dangerFade, DANGERIN }),
   carried: (a) => carried(a), carriedBy: (m) => carriedBy(m), // a carried infant and who carries it (for tests)

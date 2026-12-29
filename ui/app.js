@@ -387,6 +387,7 @@ function doingHTML(a, S, stage, night) {
   if (a.sp === 0 && SOC.treeHoles > 0 && typeof TH !== 'undefined' && TH && TH[idx(a.x, a.y)] > 0.05) o += '<br>Rainwater in the tree holes here' + (SOC.treeHoleL > 0 ? ' (about ' + Math.round(TH[idx(a.x, a.y)] * SOC.treeHoleL) + ' litres left)' : '');
   if (a.sp === 0 && SOC.leafSeason && typeof MOIST !== 'undefined' && MOIST) o += '<br>Leaves here are about ' + Math.round(100 * (0.55 + 0.23 * Math.min(1, Math.max(0, MOIST[idx(a.x, a.y)] / 0.5)))) + '% water';
   if (SOC.lightningReal && a.ev && /lightning/.test(a.ev[0] || '')) o += '<br>' + a.ev[0];
+  if (SOC.footsteps && a.ev && /creeping close/.test(a.ev[0] || '')) o += '<br>' + a.ev[0]; // --footsteps (entry 453): heard a hunter's last approach
   if (a.sp === 0) o += '<br>In its hand: ' + HAND[a.hand] + (a.nuts ? ' · nuts cracked: ' + a.nuts : '') + ' · swimming: ' + ((a.swim || 0) < 0.1 ? 'cannot swim' : Math.round(100 * a.swim) + '%');
   // the body ledger (entry 123; only with the switch on): what it has eaten and spent lately, in plain words
   // the realistic diet (entry 124): what it has eaten, what stands out to it, how curious and wary it is (only when the switches are on)

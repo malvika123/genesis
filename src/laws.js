@@ -484,6 +484,15 @@ const LAWS = (() => {
     // Sound (entries 238, 265, 270): background levels, the startle threshold and thunder.
     ambientQuietDb: v(25, 'dB, background of quiet wild country (rural night about 20-30 dB)', 20, 35),
     ambientRainAddDb: v(15, 'dB added by rain on vegetation (rain noise about 40-50 dB)', 10, 25),
+    // --footsteps (entry 453): a stalker's last creep toward its prey, heard or not (docs/design/footsteps.md, step 3)
+    stepSoilDb: v(20, 'ASSUMPTION: dB at 1 m of a creeping hunter\'s footstep on bare dry soil. No mammal footstep level was found; a person walking on grass measured 28.5 dB(A) at the ear and on wood 48.6 (Fuda et al. 2015, binaural microphones in the walker\'s ears); a cat creeping on soft pads is quieter (twice the walking speed adds 3-8 dB: Goerlitz et al. 2008). Tested at both ends', 10, 35),
+    stepLeafAddDb: v(18, 'dB louder walking on leaf litter than on bare soil (Goerlitz, Greif & Siemers 2008, J Exp Biol 211: about 18 dB)', 15, 20),
+    stepGrassAddDb: v(4.5, 'dB louder on meadow grass than on bare soil: leaves were about 18 dB over soil and 12-15 dB over meadow (Goerlitz et al. 2008), so meadow is 3-6 dB over soil', 3, 6),
+    stepWetDropDb: v(7, 'dB quieter on moist ground than on dry (Goerlitz et al. 2008: 6-8 dB)', 6, 8),
+    stepDryEmc: v(0.05, 'ASSUMPTION: dead-leaf moisture (share of dry weight, Simard 1968 equilibrium) at and below which litter counts as fully dry; the moist end is stepWetEmc', 0.03, 0.08),
+    stepWetEmc: v(0.3, 'ASSUMPTION: dead-leaf moisture at and above which litter counts as fully moist (about fibre saturation, 0.3 of dry weight)', 0.2, 0.35),
+    stepPitchHz: v(4000, 'ASSUMPTION: the pitch the hearing law treats a rustle as (leaf rustling is broadband, much of it above 2 kHz: Goerlitz et al. 2008)', 2000, 8000),
+    stalkCloseM: v(5, 'm, how close a stalking leopard creeps before its rush (Stander et al. 1997: approach to about 5 m, rush about 10 m)', 3, 10),
     startleDb: v(85, 'dB at the ear that startles (humans about 80-90 dB: Davis 1984)', 80, 90),
     stillSeen: v(0.5, 'assumption: how visible a creature that is not travelling is, against one on the move (predators find moving prey far more readily and prey freeze to avoid notice: Bedore et al. 2015; Web Ecology 2024; no measured figure for mammals at 250 m); both ends to be run', 0.2, 1),
     unseenSense: v(0.5, 'assumption: how strongly an unseen creature in the same square is noticed by sound and smell, against seeing it (no measured figure; detection of stalking predators is mostly visual and short-range: Isbell et al. 2018)', 0.2, 0.8),

@@ -116,6 +116,28 @@ function received(c, lx, ly) {
 }
 // background noise where the listener is: quiet wild country, louder in rain
 const ambient = (j) => (LW('sound') ? LV(LAWS.rate.ambientQuietDb) : 25) + (RAIN[j] > 0.002 ? (LW('sound') ? LV(LAWS.rate.ambientRainAddDb) : 15) : 0); // --laws: from the laws
+// --footsteps (entry 453): what a footstep sounds like comes from what lies underfoot, and whether it is heard from the sound physics above.
+// The level at 1 m: bare soil (an ASSUMPTION, LAWS.rate.stepSoilDb), louder on grass and much louder on fallen leaves (Goerlitz et al. 2008),
+// mixed by the share of the ground each covers (energies add); quieter when the ground is moist, by the dead-leaf moisture of the fire law
+// (Simard 1968) or rain or standing water. Litter covers the ground fully once there is one layer of leaves: 1 / the leaf's area per kg.
+function stepDbAt(i) {
+  const R = LAWS.rate, base = LV(R.stepSoilDb),
+    lit = SOC.leafLitter && typeof LITTER !== 'undefined' && LITTER ? LITTER[i] : 0,
+    c = clamp(lit * LV(LAWS.subst.leaf.areaPerKg), 0, 1), // share of the ground under leaves
+    g = clamp(food[i], 0, 1) * (1 - c), // share under grass, where no leaves lie
+    T = cellT(i), rh = clamp(HUM[i] / capacity(T), 0, 1),
+    wet = RAIN[i] > 0.002 || water[i] ? 1 : clamp((emcDead(rh, T) - LV(R.stepDryEmc)) / (LV(R.stepWetEmc) - LV(R.stepDryEmc)), 0, 1),
+    e = c * 10 ** ((base + LV(R.stepLeafAddDb)) / 10) + g * 10 ** ((base + LV(R.stepGrassAddDb)) / 10) + (1 - c - g) * 10 ** (base / 10);
+  return 10 * Math.log10(e) - LV(R.stepWetDropDb) * wet;
+}
+// how far above o's hearing floor a stalker's creep is, heard at its closest approach (LAWS.rate.stalkCloseM): spreading, air and leaves
+// in the way as in received(), against the background noise and o's own hearing at that pitch, as for any sound
+function stepOver(o) {
+  const i = idx(o.x, o.y), d = LV(LAWS.rate.stalkCloseM), f = LV(LAWS.rate.stepPitchHz),
+    rh = typeof HUM !== 'undefined' && HUM ? clamp(HUM[i] / capacity(cellT(i)), 0.05, 1) : 0.5,
+    L = stepDbAt(i) - 20 * Math.log10(d) - (absorb(f, rh) * d) / 1000 - cover(i) * d * (f < 400 ? 0.03 : 0.05);
+  return L - (SOC.ears ? hearFloor(o.sp, i, f) : ambient(i));
+}
 const CTX = ['pred', 'food', 'kin', 'alone', 'hungry', 'hurt'];
 function initTalk() {
   CALLS = [];
