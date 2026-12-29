@@ -467,6 +467,10 @@
   }
 
   // ---------- the camera ----------
+  // Following a creature: a little nearer to where it is drawn at every picture. Until the page has drawn it once (while the valley settles,
+  // nothing walks on screen) it has no drawn place yet, so its square is used: without this the view became 'not a number' and the map went
+  // blank for good when a creature was chosen during the settling (found 29 Dec 2026; tests/follow-view.test.js).
+  const followTo = (at, drawn, square) => at + ((drawn === undefined ? square : drawn) + 0.5 - at) * 0.08;
   // The page keeps the view as a longitude and latitude (GL.lon0, GL.lat0, as on the globe); here they name a square of the valley.
   const VW = { yaw: 0, tilt: 0 }; // turned (around the vertical) and tilted by the viewer (right-drag or shift-drag)
   const sqX = () => ((GL.lon0 + Math.PI) / (2 * Math.PI)) * W,
@@ -781,7 +785,7 @@
     if (typeof OX !== 'undefined' && skirtFor !== OX + ',' + OY + ',' + OVSEED) buildSkirt(v);
     if (paintFrame++ % 90 === 0) paint(v);
     // gently follow a creature you asked to see
-    if (GL.follow && GL.follow === sel && !GL.follow.gone && !GL.held) setSq(sqX() + (sel.rx + 0.5 - sqX()) * 0.08, sqZ() + (sel.ry + 0.5 - sqZ()) * 0.08);
+    if (GL.follow && GL.follow === sel && !GL.follow.gone && !GL.held) setSq(followTo(sqX(), sel.rx, sel.x), followTo(sqZ(), sel.ry, sel.y));
     aim();
     // plants near what you are looking at (or around the creature whose eyes you see through)
     const cX = GL.eye ? GL.eye.rx + 0.5 : sqX(),
