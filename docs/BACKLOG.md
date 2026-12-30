@@ -2648,6 +2648,7 @@ Measured over 4 days (data/findings/483-every-animal/animals.js, small world, se
 1. **No young.** No hunter, monkey, antelope, buffalo or big plant-eater has any young (share 0.00): the land's animals are all grown. So no calves for hyenas to take, no cubs to feed or guard.
 2. **Hunters never breed, and in entry 481 none died in a year.** Births, cubs, old age, injury.
 3. **Every other plant-eater and monkey starts childless and conceives at once** (35-50% pregnant within 4 days): their waits and seasons.
+3b. **Monkeys cannot climb.** Being up a tree exists for hominins only: a colobus, a tree monkey, never leaves the ground.
 4. **Sleep.** Baboons 3.8 h, geladas 4.0 h, colobus 3.7 h a day; compare with wild figures. Hunters 12-14 h.
 5. **Feelings.** Fear stays near 0 in every animal (0.01-0.05), hunters beside them or not; mother and young, loss, play.
 6. **Strength.** Buffalo and the other big plant-eaters hurt nobody; buffalo mob and gore. No hunter ever kills one either (entry 481).

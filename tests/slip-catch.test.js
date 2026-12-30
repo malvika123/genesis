@@ -10,7 +10,8 @@ function dream(on, hp) { // put a grown ape to sleep out on a limb and let it dr
   for (let i = 0; i < 48000 && !spot; i++) { const x = i % 200, y = (i / 200) | 0; if (S.water[i] || x < 40 || x > 160 || y < 40 || y > 200) continue; a.x = x; a.y = y; a.up = true; if (T.climbInto(a, E.body(a).kg) && (T.goOutOnLimb(a, E.body(a).kg), a.outM > 1.5 && a.hM > 5)) spot = [x, y]; }
   assert.ok(spot, 'a limb to sleep on');
   for (let s = 0; s < 12; s++) { // hold it asleep out there until the first dream
-    a.asleep = true; a.up = true; a.sl = 1; a.e = 80; a.w = 95; if (s === 0) { a.sleptAt = E.state().tick; a.hp = hp; }
+    a.asleep = true; a.up = true; a.sl = 1; a.e = 80; a.w = 95; if (s === 0) a.sleptAt = E.state().tick;
+    a.kcd = 9; a.hp = s >= 3 ? hp : 100; // hurt only by the time its first dream comes (step 3): a badly hurt body lies awake, and awake its brain may climb down
     E.sim();
     if (!a.up || /caught hold/.test(a.ev[1] || '')) break;
   }

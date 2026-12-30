@@ -1,10 +1,11 @@
+// Entries 484 and 485 (--come-down is on too, found while this first ran; it was stopped and begun again).
 // Entry 484: entry 481's world with --birth-biology and --founder-mix (9 grown females and 5 males among the founders). One arm, on; the comparison is entry 481's.
 const fs = require('fs'), G = require('path').resolve(__dirname, '../../..');
 const { createEngine } = require(G + '/tools/engine'), X = require(G + '/tools/experiment-core'), R = require(G + '/tools/real-world');
 const DAYS = +(process.argv[2] || 300), ARM = process.argv[3] || 'on';
 const E = createEngine({ valley: { W: 100, H: 120, lat: -0.122 }, yearDays: 365 }); E.setSeed(11);
 globalThis.__PK = []; let apeDays = 0, upN = 0, groundN = 0;
-E.reset({ ...X.fromArgs({ ...R.RUN_WORLD, 'no-big-attacks': true, 'thirst-journey': true, 'clean-miss': true, 'sight-frightens': true, 'life-first': true, 'own-square': true, 'hunter-heat': true, 'thirst-draws': true, 'see-herds': true, 'rest-own-kind': true, 'herds-spread': true, 'birth-biology': ARM === 'on', 'founder-mix': ARM === 'on' }).cfg, valley: true, openValley: true, people: 25, spinupDays: 0 });
+E.reset({ ...X.fromArgs({ ...R.RUN_WORLD, 'no-big-attacks': true, 'thirst-journey': true, 'clean-miss': true, 'sight-frightens': true, 'life-first': true, 'own-square': true, 'hunter-heat': true, 'thirst-draws': true, 'see-herds': true, 'rest-own-kind': true, 'herds-spread': true, 'come-down': true, 'birth-biology': ARM === 'on', 'founder-mix': ARM === 'on' }).cfg, valley: true, openValley: true, people: 25, spinupDays: 0 });
 const Y = (a) => +(a.age / E.TY).toFixed(1), out = { arm: ARM, deaths: [], births: [], preg: [], every: [] }, seen = new Set(E.state().ag.filter((a) => a.sp === 0)), hist = new Map(), pg = new Map();
 const waterKm = (S, a) => { for (let r = 0; r < 60; r++) for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) { if (Math.max(Math.abs(x), Math.abs(y)) !== r) continue; const X2 = a.x + x, Y2 = a.y + y; if (X2 >= 0 && X2 < 100 && Y2 >= 0 && Y2 < 120 && S.water[Y2 * 100 + X2] && !S.salt[Y2 * 100 + X2]) return r * 0.25; } return null; };
 for (let d = 0; d < DAYS; d++) {

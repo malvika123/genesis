@@ -675,6 +675,15 @@ bit it was walked back into with no memory.
 | What it does | felt as a sense input where it is (a memory that feeds fear, the brain decides); within 4 squares (1 km), the same inborn pull away as from a hunter in sight, weighed by fear, falling to nothing at 5 squares | **assumption**: the reach; the pull is the existing flight pull, not a new size |
 | Not built | remembering safe sleeping sites as safe (baboons reuse preferred sites but switch after 1-2 nights, every ~45 nights per group, Kenya); hunters avoiding places full of apes | gaps |
 
+## What lies on the ground is used on the ground (30 Dec 2026, entry 485; `--come-down`)
+
+| What | Value | Evidence, and what is assumed |
+|---|---|---|
+| Reach | an ape in a tree climbs down before it drinks open water, digs, picks up, strikes at or eats what is on the ground | plain physics: no arm is 10 m long. The climb down takes no extra time inside the 15-minute step: **ASSUMPTION** |
+| With food in its tree | it eats that and stays up | fruit and leaves hang there; which food it would rather have is not asked: **ASSUMPTION** |
+| At full night, not hungry, thirsty or hurt | it keeps its nest instead, as the nest rule already did for walking | the same rule, now for every act that means leaving the tree |
+| **Not in it** | a mate up the tree can still be reached from below; monkeys cannot climb at all | gaps |
+
 ## Boy or girl, twins, and the founders' mix (30 Dec 2026, entry 484; `--birth-biology`, `--founder-mix`, `LAWS.birth`)
 
 | What | Value (range) | Evidence, and what is assumed |

@@ -8276,6 +8276,14 @@ water.js: a leopard that had drunk its fill walked toward water as strongly as a
 **Built (--birth-biology, --founder-mix, both on).** See ASSUMPTIONS. Seed 11 now begins with 9 grown females and 5 males, 5 females free to conceive, and no small child without a mother. Test: tests/birth-biology.test.js.
 **Still a bare chance:** a mother's death in birth, 1%. It needs its causes built, not three labels on the same roll. A year with it: below when done.
 
+### 485. Apes drank, dug and fought from the treetops (30 Dec 2026)
+
+**How it was found.** The owner: a fight "shouldnt be like a dot game". A failing test (slip-catch) showed a hurt ape 9.5 m up a tree attacking an antelope on the ground and being hurt by it.
+**Measured (6 days, small world, seed 11).** Apes up a tree drank 167 times (247 tries at drinking in all, up or down), and 104 of their strikes found an animal below. A strike asked only whether both stood on nearby squares, never at what height. So the most dangerous thing a ground animal does, coming to water, could be done out of reach of most hunters.
+**Built (--come-down, on).** The brain's choice is untouched; the body climbs down first. After: 0 strikes, 2 drinks (from hollows in the tree), 183 meals of what the tree holds. Test: tests/come-down.test.js.
+**Every earlier year on real trees had this fault,** so their attack and thirst figures were too kind to the apes. A year with it: entry 484's run.
+**Also seen.** Only hominins can climb: colobus and baboons live wholly on the ground here (BACKLOG).
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

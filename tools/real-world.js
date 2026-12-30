@@ -189,6 +189,7 @@ const ANIMALS = {
   'carry-age': 4, // infants ride more than they walk until about 3.5-4.5 (Gombe, Lonsdorf et al. 2014, Table 1); tested 3.5 and 4.5 (identical, entry 439); before, 2
   'pass-cd': 96, // the pass-it-by shares (leopard 0.55, hyena 0.03; Hayward) are of kills, not hourly chances: drawn again each hour they fade; a day is an assumption; entry 471
   'thirst-journey': true, // thirsty mammals travel to water they know (sources of water-recall); 1.2-3 km off, 32 of 34 drank in 6 h with it, 18 of 33 without; entry 468
+  'come-down': true, // reach: apes 10 m up a tree drank from the ground 167 times in 6 days and struck at antelope below; entry 485
   'birth-biology': true, // sex was a bare toss and twins a flat 2%: now the father's X or Y, and two eggs (2.36%) or a split one (0.45%), chimpanzee figures (Ely et al. 2006); entry 484
   'founder-mix': true, // Kasekela, Gombe: 13-26 grown females to 10-13 males; here 6 to 8; entry 484
   'herds-spread': true, // a fault: herds that fled piled up for good, one of 5,484 antelope by day 75, and hunters starved on emptied land; entry 481

@@ -1,4 +1,6 @@
-Entry 484, written before the run (30 Dec 2026). Small world, hunters, seed 11, up to 365 days, --birth-biology and --founder-mix on. Compared with entry 481: 1.4 attacks (leopards 1.1) and 0.33 hunter deaths an ape-year, 14 alive at day 360, no births.
-- At least one young one conceived in the year (75%); at least one born (55%).
-- Attacks per ape-year between 0.8 and 2.5 (75%): nothing about hunters changed.
-- 10 to 18 founders alive at day 360 (70%).
+Entries 484 and 485, written before the run (30 Dec 2026, second start: the first was stopped after two minutes, unread, when entry 485's fault was found).
+Small world, hunters, seed 11, up to 365 days, --birth-biology, --founder-mix and --come-down on. Entry 481 had 1.4 attacks (leopards 1.1) and 0.33 hunter deaths an ape-year, 14 alive at day 360, no births.
+Two things change at once (more mothers; no more use of the ground from a tree), so a difference cannot be given to one of them.
+- Attacks per ape-year higher than entry 481's 1.4 (75%): they must come down to drink and dig.
+- At least one young one conceived in the year (70%); at least one born (50%).
+- 6 to 15 founders alive at day 360 (70%).

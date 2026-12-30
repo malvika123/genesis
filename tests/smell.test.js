@@ -3,6 +3,7 @@ const test = require('node:test'), assert = require('node:assert'), fs = require
 const ctx = { DAY: 96, DUNG: [0], SPILL: null, BODIES: [], globalThis: {}, module: undefined };
 vm.createContext(ctx);
 for (const f of ['laws', 'smell']) vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'src', f + '.js'), 'utf8').replace(/^(const|let) /gm, 'var '), ctx);
+ctx.bodiesAt = (x, y) => ctx.BODIES.filter((b) => b.x === x && b.y === y); // src/items.js keeps an index of the same list
 const P = (code) => vm.runInContext(code, ctx);
 test('a fouled square smells as the old dung rule counted it (200 g of dung = 200)', () => {
   P('DUNG[0] = 200'); assert.ok(Math.abs(P('putridAt(0, 0, 0)') - 200) < 1e-9); P('DUNG[0] = 0');

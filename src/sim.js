@@ -1360,7 +1360,7 @@ function sim() {
         if (kb >= 0) { act = kb; used('duskTreeWalk'); if (globalThis.__DT) globalThis.__DT.walked = (globalThis.__DT.walked || 0) + 1; }
       }
       // and once up at night it keeps the nest: no climbing down to wander, unless hurt, starving or parched
-      else if (a.up && !a.asleep && (act < 8 || (act === A_CLIMB && !(SOC.fallsCaused && SOC.realTrees))) && duskK(a) >= 1 && a.painA < 0.3 && a.painW < 0.3 && a.hp > 40 && a.e >= 20 && a.w >= 20) { act = A_STAY; used('duskNestStay'); }
+      else if (a.up && !a.asleep && (act < 8 || (SOC.comeDown && (act === A_DRINK || act === A_ATK || act === A_TAKE || act === A_STRIKE || (act === A_EAT && !treeFood(a, idx(a.x, a.y))))) || (act === A_CLIMB && !(SOC.fallsCaused && SOC.realTrees))) && duskK(a) >= 1 && a.painA < 0.3 && a.painW < 0.3 && a.hp > 40 && a.e >= 20 && a.w >= 20) { act = A_STAY; used('duskNestStay'); }
     }
     if (a.whO === 'berries' && x[IB + 16] && hu > 0.4 && act !== A_EAT)
       followed(a, 'berries', 'walked past the red berries, hungry as it was');
@@ -1805,12 +1805,15 @@ function sim() {
       }
     } else if (act === A_EAT && (a.sp < 2 || a.S.omni) && !wade) {
       const i = idx(a.x, a.y),
-        f = food[i];
+        f = food[i],
+        inTr = SOC.comeDown && a.up && treeFood(a, i); // --come-down: it eats what the tree holds; with nothing in the tree it climbs down to what is on the ground
+      if (SOC.comeDown && a.sp === 0) used('comeDown:weighed');
+      if (!inTr) comeDown(a);
       if (f > 0.3 && !poison[i] && !(SOC.traces && a.sp === 0)) {
         a.mf = { x: a.x, y: a.y };
         a.mfT = tick;
       }
-      if ((a.sp === 0 || a.S.omni) && COOK[i] > 0.05) {
+      if (!inTr && (a.sp === 0 || a.S.omni) && COOK[i] > 0.05) {
         // food cooked by fire: soft, easy to chew, and it gives more energy than raw
         const b = Math.min(COOK[i], 0.3);
         COOK[i] -= b;
@@ -1821,7 +1824,7 @@ function sim() {
           firsts.cooked = 1;
           log(a.name + ' ate food cooked by a fire.');
         }
-      } else if (poison[i] && f > 0.05) {
+      } else if (!inTr && poison[i] && f > 0.05) {
         // --berry-aversion DAYS (entry 155): one sickness is enough to refuse those berries for that long (conditioned taste aversion is learned in one trial in monkeys); 0 = the old rule
         if (SOC.aversionDays > 0 && a.poisonT !== undefined && tick - a.poisonT < SOC.aversionDays * DAY) {
           a.refused = (a.refused || 0) + 1;
@@ -1850,7 +1853,7 @@ function sim() {
           log(who(a) + ' ate red berries and got sick.');
         }
         }
-      } else if ((a.sp === 0 || a.S.omni) && meatAt(a.x, a.y, a.sp === 0 ? 0 : -1)) {
+      } else if (!inTr && (a.sp === 0 || a.S.omni) && meatAt(a.x, a.y, a.sp === 0 ? 0 : -1)) {
         // meat from a body: torn off slowly with bare hands and teeth, much faster cut with a sharp stone
         // (stone flakes were used to butcher carcasses 3 million years ago). Fresh, it is the richest food
         // there is; after a couple of days it is rotting, and often makes you sick.
@@ -1899,7 +1902,7 @@ function sim() {
           firsts.butcher = 1;
           log(a.name + ' cut meat from a body with a sharp stone.');
         }
-      } else if (SOC.fallenFruit && FALLEN && FALLEN[i] > 0.05 && (a.sp === 0 || a.S.omni || a.sp === 1)) {
+      } else if (!inTr && SOC.fallenFruit && FALLEN && FALLEN[i] > 0.05 && (a.sp === 0 || a.S.omni || a.sp === 1)) {
         // --fallen-fruit (entry 313): fruit off the ground. No climbing needed, so infants, the injured and the heavy can reach it too;
         // plant-eaters take it as well, which is part of why it does not last.
         let b = Math.min(FALLEN[i], 0.4);
@@ -1921,7 +1924,7 @@ function sim() {
           firsts.fruit = 1;
           log(a.name + ' ate fruit from the trees.');
         }
-      } else if (a.sp === 0 && SAND !== null && SAND[i] && SUB[i] > 0.05 && SUB[i] <= 0.9 && !(SEEP[i] > 0)) {
+      } else if (!inTr && a.sp === 0 && SAND !== null && SAND[i] && SUB[i] > 0.05 && SUB[i] <= 0.9 && !(SEEP[i] > 0)) {
         // --sand-streams (entry 276): digging into a dry sandy stream bed by hand. The water lies higher in the sand the more the bed holds,
         // so each step of digging reaches it with chance SUB (a high water table needs a shallow well, a low one a deep well: Semliki);
         // then the scoop hole holds water for about a day (an assumption). Nothing tells anyone water is there: only digging shows it.
@@ -1943,7 +1946,7 @@ function sim() {
           if (globalThis.__WS) globalThis.__WS.seepsOpened = (globalThis.__WS.seepsOpened || 0) + 1;
           if (!firsts.well) { firsts.well = 1; log(a.name + ' dug into a dry stream bed and found water. Nobody showed them how.'); }
         }
-      } else if (a.sp === 0 && (ROOT[i] > 0.05 || (SOC.digAct && DUG[i] > 0.02))) {
+      } else if (!inTr && a.sp === 0 && (ROOT[i] > 0.05 || (SOC.digAct && DUG[i] > 0.02))) {
         // digging for roots: hard with bare hands, much easier with a stick. Since entry 85 (A44, the same false link as the flake's):
         // holding a tool no longer digs by itself — eating here digs bare-handed, or eats roots someone already dug up with a tool (a
         // strike with a stick, flake or stone on the ground, below). --tool-in-hand-digs: the old rule
@@ -2031,6 +2034,7 @@ function sim() {
     } else if (act === A_DRINK && x[HB + 1]) {
       let only = TH !== null;
       if (only) for (let yy = -1; yy <= 1 && only; yy++) for (let xx = -1; xx <= 1; xx++) { const j = idx(a.x + xx, clamp(a.y + yy, 0, H - 1)); if (drinkable(j) && !treeHoleOnly(j)) { only = false; break; } }
+      if (!only) comeDown(a); // --come-down: open water is on the ground
       if (globalThis.__WS && a.sp === 0) { const Q = globalThis.__WS; Q.drinks = (Q.drinks || 0) + 1; if (only) Q.treeHole = (Q.treeHole || 0) + 1; else if (SPRING !== null) { let sp = false; for (let yy = -1; yy <= 1 && !sp; yy++) for (let xx = -1; xx <= 1; xx++) { const j = idx(a.x + xx, clamp(a.y + yy, 0, H - 1)); if (SPRING[j] && !water[j] && !PUD[j]) { sp = true; break; } } if (sp) Q.spring = (Q.spring || 0) + 1; } if (a.w < 30) Q.thirsty = (Q.thirsty || 0) + 1; } // diagnostic only (entry 261)
       const thBefore = 1 - a.w / 100;
       if (SOC.urine && a.sp === 0) a.bl = (a.bl || 0) + Math.max(0, a.w + (only ? 5 : 20) - 100) * 0.9 * (bodyKg(a) || 40); // --urine: water beyond a full body goes to the bladder (mL)
@@ -2096,6 +2100,7 @@ function sim() {
         }
       if (SOC.coerce && b && byBond && b !== byBond) used('coercion:paternity');
       if (b) {
+        if (!b.up) comeDown(a);
         if (globalThis.__MATE && a.sp === 0) { const M = globalThis.__MATE; M.ok = (M.ok || 0) + 1; } // conceptions are counted where a pregnancy really starts, below
         const fem = a.sex ? a : b,
           mal = a.sex ? b : a,
@@ -2180,6 +2185,7 @@ function sim() {
             }
         }
       if (t) {
+        if (!t.up) comeDown(a);
         const need = 1 - t.e / 100;
         const gk = SOC.giveHandful ? SOC.rateFruit * 15 : 0; // --give-handful (entry 249): a gift is one handful, what one 15-minute step of fruit feeding brings in (12.2 kcal a minute); off: 12 store units (about 1.7 days of food)
         const gv = SOC.giveHandful ? (gk * a.S.dE * BURN(a)) / (SOC.pal * 70 * bodyKg(a) ** 0.75) : 12;
@@ -2205,6 +2211,7 @@ function sim() {
       stick[idx(a.x, a.y)]
     ) {
       // a branch burning at one end can be picked up by the other — carefully
+      comeDown(a);
       stick[idx(a.x, a.y)]--;
       a.hand = 4;
       a.brand = 8;
@@ -2225,6 +2232,7 @@ function sim() {
         groomOn(a, groomT);
         if (!firsts.groom) { firsts.groom = 1; log(a.name + ' groomed another for the first time.'); }
       } else if (pickUp(a)) {
+        comeDown(a);
         { const e0_ = a.e; a.e -= 0.02; el(a, a.e - e0_, 1554); } if (globalThis.__LED && a.sp === 0) { const O = a._ot || (a._ot = {}); O['take'] = (O['take'] || 0) + 0.02; } // diagnostics only (entry 244)
         did(a, 'take');
         if (!firsts.take) {
@@ -2266,6 +2274,7 @@ function sim() {
         }
       }
     } else if (act === A_STRIKE && a.sp === 0 && (a.hand === 6 || a.hand === 7) && !a.asleep) {
+      comeDown(a); // --come-down: stones, roots and carcasses are struck on the ground
       // --materials (entry 278): a soft handful is not a hammer: a blow with it rubs it on the body. Whatever soaks into it comes off: dirt
       // (--soiling) up to what it can hold; then it is spent and dropped. Nothing tells anyone to do this, or when.
       const m = MAT[a.hand], dirt0 = a.dirt || 0; // dirt before the rub (for the learning check)
@@ -2291,6 +2300,7 @@ function sim() {
       if (LW('tools')) a.pendingUse = 1; // --laws: the handful wears by its toughness (a few rubs) instead of being spent at once
       else a.hand = 0;
     } else if (act === A_STRIKE && a.sp === 0 && a.hand && !a.asleep) {
+      comeDown(a); // --come-down: stones, roots and carcasses are struck on the ground
       // What a blow does is up to the world, not the creature: a stone breaks a nut's shell; a stone
       // struck on another stone can knock a sharp flake off it; a stick or a flake just hits the ground.
       const i = idx(a.x, a.y);
@@ -2461,6 +2471,7 @@ function sim() {
         }
       }
     } else if (act === A_ATK && a.sp === 0 && SOC.smallGame && a.smet >= 0 && a.kcd === 0 && !a.asleep && !carried(a)) {
+      comeDown(a);
       smallTry(a); // --small-game (entry 461): what is at its feet comes first
     } else if (act === A_ATK && (a.sp === 2 || a.sp === 0) && a.kcd === 0 && !a.asleep && !(a.sp === 0 && SOC.babyNoAttack && carried(a))) {
       // (entry 100) a carried infant cannot attack: before, an infant riding its mother could take on an antelope or a buffalo in reach and be hurt by
@@ -2532,6 +2543,7 @@ function sim() {
           }
         if (h) {
           used('confront');
+          if (!h.up) comeDown(a);
           a.kcd = 4;
           let help = 0;
           for (let yy = -1; yy <= 1; yy++)
@@ -2645,6 +2657,7 @@ function sim() {
         a.kcd = 4;
         const gut0 = HUNTLOG && gutOn(a) ? gutFill(a) : 0, e0 = a.e, g0 = a.gulpT; // before the attack, for the record only
         const T = t.S;
+        if (!t.up) comeDown(a); // --come-down: its prey is on the ground
         // bigger prey is harder to bring down alone; hunters of the same kind close by help (a pack)
         let help = 0;
         if (a.sp === 2)
@@ -3005,6 +3018,16 @@ function fireMade(a, how) {
 // --ground-sabres (entry 422, a test arm): a hunter that climbs only by assumption (S.climbUnknown: Megantereon and Dinofelis - the fossils
 // leave it open: Megantereon's robust forelimbs made it an ambusher, 'if a capable climber' it could have taken kills up, as leopards do -
 // Christiansen & Adolfssen 2007, Zool J Linn Soc 151; climbing is rarer in bigger cats) does not climb. Off: both climb, as before.
+// --come-down (entry 485): reach. Before, whatever a body chose while up a tree it did from up there: in 6 days on seed 11 apes 10 m up drank 167 times from water on the ground, picked
+// up stones, dug, and struck 104 times at antelope below (and were gored by them). An arm is not 10 m long: to use what lies on the ground it climbs down first, and is then on the
+// ground, within reach of whatever hunts there. What the tree itself holds (fruit, leaves, water in a hollow) it can take where it sits. The brain's choice of act is untouched.
+function comeDown(a) {
+  if (!SOC.comeDown || !a.up || carried(a)) return;
+  a.up = false;
+  a.downT = tick; // for the page
+  used('comeDown');
+}
+const treeFood = (a, i) => fruit[i] > 0.05 || leafy(a, i); // does the tree it sits in hold food?
 // --birth-biology (entry 484; the owner, 30 Dec 2026: "everything should happen for a reason, like x chromosomes and y chromosomes, how they decide if it will be boy or girl").
 // Every egg carries an X. The father is XY, and when his sperm are made the pair parts, so half carry his X and half his Y: the one that reaches the egg decides. Two eggs shed
 // in one cycle, each met by its own sperm, are twins as unlike as any siblings; one fertilised egg that splits is two of the same genes and the same sex. For a kind that bears
@@ -3836,7 +3859,7 @@ function fixedHabit(a) {
 function d1(x, y, cx, cy) { return Math.abs(x - cx) <= 1 && Math.abs(y - cy) <= 1; }
 const leafy = (a, i) => a.sp === 0 && SOC.leaves && a.S.leaf > 0 && tree[i] > (SOC.coverCut > 0 ? SOC.coverCut : 0.3) && !water[i] && (!SOC.youngLeaves || YL[i] > 0.05);
 // treeMin: the cover a square needs to have a tree to sleep up (0.4 was set for the globe's 3 km squares, where it means a forest); nestPull: how strongly dusk pulls an ape up it (both: docs/design/tree-nests.md)
-const SOC = { birthSex: false, founderMix: false, herdsSpread: false, thirstDraws: false, hunterHeat: false, seeHerds: false, restOwn: false, ownSquare: false, lifeFirst: false, looksToMother: false, sightFrightens: false, cleanMiss: false, fearFades: false, foundersWater: false, emptyPatch: false, thirstJourney: false, viableBirth: false, thirstFast: false, stomachVolume: false, smallGame: false, slipCatch: false, stayByKill: 0, walkIn: false, darkSight: false, nightWakings: false, giveUp: false, hungerLaw: false, maleRank: false, rankPrime: 0.2, coerce: false, coerceRate: 0.5, coercePat: 1, coerceYears: 2.5, lawsMask: 1023, laws: false, materials: false, soiling: false, parasites: false, sandStreams: 0, sandDays: 120, waterRoots: 0, middayLog: false, urine: false, infantPull: 0, lightningReal: false, lightIgn: 0.01, earsAll: false, treeHoleL: 0, leafSeason: false, fecesNet: false, cgDensity: 2, ears: false, waterStrength: 0, waterLasting: false, waterTrust: 0, waterRecall: 0, feces: 0, noises: false, strikeSound: false, homGut: 0, homGutShare: 0.05, foodWaterKind: false, springs: 0, treeHoles: 0, waterPlaces: 0, waterMemDays: 0, waterHear: 0, croc: 0, crocShare: 0, crocSeed: 0, sedgeRate: 0, oneVoice: false, mateReady: 0, bodyReserve: 0, founderNursing: false, coverCut: 0, digNet: false, drinkLitres: false, diurnal: 0, passFix: false, mateHunger: false, mateCredit: false, giveHandful: false, starveSlow: 0, adaptiveReward: false, smallPreySense: false, bodyHeat: false, sunHeat: 0, waterCool: 6, actPhys: false, palRest: 0, meatSame: false, foodWater: 0, workHeat: 0, confront: false, aversionDays: 0, passCd: 4, homTry: 1, valleyPrey: false, kidPull: 1, noBigAtk: false, treeMin: 0.4, nestPull: 1, valleySpeed: 1, openValley: false, dexterity: false, dexMean: 0.75, homAvoid: false, atkHom: 0.6, atkHomEasy: 0.9, realDens: false, densMul: 1, densZone: 1, densTau: 5, extraN: 2, extraHerdN: 2, youngLeaves: false, ylRate: 0.03, ylRed: 0.6, colourEye: false, tasteK: 0, termites: false, moundDens: 1, termRate: 0.05, termVal: 120, bodyModel: false, bodySpread: 0.08, growFloor: 0.2, catchUp: 0.3, growEnd: 16, protW: 1, effRef: 400, musShareF: 0.37, musShareM: 0.45, musGain: 0.0007, musLoss: 0.003, ledger: false, fullBrakeOn: true, fullBrake: 12, atkP: 0.6, atkEasy: 0.9, fruitCal: true, fruitHang: 1 / 12, mutP: 0.2, mutStep: 0.3, wireMutP: 0.03, wireMutSd: 0.4, digAct: true, preyFlight: true, campFix: true, cutAct: true, cutKg: 0.75, fleshOnly: true, fleshShare: 0.5, rotBySize: true, marrowKg: true, marrowFrac: 0.0025, marrowKcal: 7860, stickHumid: true, brandByDry: true, fireNatural: true, rotByKg: true, homMeatKg: true, biteBareKg: 0.25, biteFlakeKg: 0.75, meatKcal: 1140, herdYoung: true, youngShare: 0.25, forestPrey: 1000, meatMemory: true, keepKill: true, homStrikeKg: true, huntPull: true, atkFixed: 0.25, gut: true, gutShare: 0.25, digestH: 24, mealSleep: 2, preyMap: false, preyLevel: 5000, buffShare: 0.5, preyRegrow: 0.3, preyZone: 1, preyRule: 'soft', bigK: 2, preyMaxX: 1, smallPrey: true, maxPreyKg: 15, marrow: true, marrowShare: 0.15, marrowVal: 110, digStick: 0.55, digFlake: 0.4, digStone: 0.3, digBare: 0.15, sedges: true, sedgeCap: 0.5, africanNuts: true, rootVal: 80, voiceGenes: true, fireMaking: true, founderElders: 0.12, brainCost: true, brainF: 0.1, carry: true, carryAge: 2, walkE: true, walkJ: 4, pal: 1.7, growBodies: true, massF: 30, massM: 42, swimLearn: true, swimDeep: 0.02, swimShallow: 0.004, swimWatch: false, homFish: false, huntP: 0.25, flakeP: 0.05, cutFlake: 0.35, cutBare: 0.12, hairy: true, hardNuts: true, nutP0: 0.02, nutCeil: 0.83, nutG: 1 - Math.pow(0.2, 1 / 500), copyNuts: true, fireWatch: false, copying: true, copyByResult: true, copySeq: true, copyClose: true, copyWorked: true, backReplay: true, calmValue: true, grassPull: false, disease: true, diseaseRate: 1 / 7, cycleChance: true, conceive: 0.2, nearPrey: true, preyRadius: 8, rescue: true, rescueRate: 1, rescueBelow: 4, newMating: true, maleWaitH: 1, vicarGene: true, peopleCap: false, apeCare: true, refeed: true, refeedAt: 20, momPull: true, needEye: false, babyNoAttack: true, watchWho: false, watchWhat: false, noPathCopy: false, noVoiceCopy: false, honestHurt: false, watchSuccess: false, watchSteps: 2, peerHi: 0.5, peerLo: 0.19, peerTool: 3, peerMom: 3, copyThin: 0, cycle: true, mood: true, oneMove: true, temper: true, pcare: true, hungerFirst: true, hungerK: 6, practice: false, flight: true, kleiber: true, grassEye: false, loss: true, resume: 74 / 365, lust: 2, leaves: true, vic: true, pick: true, sound: true, calls: true, modern: false, home: true, earth: false, care: true, shelter: true, shield: false, trees: true },
+const SOC = { comeDown: false, birthSex: false, founderMix: false, herdsSpread: false, thirstDraws: false, hunterHeat: false, seeHerds: false, restOwn: false, ownSquare: false, lifeFirst: false, looksToMother: false, sightFrightens: false, cleanMiss: false, fearFades: false, foundersWater: false, emptyPatch: false, thirstJourney: false, viableBirth: false, thirstFast: false, stomachVolume: false, smallGame: false, slipCatch: false, stayByKill: 0, walkIn: false, darkSight: false, nightWakings: false, giveUp: false, hungerLaw: false, maleRank: false, rankPrime: 0.2, coerce: false, coerceRate: 0.5, coercePat: 1, coerceYears: 2.5, lawsMask: 1023, laws: false, materials: false, soiling: false, parasites: false, sandStreams: 0, sandDays: 120, waterRoots: 0, middayLog: false, urine: false, infantPull: 0, lightningReal: false, lightIgn: 0.01, earsAll: false, treeHoleL: 0, leafSeason: false, fecesNet: false, cgDensity: 2, ears: false, waterStrength: 0, waterLasting: false, waterTrust: 0, waterRecall: 0, feces: 0, noises: false, strikeSound: false, homGut: 0, homGutShare: 0.05, foodWaterKind: false, springs: 0, treeHoles: 0, waterPlaces: 0, waterMemDays: 0, waterHear: 0, croc: 0, crocShare: 0, crocSeed: 0, sedgeRate: 0, oneVoice: false, mateReady: 0, bodyReserve: 0, founderNursing: false, coverCut: 0, digNet: false, drinkLitres: false, diurnal: 0, passFix: false, mateHunger: false, mateCredit: false, giveHandful: false, starveSlow: 0, adaptiveReward: false, smallPreySense: false, bodyHeat: false, sunHeat: 0, waterCool: 6, actPhys: false, palRest: 0, meatSame: false, foodWater: 0, workHeat: 0, confront: false, aversionDays: 0, passCd: 4, homTry: 1, valleyPrey: false, kidPull: 1, noBigAtk: false, treeMin: 0.4, nestPull: 1, valleySpeed: 1, openValley: false, dexterity: false, dexMean: 0.75, homAvoid: false, atkHom: 0.6, atkHomEasy: 0.9, realDens: false, densMul: 1, densZone: 1, densTau: 5, extraN: 2, extraHerdN: 2, youngLeaves: false, ylRate: 0.03, ylRed: 0.6, colourEye: false, tasteK: 0, termites: false, moundDens: 1, termRate: 0.05, termVal: 120, bodyModel: false, bodySpread: 0.08, growFloor: 0.2, catchUp: 0.3, growEnd: 16, protW: 1, effRef: 400, musShareF: 0.37, musShareM: 0.45, musGain: 0.0007, musLoss: 0.003, ledger: false, fullBrakeOn: true, fullBrake: 12, atkP: 0.6, atkEasy: 0.9, fruitCal: true, fruitHang: 1 / 12, mutP: 0.2, mutStep: 0.3, wireMutP: 0.03, wireMutSd: 0.4, digAct: true, preyFlight: true, campFix: true, cutAct: true, cutKg: 0.75, fleshOnly: true, fleshShare: 0.5, rotBySize: true, marrowKg: true, marrowFrac: 0.0025, marrowKcal: 7860, stickHumid: true, brandByDry: true, fireNatural: true, rotByKg: true, homMeatKg: true, biteBareKg: 0.25, biteFlakeKg: 0.75, meatKcal: 1140, herdYoung: true, youngShare: 0.25, forestPrey: 1000, meatMemory: true, keepKill: true, homStrikeKg: true, huntPull: true, atkFixed: 0.25, gut: true, gutShare: 0.25, digestH: 24, mealSleep: 2, preyMap: false, preyLevel: 5000, buffShare: 0.5, preyRegrow: 0.3, preyZone: 1, preyRule: 'soft', bigK: 2, preyMaxX: 1, smallPrey: true, maxPreyKg: 15, marrow: true, marrowShare: 0.15, marrowVal: 110, digStick: 0.55, digFlake: 0.4, digStone: 0.3, digBare: 0.15, sedges: true, sedgeCap: 0.5, africanNuts: true, rootVal: 80, voiceGenes: true, fireMaking: true, founderElders: 0.12, brainCost: true, brainF: 0.1, carry: true, carryAge: 2, walkE: true, walkJ: 4, pal: 1.7, growBodies: true, massF: 30, massM: 42, swimLearn: true, swimDeep: 0.02, swimShallow: 0.004, swimWatch: false, homFish: false, huntP: 0.25, flakeP: 0.05, cutFlake: 0.35, cutBare: 0.12, hairy: true, hardNuts: true, nutP0: 0.02, nutCeil: 0.83, nutG: 1 - Math.pow(0.2, 1 / 500), copyNuts: true, fireWatch: false, copying: true, copyByResult: true, copySeq: true, copyClose: true, copyWorked: true, backReplay: true, calmValue: true, grassPull: false, disease: true, diseaseRate: 1 / 7, cycleChance: true, conceive: 0.2, nearPrey: true, preyRadius: 8, rescue: true, rescueRate: 1, rescueBelow: 4, newMating: true, maleWaitH: 1, vicarGene: true, peopleCap: false, apeCare: true, refeed: true, refeedAt: 20, momPull: true, needEye: false, babyNoAttack: true, watchWho: false, watchWhat: false, noPathCopy: false, noVoiceCopy: false, honestHurt: false, watchSuccess: false, watchSteps: 2, peerHi: 0.5, peerLo: 0.19, peerTool: 3, peerMom: 3, copyThin: 0, cycle: true, mood: true, oneMove: true, temper: true, pcare: true, hungerFirst: true, hungerK: 6, practice: false, flight: true, kleiber: true, grassEye: false, loss: true, resume: 74 / 365, lust: 2, leaves: true, vic: true, pick: true, sound: true, calls: true, modern: false, home: true, earth: false, care: true, shelter: true, shield: false, trees: true },
   OUCH = [],
   PREPARED = { bitten: 1, killed: 1, prey: 0.9, fire: 1, fall: 1, drowned: 1, berries: 1, meat: 1, lightning: 0.6, wounds: 0.5, snake: 1 }, // snake (entry 303): primates are prepared to fear snakes from one sight of another's fear (Mineka)
   OUCHW = {

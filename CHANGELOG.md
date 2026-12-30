@@ -4,6 +4,7 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
+- --come-down (entry 485, on): to drink, dig, pick up or strike at something on the ground, an ape in a tree climbs down first. Before, it did all of that from the treetop. Tests of smell and of slipping in sleep brought up to date.
 - --birth-biology (entry 484, on): the father's X or Y decides a young one's sex; twins come from two eggs or one that split, at chimpanzee rates. --founder-mix (on): 63% of the grown founders are female, as in a wild community (before, half and half).
 - --herds-spread (entry 481, on): antelope and buffalo on ground too crowded to feed them walk on to ground with room. Before, herds that fled piled up for good (one of 5,484 by day 75) and hunters starved on emptied land. In a year: attacks an ape-year 5.3 to 1.4, 14 alive at the end against 7.
 - Fixed: --fear-fades kept its notes under the same name (a.fam) as childhood companions, so with both on the engine could crash.
