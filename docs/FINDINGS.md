@@ -8372,6 +8372,16 @@ water.js: a leopard that had drunk its fill walked toward water as strongly as a
 **In the field.** Leopards at Tai hunt monkeys mainly on the ground by day (Zuberbuhler and colleagues, search excerpt), and primates are more exposed in trees after dark (Isbell et al. 2018).
 **Not claimed:** how many lives it is worth. Entry 495's year has it in both arms, so that year cannot say either; against entry 486 the founders differ.
 
+### 497. Is it the births? No: a dead end, and what it showed (31 Dec 2026)
+
+**Question** (the owner: "the birth to death ratio"). Why one birth in entry 486's year?
+**A wrong turn.** No founder begins with young on the way, and one female takes about 180 days to conceive and 226 to carry. I took this to mean no birth could be seen in a year, and built `--founders-expecting`. The running year of entry 495, without it, had three pregnant by day 10. 406 days is the mean for ONE female; the first of six comes far sooner. Taken out again, never committed.
+**Checked instead** (conceiving.js, conceiving-seed11.js in entry 495's folder). The share of cycles that can conceive is 0.199 (0.2 meant). Seed 11's three early ones (Rada, Okote, Dari) each happened to begin in such a cycle: luck of this band.
+**The start leans the other way.** Over 150 bands 3.2 of 9.0 grown females begin nursing, and 5.8 are free to conceive. At this world's own spacing (4 years nursing in 5.1) about 78% would be nursing if every infant lived, fewer when infants die. So a first year here should show MORE births than a real band's, and must not be read as success.
+**What a real band bears:** about 0.2 births a year per female aged 20-35 (Mahale), 0.19 for ages 9-41 (Bossou, 170 female-years); search excerpts. For eight females, about 1.5 a year.
+**So:** the ratio is broken on the side of the deaths: 8 in entry 486's year.
+**Open.** The founders' children are spread evenly from 0 to 10 years, with too few infants. The real share of infants in a wild community was looked for and not found.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
