@@ -1,0 +1,5 @@
+Entry 466, written before the run (30 Dec 2026). Small world, no hunters, seed 11, 300 days. Compared with entry 464 (14 alive, 7 thirst, 4 hunger, 0 births).
+- Water: no founder of 4 or over dies of thirst in the first 30 days (Kana did, day 4): 90% sure. Thirst deaths fall by 1 to 3.
+- Both: hunger deaths 2 or fewer (50% fewer), over 65% of the 25 alive at day 300.
+- Both: average energy at day 90 at least 10 points higher than 53.
+- Both: at least one birth by day 300 (55%).

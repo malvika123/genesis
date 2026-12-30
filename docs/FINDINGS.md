@@ -7973,9 +7973,21 @@ A birth: wrong. Miri (22) conceived on day 6 and lost the young on day 231, abou
 lost to starvation, at day 195 of Miri's pregnancy (about 3 days short of living) and day 135 of Koso's.
 **Guesses.** Thirst deaths 4 or fewer: wrong (7). Hunger 5 or fewer: held (4); over 60% alive at day 300: wrong (56%). A birth: wrong.
 **A wrong turn.** They seemed to remember water that was not there (0.8 km off, open water 5-8 km). Checked 1,440 memories: all true. The measure had left out springs, pans and tree holes.
-**Cause.** Beside water, apes under 40 of 100 water drink 87-100% of the time and gain about 20 a drink. Remembering water but not beside it, those of 4 and over (773 steps in 100 days) were asleep 55%,
-walked 15%, and 59% of those moves got closer. The pull to the walk was 2.5 x need against 5 x thirst + 6 x need for the drink. Entry 465 makes them one.
+**What they do.** Beside water, apes under 40 of 100 water drink 87-100% of the time and gain about 20 a drink. Remembering water but not beside it, those of 4 and over (773 steps in 100 days) were asleep 55%,
+walked 15%, and 59% of those moves got closer. The pull to the walk was 2.5 x need against 5 x thirst + 6 x need for the drink. CORRECTED the same day: that is not shown to be the cause.
+Rested grown apes set to 35 of 100 water, up to 1 km from water they remember, nearly all drank within an hour with the old pull (entry 465).
 Four of the seven were under 4 with no mother left, or had never found water. **Strength.** One seed.
+
+### 465. A stronger pull to water was the wrong cure; two last days watched step by step show the true causes (30 Dec 2026)
+
+**Tried.** --thirst-journey: thirst pulls as hard to water seen or remembered as to water beside it. **It changed nothing**: apes set to 35 of 100 water, 250 m to 1 km off, nearly all
+drank within an hour with or without it. OFF. (My first check had put them all to sleep: the sleep number runs the other way, 1 is exhausted. Found and corrected.)
+**Watched instead** (seed 11, small world, no hunters; data/findings/465-thirst-journey/last-days.txt): every step of the last two days of each ape of 4 or over that died of thirst.
+- Kana (20, day 4) remembered no water at all: no founder starts knowing any. She pottered, 1-4 km from it, and slept a third of the time.
+- Sonani (20, day 96) was starving first: energy 5 falling to 1, 95 of 192 steps eating for almost nothing, sleepiness at its top for days. Below 20 energy the body wakes itself (--need-wakes), so she
+  slept a step, woke, chewed, and fell asleep again.
+**The flaw.** --give-up compares a spot with what foraging usually pays. When the usual has sunk to nothing, an empty spot looks normal and is never left. Entry 466 mends both.
+**Still open.** The broken sleep of the starving. **Strength.** Two deaths, one seed.
 
 ## Open questions (next tests)
 

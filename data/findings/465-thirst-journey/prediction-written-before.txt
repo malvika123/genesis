@@ -1,5 +1,0 @@
-Entry 465, written before the run (30 Dec 2026). Small world, no hunters, seed 11, 300 days, --thirst-journey on. The off arm is entry 464's "both" arm (same code path with the switch off): 14 alive, 7 thirst, 4 hunger, 0 births.
-- Thirst deaths 4 or fewer (at least 40% fewer).
-- Over 60% of the 25 alive at day 300.
-- At least one birth by day 300 (50%).
-- Hunger deaths rise by 1 to 3: those saved from thirst meet the lean season.

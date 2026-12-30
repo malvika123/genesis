@@ -531,6 +531,8 @@ function buildWorld(cfg) {
   SOC.atkHom = cfg.atkHom ?? (cfg.valley ? 0.18 : 0.6); // valley (entry 244): 4 of 22 leopard encounters with Taï chimpanzees fatal (Boesch 1991), 9-18% of attacks; // a hunter's base success per attack on a hominin (same as other prey, 0.6, until tuned against the measured rate)
   SOC.atkHomEasy = cfg.atkHomEasy ?? (cfg.valley ? 0.35 : 0.9); // valley (entry 244): an assumption, the top of the measured 9-35% (gelada 1 kill in 3 attempts); // the same on a sleeping or young hominin
   SOC.realDens = cfg.realDensities === true; // hunters at real densities near people, no rescue floor or caps (plan item 29)
+  SOC.foundersWater = cfg.foundersWater === true; // --founders-water (entry 466): founders start remembering their nearest lasting water
+  SOC.emptyPatch = cfg.emptyPatch === true; // --empty-patch (entry 466): a spot that gives nothing at all is left, however poor the usual
   SOC.thirstJourney = cfg.thirstJourney === true; // --thirst-journey (entry 465): thirst pulls as hard toward remembered water as toward water beside it
   SOC.viableBirth = cfg.viableBirth === true; // --viable-birth (entry 464): a young one far enough on is born, not lost, when its mother starves
   SOC.thirstFast = cfg.thirstFast === true; // --thirst-fast (entry 464): thirst puts an ape off its food
@@ -692,6 +694,21 @@ function buildWorld(cfg) {
   NID = 0;
   spawn(0, n, inst);
   if (cfg.band !== false) makeBand();
+  // --founders-water (entry 466; the owner, 26 Dec 2026: only the founders start knowing). They stand for apes who grew up here, yet none knew where any water
+  // was, and one died of thirst on day 4 about a kilometre from it. Each weaned founder starts remembering the lasting fresh water nearest to it,
+  // as a place it has known for a year. No one born here is given it.
+  if (SOC.foundersWater && SOC.waterPlaces > 0)
+    for (const a of ag) {
+      if (a.sp !== 0 || a.age < a.S.mat * a.S.wn) continue;
+      let best = -1, bd = Infinity;
+      for (let i = 0; i < W * H; i++) if (water[i] && !salt[i]) { const d = Math.hypot((i % W) - a.x, ((i / W) | 0) - a.y); if (d < bd) { bd = d; best = i; } }
+      if (best < 0) continue;
+      used('foundersWater');
+      addWaterPlace(a, best % W, (best / W) | 0, 1);
+      a.wp[a.wp.length - 1].f = tick - TY;
+      a.mw = { x: best % W, y: (best / W) | 0 };
+      a.mwT = tick;
+    }
   spawn(1, nh, inst);
   EDGEK = []; EDGESQ = null;
   if (SOC.walkIn) huntersOfTheLand(Array.from({ length: W * H }, (_, i) => i));
