@@ -8276,6 +8276,10 @@ water.js: a leopard that had drunk its fill walked toward water as strongly as a
 **Built (--birth-biology, --founder-mix, both on).** See ASSUMPTIONS. Seed 11 now begins with 9 grown females and 5 males, 5 females free to conceive, and no small child without a mother. Test: tests/birth-biology.test.js.
 **Still a bare chance:** a mother's death in birth, 1%. It needs its causes built, not three labels on the same roll. A year with it: below when done.
 
+**The year (--come-down on too; small world, hunters, seed 11, one run).** 1.9 attacks an ape-year (leopards 1.3) and 0.36 hunter deaths, against 1.4 (1.1) and 0.33 in entry 481; 15 of 25 founders alive at day 360 (14). Two pregnancies, no births: Samira conceived about day 30-40, carried for about 215 of the 226 days, and was killed by a Dinofelis on day 252; the second mother was still carrying at the end. Deaths: 7 to hunters (3 leopard, 2 Dinofelis, 1 Homotherium, 1 sabre-tooth), 2 of hunger (Kana, nursing, on day 72, and Oea, aged 1.3, on day 148: her only child of nursing age), 1 of thirst. No hunter died. 5 of the 9 grown females died, against 2 of the 5 grown males.
+**Guesses:** attacks above 1.4 (held, by a little: one run, not proof); one conceived (held); one born (failed); 6 to 15 alive (held). Two things changed at once, so neither can be credited.
+**Against the record:** leopard attacks still 2 to 4 times Tai's 0.30-0.60, hunter deaths about 6 times its 0.055.
+
 ### 485. Apes drank, dug and fought from the treetops (30 Dec 2026)
 
 **How it was found.** The owner: a fight "shouldnt be like a dot game". A failing test (slip-catch) showed a hurt ape 9.5 m up a tree attacking an antelope on the ground and being hurt by it.
