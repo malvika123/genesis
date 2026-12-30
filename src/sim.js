@@ -1620,6 +1620,7 @@ function sim() {
       // --child-trees (entry 434): only a clinging infant (carried, the grasp reflex) goes up and down with its mother without choosing; an
       // older child climbs by its own choice, so that its own brain is the one that climbs and learns what the tree is for.
       const clings = baby && (!SOC.childTrees || carried(a));
+      if (SOC.childTrees && baby) used('childTrees:weighed'); // a nursling: does it cling to her, or choose for itself?
       if (SOC.childTrees && baby && !clings) used('childTrees');
       if (clings) a.up = !!(a.mom && a.mom.up && a.mom.x === a.x && a.mom.y === a.y && tree[here] >= SOC.treeMin);
       if (clings && a.up && SOC.realTrees) ((a.inTree = a.mom.inTree), (a.hM = a.mom.hM), (a.outM = a.mom.outM), (a.limb = a.mom.limb)); // --real-trees: a clinging infant is where its mother is

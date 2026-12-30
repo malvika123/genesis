@@ -224,7 +224,7 @@ function spreadHerds() {
     let over = [];
     for (let i = 0; i < P.length; i++) if (P[i] > 0 && P[i] + O[i] > K[i] * 1.001) over.push(i);
     for (let q = 0; q < passes && over.length; q++) {
-      const go = [], next = new Set();
+      const go = [], out = [], next = new Set();
       for (const i of over) {
         const ex = Math.min(P[i], P[i] + O[i] - K[i]), x = i % W, y = (i / W) | 0;
         if (ex <= 0) continue;
@@ -240,10 +240,11 @@ function spreadHerds() {
           cap += K[j];
         }
         if (!to.length) continue;
+        out.push(i, ex);
         for (const [j, r, k] of to) go.push([i, j, ex * (room > 0 ? r / room : k / cap)]); // to where there is room; with none beside, on through the crowd
       }
-      for (const [i, j, kg] of go) { P[i] -= kg; P[j] += kg; next.add(i); next.add(j); used('herdsSpread'); }
-      for (const [i] of go) if (P[i] < 0) { let need = -P[i]; P[i] = 0; for (const [f, j] of go) if (f === i && need > 0) { const t = Math.min(need, P[j]); P[j] -= t; need -= t; } } // rounding only
+      for (let n = 0; n < out.length; n += 2) P[out[n]] = Math.max(0, P[out[n]] - out[n + 1]); // out first, then in: never below nothing
+      for (const [i, j, kg] of go) { P[j] += kg; next.add(i); next.add(j); used('herdsSpread'); }
       over = [...next].filter((i) => P[i] > 0 && P[i] + O[i] > K[i] * 1.001);
     }
   }

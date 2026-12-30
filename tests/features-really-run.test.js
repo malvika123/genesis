@@ -20,8 +20,9 @@ test('with every switch on, every feature really runs', () => {
   const cfg = X.fromArgs({ 'weather-year': true, 'soil-cap-mm': 330, pans: true, 'leaf-cal': true, 'env-clock': true,
     'sand-streams': 12, parasites: true, feces: 36, 'water-places': 12, 'water-recall': 2.5, 'water-mem-days': 1095,
     ears: true, noises: true, 'ears-all': true, 'hom-gut': 24, 'young-leaves': true /* --leaf-litter sheds what the canopy's leaves drop */,
-    'real-densities': true /* --hunters-walk-in brings hunters at these densities */, ...flags }).cfg;
-  const E = createEngine({ valley: { W: 200, H: 240, lat: -0.122 }, yearDays: 365, gam: 0.97 });
+    'real-densities': true /* --hunters-walk-in brings hunters at these densities */,
+    'valley-prey-scale': true /* the real prey level, as in the real world; without it the valley holds 144 times too much */, ...flags }).cfg;
+  const E = createEngine({ valley: { W: 100, H: 120, lat: -0.122 }, yearDays: 365, gam: 0.97 }); // the small world (30 Dec 2026): on the big one this took 49 minutes
   E.setSeed(5);
   globalThis.__USED = {};
   E.reset({ ...cfg, valley: true, openValley: true, spinupDays: 30 });
@@ -29,6 +30,9 @@ test('with every switch on, every feature really runs', () => {
   // here (not a founder), so the switch's real code path runs. Without this the check could never see it (26 Dec 2026, entry 400).
   const bornHere = E.state().ag.find((a) => a.sp === 0 && !a.dead);
   if (bornHere) bornHere.found = false;
+  // --viable-birth weighs only a pregnant mother, and in 20 days there may be none: one grown female begins the test pregnant.
+  const ad = E.state().ag.filter((a) => a.sp === 0 && !a.dead && a !== bornHere && a.age >= a.S.smat), mom = ad.find((a) => a.sex), dad = ad.find((a) => !a.sex);
+  mom.preg = { due: E.state().tick + mom.S.gest, dad, gen: 1, young: [{ sex: 1, g: E.child(mom, dad) }], cost: 22 };
   for (let t = 0; t < 20 * 96; t++) E.sim();
   // A mark means the feature really acted. Some acts are rare by nature (a growth begins, a snake strikes, a branch comes down), so
   // each of those also marks ':weighed' where its chance is really weighed for somebody. A feature must do at least the weighing;
