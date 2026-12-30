@@ -439,7 +439,7 @@ function sense(a, x, night) {
   // --own-square (entry 479): what shares its own square. The eye's list of squares starts at the next one, so a hunter in an ape's own 250 m was seen by nobody's eyes,
   // while one farther off was. Awake, it now sees it by the same rules (cover, lying still, the light, harmless kinds it knows); the place inside the square is not
   // kept, so it is taken to be on the side it came in from or, if it did not come in just now, on a side fixed for the pair.
-  if (SOC.ownSquare && a.sp === 0 && !a.asleep && LW('perceive') && G[here0]) {
+  if (SOC.ownSquare && a.sp === 0 && !a.asleep && G[here0]) {
     used('ownSquare:weighed');
     for (const o of G[here0]) {
       if (o === a || o.dead || (o.k === a.k && o.sp === a.sp) || o.sp === 3) continue;
