@@ -1,0 +1,6 @@
+Entry 470, written before the run (30 Dec 2026). The small world (750 km2) with hunters at their real densities, seed 11, up to 365 days. The owner: "without hunters? we need with
+hunter test no?" Arm "on": every fix of today. Arm "off": without them (entries 460 to 468), run after it.
+- On: hunters and wounds are over 50% of deaths (80% sure).
+- On: over 40% of the 25 alive at day 60. In the big world before today's fixes (entry 458) the last one was gone by day 43.
+- On: a child is born before all are gone: 25%.
+- On lasts at least 50% longer than off (last ape day).
