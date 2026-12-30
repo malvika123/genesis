@@ -35,7 +35,7 @@ function diary(E, who) {
       if (n.preg !== w.preg) say('young', n.preg ? 'carrying a young one' : 'no longer carrying');
       d.was = n;
       const k = a.act < 8 ? 'walk' : a.asleep ? 'sleep' : ACT[a.act - 8]; d.act[k] = (d.act[k] || 0) + 1;
-      if (a.dead || a.gone || !S.ag.includes(a)) { d.ended = true; say('end', a.dead ? 'died: ' + (a.cause || 'unknown') : 'walked out of the land we watch', { years: r2(a.age / E.TY) }); }
+      if (a.dead || a.gone || !S.ag.includes(a)) { d.ended = true; say('end', a.crossed ? 'walked out of the land we watch' : 'died: ' + (a.cause || 'unknown'), { years: r2(a.age / E.TY) }); }
       if (t % 4 === 0 || d.ended) {
         const near = [], hunters = [];
         for (const b of S.ag) { if (b === a || b.dead || b.herd) continue; const f = far(a, b); if (b.sp === 0 && f <= 4) near.push([b.name, r2(f / 4)]); else if (b.sp === 2 && f <= 8) hunters.push([b.S.n, r2(f / 4)]); }

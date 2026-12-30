@@ -13,5 +13,5 @@ The owner's idea, 31 Dec 2026: every simulation leaves one chapter, the life of 
 **Chapters**
 | | Who | From | State |
 |---|---|---|---|
-| 1 | Tetevi, 1.4 at the start, and Sorami, her mother | entries 486, 488-490 (seed 11) | to be lived again with the diary kept. Not chosen by rule 1: picked because of how she died |
+| 1 | Tetevi, 1.4 at the start, and Sorami, her mother | entries 486, 488-490 (seed 11) | written, waiting for the owner to read it (1-tetevi/chapter.md). Not chosen by rule 1: picked because of how she died |
 | 2 | by rule 1 | the next long run | waiting |
