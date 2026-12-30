@@ -282,9 +282,12 @@ function smallTry(a) {
   a.kcd = 4; // as for any attack
   a.smet = -1;
   SMALLSTAT.tried[c]++;
+  const SG = globalThis.__SMT ? { a, c, hit: 0 } : null; // diagnostics only (entry 473): each grab, recording, changes nothing
+  if (SG) globalThis.__SMT.push(SG);
   if (rnd() >= Math.min(1, LV(LAWS.smallGame.grab) * (a.hand === 2 ? 1.5 : a.hand === 3 ? 1.25 : 1))) { a.ev[2] = 'it grabbed at a ' + k.n.toLowerCase() + ' and missed on day ' + dayN(); return false; }
   SMALL[c][i] = Math.max(0, SMALL[c][i] - 1);
   SMALLSTAT.caught[c]++;
+  if (SG) SG.hit = 1;
   leaveBody({ sp: 1, S: { n: k.n, mass: kg, size: k.size, mat: 0 }, x: a.x, y: a.y, age: 1, eaten: 0, name: '', killer: a, drawKg: kg }, 'caught by a person');
   did(a, 'hunt');
   if (!firsts.hunt) { firsts.hunt = 1; log(a.name + ' caught a ' + k.n.toLowerCase() + '. Nobody taught them.'); }

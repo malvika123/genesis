@@ -8086,6 +8086,32 @@ kinds of large hunter should be worse than a forest with leopards, and a 'try' h
 17 of 23 deaths by hunters or their wounds, 3 hunger, 3 thirst; no birth. **Guesses.** 12-16 alive at day 60: wrong, better (17). Hunters over half of deaths: held. Hyena kills halved: not checked, the run did not record which kind killed.
 It delays the end but does not prevent it. One seed: the middle of the year differs clearly, the end does not. --pass-cd 96 is now on in the real world, since the 0.03 and 0.55 are shares of kills and not hourly chances; a day is an assumption.
 
+### 472. Our guess about the extinct cats does not decide it: leopards alone are enough (30 Dec 2026)
+
+**Setup.** Entry 471's world (small, hunters, seed 11, --pass-cd 96), with sabre-tooth, Dinofelis and Homotherium at a quarter and at twice their stand-in numbers; data/findings/472-guessed-cats.
+
+| | A quarter | Stand-in (471) | Twice |
+|---|---|---|---|
+| alive day 30 / 60 / 100 | 18 / 9 / 8 | 22 / 17 / 14 | 10 / 3 / 0 |
+| end | none left, day 332 | 2 left at day 360 | none left, day 66 |
+| killed by hunters or wounds | 18 of 25 | 17 of 23 | 24 of 25 |
+| of the kills with a named killer | leopard 14, Dinofelis 2, hyena 1 | not recorded | sabre-tooth 10, leopard 6, Homotherium 5, Dinofelis 1, hyena 1 |
+
+No births. **Guesses.** Few: 6 or more alive at day 360: wrong (0). Many: 0 or 1: held. Few: hunters over 40% of deaths: held (72%). A birth with few: no.
+**What it means.** More of those cats finish the band sooner, but fewer do not save it. The quarter arm did worse than the stand-in, which shows how much chance there is in one world of 25: differences of this size between single runs
+should not be trusted. What holds in every arm: leopards, a living species with a counted density, kill more than the band can bear. Real apes live beside leopards, so ours lack a defence, or our leopards succeed too easily.
+8 of the 14 leopard deaths came later, from wounds.
+
+### 473. They do learn to hunt small animals: grabbing doubles after the first catch; but hunger does not drive it (30 Dec 2026)
+
+**Why.** The owner: "so they eating the small animals?" Setup: small world, no hunters, seed 11, 100 days, today's rules; data/findings/473-do-they-learn-to-hunt.
+**Result.** 5,054 met, 214 grabbed (4.2%), 39 caught (35 rats, 2 hares, 2 dik-dik).
+- The same apes before their own first catch grabbed at 3.0% of those met, after it 6.5%; 10 of 11 with enough meetings grabbed more. Apes that never caught any also rose, 0.9% to 2.4% from the first half to the second, so part may be time
+  or seeing others. Fits learning from reward; not proof.
+- By energy: under 25, 3.2%; 25-50, 4.6%; 50-75, 5.1%; over 75, 2.8%. The starving do not grab more. **Gap:** hunters have a hunger pull to attack (A32); the hominins have none for a small animal at their feet.
+**Dead ends.** Two counts were wrong first (29 and 23 grabs of 214): a grab falls in the same step as the meeting and clears it. The world's own ledger showed the mismatch; a recorder in smallTry (measuring only) fixed it.
+**Strength.** One seed, 39 catches.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

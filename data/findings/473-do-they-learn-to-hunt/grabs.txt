@@ -1,0 +1,23 @@
+check, the books: met [ 4938, 79, 247 ] tried [ 194, 7, 13 ] caught [ 35, 2, 2 ] | here: met 5054 tried 214 caught 39
+energy
+    a under 25 (starving)      met 278 grabbed 9 (3.2%) caught 1
+    b 25-50                    met 1009 grabbed 46 (4.6%) caught 9
+    c 50-75                    met 2354 grabbed 119 (5.1%) caught 23
+    d over 75                  met 1413 grabbed 40 (2.8%) caught 6
+grown (14 and over), by catches so far
+    a none                     met 1667 grabbed 39 (2.3%) caught 8
+    b one                      met 447 grabbed 32 (7.2%) caught 7
+    c two or more              met 922 grabbed 57 (6.2%) caught 7
+    young                      met 2018 grabbed 86 (4.3%) caught 17
+has missed before, never caught
+    a never tried              met 1362 grabbed 18 (1.3%) caught 5
+    b tried and missed         met 1692 grabbed 67 (4.0%) caught 8
+    has caught                 met 2000 grabbed 129 (6.5%) caught 26
+by month
+    day   0                    met 1135 grabbed 23 (2.0%) caught 5
+    day  30                    met 1397 grabbed 60 (4.3%) caught 8
+    day  60                    met 1778 grabbed 97 (5.5%) caught 17
+    day  90                    met 744 grabbed 34 (4.6%) caught 9
+each ape met/grabbed/caught: Asori 104/3/0, Sokori 150/5/1, Samira 61/0/0, Miri 529/17/6, Sote 341/21/3, Ralu 227/15/3, Sorami 300/20/3, Aluni 440/12/1, Koso 312/0/0, Ate 170/12/1, Masa 167/13/0, Rae 320/23/6, Mirio 166/1/0, Kana 306/24/2, Mama 261/8/2, Telu 159/5/2, Sonani 118/0/0, Ramisa 249/4/0, Madae 214/1/0, Malu 460/30/9
+same apes, before their first catch: met 1650 grabbed 50 3.0% | after: met 2000 grabbed 129 6.5% | apes grabbing more after 10 less 1 same 0
+apes that never caught: first half 755/7 0.9% second half 636/15 2.4%
