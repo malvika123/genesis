@@ -20,6 +20,11 @@ The owner: "build them but just as instruments, not as hardcoded code. i want re
 - **Beside the body** her face and smell still call her up, so being near eases the ache a little: that is the wish to stay, with no rule for it. But nothing she used to give comes: no warmth, milk, voice or movement. Whether the ape comes to connect stillness with never again is its own brain's to find.
 - The hurt uses the pain system in part (shared circuits; painkillers of the opioid kind quiet separated young: reviews, search excerpts).
 
+## 4b. Not all fingers are the same (the owner, 31 Dec 2026)
+- "Are we making everyone sad deliberately?" For loss, yes: grief (0.8) and missing (0.5) weigh the same in everyone (sim.js, the drives). Fear (`tm`), feeling others' pain (`vf`), the pull of company (`so`) and care of young (`pc`) already differ by birth and are inherited.
+- So how strongly a loss is felt, how fast it eases, and how much pain hurts each get their own inherited part, from hardly at all to strongly. Nobody is made sad or cold on purpose: it comes from the parents and from the life lived.
+- Evidence so far (search excerpts): some separated infant monkeys show despair and many do not; differences in monkeys' reactions to challenge persist and look heritable. The spread itself is not known: an assumption, to be registered.
+
 ## 5. What must stay bodily
 Milk flows from a female in milk to the one that sucks, whoever it is. A newborn clings and roots to whoever holds it: inborn grasping and rooting. That is how it meets its mother at all.
 
