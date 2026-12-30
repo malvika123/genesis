@@ -240,6 +240,16 @@ function goOutOnLimb(a, kg) {
 }
 // How much of a body's health a fall from h metres takes: in a straight line with the height, as the energy of the fall (m g h) per kg.
 function fallHurt(hM) { return (100 * hM) / LV(LAWS.inTree.fallLethalM); }
+// --slip-catch (entry 460): does a sleeper that slips hold on? It drops for as long as its grip takes to close (g t^2 / 2), and stopping it over
+// the give of its arms takes its weight times (1 + drop / give). Its two hands hold with the grip its own muscle has (gripForceN, items.js),
+// less as it is hurt or worn (hp, energy under a fifth, pain). No dice: the same body in the same state always holds or always falls. The feet are left
+// out (how well a foot of 2.5 Ma gripped is contested). Known for the body asked about, with what clings to it (kg).
+function slipLoadN(kg) {
+  const I = LAWS.inTree, drop = (9.81 * LV(I.slipGripS) ** 2) / 2;
+  return kg * 9.81 * (1 + drop / LV(I.catchStretchM));
+}
+const slipGripN = (a) => 2 * gripForceN(a) * clamp(a.hp / 100, 0, 1) * clamp(a.e / 20, 0, 1) * (1 - 0.5 * clamp(a.painA || 0, 0, 1));
+const holdsSlip = (a, kg) => slipGripN(a) >= slipLoadN(kg);
 // Can a climbing hunter (h, of kg hkg) get to an ape (o, with its carried young: okg) in its tree? It climbs the trunk and goes out along
 // the same limb as far as the limb holds both (the same safety as the ape keeps), and seizes it if the ape is within a strike of there.
 // The climb can wake a sleeper (LAWS.inTree.wake): awake, it has seen the hunter, and the --surprise law then tells a stalker it is detected.

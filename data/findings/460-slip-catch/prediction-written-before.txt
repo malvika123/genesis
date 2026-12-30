@@ -1,0 +1,7 @@
+Entry 460, written before the run (30 Dec 2026). The world without hunters of entry 459 (all 25 dead by day 291: 12 falls, 6 hunger, 5 thirst, 2
+wounds), seed 11, up to 3 years. Arm "slip": --slip-catch. Arm "prey": the same with --no-big-attacks.
+- Slip: falls kill under 10% of those who die (48% before).
+- Slip: over 50% of the 25 are alive at day 120 (28% before).
+- Slip: hunger and thirst become over 50% of deaths.
+- Prey: at least 20% more alive at day 120 than in the slip arm.
+- At least one child is born in one of the arms within a year (50%).

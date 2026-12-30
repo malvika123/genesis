@@ -187,6 +187,7 @@ const ANIMALS = {
   'alarm-pull': 3, // the alarm call's pull: the pain scream's strength, the nearest inborn call we have (an assumption; tested 1.5-6, entry 421)
   'loss-stress': true, // missing and grief raise stress (monkey separation cortisol, Coe, Levine et al.; Engh et al. 2006; entry 426)
   'carry-age': 4, // infants ride more than they walk until about 3.5-4.5 (Gombe, Lonsdorf et al. 2014, Table 1); tested 3.5 and 4.5 (identical, entry 439); before, 2
+  'slip-catch': true, // the grip closes by itself 74 ms after a slip begins (Johansson & Westling 1987); without it every sleeper on a limb fell at its first dream and falls killed 12 of 25 in 10 months, against one confirmed death in 17 years at Tai; entry 460
   'stay-by-kill': 3, // collared Persian leopards stayed within 200 m of a medium-sized kill about 52 hours; ours were gone within a day from 4 kills in 5 and 4% ever ate from it again; 3 is the strength of the other inborn pulls (an assumption; range 1.5-6 not yet tested); entry 458
   'hunters-walk-in': true, // no animal appears: every hunter lives somewhere on the land from the start, at its kind's real density, and comes and goes over the land's edge as often as ours do; before, a daily count put newcomers down 2.5-4.5 km from the apes (182 in 60 days); the owner, 30 Dec 2026; entry 457
   'dark-sight': true, // by starlight an unaided human eye makes out a tank at about 200 m, a leopard-sized thing at some 60 m (Das & Singh 2007, a model); no eye keeps its daylight range in the dark; the owner, 29 Dec 2026; entry 456

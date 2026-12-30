@@ -675,6 +675,16 @@ bit it was walked back into with no memory.
 | What it does | felt as a sense input where it is (a memory that feeds fear, the brain decides); within 4 squares (1 km), the same inborn pull away as from a hunter in sight, weighed by fear, falling to nothing at 5 squares | **assumption**: the reach; the pull is the existing flight pull, not a new size |
 | Not built | remembering safe sleeping sites as safe (baboons reuse preferred sites but switch after 1-2 nights, every ~45 nights per group, Kenya); hunters avoiding places full of apes | gaps |
 
+## A sleeper that slips grabs hold (30 Dec 2026, entry 460, `--slip-catch`, `LAWS.inTree.slipGripS`, `catchStretchM`)
+
+| What | Value (range) | Evidence, and what is assumed |
+|---|---|---|
+| Time for the grip to close | 0.075 s (0.06-0.3) | 74 +- 9 ms after a slip starts, human fingers, automatic (Johansson & Westling 1987, search excerpt). **ASSUMPTION**: so in a sleeper too; that slipping wakes an animal in dreaming sleep is known from cats and rats on small platforms, which wake as they lose balance or touch the water |
+| Give of the arms | 0.3 m (0.15-0.5) | **ASSUMPTION** |
+| Grip | two hands, from its own muscle (`gripNPerMuscle23`, `apeMuscleFactor`), less when hurt, starved or in pain | the grip law is already in the world; that it falls in line with health is an **ASSUMPTION** |
+| What the real record says | ours should fall rarely | 51 falls described at Gombe; 12 seen in 17 years at Tai, one confirmed death |
+| **Not in it** | gripping feet; wet or smooth bark; an infant losing its own hold; a nest | gaps |
+
 ## A hunter keeps to a kill with meat left on it (30 Dec 2026, entry 458, `--stay-by-kill`, `SOC.stayByKill`)
 
 | What | Value | Evidence, and what is assumed |
