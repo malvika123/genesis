@@ -531,6 +531,7 @@ function buildWorld(cfg) {
   SOC.atkHom = cfg.atkHom ?? (cfg.valley ? 0.18 : 0.6); // valley (entry 244): 4 of 22 leopard encounters with Taï chimpanzees fatal (Boesch 1991), 9-18% of attacks; // a hunter's base success per attack on a hominin (same as other prey, 0.6, until tuned against the measured rate)
   SOC.atkHomEasy = cfg.atkHomEasy ?? (cfg.valley ? 0.35 : 0.9); // valley (entry 244): an assumption, the top of the measured 9-35% (gelada 1 kill in 3 attempts); // the same on a sleeping or young hominin
   SOC.realDens = cfg.realDensities === true; // hunters at real densities near people, no rescue floor or caps (plan item 29)
+  SOC.looksToMother = cfg.looksToMother === true; // --looks-to-mother (entry 476): a young one beside its mother takes its fear of what it sees from her
   SOC.sightFrightens = cfg.sightFrightens === true; // --sight-frightens (entry 475): seeing a hunter raises fear
   SOC.cleanMiss = cfg.cleanMiss === true; // --clean-miss (entry 474): a failed attack on a hominin may leave it unhurt
   SOC.fearFades = cfg.fearFades === true; // --fear-fades (entry 467): alarm at a harmless kind of animal wears off with harmless meetings

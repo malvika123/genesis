@@ -8144,7 +8144,21 @@ food keeps them there. Kept: gallery forest is like that. **Open:** whether real
 a day: hyena 2.21 to 0.20, leopard 0.68 to 0.64, extinct cats 0.50 to 0.87.
 **Dead end.** The first tether.js used the water map of day 0; the map slides with the band, so it read 7% by water instead of 95%. The clash with fear.js showed it.
 **Gap.** A sleeping hunter frightens as much as one awake.
-**Next.** A year with it: result below when done.
+**A year with it** (compared with entry 474 on): alive 22 / 11 / 8 / 5 / 4 / 3 at days 30 / 60 / 100 / 180 / 240 / 360, against 20 / 15 / 10 / 10 / 7 / 3; 18 of 22 killed by hunters (leopard 10) against 14 of 22; no birth against 1.
+**Guesses.** Hunter deaths by day 100 down a quarter: wrong (up). More than 6 hunger or thirst deaths: wrong (4). 5 alive at the end: wrong (3). Not better, perhaps worse; 14 of the 18 fell between days 25 and 61, and one seed cannot tell bad luck from harm.
+Kept, because a hunter in plain view raising no fear was false.
+**The attacks up close** (kills.js, 60 days, 72 attacks, 14 killed): 14 of 52 on the ground killed, 0 of 20 up a tree; 13 of the 14 kills were where climbable trees stood. In 38 attacks the ape had seen no hunter for 4 hours, in 9 it had in the last hour;
+63 had nobody awake beside it. **Next.** Why they do not notice them, and why, on the ground beside trees, they do not climb in time.
+
+### 476. Curious or scared first? A young one now looks to its mother (30 Dec 2026)
+
+**Why.** The owner: "does kids have instincts where when they see something new or someone new, are they curious or scared first? i have heard fear is taught".
+**The record.** Both, and it depends on who is beside them. Lab-reared rhesus monkeys never hurt by snakes learned to fear them by watching a frightened monkey; the same show with flowers taught nothing (Mineka et al. 1984, Cook & Mineka 1989). Young chimpanzees
+of 6 months to 5 years with their caretaker present were wary rather than fearful of the new and explored it; wariness of strangers by about 6 months, easing by about 2 years (1986, 1990). But macaques that never met a leopard ran from a model of one
+(Coss & Ramakrishnan 2000). All read as abstracts or search excerpts.
+**Here before.** Curiosity inborn (new places reward; stronger in the young, quieter when hungry); a hurt seen in another teaches fear. Since entry 475 a newborn feared a hunter in view in full whatever its mother did: my gap.
+**Built (--looks-to-mother, on).** Beside its awake mother it is as frightened as she is. Test: tests/sight-frightens.test.js. No run yet with a birth in it.
+**Gap.** Strangers of its own kind and new objects raise no wariness; another's fear without a hurt teaches nothing.
 
 ## Open questions (next tests)
 

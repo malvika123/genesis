@@ -680,6 +680,7 @@ bit it was walked back into with no memory.
 | What | Value (range) | Evidence, and what is assumed |
 |---|---|---|
 | Fear at the sight of a hunter | 1 (0.5-1) x how strongly it is seen | that sight alone is enough: macaques with no leopard experience ran from a model (Coss & Ramakrishnan 2000, search excerpt). The size and the straight line: **ASSUMPTION** |
+| A young one beside its awake mother (`--looks-to-mother`, entry 476) | fears what it sees as much as she does | young chimpanzees with a caretaker by them were wary rather than fearful, and explored (1986 and 1990 studies, abstracts). Lab-reared monkeys feared snakes only after seeing others' fear, and did not learn it for flowers (Cook & Mineka 1989, excerpt). **ASSUMPTION:** all of her fear, within one square (250 m) of her, until grown |
 | A sleeping hunter frightens as much as one awake | same | **ASSUMPTION**, no source looked for yet |
 
 ## A failed attack often leaves no wound (30 Dec 2026, entry 474, `--clean-miss`, `LAWS.strike.contactShare`)

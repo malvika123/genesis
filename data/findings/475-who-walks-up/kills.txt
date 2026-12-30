@@ -1,0 +1,10 @@
+attacks 72 killed 14 mean chance to kill 0.19
+h      Leopard 40/9 (chance 0.18) | Dinofelis 16/1 (chance 0.16) | Sabre-tooth 8/2 (chance 0.23) | Homotherium 8/2 (chance 0.20)
+saw    had not seen one for 4 h 38/8 (chance 0.16) | asleep 13/3 (chance 0.30) | saw one 1-4 h ago 12/1 (chance 0.15) | saw one in the last hour 9/2 (chance 0.19)
+act    walking 27/7 (chance 0.18) | asleep 13/3 (chance 0.30) | act 9 8/2 (chance 0.15) | act 11 8/0 (chance 0.11) | act 10 5/2 (chance 0.19) | staying 4/0 (chance 0.06) | act 18 3/0 (chance 0.20) | act 17 2/0 (chance 0.18) | act 16 1/0 (chance 0.06) | attacking 1/0 (chance 0.18)
+tree   trees there 51/13 (chance 0.17) | open 21/1 (chance 0.23)
+light  night 34/4 (chance 0.17) | day 30/10 (chance 0.20) | dawn or dusk 8/0 (chance 0.19)
+up     on the ground 52/14 (chance 0.23) | up a tree 20/0 (chance 0.07)
+pack   one hunter 58/13 (chance 0.18) | hunters together 14/1 (chance 0.19)
+near   nobody awake beside 63/12 (chance 0.19) | awake adult beside 9/2 (chance 0.17)
+age    grown 36/9 (chance 0.18) | under 14 36/5 (chance 0.19)
