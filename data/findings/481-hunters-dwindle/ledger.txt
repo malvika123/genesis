@@ -1,0 +1,13 @@
+Hyena        start 32 mean 31.4 end 31 | in 491 out 491 | died 1 {"thirst":1} | deaths a hunter-year 0.19
+Leopard      start 31 mean 30.3 end 30 | in 766 out 763 | died 4 {"thirst":3,"killed by a predator":1} | deaths a hunter-year 0.80
+Sabre-tooth  start 6 mean 6.1 end 5 | in 166 out 164 | died 3 {"thirst":3} | deaths a hunter-year 3.02
+Dinofelis    start 6 mean 6.0 end 6 | in 233 out 233 | died 0 {} | deaths a hunter-year 0.00
+Homotherium  start 6 mean 6.1 end 6 | in 129 out 129 | died 0 {} | deaths a hunter-year 0.00
+35 Leopard thirst 3.5 10.2 80 0 came 18 days before
+36 Leopard thirst 3.3 11.7 54 0 came 23 days before
+36 Leopard thirst 3.5 8.3 68 0 came 12 days before
+36 Sabre-tooth thirst 3.7 13.7 79 0 came 33 days before
+36 Sabre-tooth thirst 4.1 10.8 95 0 came 2 days before
+36 Hyena thirst 3.9 19.2 98 0 from the start
+37 Sabre-tooth thirst 4 12.6 98 0 came 34 days before
+57 Leopard killed by a predator 3.1 8.6 48 85 came 41 days before

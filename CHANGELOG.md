@@ -4,6 +4,7 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
+- --herds-spread (entry 481, on): antelope and buffalo on ground too crowded to feed them walk on to ground with room. Before, herds that fled piled up for good (one of 5,484 by day 75) and hunters starved on emptied land.
 - Hunters no longer crowd together by the water (entry 480, on): --hunter-heat (a female is ready to mate about a week in a cycle, between litters, not always), --thirst-draws (water calls a thirsty hunter, not a watered one), --see-herds (herds are seen where nobody is near), --rest-own-kind (a tired leopard no longer lies down with hyenas).
 - --own-square (entry 479, on): an ape sees a hunter in its own square; before, its eyes began at the next one. In a year: hunter deaths an ape-year 3.31 to 0.94, 9 alive at the end against 2.
 - --life-first (entry 478, on): afraid with a hunter in view, an ape is drawn to safety more strongly than by its ordinary wants; before, under a tree with a hunter in clear view it climbed 7% of the time.

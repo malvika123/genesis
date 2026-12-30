@@ -8241,6 +8241,15 @@ water.js: a leopard that had drunk its fill walked toward water as strongly as a
 **What it means.** The crowding was untrue and is gone, and leopards' attacks halved, but an attack that does come kills as often as before or oftener (14 dead of 60 attacks). Leopards still attack 5 to 10 times too often.
 **Open.** Why hunters fall to about half their real number in a year (entry 479's fell too); why leopards still attack so often; no home ranges.
 
+### 481. The hunters were starving amid 3,000 tonnes of prey: herds that fled piled up and never spread out again (30 Dec 2026)
+
+**Why.** Hunters fell to about half their real number over entry 480's year.
+**Measured** (small world, seed 11; data/findings/481-hunters-dwindle). In a year hunters' mean energy fell from 96 to 11, and 2,890 died (1,841 killed by one another, 1,027 of hunger) on land that holds about 80; newcomers walked in as hungry as those here and died too, and all three extinct cats were gone by day 240. It is older than entry 480: energy falls with its four switches off too (75 to 60 in 120 days, against 95 to 41).
+**Where the attacks went** (funnel.js, 90 days): with nothing in reach, 45% of hyenas' at first and 68% by the third month, leopards' 34% and 72%. Over 4,300 strikes at buffalo, no kill.
+**The cause** (spread.js). A herd that fled was set aside where it stopped and joined to any herd there, and nothing ever spread it out. By day 75 one "herd" was 5,484 antelope, half of all were on 74 squares of about 11,000, and a quarter of the squares were half stocked. The total hardly fell, so the books looked right.
+**Mended (--herds-spread, on).** Animals on ground too crowded to feed them walk on, up to 3 km a day (impala in Kruger moved about 3 km a day, search excerpt). At day 75: 88% of squares half stocked, biggest herd 100. Test: tests/herds-spread.test.js. A year with it: below when done.
+**Open.** No hunter ever kills a buffalo, though they strike at them by the thousand: herds have no calves, and a hunter picks by number, not by what it can bring down. In the first month a leopard killed about 0.46 antelope a day, several times a real one's rate.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

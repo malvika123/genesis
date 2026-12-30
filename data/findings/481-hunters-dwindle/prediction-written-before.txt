@@ -1,0 +1,5 @@
+Entry 481, written before the run (30 Dec 2026). Small world, hunters, seed 11, up to 365 days, --herds-spread on. Compared with entry 480: 5.3 attacks (leopards 2.9) and 1.24 hunter deaths an ape-year; hunters' energy 96 to 11 and 2,890 hunter deaths in its year.
+- Hunters' energy stays over 60 all year (70%); hunter deaths in the year under 300 (70%).
+- Hunters on the land 60-110 at day 360 (70%).
+- Attacks per ape-year at least 40% lower than 5.3 (60%); leopards' still over 0.6 (70%).
+- Hunter deaths of apes per ape-year at least 40% lower than 1.24 (55%), still over 0.055 (80%).

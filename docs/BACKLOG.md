@@ -2634,3 +2634,11 @@ persistence (animal temperament studies; human twin estimates of grit, recalled 
 - **--pass-cd 96** (a day): its length has no source. **--thirst-journey**: that thirsty mammals travel to known water is sourced, its strength is not; it was dropped and brought back on tests of whether they drank, not on a field figure.
 - **--empty-patch**: the rule is Charnov's; the "usual" it compares with here is an assumption.
 - Score runs first against field figures written beforehand (leopard attacks 0.30-0.60 and leopard deaths 0.055 an ape a year at Tai; birth spacing; time near water; diet), and only then by how many live.
+
+## From entries 478-481 (30 Dec 2026)
+- Hunters strike at buffalo thousands of times and never kill one: no calves in the herds, and prey is picked by number, not by what the hunter can bring down (entry 481).
+- Hunters kill antelope several times oftener than real ones (a leopard 0.46 a day in the first month): check kills a week against field figures (entry 481).
+- A newcomer copies the energy of a hunter already here, so hunger inside spreads to the land outside; it should come from that land's own state (entry 481).
+- Hunters' home ranges and scent marks (Rafiq et al. 2020); rival males; how far a female in heat is sensed (entry 480).
+- No distance inside a 250 m square: a leopard at 20 m and one at 240 m look alike to an ape (entry 479).
+- Ate died of thirst 14 km from water knowing of none (entry 479); six hunters died of thirst on days 35-37 (entry 481).

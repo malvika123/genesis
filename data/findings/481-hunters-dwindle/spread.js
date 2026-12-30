@@ -1,0 +1,8 @@
+// Entry 481: does the prey stay spread over the land? Every 15 days: for antelope and buffalo, tonnes, the share of the land's squares (that began with any) that still hold at least half an animal, the biggest herd, and how many squares hold half of all of them. Small world, seed 11.
+const G=require('path').resolve(__dirname,'../../..'),{createEngine}=require(G+'/tools/engine'),X=require(G+'/tools/experiment-core'),R=require(G+'/tools/real-world');
+const E=createEngine({valley:{W:100,H:120,lat:-0.122},yearDays:365});E.setSeed(11);
+E.reset({...X.fromArgs({...R.RUN_WORLD,'no-big-attacks':true,...(process.argv[3]==='nohunters'?{'dens-mul':0}:{})}).cfg,valley:true,openValley:true,people:25,spinupDays:0});
+const kg=[process.argv[4]?+process.argv[4]:38,600];
+function look(d){const Q=E.prey(),S=[0,1].map(c=>Float64Array.from(Q.PREY[c]));let big=[0,0];const add=(a)=>{};for(const [key,a] of Q.PARK){S[a.pc][key>>1]+=a.head*kg[a.pc];big[a.pc]=Math.max(big[a.pc],a.head)}for(const a of E.state().ag)if(a.herd&&!a.dead){S[a.pc][a.y*100+a.x]+=a.head*kg[a.pc];big[a.pc]=Math.max(big[a.pc],a.head)}
+ console.log('day',d,...['antelope','buffalo'].map((n,c)=>{const cap=Q.PCAP[c];let sq=0,has=0,t=0;for(let i=0;i<12000;i++)if(cap[i]>0){sq++;if(S[c][i]>=0.5*cap[i])has++}const L=Array.from(S[c]).sort((a,b)=>b-a);t=L.reduce((a,b)=>a+b,0);let k=0,u=0;while(u<t/2)u+=L[k++];return '| '+n+' '+(t/1000).toFixed(0)+' t, squares at least half stocked '+(has/sq).toFixed(2)+', biggest herd '+big[c]+', half of all on '+k+' squares'}),'| herds set aside',Q.PARK.size)}
+look(0);for(let s=0;s<96*(+process.argv[2]||75);s++){E.sim();if(s%(96*15)===96*15-1)look((s+1)/96)}

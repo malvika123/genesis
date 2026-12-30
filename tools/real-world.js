@@ -189,6 +189,7 @@ const ANIMALS = {
   'carry-age': 4, // infants ride more than they walk until about 3.5-4.5 (Gombe, Lonsdorf et al. 2014, Table 1); tested 3.5 and 4.5 (identical, entry 439); before, 2
   'pass-cd': 96, // the pass-it-by shares (leopard 0.55, hyena 0.03; Hayward) are of kills, not hourly chances: drawn again each hour they fade; a day is an assumption; entry 471
   'thirst-journey': true, // thirsty mammals travel to water they know (sources of water-recall); 1.2-3 km off, 32 of 34 drank in 6 h with it, 18 of 33 without; entry 468
+  'herds-spread': true, // a fault: herds that fled piled up for good, one of 5,484 antelope by day 75, and hunters starved on emptied land; entry 481
   'thirst-draws': true, // a fault: hunters that had drunk their fill walked to water as strongly as dry ones, and gathered on the banks; entry 480
   'hunter-heat': true, // a fault: with hunters' births not modelled every female was always ready, and 89% of a leopard's steps had one to follow; leopards are in heat 7 days in 46, between litters 11-25 months apart; entry 480
   'see-herds': true, // a fault: the land looked empty of prey but beside another hunter or an ape, so hunters gathered there; entry 480

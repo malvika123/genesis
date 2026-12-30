@@ -1,0 +1,150 @@
+day 0 hunters 83 {"Hyena":30,"Leopard":34,"Sabre-tooth":6,"Dinofelis":6,"Homotherium":7} | squares with water 131 | hunters under 40% water 0 | mean energy 82 | moved over the edge so far in 24 out 22 | died 0 | apes 25
+day 15 hunters 70 {"Hyena":26,"Leopard":28,"Sabre-tooth":5,"Homotherium":6,"Dinofelis":5} | squares with water 204 | hunters under 40% water 0 | mean energy 96 | moved over the edge so far in 474 out 485 | died 0 | apes 25
+day 30 hunters 83 {"Hyena":37,"Leopard":31,"Sabre-tooth":5,"Homotherium":5,"Dinofelis":5} | squares with water 2978 | hunters under 40% water 9 | mean energy 92 | moved over the edge so far in 1130 out 1128 | died 0 | apes 24
+day 45 hunters 74 {"Hyena":29,"Leopard":27,"Sabre-tooth":6,"Dinofelis":4,"Homotherium":8} | squares with water 2736 | hunters under 40% water 0 | mean energy 80 | moved over the edge so far in 1484 out 1484 | died 7 | apes 21
+day 60 hunters 83 {"Leopard":29,"Hyena":37,"Homotherium":6,"Dinofelis":6,"Sabre-tooth":5} | squares with water 2709 | hunters under 40% water 2 | mean energy 72 | moved over the edge so far in 1800 out 1790 | died 8 | apes 18
+day 75 hunters 69 {"Leopard":24,"Hyena":29,"Homotherium":7,"Dinofelis":5,"Sabre-tooth":4} | squares with water 2709 | hunters under 40% water 1 | mean energy 63 | moved over the edge so far in 2140 out 2131 | died 21 | apes 16
+day 90 hunters 75 {"Hyena":29,"Homotherium":5,"Dinofelis":6,"Leopard":31,"Sabre-tooth":4} | squares with water 2691 | hunters under 40% water 0 | mean energy 52 | moved over the edge so far in 2642 out 2599 | died 49 | apes 15
+day 105 hunters 73 {"Hyena":24,"Dinofelis":7,"Sabre-tooth":3,"Homotherium":6,"Leopard":33} | squares with water 2691 | hunters under 40% water 4 | mean energy 36 | moved over the edge so far in 3037 out 2950 | died 95 | apes 12
+day 120 hunters 69 {"Hyena":30,"Sabre-tooth":5,"Homotherium":2,"Leopard":27,"Dinofelis":5} | squares with water 2673 | hunters under 40% water 0 | mean energy 37 | moved over the edge so far in 3548 out 3371 | died 189 | apes 11
+day 135 hunters 80 {"Hyena":35,"Sabre-tooth":6,"Homotherium":8,"Leopard":25,"Dinofelis":6} | squares with water 2613 | hunters under 40% water 1 | mean energy 54 | moved over the edge so far in 4529 out 4229 | died 301 | apes 10
+day 150 hunters 82 {"Hyena":32,"Sabre-tooth":6,"Leopard":29,"Dinofelis":3,"Homotherium":12} | squares with water 2600 | hunters under 40% water 3 | mean energy 43 | moved over the edge so far in 5203 out 4841 | died 361 | apes 9
+day 165 hunters 82 {"Sabre-tooth":3,"Hyena":43,"Leopard":26,"Dinofelis":5,"Homotherium":5} | squares with water 2600 | hunters under 40% water 0 | mean energy 36 | moved over the edge so far in 6148 out 5690 | died 457 | apes 9
+day 180 hunters 60 {"Sabre-tooth":5,"Hyena":23,"Homotherium":1,"Dinofelis":6,"Leopard":25} | squares with water 2600 | hunters under 40% water 0 | mean energy 26 | moved over the edge so far in 6838 out 6272 | died 587 | apes 9
+day 195 hunters 74 {"Hyena":37,"Leopard":24,"Sabre-tooth":10,"Dinofelis":3} | squares with water 2600 | hunters under 40% water 5 | mean energy 31 | moved over the edge so far in 7994 out 7206 | died 795 | apes 7
+day 210 hunters 55 {"Hyena":28,"Leopard":22,"Dinofelis":5} | squares with water 2600 | hunters under 40% water 0 | mean energy 31 | moved over the edge so far in 9067 out 8144 | died 949 | apes 7
+day 225 hunters 64 {"Hyena":35,"Dinofelis":2,"Leopard":27} | squares with water 211 | hunters under 40% water 0 | mean energy 28 | moved over the edge so far in 9983 out 8886 | died 1114 | apes 7
+day 240 hunters 47 {"Hyena":27,"Leopard":20} | squares with water 211 | hunters under 40% water 2 | mean energy 21 | moved over the edge so far in 10840 out 9601 | died 1273 | apes 8
+day 255 hunters 71 {"Hyena":38,"Leopard":33} | squares with water 211 | hunters under 40% water 11 | mean energy 32 | moved over the edge so far in 12197 out 10712 | died 1495 | apes 8
+day 270 hunters 53 {"Hyena":23,"Leopard":30} | squares with water 2600 | hunters under 40% water 0 | mean energy 28 | moved over the edge so far in 13358 out 11710 | died 1676 | apes 7
+day 285 hunters 54 {"Hyena":25,"Leopard":29} | squares with water 2600 | hunters under 40% water 0 | mean energy 22 | moved over the edge so far in 14112 out 12314 | died 1825 | apes 7
+day 300 hunters 52 {"Hyena":29,"Leopard":23} | squares with water 2600 | hunters under 40% water 0 | mean energy 21 | moved over the edge so far in 15032 out 13074 | died 1987 | apes 7
+day 315 hunters 56 {"Hyena":29,"Leopard":27} | squares with water 2600 | hunters under 40% water 0 | mean energy 27 | moved over the edge so far in 16218 out 14051 | died 2192 | apes 7
+day 330 hunters 44 {"Hyena":27,"Leopard":17} | squares with water 2600 | hunters under 40% water 0 | mean energy 25 | moved over the edge so far in 16957 out 14645 | died 2349 | apes 7
+day 345 hunters 59 {"Hyena":33,"Leopard":26} | squares with water 211 | hunters under 40% water 0 | mean energy 14 | moved over the edge so far in 18417 out 15868 | died 2571 | apes 7
+day 360 hunters 52 {"Hyena":26,"Leopard":26} | squares with water 211 | hunters under 40% water 1 | mean energy 11 | moved over the edge so far in 19548 out 16757 | died 2820 | apes 7
+Hyena        start 32 mean 28.7 end 19 | in 6918 out 6307 | died 624 {"thirst":13,"killed by a predator":393,"hunger":218} | deaths a hunter-year 21.77
+Leopard      start 31 mean 25.3 end 22 | in 11189 out 9074 | died 2124 {"thirst":5,"killed by a predator":1420,"hunger":699} | deaths a hunter-year 83.85
+Sabre-tooth  start 6 mean 2.9 end 0 | in 478 out 438 | died 46 {"thirst":4,"hunger":33,"killed by a predator":9} | deaths a hunter-year 15.66
+Dinofelis    start 6 mean 3.5 end 0 | in 958 out 889 | died 75 {"hunger":57,"killed by a predator":18} | deaths a hunter-year 21.29
+Homotherium  start 6 mean 2.8 end 0 | in 399 out 384 | died 21 {"hunger":20,"killed by a predator":1} | deaths a hunter-year 7.61
+35 Leopard thirst 3.5 10.2 80 0 came 18 days before
+36 Leopard thirst 3.3 11.7 54 0 came 23 days before
+36 Leopard thirst 3.5 8.3 68 0 came 12 days before
+36 Sabre-tooth thirst 3.7 13.7 79 0 came 33 days before
+36 Sabre-tooth thirst 4.1 10.8 95 0 came 2 days before
+36 Hyena thirst 3.9 19.2 98 0 from the start
+37 Sabre-tooth thirst 4 12.6 98 0 came 34 days before
+57 Leopard killed by a predator 3.1 8.6 48 85 came 41 days before
+61 Leopard killed by a predator 3.6 9.4 41 100 came 0 days before
+62 Leopard hunger 3.5 11.5 0 100 from the start
+66 Dinofelis hunger 4.2 10.3 0 98 came 51 days before
+68 Hyena killed by a predator 4.7 15.5 66 97 from the start
+68 Leopard hunger 3.3 8.3 0 100 from the start
+70 Leopard thirst 3.7 12.1 65 0 came 68 days before
+70 Homotherium hunger 4.4 10 0 100 came 9 days before
+71 Hyena killed by a predator 3.5 13.9 64 100 came 8 days before
+71 Leopard hunger 3.3 12.8 0 41 from the start
+72 Leopard killed by a predator 3.2 9.9 21 98 came 0 days before
+72 Hyena killed by a predator 4.2 16.3 41 99 came 20 days before
+75 Dinofelis hunger 4.3 10 0 100 came 25 days before
+75 Leopard killed by a predator 3.1 12.2 56 99 came 3 days before
+76 Hyena hunger 3.7 13.7 0 100 came 5 days before
+77 Homotherium hunger 4.4 8.5 0 99 came 74 days before
+77 Leopard killed by a predator 4.1 10.6 72 100 from the start
+77 Hyena killed by a predator 4.2 14.1 76 99 came 0 days before
+77 Hyena killed by a predator 4.3 17 82 100 came 4 days before
+78 Dinofelis hunger 3.6 8.9 0 99 came 1 days before
+78 Dinofelis hunger 4.2 9.5 0 99 came 22 days before
+79 Hyena killed by a predator 3.6 13.3 71 88 came 28 days before
+80 Leopard hunger 3.8 12.4 0 90 came 31 days before
+81 Hyena hunger 3.7 17.3 0 100 came 5 days before
+83 Leopard killed by a predator 3.6 9.5 56 100 came 56 days before
+83 Hyena killed by a predator 3.5 12.7 71 91 came 3 days before
+83 Hyena killed by a predator 4.5 11.7 78 99 came 0 days before
+85 Leopard thirst 3.5 8.9 46 0 came 70 days before
+85 Leopard hunger 3.8 12.7 0 100 came 0 days before
+85 Homotherium hunger 4.4 7.5 0 98 came 43 days before
+86 Leopard hunger 3.3 10.5 0 95 from the start
+86 Leopard killed by a predator 3.4 12.8 82 99 came 20 days before
+87 Leopard killed by a predator 3.4 11 41 100 came 0 days before
+87 Leopard killed by a predator 3.9 10.2 74 100 came 14 days before
+88 Leopard killed by a predator 3.1 10.8 53 97 came 0 days before
+88 Hyena killed by a predator 3.8 13.8 90 35 came 26 days before
+88 Leopard killed by a predator 3.1 9.9 48 100 came 14 days before
+88 Leopard hunger 3.3 11.3 0 93 from the start
+88 Leopard killed by a predator 3.7 11.7 80 100 came 78 days before
+89 Leopard killed by a predator 3.3 10.4 54 99 came 0 days before
+89 Leopard killed by a predator 3.9 9.4 9 99 came 48 days before
+89 Hyena hunger 4.6 17.2 0 66 came 57 days before
+90 Leopard hunger 3.4 10.3 0 100 came 4 days before
+91 Leopard killed by a predator 3.7 10.9 15 95 came 2 days before
+91 Leopard killed by a predator 3.6 9.6 30 71 came 9 days before
+92 Leopard killed by a predator 3.9 8.3 56 100 came 1 days before
+92 Leopard hunger 3.6 11.6 0 77 came 60 days before
+93 Leopard hunger 3.3 9.7 0 99 came 36 days before
+93 Leopard hunger 3.3 9.5 0 87 came 5 days before
+93 Leopard killed by a predator 3.1 10.7 22 90 came 10 days before
+94 Leopard hunger 3.6 9.1 0 99 came 0 days before
+94 Leopard hunger 3.1 11.8 0 97 came 9 days before
+94 Leopard hunger 3.6 9.8 0 97 came 0 days before
+94 Leopard hunger 3.7 12 0 89 came 11 days before
+97 Leopard killed by a predator 3.1 10.6 31 92 came 4 days before
+97 Leopard hunger 3.9 9.3 0 100 came 15 days before
+97 Leopard hunger 3.2 9.6 0 98 came 0 days before
+97 Leopard hunger 3.3 10.4 0 100 came 2 days before
+98 Leopard killed by a predator 3.9 9.3 9 99 came 0 days before
+98 Leopard killed by a predator 3.7 11.5 5 84 came 5 days before
+98 Sabre-tooth hunger 4.3 11.2 0 88 came 52 days before
+98 Leopard hunger 3.5 12 0 97 came 0 days before
+98 Leopard hunger 3.1 11.9 0 100 came 0 days before
+98 Leopard killed by a predator 3.6 11.6 8 83 came 0 days before
+99 Leopard killed by a predator 3.1 10.2 41 55 came 17 days before
+99 Leopard killed by a predator 3.2 11.7 58 100 came 0 days before
+100 Leopard hunger 3.4 10.2 0 96 came 1 days before
+101 Hyena hunger 4 12.3 0 100 from the start
+101 Leopard killed by a predator 3.2 11.1 10 99 came 1 days before
+101 Dinofelis killed by a predator 4.3 9.2 16 99 came 0 days before
+101 Leopard hunger 3.1 11.3 0 96 came 8 days before
+101 Leopard killed by a predator 3.3 6.9 35 100 came 45 days before
+101 Leopard killed by a predator 3.1 11.2 25 64 came 3 days before
+101 Leopard hunger 3.7 10.8 0 75 came 3 days before
+102 Leopard killed by a predator 3.4 13.9 25 72 came 0 days before
+102 Leopard killed by a predator 3.8 11.8 18 97 came 1 days before
+102 Leopard killed by a predator 3.1 9.7 43 95 came 1 days before
+102 Leopard killed by a predator 3.7 11.4 12 97 came 0 days before
+102 Leopard killed by a predator 3.5 9.2 32 87 came 0 days before
+102 Dinofelis killed by a predator 4.5 9.1 19 99 came 2 days before
+103 Dinofelis killed by a predator 4.4 10 11 97 came 2 days before
+104 Leopard hunger 3.4 10.8 0 100 came 2 days before
+104 Leopard killed by a predator 3.1 10.8 7 99 came 10 days before
+104 Leopard killed by a predator 3.9 11.6 8 100 came 1 days before
+104 Leopard killed by a predator 3.2 12 27 99 came 0 days before
+104 Leopard killed by a predator 3.6 8.5 28 100 came 0 days before
+105 Leopard hunger 3.6 10.2 0 81 came 7 days before
+105 Leopard killed by a predator 3.1 10.2 26 96 came 1 days before
+105 Leopard killed by a predator 3.4 11.9 26 100 came 0 days before
+105 Leopard killed by a predator 3.5 11.3 42 83 came 16 days before
+105 Leopard killed by a predator 3.8 12.5 23 99 came 2 days before
+106 Leopard killed by a predator 3.3 9.9 14 100 came 1 days before
+106 Leopard killed by a predator 3.3 13.6 22 98 came 2 days before
+106 Leopard killed by a predator 3.6 8.8 16 100 came 3 days before
+106 Dinofelis hunger 3.8 12.4 0 81 came 1 days before
+106 Leopard hunger 3.8 9.8 0 99 came 17 days before
+107 Dinofelis hunger 4.1 9.1 0 81 came 22 days before
+107 Dinofelis hunger 4.5 12.1 0 99 came 2 days before
+107 Dinofelis hunger 3.8 10.3 0 81 came 0 days before
+108 Hyena hunger 4 13 0 100 came 91 days before
+108 Leopard killed by a predator 3.2 10.5 20 100 came 14 days before
+108 Leopard killed by a predator 3.5 9.3 35 99 came 0 days before
+108 Leopard hunger 3.5 8.7 0 100 came 0 days before
+109 Leopard hunger 3.6 9 0 88 came 32 days before
+109 Dinofelis killed by a predator 4.5 10.4 12 100 came 0 days before
+109 Leopard killed by a predator 3.1 10.6 3 99 came 4 days before
+109 Dinofelis hunger 3.9 12.3 0 100 came 80 days before
+110 Leopard killed by a predator 3.1 12.9 11 91 came 0 days before
+110 Leopard hunger 3.4 11 0 100 came 32 days before
+111 Leopard killed by a predator 3.5 8.8 29 92 came 0 days before
+111 Leopard killed by a predator 3.7 11.8 15 91 came 0 days before
+111 Leopard killed by a predator 3.2 10.8 18 40 came 0 days before
+111 Leopard killed by a predator 3.6 12.4 19 86 came 2 days before

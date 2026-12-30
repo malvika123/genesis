@@ -790,6 +790,8 @@ const LAWS = (() => {
   const strike = {
     contactShare: v(0.32, 'Of the sure leopard-chimpanzee meetings at Tai that did not kill at once, the share that left wounds: 22 meetings, 3 killed at once, 6 wounded (one died of it two months later), 13 unhurt: 6 of 19 (Boesch 1991, pp. 224-228, read). ASSUMPTION: that each meeting stands for one try; some may have been no more than a leopard seen, so the true share may be higher; other hunters taken as the leopard', 0.15, 0.7),
   };
+  // --herds-spread (entry 481): how far a hoofed animal on ground too crowded to feed it walks on in a day
+  const herds = { dayKm: v(3, 'impala in Kruger moved about 3 km a day, over about 1 km2 (African Zoology record, search excerpt); buffalo take the same (ASSUMPTION); that a crowded one walks on to emptier ground is an ASSUMPTION', 1, 6) };
   // --hunter-heat (entry 480): how often a female hunter is ready to mate. Leopard figures; the hyena and the extinct cats use them as a stand-in (ASSUMPTION)
   const hunterHeat = {
     heatDays: v(7, 'leopard: in oestrus about 7 days (Animal Diversity Web; SANBI: one week; Delhi zoo: 4-13 days), search excerpts', 4, 13),
@@ -918,7 +920,7 @@ const LAWS = (() => {
       1
     )
   };
-  const ALL = { phys, fall, fruitKinds: FRUITKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness, attract, light, nest, inTree, smallGame, sleepStage, strike, hunterHeat, fright, birth, hunger, forage };
+  const ALL = { phys, fall, fruitKinds: FRUITKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness, attract, light, nest, inTree, smallGame, sleepStage, strike, herds, hunterHeat, fright, birth, hunger, forage };
   // A sensitivity run may set an unknown inside its own range before the laws are frozen (entry 432): globalThis.__LAWSET = { 'inTree.wake': 0 }.
   // Outside its range, or on a number that is not a law entry, it refuses. Frozen afterwards, as always. Normal runs and the page never set it.
   const LS = typeof globalThis !== 'undefined' && globalThis.__LAWSET;

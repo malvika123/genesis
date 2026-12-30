@@ -1,0 +1,16 @@
+with day 15 | prey t 3507 | hunters 67 energy 95 | kg eaten a hunter a day 13.94 | arrivals energy 440 91 | died {} | attack 0.08 walk 0.54 other 0.22 stay 0.14 eat 0.02
+with day 30 | prey t 3467 | hunters 82 energy 92 | kg eaten a hunter a day 9.25 | arrivals energy 679 94 | died {} | walk 0.45 other 0.28 stay 0.17 attack 0.09 eat 0.02
+with day 45 | prey t 3426 | hunters 75 energy 80 | kg eaten a hunter a day 6.31 | arrivals energy 363 87 | died {} | other 0.31 walk 0.40 attack 0.11 stay 0.16 eat 0.02
+with day 60 | prey t 3412 | hunters 78 energy 72 | kg eaten a hunter a day 6.58 | arrivals energy 303 68 | died {"killed by a predator":1} | attack 0.14 walk 0.36 other 0.30 eat 0.04 stay 0.17
+with day 75 | prey t 3393 | hunters 74 energy 62 | kg eaten a hunter a day 5.48 | arrivals energy 336 69 | died {"killed by a predator":5} | other 0.30 attack 0.18 eat 0.05 stay 0.16 walk 0.32
+with day 90 | prey t 3376 | hunters 73 energy 54 | kg eaten a hunter a day 4.63 | arrivals energy 508 59 | died {"killed by a predator":17} | eat 0.06 walk 0.29 stay 0.16 attack 0.20 other 0.29
+with day 105 | prey t 3361 | hunters 74 energy 37 | kg eaten a hunter a day 4.53 | arrivals energy 401 32 | died {"killed by a predator":25} | other 0.26 attack 0.25 walk 0.26 eat 0.08 stay 0.15
+with day 120 | prey t 3294 | hunters 61 energy 41 | kg eaten a hunter a day 4.35 | arrivals energy 471 23 | died {"killed by a predator":42} | attack 0.27 walk 0.23 other 0.26 stay 0.14 eat 0.10
+without day 15 | prey t 3516 | hunters 101 energy 75 | kg eaten a hunter a day 7.42 | arrivals energy 236 86 | died {} | walk 0.74 attack 0.04 other 0.18 stay 0.04 eat 0.01
+without day 30 | prey t 3471 | hunters 70 energy 69 | kg eaten a hunter a day 6.61 | arrivals energy 150 68 | died {} | walk 0.75 other 0.13 stay 0.05 attack 0.06 eat 0.01
+without day 45 | prey t 3428 | hunters 61 energy 56 | kg eaten a hunter a day 5.04 | arrivals energy 72 72 | died {"killed by a predator":11} | walk 0.73 other 0.10 stay 0.03 attack 0.13 eat 0.01
+without day 60 | prey t 3379 | hunters 74 energy 58 | kg eaten a hunter a day 6.02 | arrivals energy 190 52 | died {"killed by a predator":26} | walk 0.58 attack 0.22 other 0.14 stay 0.05 eat 0.02
+without day 75 | prey t 3380 | hunters 72 energy 56 | kg eaten a hunter a day 4.79 | arrivals energy 125 62 | died {"killed by a predator":15} | attack 0.15 walk 0.62 other 0.16 stay 0.04 eat 0.02
+without day 90 | prey t 3366 | hunters 49 energy 49 | kg eaten a hunter a day 3.83 | arrivals energy 54 48 | died {"killed by a predator":26} | attack 0.20 walk 0.56 stay 0.05 other 0.17 eat 0.02
+without day 105 | prey t 3323 | hunters 70 energy 46 | kg eaten a hunter a day 5.94 | arrivals energy 248 38 | died {"killed by a predator":26} | stay 0.08 walk 0.47 attack 0.21 other 0.18 eat 0.05
+without day 120 | prey t 3293 | hunters 77 energy 60 | kg eaten a hunter a day 5.60 | arrivals energy 253 64 | died {"killed by a predator":19} | walk 0.60 other 0.18 attack 0.14 eat 0.03 stay 0.05

@@ -685,6 +685,7 @@ bit it was walked back into with no memory.
 | Hyenas and the extinct cats | the leopard's calendar | **ASSUMPTION**, a stand-in; for spotted hyenas the sources disagree |
 | Water draws a hunter | in step with its thirst (0.15 + thirst) | thirst brought back water seeking on cue in mice that had drunk their fill (Livneh et al., search excerpt). The shape and the 0.15: **ASSUMPTION** |
 | Herds kept as weights are seen | as drawn ones, as if grazing | a fault mended; the share of an animal in a square is the chance one stands there that day |
+| How far animals on overcrowded ground walk on in a day (`--herds-spread`, `LAWS.herds.dayKm`, entry 481) | 3 km (1-6) | impala in Kruger moved about 3 km a day (search excerpt). That they go to ground with room, and buffalo as antelope: **ASSUMPTION** |
 | Who rests beside whom | only kinds that live in groups, and only their own | leopards live alone; for the extinct cats, resting alone is an **ASSUMPTION** |
 | **Not in it** | home ranges and scent marks (leopards mark, males most at the edges of their ranges: Rafiq et al. 2020); rival males driving each other from a female; how far a female in heat is sensed (six times sight) | gaps |
 

@@ -142,6 +142,7 @@ function preyTick() {
       }
     }
   }
+  if (SOC.herdsSpread && tick % DAY === 0) spreadHerds();
   // herds no one is near any more are set aside (a second herd of the same class on that square joins the first)
   let left = false;
   for (const a of ag) {
@@ -204,6 +205,48 @@ function preyTick() {
       PREY[c][i] -= n * mass;
       ag.push(a);
     }
+}
+// --herds-spread (entry 481). A herd that fled was set aside where it stopped, joined to any herd already there, and never spread out again: by day 75 one 'herd' was 5,484
+// antelope, half of all the land's were on 74 squares of 11,000, and three squares in four stood under half stocked, so hunters starved amid 3,000 t of prey. Now, each day, the animals
+// that nobody is near and that are more than their square's plants can feed walk on to the squares beside it that have room, up to LAWS.herds.dayKm away. Only whole weights move:
+// nothing is made or lost. A square with no more than it can feed keeps its animals.
+function spreadHerds() {
+  used('herdsSpread:weighed');
+  const passes = Math.max(1, Math.round(LV(LAWS.herds.dayKm) / 0.25)), on = [new Float32Array(W * H), new Float32Array(W * H)];
+  for (const a of ag) if (a.herd && !a.gone && !a.dead) on[a.pc][idx(a.x, a.y)] += herdKg(a); // drawn animals take up room, but move by themselves
+  for (const [key, a] of PARK) {
+    const c = key & 1, i = key >> 1, m = headKg(c), keep = Math.max(1, Math.round(PCAP[c][i] / m)), n = a.head - keep;
+    if (n > 0) { a.head = keep; PREY[c][i] += n * m; } // the ones over leave the herd; the rest stay in it
+    on[c][i] += herdKg(a);
+  }
+  for (let c = 0; c < 2; c++) {
+    const P = PREY[c], K = PCAP[c], O = on[c];
+    let over = [];
+    for (let i = 0; i < P.length; i++) if (P[i] > 0 && P[i] + O[i] > K[i] * 1.001) over.push(i);
+    for (let q = 0; q < passes && over.length; q++) {
+      const go = [], next = new Set();
+      for (const i of over) {
+        const ex = Math.min(P[i], P[i] + O[i] - K[i]), x = i % W, y = (i / W) | 0;
+        if (ex <= 0) continue;
+        const to = [];
+        let room = 0, cap = 0;
+        for (let s = 0; s < 8; s++) {
+          if (!inb(x + MV[s][0], y + MV[s][1])) continue;
+          const j = idx(x + MV[s][0], y + MV[s][1]);
+          if (K[j] <= 0) continue;
+          const r = Math.max(0, K[j] - P[j] - O[j]);
+          to.push([j, r, K[j]]);
+          room += r;
+          cap += K[j];
+        }
+        if (!to.length) continue;
+        for (const [j, r, k] of to) go.push([i, j, ex * (room > 0 ? r / room : k / cap)]); // to where there is room; with none beside, on through the crowd
+      }
+      for (const [i, j, kg] of go) { P[i] -= kg; P[j] += kg; next.add(i); next.add(j); used('herdsSpread'); }
+      for (const [i] of go) if (P[i] < 0) { let need = -P[i]; P[i] = 0; for (const [f, j] of go) if (f === i && need > 0) { const t = Math.min(need, P[j]); P[j] -= t; need -= t; } } // rounding only
+      over = [...next].filter((i) => P[i] > 0 && P[i] + O[i] > K[i] * 1.001);
+    }
+  }
 }
 // Is there a herd on square i that is not drawn as an animal? The part of an animal the weight holds is the chance that one stands here today (as in --herd-round), the same
 // for everyone who looks, and drawing no chance from the world's own. Gives its kind, or null.

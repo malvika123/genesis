@@ -1,0 +1,6 @@
+day 0 | antelope 3211 t, squares at least half stocked 1.00, biggest herd 0, half of all on 5745 squares | buffalo 434 t, squares at least half stocked 1.00, biggest herd 0, half of all on 5710 squares | herds set aside 0
+day 15 | antelope 3101 t, squares at least half stocked 0.94, biggest herd 216, half of all on 5111 squares | buffalo 416 t, squares at least half stocked 0.33, biggest herd 6, half of all on 329 squares | herds set aside 4779
+day 30 | antelope 3049 t, squares at least half stocked 0.93, biggest herd 217, half of all on 5135 squares | buffalo 414 t, squares at least half stocked 0.31, biggest herd 6, half of all on 327 squares | herds set aside 5403
+day 45 | antelope 2991 t, squares at least half stocked 0.92, biggest herd 104, half of all on 5009 squares | buffalo 408 t, squares at least half stocked 0.28, biggest herd 2, half of all on 332 squares | herds set aside 5422
+day 60 | antelope 2941 t, squares at least half stocked 0.91, biggest herd 47, half of all on 4957 squares | buffalo 406 t, squares at least half stocked 0.27, biggest herd 3, half of all on 324 squares | herds set aside 5485
+day 75 | antelope 2887 t, squares at least half stocked 0.88, biggest herd 100, half of all on 4838 squares | buffalo 403 t, squares at least half stocked 0.26, biggest herd 2, half of all on 322 squares | herds set aside 5460
