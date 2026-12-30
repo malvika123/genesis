@@ -8364,6 +8364,14 @@ water.js: a leopard that had drunk its fill walked toward water as strongly as a
 **Still off.** Both still eat more than real ones, and Homotherium kills an antelope a day: a 200 kg cat with no bigger prey it can manage. Tries went up (leopard 1.5 to 2.2 a day), so hominins may be attacked more, not less: entry 495 measures it.
 **Not claimed:** anything about the hominins. Three attacks on them in 15 days are too few to compare.
 
+### 496. Awake in a tree was the most dangerous place to be: a fault (31 Dec 2026)
+
+**Seen** in entry 486's record: 36 attacks in 21.7 ape-years, 24 of them by leopards. Of those 24, 17 were on apes up trees, and 12 of the 17 were awake.
+**The fault.** A leopard climbing makes claws scrape and the tree shake. That woke a light sleeper, who saw it, and a stalker that is seen gives up. An ape already awake was told nothing, so nothing stopped the leopard. An infant asleep on an awake mother was in the same case.
+**Mended** (no switch: a fault). Whoever holds the limb, if awake, feels it and has seen the hunter. Test: tests/awake-in-tree.test.js; the old code is struck twice in it, the new never. An ape in deep sleep is still taken as before.
+**In the field.** Leopards at Tai hunt monkeys mainly on the ground by day (Zuberbuhler and colleagues, search excerpt), and primates are more exposed in trees after dark (Isbell et al. 2018).
+**Not claimed:** how many lives it is worth. Entry 495's year has it in both arms, so that year cannot say either; against entry 486 the founders differ.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

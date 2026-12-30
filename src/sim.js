@@ -2628,6 +2628,13 @@ function sim() {
             used('realTrees:woke');
             if (TS) TS.woke = (TS.woke || 0) + 1;
           }
+          // BUG FIXED 31 Dec 2026 (entry 496): the claws and the shaking that wake a light sleeper reached no one who was awake already, so an ape
+          // wide awake in its tree was the easiest of all to take (12 of the 24 leopard attacks of entry 486). The one holding the limb feels it.
+          else if (!who.asleep) {
+            for (const o of [t, who, ck]) if (o && !o.asleep) o.sawH = tick;
+            used('realTrees:felt');
+            if (TS) TS.felt = (TS.felt || 0) + 1;
+          }
           if (fcW && TS && t.asleep) TS.deepAsleep = (TS.deepAsleep || 0) + 1;
           if (!R.reach) {
             used('realTrees:outOfReach');
@@ -2635,7 +2642,7 @@ function sim() {
             t.ev[0] = 'a ' + a.S.n.toLowerCase() + ' climbed its tree on day ' + dn + ' but the limb would not hold it near enough (' + R.ox.toFixed(1) + ' m out; it got to ' + R.hx.toFixed(1) + ' m)';
             if (SOC.passFix) a.homCd = tick + SOC.passCd; else a.kcd = SOC.passCd;
             t = null;
-          } else if (SOC.surprise && a.S.stalk && !t.asleep && t.sawH === tick) {
+          } else if (SOC.surprise && a.S.stalk && who.sawH === tick && !who.asleep) { // whoever holds the limb has seen it: the infant asleep on her is not left to it
             used('surprise');
             if (TS) TS.detected = (TS.detected || 0) + 1;
             a.spotT = tick; a.spotX = t.x; a.spotY = t.y;

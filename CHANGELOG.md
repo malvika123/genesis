@@ -4,6 +4,7 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
+- Fixed (entry 496): an ape awake in a tree now feels a leopard climbing it, as a light sleeper already did; before, being awake up there was the most dangerous state of all.
 - Hunters' food is hard-won (`--hunt-record`, entry 494): hunts on prey fail as often as in the field, walking and chasing cost energy, and a hunter with enough laid by has less wish to attack. The page says how its body is doing.
 - The diary (`tools/diary.js`): follows chosen creatures from outside and writes down their lives, for docs/stories.
 - Fixed (entry 489): a carried young one was credited, rewarded and made to dream of walking and climbing its own body never did, until one habit could fill its brain (Tetevi walked east to her death). What its body did not do, it no longer learns from.
