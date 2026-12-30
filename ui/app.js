@@ -397,6 +397,8 @@ function doingHTML(a, S, stage, night) {
   if (SOC.smallGame && a.ev && /(caught|grabbed at) a (grass rat|wild hare|dik-dik)/.test(a.ev[2] || '')) o += '<br>' + a.ev[2]; // --small-game (entry 461)
   if (SOC.slipCatch && a.ev && /caught hold of its limb/.test(a.ev[1] || '')) o += '<br>' + a.ev[1]; // --slip-catch (entry 460)
   if (SOC.stayByKill > 0 && a.sp === 2 && a.mf && a.mfKg > 0.5) o += '<br>It is keeping to its kill, ' + (Math.hypot(dxw(a.mf.x - a.x), a.mf.y - a.y) * 0.25 < 0.2 ? 'right here' : (Math.hypot(dxw(a.mf.x - a.x), a.mf.y - a.y) * 0.25).toFixed(1) + ' km away') + ': about ' + a.mfKg.toFixed(0) + ' kg of meat left when it last looked.'; // --stay-by-kill (entry 458)
+  if (SOC.hunterHeat && a.sp === 2 && a.sex && a.age >= a.S.smat) o += hunterInHeat(a) ? '<br>She is in heat, and males who sense her will follow.' : '<br>She is not in heat now; males take no notice of her.';
+  if (SOC.thirstDraws && a.sp === 2) o += a.w > 80 ? '<br>It has drunk its fill, so water hardly draws it.' : a.w < 50 ? '<br>It is thirsty, so water draws it strongly.' : '';
   if (SOC.walkIn && a.sp === 2) o += '<br>' + (a.cameT !== undefined ? 'It walked in over the edge of this land on day ' + (Math.floor(a.cameT / DAY) + 1) + '.' : 'It was already living on this land when we first saw it.'); // --hunters-walk-in (entry 457)
   if (SOC.footsteps && a.ev && /creeping close/.test(a.ev[0] || '')) o += '<br>' + a.ev[0]; // --footsteps (entry 453): heard a hunter's last approach
   if (a.sp === 0) o += '<br>In its hand: ' + HAND[a.hand] + (a.nuts ? ' · nuts cracked: ' + a.nuts : '') + ' · swimming: ' + ((a.swim || 0) < 0.1 ? 'cannot swim' : Math.round(100 * a.swim) + '%');

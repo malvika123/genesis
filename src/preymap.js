@@ -205,6 +205,21 @@ function preyTick() {
       ag.push(a);
     }
 }
+// Is there a herd on square i that is not drawn as an animal? The part of an animal the weight holds is the chance that one stands here today (as in --herd-round), the same
+// for everyone who looks, and drawing no chance from the world's own. Gives its kind, or null.
+const HERDSEEN = [{ sp: 1, S: null }, { sp: 1, S: null }];
+function herdUnseen(i) {
+  if (!PREY) return null;
+  const l = G[i];
+  if (l) for (const o of l) if (o.herd && !o.dead) return null; // drawn: seen as itself
+  for (let c = 1; c >= 0; c--) {
+    const n = PREY[c][i] / headKg(c), set = PARK.get(i * 2 + c);
+    if (!set && n < 1) { const u = Math.sin((i + 1) * 12.9898 + ((tick / DAY) | 0) * 78.233 + c * 37.719) * 43758.5453; if (u - Math.floor(u) >= n) continue; }
+    HERDSEEN[c].S = KINDS[PREYK[c]];
+    return HERDSEEN[c];
+  }
+  return null;
+}
 // One animal of a herd has died (cause c): it leaves its carcass where the herd is, and the herd goes on without it. If the
 // one shown (whose body the herd is) died of anything but a hunter, the rest are no longer shown: they go back to the map.
 function herdLoss(a, c) {

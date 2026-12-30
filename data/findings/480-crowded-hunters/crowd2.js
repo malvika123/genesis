@@ -1,0 +1,11 @@
+// Entry 480: how closely do hunters of one kind gather, against chance? For grown hunters of each kind: others of its kind within 1 km, against what an even spread at the same number would give; and what they do by the water. Small world, seed 11. Args: days, --rest-own-kind on|off, --see-herds on|off, --hunter-heat on|off.
+const G=require('path').resolve(__dirname,'../../..'),{createEngine}=require(G+'/tools/engine'),X=require(G+'/tools/experiment-core'),R=require(G+'/tools/real-world');
+const D=+process.argv[2]||20,on=process.argv[3]!=='off',sh=process.argv[4]!=='off',ht=process.argv[5]!=='off',E=createEngine({valley:{W:100,H:120,lat:-0.122},yearDays:365});E.setSeed(11);
+E.reset({...X.fromArgs({...R.RUN_WORLD,'no-big-attacks':true,'rest-own-kind':on,'see-herds':sh,'hunter-heat':ht}).cfg,valley:true,openValley:true,people:25,spinupDays:0});
+const K={},near={},act={};let m=0,land=0;const T=[];
+for(let s=0;s<96*D;s++){E.sim();if(s%24)continue;const H=E.state().ag.filter(a=>a.sp===2&&!a.dead&&a.age>=a.S.mat);const wet=new Uint8Array(12000);for(let i=0;i<12000;i++)if(E.drinkable(i)){const x=i%100,y=(i/100)|0;for(let b=-1;b<=1;b++)for(let c=-1;c<=1;c++)if(x+c>=0&&x+c<100&&y+b>=0&&y+b<120)wet[(y+b)*100+x+c]=1}
+ const dd=(s/96)|0;T[dd]=T[dd]||[0,0,0];const late=s>=96*5;if(late)m++;
+ for(const h of H){let n=0;for(const g of H)if(g!==h&&g.S.n===h.S.n&&Math.hypot(g.x-h.x,g.y-h.y)<=4)n++;if(h.S.n==='Leopard'){T[dd][0]++;T[dd][1]+=n;T[dd][2]+=wet[h.y*100+h.x]}if(!late)continue;const o=K[h.S.n]||(K[h.S.n]=[0,0,0]);o[0]++;o[1]+=n;o[2]+=wet[h.y*100+h.x];
+  if(wet[h.y*100+h.x]&&h.S.n!=='Hyena'){const q=h.asleep?'asleep':h.act<8?'walking':h.act===10?'drinking':h.act===9?'eating':'other';act[q]=(act[q]||0)+1}}}
+for(const k in K){const o=K[k],num=o[0]/m;console.log(k.padEnd(12),'grown',num.toFixed(0),'| others of its kind within 1 km',(o[1]/o[0]).toFixed(2),'| by chance',((num-1)*3.14/750).toFixed(2),'| time by water',(o[2]/o[0]).toFixed(2))}
+console.log('cats by the water are:',JSON.stringify(act));console.log('leopards day by day (others within 1 km / share by water):',T.map((t,i)=>i%3?null:i+': '+(t[1]/t[0]).toFixed(1)+' / '+(t[2]/t[0]).toFixed(2)).filter(Boolean).join(' | '));

@@ -269,7 +269,9 @@ function sense(a, x, night) {
     te = 1 - a.e / 100,
     // the eye does not report how much the body needs a thing (SOC.needEye off: it reports only how much is there)
     nwE = SOC.needEye ? 0.15 + te : 1,
-    nwW = SOC.needEye ? 0.15 + tw : 1;
+    // --thirst-draws (entry 480): to a hunter that has drunk its fill, water in sight is not a call. It walked toward water as strongly when watered as when dry (0.37 and 0.29
+    // over the mean), so hunters gathered on the banks. The pull of a thing sought grows with the need for it; the small part left is that it is still seen.
+    nwW = SOC.needEye || (SOC.thirstDraws && a.sp === 2 && (used('thirstDraws'), true)) ? 0.15 + tw : 1;
   const S = a.S,
     here0 = idx(a.x, a.y),
     // in thick forest you can't see far, and at night only as far as the eyes allow
@@ -389,6 +391,16 @@ function sense(a, x, night) {
       }
     }
     const l = G[i];
+    // --see-herds (entry 480): the land's herds are kept as weights and drawn as animals only beside a hominin or a hunter, and the eye saw only drawn ones. So all the land
+    // looked empty but where another hunter or an ape stood, and every hunter was drawn there. Now an undrawn herd is seen as a drawn one is: same light, cover and nearness.
+    if (SOC.seeHerds && seenLand && (a.sp === 0 || a.sp === 2) && SOC.preyMap) {
+      const h = herdUnseen(i);
+      if (h && (dk < 0 || d <= darkReach(S, lookSizeM(h), dk))) {
+        used('seeHerds');
+        const q = cl * (1 - 0.6 * cover(i)) * (SOC.stillHidden ? LV(LAWS.rate.stillSeen) : 1) * clamp(h.S.mass / 40, 0.3, 1) * (a.sp === 2 ? nwE : 1); // grazing, so not travelling
+        if (x[b + 3] < q) x[b + 3] = q;
+      }
+    }
     if (l)
       for (const o of l) {
         if (o === a || o.dead) continue;

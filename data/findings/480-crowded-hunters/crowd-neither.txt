@@ -1,0 +1,7 @@
+Hyena        grown 39 | others of its kind within 1 km 10.22 | by chance 0.16 | time by water 0.28
+Leopard      grown 38 | others of its kind within 1 km 4.66 | by chance 0.15 | time by water 0.24
+Sabre-tooth  grown 4 | others of its kind within 1 km 2.23 | by chance 0.01 | time by water 0.03
+Homotherium  grown 7 | others of its kind within 1 km 3.01 | by chance 0.03 | time by water 0.03
+Dinofelis    grown 8 | others of its kind within 1 km 2.03 | by chance 0.03 | time by water 0.78
+cats by the water are: {"asleep":435,"walking":435,"drinking":11,"other":35}
+leopards day by day (others within 1 km / share by water): 0: 0.7 / 0.02 | 3: 1.6 / 0.17 | 6: 3.5 / 0.18 | 9: 4.5 / 0.22 | 12: 5.1 / 0.21 | 15: 4.9 / 0.20 | 18: 5.0 / 0.43

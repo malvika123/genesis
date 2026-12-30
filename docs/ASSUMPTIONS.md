@@ -675,6 +675,19 @@ bit it was walked back into with no memory.
 | What it does | felt as a sense input where it is (a memory that feeds fear, the brain decides); within 4 squares (1 km), the same inborn pull away as from a hunter in sight, weighed by fear, falling to nothing at 5 squares | **assumption**: the reach; the pull is the existing flight pull, not a new size |
 | Not built | remembering safe sleeping sites as safe (baboons reuse preferred sites but switch after 1-2 nights, every ~45 nights per group, Kenya); hunters avoiding places full of apes | gaps |
 
+## Why the hunters crowded together (30 Dec 2026, entry 480; `--hunter-heat`, `--thirst-draws`, `--see-herds`, `--rest-own-kind`; `LAWS.hunterHeat`)
+
+| What | Value (range) | Evidence, and what is assumed |
+|---|---|---|
+| How long a female hunter is in heat | 7 days (4-13) in a cycle of 46 (40-52) | leopard: Animal Diversity Web, SANBI; Delhi zoo 4-13 days (search excerpts) |
+| Days between litters | 566 (335-760) | leopard: 25 months after a litter that lived (n 55), 11 after one that did not (n 46); long wild study, Oxford record (search excerpt) |
+| Cycles before she conceives | 3 (1-6) | **ASSUMPTION**, no figure found |
+| Hyenas and the extinct cats | the leopard's calendar | **ASSUMPTION**, a stand-in; for spotted hyenas the sources disagree |
+| Water draws a hunter | in step with its thirst (0.15 + thirst) | thirst brought back water seeking on cue in mice that had drunk their fill (Livneh et al., search excerpt). The shape and the 0.15: **ASSUMPTION** |
+| Herds kept as weights are seen | as drawn ones, as if grazing | a fault mended; the share of an animal in a square is the chance one stands there that day |
+| Who rests beside whom | only kinds that live in groups, and only their own | leopards live alone; for the extinct cats, resting alone is an **ASSUMPTION** |
+| **Not in it** | home ranges and scent marks (leopards mark, males most at the edges of their ranges: Rafiq et al. 2020); rival males driving each other from a female; how far a female in heat is sensed (six times sight) | gaps |
+
 ## Safety before ordinary wants (30 Dec 2026, entry 478, `--life-first`, `LAWS.fright.defend`, `LAWS.fright.alarmed`)
 
 | What | Value (range) | Evidence, and what is assumed |

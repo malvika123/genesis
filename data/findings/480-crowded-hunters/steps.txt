@@ -1,0 +1,10 @@
+Leopard walking steps 9022 | did not move 0.06 | inborn pull the way it went, over the mean 0.17 | score 0.56 | acts {"8":442,"9":68,"10":66,"11":380,"12":1158,"13":569,"14":428,"walk":9022} | a day: path  net/path 0.18
+water        in view 0.39 | more of it the way it went 0.433 | inborn pull runs with it -0.149
+food         in view 1.00 | more of it the way it went -0.015 | inborn pull runs with it -0.011
+deep/rock    in view 0.15 | more of it the way it went 0.030 | inborn pull runs with it -0.160
+prey         in view 0.64 | more of it the way it went 0.056 | inborn pull runs with it -0.021
+own kind     in view 0.78 | more of it the way it went 0.390 | inborn pull runs with it -0.011
+hunter       in view 0.28 | more of it the way it went 0.034 | inborn pull runs with it -0.004
+ready mate   in view 0.89 | more of it the way it went 0.594 | inborn pull runs with it -0.030
+fish         in view 0.17 | more of it the way it went 0.164 | inborn pull runs with it -0.174
+cover        in view 1.00 | more of it the way it went -0.044 | inborn pull runs with it 0.019

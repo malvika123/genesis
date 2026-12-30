@@ -1,0 +1,13 @@
+day 12 leopards 31 fullest place 4 at 56,44 | km to an ape 0.3 | sex F/M 3/1 | in heat 0 | water 100 98 99 99 | belly 0.0 0.0 0.0 0.0
+day 13 leopards 35 fullest place 6 at 69,19 | km to an ape 3.6 | sex F/M 2/4 | in heat 0 | water 98 98 100 98 99 99 | belly 0.0 0.0 0.1 0.0 0.0 0.0
+day 14 leopards 32 fullest place 6 at 70,28 | km to an ape 3.1 | sex F/M 2/4 | in heat 0 | water 96 99 97 98 97 96 | belly 0.0 0.0 0.0 0.0 0.0 0.0
+day 15 leopards 33 fullest place 7 at 66,32 | km to an ape 1.3 | sex F/M 2/5 | in heat 0 | water 97 99 96 98 95 98 100 | belly 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+day 16 leopards 31 fullest place 8 at 65,32 | km to an ape 0.9 | sex F/M 2/6 | in heat 1 | water 94 97 96 68 86 90 93 97 | belly 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+day 17 leopards 35 fullest place 10 at 68,30 | km to an ape 1.1 | sex F/M 3/7 | in heat 1 | water 92 100 93 86 98 88 91 99 95 99 | belly 0.0 0.7 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+day 18 leopards 38 fullest place 11 at 62,29 | km to an ape 1.8 | sex F/M 3/8 | in heat 1 | water 100 99 91 83 100 100 88 96 92 100 93 | belly 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.2 0.0 0.0 0.0
+leopard 50-80                      awake steps 7749 | walks with water in view 270 | toward it, over the mean 0.35
+leopard thirsty (under 50)         awake steps 511 | walks with water in view 42 | toward it, over the mean 0.29
+leopard watered (over 80)          awake steps 20525 | walks with water in view 10167 | toward it, over the mean 0.37
+other hunter 50-80                 awake steps 13992 | walks with water in view 160 | toward it, over the mean 0.30
+other hunter thirsty (under 50)    awake steps 2402 | walks with water in view 15 | toward it, over the mean 0.23
+other hunter watered (over 80)     awake steps 30578 | walks with water in view 12817 | toward it, over the mean 0.38

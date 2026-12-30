@@ -790,6 +790,13 @@ const LAWS = (() => {
   const strike = {
     contactShare: v(0.32, 'Of the sure leopard-chimpanzee meetings at Tai that did not kill at once, the share that left wounds: 22 meetings, 3 killed at once, 6 wounded (one died of it two months later), 13 unhurt: 6 of 19 (Boesch 1991, pp. 224-228, read). ASSUMPTION: that each meeting stands for one try; some may have been no more than a leopard seen, so the true share may be higher; other hunters taken as the leopard', 0.15, 0.7),
   };
+  // --hunter-heat (entry 480): how often a female hunter is ready to mate. Leopard figures; the hyena and the extinct cats use them as a stand-in (ASSUMPTION)
+  const hunterHeat = {
+    heatDays: v(7, 'leopard: in oestrus about 7 days (Animal Diversity Web; SANBI: one week; Delhi zoo: 4-13 days), search excerpts', 4, 13),
+    cycleDays: v(46, 'leopard: a cycle of about 46 days (Animal Diversity Web; SANBI), search excerpts', 40, 52),
+    betweenLitters: v(566, 'leopard: days between litters, 25 months after a litter that lived (n 55) and 11 after one that did not (n 46), weighted 18.6 months (long wild study, Oxford record, search excerpt)', 335, 760),
+    cycles: v(3, 'ASSUMPTION: cycles before she conceives (no figure found)', 1, 6),
+  };
   const fright = {
     defend: v(8, 'Set against the record, not against how many live: green monkeys shown a leopard model always climbed over 2 m up a tree (Price & Fischer 2013, search excerpt); a pull of 8 beats the usual wants (1-2 each) by enough to make that near certain. ASSUMPTION: the size in this scale; extreme thirst or hunger (up to 5-6) can still weigh against it, and defence over other wants by the nearness of danger is Fanselow & Lester 1988', 4, 12),
     alarmed: v(0.25, 'ASSUMPTION: the fear (0-1) from which the pull to safety is full; below it, in step (the same mark at which --flight already began)', 0.1, 0.5),
@@ -911,7 +918,7 @@ const LAWS = (() => {
       1
     )
   };
-  const ALL = { phys, fall, fruitKinds: FRUITKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness, attract, light, nest, inTree, smallGame, sleepStage, strike, fright, birth, hunger, forage };
+  const ALL = { phys, fall, fruitKinds: FRUITKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness, attract, light, nest, inTree, smallGame, sleepStage, strike, hunterHeat, fright, birth, hunger, forage };
   // A sensitivity run may set an unknown inside its own range before the laws are frozen (entry 432): globalThis.__LAWSET = { 'inTree.wake': 0 }.
   // Outside its range, or on a number that is not a law entry, it refuses. Frozen afterwards, as always. Normal runs and the page never set it.
   const LS = typeof globalThis !== 'undefined' && globalThis.__LAWSET;

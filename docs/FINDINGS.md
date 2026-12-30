@@ -8210,6 +8210,24 @@ A hunter is noticed in 31-37% of steps, the same on the ape's own square as 750 
 **Dead ends.** I first blamed the direction given to the own square, then chance misses in recognition; both were wrong, the square was never read.
 **Next.** Home ranges for the hunters, from the record.
 
+### 480. Why the hunters crowded by the water: every female was always ready to mate, and water called those who were not thirsty (30 Dec 2026)
+
+**Why.** Entry 479 found a leopard had 5 other leopards within 1 km, against 0.1 by chance, and hunters packed where the apes live.
+**Dead ends, in order** (small world, seed 11, 20 days; others of its kind within 1 km of a leopard / its time by water):
+
+| | Leopard | by water |
+|---|---|---|
+| as it was | 4.7 | 24% |
+| tired hunters rest only with their own kind | 9.5 | 70% |
+| and see the herds nobody is near | 5.8 | 55% |
+| **and are in heat only when real ones are** | **1.7** | 47% |
+| **and water calls only the thirsty** (30 days) | **0.5** | 14% |
+
+The first two are true faults and are mended, but were not the cause; I had guessed each was.
+**How it was found.** steps.js: at each step a leopard walks, what lies the way it goes, against all eight ways? A mate ready to breed, sensed in 89% of steps, and water. Hunters' births are not modelled, so no female was ever pregnant or nursing and all were ready every day.
+water.js: a leopard that had drunk its fill walked toward water as strongly as a dry one (0.37 against 0.29).
+**After.** By chance a leopard would have 0.12 others within 1 km; ours have 0.5, sabre-tooths and Homotherium about chance, hyenas 0.9. No ranges yet. Test: tests/crowded-hunters.test.js. A year with it: below when done.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

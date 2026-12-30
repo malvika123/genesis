@@ -1,0 +1,6 @@
+leopard 50-80                      awake steps 9379 | walks with water in view 88 | toward it, over the mean 0.08
+leopard thirsty (under 50)         awake steps 2070 | walks with water in view 5 | toward it, over the mean 0.12
+leopard watered (over 80)          awake steps 12854 | walks with water in view 1767 | toward it, over the mean 0.01
+other hunter 50-80                 awake steps 15823 | walks with water in view 178 | toward it, over the mean 0.04
+other hunter thirsty (under 50)    awake steps 938 | walks with water in view 4 | toward it, over the mean 0.17
+other hunter watered (over 80)     awake steps 25146 | walks with water in view 3551 | toward it, over the mean 0.02

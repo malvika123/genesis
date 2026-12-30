@@ -531,6 +531,10 @@ function buildWorld(cfg) {
   SOC.atkHom = cfg.atkHom ?? (cfg.valley ? 0.18 : 0.6); // valley (entry 244): 4 of 22 leopard encounters with Taï chimpanzees fatal (Boesch 1991), 9-18% of attacks; // a hunter's base success per attack on a hominin (same as other prey, 0.6, until tuned against the measured rate)
   SOC.atkHomEasy = cfg.atkHomEasy ?? (cfg.valley ? 0.35 : 0.9); // valley (entry 244): an assumption, the top of the measured 9-35% (gelada 1 kill in 3 attempts); // the same on a sleeping or young hominin
   SOC.realDens = cfg.realDensities === true; // hunters at real densities near people, no rescue floor or caps (plan item 29)
+  SOC.thirstDraws = cfg.thirstDraws === true; // --thirst-draws (entry 480): water draws a hunter in step with its thirst
+  SOC.hunterHeat = cfg.hunterHeat === true; // --hunter-heat (entry 480): a female hunter is ready to mate about a week in a cycle, between litters, not always
+  SOC.seeHerds = cfg.seeHerds === true; // --see-herds (entry 480): herds kept as weights are seen, not only those drawn beside a hunter or an ape
+  SOC.restOwn = cfg.restOwn === true; // --rest-own-kind (entry 480): a tired hunter is drawn to its own kind only, and only if it lives in groups
   SOC.ownSquare = cfg.ownSquare === true; // --own-square (entry 479): an ape sees a hunter that shares its own square
   SOC.lifeFirst = cfg.lifeFirst === true; // --life-first (entry 478): afraid with a hunter in view, getting to safety outweighs ordinary wants
   SOC.looksToMother = cfg.looksToMother === true; // --looks-to-mother (entry 476): a young one beside its mother takes its fear of what it sees from her
