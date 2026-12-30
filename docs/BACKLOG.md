@@ -2657,3 +2657,11 @@ Order: hunters first (they kill most hominins), then antelope and buffalo, then 
 ## Birth biology (the owner, 30 Dec 2026)
 - Sex is a coin toss at conception: make it the father's X- or Y-bearing sperm. Twins (a flat 2%) and a mother's death in birth (a flat 1%, more when thin) need causes.
 - Founders: 6 grown females to 8 males; a Gombe community had 13-26 females to 10-13 males (search excerpt).
+
+## A fight is an event with steps, not one roll (the owner, 30 Dec 2026: "it shouldnt be like a dot game ... a real action in jungle")
+Now a strike is one draw against a chance: dead, bitten, or untouched, inside one 15-minute step and one 250 m square. To build, for every kind and by body, not by name:
+- **Its own short clock** (seconds and metres) opened only while a fight lasts: stalk and distance, noticed or not, rush, flight or up a tree, contact, grip, struggle, let go or kill.
+- **What decides it:** weight, muscle, teeth and claws, speed and stamina, surprise, who else is there, what is in the hand, fear, hunger, old wounds. The hunter risks its own body too, and breaks off when that costs more than the meal.
+- **What it leaves:** wounds by kind and place (bruise, cut, puncture, broken bone), each with bleeding, pain, limping, infection, healing and scars; fear and memory in those who lived or watched.
+- **The page:** the fight can be watched, move by move, with why it ended as it did.
+- **Check against the record first:** success per hunt by kind; Tai outcomes (Boesch 1991: 22 leopard meetings, 13 unhurt, 6 wounded, 3 more killed); injuries to hunters. Nothing tuned toward survival.
