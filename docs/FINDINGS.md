@@ -8016,6 +8016,22 @@ The monkeys were given their front-facing eyes on 24 Dec (entry 361), so runs wi
 **What the five share.** Four of them were already thirsty (37-54 of 100) and 1.5-6 km from water they remembered, and spent their waking time attacking (Koso, 91 of 192 steps), eating or sitting.
 **Strength.** One seed; one birth can be chance. Weak for the arms, fair for the pattern of the deaths.
 
+### 468. The walk to water they remember: thirst deaths 9 to 3, and a baby alive at the end of the year (30 Dec 2026)
+
+**Correction to entry 465.** --thirst-journey was dropped after a test on apes mostly under 750 m from water. Those who died were mostly 1.5-6 km off. Put 1.2-3 km from water they remembered,
+32 of 34 had drunk in 6 hours with it, 18 of 33 without (data/findings/467-fear-fades/far.js; tests/thirst-journey.test.js). ON.
+**Result** (seed 11, small world, no hunters; data/findings/468-thirst-journey; off = entry 467 with every rule):
+
+| | Off (300 days) | On at day 300 | On at day 365 |
+|---|---|---|---|
+| founders alive, of 25 | 11 | 15 | 14 |
+| thirst / hunger / rotten meat deaths | 9 / 5 / 0 | 3 / 6 / 1 | 3 / 6 / 2 |
+| born / alive | 1 / 1 | 1 / 1 | 1 / 1 |
+
+Risa was born to Miri (22) on day 232 and was alive at day 365, about 130 days old, always beside her mother when looked at, 1.6 to 2.1 kg. She has raw senses only; still wary of buffalo.
+**Guesses.** Thirst 4 or fewer: held. Over 60% of founders alive at day 300: just missed (60%). A birth, alive at day 365: held.
+**What it means.** Hunger is the largest cause again (6 of 11, all from day 94 to 169, the lean months). No other female conceived. **Strength.** One seed; the thirst result fits its own direct test.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
