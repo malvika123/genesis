@@ -8226,7 +8226,20 @@ A hunter is noticed in 31-37% of steps, the same on the ape's own square as 750 
 The first two are true faults and are mended, but were not the cause; I had guessed each was.
 **How it was found.** steps.js: at each step a leopard walks, what lies the way it goes, against all eight ways? A mate ready to breed, sensed in 89% of steps, and water. Hunters' births are not modelled, so no female was ever pregnant or nursing and all were ready every day.
 water.js: a leopard that had drunk its fill walked toward water as strongly as a dry one (0.37 against 0.29).
-**After.** By chance a leopard would have 0.12 others within 1 km; ours have 0.5, sabre-tooths and Homotherium about chance, hyenas 0.9. No ranges yet. Test: tests/crowded-hunters.test.js. A year with it: below when done.
+**After.** By chance a leopard would have 0.12 others within 1 km; ours have 0.5, sabre-tooths and Homotherium about chance, hyenas 0.9. No ranges yet. Test: tests/crowded-hunters.test.js.
+**A year with it** (small world, seed 11; data/findings/480-crowded-hunters), against entry 479's:
+
+| | Before (479) | Spread out | Tai, leopards only |
+|---|---|---|---|
+| attacks an ape-year (leopards') | 7.7 (5.7) | 5.3 (2.9) | 0.30-0.60 |
+| hunter deaths an ape-year | 0.94 | 1.24 | 0.055 |
+| alive day 100 / 360 | 12 / 9 | 13 / 7 | |
+| births | 1 (Toso) | 1 (Tokara, to Miri, day 226, alive at the end) | |
+| hunger and thirst / falls | 6 / 0 | 3 / 2 | |
+
+**Guesses.** Attacks down 50%: wrong (31%). Leopards' over 0.6: held. Hunter deaths down 40%: wrong (up, 11 to 14 deaths; too few to tell from chance). Over 0.055: held. Hunger and thirst the first cause: wrong. Hunters steady at 60-130: wrong, they fell to 36 by day 360.
+**What it means.** The crowding was untrue and is gone, and leopards' attacks halved, but an attack that does come kills as often as before or oftener (14 dead of 60 attacks). Leopards still attack 5 to 10 times too often.
+**Open.** Why hunters fall to about half their real number in a year (entry 479's fell too); why leopards still attack so often; no home ranges.
 
 ## Open questions (next tests)
 
