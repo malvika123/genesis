@@ -1,0 +1,12 @@
+a record: {"k":"Dinofelis","adult":true,"prey":"Antelope","kg":38,"asleep":false,"young":false,"eating":false,"fear":0,"hungry":77.99046232741227,"gut":0,"sinceGulp":13,"hit":false,"wound":false,"tick":289}
+Hyena | at once 35 seen 149 | tries a day 2.17 kills 0.545 share 25% | kg killed a day 19.6 | km a day 8.4 | stomach empty 53% energy 97 under 50 0% | Antelope 216/852, Theropithecus 6/13, Buffalo 0/27, Hare 2/3, Fish 2/9, Papio 2/4, Rhinocolobus 0/1
+Leopard | at once 31 seen 149 | tries a day 3.12 kills 0.492 share 16% | kg killed a day 14.7 | km a day 7.4 | stomach empty 51% energy 90 under 50 0% | Antelope 176/1109, Pig 0/1, Buffalo 0/17, Papio 2/9, Fish 3/6, Theropithecus 1/10, Rhino 0/1, Hominin 0/3
+Homotherium | at once 8 seen 25 | tries a day 5.41 kills 1.244 share 23% | kg killed a day 45.4 | km a day 6.9 | stomach empty 65% energy 88 under 50 0% | Antelope 119/502, Pig 1/2, Fish 1/8, Papio 0/3, Buffalo 0/10, Theropithecus 2/10
+Sabre-tooth | at once 7 seen 35 | tries a day 2.63 kills 0.662 share 25% | kg killed a day 25.2 | km a day 7.5 | stomach empty 47% energy 96 under 50 0% | Antelope 52/199, Buffalo 0/5, Theropithecus 0/2, Fish 0/1
+Dinofelis | at once 7 seen 7 | tries a day 3.78 kills 0.794 share 21% | kg killed a day 29.1 | km a day 8.4 | stomach empty 66% energy 92 under 50 0% | Antelope 60/282, Theropithecus 2/8, Fish 0/1, Papio 0/2, Hare 0/1, Buffalo 0/1
+eaten {"Hyena":4544.505518842892,"Leopard":2959.2402712984494,"Dinofelis":1693.4238857620762,"Sabre-tooth":994.3749844021334,"Homotherium":2903.5242179970464,"Person":2.5513822323377338} ape-days 300
+Dinofelis strikes 295 | stomach over 80% full 0% 30-80% 1% | body store over 90 55% | ate within a day 52% | kills by kg {"25-60":45,"10-25":17}
+Homotherium strikes 535 | stomach over 80% full 0% 30-80% 1% | body store over 90 36% | ate within a day 69% | kills by kg {"25-60":90,"10-25":31,"60+":1,"<10":1}
+Hyena strikes 909 | stomach over 80% full 0% 30-80% 0% | body store over 90 91% | ate within a day 19% | kills by kg {"10-25":59,"25-60":165,"<10":4}
+Leopard strikes 1156 | stomach over 80% full 0% 30-80% 1% | body store over 90 42% | ate within a day 23% | kills by kg {"10-25":72,"25-60":107,"<10":3}
+Sabre-tooth strikes 207 | stomach over 80% full 0% 30-80% 2% | body store over 90 78% | ate within a day 26% | kills by kg {"25-60":40,"10-25":12}

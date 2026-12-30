@@ -131,6 +131,7 @@
     { key: 'foundersKnow', kind: 'on', def: false, flag: 'founders-know', label: 'Only true instincts are born in: knowledge built into a pull (that shade or a cave cools you, that a tree is where you sleep) goes to the founders only, and everyone born in the world must find it (the owner, 26 Dec 2026)', cfg: true },
     { key: 'herdRound', kind: 'on', def: false, flag: 'herd-round', label: 'The part of an animal left over in a square is the chance of one more being shown, its weight taken from around (else no buffalo ever appears at 250 m; entry 416)', cfg: true },
     { key: 'lossStress', kind: 'on', def: false, flag: 'loss-stress', label: 'Missing someone and grief raise stress, as fear and pain do (infant monkeys separated from the mother: cortisol rises, Coe, Levine et al.; bereaved baboon females, Engh et al. 2006)', cfg: true },
+    { key: 'huntRecord', kind: 'on', def: false, flag: 'hunt-record', label: 'Hunts fail as often as real ones, and walking and chasing cost a hunter energy', cfg: true },
     { key: 'walkOut', kind: 'on', def: false, flag: 'walk-out', label: 'An ape that walks beyond the land we watch has left it (gone, fate unknown), instead of meeting a wall', cfg: true },
     { key: 'expect', kind: 'on', def: false, flag: 'expect', label: 'Each brain learns what usually follows from what it does, and is puzzled when it does not', cfg: true },
     { key: 'comeDown', kind: 'on', def: false, flag: 'come-down', label: 'To drink, dig, pick up or strike at something on the ground, an ape in a tree climbs down first', cfg: true },

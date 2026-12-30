@@ -4,6 +4,8 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
+- Hunters' food is hard-won (`--hunt-record`, entry 494): hunts on prey fail as often as in the field, walking and chasing cost energy, and a hunter with enough laid by has less wish to attack. The page says how its body is doing.
+- The diary (`tools/diary.js`): follows chosen creatures from outside and writes down their lives, for docs/stories.
 - Fixed (entry 489): a carried young one was credited, rewarded and made to dream of walking and climbing its own body never did, until one habit could fill its brain (Tetevi walked east to her death). What its body did not do, it no longer learns from.
 - --expect (entry 492, on; the owner's idea): every brain also learns what usually follows from what it does, feels puzzled when that fails, and then decides less sharply. Shown on the page.
 - --walk-out (entry 493, on): an ape that walks beyond the land we watch has left it (gone, fate unknown; listed apart from deaths). Before, it stood against an invisible wall.

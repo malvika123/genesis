@@ -8345,6 +8345,25 @@ water.js: a leopard that had drunk its fill walked toward water as strongly as a
 **Mended:** --walk-out: an ape that walks on has left, with the child it carries, and is listed by name, neither dead nor alive.
 **Found while reading:** when the window moved, remembered water and food moved with it but not danger places, nor where company was last seen, so apes shied from the wrong ground. Mended (a bug, no switch). Tests: tests/walk-out.test.js.
 
+### 494. The hunters never failed, never tired and never went hungry (31 Dec 2026)
+
+**Question** (the owner: "fix everything that is killing the birth to death ratio"). Hunters are the first cause of death. Do they live as real ones do?
+**Method.** `data/findings/494-how-hunters-live/live.js`: seed 11, the real world, 15 days, counted from day 3, one run each. Means over every hunter of the kind; kg eaten is from day 0 and approximate.
+
+| | as it was | hunts fail and cost | and a body with enough wants less | the field |
+|---|---|---|---|---|
+| leopard: tries that kill | 45% | 16% | 16% | 8% and 28% of chases (Kalahari, Bothma & le Riche 1984) |
+| leopard: days between kills | 1.5 | 2.0 | 2.8 | 1.5 and 3 (Kalahari); about 2.4 (Wilmers et al. 2017: 47,470 kJ between kills at 20,029 kJ a day) |
+| leopard: kg eaten a day | 8.7 | 6.4 | 5.4 | 3.5 and 4.9 |
+| hyena: tries that kill | 61% | 25% | 25% | 15-31% on calves; 7 of 143 chases at Kruger |
+| hyena: kg eaten a day | 12.7 | 8.7 | 6.0 | 3.8 (Kruger) |
+| hyena strikes made with the store over 90 of 100 | 100% | 91% | 4% | - |
+
+**What was wrong.** Three things: tries won far too often; walking, chasing and failing cost a hunter nothing; and only a full stomach, never a well-fed body, damped the wish to kill, so they killed several times what they could eat.
+**Built.** `--hunt-record` (`LAWS.hunt`, all three; tests/hunt-record.test.js). A strike at a hominin keeps its own record.
+**Still off.** Both still eat more than real ones, and Homotherium kills an antelope a day: a 200 kg cat with no bigger prey it can manage. Tries went up (leopard 1.5 to 2.2 a day), so hominins may be attacked more, not less: entry 495 measures it.
+**Not claimed:** anything about the hominins. Three attacks on them in 15 days are too few to compare.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

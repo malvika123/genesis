@@ -1,0 +1,12 @@
+a record: {"k":"Homotherium","adult":true,"prey":"Antelope","kg":19,"asleep":false,"young":false,"eating":false,"fear":0.003172107400762701,"hungry":94.42137087442741,"gut":0.09375000000000033,"sinceGulp":12,"hit":false,"wound":false,"tick":292}
+Hyena | at once 29 seen 131 | tries a day 1.27 kills 0.779 share 61% | kg killed a day 29.7 | km a day 7.4 | stomach empty 29% energy 99 under 50 0% | Antelope 264/429, Theropithecus 6/6, Buffalo 0/7, Papio 1/1, Fish 1/1
+Leopard | at once 31 seen 100 | tries a day 1.51 kills 0.679 share 45% | kg killed a day 20.6 | km a day 7.5 | stomach empty 38% energy 97 under 50 0% | Antelope 231/516, Fish 7/10, Buffalo 0/9, Theropithecus 9/14, Papio 2/4, Pig 0/1
+Homotherium | at once 6 seen 51 | tries a day 2.45 kills 1.673 share 68% | kg killed a day 63.4 | km a day 8.2 | stomach empty 50% energy 98 under 50 0% | Antelope 126/181, Theropithecus 0/3, Buffalo 0/1, Papio 1/1
+Dinofelis | at once 8 seen 51 | tries a day 1.81 kills 1.279 share 71% | kg killed a day 48.4 | km a day 8.0 | stomach empty 47% energy 98 under 50 0% | Antelope 116/155, Theropithecus 2/4, Buffalo 0/8
+Sabre-tooth | at once 6 seen 17 | tries a day 1.36 kills 0.805 share 59% | kg killed a day 27.7 | km a day 7.8 | stomach empty 36% energy 99 under 50 0% | Antelope 55/92, Buffalo 0/1
+eaten {"Hyena":5528.974035092374,"Leopard":4023.301019566113,"Dinofelis":2953.0564008534075,"Homotherium":3298.2736384536724,"Sabre-tooth":1079.194571821226,"Person":5.299318127976257} ape-days 300
+Homotherium strikes 186 | stomach over 80% full 0% 30-80% 1% | body store over 90 98% | ate within a day 75% | kills by kg {"25-60":101,"10-25":26}
+Leopard strikes 554 | stomach over 80% full 0% 30-80% 0% | body store over 90 90% | ate within a day 29% | kills by kg {"10-25":84,"25-60":158,"<10":7}
+Dinofelis strikes 167 | stomach over 80% full 0% 30-80% 1% | body store over 90 92% | ate within a day 57% | kills by kg {"25-60":92,"10-25":26}
+Hyena strikes 444 | stomach over 80% full 0% 30-80% 1% | body store over 90 100% | ate within a day 40% | kills by kg {"25-60":212,"10-25":59,"<10":1}
+Sabre-tooth strikes 93 | stomach over 80% full 0% 30-80% 1% | body store over 90 99% | ate within a day 33% | kills by kg {"10-25":19,"25-60":36}

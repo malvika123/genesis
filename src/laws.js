@@ -792,6 +792,13 @@ const LAWS = (() => {
   // (probes, 27 Dec 2026: felt hunger 0.28 at store 44%, stomach half full). Measured instead: stretch only cuts eating once the stomach is
   // well filled, and going short of food dulls the stretch signal itself.
   // What a brain makes of its own doings (entry 492, --expect). No measured figure for wild apes: all three are assumptions with a range.
+  const hunt = {
+    winStalk: v(0.38, 'share of its old chance that a hunter which stalks keeps against prey (not hominins), set so that leopards win about 8-28% of their tries: Kalahari leopards won 8% (males) and 28% (mothers) of chases, and killed 12% and 23% of prey contacted (Bothma & le Riche 1984); the old rule gave 45%. Extinct cats follow the leopard: an assumption', 0.18, 0.62),
+    winPack: v(0.4, 'the same for hyenas: 15% alone, 23% in pairs, 31% in threes and more on wildebeest calves (review: Hayward 2006), and 4.9% of 143 chases of all kinds at Kruger (Henschel thesis); the old rule gave 61%', 0.08, 0.5),
+    reserveFrom: v(85, 'assumption: the store (0-100) above which the body begins to say enough; 100 to 85 is about five days of need, about what the flesh of one antelope lasts a leopard. Direction: body fat damps appetite in mammals through leptin (reviews, search excerpts; none on hunters). Checked against leopards: 47,470 kJ spent between kills at 20,029 kJ a day, about 2.4 days (Wilmers et al. 2017, read)', 70, 95),
+    chaseKm: v(0.3, 'assumption: km run at a strike, there and back; half of hyena chases at Kruger ended within 100 m and 9% passed 1 km (Henschel thesis); leopards rush far less', 0.05, 1),
+    fleshMJ: v(4.8, 'MJ in a kg of raw game flesh (1,140 kcal, as for hominins: entry A37)', 4, 6)
+  };
   const mind = {
     expectSlow: v(200, 'assumption: how many times it does a thing before a new way of its turning out has become the usual (about two waking days of one act)', 50, 1000),
     expectQuick: v(4, 'assumption: over how many tries it feels how a thing is going just now (four 15-minute steps, an hour)', 2, 12),
@@ -933,7 +940,7 @@ const LAWS = (() => {
       1
     )
   };
-  const ALL = { mind, phys, fall, fruitKinds: FRUITKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness, attract, light, nest, inTree, smallGame, sleepStage, strike, herds, hunterHeat, fright, birth, hunger, forage };
+  const ALL = { hunt, mind, phys, fall, fruitKinds: FRUITKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness, attract, light, nest, inTree, smallGame, sleepStage, strike, herds, hunterHeat, fright, birth, hunger, forage };
   // A sensitivity run may set an unknown inside its own range before the laws are frozen (entry 432): globalThis.__LAWSET = { 'inTree.wake': 0 }.
   // Outside its range, or on a number that is not a law entry, it refuses. Frozen afterwards, as always. Normal runs and the page never set it.
   const LS = typeof globalThis !== 'undefined' && globalThis.__LAWSET;

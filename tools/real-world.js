@@ -190,6 +190,7 @@ const ANIMALS = {
   'pass-cd': 96, // the pass-it-by shares (leopard 0.55, hyena 0.03; Hayward) are of kills, not hourly chances: drawn again each hour they fade; a day is an assumption; entry 471
   'thirst-journey': true, // thirsty mammals travel to water they know (sources of water-recall); 1.2-3 km off, 32 of 34 drank in 6 h with it, 18 of 33 without; entry 468
   'expect': true, // a brain knew only how GOOD things turned out, never WHAT to expect, so nothing could puzzle it; 11-month-olds explore what breaks their expectation (Stahl & Feigenson 2015); entry 492
+  'hunt-record': true, // a fault: leopards won 45% of their tries and hyenas 61%, against 8-28% and about 5-31%, and chasing and walking cost them nothing; entry 494
   'walk-out': true, // a fault: where the window could not follow, apes stood against a wall no valley has (Tetevi, two days, to her death); entry 493
   'come-down': true, // reach: apes 10 m up a tree drank from the ground 167 times in 6 days and struck at antelope below; entry 485
   'birth-biology': true, // sex was a bare toss and twins a flat 2%: now the father's X or Y, and two eggs (2.36%) or a split one (0.45%), chimpanzee figures (Ely et al. 2006); entry 484

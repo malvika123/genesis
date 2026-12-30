@@ -675,6 +675,17 @@ bit it was walked back into with no memory.
 | What it does | felt as a sense input where it is (a memory that feeds fear, the brain decides); within 4 squares (1 km), the same inborn pull away as from a hunter in sight, weighed by fear, falling to nothing at 5 squares | **assumption**: the reach; the pull is the existing flight pull, not a new size |
 | Not built | remembering safe sleeping sites as safe (baboons reuse preferred sites but switch after 1-2 nights, every ~45 nights per group, Kenya); hunters avoiding places full of apes | gaps |
 
+## Hunts fail, and cost (31 Dec 2026, entry 494; `--hunt-record`, `LAWS.hunt`)
+
+| What | Value (range) | Evidence, and what is assumed |
+|---|---|---|
+| A stalking hunter's chance at prey | 0.38 of the old (0.18-0.62), giving about 16% of tries | Kalahari leopards: 8% (males) and 28% (mothers) of chases (Bothma & le Riche 1984). Extinct cats follow the leopard: **ASSUMPTION** |
+| A hyena's | 0.40 of the old (0.08-0.5), giving about 25% | 15% alone, 23% in pairs, 31% in threes or more, on wildebeest calves (review); 7 of 143 chases surely killed at Kruger (Henschel thesis). The two disagree; the first is nearer to what is hunted here |
+| Distance run at a strike | 0.3 km (0.05-1) | half of hyena chases ended within 100 m, 9% passed 1 km (Henschel thesis); the average is an **ASSUMPTION** |
+| Cost of moving | 10.7 x kg^-0.316 J per kg per m | running mammals (Taylor et al. 1982). A walking or stalking cat taken the same: **ASSUMPTION** |
+| When the body has enough | from 85 of 100 up, the wish to attack fades | body fat damps appetite in mammals; that it damps hunting, and from where, is an **ASSUMPTION** (70-95) |
+| Strikes at hominins | their chance unchanged | they have their own record (Boesch 1991) |
+
 ## It expects, and is puzzled; and the land has no wall (31 Dec 2026, entries 492-493; `--expect`, `LAWS.mind`, `--walk-out`)
 
 | What | Value (range) | Evidence, and what is assumed |
