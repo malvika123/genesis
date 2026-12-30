@@ -2642,3 +2642,18 @@ persistence (animal temperament studies; human twin estimates of grit, recalled 
 - Hunters' home ranges and scent marks (Rafiq et al. 2020); rival males; how far a female in heat is sensed (entry 480).
 - No distance inside a 250 m square: a leopard at 20 m and one at 240 m look alike to an ape (entry 479).
 - Ate died of thirst 14 km from water knowing of none (entry 479); six hunters died of thirst on days 35-37 (entry 481).
+
+## Every animal's life made true (the owner, 30 Dec 2026: "hominins are not special, everything in this world is special and there for a reason")
+Measured over 4 days (data/findings/483-every-animal/animals.js, small world, seed 11). Each kind: field figures written down first, then built, tested, compared.
+1. **No young.** No hunter, monkey, antelope, buffalo or big plant-eater has any young (share 0.00): the land's animals are all grown. So no calves for hyenas to take, no cubs to feed or guard.
+2. **Hunters never breed, and in entry 481 none died in a year.** Births, cubs, old age, injury.
+3. **Every other plant-eater and monkey starts childless and conceives at once** (35-50% pregnant within 4 days): their waits and seasons.
+4. **Sleep.** Baboons 3.8 h, geladas 4.0 h, colobus 3.7 h a day; compare with wild figures. Hunters 12-14 h.
+5. **Feelings.** Fear stays near 0 in every animal (0.01-0.05), hunters beside them or not; mother and young, loss, play.
+6. **Strength.** Buffalo and the other big plant-eaters hurt nobody; buffalo mob and gore. No hunter ever kills one either (entry 481).
+7. **Hunters' food.** Kill rates against the field; prey chosen by number, not by what can be brought down; home ranges.
+Order: hunters first (they kill most hominins), then antelope and buffalo, then the monkeys, then the rest.
+
+## Birth biology (the owner, 30 Dec 2026)
+- Sex is a coin toss at conception: make it the father's X- or Y-bearing sperm. Twins (a flat 2%) and a mother's death in birth (a flat 1%, more when thin) need causes.
+- Founders: 6 grown females to 8 males; a Gombe community had 13-26 females to 10-13 males (search excerpt).
