@@ -1,0 +1,569 @@
+day 0.0 at 84 15 | mother 0 km | nearest Ekate 0 | within 1 km 22 | food 80 water 85 fear 0.0 missing 0.0 alone 0.0 act 18  up
+day 0.5 at 87 12 | mother 0.6 km | nearest Raa 0 | within 1 km 22 | food 75 water 76 fear 0.0 missing 0.0 alone 0.0 act 11 asleep up
+day 1.0 at 51 59 | mother 0.5 km | nearest Adate 0 | within 1 km 24 | food 72 water 88 fear 0.1 missing 0.0 alone 0.0 act 2  
+day 1.5 at 52 60 | mother 0.6 km | nearest Nalu 0 | within 1 km 23 | food 68 water 80 fear 0.1 missing 0.0 alone 0.0 act 11 asleep up
+day 2.0 at 52 62 | mother 0.6 km | nearest Adate 0 | within 1 km 21 | food 63 water 98 fear 0.2 missing 0.0 alone 0.0 act 4  
+day 2.5 at 49 57 | mother 0.7 km | nearest Mato 0 | within 1 km 18 | food 58 water 88 fear 0.1 missing 0.0 alone 0.0 act 11 asleep up
+day 3.0 at 48 58 | mother 0.6 km | nearest Teluso 0.3 | within 1 km 16 | food 59 water 86 fear 0.5 missing 0.0 alone 0.0 act 1  
+day 3.5 at 50 59 | mother 0 km | nearest Ekate 0 | within 1 km 16 | food 57 water 72 fear 0.1 missing 0.0 alone 0.0 act 11 asleep up
+day 4.0 at 50 59 | mother 0.3 km | nearest Raa 0 | within 1 km 19 | food 54 water 82 fear 0.4 missing 0.0 alone 0.0 act 18  up
+day 4.5 at 52 63 | mother 1.1 km | nearest Ae 0 | within 1 km 9 | food 55 water 90 fear 0.1 missing 0.0 alone 0.0 act 11 asleep up
+FOOD day 5 | whole window: fruit 528 roots 3773
+  Niso     41 M  at 49,58 food 46 | a day: eaten leaf 0.2 fruit 3.1 | km 6.7 awake h 16 eating h 1.1 | fruit within 1, 3, 6 km 7.8 69.3 159.7 good crop 0.6 km | roots 1, 3 11.9 121.4
+  Ekate    36 F  at 50,59 food 36 | a day: eaten fruit 0.9 | km 4.8 awake h 17 eating h 0.3 | fruit within 1, 3, 6 km 8.1 71.5 162 good crop 0.3 km | roots 1, 3 12.3 120.9
+  Teluso   45 M  at 51,59 food 45 | a day: eaten fruit 3.2 | km 8.5 awake h 16 eating h 1.2 | fruit within 1, 3, 6 km 8 73.6 165.2 good crop 0 km | roots 1, 3 12.5 121.1
+  Raa       7 F  at 47,55 food 65 | a day: eaten fruit 6.1 | km 6.4 awake h 14 eating h 0.7 | fruit within 1, 3, 6 km 8.9 62.8 157.3 good crop 0.3 km | roots 1, 3 11.2 123
+  Oa        8 F  at 57,66 food 61 | a day: eaten fruit 5.7 | km 6.9 awake h 16 eating h 0.9 | fruit within 1, 3, 6 km 10.6 72.3 164.4 good crop 0 km | roots 1, 3 12.5 123.8
+  Ae        6 F  at 53,61 food 60 | a day: eaten leaf 0.3 fruit 5.8 | km 5.6 awake h 16 eating h 0.7 | fruit within 1, 3, 6 km 8.7 75.2 166.2 good crop 0.3 km | roots 1, 3 11.9 121.3
+  Tomi      8 M  at 50,59 food 56 | a day: eaten fruit 4.4 leaf 0.2 | km 8.5 awake h 17 eating h 0.9 | fruit within 1, 3, 6 km 8.1 71.5 162 good crop 0.3 km | roots 1, 3 12.3 120.9
+  Toka     10 F  at 55,65 food 50 | a day: eaten leaf 0.6 fruit 4.4 | km 7.8 awake h 16 eating h 0.9 | fruit within 1, 3, 6 km 10 72.7 161.4 good crop 0 km | roots 1, 3 12.1 122.6
+  Omako    14 F  at 46,55 food 65 | a day: eaten fruit 3.2 | km 6.0 awake h 15 eating h 0.8 | fruit within 1, 3, 6 km 8.7 60.4 152.8 good crop 0.4 km | roots 1, 3 11 124.3
+  Saso     14 F  at 46,55 food 55 | a day: eaten leaf 0.2 fruit 2.1 | km 5.1 awake h 16 eating h 0.7 | fruit within 1, 3, 6 km 8.7 60.4 152.8 good crop 0.4 km | roots 1, 3 11 124.3
+  Nalu     24 F  at 53,62 food 50 | a day: eaten leaf 0.1 fruit 3.1 | km 8.9 awake h 16 eating h 0.8 | fruit within 1, 3, 6 km 9 74.6 163.9 good crop 0.4 km | roots 1, 3 11.3 121.7
+  Omie     29 M  at 46,54 food 45 | a day: eaten fruit 2.0 | km 9.6 awake h 16 eating h 0.7 | fruit within 1, 3, 6 km 9.3 61.1 153.3 good crop 0.3 km | roots 1, 3 11.4 124.5
+  Asa      32 F  at 54,62 food 55 | a day: eaten fruit 2.3 | km 8.9 awake h 17 eating h 0.6 | fruit within 1, 3, 6 km 9.3 75 166.4 good crop 0.3 km | roots 1, 3 11.8 121.7
+  Mato     21 M  at 49,58 food 44 | a day: eaten fruit 2.2 | km 9.4 awake h 17 eating h 0.8 | fruit within 1, 3, 6 km 7.8 69.3 159.7 good crop 0.6 km | roots 1, 3 11.9 121.4
+  Dari     18 F  at 47,58 food 44 | a day: eaten fruit 1.9 | km 11.0 awake h 17 eating h 0.5 | fruit within 1, 3, 6 km 8.2 63.4 153.2 good crop 0.4 km | roots 1, 3 12.1 123.1
+  Okote    22 F  at 47,57 food 45 | a day: eaten leaf 0.1 fruit 2.8 | km 9.1 awake h 17 eating h 0.8 | fruit within 1, 3, 6 km 8.6 63.4 155 good crop 0.4 km | roots 1, 3 11.9 123
+  Mimi     33 M  at 49,58 food 49 | a day: eaten fruit 2.8 | km 7.3 awake h 16 eating h 0.9 | fruit within 1, 3, 6 km 7.8 69.3 159.7 good crop 0.6 km | roots 1, 3 11.9 121.4
+  Luri     31 F nursing at 61,67 food 58 | a day: eaten leaf 0.1 fruit 7.4 | km 6.0 awake h 16 eating h 1.9 | fruit within 1, 3, 6 km 10.6 69.7 170.6 good crop 0.3 km | roots 1, 3 12.2 125.2
+  Tevi     30 M  at 45,52 food 58 | a day: eaten leaf 0.1 fruit 3.9 | km 7.5 awake h 16 eating h 1.4 | fruit within 1, 3, 6 km 8.1 55.3 150 good crop 0 km | roots 1, 3 12.7 126.7
+  Nioa     15 F nursing at 53,60 food 53 | a day: eaten fruit 6.1 | km 6.0 awake h 15 eating h 1.8 | fruit within 1, 3, 6 km 7.9 74.4 168.1 good crop 0 km | roots 1, 3 12.3 120.6
+  Rada     19 F expecting at 52,61 food 50 | a day: eaten fruit 5.5 | km 6.4 awake h 16 eating h 1.4 | fruit within 1, 3, 6 km 8.5 73.5 163.5 good crop 0.3 km | roots 1, 3 11.8 120.3
+day 5.0 at 50 59 | mother 0 km | nearest Ekate 0 | within 1 km 11 | food 56 water 94 fear 0.3 missing 0.0 alone 0.0 act 8  up
+day 5.5 at 50 59 | mother 0 km | nearest Ekate 0 | within 1 km 13 | food 54 water 80 fear 0.1 missing 0.0 alone 0.0 act 11 asleep up
+day 6.0 at 52 61 | mother 0.7 km | nearest Rada 0.3 | within 1 km 10 | food 53 water 68 fear 0.3 missing 0.0 alone 0.0 act 8  up
+day 6.5 at 53 60 | mother 0.8 km | nearest Ae 0.3 | within 1 km 8 | food 52 water 56 fear 0.1 missing 0.0 alone 0.0 act 11 asleep up
+day 7.0 at 54 61 | mother 1.1 km | nearest Eo 0.3 | within 1 km 10 | food 54 water 88 fear 0.2 missing 0.0 alone 0.0 act 8  up
+day 7.5 at 52 61 | mother 0.7 km | nearest Ae 0 | within 1 km 10 | food 55 water 66 fear 0.1 missing 0.0 alone 0.0 act 11 asleep up
+day 8.0 at 53 61 | mother 0.9 km | nearest Toka 0.3 | within 1 km 12 | food 56 water 74 fear 0.2 missing 0.0 alone 0.0 act 8  up
+day 8.5 at 53 61 | mother 0.9 km | nearest Eo 0 | within 1 km 8 | food 58 water 58 fear 0.1 missing 0.0 alone 0.0 act 11 asleep up
+day 9.0 at 52 59 | mother 0.5 km | nearest Toka 0.3 | within 1 km 6 | food 58 water 86 fear 0.5 missing 0.0 alone 0.0 act 8  up
+day 9.5 at 54 62 | mother 1.3 km | nearest Asa 0.4 | within 1 km 3 | food 60 water 87 fear 0.1 missing 0.0 alone 0.0 act 11 asleep up
+FOOD day 10 | whole window: fruit 762 roots 3782
+  Niso     41 M  at 47,56 food 37 | a day: eaten fruit 7.6 | km 4.9 awake h 16 eating h 2.6 | fruit within 1, 3, 6 km 10.8 78.3 204.8 good crop 0.3 km | roots 1, 3 11.2 123.2
+  Ekate    37 F  at 49,59 food 36 | a day: eaten fruit 7.1 | km 0.3 awake h 15 eating h 1.9 | fruit within 1, 3, 6 km 9.9 83.4 207.1 good crop 0.4 km | roots 1, 3 12 121.7
+  Teluso   45 M  at 47,53 food 44 | a day: eaten fruit 9.5 | km 3.8 awake h 15 eating h 3.4 | fruit within 1, 3, 6 km 10.8 78 209.8 good crop 0 km | roots 1, 3 11.1 124.5
+  Raa       7 F  at 62,67 food 64 | a day: eaten fruit 9.7 | km 6.7 awake h 15 eating h 1.3 | fruit within 1, 3, 6 km 12.4 89.1 229.3 good crop 0 km | roots 1, 3 12.6 125.6
+  Oa        8 F  at 61,67 food 69 | a day: eaten fruit 9.2 | km 6.7 awake h 14 eating h 1.4 | fruit within 1, 3, 6 km 12.2 91 228.5 good crop 0.3 km | roots 1, 3 12.3 125.5
+  Ae        6 F  at 50,58 food 58 | a day: eaten fruit 9.9 | km 4.5 awake h 15 eating h 1.2 | fruit within 1, 3, 6 km 10.5 86.9 215.1 good crop 0 km | roots 1, 3 12 120.6
+  Tomi      8 M  at 53,61 food 61 | a day: eaten fruit 9.5 | km 2.9 awake h 15 eating h 1.9 | fruit within 1, 3, 6 km 11.5 92 219.2 good crop 0 km | roots 1, 3 11.9 121.3
+  Toka     10 F  at 56,64 food 57 | a day: eaten fruit 11.4 | km 4.4 awake h 14 eating h 2.0 | fruit within 1, 3, 6 km 11.8 93.1 218.2 good crop 0.3 km | roots 1, 3 11.6 122.5
+  Omako    14 F  at 49,58 food 56 | a day: eaten fruit 4.6 | km 6.7 awake h 16 eating h 1.3 | fruit within 1, 3, 6 km 10 84.5 209.7 good crop 0.3 km | roots 1, 3 11.6 121.5
+  Saso     14 F  at 46,50 food 65 | a day: eaten fruit 8.9 meat 0.3 | km 4.7 awake h 15 eating h 2.5 | fruit within 1, 3, 6 km 9.7 71.5 205.9 good crop 0 km | roots 1, 3 12.2 126.2
+  Nalu     24 F  at 50,59 food 46 | a day: eaten fruit 7.7 | km 5.9 awake h 15 eating h 2.0 | fruit within 1, 3, 6 km 11 86.7 212.9 good crop 0.3 km | roots 1, 3 12.4 120.9
+  Omie     29 M  at 45,54 food 44 | a day: eaten fruit 7.1 | km 5.3 awake h 14 eating h 2.5 | fruit within 1, 3, 6 km 10.4 72.6 196.1 good crop 0 km | roots 1, 3 11.4 126
+  Asa      32 F  at 50,59 food 54 | a day: eaten fruit 7.0 | km 6.3 awake h 15 eating h 1.8 | fruit within 1, 3, 6 km 11 86.7 212.9 good crop 0.3 km | roots 1, 3 12.4 120.9
+  Mato     21 M  at 47,56 food 45 | a day: eaten fruit 8.1 | km 4.4 awake h 15 eating h 2.8 | fruit within 1, 3, 6 km 10.8 78.3 204.8 good crop 0.3 km | roots 1, 3 11.2 123.2
+  Dari     18 F expecting at 48,54 food 44 | a day: eaten fruit 8.3 | km 6.1 awake h 15 eating h 2.3 | fruit within 1, 3, 6 km 9.5 79.4 214 good crop 0 km | roots 1, 3 11.5 123.1
+  Okote    22 F expecting at 62,67 food 49 | a day: eaten fruit 10.7 meat 0.0 | km 5.3 awake h 15 eating h 2.8 | fruit within 1, 3, 6 km 12.4 89.1 229.3 good crop 0 km | roots 1, 3 12.6 125.6
+  Mimi     33 M  at 50,58 food 45 | a day: eaten fruit 7.9 | km 5.2 awake h 16 eating h 2.6 | fruit within 1, 3, 6 km 10.5 86.9 215.1 good crop 0 km | roots 1, 3 12 120.6
+  Luri     31 F nursing at 60,68 food 51 | a day: eaten fruit 10.5 | km 6.1 awake h 14 eating h 2.5 | fruit within 1, 3, 6 km 12.2 89.9 226.4 good crop 0 km | roots 1, 3 12.8 125.8
+  Tevi     30 M  at 50,59 food 51 | a day: eaten fruit 6.2 | km 5.1 awake h 16 eating h 2.2 | fruit within 1, 3, 6 km 11 86.7 212.9 good crop 0.3 km | roots 1, 3 12.4 120.9
+  Nioa     15 F nursing at 57,66 food 48 | a day: eaten fruit 10.7 | km 6.2 awake h 14 eating h 2.9 | fruit within 1, 3, 6 km 12.1 91.6 217.5 good crop 0 km | roots 1, 3 12.5 124.1
+  Rada     19 F expecting at 48,57 food 44 | a day: eaten fruit 9.7 | km 2.1 awake h 14 eating h 2.5 | fruit within 1, 3, 6 km 10.2 81.5 207.9 good crop 0 km | roots 1, 3 11.4 122
+day 10.0 at 53 61 | mother 1.1 km | nearest Eo 0.3 | within 1 km 4 | food 61 water 96 fear 0.4 missing 0.0 alone 0.0 act 9  up
+day 10.5 at 52 61 | mother 0.9 km | nearest Omako 0.6 | within 1 km 6 | food 63 water 77 fear 0.2 missing 0.0 alone 0.0 act 11 asleep up
+day 11.0 at 53 62 | mother 0.7 km | nearest Ekate 0.7 | within 1 km 2 | food 63 water 98 fear 0.1 missing 0.0 alone 0.0 act 2  
+day 11.5 at 50 58 | mother 0 km | nearest Ekate 0 | within 1 km 9 | food 64 water 98 fear 0.1 missing 0.0 alone 0.0 act 8  up
+day 12.0 at 50 58 | mother 0.3 km | nearest Ekate 0.3 | within 1 km 4 | food 67 water 94 fear 0.2 missing 0.0 alone 0.0 act 8  up
+day 12.5 at 49 57 | mother 0.4 km | nearest Niso 0.3 | within 1 km 4 | food 66 water 69 fear 0.1 missing 0.0 alone 0.0 act 11 asleep up
+day 13.0 at 45 54 | mother 1.1 km | nearest Mato 0.3 | within 1 km 12 | food 66 water 97 fear 0.1 missing 0.0 alone 0.0 act 5  
+day 13.5 at 46 56 | mother 0.3 km | nearest Niso 0.3 | within 1 km 9 | food 68 water 82 fear 0.2 missing 0.0 alone 0.0 act 11 asleep up
+day 14.0 at 44 54 | mother 0 km | nearest Ekate 0 | within 1 km 11 | food 70 water 96 fear 0.3 missing 0.0 alone 0.0 act 2  
+day 14.5 at 46 46 | mother 0.8 km | nearest Sate 0.6 | within 1 km 3 | food 71 water 82 fear 0.6 missing 0.0 alone 0.0 act 11  up
+FOOD day 15 | whole window: fruit 750 roots 3792
+  Niso     41 M  at 44,55 food 41 | a day: eaten fruit 9.4 | km 3.2 awake h 14 eating h 3.2 | fruit within 1, 3, 6 km 8.8 72.5 195.3 good crop 0.3 km | roots 1, 3 10.5 124.4
+  Ekate    37 F  at 47,49 food 47 | a day: eaten fruit 9.3 | km 2.9 awake h 14 eating h 2.5 | fruit within 1, 3, 6 km 9 76.9 216.7 good crop 0 km | roots 1, 3 12.4 123.7
+  Teluso   45 M  at 46,52 food 45 | a day: eaten fruit 8.2 | km 3.2 awake h 13 eating h 3.0 | fruit within 1, 3, 6 km 9.4 76.1 210.4 good crop 0 km | roots 1, 3 11.8 123.5
+  Raa       7 F  at 73,77 food 76 | a day: eaten fruit 10.8 | km 5.4 awake h 12 eating h 1.7 | fruit within 1, 3, 6 km 13.3 92.1 222.5 good crop 0 km | roots 1, 3 12.5 125.9
+  Oa        8 F  at 53,66 food 73 | a day: eaten fruit 8.9 | km 5.1 awake h 14 eating h 1.5 | fruit within 1, 3, 6 km 10.3 85.9 203.6 good crop 0 km | roots 1, 3 11.9 123.5
+  Ae        6 F  at 47,49 food 70 | a day: eaten fruit 11.4 | km 4.2 awake h 13 eating h 1.6 | fruit within 1, 3, 6 km 9 76.9 216.7 good crop 0 km | roots 1, 3 12.4 123.7
+  Tomi      8 M  at 46,46 food 72 | a day: eaten fruit 9.8 | km 4.5 awake h 13 eating h 2.0 | fruit within 1, 3, 6 km 9.3 72.2 212.3 good crop 0 km | roots 1, 3 13.4 125
+  Toka     10 F  at 55,63 food 68 | a day: eaten fruit 12.0 | km 5.6 awake h 13 eating h 2.3 | fruit within 1, 3, 6 km 10.3 89 217.2 good crop 0 km | roots 1, 3 12.5 123.8
+  Omako    14 F  at 48,59 food 61 | a day: eaten fruit 7.8 | km 6.0 awake h 16 eating h 2.1 | fruit within 1, 3, 6 km 10.7 83.5 207.2 good crop 0.3 km | roots 1, 3 12.4 120.9
+  Saso     14 F  at 49,47 food 71 | a day: eaten fruit 9.3 | km 8.4 awake h 16 eating h 2.5 | fruit within 1, 3, 6 km 10.1 80.3 227.4 good crop 0 km | roots 1, 3 12.8 124
+  Nalu     24 F  at 45,51 food 46 | a day: eaten fruit 8.9 | km 6.4 awake h 15 eating h 2.3 | fruit within 1, 3, 6 km 9.7 73.7 205.9 good crop 0.4 km | roots 1, 3 11.8 125.1
+  Omie     29 M  at 44,51 food 45 | a day: eaten fruit 7.7 | km 5.3 awake h 16 eating h 2.8 | fruit within 1, 3, 6 km 8.5 70.6 199.9 good crop 0.3 km | roots 1, 3 11.9 125.8
+  Asa      32 F  at 44,51 food 45 | a day: eaten fruit 5.3 | km 7.5 awake h 16 eating h 1.4 | fruit within 1, 3, 6 km 8.5 70.6 199.9 good crop 0.3 km | roots 1, 3 11.9 125.8
+  Mato     21 M  at 45,54 food 45 | a day: eaten fruit 8.3 | km 4.7 awake h 14 eating h 2.9 | fruit within 1, 3, 6 km 9.5 75.7 203.2 good crop 0.3 km | roots 1, 3 10.8 124.3
+  Dari     18 F expecting at 48,49 food 43 | a day: eaten fruit 9.9 | km 6.6 awake h 14 eating h 2.7 | fruit within 1, 3, 6 km 9.3 78 222.3 good crop 0 km | roots 1, 3 12.5 122.9
+  Okote    22 F expecting at 73,76 food 63 | a day: eaten fruit 11.1 | km 3.8 awake h 12 eating h 3.0 | fruit within 1, 3, 6 km 12.6 88.4 220.3 good crop 0 km | roots 1, 3 13.1 126.5
+  Mimi     33 M  at 46,51 food 46 | a day: eaten fruit 8.8 root 0.2 | km 4.9 awake h 15 eating h 3.0 | fruit within 1, 3, 6 km 9.9 75 211.6 good crop 0.3 km | roots 1, 3 11.7 123.6
+  Luri     31 F nursing at 55,64 food 54 | a day: eaten fruit 11.2 | km 3.7 awake h 13 eating h 2.9 | fruit within 1, 3, 6 km 10.6 91 214.8 good crop 0.3 km | roots 1, 3 12.4 123.4
+  Tevi     30 M  at 46,52 food 45 | a day: eaten fruit 6.4 | km 4.1 awake h 16 eating h 2.3 | fruit within 1, 3, 6 km 9.4 76.1 210.4 good crop 0 km | roots 1, 3 11.8 123.5
+  Nioa     15 F nursing at 55,63 food 54 | a day: eaten fruit 11.6 | km 2.9 awake h 11 eating h 3.2 | fruit within 1, 3, 6 km 10.3 89 217.2 good crop 0 km | roots 1, 3 12.5 123.8
+  Rada     19 F expecting at 46,57 food 50 | a day: eaten fruit 11.9 | km 3.6 awake h 13 eating h 3.1 | fruit within 1, 3, 6 km 9.5 78.4 202.4 good crop 0.3 km | roots 1, 3 11.1 122
+day 15.0 at 46 46 | mother 0.8 km | nearest Ekate 0.8 | within 1 km 6 | food 72 water 60 fear 0.3 missing 0.0 alone 0.0 act 8  up
+day 15.5 at 48 49 | mother 1 km | nearest Sate 0.4 | within 1 km 7 | food 74 water 66 fear 0.2 missing 0.0 alone 0.0 act 11 asleep up
+day 16.0 at 47 45 | mother 0 km | nearest Ekate 0 | within 1 km 3 | food 73 water 97 fear 0.2 missing 0.0 alone 0.0 act 0  
+day 16.5 at 47 48 | mother 0 km | nearest Ekate 0 | within 1 km 13 | food 73 water 84 fear 0.3 missing 0.0 alone 0.0 act 11 asleep up
+day 17.0 at 53 41 | mother 1.5 km | nearest Ekate 1.5 | within 1 km 0 | food 73 water 92 fear 0.1 missing 0.0 alone 0.0 act 7  
+day 17.5 at 47 45 | mother 0.6 km | nearest Saso 0 | within 1 km 7 | food 72 water 70 fear 0.2 missing 0.0 alone 0.0 act 11 asleep up
+day 18.0 at 48 46 | mother 0.6 km | nearest Mimi 0.4 | within 1 km 6 | food 72 water 98 fear 0.2 missing 0.0 alone 0.0 act 18  up
+day 18.5 at 49 42 | mother 0.4 km | nearest Ekate 0.4 | within 1 km 4 | food 73 water 78 fear 0.1 missing 0.0 alone 0.0 act 11 asleep up
+day 19.0 at 50 45 | mother 0.9 km | nearest Saso 0.4 | within 1 km 3 | food 75 water 65 fear 0.2 missing 0.0 alone 0.0 act 11 asleep 
+day 19.5 at 50 45 | mother 0.7 km | nearest Ekate 0.7 | within 1 km 3 | food 76 water 90 fear 0.1 missing 0.0 alone 0.0 act 11 asleep up
+FOOD day 20 | whole window: fruit 739 roots 3799
+  Niso     41 M  at 45,58 food 46 | a day: eaten fruit 8.8 | km 2.4 awake h 13 eating h 3.0 | fruit within 1, 3, 6 km 9.9 79.9 199.2 good crop 0.3 km | roots 1, 3 11.7 121.8
+  Ekate    37 F  at 50,40 food 58 | a day: eaten fruit 10.2 | km 1.7 awake h 15 eating h 2.9 | fruit within 1, 3, 6 km 11.9 86.1 220.9 good crop 0 km | roots 1, 3 12.6 125.3
+  Teluso   45 M  at 45,58 food 40 | a day: eaten fruit 7.7 | km 2.4 awake h 16 eating h 2.8 | fruit within 1, 3, 6 km 9.9 79.9 199.2 good crop 0.3 km | roots 1, 3 11.7 121.8
+  Raa       7 F  at 68,73 food 80 | a day: eaten fruit 9.4 | km 2.6 awake h 15 eating h 1.1 | fruit within 1, 3, 6 km 11.1 80.7 217.2 good crop 0 km | roots 1, 3 13.9 128.3
+  Oa        8 F  at 61,69 food 79 | a day: eaten fruit 8.4 | km 2.4 awake h 14 eating h 1.4 | fruit within 1, 3, 6 km 11.1 81.2 220.2 good crop 0.3 km | roots 1, 3 12.7 128.6
+  Ae        6 F  at 42,50 food 80 | a day: eaten fruit 10.8 | km 2.8 awake h 12 eating h 1.4 | fruit within 1, 3, 6 km 7.5 67.5 196.6 good crop 0.3 km | roots 1, 3 12.3 126.5
+  Tomi      8 M  at 51,40 food 78 | a day: eaten fruit 10.1 | km 5.6 awake h 15 eating h 2.0 | fruit within 1, 3, 6 km 11.8 86.3 222 good crop 0.3 km | roots 1, 3 12.4 124.7
+  Toka     10 F  at 60,68 food 80 | a day: eaten fruit 11.5 | km 3.2 awake h 12 eating h 2.3 | fruit within 1, 3, 6 km 11.1 80.8 219.7 good crop 0.3 km | roots 1, 3 12.6 128
+  Omako    14 F  at 44,49 food 57 | a day: eaten fruit 5.1 | km 5.6 awake h 15 eating h 1.4 | fruit within 1, 3, 6 km 7.6 72 207.8 good crop 0.5 km | roots 1, 3 12.4 124.8
+  Saso     14 F  at 45,47 food 64 | a day: eaten fruit 5.9 | km 4.6 awake h 15 eating h 1.6 | fruit within 1, 3, 6 km 8.5 73.9 214 good crop 0.3 km | roots 1, 3 12.7 124
+  Nalu     24 F  at 42,50 food 46 | a day: eaten fruit 8.7 | km 6.9 awake h 15 eating h 2.3 | fruit within 1, 3, 6 km 7.5 67.5 196.6 good crop 0.3 km | roots 1, 3 12.3 126.5
+  Omie     29 M  at 43,49 food 46 | a day: eaten fruit 7.8 | km 3.6 awake h 14 eating h 2.8 | fruit within 1, 3, 6 km 7.3 68.9 202.2 good crop 0.3 km | roots 1, 3 12.5 125.8
+  Asa      32 F expecting at 46,46 food 44 | a day: eaten fruit 7.4 | km 6.8 awake h 16 eating h 1.9 | fruit within 1, 3, 6 km 8.9 76.3 219 good crop 0.3 km | roots 1, 3 12.7 124.5
+  Mato     21 M  at 43,49 food 48 | a day: eaten fruit 8.6 leaf 0.1 | km 4.5 awake h 14 eating h 3.0 | fruit within 1, 3, 6 km 7.3 68.9 202.2 good crop 0.3 km | roots 1, 3 12.5 125.8
+  Dari     18 F expecting at 46,49 food 52 | a day: eaten fruit 9.2 leaf 0.6 | km 3.3 awake h 12 eating h 3.1 | fruit within 1, 3, 6 km 7.8 76.2 217.5 good crop 0 km | roots 1, 3 12.5 123.2
+  Okote    22 F expecting at 69,73 food 68 | a day: eaten fruit 10.0 | km 2.8 awake h 15 eating h 2.5 | fruit within 1, 3, 6 km 10.3 79.3 213.8 good crop 0 km | roots 1, 3 14.4 129.3
+  Mimi     33 M  at 45,48 food 47 | a day: eaten fruit 8.4 leaf 0.1 | km 4.3 awake h 14 eating h 2.9 | fruit within 1, 3, 6 km 7.8 74.2 213.3 good crop 0.3 km | roots 1, 3 12.7 124.1
+  Luri     31 F nursing at 61,66 food 51 | a day: eaten fruit 9.5 | km 2.4 awake h 12 eating h 2.4 | fruit within 1, 3, 6 km 9.9 74.2 218 good crop 0.3 km | roots 1, 3 13.4 130.1
+  Tevi     30 M  at 46,45 food 46 | a day: eaten fruit 7.4 | km 5.0 awake h 17 eating h 2.6 | fruit within 1, 3, 6 km 9.5 75.9 218.4 good crop 0 km | roots 1, 3 12.9 124.7
+  Nioa     15 F nursing at 52,66 food 58 | a day: eaten fruit 11.4 | km 2.7 awake h 12 eating h 3.1 | fruit within 1, 3, 6 km 10.4 86.3 202.3 good crop 0 km | roots 1, 3 12 124.3
+  Rada     19 F expecting at 47,48 food 53 | a day: eaten fruit 10.3 leaf 0.5 | km 3.7 awake h 13 eating h 3.1 | fruit within 1, 3, 6 km 8.3 78.4 222.9 good crop 0.3 km | roots 1, 3 12.7 123.8
+day 20.0 at 51 40 | mother 0.3 km | nearest Ekate 0.3 | within 1 km 1 | food 78 water 100 fear 0.1 missing 0.0 alone 0.0 act 10  
+day 20.1 at 52 38 | mother 0.7 km | nearest Ekate 0.7 | within 1 km 1 | food 78 water 100 fear 0.1 missing 0.0 alone 0.0 act 10  
+day 20.3 at 53 40 | mother 0.8 km | nearest Ekate 0.8 | within 1 km 1 | food 78 water 95 fear 0.4 missing 0.0 alone 0.0 act 9  up
+day 20.4 at 53 40 | mother 0.8 km | nearest Ekate 0.8 | within 1 km 1 | food 79 water 89 fear 0.3 missing 0.0 alone 0.0 act 11 asleep up
+day 20.5 at 53 40 | mother 0.8 km | nearest Ekate 0.8 | within 1 km 1 | food 80 water 86 fear 0.2 missing 0.0 alone 0.0 act 11 asleep up
+day 20.6 at 53 40 | mother 0.8 km | nearest Ekate 0.8 | within 1 km 1 | food 80 water 81 fear 0.1 missing 0.0 alone 0.0 act 8  up
+day 20.8 at 53 40 | mother 0.8 km | nearest Ekate 0.8 | within 1 km 1 | food 79 water 76 fear 0.3 missing 0.0 alone 0.0 act 8  up
+day 20.9 at 54 39 | mother 1 km | nearest Ekate 1 | within 1 km 1 | food 78 water 91 fear 0.4 missing 0.0 alone 0.0 act 18  up
+day 21.0 at 53 39 | mother 1 km | nearest Ekate 1 | within 1 km 1 | food 79 water 98 fear 0.2 missing 0.0 alone 0.0 act 11 asleep 
+day 21.1 at 53 39 | mother 1.3 km | nearest Ekate 1.3 | within 1 km 0 | food 80 water 87 fear 0.2 missing 0.0 alone 0.0 act 11 asleep 
+day 21.3 at 51 39 | mother 0.8 km | nearest Ekate 0.8 | within 1 km 1 | food 81 water 99 fear 0.3 missing 0.0 alone 0.0 act 7  
+day 21.4 at 51 37 | mother 1.1 km | nearest Ekate 1.1 | within 1 km 0 | food 81 water 92 fear 0.3 missing 0.0 alone 0.0 act 11 asleep up
+day 21.5 at 51 37 | mother 1.1 km | nearest Ekate 1.1 | within 1 km 0 | food 82 water 88 fear 0.2 missing 0.0 alone 0.0 act 11 asleep up
+day 21.6 at 51 37 | mother 1.1 km | nearest Ekate 1.1 | within 1 km 0 | food 82 water 100 fear 0.2 missing 0.0 alone 0.1 act 10  
+day 21.8 at 51 36 | mother 1.3 km | nearest Ekate 1.3 | within 1 km 0 | food 82 water 100 fear 0.2 missing 0.0 alone 0.1 act 9  up
+day 21.9 at 53 35 | mother 2.2 km | nearest Ekate 2.2 | within 1 km 0 | food 82 water 100 fear 0.2 missing 0.0 alone 0.0 act 5  
+day 22.0 at 54 36 | mother 1.5 km | nearest Ekate 1.5 | within 1 km 0 | food 82 water 95 fear 0.3 missing 0.0 alone 0.0 act 9  
+day 22.1 at 51 38 | mother 0.5 km | nearest Ekate 0.5 | within 1 km 2 | food 83 water 85 fear 0.5 missing 0.0 alone 0.0 act 18  up
+day 22.3 at 50 39 | mother 0 km | nearest Ekate 0 | within 1 km 2 | food 83 water 97 fear 0.3 missing 0.0 alone 0.0 act 8  up
+day 22.4 at 50 39 | mother 0 km | nearest Ekate 0 | within 1 km 2 | food 84 water 92 fear 0.1 missing 0.0 alone 0.0 act 11 asleep up
+day 22.5 at 50 39 | mother 0 km | nearest Ekate 0 | within 1 km 2 | food 83 water 88 fear 0.1 missing 0.0 alone 0.0 act 11 asleep up
+day 22.6 at 50 39 | mother 0 km | nearest Ekate 0 | within 1 km 2 | food 82 water 99 fear 0.1 missing 0.0 alone 0.0 act 9  up
+day 22.8 at 50 39 | mother 0 km | nearest Ekate 0 | within 1 km 2 | food 83 water 95 fear 0.1 missing 0.0 alone 0.0 act 8  up
+day 22.9 at 52 41 | mother 0.3 km | nearest Ekate 0.3 | within 1 km 2 | food 82 water 97 fear 0.4 missing 0.0 alone 0.0 act 8  up
+day 23.0 at 51 40 | mother 0.6 km | nearest Saso 0.4 | within 1 km 2 | food 82 water 94 fear 0.3 missing 0.0 alone 0.0 act 7  
+day 23.1 at 49 41 | mother 1.1 km | nearest Saso 0.3 | within 1 km 1 | food 83 water 89 fear 0.3 missing 0.0 alone 0.0 act 18  up
+day 23.3 at 52 38 | mother 0.3 km | nearest Ekate 0.3 | within 1 km 2 | food 83 water 83 fear 0.3 missing 0.0 alone 0.0 act 11 asleep up
+day 23.4 at 52 38 | mother 0.3 km | nearest Ekate 0.3 | within 1 km 2 | food 82 water 79 fear 0.1 missing 0.0 alone 0.0 act 11 asleep up
+day 23.5 at 52 38 | mother 0.3 km | nearest Ekate 0.3 | within 1 km 2 | food 82 water 72 fear 0.1 missing 0.0 alone 0.0 act 11 asleep up
+day 23.6 at 52 38 | mother 0.3 km | nearest Ekate 0.3 | within 1 km 2 | food 81 water 90 fear 0.1 missing 0.0 alone 0.0 act 9  up
+day 23.8 at 52 38 | mother 0.3 km | nearest Ekate 0.3 | within 1 km 2 | food 81 water 85 fear 0.3 missing 0.0 alone 0.0 act 8  up
+day 23.9 at 52 38 | mother 1.1 km | nearest Saso 0.8 | within 1 km 1 | food 81 water 99 fear 0.1 missing 0.0 alone 0.0 act 3  
+day 24.0 at 55 33 | mother 0.6 km | nearest Ekate 0.6 | within 1 km 1 | food 79 water 97 fear 0.0 missing 0.0 alone 0.0 act 9  
+day 24.1 at 54 32 | mother 0.6 km | nearest Ekate 0.6 | within 1 km 1 | food 81 water 97 fear 0.1 missing 0.0 alone 0.0 act 11 asleep 
+day 24.3 at 54 32 | mother 0.6 km | nearest Ekate 0.6 | within 1 km 1 | food 80 water 93 fear 0.1 missing 0.0 alone 0.0 act 11 asleep 
+day 24.4 at 53 32 | mother 0.4 km | nearest Ekate 0.4 | within 1 km 1 | food 81 water 94 fear 0.1 missing 0.0 alone 0.0 act 8  up
+day 24.5 at 53 32 | mother 0.4 km | nearest Ekate 0.4 | within 1 km 1 | food 82 water 89 fear 0.1 missing 0.0 alone 0.0 act 11 asleep up
+day 24.6 at 53 32 | mother 0.4 km | nearest Ekate 0.4 | within 1 km 1 | food 83 water 85 fear 0.1 missing 0.0 alone 0.0 act 11 asleep up
+day 24.8 at 53 32 | mother 0.4 km | nearest Ekate 0.4 | within 1 km 1 | food 83 water 82 fear 0.1 missing 0.0 alone 0.0 act 8  up
+day 24.9 at 54 27 | mother 0.8 km | nearest Ekate 0.8 | within 1 km 1 | food 83 water 98 fear 0.3 missing 0.0 alone 0.0 act 4  
+FOOD day 25 | whole window: fruit 675 roots 3809
+  Niso     41 M  at 47,67 food 53 | a day: eaten fruit 10.6 | km 1.3 awake h 14 eating h 3.6 | fruit within 1, 3, 6 km 10.3 82.8 198.6 good crop 0.3 km | roots 1, 3 12 120.9
+  Ekate    37 F  at 54,34 food 65 | a day: eaten fruit 8.9 | km 3.1 awake h 14 eating h 2.5 | fruit within 1, 3, 6 km 12 93.3 216.5 good crop 0.3 km | roots 1, 3 12 125.9
+  Teluso   45 M  at 45,64 food 47 | a day: eaten fruit 9.7 | km 1.7 awake h 15 eating h 3.5 | fruit within 1, 3, 6 km 10.1 79.7 198.7 good crop 0 km | roots 1, 3 12 121.2
+  Raa       7 F  at 68,88 food 81 | a day: eaten fruit 8.1 | km 2.6 awake h 14 eating h 1.0 | fruit within 1, 3, 6 km 10.9 92.8 228.3 good crop 0 km | roots 1, 3 13.4 127
+  Oa        8 F  at 52,72 food 82 | a day: eaten fruit 9.1 | km 3.9 awake h 15 eating h 1.6 | fruit within 1, 3, 6 km 9.5 83.8 200 good crop 0.3 km | roots 1, 3 12.6 125
+  Ae        6 F  at 42,59 food 88 | a day: eaten fruit 10.3 | km 2.9 awake h 13 eating h 1.4 | fruit within 1, 3, 6 km 9.6 72.1 194.1 good crop 0 km | roots 1, 3 10.9 125.1
+  Tomi      8 M  at 57,29 food 81 | a day: eaten fruit 9.1 | km 7.0 awake h 15 eating h 2.1 | fruit within 1, 3, 6 km 11.9 94.9 226.8 good crop 0 km | roots 1, 3 11.6 126.2
+  Toka     10 F  at 64,77 food 78 | a day: eaten fruit 8.8 | km 4.7 awake h 15 eating h 1.8 | fruit within 1, 3, 6 km 10.2 76.1 215.2 good crop 0.3 km | roots 1, 3 13.8 128.9
+  Omako    14 F  at 44,53 food 50 | a day: eaten fruit 5.5 | km 9.5 awake h 17 eating h 1.4 | fruit within 1, 3, 6 km 7.4 72.2 207.9 good crop 0.5 km | roots 1, 3 12.7 124.3
+  Saso     14 F  at 47,52 food 67 | a day: eaten fruit 8.1 | km 6.2 awake h 15 eating h 2.1 | fruit within 1, 3, 6 km 8.9 77.4 220.6 good crop 0 km | roots 1, 3 12.7 125.2
+  Nalu     24 F  at 42,59 food 63 | a day: eaten fruit 11.9 | km 3.2 awake h 14 eating h 3.1 | fruit within 1, 3, 6 km 9.6 72.1 194.1 good crop 0 km | roots 1, 3 10.9 125.1
+  Omie     29 M  at 44,53 food 46 | a day: eaten fruit 7.7 | km 4.5 awake h 15 eating h 2.7 | fruit within 1, 3, 6 km 7.4 72.2 207.9 good crop 0.5 km | roots 1, 3 12.7 124.3
+  Asa      32 F expecting at 47,49 food 45 | a day: eaten fruit 8.5 leaf 0.4 | km 3.8 awake h 13 eating h 2.4 | fruit within 1, 3, 6 km 10.7 77 218.6 good crop 0 km | roots 1, 3 12.5 125.7
+  Mato     21 M  at 44,53 food 46 | a day: eaten fruit 8.3 leaf 0.2 | km 5.0 awake h 15 eating h 3.0 | fruit within 1, 3, 6 km 7.4 72.2 207.9 good crop 0.5 km | roots 1, 3 12.7 124.3
+  Dari     18 F expecting at 44,51 food 63 | a day: eaten fruit 10.5 leaf 0.5 | km 3.2 awake h 14 eating h 3.1 | fruit within 1, 3, 6 km 8.2 71.3 207.5 good crop 0 km | roots 1, 3 13.4 125.5
+  Okote    22 F expecting at 70,87 food 72 | a day: eaten fruit 9.8 | km 3.7 awake h 14 eating h 2.8 | fruit within 1, 3, 6 km 12.8 96.3 220.1 good crop 0.3 km | roots 1, 3 12.6 125.2
+  Mimi     33 M  at 44,53 food 46 | a day: eaten fruit 8.5 leaf 0.1 | km 4.9 awake h 15 eating h 2.9 | fruit within 1, 3, 6 km 7.4 72.2 207.9 good crop 0.5 km | roots 1, 3 12.7 124.3
+  Luri     31 F nursing at 52,72 food 54 | a day: eaten fruit 11.6 | km 2.1 awake h 13 eating h 3.3 | fruit within 1, 3, 6 km 9.5 83.8 200 good crop 0.3 km | roots 1, 3 12.6 125
+  Tevi     30 M  at 46,49 food 43 | a day: eaten fruit 6.3 | km 3.9 awake h 15 eating h 2.3 | fruit within 1, 3, 6 km 10.4 76.2 215.6 good crop 0 km | roots 1, 3 13.2 125.8
+  Nioa     15 F nursing at 52,72 food 61 | a day: eaten fruit 11.0 | km 2.4 awake h 13 eating h 3.1 | fruit within 1, 3, 6 km 9.5 83.8 200 good crop 0.3 km | roots 1, 3 12.6 125
+  Rada     19 F expecting at 41,60 food 57 | a day: eaten fruit 12.3 | km 4.3 awake h 14 eating h 3.8 | fruit within 1, 3, 6 km 9.9 71 186.6 good crop 0.3 km | roots 1, 3 11 125.2
+day 25.0 at 57 29 | mother 1.5 km | nearest Ekate 1.5 | within 1 km 0 | food 81 water 98 fear 0.3 missing 0.0 alone 0.0 act 18  up
+day 25.1 at 57 29 | mother 0.4 km | nearest Ekate 0.4 | within 1 km 1 | food 82 water 100 fear 0.5 missing 0.0 alone 0.0 act 10  
+day 25.3 at 57 26 | mother 0 km | nearest Ekate 0 | within 1 km 1 | food 82 water 95 fear 0.3 missing 0.0 alone 0.0 act 8  up
+day 25.4 at 57 26 | mother 0 km | nearest Ekate 0 | within 1 km 1 | food 83 water 93 fear 0.4 missing 0.0 alone 0.0 act 11 asleep up
+day 25.5 at 57 26 | mother 0 km | nearest Ekate 0 | within 1 km 1 | food 82 water 87 fear 0.1 missing 0.0 alone 0.0 act 11 asleep up
+day 25.6 at 57 26 | mother 0 km | nearest Ekate 0 | within 1 km 1 | food 82 water 83 fear 0.1 missing 0.0 alone 0.1 act 8  up
+day 25.8 at 57 26 | mother 0 km | nearest Ekate 0 | within 1 km 1 | food 80 water 77 fear 0.2 missing 0.0 alone 0.1 act 8  up
+day 25.9 at 60 26 | mother 0.8 km | nearest Ekate 0.8 | within 1 km 1 | food 80 water 100 fear 0.1 missing 0.0 alone 0.0 act 9  
+day 26.0 at 60 27 | mother 0.8 km | nearest Ekate 0.8 | within 1 km 1 | food 80 water 96 fear 0.1 missing 0.0 alone 0.0 act 2  
+day 26.1 at 60 26 | mother 1.1 km | nearest Ekate 1.1 | within 1 km 0 | food 80 water 91 fear 0.1 missing 0.0 alone 0.0 act 2  
+day 26.3 at 59 25 | mother 1.3 km | nearest Ekate 1.3 | within 1 km 0 | food 80 water 88 fear 0.1 missing 0.0 alone 0.0 act 11 asleep 
+day 26.4 at 59 25 | mother 1.3 km | nearest Ekate 1.3 | within 1 km 0 | food 81 water 84 fear 0.1 missing 0.0 alone 0.0 act 11 asleep 
+day 26.5 at 59 25 | mother 1.3 km | nearest Ekate 1.3 | within 1 km 0 | food 81 water 98 fear 0.2 missing 0.0 alone 0.0 act 8  up
+day 26.6 at 59 25 | mother 1.3 km | nearest Ekate 1.3 | within 1 km 0 | food 81 water 96 fear 0.1 missing 0.0 alone 0.1 act 8  up
+day 26.8 at 59 25 | mother 1.3 km | nearest Ekate 1.3 | within 1 km 0 | food 81 water 94 fear 0.1 missing 0.0 alone 0.1 act 11 asleep up
+day 26.9 at 59 25 | mother 1.3 km | nearest Ekate 1.3 | within 1 km 0 | food 82 water 90 fear 0.1 missing 0.0 alone 0.1 act 11 asleep up
+day 27.0 at 60 22 | mother 1.3 km | nearest Ekate 1.3 | within 1 km 0 | food 81 water 100 fear 0.1 missing 0.0 alone 0.1 act 7  
+day 27.1 at 60 22 | mother 1.3 km | nearest Ekate 1.3 | within 1 km 0 | food 82 water 98 fear 0.1 missing 0.0 alone 0.0 act 7  
+day 27.3 at 61 22 | mother 1.5 km | nearest Ekate 1.5 | within 1 km 0 | food 82 water 99 fear 0.2 missing 0.0 alone 0.1 act 3  
+day 27.4 at 62 19 | mother 2.1 km | nearest Ekate 2.1 | within 1 km 0 | food 82 water 94 fear 0.1 missing 0.0 alone 0.1 act 11 asleep up
+day 27.5 at 62 19 | mother 2.1 km | nearest Ekate 2.1 | within 1 km 0 | food 83 water 87 fear 0.1 missing 0.0 alone 0.1 act 11 asleep up
+day 27.6 at 62 19 | mother 2.1 km | nearest Ekate 2.1 | within 1 km 0 | food 82 water 97 fear 0.1 missing 0.0 alone 0.1 act 8  up
+day 27.8 at 62 19 | mother 2.1 km | nearest Ekate 2.1 | within 1 km 0 | food 82 water 95 fear 0.1 missing 0.0 alone 0.1 act 9  up
+day 27.9 at 66 19 | mother 2.9 km | nearest Ekate 2.9 | within 1 km 0 | food 83 water 91 fear 0.1 missing 0.0 alone 0.1 act 6  
+day 28.0 at 67 16 | mother 3.7 km | nearest Ekate 3.7 | within 1 km 0 | food 83 water 98 fear 0.3 missing 0.0 alone 0.2 act 11 asleep up
+day 28.1 at 67 16 | mother 3.7 km | nearest Ekate 3.7 | within 1 km 0 | food 84 water 94 fear 0.3 missing 0.0 alone 0.2 act 8  up
+day 28.3 at 67 17 | mother 3.6 km | nearest Ekate 3.6 | within 1 km 0 | food 84 water 98 fear 0.2 missing 0.0 alone 0.2 act 11 asleep up
+day 28.4 at 67 17 | mother 3.6 km | nearest Ekate 3.6 | within 1 km 0 | food 85 water 94 fear 0.1 missing 0.0 alone 0.2 act 11 asleep up
+day 28.5 at 67 17 | mother 3.6 km | nearest Ekate 3.6 | within 1 km 0 | food 84 water 98 fear 0.3 missing 0.0 alone 0.2 act 18  up
+day 28.6 at 67 18 | mother 3.4 km | nearest Ekate 3.4 | within 1 km 0 | food 84 water 100 fear 0.2 missing 0.1 alone 0.2 act 10  
+day 28.8 at 66 18 | mother 3.2 km | nearest Ekate 3.2 | within 1 km 0 | food 84 water 100 fear 0.3 missing 0.1 alone 0.3 act 10  
+day 28.9 at 66 17 | mother 3.4 km | nearest Ekate 3.4 | within 1 km 0 | food 85 water 98 fear 0.2 missing 0.1 alone 0.3 act 6  
+day 29.0 at 68 17 | mother 3.4 km | nearest Ekate 3.4 | within 1 km 0 | food 85 water 96 fear 0.3 missing 0.1 alone 0.3 act 11 asleep 
+day 29.1 at 73 15 | mother 4.7 km | nearest Ekate 4.7 | within 1 km 0 | food 86 water 90 fear 0.2 missing 0.1 alone 0.3 act 11 asleep up
+day 29.3 at 73 15 | mother 4.7 km | nearest Ekate 4.7 | within 1 km 0 | food 86 water 86 fear 0.1 missing 0.1 alone 0.3 act 11 asleep up
+day 29.4 at 73 15 | mother 4.7 km | nearest Ekate 4.7 | within 1 km 0 | food 86 water 82 fear 0.1 missing 0.2 alone 0.3 act 11 asleep up
+day 29.5 at 73 15 | mother 4.7 km | nearest Ekate 4.7 | within 1 km 0 | food 86 water 79 fear 0.1 missing 0.2 alone 0.4 act 8  up
+day 29.6 at 73 15 | mother 4.7 km | nearest Ekate 4.7 | within 1 km 0 | food 86 water 73 fear 0.1 missing 0.2 alone 0.4 act 8  up
+day 29.8 at 73 15 | mother 4.7 km | nearest Ekate 4.7 | within 1 km 0 | food 85 water 70 fear 0.1 missing 0.2 alone 0.4 act 11 asleep up
+day 29.9 at 73 15 | mother 4.7 km | nearest Ekate 4.7 | within 1 km 0 | food 84 water 66 fear 0.1 missing 0.2 alone 0.4 act 11 asleep up
+FOOD day 30 | whole window: fruit 672 roots 3818
+  Niso     41 M  at 42,59 food 58 | a day: eaten fruit 10.3 | km 2.6 awake h 13 eating h 3.6 | fruit within 1, 3, 6 km 8.9 70.8 188.6 good crop 0.4 km | roots 1, 3 10.9 125.2
+  Ekate    37 F  at 56,26 food 53 | a day: eaten fruit 9.3 | km 1.2 awake h 15 eating h 2.5 | fruit within 1, 3, 6 km 11.7 89.6 220 good crop 0 km | roots 1, 3 12.2 127.2
+  Teluso   45 M  at 41,58 food 48 | a day: eaten fruit 8.9 leaf 0.1 | km 3.8 awake h 13 eating h 3.3 | fruit within 1, 3, 6 km 8.4 68.4 184.5 good crop 0.3 km | roots 1, 3 11.2 126.4
+  Raa       7 F  at 71,86 food 94 | a day: eaten fruit 11.1 | km 4.4 awake h 15 eating h 1.7 | fruit within 1, 3, 6 km 13.2 94.5 211.3 good crop 0 km | roots 1, 3 12.9 124.8
+  Oa        8 F  at 55,71 food 83 | a day: eaten fruit 7.5 | km 3.5 awake h 15 eating h 1.2 | fruit within 1, 3, 6 km 8.2 81.4 202.7 good crop 0.5 km | roots 1, 3 13.1 126.1
+  Ae        6 F  at 45,63 food 93 | a day: eaten fruit 10.5 | km 4.6 awake h 14 eating h 1.9 | fruit within 1, 3, 6 km 10.2 77.8 193.9 good crop 0 km | roots 1, 3 12.1 121.5
+  Tomi      8 M  at 72,15 food 84 | a day: eaten fruit 9.1 | km 5.3 awake h 14 eating h 1.9 | fruit within 1, 3, 6 km 13.2 98.8 193.9 good crop 0 km | roots 1, 3 12.3 122.5
+  Toka     10 F  at 69,81 food 81 | a day: eaten fruit 10.0 | km 4.4 awake h 15 eating h 1.9 | fruit within 1, 3, 6 km 10.5 81.1 207.8 good crop 0.5 km | roots 1, 3 13.6 127.8
+  Omako    14 F  at 42,59 food 59 | a day: eaten fruit 8.7 leaf 0.1 | km 7.5 awake h 15 eating h 2.4 | fruit within 1, 3, 6 km 8.9 70.8 188.6 good crop 0.4 km | roots 1, 3 10.9 125.2
+  Saso     14 F  at 41,60 food 62 | a day: eaten fruit 7.5 leaf 0.5 | km 5.0 awake h 14 eating h 2.3 | fruit within 1, 3, 6 km 8.2 67.7 181.4 good crop 0.3 km | roots 1, 3 10.6 125.3
+  Nalu     24 F  at 44,62 food 74 | a day: eaten fruit 9.4 | km 3.8 awake h 12 eating h 2.5 | fruit within 1, 3, 6 km 9.2 75.9 191.4 good crop 0 km | roots 1, 3 11.4 122.3
+  Omie     29 M  at 40,62 food 49 | a day: eaten fruit 9.5 | km 4.6 awake h 15 eating h 3.4 | fruit within 1, 3, 6 km 8.6 63.2 172.3 good crop 0.3 km | roots 1, 3 12.1 125.9
+  Asa      32 F expecting at 44,51 food 57 | a day: eaten fruit 10.7 | km 4.2 awake h 14 eating h 2.8 | fruit within 1, 3, 6 km 7.6 69.8 203.3 good crop 0.3 km | roots 1, 3 13.1 125.6
+  Mato     21 M  at 43,57 food 53 | a day: eaten fruit 9.7 | km 3.4 awake h 13 eating h 3.4 | fruit within 1, 3, 6 km 7.8 70.7 195.7 good crop 0 km | roots 1, 3 11.9 124.4
+  Dari     18 F expecting at 47,51 food 71 | a day: eaten fruit 9.7 | km 4.1 awake h 14 eating h 2.9 | fruit within 1, 3, 6 km 8.7 75.2 215.9 good crop 0.3 km | roots 1, 3 12.7 125.5
+  Okote    22 F expecting at 71,84 food 75 | a day: eaten fruit 9.3 | km 5.1 awake h 14 eating h 2.6 | fruit within 1, 3, 6 km 12.3 89.2 207.2 good crop 0.3 km | roots 1, 3 13.1 125.1
+  Mimi     33 M  at 42,59 food 51 | a day: eaten fruit 9.4 leaf 0.8 | km 2.9 awake h 13 eating h 3.6 | fruit within 1, 3, 6 km 8.9 70.8 188.6 good crop 0.4 km | roots 1, 3 10.9 125.2
+  Luri     31 F nursing at 53,72 food 58 | a day: eaten fruit 11.5 | km 3.2 awake h 13 eating h 3.1 | fruit within 1, 3, 6 km 8.9 80.1 196.7 good crop 0.5 km | roots 1, 3 13.1 126.4
+  Tevi     30 M  at 42,62 food 50 | a day: eaten fruit 8.4 | km 4.0 awake h 15 eating h 3.0 | fruit within 1, 3, 6 km 9.5 69.9 183.5 good crop 0.4 km | roots 1, 3 11.5 124
+  Nioa     15 F nursing at 52,69 food 64 | a day: eaten fruit 11.3 | km 2.5 awake h 12 eating h 3.4 | fruit within 1, 3, 6 km 8.6 84.3 198.5 good crop 0.3 km | roots 1, 3 12.5 124.3
+  Rada     19 F expecting at 44,63 food 64 | a day: eaten fruit 11.7 | km 2.4 awake h 12 eating h 3.8 | fruit within 1, 3, 6 km 9.5 75.5 189.2 good crop 0 km | roots 1, 3 11.8 122.4
+day 30.0 at 72 15 | mother 4.9 km | nearest Ekate 4.9 | within 1 km 0 | food 84 water 82 fear 0.1 missing 0.3 alone 0.4 act 10  
+day 30.1 at 76 8 | mother 6.4 km | nearest Ekate 6.4 | within 1 km 0 | food 84 water 100 fear 0.2 missing 0.3 alone 0.5 act 6  
+day 30.3 at 75 1 | mother 7.5 km | nearest Ekate 7.5 | within 1 km 0 | food 82 water 99 fear 0.2 missing 0.3 alone 0.5 act 0  
+day 30.4 at 75 1 | mother 7.5 km | nearest Ekate 7.5 | within 1 km 0 | food 83 water 97 fear 0.3 missing 0.3 alone 0.5 act 11 asleep up
+day 30.5 at 75 1 | mother 7.5 km | nearest Ekate 7.5 | within 1 km 0 | food 84 water 93 fear 0.1 missing 0.3 alone 0.5 act 11 asleep up
+day 30.6 at 75 1 | mother 7.5 km | nearest Ekate 7.5 | within 1 km 0 | food 84 water 91 fear 0.1 missing 0.4 alone 0.5 act 9  up
+day 30.8 at 75 1 | mother 7.5 km | nearest Ekate 7.5 | within 1 km 0 | food 84 water 100 fear 0.1 missing 0.4 alone 0.5 act 10  
+day 30.9 at 76 4 | mother 7.1 km | nearest Ekate 7.1 | within 1 km 0 | food 85 water 98 fear 0.1 missing 0.4 alone 0.6 act 2  
+day 31.0 at 77 4 | mother 7.8 km | nearest Ekate 7.8 | within 1 km 0 | food 85 water 100 fear 0.2 missing 0.4 alone 0.6 act 10  
+day 31.1 at 75 1 | mother 8.2 km | nearest Ekate 8.2 | within 1 km 0 | food 85 water 97 fear 0.2 missing 0.4 alone 0.6 act 7  
+day 31.3 at 75 1 | mother 8.2 km | nearest Ekate 8.2 | within 1 km 0 | food 86 water 96 fear 0.1 missing 0.4 alone 0.6 act 11 asleep 
+day 31.4 at 75 1 | mother 8.2 km | nearest Ekate 8.2 | within 1 km 0 | food 86 water 92 fear 0.0 missing 0.5 alone 0.6 act 11 asleep 
+day 31.5 at 75 1 | mother 8.2 km | nearest Ekate 8.2 | within 1 km 0 | food 85 water 99 fear 0.0 missing 0.5 alone 0.6 act 8  up
+day 31.6 at 75 1 | mother 8.2 km | nearest Ekate 8.2 | within 1 km 0 | food 85 water 97 fear 0.1 missing 0.5 alone 0.6 act 8  up
+day 31.8 at 75 1 | mother 8.2 km | nearest Ekate 8.2 | within 1 km 0 | food 86 water 91 fear 0.1 missing 0.5 alone 0.7 act 11 asleep up
+day 31.9 at 75 1 | mother 8.2 km | nearest Ekate 8.2 | within 1 km 0 | food 85 water 87 fear 0.1 missing 0.5 alone 0.7 act 11 asleep up
+day 32.0 at 75 3 | mother 8.4 km | nearest Ekate 8.4 | within 1 km 0 | food 84 water 99 fear 0.2 missing 0.6 alone 0.7 act 9  
+day 32.1 at 75 2 | mother 8.6 km | nearest Ekate 8.6 | within 1 km 0 | food 84 water 97 fear 0.2 missing 0.6 alone 0.7 act 8  
+day 32.3 at 76 6 | mother 7.8 km | nearest Ekate 7.8 | within 1 km 0 | food 85 water 100 fear 0.2 missing 0.6 alone 0.7 act 18  up
+day 32.4 at 76 6 | mother 7.8 km | nearest Ekate 7.8 | within 1 km 0 | food 85 water 96 fear 0.1 missing 0.6 alone 0.7 act 11 asleep up
+day 32.5 at 76 6 | mother 7.8 km | nearest Ekate 7.8 | within 1 km 0 | food 86 water 90 fear 0.1 missing 0.6 alone 0.8 act 8  up
+day 32.6 at 76 6 | mother 7.8 km | nearest Ekate 7.8 | within 1 km 0 | food 85 water 88 fear 0.1 missing 0.6 alone 0.8 act 8  up
+day 32.8 at 76 6 | mother 7.8 km | nearest Ekate 7.8 | within 1 km 0 | food 85 water 100 fear 0.1 missing 0.6 alone 0.8 act 10  
+day 32.9 at 75 3 | mother 8.2 km | nearest Ekate 8.2 | within 1 km 0 | food 85 water 100 fear 0.2 missing 0.6 alone 0.8 act 11 asleep 
+day 33.0 at 75 4 | mother 8.2 km | nearest Ekate 8.2 | within 1 km 0 | food 86 water 96 fear 0.1 missing 0.6 alone 0.8 act 11 asleep 
+day 33.1 at 75 4 | mother 8.2 km | nearest Ekate 8.2 | within 1 km 0 | food 85 water 93 fear 0.1 missing 0.6 alone 0.8 act 9  
+day 33.3 at 74 4 | mother 8 km | nearest Ekate 8 | within 1 km 0 | food 86 water 99 fear 0.1 missing 0.6 alone 0.9 act 9  
+day 33.4 at 74 4 | mother 8 km | nearest Ekate 8 | within 1 km 0 | food 87 water 95 fear 0.1 missing 0.6 alone 0.9 act 11 asleep up
+day 33.5 at 74 4 | mother 8 km | nearest Ekate 8 | within 1 km 0 | food 88 water 89 fear 0.1 missing 0.6 alone 0.9 act 11 asleep up
+day 33.6 at 74 4 | mother 8 km | nearest Ekate 8 | within 1 km 0 | food 88 water 85 fear 0.1 missing 0.6 alone 0.9 act 8  up
+day 33.8 at 74 4 | mother 8 km | nearest Ekate 8 | within 1 km 0 | food 88 water 100 fear 0.1 missing 0.6 alone 0.9 act 10  
+day 33.9 at 75 5 | mother 8 km | nearest Ekate 8 | within 1 km 0 | food 87 water 96 fear 0.1 missing 0.6 alone 0.9 act 11 asleep 
+day 34.0 at 75 4 | mother 7.4 km | nearest Ekate 7.4 | within 1 km 0 | food 86 water 97 fear 0.1 missing 0.6 alone 0.9 act 5  
+day 34.1 at 76 9 | mother 6.8 km | nearest Ekate 6.8 | within 1 km 0 | food 86 water 99 fear 0.2 missing 0.5 alone 0.9 act 7  
+day 34.3 at 75 3 | mother 7.6 km | nearest Ekate 7.6 | within 1 km 0 | food 86 water 97 fear 0.2 missing 0.5 alone 0.9 act 6  
+day 34.4 at 74 0 | mother 8.1 km | nearest Ekate 8.1 | within 1 km 0 | food 87 water 97 fear 0.2 missing 0.5 alone 0.9 act 11 asleep up
+day 34.5 at 74 0 | mother 8.1 km | nearest Ekate 8.1 | within 1 km 0 | food 87 water 91 fear 0.1 missing 0.5 alone 0.8 act 11 asleep up
+day 34.6 at 74 0 | mother 8.1 km | nearest Ekate 8.1 | within 1 km 0 | food 87 water 97 fear 0.0 missing 0.5 alone 0.8 act 8  up
+day 34.8 at 74 0 | mother 8.1 km | nearest Ekate 8.1 | within 1 km 0 | food 87 water 93 fear 0.1 missing 0.5 alone 0.8 act 15  
+day 34.9 at 74 1 | mother 7.5 km | nearest Ekate 7.5 | within 1 km 0 | food 87 water 98 fear 0.1 missing 0.5 alone 0.8 act 9  
+FOOD day 35 | whole window: fruit 673 roots 3825
+  Niso     41 M  at 46,64 food 54 | a day: eaten fruit 9.1 | km 1.5 awake h 14 eating h 3.3 | fruit within 1, 3, 6 km 8.3 76.7 194.4 good crop 0.3 km | roots 1, 3 12.8 122.3
+  Ekate    37 F  at 56,26 food 57 | a day: eaten fruit 10.8 | km 0.8 awake h 13 eating h 3.2 | fruit within 1, 3, 6 km 11.2 85.9 217.9 good crop 0 km | roots 1, 3 11.9 127.9
+  Teluso   45 M  at 40,62 food 49 | a day: eaten fruit 9.1 | km 4.3 awake h 14 eating h 3.3 | fruit within 1, 3, 6 km 7.6 62.9 171.2 good crop 0.3 km | roots 1, 3 11.9 126.4
+  Raa       7 F  at 71,80 food 91 | a day: eaten fruit 7.2 | km 4.5 awake h 16 eating h 1.1 | fruit within 1, 3, 6 km 9.8 71.4 190.3 good crop 0.5 km | roots 1, 3 14.2 130.2
+  Oa        8 F  at 47,69 food 79 | a day: eaten fruit 6.7 | km 3.8 awake h 16 eating h 1.1 | fruit within 1, 3, 6 km 9.6 77.8 185 good crop 0.3 km | roots 1, 3 11.7 123.2
+  Ae        6 F  at 42,65 food 93 | a day: eaten fruit 9.3 | km 4.8 awake h 14 eating h 1.2 | fruit within 1, 3, 6 km 7.6 67.4 174.5 good crop 0.3 km | roots 1, 3 12 124.7
+  Tomi      8 M  at 76,4 food 87 | a day: eaten fruit 9.5 | km 5.6 awake h 15 eating h 2.0 | fruit within 1, 3, 6 km 12.7 74.6 152.2 good crop 0.3 km | roots 1, 3 12.3 88.1
+  Toka     10 F  at 70,88 food 86 | a day: eaten fruit 10.4 | km 4.5 awake h 15 eating h 2.0 | fruit within 1, 3, 6 km 12.3 93.4 213 good crop 0.3 km | roots 1, 3 12.7 125.1
+  Omako    14 F  at 45,67 food 77 | a day: eaten fruit 9.1 | km 4.3 awake h 15 eating h 2.5 | fruit within 1, 3, 6 km 8.9 74.8 183 good crop 0.5 km | roots 1, 3 12.2 122.3
+  Saso     14 F  at 45,65 food 58 | a day: eaten fruit 7.6 leaf 1.2 | km 0.8 awake h 14 eating h 3.1 | fruit within 1, 3, 6 km 8.7 75.5 188.5 good crop 0.3 km | roots 1, 3 12.5 122.1
+  Nalu     24 F  at 41,61 food 71 | a day: eaten fruit 7.9 | km 3.6 awake h 15 eating h 2.0 | fruit within 1, 3, 6 km 7.8 66.3 178.4 good crop 0.3 km | roots 1, 3 10.6 125.6
+  Omie     29 M  at 46,66 food 50 | a day: eaten fruit 8.1 | km 5.7 awake h 15 eating h 2.9 | fruit within 1, 3, 6 km 8.9 77.6 189.4 good crop 0.3 km | roots 1, 3 12.4 122.3
+  Asa      32 F expecting at 42,55 food 66 | a day: eaten fruit 10.1 | km 5.4 awake h 14 eating h 2.6 | fruit within 1, 3, 6 km 7.2 64.6 189.1 good crop 0.3 km | roots 1, 3 12.6 126.7
+  Mato     21 M  at 45,63 food 60 | a day: eaten fruit 10.1 | km 3.0 awake h 15 eating h 3.7 | fruit within 1, 3, 6 km 8.2 75.2 191.5 good crop 0.3 km | roots 1, 3 12.5 122.1
+  Dari     18 F expecting at 45,51 food 72 | a day: eaten fruit 8.6 | km 2.4 awake h 13 eating h 2.4 | fruit within 1, 3, 6 km 8.6 72.1 204.5 good crop 0 km | roots 1, 3 13 125.6
+  Okote    22 F expecting at 72,82 food 75 | a day: eaten fruit 9.6 | km 5.6 awake h 15 eating h 2.4 | fruit within 1, 3, 6 km 10.6 76 191 good crop 0.3 km | roots 1, 3 13.1 128.1
+  Mimi     33 M  at 45,65 food 55 | a day: eaten fruit 9.2 leaf 0.2 | km 2.4 awake h 13 eating h 3.5 | fruit within 1, 3, 6 km 8.7 75.5 188.5 good crop 0.3 km | roots 1, 3 12.5 122.1
+  Luri     31 F nursing at 50,71 food 63 | a day: eaten fruit 11.9 | km 3.1 awake h 13 eating h 3.6 | fruit within 1, 3, 6 km 9 78.8 187.3 good crop 0.3 km | roots 1, 3 12.2 124.4
+  Tevi     30 M  at 39,62 food 55 | a day: eaten fruit 9.1 | km 4.9 awake h 15 eating h 3.3 | fruit within 1, 3, 6 km 6.5 59.2 164.9 good crop 0 km | roots 1, 3 12 127.8
+  Nioa     15 F nursing at 53,71 food 68 | a day: eaten fruit 10.8 | km 2.6 awake h 14 eating h 3.4 | fruit within 1, 3, 6 km 8 80.5 195.3 good crop 0.5 km | roots 1, 3 12.9 125.2
+  Rada     19 F expecting at 39,63 food 66 | a day: eaten fruit 10.9 | km 4.6 awake h 14 eating h 3.3 | fruit within 1, 3, 6 km 6.6 58.3 163.8 good crop 0 km | roots 1, 3 12.7 127.1
+day 35.0 at 77 3 | mother 7.8 km | nearest Ekate 7.8 | within 1 km 0 | food 87 water 96 fear 0.3 missing 0.5 alone 0.8 act 7  
+day 35.1 at 76 3 | mother 7.6 km | nearest Ekate 7.6 | within 1 km 0 | food 88 water 96 fear 0.1 missing 0.5 alone 0.8 act 11 asleep 
+day 35.3 at 76 3 | mother 7.6 km | nearest Ekate 7.6 | within 1 km 0 | food 89 water 92 fear 0.0 missing 0.5 alone 0.8 act 11 asleep 
+day 35.4 at 77 2 | mother 8 km | nearest Ekate 8 | within 1 km 0 | food 88 water 88 fear 0.1 missing 0.5 alone 0.8 act 18  up
+day 35.5 at 77 2 | mother 8 km | nearest Ekate 8 | within 1 km 0 | food 87 water 82 fear 0.1 missing 0.5 alone 0.8 act 8  up
+day 35.6 at 77 2 | mother 8 km | nearest Ekate 8 | within 1 km 0 | food 86 water 76 fear 0.1 missing 0.5 alone 0.8 act 8  up
+day 35.8 at 76 3 | mother 7.6 km | nearest Ekate 7.6 | within 1 km 0 | food 85 water 72 fear 0.3 missing 0.5 alone 0.8 act 3  
+day 35.9 at 76 3 | mother 7.6 km | nearest Ekate 7.6 | within 1 km 0 | food 84 water 68 fear 0.1 missing 0.5 alone 0.8 act 11 asleep 
+day 36.0 at 76 4 | mother 7.6 km | nearest Ekate 7.6 | within 1 km 0 | food 83 water 64 fear 0.1 missing 0.5 alone 0.8 act 11 asleep 
+day 36.1 at 76 4 | mother 7.6 km | nearest Ekate 7.6 | within 1 km 0 | food 82 water 100 fear 0.1 missing 0.5 alone 0.8 act 15  
+day 36.3 at 78 8 | mother 7.3 km | nearest Ekate 7.3 | within 1 km 0 | food 81 water 100 fear 0.1 missing 0.5 alone 0.8 act 8  up
+day 36.4 at 78 8 | mother 7.3 km | nearest Ekate 7.3 | within 1 km 0 | food 82 water 98 fear 0.3 missing 0.5 alone 0.8 act 11 asleep up
+day 36.5 at 78 8 | mother 7.3 km | nearest Ekate 7.3 | within 1 km 0 | food 83 water 94 fear 0.1 missing 0.5 alone 0.8 act 11 asleep up
+day 36.6 at 78 8 | mother 7.3 km | nearest Ekate 7.3 | within 1 km 0 | food 84 water 90 fear 0.0 missing 0.4 alone 0.8 act 11 asleep up
+day 36.8 at 78 8 | mother 7.3 km | nearest Ekate 7.3 | within 1 km 0 | food 84 water 100 fear 0.1 missing 0.4 alone 0.8 act 10  
+day 36.9 at 76 5 | mother 7.4 km | nearest Ekate 7.4 | within 1 km 0 | food 84 water 100 fear 0.2 missing 0.4 alone 0.8 act 10  
+day 37.0 at 77 4 | mother 7.8 km | nearest Ekate 7.8 | within 1 km 0 | food 85 water 100 fear 0.2 missing 0.4 alone 0.8 act 11 asleep 
+day 37.1 at 77 4 | mother 7.8 km | nearest Ekate 7.8 | within 1 km 0 | food 86 water 96 fear 0.1 missing 0.4 alone 0.8 act 11 asleep 
+day 37.3 at 77 4 | mother 7.8 km | nearest Ekate 7.8 | within 1 km 0 | food 87 water 100 fear 0.1 missing 0.4 alone 0.8 act 10  
+day 37.4 at 76 4 | mother 7.6 km | nearest Ekate 7.6 | within 1 km 0 | food 87 water 98 fear 0.2 missing 0.4 alone 0.8 act 8  up
+day 37.5 at 76 4 | mother 7.6 km | nearest Ekate 7.6 | within 1 km 0 | food 88 water 93 fear 0.1 missing 0.4 alone 0.8 act 11 asleep up
+day 37.6 at 76 4 | mother 7.6 km | nearest Ekate 7.6 | within 1 km 0 | food 89 water 89 fear 0.0 missing 0.4 alone 0.8 act 11 asleep up
+day 37.8 at 76 4 | mother 7.6 km | nearest Ekate 7.6 | within 1 km 0 | food 89 water 85 fear 0.0 missing 0.4 alone 0.8 act 17  
+day 37.9 at 76 7 | mother 7.1 km | nearest Ekate 7.1 | within 1 km 0 | food 88 water 99 fear 0.1 missing 0.4 alone 0.8 act 2  
+day 38.0 at 73 3 | mother 7.5 km | nearest Ekate 7.5 | within 1 km 0 | food 86 water 100 fear 0.2 missing 0.4 alone 0.8 act 10  
+day 38.1 at 72 2 | mother 7.5 km | nearest Ekate 7.5 | within 1 km 0 | food 86 water 100 fear 0.2 missing 0.4 alone 0.8 act 1  
+day 38.3 at 70 1 | mother 7.4 km | nearest Ekate 7.4 | within 1 km 0 | food 86 water 96 fear 0.2 missing 0.4 alone 0.8 act 4  
+day 38.4 at 72 0 | mother 7.9 km | nearest Ekate 7.9 | within 1 km 0 | food 87 water 92 fear 0.2 missing 0.4 alone 0.8 act 11 asleep up
+day 38.5 at 72 0 | mother 7.9 km | nearest Ekate 7.9 | within 1 km 0 | food 87 water 88 fear 0.1 missing 0.4 alone 0.8 act 11 asleep up
+day 38.6 at 72 0 | mother 7.9 km | nearest Ekate 7.9 | within 1 km 0 | food 86 water 81 fear 0.0 missing 0.4 alone 0.8 act 8  up
+day 38.8 at 72 0 | mother 7.9 km | nearest Ekate 7.9 | within 1 km 0 | food 85 water 97 fear 0.2 missing 0.4 alone 0.8 act 10  
+TOMI ended on day 38.8 walked out
+FOOD day 40 | whole window: fruit 653 roots 3832
+  Niso     41 M  at 45,61 food 59 | a day: eaten fruit 10.6 leaf 0.1 | km 1.8 awake h 14 eating h 3.8 | fruit within 1, 3, 6 km 8.1 75.5 189.4 good crop 0 km | roots 1, 3 12.7 122.3
+  Ekate    37 F  at 54,19 food 62 | a day: eaten fruit 11.5 | km 0.7 awake h 12 eating h 3.8 | fruit within 1, 3, 6 km 11.6 73.5 206.3 good crop 0.7 km | roots 1, 3 14.6 129.4
+  Teluso   45 M  at 37,61 food 56 | a day: eaten fruit 9.9 | km 2.5 awake h 13 eating h 3.6 | fruit within 1, 3, 6 km 7.6 52 151.5 good crop 1 km | roots 1, 3 13.8 129.3
+  Raa       7 F  at 74,75 food 85 | a day: eaten fruit 6.0 | km 2.3 awake h 15 eating h 0.7 | fruit within 1, 3, 6 km 8.7 56.8 162.4 good crop 1.3 km | roots 1, 3 14.5 133.1
+  Oa        8 F  at 50,66 food 80 | a day: eaten fruit 7.7 | km 2.7 awake h 14 eating h 1.3 | fruit within 1, 3, 6 km 8.6 79.1 189.4 good crop 0.3 km | roots 1, 3 11.7 124.2
+  Ae        6 F  at 40,59 food 80 | a day: eaten fruit 5.7 root 1.4 | km 4.3 awake h 15 eating h 0.9 | fruit within 1, 3, 6 km 6.8 63.7 171.6 good crop 0.7 km | roots 1, 3 11.2 125.2
+  Toka     10 F  at 69,83 food 94 | a day: eaten fruit 10.7 | km 4.9 awake h 14 eating h 2.4 | fruit within 1, 3, 6 km 11.7 90.3 207.2 good crop 0.3 km | roots 1, 3 12.6 126.1
+  Omako    14 F  at 57,69 food 85 | a day: eaten fruit 8.2 leaf 0.1 | km 5.1 awake h 15 eating h 2.2 | fruit within 1, 3, 6 km 8.3 73.2 198.6 good crop 0.3 km | roots 1, 3 12.6 128.1
+  Saso     14 F  at 60,66 food 81 | a day: eaten leaf 0.2 fruit 11.0 | km 2.1 awake h 13 eating h 3.5 | fruit within 1, 3, 6 km 9.2 59 195.8 good crop 0.8 km | roots 1, 3 14.6 131.9
+  Nalu     24 F  at 40,57 food 62 | a day: eaten fruit 6.7 | km 4.0 awake h 15 eating h 1.8 | fruit within 1, 3, 6 km 7 64.6 175.5 good crop 0.5 km | roots 1, 3 10.4 125.6
+  Omie     29 M  at 44,64 food 56 | a day: eaten fruit 10.1 | km 3.7 awake h 14 eating h 3.6 | fruit within 1, 3, 6 km 8.3 71.1 177.5 good crop 0.6 km | roots 1, 3 12 123
+  Asa      32 F expecting at 40,56 food 71 | a day: eaten fruit 9.5 | km 3.3 awake h 15 eating h 2.5 | fruit within 1, 3, 6 km 7.4 66.3 176.6 good crop 0.4 km | roots 1, 3 10.9 125.9
+  Mato     21 M  at 40,56 food 62 | a day: eaten fruit 8.8 | km 1.4 awake h 14 eating h 3.0 | fruit within 1, 3, 6 km 7.4 66.3 176.6 good crop 0.4 km | roots 1, 3 10.9 125.9
+  Dari     18 F expecting at 52,35 food 73 | a day: eaten fruit 8.8 meat 0.3 | km 3.1 awake h 15 eating h 2.5 | fruit within 1, 3, 6 km 11.1 87.5 203.6 good crop 0.3 km | roots 1, 3 12.7 126.8
+  Okote    22 F expecting at 74,74 food 72 | a day: eaten fruit 8.7 | km 3.2 awake h 14 eating h 2.3 | fruit within 1, 3, 6 km 7.9 52.7 159.1 good crop 1.4 km | roots 1, 3 14.8 133.8
+  Mimi     33 M  at 47,63 food 57 | a day: eaten fruit 10.9 | km 2.8 awake h 13 eating h 3.7 | fruit within 1, 3, 6 km 8.7 78.2 190.8 good crop 0.3 km | roots 1, 3 12.1 122.5
+  Luri     31 F nursing at 51,67 food 69 | a day: eaten fruit 11.3 | km 2.8 awake h 12 eating h 3.3 | fruit within 1, 3, 6 km 8.5 79.4 189.6 good crop 0.4 km | roots 1, 3 12.1 124.7
+  Tevi     30 M  at 42,56 food 54 | a day: eaten fruit 7.5 | km 2.4 awake h 15 eating h 2.7 | fruit within 1, 3, 6 km 7.5 68.4 187.3 good crop 0 km | roots 1, 3 11.4 124.3
+  Nioa     15 F nursing at 54,68 food 69 | a day: eaten fruit 10.1 root 1.4 | km 3.8 awake h 12 eating h 3.3 | fruit within 1, 3, 6 km 7.4 77.9 195.3 good crop 0.5 km | roots 1, 3 13.1 126.6
+  Rada     19 F expecting at 40,57 food 65 | a day: eaten fruit 10.0 | km 1.6 awake h 12 eating h 3.0 | fruit within 1, 3, 6 km 7 64.6 175.5 good crop 0.5 km | roots 1, 3 10.4 125.6
+FOOD day 45 | whole window: fruit 577 roots 3840
+  Niso     41 M  at 39,55 food 50 | a day: eaten fruit 7.4 | km 3.1 awake h 14 eating h 2.8 | fruit within 1, 3, 6 km 5.6 57.7 159.8 good crop 0.4 km | roots 1, 3 10.8 125.7
+  Ekate    37 F  at 51,7 food 63 | a day: eaten fruit 6.4 root 0.6 | km 0.9 awake h 13 eating h 2.1 | fruit within 1, 3, 6 km 0 28 139.1 good crop 2.8 km | roots 1, 3 16 123.1
+  Teluso   45 M  at 38,57 food 46 | a day: eaten fruit 5.5 leaf 0.3 root 1.1 | km 4.0 awake h 14 eating h 2.6 | fruit within 1, 3, 6 km 4.8 55 152.2 good crop 0.9 km | roots 1, 3 11 125.5
+  Raa       7 F  at 77,76 food 81 | a day: eaten fruit 7.3 | km 0.9 awake h 15 eating h 0.9 | fruit within 1, 3, 6 km 5.1 38.2 123.8 good crop 2.2 km | roots 1, 3 14.5 135
+  Oa        8 F  at 47,69 food 84 | a day: eaten fruit 8.6 | km 1.7 awake h 15 eating h 1.3 | fruit within 1, 3, 6 km 8.3 58.9 156.2 good crop 0.6 km | roots 1, 3 14 126.6
+  Ae        6 F  at 40,58 food 87 | a day: eaten root 1.0 fruit 10.3 | km 3.5 awake h 14 eating h 1.5 | fruit within 1, 3, 6 km 5.4 59.3 158.5 good crop 0.9 km | roots 1, 3 11.2 123.4
+  Toka     10 F  at 65,100 food 93 | a day: eaten fruit 8.7 | km 4.0 awake h 14 eating h 1.9 | fruit within 1, 3, 6 km 11.2 85.2 170.4 good crop 0.3 km | roots 1, 3 12.5 123.1
+  Omako    14 F  at 66,82 food 88 | a day: eaten fruit 6.6 | km 5.5 awake h 16 eating h 2.1 | fruit within 1, 3, 6 km 9.7 77.8 186.2 good crop 0.3 km | roots 1, 3 12.6 126.7
+  Saso     14 F  at 62,72 food 84 | a day: eaten fruit 7.1 | km 1.7 awake h 14 eating h 2.1 | fruit within 1, 3, 6 km 6.9 61 176 good crop 0.3 km | roots 1, 3 13.8 130.5
+  Nalu     24 F  at 39,54 food 46 | a day: eaten fruit 6.2 leaf 0.1 | km 2.8 awake h 15 eating h 1.6 | fruit within 1, 3, 6 km 5.8 57.7 160.9 good crop 0.3 km | roots 1, 3 11.1 126
+  Omie     29 M  at 38,57 food 56 | a day: eaten fruit 8.0 | km 3.0 awake h 14 eating h 2.9 | fruit within 1, 3, 6 km 4.8 55 152.2 good crop 0.9 km | roots 1, 3 11 125.5
+  Asa      32 F expecting at 40,58 food 56 | a day: eaten fruit 4.9 leaf 0.1 | km 3.8 awake h 14 eating h 1.8 | fruit within 1, 3, 6 km 5.4 59.3 158.5 good crop 0.9 km | roots 1, 3 11.2 123.4
+  Mato     21 M  at 39,54 food 57 | a day: eaten fruit 7.6 leaf 0.3 root 0.2 | km 1.8 awake h 14 eating h 3.2 | fruit within 1, 3, 6 km 5.8 57.7 160.9 good crop 0.3 km | roots 1, 3 11.1 126
+  Dari     18 F expecting at 51,25 food 77 | a day: eaten fruit 9.1 | km 2.6 awake h 14 eating h 2.5 | fruit within 1, 3, 6 km 9.4 76 188.3 good crop 0.3 km | roots 1, 3 12.6 128
+  Okote    22 F expecting at 78,76 food 70 | a day: eaten fruit 7.4 | km 1.6 awake h 14 eating h 1.9 | fruit within 1, 3, 6 km 4 35.7 117.5 good crop 2.5 km | roots 1, 3 14.7 136.9
+  Mimi     33 M  at 43,59 food 62 | a day: eaten fruit 8.4 leaf 0.1 root 1.1 | km 1.9 awake h 12 eating h 3.0 | fruit within 1, 3, 6 km 6.3 63.5 167.6 good crop 0.3 km | roots 1, 3 12.7 122.4
+  Luri     31 F nursing at 51,66 food 72 | a day: eaten fruit 11.6 | km 1.8 awake h 13 eating h 3.1 | fruit within 1, 3, 6 km 6.1 67.3 168.6 good crop 0.4 km | roots 1, 3 13.2 126.6
+  Tevi     30 M  at 39,55 food 58 | a day: eaten fruit 7.3 | km 3.3 awake h 15 eating h 2.6 | fruit within 1, 3, 6 km 5.6 57.7 159.8 good crop 0.4 km | roots 1, 3 10.8 125.7
+  Nioa     15 F nursing at 57,71 food 69 | a day: eaten fruit 9.9 | km 2.9 awake h 12 eating h 3.4 | fruit within 1, 3, 6 km 7.3 64 178 good crop 0.5 km | roots 1, 3 12.7 129.7
+  Rada     19 F expecting at 37,57 food 59 | a day: eaten fruit 9.1 | km 1.8 awake h 13 eating h 3.1 | fruit within 1, 3, 6 km 4.7 52 147.1 good crop 1 km | roots 1, 3 11.7 126.6
+FOOD day 50 | whole window: fruit 509 roots 3845
+  Niso     41 M  at 39,59 food 42 | a day: eaten fruit 6.0 leaf 0.5 root 1.1 | km 1.6 awake h 15 eating h 2.8 | fruit within 1, 3, 6 km 4.5 52.5 140 good crop 0.6 km | roots 1, 3 11 122.1
+  Ekate    37 F  at 51,16 food 57 | a day: eaten root 7.3 fruit 1.6 | km 2.6 awake h 15 eating h 4.5 | fruit within 1, 3, 6 km 8.6 56.8 162.5 good crop 0.9 km | roots 1, 3 14.7 130.5
+  Teluso   45 M  at 37,57 food 38 | a day: eaten fruit 2.4 leaf 2.7 root 2.3 | km 3.8 awake h 16 eating h 3.3 | fruit within 1, 3, 6 km 3.4 49.1 137.4 good crop 1.3 km | roots 1, 3 10 123.8
+  Raa       7 F  at 74,79 food 80 | a day: eaten fruit 7.2 | km 1.0 awake h 14 eating h 1.2 | fruit within 1, 3, 6 km 7.8 42.6 122 good crop 1.8 km | roots 1, 3 14.1 133.1
+  Oa        8 F  at 53,71 food 87 | a day: eaten fruit 8.3 | km 2.5 awake h 15 eating h 1.6 | fruit within 1, 3, 6 km 5.9 55.5 154.4 good crop 0.7 km | roots 1, 3 12.3 129.5
+  Ae        6 F  at 38,48 food 79 | a day: eaten fruit 7.9 | km 3.1 awake h 15 eating h 1.1 | fruit within 1, 3, 6 km 4.7 48.4 148.4 good crop 0.6 km | roots 1, 3 12.9 125.4
+  Toka     10 F  at 63,111 food 93 | a day: eaten fruit 9.0 | km 4.8 awake h 15 eating h 1.9 | fruit within 1, 3, 6 km 8.8 49.5 106.7 good crop 0.4 km | roots 1, 3 11.9 112.3
+  Omako    14 F  at 65,80 food 86 | a day: eaten fruit 5.7 | km 6.5 awake h 16 eating h 1.9 | fruit within 1, 3, 6 km 8.2 67 158.8 good crop 0.6 km | roots 1, 3 12.6 127.1
+  Saso     14 F  at 49,72 food 92 | a day: eaten fruit 8.5 root 0.6 | km 2.3 awake h 15 eating h 3.4 | fruit within 1, 3, 6 km 6.9 49.8 147 good crop 1.5 km | roots 1, 3 15 129.5
+  Nalu     24 F  at 38,49 food 45 | a day: eaten fruit 8.9 leaf 0.4 root 1.2 | km 3.2 awake h 15 eating h 2.6 | fruit within 1, 3, 6 km 4.5 48.9 147.8 good crop 0.8 km | roots 1, 3 13.1 125
+  Omie     29 M  at 38,55 food 54 | a day: eaten fruit 5.3 leaf 0.2 root 2.2 | km 5.2 awake h 15 eating h 2.3 | fruit within 1, 3, 6 km 3.8 50 144.1 good crop 1.1 km | roots 1, 3 10.6 123.7
+  Asa      32 F expecting at 39,59 food 46 | a day: eaten fruit 2.7 root 1.4 leaf 2.5 | km 3.4 awake h 15 eating h 2.2 | fruit within 1, 3, 6 km 4.5 52.5 140 good crop 0.6 km | roots 1, 3 11 122.1
+  Mato     21 M  at 39,48 food 56 | a day: eaten fruit 7.5 root 0.2 leaf 0.6 | km 3.1 awake h 15 eating h 3.3 | fruit within 1, 3, 6 km 5.1 50.8 152.5 good crop 0.5 km | roots 1, 3 12.9 124.5
+  Dari     18 F expecting at 55,21 food 70 | a day: eaten fruit 8.1 | km 5.3 awake h 14 eating h 2.3 | fruit within 1, 3, 6 km 8.8 72.8 177.6 good crop 0.3 km | roots 1, 3 12.6 126.9
+  Okote    22 F expecting at 74,78 food 61 | a day: eaten fruit 7.1 | km 1.5 awake h 15 eating h 2.4 | fruit within 1, 3, 6 km 6.9 40.8 119.5 good crop 1.9 km | roots 1, 3 14 134
+  Mimi     33 M  at 40,47 food 58 | a day: eaten fruit 8.2 leaf 0.5 | km 3.9 awake h 16 eating h 3.0 | fruit within 1, 3, 6 km 5.6 53.3 156.2 good crop 0.4 km | roots 1, 3 12.9 125.3
+  Luri     31 F nursing at 66,73 food 71 | a day: eaten fruit 10.0 | km 3.6 awake h 13 eating h 3.0 | fruit within 1, 3, 6 km 7.8 47.7 140.4 good crop 1 km | roots 1, 3 15.8 132.2
+  Tevi     30 M  at 37,58 food 39 | a day: eaten fruit 3.6 leaf 0.1 | km 4.9 awake h 16 eating h 1.6 | fruit within 1, 3, 6 km 3.6 48.5 136.1 good crop 1.1 km | roots 1, 3 10.3 123.7
+  Nioa     15 F nursing at 59,72 food 71 | a day: eaten fruit 11.4 | km 2.8 awake h 13 eating h 4.2 | fruit within 1, 3, 6 km 5.8 53.7 157.1 good crop 0.4 km | roots 1, 3 14 130.4
+  Rada     19 F expecting at 33,58 food 43 | a day: eaten root 5.4 fruit 4.1 | km 2.1 awake h 15 eating h 3.6 | fruit within 1, 3, 6 km 4.3 38.5 118.5 good crop 1.3 km | roots 1, 3 13.2 128.7
+FOOD day 55 | whole window: fruit 445 roots 3851
+  Niso     41 M  at 41,57 food 36 | a day: eaten root 4.1 leaf 0.6 fruit 3.4 | km 3.1 awake h 14 eating h 3.1 | fruit within 1, 3, 6 km 4.5 48.1 129.9 good crop 4.2 km | roots 1, 3 12 121.2
+  Teluso   45 M  at 37,53 food 32 | a day: eaten fruit 0.6 root 6.6 leaf 1.1 | km 2.7 awake h 14 eating h 2.6 | fruit within 1, 3, 6 km 3.1 42.5 124.5 good crop 3.8 km | roots 1, 3 9.5 124.5
+  Raa       7 F  at 71,74 food 84 | a day: eaten fruit 8.2 | km 1.6 awake h 14 eating h 1.1 | fruit within 1, 3, 6 km 6.2 39.6 112.7 good crop 1.6 km | roots 1, 3 14.2 132.6
+  Oa        8 F  at 63,75 food 84 | a day: eaten fruit 7.3 | km 3.8 awake h 15 eating h 1.4 | fruit within 1, 3, 6 km 5.6 51.5 141 good crop 1.3 km | roots 1, 3 13.8 129.2
+  Ae        6 F  at 35,53 food 71 | a day: eaten fruit 5.4 leaf 0.4 root 2.6 | km 3.5 awake h 15 eating h 1.4 | fruit within 1, 3, 6 km 3 39.2 117 good crop 4.1 km | roots 1, 3 10.2 126.3
+  Toka     10 F  at 63,110 food 94 | a day: eaten fruit 9.4 | km 4.6 awake h 14 eating h 2.1 | fruit within 1, 3, 6 km 6.7 41.8 94.5 good crop 0.3 km | roots 1, 3 12.1 117.4
+  Omako    14 F  at 67,73 food 79 | a day: eaten fruit 5.1 | km 2.9 awake h 15 eating h 1.4 | fruit within 1, 3, 6 km 6.4 44.2 125.6 good crop 1.5 km | roots 1, 3 15.2 130.8
+  Saso     14 F  at 63,72 food 95 | a day: eaten fruit 7.0 | km 2.1 awake h 15 eating h 2.2 | fruit within 1, 3, 6 km 4.9 46.4 135.5 good crop 1.3 km | roots 1, 3 14.6 131.4
+  Nalu     24 F  at 35,50 food 45 | a day: eaten fruit 9.0 | km 4.5 awake h 14 eating h 2.8 | fruit within 1, 3, 6 km 3 37.6 119.6 good crop 3.6 km | roots 1, 3 12.5 127
+  Omie     29 M  at 33,52 food 51 | a day: eaten leaf 1.4 fruit 5.4 root 1.1 | km 2.6 awake h 16 eating h 3.0 | fruit within 1, 3, 6 km 2.9 33.1 109.6 good crop 4.3 km | roots 1, 3 13.2 129.6
+  Asa      32 F expecting at 38,56 food 29 | a day: eaten fruit 3.5 leaf 1.9 | km 1.7 awake h 14 eating h 3.3 | fruit within 1, 3, 6 km 3.3 44.1 123.1 good crop 4.3 km | roots 1, 3 9.9 122.2
+  Mato     21 M  at 37,47 food 55 | a day: eaten fruit 7.9 leaf 0.3 | km 3.1 awake h 15 eating h 3.1 | fruit within 1, 3, 6 km 3.1 39.8 127.7 good crop 2.7 km | roots 1, 3 12.9 126.2
+  Dari     18 F expecting at 55,16 food 70 | a day: eaten fruit 8.5 | km 4.4 awake h 14 eating h 2.5 | fruit within 1, 3, 6 km 8.3 63.7 150.3 good crop 0.3 km | roots 1, 3 12.9 125.5
+  Okote    22 F expecting at 71,72 food 69 | a day: eaten fruit 10.6 | km 1.6 awake h 14 eating h 3.3 | fruit within 1, 3, 6 km 5 34.6 107.9 good crop 2 km | roots 1, 3 14.8 133.8
+  Mimi     33 M  at 36,51 food 56 | a day: eaten fruit 8.4 leaf 0.3 | km 2.8 awake h 14 eating h 3.3 | fruit within 1, 3, 6 km 3.4 40.4 123 good crop 3.5 km | roots 1, 3 11.1 126.1
+  Luri     31 F nursing at 66,77 food 69 | a day: eaten fruit 10.1 | km 1.3 awake h 13 eating h 2.5 | fruit within 1, 3, 6 km 6.2 55.4 136.9 good crop 0.6 km | roots 1, 3 13.2 127.6
+  Tevi     30 M  at 39,58 food 24 | a day: eaten leaf 0.8 fruit 2.0 root 1.2 | km 3.7 awake h 16 eating h 2.6 | fruit within 1, 3, 6 km 3.9 45.6 122.2 good crop 4.6 km | roots 1, 3 11.3 121.9
+  Nioa     15 F nursing at 54,68 food 69 | a day: eaten fruit 8.9 root 1.4 | km 2.5 awake h 14 eating h 3.0 | fruit within 1, 3, 6 km 5.1 50.7 136.4 good crop 1.6 km | roots 1, 3 12.2 129.6
+  Rada     19 F expecting at 39,49 food 45 | a day: eaten fruit 7.3 root 2.8 leaf 0.9 | km 1.6 awake h 13 eating h 3.9 | fruit within 1, 3, 6 km 3.3 43.5 134.5 good crop 2.7 km | roots 1, 3 12.2 123.3
+FOOD day 60 | whole window: fruit 398 roots 3858
+  Niso     41 M  at 39,55 food 42 | a day: eaten fruit 8.7 root 2.4 leaf 0.1 | km 3.1 awake h 13 eating h 4.5 | fruit within 1, 3, 6 km 3 40.2 113.5 good crop 5.7 km | roots 1, 3 10.6 119.5
+  Teluso   45 M  at 38,47 food 28 | a day: eaten root 1.6 leaf 2.0 fruit 3.8 | km 1.8 awake h 15 eating h 3.9 | fruit within 1, 3, 6 km 2.8 37.9 119.1 good crop 3.9 km | roots 1, 3 11.8 122.6
+  Raa       7 F  at 71,65 food 65 | a day: eaten fruit 3.0 root 1.4 | km 1.2 awake h 15 eating h 0.4 | fruit within 1, 3, 6 km 0.3 16.4 76.9 good crop 4 km | roots 1, 3 15.9 142.2
+  Oa        8 F  at 58,73 food 76 | a day: eaten fruit 5.3 | km 2.6 awake h 15 eating h 1.0 | fruit within 1, 3, 6 km 4.5 43.4 131.5 good crop 2 km | roots 1, 3 13.7 130.5
+  Ae        6 F  at 34,47 food 64 | a day: eaten root 0.4 leaf 1.6 fruit 5.8 | km 2.4 awake h 14 eating h 2.7 | fruit within 1, 3, 6 km 2 31.1 106.7 good crop 4.5 km | roots 1, 3 13 125.9
+  Toka     10 F  at 62,107 food 93 | a day: eaten fruit 8.4 | km 4.2 awake h 14 eating h 1.9 | fruit within 1, 3, 6 km 7.8 45.5 93.9 good crop 0.6 km | roots 1, 3 12.3 123.8
+  Omako    14 F  at 64,81 food 78 | a day: eaten fruit 7.2 | km 3.7 awake h 16 eating h 2.0 | fruit within 1, 3, 6 km 7 56.3 131.6 good crop 0.6 km | roots 1, 3 12.9 126.8
+  Saso     14 F  at 47,62 food 63 | a day: eaten fruit 1.5 root 1.4 | km 1.2 awake h 17 eating h 0.6 | fruit within 1, 3, 6 km 4.2 46.8 113.9 good crop 5.9 km | roots 1, 3 13 125.3
+  Nalu     24 F  at 34,46 food 54 | a day: eaten fruit 9.3 leaf 0.5 root 0.6 | km 2.6 awake h 13 eating h 5.8 | fruit within 1, 3, 6 km 1.8 30.2 106.9 good crop 4.3 km | roots 1, 3 13.5 126.3
+  Omie     29 M  at 46,62 food 57 | a day: eaten fruit 6.8 leaf 0.8 root 1.1 | km 3.8 awake h 14 eating h 3.1 | fruit within 1, 3, 6 km 4.4 47.7 113.4 good crop 6 km | roots 1, 3 12.5 124.2
+  Asa      32 F expecting at 42,59 food 44 | a day: eaten root 3.2 leaf 2.5 fruit 6.4 | km 2.2 awake h 13 eating h 4.5 | fruit within 1, 3, 6 km 4.4 44.9 114.2 good crop 6.5 km | roots 1, 3 11.9 120.4
+  Mato     21 M  at 41,57 food 48 | a day: eaten fruit 4.6 root 2.2 leaf 0.1 | km 2.0 awake h 15 eating h 3.0 | fruit within 1, 3, 6 km 3.7 42.9 115.7 good crop 6.1 km | roots 1, 3 12.4 119.5
+  Dari     18 F expecting at 55,14 food 74 | a day: eaten fruit 8.8 | km 3.1 awake h 14 eating h 2.8 | fruit within 1, 3, 6 km 7.7 57.9 131.8 good crop 0.3 km | roots 1, 3 13.2 126.1
+  Okote    22 F expecting at 71,65 food 53 | a day: eaten fruit 5.6 | km 1.9 awake h 15 eating h 1.9 | fruit within 1, 3, 6 km 0.3 16.4 76.9 good crop 4 km | roots 1, 3 15.9 142.2
+  Mimi     33 M  at 48,63 food 44 | a day: eaten fruit 4.4 leaf 0.3 root 2.3 | km 2.6 awake h 14 eating h 3.0 | fruit within 1, 3, 6 km 4 46.7 113.7 good crop 5.5 km | roots 1, 3 13.1 126.7
+  Luri     31 F nursing at 64,81 food 72 | a day: eaten fruit 10.6 root 1.1 | km 4.0 awake h 14 eating h 3.1 | fruit within 1, 3, 6 km 7 56.3 131.6 good crop 0.6 km | roots 1, 3 12.9 126.8
+  Tevi     30 M  at 39,58 food 20 | a day: eaten leaf 1.9 fruit 3.3 root 2.1 | km 2.1 awake h 16 eating h 4.8 | fruit within 1, 3, 6 km 3.3 41.2 109.7 good crop 6.4 km | roots 1, 3 12 119.4
+  Nioa     15 F nursing at 51,66 food 61 | a day: eaten fruit 7.7 root 1.4 | km 2.2 awake h 15 eating h 3.1 | fruit within 1, 3, 6 km 4.2 45.9 117.1 good crop 4.5 km | roots 1, 3 12.3 128
+  Rada     19 F expecting at 40,59 food 42 | a day: eaten fruit 5.4 root 3.0 leaf 1.1 meat 0.0 | km 2.5 awake h 13 eating h 4.8 | fruit within 1, 3, 6 km 3.7 42.7 109.7 good crop 6.6 km | roots 1, 3 11.4 119.9
+FOOD day 65 | whole window: fruit 363 roots 3864
+  Niso     41 M  at 40,56 food 33 | a day: eaten meat 0.1 fruit 0.1 root 2.3 leaf 3.8 | km 2.6 awake h 15 eating h 3.3 | fruit within 1, 3, 6 km 2.8 36.1 102.2 good crop 11.9 km | roots 1, 3 9.3 117.7
+  Teluso   45 M  at 44,44 food 45 | a day: eaten fruit 10.4 root 0.6 | km 2.8 awake h 12 eating h 4.7 | fruit within 1, 3, 6 km 4.8 40.4 119.4 good crop 8.7 km | roots 1, 3 13.4 127.1
+  Raa       7 F  at 70,67 food 71 | a day: eaten root 5.2 fruit 3.2 | km 0.9 awake h 15 eating h 1.5 | fruit within 1, 3, 6 km 1.7 18.5 79 good crop 8.3 km | roots 1, 3 15.3 137.5
+  Oa        8 F  at 62,64 food 84 | a day: eaten fruit 7.1 root 2.1 | km 1.8 awake h 15 eating h 1.8 | fruit within 1, 3, 6 km 3.5 26 97.9 good crop 9 km | roots 1, 3 15.4 136.6
+  Ae        6 F  at 39,57 food 70 | a day: eaten fruit 2.0 root 3.0 leaf 1.6 meat 2.8 | km 1.3 awake h 14 eating h 1.6 | fruit within 1, 3, 6 km 2.5 35.6 98.8 good crop 12.2 km | roots 1, 3 8.9 118.4
+  Toka     10 F  at 64,107 food 88 | a day: eaten fruit 6.8 leaf 0.9 | km 4.9 awake h 15 eating h 2.4 | fruit within 1, 3, 6 km 6.9 43.8 90.1 good crop 0.7 km | roots 1, 3 11.8 124.2
+  Omako    14 F  at 72,89 food 78 | a day: eaten fruit 7.0 | km 1.5 awake h 15 eating h 1.9 | fruit within 1, 3, 6 km 6.1 41.5 111.3 good crop 3.3 km | roots 1, 3 14.3 131.4
+  Saso     14 F  at 38,56 food 47 | a day: eaten fruit 2.9 root 2.7 leaf 1.3 | km 1.1 awake h 15 eating h 2.4 | fruit within 1, 3, 6 km 2.4 34.2 98.2 good crop 12.1 km | roots 1, 3 8.6 118.9
+  Nalu     24 F  at 33,46 food 59 | a day: eaten root 4.4 fruit 5.7 | km 2.9 awake h 13 eating h 4.0 | fruit within 1, 3, 6 km 2 22.7 89.9 good crop 10.6 km | roots 1, 3 15.9 128.8
+  Omie     29 M  at 38,55 food 48 | a day: eaten fruit 3.1 root 2.5 leaf 0.4 | km 3.8 awake h 15 eating h 2.3 | fruit within 1, 3, 6 km 2.3 33.8 99.5 good crop 11.9 km | roots 1, 3 8.3 119
+  Asa      32 F expecting at 40,58 food 41 | a day: eaten fruit 4.6 root 2.7 leaf 1.0 | km 1.6 awake h 15 eating h 3.1 | fruit within 1, 3, 6 km 2.5 36.7 100.2 good crop 12.2 km | roots 1, 3 9.4 117.7
+  Mato     21 M  at 41,58 food 37 | a day: eaten fruit 2.4 root 1.6 leaf 0.8 | km 1.1 awake h 15 eating h 1.9 | fruit within 1, 3, 6 km 2.6 37.8 102.5 good crop 12.1 km | roots 1, 3 9.4 117.9
+  Dari     18 F expecting at 57,16 food 74 | a day: eaten fruit 9.1 | km 4.9 awake h 14 eating h 2.8 | fruit within 1, 3, 6 km 6.3 54.2 122.1 good crop 1 km | roots 1, 3 12.9 126.7
+  Okote    22 F expecting at 70,67 food 44 | a day: eaten fruit 4.3 root 3.9 | km 1.2 awake h 15 eating h 2.5 | fruit within 1, 3, 6 km 1.7 18.5 79 good crop 8.3 km | roots 1, 3 15.3 137.5
+  Mimi     33 M  at 42,59 food 37 | a day: eaten fruit 5.0 meat 0.0 leaf 1.6 | km 1.9 awake h 15 eating h 3.6 | fruit within 1, 3, 6 km 2.8 39 102.5 good crop 11.8 km | roots 1, 3 10.1 117.7
+  Luri     31 F nursing at 63,77 food 73 | a day: eaten fruit 11.0 | km 1.8 awake h 13 eating h 3.1 | fruit within 1, 3, 6 km 4.5 44.1 117.1 good crop 5.8 km | roots 1, 3 13.6 128.7
+  Tevi     30 M  at 39,57 food 29 | a day: eaten fruit 2.2 leaf 4.3 root 1.3 | km 2.5 awake h 15 eating h 4.2 | fruit within 1, 3, 6 km 2.5 35.6 98.8 good crop 12.2 km | roots 1, 3 8.9 118.4
+  Nioa     15 F nursing at 48,66 food 49 | a day: eaten fruit 6.1 root 1.2 leaf 1.8 | km 4.0 awake h 15 eating h 3.6 | fruit within 1, 3, 6 km 3.9 41.1 99.9 good crop 9.5 km | roots 1, 3 13 126.2
+  Rada     19 F expecting at 41,58 food 40 | a day: eaten leaf 2.4 root 6.5 fruit 1.9 | km 2.3 awake h 12 eating h 3.5 | fruit within 1, 3, 6 km 2.6 37.8 102.5 good crop 12.1 km | roots 1, 3 9.4 117.9
+FOOD day 70 | whole window: fruit 334 roots 3872
+  Niso     41 M  at 46,61 food 28 | a day: eaten root 4.4 leaf 3.7 fruit 0.7 | km 1.9 awake h 14 eating h 4.5 | fruit within 1, 3, 6 km 3.3 37.9 95.8 good crop 13.7 km | roots 1, 3 10.8 118.4
+  Teluso   45 M  at 37,53 food 40 | a day: eaten fruit 3.9 root 3.0 leaf 0.4 | km 2.2 awake h 15 eating h 2.6 | fruit within 1, 3, 6 km 1.9 29.3 87.6 good crop 12.8 km | roots 1, 3 8.6 119.6
+  Raa       7 F  at 72,69 food 61 | a day: eaten root 4.7 fruit 1.5 | km 1.6 awake h 15 eating h 1.5 | fruit within 1, 3, 6 km 1.9 19.5 73 good crop 15.1 km | roots 1, 3 14.8 136.8
+  Oa        8 F  at 52,69 food 74 | a day: eaten fruit 4.8 root 1.4 | km 2.6 awake h 16 eating h 1.1 | fruit within 1, 3, 6 km 3.7 35.2 96.9 good crop 15.3 km | roots 1, 3 13.1 130
+  Ae        6 F  at 43,61 food 79 | a day: eaten fruit 3.7 leaf 0.3 root 6.7 | km 2.5 awake h 14 eating h 2.1 | fruit within 1, 3, 6 km 2.7 35.9 90.6 good crop 13.9 km | roots 1, 3 9 117.1
+  Toka     10 F  at 64,107 food 86 | a day: eaten fruit 8.8 | km 2.2 awake h 14 eating h 1.9 | fruit within 1, 3, 6 km 6.5 42.1 84.1 good crop 24.5 km | roots 1, 3 12.5 123.8
+  Omako    14 F  at 78,86 food 60 | a day: eaten fruit 1.3 root 1.3 meat 1.2 | km 1.6 awake h 16 eating h 1.4 | fruit within 1, 3, 6 km 2.7 24.7 83.1 good crop 19.6 km | roots 1, 3 14.9 138.5
+  Saso     14 F  at 36,53 food 45 | a day: eaten root 6.7 fruit 0.9 leaf 0.5 | km 0.9 awake h 14 eating h 1.3 | fruit within 1, 3, 6 km 2 27.6 85.1 good crop 12.9 km | roots 1, 3 9.6 121.3
+  Nalu     24 F  at 27,36 food 49 | a day: eaten root 1.3 fruit 4.0 | km 3.8 awake h 14 eating h 2.1 | fruit within 1, 3, 6 km 0 5.7 50.6 good crop 11.3 km | roots 1, 3 15.9 146.6
+  Omie     29 M  at 35,54 food 48 | a day: eaten fruit 3.4 leaf 1.5 root 3.7 | km 3.1 awake h 14 eating h 3.3 | fruit within 1, 3, 6 km 2.1 25.4 81.1 good crop 13.3 km | roots 1, 3 10.6 122.3
+  Asa      32 F expecting at 38,52 food 31 | a day: eaten root 4.1 leaf 1.7 fruit 0.4 | km 2.0 awake h 16 eating h 2.4 | fruit within 1, 3, 6 km 1.8 29.6 91.6 good crop 12.4 km | roots 1, 3 8.7 119.5
+  Mato     21 M  at 43,61 food 38 | a day: eaten root 5.6 leaf 1.4 fruit 0.7 | km 2.3 awake h 15 eating h 2.9 | fruit within 1, 3, 6 km 2.7 35.9 90.6 good crop 13.9 km | roots 1, 3 9 117.1
+  Dari     18 F expecting at 60,15 food 77 | a day: eaten fruit 8.7 | km 2.6 awake h 13 eating h 2.8 | fruit within 1, 3, 6 km 5.9 50.4 109 good crop 1.7 km | roots 1, 3 13.1 126.6
+  Okote    22 F expecting at 69,69 food 37 | a day: eaten root 4.2 fruit 4.5 | km 2.0 awake h 14 eating h 5.4 | fruit within 1, 3, 6 km 3.6 23.2 82.1 good crop 15.1 km | roots 1, 3 15 135.4
+  Mimi     33 M  at 47,62 food 37 | a day: eaten root 5.0 leaf 0.7 fruit 3.2 | km 2.3 awake h 14 eating h 3.0 | fruit within 1, 3, 6 km 3.4 38.2 94 good crop 13.8 km | roots 1, 3 11.3 119.5
+  Luri     31 F nursing at 63,76 food 55 | a day: eaten fruit 6.6 root 0.3 leaf 0.8 | km 1.8 awake h 15 eating h 2.9 | fruit within 1, 3, 6 km 3.5 38.6 107.7 good crop 16.8 km | roots 1, 3 14 129.8
+  Tevi     30 M  at 42,61 food 40 | a day: eaten leaf 3.9 root 5.1 fruit 0.1 | km 1.7 awake h 15 eating h 4.7 | fruit within 1, 3, 6 km 2.7 34.6 88.6 good crop 14 km | roots 1, 3 9 117
+  Nioa     15 F nursing at 53,64 food 25 | a day: eaten fruit 3.3 root 4.3 | km 3.6 awake h 15 eating h 5.0 | fruit within 1, 3, 6 km 3.4 35.3 95.6 good crop 14 km | roots 1, 3 13.3 127
+  Rada     19 F expecting at 42,62 food 33 | a day: eaten leaf 4.2 root 2.8 fruit 3.0 | km 1.9 awake h 14 eating h 5.3 | fruit within 1, 3, 6 km 3.1 33.9 86.9 good crop 14.3 km | roots 1, 3 9.8 118.1
+FOOD day 75 | whole window: fruit 285 roots 3876
+  Niso     41 M  at 47,64 food 33 | a day: eaten fruit 3.6 leaf 2.1 root 3.6 | km 2.0 awake h 14 eating h 6.4 | fruit within 1, 3, 6 km 2.6 32.7 78.5 good crop 99 km | roots 1, 3 11.9 119.7
+  Teluso   45 M  at 35,52 food 38 | a day: eaten fruit 0.1 leaf 2.7 root 5.5 | km 3.3 awake h 15 eating h 3.8 | fruit within 1, 3, 6 km 1.4 23.1 73.4 good crop 99 km | roots 1, 3 10.7 121.6
+  Raa       7 F  at 68,74 food 80 | a day: eaten fruit 7.4 root 4.1 | km 1.1 awake h 13 eating h 2.0 | fruit within 1, 3, 6 km 3.9 26.1 76.4 good crop 99 km | roots 1, 3 15.3 131.9
+  Oa        8 F  at 58,70 food 65 | a day: eaten fruit 5.3 leaf 0.4 | km 2.4 awake h 15 eating h 1.3 | fruit within 1, 3, 6 km 2.7 28.4 85.3 good crop 99 km | roots 1, 3 13 131.5
+  Ae        6 F  at 42,60 food 61 | a day: eaten fruit 0.4 leaf 4.4 root 1.6 | km 2.0 awake h 15 eating h 2.0 | fruit within 1, 3, 6 km 2.2 29.8 79.3 good crop 99 km | roots 1, 3 8.2 113.7
+  Toka     10 F  at 70,110 food 94 | a day: eaten fruit 10.4 | km 1.9 awake h 14 eating h 2.1 | fruit within 1, 3, 6 km 3.4 21.5 65.6 good crop 99 km | roots 1, 3 14.2 128.5
+  Omako    14 F  at 80,84 food 62 | a day: eaten meat 1.2 fruit 3.6 root 0.6 | km 2.7 awake h 14 eating h 1.9 | fruit within 1, 3, 6 km 0.5 14.1 56.3 good crop 99 km | roots 1, 3 16.3 140.1
+  Saso     14 F  at 42,43 food 42 | a day: eaten root 3.8 fruit 3.1 | km 2.4 awake h 15 eating h 2.8 | fruit within 1, 3, 6 km 3.7 32 90 good crop 99 km | roots 1, 3 12.8 126.7
+  Nalu     24 F  at 36,50 food 37 | a day: eaten fruit 1.2 meat 1.5 root 6.6 | km 4.2 awake h 15 eating h 5.0 | fruit within 1, 3, 6 km 1.5 23.7 76.8 good crop 99 km | roots 1, 3 10.9 121.8
+  Omie     29 M  at 32,58 food 46 | a day: eaten leaf 1.5 fruit 2.7 root 4.9 | km 1.8 awake h 15 eating h 3.8 | fruit within 1, 3, 6 km 2.8 18 60.6 good crop 99 km | roots 1, 3 13.8 123.2
+  Asa      32 F expecting at 37,47 food 33 | a day: eaten fruit 0.6 root 7.5 leaf 2.3 | km 3.2 awake h 14 eating h 3.5 | fruit within 1, 3, 6 km 1.7 24 79.6 good crop 99 km | roots 1, 3 12.5 122.8
+  Mato     21 M  at 40,63 food 21 | a day: eaten root 3.6 fruit 1.0 leaf 0.6 | km 3.3 awake h 16 eating h 4.2 | fruit within 1, 3, 6 km 2.8 27.1 71.8 good crop 99 km | roots 1, 3 10.1 116.6
+  Dari     18 F expecting at 55,20 food 74 | a day: eaten fruit 8.4 | km 3.2 awake h 15 eating h 2.5 | fruit within 1, 3, 6 km 4.2 41.2 99.5 good crop 99 km | roots 1, 3 12.8 128.4
+  Okote    22 F expecting at 71,74 food 38 | a day: eaten fruit 6.3 root 3.4 | km 1.1 awake h 13 eating h 4.3 | fruit within 1, 3, 6 km 3.3 22.6 69.1 good crop 99 km | roots 1, 3 14.3 133.5
+  Mimi     33 M  at 50,67 food 36 | a day: eaten fruit 2.8 leaf 0.8 root 4.4 | km 2.4 awake h 15 eating h 3.3 | fruit within 1, 3, 6 km 2.6 32.4 79 good crop 99 km | roots 1, 3 11.7 124.9
+  Luri     32 F nursing at 54,67 food 48 | a day: eaten fruit 5.8 root 3.5 leaf 0.9 | km 1.7 awake h 13 eating h 3.1 | fruit within 1, 3, 6 km 2.7 29.6 82.3 good crop 99 km | roots 1, 3 12.5 129.9
+  Tevi     30 M  at 40,58 food 37 | a day: eaten fruit 0.7 root 4.8 leaf 1.2 | km 2.1 awake h 15 eating h 4.5 | fruit within 1, 3, 6 km 2.1 28.1 78.6 good crop 99 km | roots 1, 3 7.3 113.6
+  Nioa     15 F nursing at 49,64 food 20 | a day: eaten fruit 3.1 root 7.7 | km 1.7 awake h 13 eating h 4.7 | fruit within 1, 3, 6 km 2.6 31 79.5 good crop 99 km | roots 1, 3 12.4 123.3
+  Rada     19 F expecting at 39,68 food 35 | a day: eaten root 3.4 fruit 8.2 | km 1.2 awake h 12 eating h 6.7 | fruit within 1, 3, 6 km 4.4 21.9 63.9 good crop 99 km | roots 1, 3 14 123.4
+FOOD day 80 | whole window: fruit 238 roots 3880
+  Niso     41 M  at 49,66 food 32 | a day: eaten fruit 0.6 root 8.4 leaf 0.9 | km 2.2 awake h 13 eating h 5.5 | fruit within 1, 3, 6 km 1.9 25.9 65.4 good crop 99 km | roots 1, 3 11.6 123.3
+  Teluso   45 M  at 44,41 food 31 | a day: eaten fruit 4.0 root 3.3 leaf 1.2 | km 3.5 awake h 15 eating h 5.5 | fruit within 1, 3, 6 km 3.6 30.2 75 good crop 99 km | roots 1, 3 12.7 127.4
+  Raa       7 F  at 73,78 food 90 | a day: eaten fruit 7.0 root 2.4 | km 1.0 awake h 14 eating h 1.3 | fruit within 1, 3, 6 km 3.1 17.7 55.7 good crop 99 km | roots 1, 3 14.1 135
+  Oa        8 F  at 45,67 food 48 | a day: eaten root 3.9 leaf 0.2 fruit 1.9 | km 2.9 awake h 15 eating h 2.3 | fruit within 1, 3, 6 km 2.5 26 62.5 good crop 99 km | roots 1, 3 11.1 119.6
+  Ae        6 F  at 36,61 food 68 | a day: eaten root 9.3 leaf 0.5 fruit 1.4 | km 1.9 awake h 14 eating h 2.4 | fruit within 1, 3, 6 km 2 19.9 58 good crop 99 km | roots 1, 3 9.4 116.5
+  Toka     10 F  at 80,113 food 63 | a day: eaten fruit 2.6 | km 1.4 awake h 16 eating h 1.1 | fruit within 1, 3, 6 km 0 2.6 27.5 good crop 99 km | roots 1, 3 16.9 124.4
+  Omako    14 F  at 75,86 food 74 | a day: eaten root 1.3 fruit 2.8 nut 7.8 | km 1.8 awake h 14 eating h 1.6 | fruit within 1, 3, 6 km 2.9 19.1 60.2 good crop 99 km | roots 1, 3 14.7 135.9
+  Saso     14 F  at 48,43 food 57 | a day: eaten fruit 5.1 root 2.5 nut 5.2 | km 1.0 awake h 13 eating h 1.8 | fruit within 1, 3, 6 km 3.8 25.8 75.4 good crop 99 km | roots 1, 3 14.5 130.6
+  Nalu     24 F  at 37,46 food 39 | a day: eaten root 6.3 fruit 2.7 leaf 0.6 | km 4.0 awake h 14 eating h 5.5 | fruit within 1, 3, 6 km 2 21.3 68.7 good crop 99 km | roots 1, 3 12.7 124.1
+  Omie     29 M  at 38,61 food 50 | a day: eaten root 1.9 fruit 5.8 leaf 0.5 | km 1.5 awake h 13 eating h 4.5 | fruit within 1, 3, 6 km 1.8 22 61.6 good crop 99 km | roots 1, 3 7.8 113.3
+  Asa      32 F expecting at 44,44 food 28 | a day: eaten leaf 1.7 root 3.6 fruit 1.3 | km 4.4 awake h 14 eating h 3.3 | fruit within 1, 3, 6 km 3.2 27.8 76.9 good crop 99 km | roots 1, 3 12.9 127.8
+  Mato     21 M  at 44,65 food 28 | a day: eaten root 4.0 fruit 4.3 leaf 1.0 | km 2.4 awake h 14 eating h 6.3 | fruit within 1, 3, 6 km 2.1 26.3 64.1 good crop 99 km | roots 1, 3 10.1 116.3
+  Dari     18 F expecting at 59,18 food 73 | a day: eaten fruit 8.6 | km 2.7 awake h 15 eating h 2.7 | fruit within 1, 3, 6 km 3.6 35.4 79.6 good crop 99 km | roots 1, 3 13.3 127.2
+  Okote    22 F expecting at 72,77 food 45 | a day: eaten fruit 8.3 root 2.6 | km 1.6 awake h 14 eating h 5.8 | fruit within 1, 3, 6 km 2.9 18.3 56.3 good crop 99 km | roots 1, 3 14 134.6
+  Mimi     33 M  at 51,66 food 40 | a day: eaten fruit 3.5 root 5.9 leaf 0.0 | km 4.8 awake h 14 eating h 3.9 | fruit within 1, 3, 6 km 2.2 24.7 66.6 good crop 99 km | roots 1, 3 12.1 125.2
+  Luri     32 F nursing at 46,66 food 30 | a day: eaten root 6.1 leaf 1.3 | km 3.2 awake h 16 eating h 2.9 | fruit within 1, 3, 6 km 2.3 27 64 good crop 99 km | roots 1, 3 10.8 118.9
+  Tevi     30 M  at 37,58 food 37 | a day: eaten leaf 1.5 root 5.8 | km 2.5 awake h 13 eating h 5.0 | fruit within 1, 3, 6 km 1.5 21.2 63 good crop 99 km | roots 1, 3 6.9 114.2
+  Nioa     15 F nursing at 46,65 food 15 | a day: eaten root 6.6 leaf 4.4 fruit 0.3 | km 2.8 awake h 15 eating h 8.6 | fruit within 1, 3, 6 km 2.1 27 65 good crop 99 km | roots 1, 3 11.2 118.2
+  Rada     19 F expecting at 39,66 food 30 | a day: eaten fruit 4.9 root 4.9 | km 0.8 awake h 12 eating h 5.3 | fruit within 1, 3, 6 km 2.7 21.3 57.2 good crop 99 km | roots 1, 3 12 117.3
+FOOD day 85 | whole window: fruit 200 roots 3878
+  Niso     41 M  at 42,67 food 32 | a day: eaten root 8.9 fruit 1.0 leaf 0.1 | km 3.1 awake h 14 eating h 5.8 | fruit within 1, 3, 6 km 2.1 21 51.8 good crop 99 km | roots 1, 3 10.9 115.6
+  Teluso   45 M  at 39,45 food 36 | a day: eaten fruit 3.3 root 4.6 leaf 1.6 | km 3.6 awake h 14 eating h 4.3 | fruit within 1, 3, 6 km 2.1 21.7 63 good crop 99 km | roots 1, 3 12 125.5
+  Raa       7 F  at 70,72 food 78 | a day: eaten root 4.9 fruit 1.7 | km 1.1 awake h 15 eating h 0.8 | fruit within 1, 3, 6 km 0.8 10.8 41.3 good crop 99 km | roots 1, 3 14.8 137.4
+  Oa        8 F  at 49,68 food 35 | a day: eaten leaf 1.0 fruit 1.5 root 3.1 | km 2.8 awake h 15 eating h 2.8 | fruit within 1, 3, 6 km 1.6 22.1 56.4 good crop 99 km | roots 1, 3 10.5 124.3
+  Ae        6 F  at 36,62 food 73 | a day: eaten root 8.6 leaf 1.2 | km 1.7 awake h 14 eating h 1.8 | fruit within 1, 3, 6 km 1.5 18.4 50.6 good crop 99 km | roots 1, 3 7.5 112.2
+  Toka     10 F  at 79,112 food 36 | a day: eaten root 5.6 meat 0.1 | km 1.7 awake h 16 eating h 3.7 | fruit within 1, 3, 6 km 0 1.8 22.4 good crop 99 km | roots 1, 3 17.1 132.5
+  Omako    14 F  at 95,87 food 100 | a day: eaten root 1.1 nut 10.5 | km 2.9 awake h 14 eating h 0.5 | fruit within 1, 3, 6 km 0 0 2.7 good crop 99 km | roots 1, 3 15.6 105.6
+  Saso     14 F  at 46,39 food 82 | a day: eaten nut 7.8 fruit 2.5 | km 2.0 awake h 12 eating h 1.4 | fruit within 1, 3, 6 km 2.6 25.5 63.4 good crop 99 km | roots 1, 3 13.7 129.7
+  Nalu     24 F  at 43,36 food 52 | a day: eaten fruit 5.9 root 4.6 meat 1.1 | km 4.7 awake h 13 eating h 5.8 | fruit within 1, 3, 6 km 3.2 27.2 62.2 good crop 99 km | roots 1, 3 13 128.8
+  Omie     29 M  at 33,58 food 45 | a day: eaten leaf 0.6 root 7.6 fruit 0.5 | km 3.1 awake h 15 eating h 4.3 | fruit within 1, 3, 6 km 1.2 16.1 49.5 good crop 99 km | roots 1, 3 7 114.9
+  Asa      32 F expecting at 43,42 food 27 | a day: eaten root 9.0 leaf 0.5 fruit 0.8 | km 2.8 awake h 15 eating h 4.8 | fruit within 1, 3, 6 km 2.6 24.1 63.1 good crop 99 km | roots 1, 3 12.2 127.1
+  Mato     21 M  at 42,67 food 31 | a day: eaten leaf 2.0 root 6.1 fruit 0.7 | km 2.2 awake h 15 eating h 5.2 | fruit within 1, 3, 6 km 2.1 21 51.8 good crop 99 km | roots 1, 3 10.9 115.6
+  Dari     18 F expecting at 53,21 food 69 | a day: eaten fruit 6.4 root 0.6 leaf 0.1 | km 1.7 awake h 14 eating h 2.5 | fruit within 1, 3, 6 km 2.5 28.9 70.5 good crop 99 km | roots 1, 3 13.1 129
+  Okote    22 F expecting at 70,72 food 44 | a day: eaten root 9.2 fruit 2.4 | km 2.0 awake h 14 eating h 5.9 | fruit within 1, 3, 6 km 0.8 10.8 41.3 good crop 99 km | roots 1, 3 14.8 137.4
+  Mimi     33 M  at 54,72 food 35 | a day: eaten root 5.9 leaf 0.9 fruit 1.6 | km 3.5 awake h 15 eating h 5.0 | fruit within 1, 3, 6 km 2.1 21 61.2 good crop 99 km | roots 1, 3 12.8 129
+  Luri     32 F nursing at 47,70 food 15 | a day: eaten leaf 1.0 root 8.2 | km 2.3 awake h 17 eating h 4.4 | fruit within 1, 3, 6 km 2 21.2 55.8 good crop 99 km | roots 1, 3 11.3 124.1
+  Tevi     30 M  at 38,64 food 38 | a day: eaten leaf 1.9 fruit 0.6 root 5.0 | km 1.8 awake h 14 eating h 5.9 | fruit within 1, 3, 6 km 1.5 19.5 50.8 good crop 99 km | roots 1, 3 8.1 112.6
+  Nioa     15 F nursing at 46,65 food 6 | a day: eaten root 8.0 leaf 2.3 | km 2.3 awake h 16 eating h 8.4 | fruit within 1, 3, 6 km 1.7 21.5 55.1 good crop 99 km | roots 1, 3 10.7 120.1
+  Rada     19 F expecting at 34,62 food 24 | a day: eaten root 7.1 leaf 1.1 fruit 2.2 | km 1.3 awake h 14 eating h 6.0 | fruit within 1, 3, 6 km 1.8 16.4 47.8 good crop 99 km | roots 1, 3 9.4 114.3
+FOOD day 90 | whole window: fruit 169 roots 3870
+  Niso     41 M  at 39,64 food 27 | a day: eaten leaf 0.3 root 7.7 fruit 0.4 | km 2.9 awake h 15 eating h 5.4 | fruit within 1, 3, 6 km 1.4 18.5 46.4 good crop 99 km | roots 1, 3 8.9 112.4
+  Teluso   45 M  at 28,54 food 25 | a day: eaten root 6.6 leaf 1.0 | km 2.8 awake h 16 eating h 4.7 | fruit within 1, 3, 6 km 0.9 13.6 41.9 good crop 99 km | roots 1, 3 9.2 117.6
+  Raa       7 F  at 71,74 food 63 | a day: eaten root 4.5 | km 1.4 awake h 16 eating h 1.3 | fruit within 1, 3, 6 km 0.1 6.3 28.7 good crop 99 km | roots 1, 3 16.2 139.6
+  Oa        8 F  at 44,66 food 44 | a day: eaten root 7.6 leaf 1.9 fruit 0.3 | km 3.0 awake h 14 eating h 4.3 | fruit within 1, 3, 6 km 1.4 17.8 46.7 good crop 99 km | roots 1, 3 9.6 120.7
+  Ae        6 F  at 37,66 food 55 | a day: eaten leaf 0.3 root 6.3 fruit 0.4 | km 2.7 awake h 15 eating h 4.2 | fruit within 1, 3, 6 km 1.5 17.5 44 good crop 99 km | roots 1, 3 9.4 112.6
+  Toka     10 F  at 77,112 food 24 | a day: eaten root 8.9 | km 1.6 awake h 15 eating h 4.8 | fruit within 1, 3, 6 km 0 0.7 15.4 good crop 99 km | roots 1, 3 17.1 133.3
+  Omako    14 F  at 95,87 food 90 | a day: eaten nut 1.5 root 0.1 | km 2.0 awake h 15 eating h 0.4 | fruit within 1, 3, 6 km 0 0 0.1 good crop 99 km | roots 1, 3 15.2 103.5
+  Saso     14 F  at 43,45 food 100 | a day: eaten fruit 1.1 nut 7.2 | km 1.0 awake h 13 eating h 0.3 | fruit within 1, 3, 6 km 2.8 15.7 52.4 good crop 99 km | roots 1, 3 14.9 133
+  Nalu     24 F  at 37,32 food 52 | a day: eaten fruit 6.6 root 4.4 | km 2.9 awake h 13 eating h 6.4 | fruit within 1, 3, 6 km 3 21.3 51.1 good crop 99 km | roots 1, 3 14.3 130.5
+  Omie     29 M  at 25,61 food 39 | a day: eaten root 7.5 leaf 0.4 fruit 0.4 | km 2.4 awake h 14 eating h 3.9 | fruit within 1, 3, 6 km 2.1 10 34 good crop 99 km | roots 1, 3 13.8 120.9
+  Asa      32 F expecting at 43,37 food 31 | a day: eaten root 6.2 leaf 0.9 fruit 2.8 | km 2.1 awake h 13 eating h 4.7 | fruit within 1, 3, 6 km 2.1 21.7 53.5 good crop 99 km | roots 1, 3 14 130
+  Mato     21 M  at 38,65 food 38 | a day: eaten leaf 2.1 fruit 1.5 root 4.9 | km 2.7 awake h 14 eating h 5.7 | fruit within 1, 3, 6 km 1.4 18.4 45.2 good crop 99 km | roots 1, 3 8.6 111.8
+  Dari     18 F expecting at 52,17 food 54 | a day: eaten root 2.7 leaf 3.0 fruit 1.6 | km 1.4 awake h 17 eating h 2.4 | fruit within 1, 3, 6 km 2.5 25.6 56.2 good crop 99 km | roots 1, 3 13.1 127.7
+  Okote    22 F expecting at 68,73 food 34 | a day: eaten root 11.1 | km 2.6 awake h 14 eating h 7.4 | fruit within 1, 3, 6 km 0.5 8.6 32.9 good crop 99 km | roots 1, 3 14.9 139.1
+  Mimi     33 M  at 52,72 food 40 | a day: eaten root 8.1 fruit 1.6 leaf 0.9 | km 3.3 awake h 14 eating h 5.0 | fruit within 1, 3, 6 km 1.6 16.8 51.1 good crop 99 km | roots 1, 3 13.6 128.6
+  Luri     32 F nursing at 45,70 food 3 | a day: eaten root 9.9 fruit 0.4 leaf 1.6 | km 1.5 awake h 17 eating h 8.3 | fruit within 1, 3, 6 km 1.5 18.1 48.3 good crop 99 km | roots 1, 3 10.7 124.8
+  Tevi     30 M  at 38,65 food 36 | a day: eaten root 4.6 leaf 1.9 fruit 1.8 | km 1.9 awake h 14 eating h 7.0 | fruit within 1, 3, 6 km 1.4 18.4 45.2 good crop 99 km | roots 1, 3 8.6 111.8
+  Nioa     15 F nursing at 40,65 food 2 | a day: eaten fruit 0.2 root 5.2 leaf 3.0 | km 2.3 awake h 17 eating h 10.3 | fruit within 1, 3, 6 km 1.3 18.9 45.8 good crop 99 km | roots 1, 3 9.7 114.2
+  Rada     19 F  at 28,64 food 2 | a day: eaten root 8.9 fruit 1.3 | km 1.2 awake h 17 eating h 8.9 | fruit within 1, 3, 6 km 2.4 11.4 36.2 good crop 99 km | roots 1, 3 13.2 117.4

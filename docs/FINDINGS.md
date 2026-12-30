@@ -8382,6 +8382,20 @@ water.js: a leopard that had drunk its fill walked toward water as strongly as a
 **So:** the ratio is broken on the side of the deaths: 8 in entry 486's year.
 **Open.** The founders' children are spread evenly from 0 to 10 years, with too few infants. The real share of infants in a wild community was looked for and not found.
 
+### 495. The year with hunters whose food is hard-won: stopped at day 270, the band had come apart (31 Dec 2026)
+
+**Meant as** one band's year twice, real hunters against the old. Both stopped: the real arm at day 270 with 4 of 25 left, the old arm before it said anything. So there is NO comparison of the two kinds of hunter.
+**What the real arm shows** (seed 11, one run, 11.65 ape-years). Lost: 9 walked out of the land we watch, 7 starved, 5 killed (4 leopard, 1 Homotherium; 0.43 an ape-year). No births; two pregnancies lost at energy 3. 25 attacks, 2.1 an ape-year (the field: leopards 0.30-0.60). None on an ape awake in a tree (entry 496); all 5 kills were of apes on the ground.
+**The hunters over 270 days:** leopards won 15% of tries, hyenas 25%. None of the 25 strikes at apes was made with a store over 90. No hunter died.
+**Guesses:** attacks higher than in old - not known; hunter deaths 0.15-0.50 - held; a hunter starves - failed; three births or fewer - held, for a bad reason; under half the strikes by the well-fed - held; no strike on the awake in trees - held; attacks under 1.7 - failed.
+
+### 498. Why Tomi walked away: the band has nothing that holds it to one piece of land (31 Dec 2026)
+
+**Lived again** (tomi.js, the same world to day 94). Tomi, 8.4, was beside the mother, Ekate, to day 25; 3.6 km off on day 28; 8 km on day 32. Fed and watered, alone for ten days, missing her and lonely (0.8 of 1), staying within 2 km of one spot, until a step over the edge of the window on day 38. A mother is drawn to her young within 2 km and to about 8 years; past that nothing on either side brings them together again.
+**All of them did it.** On day 60 the band was spread over 23 km north to south. Nioa had 18 others within a kilometre in week 1, 3 in week 3.
+**The hungry months.** Fruit over the whole window fell from 750 (day 15) to 169 (day 90); no good crop stood anywhere in 25 x 30 km from day 75. All lived on roots, 5-11 units a day for up to 10 hours' work. Those who starved first were nursing or carrying young: Nioa, Rada, Luri. It is not that there was better food near which they missed.
+**Found in our own log:** entry 190 built a pull to known ground (`--fidelity`), saw the lone starve without it, and left it off because no study gives its strength. It stayed off. Entry 499 sets it against the ground real bands use.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

@@ -1,0 +1,11 @@
+Entry 499, written before any run (31 Dec 2026).
+Unknown to set: how strongly an ape is drawn back to ground it knows (--fidelity K) and over how long that ground is learned (--hf-tau days).
+Set ONLY by these, never by survival:
+ A. Ground used by the whole band in 60 days (convex polygon of everyone's positions): at most about 63 km2 (Fongoli, Senegal, 32 chimpanzees, savanna; Pruetz 2006, in reviews; search excerpts, over years, so 60 days should give less) and not below about 10 km2 (forest communities, 10-40).
+ B. Distance walked a day near 3.3 km (Fongoli; eLife table, rainy season).
+ C. A juvenile (weaned to about 8) within 1 km of the mother most of the time (Pusey 1983: almost constantly near her).
+Reported beside them, not used to choose: food, losses, company.
+Arms: off; K 1, 3, 6 with 365 days; K 3 with 30 days (the old setting).
+Why 365 days: apes keep ranges for years (site fidelity, Janmaat et al. 2009, 2013), so a centre that forgets in 30 days is too short. An assumption.
+If two arms meet A, the weaker pull is taken.
+Guess: off is over 200 km2 (80%); K 3 at 365 days is within A (55%).
