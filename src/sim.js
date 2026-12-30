@@ -2827,9 +2827,14 @@ function sim() {
           HUNTLOG.push({ k: a.S.n, adult: a.age >= a.S.mat, prey: t.sp === 0 ? 'Hominin' : T.n, kg: t.sp === 0 ? bodyKg(t) : T.mass ? preyKg(t) : 0, asleep: !!t.asleep, young: t.age < T.mat * T.wn, eating: t.act === A_EAT, fear: t.fear || 0, hungry: e0, gut: gut0, sinceGulp: g0 === undefined ? null : (tick - g0) / 4, hit, wound: !hit && !!t.dead, tick });
       }
     }
-    if (SOC.traces && a.sp === 0 && act === A_EAT && a.e > eAct) traceGain(a, a.e - eAct);
-    if (SOC.emptyEat > 0 && a.sp === 0 && act === A_EAT && eAct < 99.5 && a.e <= eAct) { const e0_ = a.e; a.e = Math.max(0, a.e - (a.S.dE / DAY) * SOC.emptyEat * BURN(a)); el(a, a.e - e0_, 1986); } // entry 220 (off = 0): an eat step that raised nothing, with room to eat, costs this many extra steps' worth of resting burn (reaching, digging, searching); nothing forbids it
-    if (a.sp === 0 && act === A_EAT && a.e > eAct) a.ateT = tick; // (honest watching) it visibly ate: no random numbers, nothing else reads it
+    // BUG FIXED 30 Dec 2026 (entry 486): whether it ate was read off its energy rising in the same step. With a stomach (--hom-gut) food goes into the stomach first and the energy comes
+    // hours later, so almost no meal was remembered (24 of 25 apes held no food place after 6 days; the place came to mind 2% of the time awake, 60% without a stomach), and those
+    // around it seldom saw it eat. What it swallowed is what counts. Without a stomach: as before.
+    const ate = a.sp === 0 && act === A_EAT ? (homGutOn(a) ? a.mealU || 0 : a.e - eAct) : 0;
+    a.mealU = 0;
+    if (SOC.traces && a.sp === 0 && act === A_EAT && ate > 0) traceGain(a, ate);
+    if (SOC.emptyEat > 0 && a.sp === 0 && act === A_EAT && eAct < 99.5 && ate <= 0) { const e0_ = a.e; a.e = Math.max(0, a.e - (a.S.dE / DAY) * SOC.emptyEat * BURN(a)); el(a, a.e - e0_, 1986); } // entry 220 (off = 0): an eat step that raised nothing, with room to eat, costs this many extra steps' worth of resting burn (reaching, digging, searching); nothing forbids it
+    if (a.sp === 0 && act === A_EAT && ate > 0) a.ateT = tick; // (honest watching) it visibly ate: no random numbers, nothing else reads it
     if (globalThis.__HUN && a.sp === 0 && act === A_EAT && a.age >= a.S.mat && eAct < 50) { const M = globalThis.__HUN, q = a.sex ? 'f' : 'm'; if (a.e > eAct) M[q + 'EatOk'] = (M[q + 'EatOk'] || 0) + 1; } // diagnostics only (entry 215)
     if (globalThis.__HUN && a.sp === 0 && act === A_EAT && a._ce !== undefined) { const M = globalThis.__HUN, q = (a.e < 50 || eAct < 50 ? 'H' : 'W') + (a._ce ? 'food' : 'none') + (a.e > eAct ? 'Gain' : 'NoGain'); M[q] = (M[q] || 0) + 1; M[(eAct >= 99.5 ? 'full' : 'notfull') + (a._ce ? 'Food' : 'None')] = (M[(eAct >= 99.5 ? 'full' : 'notfull') + (a._ce ? 'Food' : 'None')] || 0) + 1; } // diagnostics only (entry 217): eat steps by hungry/well-fed, food under foot or not, energy gained or not, and whether the store was already full
     if (globalThis.__HUN && a.sp === 0 && act === A_EAT && a._ty !== undefined && eAct < 50) { const M = globalThis.__HUN, q = 'T_' + a._ty + (a.e > eAct ? '_gain' : '_none'); M[q] = (M[q] || 0) + 1; { const w = 'Q' + Math.min(3, Math.floor(tick / (DAY * 365 / 4))) + (a._ty === 'none' ? 'air' : 'food'); M[w] = (M[w] || 0) + 1; if (a._ty === 'none') { let nb = 0; for (let ss = 0; ss < 8; ss++) nb = Math.max(nb, x[ss * NCH + 1]); const mh = a.mf && Math.abs(a.mf.x - a.x) < 1.5 && Math.abs(a.mf.y - a.y) < 1.5, sz = !(x[FOODIN] > 0 || x[FOODIN + 1] > 0 || x[IB + 16] > 0); const keys = ['AIR_n', mh ? 'AIR_memoryHere' : 'AIR_memoryElsewhereOrNone', sz ? 'AIR_underfootSensesZero' : 'AIR_underfootSensesAny', nb > 0.05 ? 'AIR_foodSeenAround' : 'AIR_nothingSeenAround', a.mf ? 'AIR_hasMemory' : 'AIR_noMemory', mh && sz ? 'AIR_memoryHere_sensesZero' : 'AIR_other']; for (const kk of keys) M[kk] = (M[kk] || 0) + 1; } const g = 'A' + (a.age < a.S.mat ? 'juv' : a.age > 0.8 * a.lf ? 'eld' : 'ad') + (a._ty === 'none' ? 'air' : 'food'); M[g] = (M[g] || 0) + 1; } } // diagnostics only (entry 217b)
@@ -3239,6 +3244,7 @@ function ledgerEat(a, units, cls) {
       dayW = SOC.thirstDays > 0 ? 100 / SOC.thirstDays : a.S.dW;
     if (r > 0) { const w0 = a.w; a.w = Math.min(100, a.w + (units / (a.S.dE * BURN(a))) * dayW * r); wl(a, a.w - w0, 'food'); }
   }
+  if (a.sp === 0 && units > 0) a.mealU = (a.mealU || 0) + units; // swallowed in this step's act (read just after the act: what it remembers and what others see)
   if (SOC.giveUp && a.sp === 0 && units > 0) a._got = (a._got || 0) + units; // --give-up: what this step's eating brought in (swallowed)
   if (globalThis.__LED && a.sp === 0) { const K = a._kc || (a._kc = {}); K[cls] = (K[cls] || 0) + units; }
   // diagnostics only (entry 255): the share of the diet from C4/CAM foods, to compare with fossil tooth enamel (A. afarensis "significant",

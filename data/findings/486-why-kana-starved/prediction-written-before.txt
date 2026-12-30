@@ -1,0 +1,6 @@
+Entry 486, written before the run (30 Dec 2026). Entry 484's year (small world, hunters, seed 11, 365 days) with the food memory mended: apes with stomachs remembered almost no place where they ate.
+Entry 484: 1.9 attacks and 0.36 hunter deaths an ape-year, 15 alive at day 360, 2 deaths of hunger, 2 pregnancies, no births.
+- No more than 1 death of hunger in the year (65%).
+- The band's mean energy at day 100 above entry 484's 49 (70%).
+- At least one birth (50%).
+- Attacks per ape-year between 1.0 and 3.0 (75%): nothing about hunters changed, but apes that walk to food are seen more.

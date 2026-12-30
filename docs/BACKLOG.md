@@ -2671,3 +2671,8 @@ Now a strike is one draw against a chance: dead, bitten, or untouched, inside on
 
 ## Nursing as a real act (the owner, 30 Dec 2026: "what kind of nursing she doing, what actions, milk and?")
 Now milk flows whenever mother and young share a square, awake or asleep, at 0.03 of her energy a step (2.88 a day beside a day's need of about 7), however starved she is and however old the young. To build: the young seeks and sucks; the mother offers, allows or pushes away; milk is made from what she eats and falls when she starves (figures first); solid food takes over as it grows; weaning quarrels. For every mammal here, not hominins alone.
+
+## Food and children (30 Dec 2026, entry 486)
+- **Eating must be felt when it is eaten.** The learning reward for food comes with digestion, hours late. Look up how taste and the gut signal reward in the first seconds and minutes, then build it for every kind.
+- **Illness kills almost no child here** (1 of 89 deaths under 8 in 14 runs with hunters: 67 to hunters, 18 of hunger or thirst, 2 falls, 1 burned, 1 bad meat); at Gombe illness was 58% of deaths with a known cause (R9). Find out why.
+- **Choking** is not in the world. **Defending a young one** and **taking in an orphan** have no equipment: build what the body can do, the brain decides. Orphans are often taken in by older siblings (chimpanzees, search excerpt).

@@ -8288,6 +8288,14 @@ water.js: a leopard that had drunk its fill walked toward water as strongly as a
 **Every earlier year on real trees had this fault,** so their attack and thirst figures were too kind to the apes. A year with it: entry 484's run.
 **Also seen.** Only hominins can climb: colobus and baboons live wholly on the ground here (BACKLOG).
 
+### 486. Why Kana starved: apes with stomachs remembered no food place (30 Dec 2026)
+
+**The death.** Kana, nursing Oea, went from energy 58 to 1 on days 36-54 of entry 484 and died on day 72; Oea, 1.3, starved on day 148. **Her books, a day** (books.js): food +9.2 (root 7.5, fruit 2.1), her body -6.3, digging -3.0, milk -2.9. Sorami, nursing at the same cost, ate 9.4 of fruit; Sote, childless, held steady on 6.4. While she starved the nearest good crop was about 2.3 to 3.3 km off, and she was awake and walking about an hour a day (fruit.js). Not the cause: --come-down (she was mostly on the ground), nor grass (none eaten).
+**The fault.** Whether an ape had eaten was read off its energy rising in the same step. With a stomach the food goes there first and the energy comes over hours. So a meal was seldom remembered: after 6 days 24 of 25 apes held no food place, and one came to mind 2% of the time awake (60% with the stomach off). Those beside it seldom saw it eat, and digging that paid could be charged as an empty try. The stomach and the place memory have been on together in the real world since at least 24 Dec 2026, so every real-world year since then was run by apes that could not remember where food was.
+**Mended (a bug, no switch):** what was swallowed is what counts. After: 24 of 25 hold a food place, in mind 59% of the time. Test: tests/food-memory.test.js.
+**Still wrong, next:** the brain's reward for eating is the fall in hunger, and a mouthful into a half-empty stomach hardly lowers it (--hunger-law); the relief comes hours later and is credited to whatever it is doing then.
+**The year again:** below when done.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
