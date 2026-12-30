@@ -4,7 +4,7 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
-- --own-square (entry 479, on): an ape sees a hunter in its own square; before, its eyes began at the next one.
+- --own-square (entry 479, on): an ape sees a hunter in its own square; before, its eyes began at the next one. In a year: hunter deaths an ape-year 3.31 to 0.94, 9 alive at the end against 2.
 - --life-first (entry 478, on): afraid with a hunter in view, an ape is drawn to safety more strongly than by its ordinary wants; before, under a tree with a hunter in clear view it climbed 7% of the time.
 - --looks-to-mother (entry 476, on): beside its awake mother, a young one is as frightened by a hunter in view as she is, no more and no less.
 - --sight-frightens (entry 475, on): seeing a hunter frightens an ape, more the closer it is; before, only being hurt did.

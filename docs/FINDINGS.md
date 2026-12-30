@@ -8191,7 +8191,19 @@ A hunter is noticed in 31-37% of steps, the same on the ape's own square as 750 
 ### 479. The nearest hunter was the one they could not see; and the hunters live packed together by the water (30 Dec 2026)
 
 **A fault found.** The list of squares an eye reads starts at the next square (state.js OFF leaves out 0,0), so a hunter in the ape's own 250 m was invisible to it. The antelopes had a separate rule to bolt from a hunter in their own square; the apes had none.
-**Fixed (--own-square, on).** Seen by the same rules as farther off. By day in the same square, noticed 16% before, 96% now (unseen.js; 61 and 28 cases). Test: tests/own-square.test.js. A year with it: below when done.
+**Fixed (--own-square, on).** Seen by the same rules as farther off. By day in the same square, noticed 16% before, 96% now (unseen.js; 61 and 28 cases). Test: tests/own-square.test.js.
+**A year with it** (small world, seed 11, hunters; data/findings/479-own-square), against entry 478's:
+
+| | Before (478) | With --own-square | Tai, leopards only |
+|---|---|---|---|
+| attacks an ape-year (leopards') | 16.9 (9.0) | 7.7 (5.7) | 0.30-0.60 |
+| hunter deaths an ape-year | 3.31 | 0.94 | 0.055 |
+| alive day 100 / 360 | 6 / 2 | 12 / 9 | |
+| hunger and thirst deaths | 1 | 6 | |
+| births | 0 | 1 (Toso, to Koso, day 294, alive at the end) | |
+
+**Guesses.** Attacks down 40%: held (54%). Still over 3: held. Hunter deaths down 40%: held (72%). Still over 0.3: held. Leopards' attacks falling more than others': wrong (37% against 75%). More hunger and thirst: held (6 against 1).
+**Still wrong.** Even leopards alone attack about ten times too often. One world of 25: chance is large, but a change of this size on 90 attacks is unlikely to be chance alone.
 **Too good?** Inside a square there is no distance, so a leopard at 20 m and one at 240 m look alike; a baboon troop first saw a leopard at about 20 m (Isbell et al. 2018). Real ones may miss more.
 **The crowd** (478-life-first/crowd.js, 25 days). Within 250 m of water, where the apes spend 95% of their time awake on the ground, 90 grown hunters per 100 km2, 28 of them leopards; 250 m-2 km off, 3. A leopard has on average 5.4 other grown leopards within
 1 km, and at least one 91% of the time. Real breeding females at Northern Tuli hold ranges of about 33 km2, overlapping 26%, with core areas of their own (search excerpt). Ours have the right number on the whole land, and no ranges.
