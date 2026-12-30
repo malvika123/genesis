@@ -1,0 +1,5 @@
+Entry 472, written before the run (30 Dec 2026). Entry 471's world (small, hunters, seed 11, --pass-cd 96, up to 365 days), with the three cat kinds whose numbers are guesses at a quarter and at twice the stand-in.
+Entry 471, at the stand-in: 17 alive at day 60, 14 at day 100, 2 at day 360.
+- Few: at least 6 alive at day 360 (55%); many: 0 or 1 (65%).
+- Few: hunters still over 40% of deaths, now mostly leopards and hyenas (65%).
+- A birth in the few arm: 40%; in the many arm: under 10%.

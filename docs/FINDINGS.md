@@ -8076,6 +8076,16 @@ kinds of large hunter should be worse than a forest with leopards, and a 'try' h
 **Not settled.** What is a fair attack rate for open country: Tai's 0.30 a year is one forest and leopards only. **Gap:** the pass-it-by chance has no named cause; it should become one (what a hyena has learned to eat, or fear of a group).
 **Next.** A hunter that has passed apes by leaves them alone for a day (--pass-cd 96), against entry 470: data/findings/471-decides-once.
 
+**Result** (one arm, --pass-cd 96, against entry 470 on; same world and seed):
+
+| alive at day | 30 | 60 | 100 | 180 | 240 | 360 |
+|---|---|---|---|---|---|---|
+| decides again within the hour (470) | 20 | 12 | 6 | 4 | 3 | 2 |
+| leaves apes alone for a day (471) | 22 | 17 | 14 | 7 | 2 | 2 |
+
+17 of 23 deaths by hunters or their wounds, 3 hunger, 3 thirst; no birth. **Guesses.** 12-16 alive at day 60: wrong, better (17). Hunters over half of deaths: held. Hyena kills halved: not checked, the run did not record which kind killed.
+It delays the end but does not prevent it. One seed: the middle of the year differs clearly, the end does not. --pass-cd 96 is now on in the real world, since the 0.03 and 0.55 are shares of kills and not hourly chances; a day is an assumption.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

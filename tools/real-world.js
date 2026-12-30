@@ -187,6 +187,7 @@ const ANIMALS = {
   'alarm-pull': 3, // the alarm call's pull: the pain scream's strength, the nearest inborn call we have (an assumption; tested 1.5-6, entry 421)
   'loss-stress': true, // missing and grief raise stress (monkey separation cortisol, Coe, Levine et al.; Engh et al. 2006; entry 426)
   'carry-age': 4, // infants ride more than they walk until about 3.5-4.5 (Gombe, Lonsdorf et al. 2014, Table 1); tested 3.5 and 4.5 (identical, entry 439); before, 2
+  'pass-cd': 96, // the pass-it-by shares (leopard 0.55, hyena 0.03; Hayward) are of kills, not hourly chances: drawn again each hour they fade; a day is an assumption; entry 471
   'thirst-journey': true, // thirsty mammals travel to water they know (sources of water-recall); 1.2-3 km off, 32 of 34 drank in 6 h with it, 18 of 33 without; entry 468
   'fear-fades': true, // young vervets stop alarming at harmless animals as they learn (vervet reviews); geladas had been read as hunters for ever; entry 467
   'founders-water': true, // the founders stand for apes who grew up here (the owner, 26 Dec 2026); one died of thirst on day 4 knowing no water; entry 466
