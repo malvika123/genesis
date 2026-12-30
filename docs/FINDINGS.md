@@ -8293,10 +8293,17 @@ water.js: a leopard that had drunk its fill walked toward water as strongly as a
 **The death.** Kana, nursing Oea, went from energy 58 to 1 on days 36-54 of entry 484 and died on day 72; Oea, 1.3, starved on day 148. **Her books, a day** (books.js): food +9.2 (root 7.5, fruit 2.1), her body -6.3, digging -3.0, milk -2.9. Sorami, nursing at the same cost, ate 9.4 of fruit; Sote, childless, held steady on 6.4. While she starved the nearest good crop was about 2.3 to 3.3 km off, and she was awake and walking about an hour a day (fruit.js). Not the cause: --come-down (she was mostly on the ground), nor grass (none eaten).
 **The fault.** Whether an ape had eaten was read off its energy rising in the same step. With a stomach the food goes there first and the energy comes over hours. So a meal was seldom remembered: after 6 days 24 of 25 apes held no food place, and one came to mind 2% of the time awake (60% with the stomach off). Those beside it seldom saw it eat, and digging that paid could be charged as an empty try. The stomach and the place memory have been on together in the real world since at least 24 Dec 2026, so every real-world year since then was run by apes that could not remember where food was.
 **Mended (a bug, no switch):** what was swallowed is what counts. After: 24 of 25 hold a food place, in mind 59% of the time. Test: tests/food-memory.test.js.
-**Still wrong, next:** the brain's reward for eating is the fall in hunger, and a mouthful into a half-empty stomach hardly lowers it (--hunger-law); the relief comes hours later and is credited to whatever it is doing then.
+**Suspected and wrong:** that a meal is not felt until it is digested. Measured in entry 487: it is felt at once.
 **The year again (small world, hunters, seed 11, one run).** 17 of 25 founders alive at day 360 (15 in entry 484) and one born: Sara, to Koso, on day 297, alive at the end. No death of hunger alone (2 before). 1.7 attacks an ape-year (1.9; leopards 1.1) and 0.28 hunter deaths (0.36). Deaths: 6 to hunters (3 leopard, 1 each Dinofelis, sabre-tooth, Homotherium), 2 of thirst: Sonani, who lost her pregnancy on day 184 at energy 3 and died on day 202 with both stores empty; and Tetevi, 2.2, three days after her mother Sorami was killed, with food in her (59) and no water. Kana lived until a leopard took her on day 255.
 **Guesses:** at most one hunger death (held); mean energy at day 100 above 49 (failed: 49 again, so the band is as thin in the dry months as before); one birth (held); attacks 1.0-3.0 (held). One run: the mended memory is right whatever it did to the numbers.
 **Two orphans now have died of what their mothers gave them** (Oea of hunger in entry 484, Tetevi of thirst here).
+
+### 487. A meal is felt as good at once: a suspected fault that was not there (31 Dec 2026)
+
+**Suspected** (from reading the code in entry 486): with a stomach, relief from hunger comes only with digestion, so the brain learns to value the wrong act. A switch (--eat-felt) counting food as it is swallowed was built, and its own test failed.
+**Measured** (felt.js, 8 days, no hunters; learning signal for hunger in the step after eating). As the world is: swallowed when hungry, stomach under half full 0.122, over half 0.266; not hungry 0.074 and 0.159; an eating step that brought nothing 0 or below. With the switch: 0.020-0.028 whatever the state.
+**What it means.** The filling stomach already eases hunger at once, more so in the hungry. The switch would have made food matter 4 to 10 times less. Taken out. The mice and human evidence (hunger neurons fall at the meal) agrees with what was there.
+**Not asked:** the stomach's fullness goes by weight, so leaves may please as much as fruit.
 
 ## Open questions (next tests)
 
