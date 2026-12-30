@@ -791,6 +791,7 @@ const LAWS = (() => {
     contactShare: v(0.32, 'Of the sure leopard-chimpanzee meetings at Tai that did not kill at once, the share that left wounds: 22 meetings, 3 killed at once, 6 wounded (one died of it two months later), 13 unhurt: 6 of 19 (Boesch 1991, pp. 224-228, read). ASSUMPTION: that each meeting stands for one try; some may have been no more than a leopard seen, so the true share may be higher; other hunters taken as the leopard', 0.15, 0.7),
   };
   const fright = {
+    sight: v(1, 'ASSUMPTION: fear (0-1) at a hunter filling the view, falling in step with how strongly it is seen (nearness, cover, light). That the sight alone frightens is seen: bonnet macaques that had never met a leopard ran from a model of one (Coss & Ramakrishnan 2000, Behaviour 137:315-335, search excerpt); no size was found', 0.5, 1),
     fadeHours: v(8, 'ASSUMPTION: hours in view of a harmless kind of animal over which the inborn alarm at its face or approach falls to about a third. That it fades is seen: young vervets alarm at harmless birds and stop as they learn which are dangerous, and soon ignore a repeated false alarm (vervet reviews, PMC4541072 and others, read as search excerpts); no rate was found', 2, 48),
   };
   const birth = {

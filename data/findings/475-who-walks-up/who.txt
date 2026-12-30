@@ -1,0 +1,43 @@
+ape-days 561
+
+Leopard meetings 384 = 0.68 an ape a day
+    hunter came                                0.37
+    ape closed (squares)                       1.73
+    hunter closed (squares)                    1.13
+    at water                                   0.99
+    ape had seen a hunter in the 2 h before    0.37
+    ape up a tree                              0.25
+    ape came                                   0.59
+    hunter asleep                              0.47
+    ape asleep                                 0.14
+    both                                       0.04
+
+Hyena meetings 1243 = 2.21 an ape a day
+    hunter came                                0.22
+    ape closed (squares)                       1.53
+    hunter closed (squares)                    0.46
+    at water                                   1.00
+    ape had seen a hunter in the 2 h before    0.32
+    both                                       0.06
+    ape came                                   0.72
+    hunter asleep                              0.51
+    ape asleep                                 0.14
+    ape up a tree                              0.16
+
+extinct cats meetings 282 = 0.50 an ape a day
+    hunter came                                0.40
+    ape closed (squares)                       1.17
+    hunter closed (squares)                    0.99
+    ape asleep                                 0.15
+    ape up a tree                              0.33
+    at water                                   1.00
+    ape came                                   0.53
+    hunter asleep                              0.27
+    ape had seen a hunter in the 2 h before    0.27
+    both                                       0.07
+
+in the next hour, awake ape on the ground, nearest hunter:
+    not seen 1-2 km        n 6865 | farther 0.36 nearer 0.26 same 0.38 | mean change 0.16 squares
+    not seen 500-750 m     n 2777 | farther 0.34 nearer 0.28 same 0.37 | mean change 0.17 squares
+    seen 1-2 km            n 1001 | farther 0.38 nearer 0.21 same 0.41 | mean change 0.29 squares
+    seen 500-750 m         n 1326 | farther 0.41 nearer 0.23 same 0.35 | mean change 0.33 squares

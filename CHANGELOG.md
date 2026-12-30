@@ -4,6 +4,7 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
+- --sight-frightens (entry 475, on): seeing a hunter frightens an ape, more the closer it is; before, only being hurt did.
 - --clean-miss (entry 474, on): a hunter's failed attack on a hominin leaves a wound only about a third of the time; before, always.
 - --pass-cd 96 in the real world (entry 471): a hunter that has passed an ape by leaves apes alone for a day, not an hour.
 - --fear-fades (entry 467, on): alarm at harmless animals wears off with meetings, returns if one hurts it, and never wears off for meat-eaters.

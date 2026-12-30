@@ -1,0 +1,8 @@
+// Entry 475: which water measure is right? Share of all land and of awake apes within 1 square of drinkable water, both from the map as it is that day; plus whether the window moved. With hunters (1) or not (0).
+const G=require('path').resolve(__dirname,'../../..'),{createEngine}=require(G+'/tools/engine'),X=require(G+'/tools/experiment-core'),R=require(G+'/tools/real-world');
+const hun=process.argv[2]==='1',E=createEngine({valley:{W:100,H:120,lat:-0.122},yearDays:365});E.setSeed(11);
+E.reset({...X.fromArgs({...R.RUN_WORLD,...(hun?{}:{'dens-mul':0}),'no-big-attacks':true}).cfg,valley:true,openValley:true,people:25,spinupDays:0});
+const wm=()=>{const w=new Uint8Array(12000);let k=0;for(let i=0;i<12000;i++)if((w[i]=E.drinkable(i)?1:0))k++;const n=new Uint8Array(12000);let m=0;for(let y=0;y<120;y++)for(let x=0;x<100;x++){let h=0;for(let b=-1;b<=1&&!h;b++)for(let c=-1;c<=1;c++){const X2=x+c,Y2=y+b;if(X2>=0&&X2<100&&Y2>=0&&Y2<120&&w[Y2*100+X2]){h=1;break}}n[y*100+x]=h;m+=h}return {w,k,n,m}};
+const M0=wm();let prev=M0;console.log(hun?'WITH HUNTERS':'NO HUNTERS');
+for(let d=0;d<=15;d++){const M=d?wm():M0;let same=0;for(let i=0;i<12000;i++)same+=M.w[i]&&M0.w[i]?1:0;let n=0,q=0,q0=0,hs=0,hn=0;for(let s=0;s<96;s++){E.sim();if(s%4)continue;const T=wm();for(const a of E.state().ag){if(a.dead||a.asleep||a.up)continue;if(a.sp===0&&a.age>5*E.TY){n++;q+=T.n[a.y*100+a.x];q0+=M0.n[a.y*100+a.x]}else if(a.sp===2){hn++;hs+=T.n[a.y*100+a.x]}}}
+ if(d%3===0)console.log('day',d,'drinkable squares',M.k,'| still water from day 0:',same,'| land beside water',(M.m/12000).toFixed(2),'| apes: live map',(q/n).toFixed(2),'day-0 map',(q0/n).toFixed(2),'| hunters live',hn?(hs/hn).toFixed(2):'-')}

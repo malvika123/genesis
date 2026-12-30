@@ -1,0 +1,5 @@
+Entry 475, written before the run (30 Dec 2026). Small world, hunters, seed 11, up to 365 days, --sight-frightens on. Compared with entry 474 on: alive 20 / 15 / 10 / 10 / 7 / 3 at days 30 / 60 / 100 / 180 / 240 / 360; 14 of 22 deaths by hunters.
+- Deaths by hunters at least 25% fewer by day 100 (45%).
+- More hunger or thirst deaths than entry 474's 6 (55%): fear keeps them from food and water.
+- At least 5 alive at day 360 (40%).
+One world of 25 carries much chance: only large differences count.

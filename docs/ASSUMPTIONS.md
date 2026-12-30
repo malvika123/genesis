@@ -675,6 +675,13 @@ bit it was walked back into with no memory.
 | What it does | felt as a sense input where it is (a memory that feeds fear, the brain decides); within 4 squares (1 km), the same inborn pull away as from a hunter in sight, weighed by fear, falling to nothing at 5 squares | **assumption**: the reach; the pull is the existing flight pull, not a new size |
 | Not built | remembering safe sleeping sites as safe (baboons reuse preferred sites but switch after 1-2 nights, every ~45 nights per group, Kenya); hunters avoiding places full of apes | gaps |
 
+## Seeing a hunter frightens (30 Dec 2026, entry 475, `--sight-frightens`, `LAWS.fright.sight`)
+
+| What | Value (range) | Evidence, and what is assumed |
+|---|---|---|
+| Fear at the sight of a hunter | 1 (0.5-1) x how strongly it is seen | that sight alone is enough: macaques with no leopard experience ran from a model (Coss & Ramakrishnan 2000, search excerpt). The size and the straight line: **ASSUMPTION** |
+| A sleeping hunter frightens as much as one awake | same | **ASSUMPTION**, no source looked for yet |
+
 ## A failed attack often leaves no wound (30 Dec 2026, entry 474, `--clean-miss`, `LAWS.strike.contactShare`)
 
 | What | Value (range) | Evidence, and what is assumed |

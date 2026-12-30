@@ -1,0 +1,14 @@
+NO HUNTERS
+WITH HUNTERS
+day 0 drinkable squares 131 | still water from day 0: 131 | land beside water 0.04 | apes: live map 0.71 day-0 map 0.71 | hunters live -
+day 0 drinkable squares 131 | still water from day 0: 131 | land beside water 0.04 | apes: live map 0.80 day-0 map 0.80 | hunters live 0.02
+day 3 drinkable squares 207 | still water from day 0: 2 | land beside water 0.05 | apes: live map 0.97 day-0 map 0.00 | hunters live -
+day 6 drinkable squares 207 | still water from day 0: 2 | land beside water 0.05 | apes: live map 0.97 day-0 map 0.00 | hunters live -
+day 3 drinkable squares 205 | still water from day 0: 3 | land beside water 0.05 | apes: live map 0.99 day-0 map 0.00 | hunters live 0.26
+day 9 drinkable squares 207 | still water from day 0: 1 | land beside water 0.05 | apes: live map 0.96 day-0 map 0.01 | hunters live -
+day 12 drinkable squares 206 | still water from day 0: 0 | land beside water 0.05 | apes: live map 0.93 day-0 map 0.01 | hunters live -
+day 6 drinkable squares 204 | still water from day 0: 0 | land beside water 0.05 | apes: live map 0.98 day-0 map 0.00 | hunters live 0.34
+day 15 drinkable squares 212 | still water from day 0: 0 | land beside water 0.05 | apes: live map 0.95 day-0 map 0.01 | hunters live -
+day 9 drinkable squares 208 | still water from day 0: 0 | land beside water 0.05 | apes: live map 0.98 day-0 map 0.02 | hunters live 0.33
+day 12 drinkable squares 210 | still water from day 0: 0 | land beside water 0.05 | apes: live map 0.99 day-0 map 0.12 | hunters live 0.36
+day 15 drinkable squares 213 | still water from day 0: 0 | land beside water 0.05 | apes: live map 0.97 day-0 map 0.01 | hunters live 0.42

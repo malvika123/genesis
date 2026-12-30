@@ -8132,6 +8132,20 @@ of a whole baboon troop 0.09-1.7 times in 100 days (Isbell et al. 2018).
 **Correction.** Lack of company is not shown to be the cause: entry 419 found our apes alone about as often as Gombe females.
 **Next.** Why they meet so often: who walks up to whom, and whether an ape that sees a hunter far off keeps away from it.
 
+### 475. Apes walk up to the hunters: seeing one did not frighten them; and both live beside water because the fruit is there (30 Dec 2026)
+
+**Setup.** Small world, seed 11, hunters on; data/findings/475-who-walks-up. A meeting: a hunter within 250 m after 2 h apart (who.js, 30 days).
+**Who comes to whom.** In 59% of leopard meetings, 72% of hyena and 53% of extinct-cat ones the ape closed more of the distance. Of the hunters met, 47%, 51% and 27% were asleep.
+**No fear at the sight.** Awake on the ground by day with a hunter within 250 m, mean fear was 0.16, and 0.15 when it had seen one (fear.js). Fear grew only from being hurt or let down (sim.js, the learning step). In the next hour an ape
+that had seen a hunter 500-750 m off was farther away 41% of the time, one that had not 34%. The same with --fear-fades off (fear-nofade.js): an older gap, not made today.
+**Where they live.** 95-97% of awake ground time within 250 m of water, on 5% of the land; hunters 33-42% (check.js). Without the pulls to water still 92% (tether.js). A square beside water holds 0.18 fruit against 0.03 elsewhere:
+food keeps them there. Kept: gallery forest is like that. **Open:** whether real savanna chimpanzees keep that close has not been looked up.
+**Built (--sight-frightens, on).** The sight of a hunter raises fear to how strongly it is seen. Test: tests/sight-frightens.test.js. First look (20-30 days): fear on seeing one 0.30-0.36; farther away an hour later 45% against 31%. Meetings an ape
+a day: hyena 2.21 to 0.20, leopard 0.68 to 0.64, extinct cats 0.50 to 0.87.
+**Dead end.** The first tether.js used the water map of day 0; the map slides with the band, so it read 7% by water instead of 95%. The clash with fear.js showed it.
+**Gap.** A sleeping hunter frightens as much as one awake.
+**Next.** A year with it: result below when done.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

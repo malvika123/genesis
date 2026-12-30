@@ -1,0 +1,9 @@
+awake apes on the ground: share of time within a square of water 0.95 | of all land 0.04 | mean fear 0.21
+day   0-1 squares: n 1890 saw a hunter 0.27 | fear 0.26 | fear when seen 0.36
+day   2-3 squares: n 2692 saw a hunter 0.38 | fear 0.24 | fear when seen 0.30
+day   4-5 squares: n 2543 saw a hunter 0.23 | fear 0.22 | fear when seen 0.30
+day   6-8 squares: n 2878 saw a hunter 0.08 | fear 0.20 | fear when seen 0.32
+night 0-1 squares: n 124 saw a hunter 0.15 | fear 0.29 | fear when seen 0.31
+night 2-3 squares: n 128 saw a hunter 0.13 | fear 0.25 | fear when seen 0.36
+night 4-5 squares: n 113 saw a hunter 0.07 | fear 0.20 | fear when seen 0.28
+night 6-8 squares: n 165 saw a hunter 0.05 | fear 0.18 | fear when seen 0.20

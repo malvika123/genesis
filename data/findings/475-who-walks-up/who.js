@@ -1,0 +1,17 @@
+// Entry 475: each ape meets a hunter far too often (entries 441, 474). Who closes the distance, had the ape seen it, and does an ape that has seen one move off?
+// Small world, hunters, seed 11, today's rules. A meeting = a hunter comes within 1 square (250 m squares) of an ape after 2 h with none of its kind that near. Args: days.
+const G=require('path').resolve(__dirname,'../../..'),{createEngine}=require(G+'/tools/engine'),X=require(G+'/tools/experiment-core'),R=require(G+'/tools/real-world');
+const E=createEngine({valley:{W:100,H:120,lat:-0.122},yearDays:365});E.setSeed(11);
+E.reset({...X.fromArgs({...R.RUN_WORLD,'no-big-attacks':true}).cfg,valley:true,openValley:true,people:25,spinupDays:0});
+const D=+process.argv[2]||30,H=[],near=new Map(),cd=(a,b,c,d)=>Math.max(Math.abs(a-c),Math.abs(b-d)),K={},inc=(k,q,v=1)=>{const o=K[k]||(K[k]={});o[q]=(o[q]||0)+v};
+const seen={},sp={},water=(x,y)=>{for(let b=-1;b<=1;b++)for(let c=-1;c<=1;c++){const X2=x+c,Y2=y+b;if(X2>=0&&X2<100&&Y2>=0&&Y2<120&&E.drinkable(Y2*100+X2))return true}return false};let apeDays=0,exp=0;
+for(let s=0;s<96*D;s++){E.sim();const A=E.state().ag,ap=A.filter(a=>a.sp===0&&!a.dead&&a.age>5*E.TY),hu=A.filter(a=>a.sp===2&&!a.dead&&a.age>=a.S.mat);apeDays+=ap.length/96;
+ const P=new Map();for(const a of [...ap,...hu])P.set(a,{x:a.x,y:a.y,z:a.asleep?1:0,up:a.up?1:0,saw:a.sawH});H.push(P);if(H.length>9)H.shift();const tick=s;
+ for(const a of ap)for(const h of hu){const d=cd(a.x,a.y,h.x,h.y);if(d>1)continue;const k=a.id+':'+h.id,last=near.get(k);near.set(k,s);if(last!==undefined&&s-last<=8||H.length<9)continue;const n=h.S.n==='Hyena'?'Hyena':h.S.n==='Leopard'?'Leopard':'extinct cats';
+  const p0=H[0],a0=p0.get(a),h0=p0.get(h);if(!a0||!h0)continue;inc(n,'meetings');const d0=cd(a0.x,a0.y,h0.x,h0.y),byApe=d0-cd(a.x,a.y,h0.x,h0.y),byHun=d0-cd(a0.x,a0.y,h.x,h.y);
+  inc(n,byHun>byApe?'hunter came':byApe>byHun?'ape came':'both');inc(n,'ape closed (squares)',Math.max(0,byApe));inc(n,'hunter closed (squares)',Math.max(0,byHun));if(a.asleep)inc(n,'ape asleep');if(h.asleep)inc(n,'hunter asleep');if(a.up)inc(n,'ape up a tree');if(water(a.x,a.y))inc(n,'at water');
+  const pr=H[H.length-2].get(a);if(pr&&pr.saw!==undefined&&a.sawH-0>=0&&s-pr.saw<=8)inc(n,'ape had seen a hunter in the 2 h before');}
+ // what an awake ape on the ground does in the hour after a step with a hunter 2-8 squares off: seen or not
+ if(H.length>=5){const p=H[H.length-5];for(const a of ap){const q=p.get(a);if(!q||q.z||q.up)continue;let b=null,bd=99;for(const h of hu){const r=p.get(h);if(!r)continue;const d=cd(q.x,q.y,r.x,r.y);if(d<bd){bd=d;b=r}}if(!b||bd<2||bd>8)continue;const sw=q.saw!==undefined&&(s-4)-q.saw<=1?'seen':'not seen',k=sw+(bd<=3?' 500-750 m':' 1-2 km'),o=seen[k]||(seen[k]={n:0,away:0,toward:0,same:0,tot:0});const m=cd(a.x,a.y,b.x,b.y)-bd;o.n++;o.tot+=m;m>0?o.away++:m<0?o.toward++:o.same++}}}
+console.log('ape-days',apeDays.toFixed(0));for(const k in K){const o=K[k];console.log('\n'+k,'meetings',o.meetings,'=',(o.meetings/apeDays).toFixed(2),'an ape a day');for(const q in o)if(q!=='meetings')console.log('   ',q.padEnd(42),(o[q]/o.meetings).toFixed(2))}
+console.log('\nin the next hour, awake ape on the ground, nearest hunter:');for(const k of Object.keys(seen).sort()){const o=seen[k];console.log('   ',k.padEnd(22),'n',o.n,'| farther',(o.away/o.n).toFixed(2),'nearer',(o.toward/o.n).toFixed(2),'same',(o.same/o.n).toFixed(2),'| mean change',(o.tot/o.n).toFixed(2),'squares')}

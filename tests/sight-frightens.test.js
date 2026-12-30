@@ -1,0 +1,19 @@
+// --sight-frightens (entry 475): fear rises to how strongly a hunter is seen, never falls by it; asleep, nothing in view, or off: no change.
+const test = require('node:test'), assert = require('node:assert');
+const { createEngine } = require('../tools/engine'), X = require('../tools/experiment-core'), R = require('../tools/real-world');
+const make = (on) => {
+  const E = createEngine({ valley: { W: 100, H: 120, lat: -0.122 }, yearDays: 365 });
+  E.setSeed(11);
+  E.reset({ ...X.fromArgs({ ...R.RUN_WORLD, 'dens-mul': 0, 'sight-frightens': on }).cfg, valley: true, openValley: true, people: 25, spinupDays: 0 });
+  const see = (p, fear, more = {}) => { const xi = new Float32Array(400); xi[2 * E.NCH + 5] = p; const a = { sp: 0, xi, fear, ...more }; E.sightFright(a); return a.fear; };
+  return see;
+};
+test('on: more fear the more strongly it is seen; already more afraid, it stays so; asleep or nothing seen, no change', () => {
+  const see = make(true);
+  assert.ok(Math.abs(see(0.8, 0.1) - 0.8) < 1e-6 && Math.abs(see(0.3, 0.1) - 0.3) < 1e-6);
+  assert.equal(see(0.3, 0.9), 0.9);
+  assert.equal(see(0.05, 0.02), 0.02);
+  assert.equal(see(0.8, 0.1, { asleep: true }), 0.1);
+  assert.equal(see(0.8, 0.1, { sp: 1 }), 0.1);
+});
+test('off: no change', () => assert.equal(make(false)(0.8, 0.1), 0.1));

@@ -389,6 +389,7 @@ function doingHTML(a, S, stage, night) {
   if (SOC.lightningReal && a.ev && /lightning/.test(a.ev[0] || '')) o += '<br>' + a.ev[0];
   if (SOC.nightWakings && a.ev && /woke for a moment/.test(a.ev[0] || '')) o += '<br>' + a.ev[0]; // --night-wakings (entry 455)
   if (SOC.thirstJourney && a.sp === 0 && a.w < 70 && a.mw && !a.asleep) o += '<br>thirsty, it feels drawn to water it remembers'; // --thirst-journey (entry 465)
+  if (SOC.sightFrightens && a.sp === 0 && a.sawH !== undefined && tick - a.sawH <= 1) o += '<br>it sees what looks like a hunter: fear ' + Math.round(100 * (a.fear || 0)) + '%'; // --sight-frightens (entry 475)
   if (SOC.fearFades && a.sp === 0 && a.fam) { const wary = Object.keys(a.fam).filter((k) => a.fam[k] < 0.5); if (wary.length) o += '<br>still wary of: ' + wary.join(', ').toLowerCase(); } // --fear-fades (entry 467)
   if (SOC.emptyPatch && a.sp === 0 && a.fgDry >= 4 && !a.asleep) o += '<br>this spot gives it nothing: it feels like moving on'; // --empty-patch (entry 466)
   if (SOC.thirstFast && a.sp === 0 && a.w < 40) o += '<br>it is too thirsty to feel like eating much'; // --thirst-fast (entry 464)
