@@ -1,0 +1,8 @@
+apes: share of time up a tree, day 0.20 night 0.91 | ape-years 3.58
+by hunter    Hyena: 16 tries, 4 killed | Dinofelis: 14 tries, 3 killed | Sabre-tooth: 12 tries, 4 killed | Leopard: 9 tries, 1 killed | Homotherium: 5 tries, 1 killed
+time         day: 30 tries, 11 killed | night: 26 tries, 2 killed
+where        on the ground, awake: 31 tries, 10 killed | up a tree, awake: 15 tries, 0 killed | on the ground, asleep: 8 tries, 3 killed | up a tree, asleep: 2 tries, 0 killed
+company      alone: 38 tries, 9 killed | adult within 750 m: 13 tries, 3 killed | awake adult within 250 m: 5 tries, 1 killed
+age          14 and over: 36 tries, 8 killed | under 4: 11 tries, 1 killed | 4-13: 9 tries, 4 killed
+pack         single hunter: 35 tries, 5 killed | with helpers: 21 tries, 8 killed
+strength     sound: 44 tries, 8 killed | badly hurt already: 12 tries, 5 killed

@@ -8032,6 +8032,34 @@ Risa was born to Miri (22) on day 232 and was alive at day 365, about 130 days o
 **Guesses.** Thirst 4 or fewer: held. Over 60% of founders alive at day 300: just missed (60%). A birth, alive at day 365: held.
 **What it means.** Hunger is the largest cause again (6 of 11, all from day 94 to 169, the lean months). No other female conceived. **Strength.** One seed; the thirst result fits its own direct test.
 
+### 469. Five years without hunters: fire is the biggest killer, and the band dies out (30 Dec 2026)
+
+**Setup.** Entry 468's world (seed 11, small, no hunters), 1,800 days; data/findings/469-five-years.
+**Result.** 15 alive at day 360, 11 at 720, 7 at 1,080, 3 at 1,440, 2 at 1,800: Mirio and her daughter Ate. No male is left, so this band cannot go on.
+Deaths: burned 8, hunger 7, thirst 5, rotten meat 2, falls 2, old age 1. All the burns came from day 627 on. Two births in five years: Risa (day 232; burned on day 1,277 with her mother Miri, aged 2.9)
+and Ate (day 855, about 2.6 years old at the end). Masa's pregnancy ended at day 150 of it with her energy at 3.
+**Guesses.** Smaller at the end of year 2 than year 1: held. At least 3 births: wrong (2). Under half of those born here alive: wrong (1 of 2). Hunger the biggest cause: wrong (fire).
+**Strength.** One seed, one small world. Whether fires come too often, burn too hard, or the apes fail to leave them is not yet known.
+
+### 470. With the hunters back: today's fixes keep two alive for a year, where all were gone by day 43 (30 Dec 2026)
+
+**Setup.** Small world (750 km2), hunters at real densities, seed 11; data/findings/470-with-hunters. On = entries 460-468 and --no-big-attacks; off = none of them.
+
+| | Fixes off | Fixes on |
+|---|---|---|
+| alive day 30 / 40 / 60 / 100 | 12 / 1 / 0 / 0 | 20 / 14 / 12 / 6 |
+| last alive | day 43 | 2 still alive at day 360 |
+| killed by hunters or their wounds | 21 of 25 | 16 of 23 |
+| falls / thirst / hunger | 4 / 0 / 0 | 0 / 4 / 3 |
+| births | 0 | 0 |
+
+**Guesses.** Hunters over half of deaths: held. Over 40% alive at day 60: held (48%). A birth (25%): no. Lasts 50% longer: held.
+**How they are caught** (a rerun of 75 days, kills.js: 56 tries, 13 killed at once). On the ground 39 tries, 13 killed; up a tree 17 tries, none killed. By day 11 killed, by night 2; they are up a tree
+0.91 of the night and 0.20 of the day. No other adult within 750 m in 38 of 56 tries (how often they are alone in general was not measured, so this does not show that being alone is the danger).
+**Too many attacks?** 56 tries in 3.58 ape-years is about 16 per ape-year. Boesch 1991 (see ASSUMPTIONS) gives about 0.30 leopard attacks per chimpanzee-year in the Tai forest: some 50 times fewer. Open savanna with five
+kinds of large hunter should be worse than a forest with leopards, and a 'try' here may not equal an attack there, but how much worse is not known. This is the next question.
+**Strength.** One seed, but the gap between the arms is large.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
