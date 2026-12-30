@@ -1,0 +1,173 @@
+begins: Tetevi 1.37 mother Sorami weaned at 4.0
+day 285.00 walk water 100 food 100 fear 0.24 up 0 at 62,46 | mother 0 km | to water 0 km, knows water 0.3 km | near Sorami 28F 0, Aluni 8M 0.25
+day 285.04 walk water 100 food 100 fear 0.33 up 0 at 62,46 | mother 0 km | to water 0 km, knows water 0.3 km | near Sorami 28F 0, Aluni 8M 0.25
+day 285.08 walk water 100 food 100 fear 0.30 up 0 at 62,46 | mother 0 km | to water 0 km, knows water 0.3 km | near Sorami 28F 0, Aluni 8M 0.25
+day 285.13 walk water 100 food 100 fear 0.30 up 0 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 285.17 walk water 100 food 100 fear 0.30 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 285.21 walk water 100 food 100 fear 0.33 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 285.25 walk water 100 food 100 fear 0.59 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 285.29 walk water 100 food 100 fear 0.80 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 285.33 asleep water 100 food 100 fear 0.69 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 285.38 asleep water 100 food 100 fear 0.46 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 285.42 asleep water 100 food 100 fear 0.34 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 285.46 walk water 100 food 100 fear 0.42 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 285.50 walk water 100 food 100 fear 0.37 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 285.54 walk water 100 food 100 fear 0.25 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 285.58 asleep water 100 food 100 fear 0.25 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 285.63 walk water 100 food 100 fear 0.20 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 285.67 walk water 100 food 100 fear 0.22 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 285.71 asleep water 100 food 100 fear 0.23 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 285.75 asleep water 100 food 100 fear 0.19 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 285.79 walk water 100 food 100 fear 0.28 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 285.83 walk water 100 food 100 fear 0.19 up 0 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 285.88 walk water 100 food 100 fear 0.17 up 0 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 285.92 walk water 100 food 100 fear 0.47 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 285.96 walk water 100 food 100 fear 0.32 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 286.00 walk water 100 food 100 fear 0.26 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 286.04 walk water 100 food 100 fear 0.26 up 0 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 286.08 walk water 100 food 100 fear 0.23 up 0 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 286.13 asleep water 100 food 100 fear 0.32 up 0 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 286.17 walk water 100 food 100 fear 0.29 up 0 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.5
+day 286.21 walk water 100 food 100 fear 0.37 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 286.25 walk water 100 food 100 fear 0.28 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 286.29 asleep water 100 food 100 fear 0.37 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 286.33 asleep water 100 food 100 fear 0.35 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 286.38 asleep water 100 food 100 fear 0.23 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 286.42 asleep water 100 food 100 fear 0.18 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 286.46 asleep water 100 food 100 fear 0.18 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 286.50 asleep water 100 food 100 fear 0.19 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 286.54 asleep water 100 food 100 fear 0.24 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 286.58 asleep water 100 food 100 fear 0.19 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 286.63 walk water 100 food 100 fear 0.50 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 286.67 walk water 100 food 100 fear 0.61 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 286.71 walk water 100 food 100 fear 0.74 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 286.75 walk water 100 food 100 fear 0.55 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 286.79 walk water 100 food 100 fear 0.40 up 0 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 286.83 walk water 100 food 100 fear 0.34 up 0 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 286.88 walk water 100 food 100 fear 0.28 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 286.92 walk water 100 food 100 fear 0.25 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 286.96 walk water 100 food 100 fear 0.25 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 287.00 walk water 100 food 100 fear 0.18 up 0 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 287.04 walk water 100 food 100 fear 0.62 up 0 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 287.08 walk water 100 food 100 fear 0.48 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.5
+day 287.13 walk water 100 food 100 fear 0.36 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.75
+day 287.17 walk water 100 food 100 fear 0.32 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.5
+day 287.21 walk water 100 food 100 fear 0.33 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 287.25 walk water 100 food 100 fear 0.38 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 287.29 walk water 100 food 100 fear 0.64 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 287.33 walk water 100 food 100 fear 0.64 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 287.38 asleep water 100 food 100 fear 0.46 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 287.42 asleep water 100 food 100 fear 0.38 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 287.46 asleep water 100 food 100 fear 0.25 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 287.50 asleep water 100 food 100 fear 0.21 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 287.54 asleep water 100 food 100 fear 0.22 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 287.58 walk water 100 food 100 fear 0.14 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 287.63 walk water 100 food 100 fear 0.20 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 287.67 walk water 100 food 100 fear 0.19 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 287.71 walk water 100 food 100 fear 0.17 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 287.75 walk water 100 food 100 fear 0.44 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 287.79 walk water 100 food 100 fear 0.45 up 0 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 287.83 walk water 100 food 100 fear 0.40 up 0 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 287.88 walk water 100 food 100 fear 0.43 up 0 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 287.92 walk water 100 food 100 fear 0.40 up 0 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 287.96 walk water 100 food 100 fear 0.26 up 0 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 288.00 walk water 100 food 100 fear 0.17 up 0 at 61,45 | mother 0 km | to water 0.25 km, knows water 0.6 km | near Sorami 28F 0, Aluni 8M 0.25
+day 288.04 walk water 100 food 100 fear 0.20 up 0 at 61,45 | mother 0 km | to water 0.25 km, knows water 0.6 km | near Sorami 28F 0, Aluni 8M 0.25
+day 288.08 walk water 100 food 100 fear 0.14 up 0 at 61,45 | mother 0 km | to water 0.25 km, knows water 0.6 km | near Sorami 28F 0, Aluni 8M 0.25
+day 288.13 walk water 100 food 100 fear 0.25 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Aluni 8M 0, Sorami 28F 0
+day 288.17 walk water 100 food 100 fear 0.17 up 0 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 288.21 walk water 100 food 100 fear 0.22 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 288.25 walk water 100 food 100 fear 0.29 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 288.29 asleep water 100 food 100 fear 0.50 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 288.33 asleep water 100 food 100 fear 0.38 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 288.38 asleep water 100 food 100 fear 0.29 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 288.42 asleep water 100 food 100 fear 0.22 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 288.46 asleep water 100 food 100 fear 0.29 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 288.50 asleep water 100 food 100 fear 0.25 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 288.54 asleep water 100 food 100 fear 0.24 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 288.58 walk water 100 food 100 fear 0.35 up 0 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 288.63 walk water 100 food 100 fear 0.32 up 0 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 288.67 walk water 100 food 100 fear 0.36 up 0 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 288.71 walk water 100 food 100 fear 0.30 up 0 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 288.75 walk water 100 food 100 fear 0.20 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 288.79 walk water 100 food 100 fear 0.14 up 0 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 288.83 walk water 100 food 100 fear 0.14 up 0 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 288.88 walk water 100 food 100 fear 0.09 up 0 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 288.92 walk water 100 food 100 fear 0.17 up 0 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 288.96 walk water 100 food 100 fear 0.27 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 289.00 walk water 100 food 100 fear 0.27 up 0 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 289.04 walk water 100 food 100 fear 0.49 up 0 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 289.08 walk water 100 food 100 fear 0.68 up 0 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 289.13 walk water 100 food 100 fear 0.74 up 0 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 289.17 walk water 100 food 100 fear 0.56 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 289.21 walk water 100 food 100 fear 0.37 up 0 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 289.25 walk water 100 food 100 fear 0.25 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 289.29 walk water 100 food 100 fear 0.36 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 289.33 asleep water 100 food 100 fear 0.54 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 289.38 asleep water 100 food 100 fear 0.37 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 289.42 asleep water 100 food 100 fear 0.28 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 289.46 asleep water 100 food 100 fear 0.21 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 289.50 asleep water 100 food 100 fear 0.15 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 289.54 asleep water 100 food 100 fear 0.14 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 289.58 asleep water 100 food 100 fear 0.17 up 1 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 289.63 asleep water 100 food 100 fear 0.22 up 0 at 61,46 | mother 0 km | to water 0.25 km, knows water 0.4 km | near Sorami 28F 0, Aluni 8M 0.25
+day 289.67 walk water 99 food 100 fear 0.71 up 0 at 62,46 | mother dead | to water 0 km, knows water 0.3 km | near Aluni 8M 0.25
+day 289.71 walk water 97 food 99 fear 0.55 up 0 at 65,46 | mother dead | to water 0.25 km, knows water 0.8 km | near Aluni 8M 0.75
+day 289.75 walk water 95 food 98 fear 0.46 up 0 at 68,46 | mother dead | to water 0.5 km, knows water 0.8 km | near Aluni 8M 1.5
+day 289.79 walk water 94 food 97 fear 0.59 up 0 at 70,46 | mother dead | to water 0.75 km, knows water 1.0 km | near 
+day 289.83 walk water 92 food 97 fear 0.48 up 0 at 73,46 | mother dead | to water 1 km, knows water 1.4 km | near 
+day 289.88 walk water 90 food 96 fear 0.40 up 0 at 76,46 | mother dead | to water 1.5 km, knows water 2.0 km | near 
+day 289.92 walk water 88 food 95 fear 0.29 up 0 at 78,46 | mother dead | to water 1.75 km, knows water 4.0 km | near 
+day 289.96 walk water 86 food 94 fear 0.27 up 0 at 81,46 | mother dead | to water 2.25 km, knows water 4.8 km | near 
+day 290.00 walk water 85 food 93 fear 0.24 up 0 at 84,46 | mother dead | to water 2.75 km, knows water 5.5 km | near 
+day 290.04 walk water 83 food 93 fear 0.25 up 0 at 87,46 | mother dead | to water 3.5 km, knows water 6.3 km | near 
+day 290.08 walk water 81 food 92 fear 0.21 up 0 at 89,46 | mother dead | to water 4 km, knows water 6.8 km | near 
+day 290.13 walk water 79 food 91 fear 0.18 up 0 at 92,46 | mother dead | to water 4.75 km, knows water 7.5 km | near 
+day 290.17 walk water 77 food 90 fear 0.22 up 0 at 95,46 | mother dead | to water 5.5 km, knows water 8.3 km | near 
+day 290.21 walk water 75 food 90 fear 0.17 up 0 at 97,46 | mother dead | to water 6 km, knows water 8.8 km | near 
+day 290.25 walk water 74 food 89 fear 0.31 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 290.29 walk water 72 food 88 fear 0.57 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 290.33 walk water 70 food 87 fear 0.50 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 290.38 walk water 68 food 86 fear 0.46 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 290.42 asleep water 67 food 86 fear 0.32 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 290.46 asleep water 66 food 86 fear 0.24 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 290.50 asleep water 65 food 85 fear 0.16 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 290.54 asleep water 64 food 85 fear 0.14 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 290.58 asleep water 62 food 84 fear 0.12 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 290.63 asleep water 61 food 84 fear 0.11 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 290.67 asleep water 60 food 84 fear 0.07 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 290.71 asleep water 59 food 83 fear 0.07 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 290.75 walk water 58 food 82 fear 0.04 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 290.79 walk water 56 food 82 fear 0.12 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 290.83 walk water 54 food 81 fear 0.18 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 290.88 walk water 52 food 80 fear 0.23 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 290.92 walk water 50 food 79 fear 0.26 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 290.96 walk water 49 food 79 fear 0.28 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 291.00 walk water 47 food 78 fear 0.25 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 291.04 walk water 45 food 77 fear 0.32 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 291.08 walk water 43 food 76 fear 0.34 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 291.13 walk water 41 food 76 fear 0.33 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 291.17 walk water 39 food 75 fear 0.31 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 291.21 walk water 38 food 74 fear 0.29 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 291.25 walk water 36 food 73 fear 0.40 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 291.29 walk water 34 food 73 fear 0.56 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 291.33 walk water 32 food 72 fear 0.48 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 291.38 walk water 30 food 71 fear 0.43 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 291.42 walk water 29 food 70 fear 0.40 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 291.46 walk water 27 food 70 fear 0.39 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 291.50 walk water 25 food 69 fear 0.38 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 291.54 asleep water 24 food 68 fear 0.27 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 291.58 asleep water 23 food 68 fear 0.21 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 291.63 asleep water 21 food 67 fear 0.13 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 291.67 asleep water 20 food 67 fear 0.11 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 291.71 walk water 19 food 66 fear 0.21 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 291.75 walk water 17 food 66 fear 0.14 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 291.79 walk water 15 food 65 fear 0.17 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 291.83 walk water 13 food 64 fear 0.96 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 291.88 walk water 12 food 63 fear 0.77 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 291.92 walk water 10 food 63 fear 0.60 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 291.96 walk water 8 food 62 fear 0.48 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 292.00 walk water 6 food 61 fear 0.37 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 292.04 walk water 4 food 60 fear 0.29 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 292.08 walk water 3 food 60 fear 0.34 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
+day 292.13 walk water 1 food 59 fear 0.30 up 0 at 99,46 | mother dead | to water 6.5 km, knows water 9.3 km | near 
