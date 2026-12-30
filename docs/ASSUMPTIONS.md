@@ -675,6 +675,24 @@ bit it was walked back into with no memory.
 | What it does | felt as a sense input where it is (a memory that feeds fear, the brain decides); within 4 squares (1 km), the same inborn pull away as from a hunter in sight, weighed by fear, falling to nothing at 5 squares | **assumption**: the reach; the pull is the existing flight pull, not a new size |
 | Not built | remembering safe sleeping sites as safe (baboons reuse preferred sites but switch after 1-2 nights, every ~45 nights per group, Kenya); hunters avoiding places full of apes | gaps |
 
+## Thirst puts an ape off its food; a late baby is born, not lost (30 Dec 2026, entry 464, `--thirst-fast`, `--viable-birth`)
+
+| What | Value (range) | Evidence, and what is assumed |
+|---|---|---|
+| Appetite lost when dry (`LAWS.hunger.thirstCut`) | up to 80% (40-95%) | rats down to about 20% of usual food, in proportion to dryness; also dogs, cows, camels, people (search excerpts). **ASSUMPTION** for apes; no primate figure found |
+| A young one can live from (`LAWS.birth.viableShare`) | 0.877 of term (0.8-0.95) | about 200 of 228 days, captive chimpanzees (search excerpt); shorter wild pregnancies had lower infant survival |
+| Starving late in pregnancy brings on labour | at the store where it was lost before | **ASSUMPTION**: no study of starving apes found; babies of the Dutch famine were born lighter |
+| **Not in it** | an early baby being smaller and weaker | gap: it makes early birth too kind here |
+
+## A fuller stomach empties faster (30 Dec 2026, entry 463, `--stomach-volume`, `LAWS.phys.gastricRefMl`, `gastricPerDoubling`, `gutCeilingBmr`)
+
+| What | Value (range) | Evidence, and what is assumed |
+|---|---|---|
+| Emptying at 300 mL (70 kg body) | 2.5 kcal a minute | the rate already in the world; that it belongs to 300 mL is an **ASSUMPTION** |
+| Each doubling of what is in it | +0.72 kcal a minute (0.36-1.44) | 300 to 600 mL: +0.72 (Hunt, Smith & Jiang 1985, search excerpt). **ASSUMPTION** that each further doubling adds the same |
+| Most taken in over a day | 2.5 times rest (1.77-2.95) | Thurber et al. 2019, read in full text; humans |
+| **How it was chosen** | | written after a run at a flat 5 kcal a minute had ended hunger deaths, so the form is not blind to the outcome; the numbers come from the papers |
+
 ## Small animals on the land (30 Dec 2026, entry 461, `--small-game`, `LAWS.smallGame`)
 
 | What | Value (range) | Evidence, and what is assumed |

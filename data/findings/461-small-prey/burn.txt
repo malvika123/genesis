@@ -1,0 +1,15 @@
+pregnant Miri day 6 due in days 226
+Asori    M 41 39kg in 7.3 burned 7.8 units/day | kcal a unit 249 | burned kcal 1930 xBMR 1.76 | stomach empty 8%
+Koso     F 33 32kg in 6.2 burned 6.9 units/day | kcal a unit 201 | burned kcal 1387 xBMR 1.48 | stomach empty 30%
+Sokori   M 32 41kg in 6.2 burned 6.4 units/day | kcal a unit 262 | burned kcal 1668 xBMR 1.46 | stomach empty 23%
+Telu     M 20 42kg in 6.2 burned 6.7 units/day | kcal a unit 266 | burned kcal 1777 xBMR 1.54 | stomach empty 23%
+Ramisa   F 29 29kg in 7.3 burned 8.8 units/day | kcal a unit 184 | burned kcal 1622 xBMR 1.85 | stomach empty 7%
+Rae      M 29 42kg in 6.3 burned 6.4 units/day | kcal a unit 263 | burned kcal 1685 xBMR 1.47 | stomach empty 22%
+Mirio    F 20 28kg in 5.4 burned 6.8 units/day | kcal a unit 180 | burned kcal 1225 xBMR 1.42 | stomach empty 9%
+Samira   M 20 43kg in 5.7 burned 5.9 units/day | kcal a unit 273 | burned kcal 1612 xBMR 1.37 | stomach empty 29%
+Miri     F 22 29kg in 6.5 burned 7.7 units/day | kcal a unit 183 | burned kcal 1415 xBMR 1.62 | stomach empty 25%
+Sote     M 16 39kg in 5.8 burned 6.1 units/day | kcal a unit 245 | burned kcal 1498 xBMR 1.38 | stomach empty 31%
+Sonani   F 20 28kg in 7.5 burned 8.5 units/day | kcal a unit 177 | burned kcal 1514 xBMR 1.78 | stomach empty 7%
+Ralu     M 31 41kg in 7.0 burned 7.1 units/day | kcal a unit 262 | burned kcal 1851 xBMR 1.62 | stomach empty 12%
+Kana     F 21 31kg in 4.9 burned 10.4 units/day | kcal a unit 199 | burned kcal 2079 xBMR 2.24 | stomach empty 45%
+Sorami   M 27 41kg in 6.9 burned 7.3 units/day | kcal a unit 263 | burned kcal 1915 xBMR 1.67 | stomach empty 14%

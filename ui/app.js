@@ -388,6 +388,8 @@ function doingHTML(a, S, stage, night) {
   if (a.sp === 0 && SOC.leafSeason && typeof MOIST !== 'undefined' && MOIST) o += '<br>Leaves here are about ' + Math.round(100 * (0.55 + 0.23 * Math.min(1, Math.max(0, MOIST[idx(a.x, a.y)] / 0.5)))) + '% water';
   if (SOC.lightningReal && a.ev && /lightning/.test(a.ev[0] || '')) o += '<br>' + a.ev[0];
   if (SOC.nightWakings && a.ev && /woke for a moment/.test(a.ev[0] || '')) o += '<br>' + a.ev[0]; // --night-wakings (entry 455)
+  if (SOC.thirstFast && a.sp === 0 && a.w < 40) o += '<br>it is too thirsty to feel like eating much'; // --thirst-fast (entry 464)
+  if (SOC.stomachVolume && a.sp === 0 && a.gk > 0.05) o += '<br>its stomach holds ' + a.gk.toFixed(1) + ' kg of food'; // --stomach-volume (entry 463)
   if (SOC.smallGame && a.ev && /(caught|grabbed at) a (grass rat|wild hare|dik-dik)/.test(a.ev[2] || '')) o += '<br>' + a.ev[2]; // --small-game (entry 461)
   if (SOC.slipCatch && a.ev && /caught hold of its limb/.test(a.ev[1] || '')) o += '<br>' + a.ev[1]; // --slip-catch (entry 460)
   if (SOC.stayByKill > 0 && a.sp === 2 && a.mf && a.mfKg > 0.5) o += '<br>It is keeping to its kill, ' + (Math.hypot(dxw(a.mf.x - a.x), a.mf.y - a.y) * 0.25 < 0.2 ? 'right here' : (Math.hypot(dxw(a.mf.x - a.x), a.mf.y - a.y) * 0.25).toFixed(1) + ' km away') + ': about ' + a.mfKg.toFixed(0) + ' kg of meat left when it last looked.'; // --stay-by-kill (entry 458)

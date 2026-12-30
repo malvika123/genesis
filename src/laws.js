@@ -14,6 +14,10 @@ const LAWS = (() => {
     q10: v(2, 'how much faster living processes run for each 10 C of warmth: decay roughly doubles (the Q10 rule; the carcass rule in items.js already uses 2)', 1.5, 3),
         aromaCarryKm: v(0.25, 'assumption: how far a strongly scented ripe fruit tree can be smelled downwind, in km. No figure found for fruit; fruit bats and monkeys are thought to find ripe figs partly by scent, and scent carries much further downwind than across it', 0.05, 1),
     gastricKcalPerMin: v(2.5, 'kcal a minute that a 70 kg body lets out of the stomach into the gut. The stomach empties on a kilocalorie-per-minute basis, about 2-3 kcal/min or 200 kcal an hour, held there by the gut sensing what arrives (PMC1330851; calorie density is linearly related to emptying time, PMC1159224). The kind of calorie matters far less than the number (PMC1774690), though fat is the strongest brake. Scaled to body size by metabolic mass', 2, 3),
+    // --stomach-volume (entry 463): a fuller stomach empties faster, up to what the gut can take in over a day
+    gastricRefMl: v(300, 'ASSUMPTION: mL in a 70 kg stomach at which it lets out gastricKcalPerMin: the smaller meal of Hunt, Smith & Jiang 1985', 200, 600),
+    gastricPerDoubling: v(0.72, 'kcal a minute more for each doubling of what is in the stomach: 300 to 600 mL gave a mean of 0.72 more (Hunt, Smith & Jiang 1985, Gastroenterology 89:1326-30, read as a search excerpt). ASSUMPTION: every further doubling adds the same; Stubbs 1977 (Gut 18:202-207, abstract) has emptying rise more steeply than that', 0.36, 1.44),
+    gutCeilingBmr: v(2.5, 'most energy the gut takes in over a day, in times the resting rate (Thurber et al. 2019, Sci Adv 5:eaaw0341: a limit of about 2.5; sustained intake 2.36 +- 0.59 in endurance and overfeeding studies). Humans; ASSUMPTION for a hominin of 2.5 Ma', 1.77, 2.95),
     airDensity: v(1.2, 'kg/m3, air at about 20 C at sea level'),
     dragCoef: v(0.8, 'drag coefficient of a blunt body such as a leaf, fruit or branch (a sphere is 0.47, a flat plate about 1.2)', 0.4, 1.3),
     waterDensity: v(1000, 'kg/m3 at about 4-25 C'),
@@ -783,7 +787,11 @@ const LAWS = (() => {
   // with a week of energy left and some fruit inside barely felt hungry, never reached the hunger-first boost, and starved among fruit
   // (probes, 27 Dec 2026: felt hunger 0.28 at store 44%, stomach half full). Measured instead: stretch only cuts eating once the stomach is
   // well filled, and going short of food dulls the stretch signal itself.
+  const birth = {
+    viableShare: v(0.877, 'share of a full pregnancy after which a young one can live: about 200 of 228 days in captive chimpanzees, 78 live births (PLoS ONE 2011, PMC3174954, read as a search excerpt)', 0.8, 0.95),
+  };
   const hunger = {
+    thirstCut: v(0.8, 'most of its appetite a dry body loses: rats made dry ate about 20% of usual at night, in proportion to how dry they were; reported in dogs, cows, camels and people too (dehydration anorexia, PMC3225707 and others, read as search excerpts). ASSUMPTION for an ape: the same share, rising from the point thirst is first felt to an empty body', 0.4, 0.95),
     fullFrom: v(
       0.36,
       'the share of the stomach that must be full before its stretch starts to damp hunger. Measured in people: a gastric balloon cut the meal eaten only from 400 mL up (p < 0.01; 0-800 mL tried), against a lean gastric capacity of about 1,100 mL (Geliebter 1988, Physiol Behav 44:665-668; Geliebter et al. 1988, Am J Clin Nutr 48:592-594): 400 / 1,100 = 0.36. A balloon is not food, and well-fed people may not want food until the stomach is nearly empty (Sepple & Read 1989, Appetite 13:183-191), so the range is wide',
@@ -894,7 +902,7 @@ const LAWS = (() => {
       1
     )
   };
-  const ALL = { phys, fall, fruitKinds: FRUITKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness, attract, light, nest, inTree, smallGame, sleepStage, hunger, forage };
+  const ALL = { phys, fall, fruitKinds: FRUITKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness, attract, light, nest, inTree, smallGame, sleepStage, birth, hunger, forage };
   // A sensitivity run may set an unknown inside its own range before the laws are frozen (entry 432): globalThis.__LAWSET = { 'inTree.wake': 0 }.
   // Outside its range, or on a number that is not a law entry, it refuses. Frozen afterwards, as always. Normal runs and the page never set it.
   const LS = typeof globalThis !== 'undefined' && globalThis.__LAWSET;

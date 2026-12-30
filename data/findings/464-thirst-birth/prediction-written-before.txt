@@ -1,0 +1,5 @@
+Entry 464, written before the run (30 Dec 2026). Small world, no hunters, seed 11, 300 days. Compared with entry 463's new-stomach arm (15 alive, 7 thirst, 3 hunger, no birth).
+- Thirst: thirst deaths at least 40% fewer (4 or fewer).
+- Thirst: hunger deaths do not rise above 5; over 60% of the 25 alive at day 300.
+- Both: at least one birth by day 300 (60%).
+- Both arms are the same until a starving late pregnancy, 90% sure.

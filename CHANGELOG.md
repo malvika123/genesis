@@ -4,6 +4,8 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
+- --viable-birth and --thirst-fast (entry 464, on): a baby near its day is born, not lost, when its mother starves; thirst puts an ape off its food.
+- --stomach-volume (entry 463, on): a fuller stomach empties faster, with a day's ceiling.
 - --small-game (entry 461, on): rats, hares and dik-dik hide on the land at counted densities; apes meet them by walking.
 - --slip-catch (entry 460, on): a sleeper that slips wakes and grabs its limb.
 - --stay-by-kill (entry 458, on): a hunter with meat left keeps to its kill and eats again. Leopards kill a little less often.

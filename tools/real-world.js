@@ -187,6 +187,9 @@ const ANIMALS = {
   'alarm-pull': 3, // the alarm call's pull: the pain scream's strength, the nearest inborn call we have (an assumption; tested 1.5-6, entry 421)
   'loss-stress': true, // missing and grief raise stress (monkey separation cortisol, Coe, Levine et al.; Engh et al. 2006; entry 426)
   'carry-age': 4, // infants ride more than they walk until about 3.5-4.5 (Gombe, Lonsdorf et al. 2014, Table 1); tested 3.5 and 4.5 (identical, entry 439); before, 2
+  'viable-birth': true, // chimpanzee young can live from about 200 of 228 days (PLoS ONE 2011, PMC3174954); entry 464
+  'thirst-fast': true, // dry mammals go off their food in proportion (dehydration anorexia, PMC3225707); ours ate more when thirsty; entry 464
+  'stomach-volume': true, // doubling a meal from 300 to 600 mL emptied it 0.72 kcal a minute faster (Hunt, Smith & Jiang 1985), ceiling 2.5 x rest (Thurber et al. 2019); at one fixed rate apes starved with full stomachs; entry 463
   'small-game': true, // the land held five hares in 3,000 km2; hares alone are 4.7 to 24.8 a km2 in South Africa, and baboons catch hares and small antelopes (Harding 1974); entry 461
   'slip-catch': true, // the grip closes by itself 74 ms after a slip begins (Johansson & Westling 1987); without it every sleeper on a limb fell at its first dream and falls killed 12 of 25 in 10 months, against one confirmed death in 17 years at Tai; entry 460
   'stay-by-kill': 3, // collared Persian leopards stayed within 200 m of a medium-sized kill about 52 hours; ours were gone within a day from 4 kills in 5 and 4% ever ate from it again; 3 is the strength of the other inborn pulls (an assumption; range 1.5-6 not yet tested); entry 458

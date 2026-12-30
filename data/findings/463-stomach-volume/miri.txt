@@ -1,0 +1,33 @@
+day 0 energy 71 took in 0.0 burned 9.3 eating 0 sleep 25 due in -
+day 20 energy 66 took in 9.0 burned 8.5 eating 7 sleep 48 due in 211.4
+day 40 energy 77 took in 8.0 burned 9.3 eating 8 sleep 30 due in 191.4
+day 60 energy 39 took in 9.0 burned 8.4 eating 16 sleep 30 due in 171.4
+day 80 energy 37 took in 11.0 burned 8.4 eating 10 sleep 49 due in 151.4
+day 100 energy 33 took in 7.6 burned 6.4 eating 19 sleep 49 due in 131.4
+day 120 energy 69 took in 10.4 burned 7.0 eating 12 sleep 46 due in 111.4
+day 140 energy 83 took in 7.9 burned 8.7 eating 9 sleep 32 due in 91.4
+day 160 energy 81 took in 10.7 burned 7.6 eating 10 sleep 46 due in 71.4
+day 180 energy 84 took in 6.2 burned 9.7 eating 6 sleep 31 due in 51.4
+day 200 energy 82 took in 11.8 burned 9.1 eating 1 sleep 37 due in 31.4
+day 215 energy 30 took in 0.0 burned 9.1 eating 16 sleep 25 due in 16.4
+day 216 energy 24 took in 3.2 burned 8.4 eating 14 sleep 36 due in 15.4
+day 217 energy 25 took in 11.3 burned 10.6 eating 22 sleep 37 due in 14.4
+day 218 energy 22 took in 7.7 burned 10.3 eating 19 sleep 39 due in 13.4
+day 219 energy 26 took in 11.6 burned 8.4 eating 16 sleep 51 due in 12.4
+day 220 energy 25 took in 8.7 burned 9.9 eating 20 sleep 36 due in 11.4
+day 221 energy 22 took in 6.4 burned 9.1 eating 20 sleep 45 due in 10.4
+day 222 energy 21 took in 10.8 burned 11.6 eating 32 sleep 40 due in 9.4
+day 223 energy 21 took in 8.2 burned 8.3 eating 19 sleep 39 due in 8.4
+day 224 energy 14 took in 6.4 burned 13.0 eating 50 sleep 25 due in 7.4
+day 225 energy 15 took in 11.3 burned 10.2 eating 29 sleep 46 due in 6.4
+day 226 energy 16 took in 10.9 burned 10.1 eating 26 sleep 43 due in 5.4
+day 227 energy 15 took in 11.3 burned 12.4 eating 36 sleep 39 due in 4.4
+day 228 energy 20 took in 10.1 burned 5.2 eating 25 sleep 53 due in 3.4
+day 229 energy 14 took in 2.3 burned 8.1 eating 34 sleep 27 due in 2.4
+day 230 energy 6 took in 0.0 burned 7.8 eating 31 sleep 32 due in 1.4
+ended day 231 step 59 energy 2.9 hp 100 creatures 40 -> 40 | ["it woke for a moment on day 222 and saw a hunter","it slipped in its sleep, woke and caught hold of its limb on day 212","it dug up roots after going hungry on day 232","it drank after being very thirsty on day 163","it slept after being exhausted on day 232","it mated on day 7","it found a new place on day 221","it found others after being alone on day 191",null]
+day 231 energy 3 took in 1.3 burned 4.6 eating 24 sleep 14 due in -
+over 60   steps 227563 drink 9% eat 23% stay 23% move 29% up 44% | of moves, toward known water 35%
+40-60     steps 3639 drink 5% eat 36% stay 18% move 21% up 50% | of moves, toward known water 57%
+20-40     steps 1233 drink 8% eat 34% stay 21% move 20% up 54% | of moves, toward known water 65%
+under 20  steps 496 drink 8% eat 35% stay 2% move 31% up 43% | of moves, toward known water 63%

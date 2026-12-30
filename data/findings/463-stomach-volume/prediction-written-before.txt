@@ -1,0 +1,6 @@
+Entry 463, written before the run (30 Dec 2026). Small world, no hunters, seed 11, 300 days, --stomach-volume off and on. Not blind: a flat 5 kcal a minute had already ended hunger deaths in
+90 days, so a gain is expected; what is not known is whether the real rule, with its day's ceiling, does as well.
+- On: hunger deaths at least 50% fewer than off.
+- On: over 60% of the 25 alive at day 120 (off: 15, which is 60%).
+- On: at least one birth by day 300 (50%).
+- On: thirst becomes the biggest cause of death, over 50%.

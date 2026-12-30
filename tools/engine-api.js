@@ -43,6 +43,8 @@ return {
   foodIn: () => (globalThis.__FOOD ? globalThis.__FOOD.units || 0 : 0),
   startLog: () => { HUNTLOG = []; }, huntLog: () => HUNTLOG,
   smallGame: () => ({ SMALL, SMALLCAP, SMALLSTAT, SMALLKINDS, smallTry, smallGameTick, shiftWindow }),
+  pregnancy: (a, kids) => pregnancy(a, kids),
+  kcalOfStore: (a) => kcalOfStore(a),
   prey: () => ({ PREY, PCAP, PARK, PREYSTAT, preyTotal: () => preyTotal() }),
   social: () => ({ ouch, watchOthers, imitate, imitateVoice }),
   mateWeight, famShare, feltHunger, giveUpOf, duskK, knows, lightAt, clearLux, sunElev, sunLux, darkness, seeK, sense, SP, DAY, TY, IB, HB, NCH, TREEIN, NI, VIS_ACT, A_CLIMB, A_STAY, A_EAT, A_SLEEP, A_GIVE, A_TAKE, A_DROP, A_STRIKE, A_CLIMB, NSAY, NV, HEAR, SPEECH, VG, SEEPT, O3, NI,

@@ -7949,6 +7949,23 @@ A first try gave two identical worlds: the laws are frozen at start, so the chan
 delivered more energy when richer. So one fixed rate for every meal is too simple. Look up the law before building; do not pick the number that keeps them alive.
 **Strength.** Strong that this rate starves them here; one seed. Thirst is separate and still open.
 
+### 463. A fuller stomach empties faster: hunger deaths fall from 8 to 3, and the first pregnancy almost reaches its day (30 Dec 2026)
+
+**Built (--stomach-volume).** Entry 462's cure from real measurements: 2.5 kcal a minute at 300 mL, 0.72 more for each doubling, at most 2.5 times rest over a day. Sources in
+docs/ASSUMPTIONS.md. Grown apes here burned 1.4-2.2 times rest (1,225-2,079 kcal) and nearly all took in slightly less. Test: tests/stomach-volume.test.js.
+**Result** (seed 11, small world, no hunters, 300 days; data/findings/463-stomach-volume):
+
+| | Old stomach | New stomach |
+|---|---|---|
+| alive day 60 / 120 / 210 / 300 | 22 / 15 / 12 / 11 | 24 / 21 / 18 / 15 |
+| hunger / thirst deaths | 8 / 6 | 3 / 7 |
+| births | 0 | 0 |
+
+**Guesses** (not blind: a flat 5 kcal a minute had been tried first). Hunger deaths halved: held. Over 60% alive at day 120: held (84%). Thirst the biggest cause, over half: held (7 of 10).
+A birth: wrong. Miri (22) conceived on day 6 and lost the young on day 231, about 19 hours before it was due, at energy 2.9; food failed her from about day 200.
+**Thirst.** Those who died remembered water, often 0.5-1 km off. Apes under 40 of 100 water ate in 34-35% of waking steps, against 23% when well watered: the opposite of real mammals.
+**Mistake noted.** I first followed another Miri, aged 6; there are two in the band. **Strength.** One seed.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
