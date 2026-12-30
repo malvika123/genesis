@@ -826,6 +826,17 @@ const LAWS = (() => {
   };
   // A body in a tree (--real-trees, entry 432; docs/design/real-trees.md steps 2-4). Where an ape sits in a tree and whether a climbing
   // hunter can reach it follow from the tree (src/trees.js), the weights and the bending law, not from a flag.
+  // --small-game (entry 461): the small animals hiding on the ground: kg each, how many a km2, how wide a strip a walker meets them in, and the grab
+  const smallGame = {
+    ratKg: v(0.06, 'ASSUMPTION: weight of a grass rat or multimammate mouse, kg (looked for and not found in an open page)', 0.03, 0.12),
+    ratKm2: v(1000, 'rodents a km2: 5.5 to 20.6 a hectare near Serengeti (Tanzania J. Forestry & Nature Conservation 92(1), 2023, read as a search excerpt; the highest in maize fields)', 550, 2056),
+    hareKg: v(2, 'ASSUMPTION: weight of a hare, kg: the weight the world has always given its hares (KINDS)', 1.5, 3),
+    hareKm2: v(16, 'hares a km2: Cape hares 4.7 to 24.8 in South Africa, 16.5 at one Northern Cape farm (distance sampling paper of 2012 and the Endangered Wildlife Trust, read as search excerpts)', 4.7, 24.8),
+    dikKg: v(5, 'ASSUMPTION: weight of a dik-dik, kg', 3, 6),
+    dikKm2: v(50, 'dik-dik a km2: over 50 in some eastern African savannas (Augustine 2010 and others, read as a search excerpt), 107 to 138 at the richest sites; ASSUMPTION for the low end, as they are missing from much of Africa', 5, 110),
+    stripM: v(2, 'ASSUMPTION: width of the strip in which a walker comes upon a crouching animal, m (an arm to each side). Baboons made most kills when they tripped over a crouching animal by chance (Harding 1974, Expedition 16(2))', 1, 4),
+    grab: v(0.2, 'ASSUMPTION: share of grabs at a crouching animal that succeed: the world own rule for a hominin at a sleeping small animal (0.25 x 0.8). Low end: the rule for one awake; high end: 78.9% of baboon chases of hares (Hausfater 1976, Behaviour 56:44-68, read as a search excerpt)', 0.09, 0.79),
+  };
   const inTree = {
     nestHeightShare: v(0.69, 'how high in its tree an ape settles, as a share of the tree height: savanna chimpanzee nests at Issa 12.15 m up in trees 17.69 m tall (Hernandez-Aguilar, Moore & Stanford 2013, Table I p. 983). Nests, chosen for sleeping; for a daytime flight it is an assumption', 0.4, 0.9),
     taperExp: v(1.5, 'how a limb thins toward its tip: diameter goes as (length from the tip)^k; k 1.5 is elastic similarity, which McMahon & Kronauer 1976 (J Theor Biol 59:443-466) found in measured branches with a virtual tip; geometric similarity is 1, static-stress similarity 2', 1, 2),
@@ -883,7 +894,7 @@ const LAWS = (() => {
       1
     )
   };
-  const ALL = { phys, fall, fruitKinds: FRUITKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness, attract, light, nest, inTree, sleepStage, hunger, forage };
+  const ALL = { phys, fall, fruitKinds: FRUITKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness, attract, light, nest, inTree, smallGame, sleepStage, hunger, forage };
   // A sensitivity run may set an unknown inside its own range before the laws are frozen (entry 432): globalThis.__LAWSET = { 'inTree.wake': 0 }.
   // Outside its range, or on a number that is not a law entry, it refuses. Frozen afterwards, as always. Normal runs and the page never set it.
   const LS = typeof globalThis !== 'undefined' && globalThis.__LAWSET;

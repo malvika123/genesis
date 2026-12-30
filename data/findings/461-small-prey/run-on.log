@@ -1,0 +1,12 @@
+{"day":10,"alive":24,"energy":57,"apeDays":244,"meatKg":0.01,"met":[485,11,24],"tried":[20,0,0],"caught":[2,0,0]}
+{"day":20,"alive":24,"energy":66,"apeDays":484,"meatKg":0.04,"met":[817,14,40],"tried":[30,0,0],"caught":[3,0,0]}
+{"day":30,"alive":24,"energy":72,"apeDays":724,"meatKg":0.05,"met":[1296,22,63],"tried":[35,0,0],"caught":[4,0,0]}
+{"day":40,"alive":24,"energy":71,"apeDays":964,"meatKg":0.07,"met":[1809,30,87],"tried":[46,0,0],"caught":[6,0,0]}
+{"day":50,"alive":24,"energy":63,"apeDays":1204,"meatKg":0.13,"met":[2280,37,113],"tried":[56,2,0],"caught":[9,0,0]}
+{"day":60,"alive":22,"energy":61,"apeDays":1436,"meatKg":0.22,"met":[2861,49,143],"tried":[91,3,1],"caught":[14,0,0]}
+{"day":70,"alive":22,"energy":59,"apeDays":1656,"meatKg":3.61,"met":[3486,57,174],"tried":[127,5,3],"caught":[20,1,1]}
+{"day":80,"alive":20,"energy":54,"apeDays":1860,"meatKg":3.76,"met":[4024,65,200],"tried":[153,5,4],"caught":[27,1,1]}
+{"day":90,"alive":19,"energy":52,"apeDays":2058,"meatKg":3.82,"met":[4521,72,224],"tried":[171,5,5],"caught":[31,1,1]}
+{"day":100,"alive":18,"energy":45,"apeDays":2239,"meatKg":5.44,"met":[5014,81,249],"tried":[188,5,6],"caught":[38,1,1]}
+{"day":110,"alive":17,"energy":51,"apeDays":2414,"meatKg":9.5,"met":[5366,85,267],"tried":[198,5,8],"caught":[40,1,2]}
+{"day":120,"alive":15,"energy":59,"apeDays":2568,"meatKg":9.87,"met":[5648,90,281],"tried":[208,5,9],"caught":[44,1,2]}

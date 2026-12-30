@@ -1,4 +1,4 @@
-const G='/Users/malvikasen/genesis-arch2',{createEngine}=require(G+'/tools/engine'),X=require(G+'/tools/experiment-core'),R=require(G+'/tools/real-world');
+const G=require('path').resolve(__dirname, '../../..'),{createEngine}=require(G+'/tools/engine'),X=require(G+'/tools/experiment-core'),R=require(G+'/tools/real-world');
 const E=createEngine({valley:{W:200,H:240,lat:-0.122},yearDays:365});E.setSeed(11);E.reset({...X.fromArgs({...R.RUN_WORLD,'dens-mul':0,'no-big-attacks':true}).cfg,valley:true,openValley:true,people:25,spinupDays:0});
 const n0={};for(const a of E.state().ag){const k=a.S.n;n0[k]=n0[k]||{n:0,kg:a.S.mass,sp:a.sp};n0[k].n++}
 let near={},steps=0,caught={};

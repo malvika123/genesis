@@ -4,6 +4,8 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
+- --small-game (entry 461, on): rats, hares and dik-dik hide on the land at counted densities; apes meet them by walking.
+- --slip-catch (entry 460, on): a sleeper that slips wakes and grabs its limb.
 - --stay-by-kill (entry 458, on): a hunter with meat left keeps to its kill and eats again. Leopards kill a little less often.
 - Fixed: a dead animal vanished, meat and all, once 400 others had died after it. Bodies now go only by being eaten, rotting and weathering.
 - --hunters-walk-in (entry 457, on): no hunter appears from nowhere. They live across the land from the start and come and go over its edge; the page says which. Survival about the same on one seed.

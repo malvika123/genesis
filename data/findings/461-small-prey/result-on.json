@@ -1,0 +1,404 @@
+{
+ "arm": "on",
+ "deaths": [
+  {
+   "day": 4,
+   "name": "Kana",
+   "years": 20.8,
+   "cause": "thirst"
+  },
+  {
+   "day": 54,
+   "name": "Ramisa",
+   "years": 28.8,
+   "cause": "hunger"
+  },
+  {
+   "day": 56,
+   "name": "Miri",
+   "years": 21.8,
+   "cause": "hunger"
+  },
+  {
+   "day": 71,
+   "name": "Oea",
+   "years": 1.1,
+   "cause": "hunger"
+  },
+  {
+   "day": 72,
+   "name": "Sonani",
+   "years": 20.4,
+   "cause": "hunger"
+  },
+  {
+   "day": 88,
+   "name": "Tetevi",
+   "years": 1.6,
+   "cause": "thirst"
+  },
+  {
+   "day": 90,
+   "name": "Mirio",
+   "years": 20.6,
+   "cause": "hunger"
+  },
+  {
+   "day": 105,
+   "name": "Rae",
+   "years": 29,
+   "cause": "hunger"
+  },
+  {
+   "day": 111,
+   "name": "Teae",
+   "years": 2.6,
+   "cause": "thirst"
+  },
+  {
+   "day": 112,
+   "name": "Tolu",
+   "years": 2.5,
+   "cause": "thirst"
+  }
+ ],
+ "births": 0,
+ "every": [
+  {
+   "day": 10,
+   "alive": 24,
+   "energy": 57,
+   "apeDays": 244,
+   "meatKg": 0.01,
+   "met": [
+    5648,
+    90,
+    281
+   ],
+   "tried": [
+    208,
+    5,
+    9
+   ],
+   "caught": [
+    44,
+    1,
+    2
+   ]
+  },
+  {
+   "day": 20,
+   "alive": 24,
+   "energy": 66,
+   "apeDays": 484,
+   "meatKg": 0.04,
+   "met": [
+    5648,
+    90,
+    281
+   ],
+   "tried": [
+    208,
+    5,
+    9
+   ],
+   "caught": [
+    44,
+    1,
+    2
+   ]
+  },
+  {
+   "day": 30,
+   "alive": 24,
+   "energy": 72,
+   "apeDays": 724,
+   "meatKg": 0.05,
+   "met": [
+    5648,
+    90,
+    281
+   ],
+   "tried": [
+    208,
+    5,
+    9
+   ],
+   "caught": [
+    44,
+    1,
+    2
+   ]
+  },
+  {
+   "day": 40,
+   "alive": 24,
+   "energy": 71,
+   "apeDays": 964,
+   "meatKg": 0.07,
+   "met": [
+    5648,
+    90,
+    281
+   ],
+   "tried": [
+    208,
+    5,
+    9
+   ],
+   "caught": [
+    44,
+    1,
+    2
+   ]
+  },
+  {
+   "day": 50,
+   "alive": 24,
+   "energy": 63,
+   "apeDays": 1204,
+   "meatKg": 0.13,
+   "met": [
+    5648,
+    90,
+    281
+   ],
+   "tried": [
+    208,
+    5,
+    9
+   ],
+   "caught": [
+    44,
+    1,
+    2
+   ]
+  },
+  {
+   "day": 60,
+   "alive": 22,
+   "energy": 61,
+   "apeDays": 1436,
+   "meatKg": 0.22,
+   "met": [
+    5648,
+    90,
+    281
+   ],
+   "tried": [
+    208,
+    5,
+    9
+   ],
+   "caught": [
+    44,
+    1,
+    2
+   ]
+  },
+  {
+   "day": 70,
+   "alive": 22,
+   "energy": 59,
+   "apeDays": 1656,
+   "meatKg": 3.61,
+   "met": [
+    5648,
+    90,
+    281
+   ],
+   "tried": [
+    208,
+    5,
+    9
+   ],
+   "caught": [
+    44,
+    1,
+    2
+   ]
+  },
+  {
+   "day": 80,
+   "alive": 20,
+   "energy": 54,
+   "apeDays": 1860,
+   "meatKg": 3.76,
+   "met": [
+    5648,
+    90,
+    281
+   ],
+   "tried": [
+    208,
+    5,
+    9
+   ],
+   "caught": [
+    44,
+    1,
+    2
+   ]
+  },
+  {
+   "day": 90,
+   "alive": 19,
+   "energy": 52,
+   "apeDays": 2058,
+   "meatKg": 3.82,
+   "met": [
+    5648,
+    90,
+    281
+   ],
+   "tried": [
+    208,
+    5,
+    9
+   ],
+   "caught": [
+    44,
+    1,
+    2
+   ]
+  },
+  {
+   "day": 100,
+   "alive": 18,
+   "energy": 45,
+   "apeDays": 2239,
+   "meatKg": 5.44,
+   "met": [
+    5648,
+    90,
+    281
+   ],
+   "tried": [
+    208,
+    5,
+    9
+   ],
+   "caught": [
+    44,
+    1,
+    2
+   ]
+  },
+  {
+   "day": 110,
+   "alive": 17,
+   "energy": 51,
+   "apeDays": 2414,
+   "meatKg": 9.5,
+   "met": [
+    5648,
+    90,
+    281
+   ],
+   "tried": [
+    208,
+    5,
+    9
+   ],
+   "caught": [
+    44,
+    1,
+    2
+   ]
+  },
+  {
+   "day": 120,
+   "alive": 15,
+   "energy": 59,
+   "apeDays": 2568,
+   "meatKg": 9.87,
+   "met": [
+    5648,
+    90,
+    281
+   ],
+   "tried": [
+    208,
+    5,
+    9
+   ],
+   "caught": [
+    44,
+    1,
+    2
+   ]
+  }
+ ],
+ "who": {
+  "Ate": {
+   "years": 10.6,
+   "sex": "F",
+   "caught": 11
+  },
+  "Aluni": {
+   "years": 6.9,
+   "sex": "M",
+   "caught": 1
+  },
+  "Samira": {
+   "years": 19.9,
+   "sex": "M",
+   "caught": 10
+  },
+  "Telu": {
+   "years": 19.5,
+   "sex": "M",
+   "caught": 3
+  },
+  "Rae": {
+   "years": 28.8,
+   "sex": "M",
+   "caught": 3
+  },
+  "Madae": {
+   "years": 7.1,
+   "sex": "M",
+   "caught": 6
+  },
+  "Sonani": {
+   "years": 20.4,
+   "sex": "F",
+   "caught": 1
+  },
+  "Koso": {
+   "years": 33.2,
+   "sex": "F",
+   "caught": 1
+  },
+  "Malu": {
+   "years": 11.8,
+   "sex": "M",
+   "caught": 3
+  },
+  "Sote": {
+   "years": 16.1,
+   "sex": "M",
+   "caught": 1
+  },
+  "Sorami": {
+   "years": 27.2,
+   "sex": "M",
+   "caught": 3
+  },
+  "Mama": {
+   "years": 6.6,
+   "sex": "F",
+   "caught": 2
+  },
+  "Masa": {
+   "years": 12.5,
+   "sex": "F",
+   "caught": 1
+  },
+  "Ralu": {
+   "years": 31.2,
+   "sex": "M",
+   "caught": 1
+  }
+ }
+}

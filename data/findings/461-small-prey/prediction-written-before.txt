@@ -1,0 +1,7 @@
+Entry 461, written before the run (30 Dec 2026). A small world (750 km2), no hunters, seed 11, 120 days, both arms with --no-big-attacks and the slip reflex.
+Off: as now (five hares or fewer). On: --small-game.
+- On: they catch at least one small animal in the first 10 days (90%).
+- On: of the animals they come upon, they go at 10% to 60%.
+- On: meat eaten is over 5 times the off arm's, but under 100 g an ape a day.
+- On: over 80% of the animals caught are rats.
+- Average energy at day 90 differs by less than 10 points: meat does not end the hunger.

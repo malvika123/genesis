@@ -675,6 +675,18 @@ bit it was walked back into with no memory.
 | What it does | felt as a sense input where it is (a memory that feeds fear, the brain decides); within 4 squares (1 km), the same inborn pull away as from a hunter in sight, weighed by fear, falling to nothing at 5 squares | **assumption**: the reach; the pull is the existing flight pull, not a new size |
 | Not built | remembering safe sleeping sites as safe (baboons reuse preferred sites but switch after 1-2 nights, every ~45 nights per group, Kenya); hunters avoiding places full of apes | gaps |
 
+## Small animals on the land (30 Dec 2026, entry 461, `--small-game`, `LAWS.smallGame`)
+
+| What | Value (range) | Evidence, and what is assumed |
+|---|---|---|
+| Grass rats a km2 | 1,000 (550-2,056) | 5.5-20.6 a hectare near Serengeti (2023 paper, search excerpt; the top from maize fields) |
+| Hares a km2 | 16 (4.7-24.8) | South African Cape hares (search excerpts); no East African count found |
+| Dik-dik a km2 | 50 (5-110) | over 50 in some eastern savannas; missing from much of Africa. **ASSUMPTION** that Hadar had an animal like it |
+| Breeding | rats 3.3 a year, hares 1.1, dik-dik 0.8 at low numbers | the weight law already used for big prey (Sinclair 2003); applied below the weights it was drawn from: **ASSUMPTION** |
+| Coming upon one | a 2 m strip where it walks (1-4) | **ASSUMPTION**; baboons mostly tripped over prey by chance (Harding 1974) |
+| A grab succeeds | 0.2 (0.09-0.79) | **ASSUMPTION**; the high end is baboons chasing hares (Hausfater 1976, search excerpt) |
+| **Not in it** | bushbabies in tree holes, hidden newborn antelopes, tortoises, birds and eggs, lizards; good and bad rodent years; leopards eating these | gaps |
+
 ## A sleeper that slips grabs hold (30 Dec 2026, entry 460, `--slip-catch`, `LAWS.inTree.slipGripS`, `catchStretchM`)
 
 | What | Value (range) | Evidence, and what is assumed |

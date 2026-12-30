@@ -521,7 +521,7 @@ function sense(a, x, night) {
         }
     }
   x[HB + 1] = a.sp === 3 ? 0 : wa;
-  x[HB + 2] = pa;
+  x[HB + 2] = SOC.smallGame && a.sp === 0 && a.smet >= 0 ? 1 : pa; // --small-game: a small animal at its feet is prey beside it
   x[HB + 3] = ma;
   // what a person finds underfoot, by sight and smell: the leaves of a plant with roots below, and a body
   x[FOODIN] = a.sp === 0 && !water[here] ? Math.min(1, Math.max(ROOT[here] * 2, SOC.fallenFruit && typeof FALLEN !== 'undefined' && FALLEN ? FALLEN[here] * 2 : 0)) : 0; // entry 313: fallen fruit is found underfoot too

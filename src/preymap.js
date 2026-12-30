@@ -25,6 +25,7 @@ const PREYK = [1, 3], // the kinds that are herds: antelope (impala-like, 50 kg)
 // (its habitat in KINDS), scaled so the mean over the squares where it lives is SOC.preyLevel × its share. The level
 // (5,000 kg/km², tested 1,000 and 10,000) and the buffalo share of it (0.5, tested 0.25 and 0.75) are assumptions.
 function initPreyMap() {
+  initSmallGame();
   PREY = null;
   PARK = null;
   PREYSTAT = null;
@@ -113,6 +114,7 @@ function preyTotal() {
 }
 // Each step, before anyone moves: regrowth (once a day), herds set aside where no one is near, herds shown where someone is.
 function preyTick() {
+  if (SOC.smallGame) smallGameTick();
   if (!SOC.preyMap) return;
   for (const a of ag) if (a.herd) a.drawKg = undefined; // the animal met last step is back in the mix
   const r = SOC.preyZone,
@@ -220,5 +222,72 @@ function herdLoss(a, c) {
   a.killer = null;
   a.drawKg = undefined;
   a.hp = 100;
+  return true;
+}
+
+// ---- small animals (--small-game, entry 461; the owner, 30 Dec 2026: "they have small animals to hunt, are they not hunters yet?") ----
+// Before, the whole valley window (3,000 km2) held five hares, and every other plant-eater was too heavy for a hominin. Now each square holds a number of
+// grass rats, hares and dik-dik, at counted densities, more where plants grow better. They are numbers, not creatures with brains: a hominin comes upon one
+// only by walking through the strip of ground where it hides, so how often follows from how many there are and how far it walks. What it then does is
+// its own choice. A caught one leaves the land's count and becomes a body; the rest breed back by the same weight law as the big prey.
+let SMALL = null, // animals per square, one layer a kind
+  SMALLCAP = null, // what each square carries
+  SMALLSTAT = null; // the ledger: start + grown - caught = what is left
+const SMALLKINDS = [
+  { n: 'Grass rat', size: 0.2, kg: 'ratKg', km2: 'ratKm2' },
+  { n: 'Wild hare', size: 0.35, kg: 'hareKg', km2: 'hareKm2' },
+  { n: 'Dik-dik', size: 0.5, kg: 'dikKg', km2: 'dikKm2' },
+];
+const SMALLSQKM = 0.0625; // a valley square, km2
+const smallBreed = (kg) => 1.375 * kg ** -0.315; // fastest growth a year by body weight (Sinclair 2003, as for the big prey): rats 3.3, hares 1.1
+function initSmallGame() {
+  SMALL = SMALLCAP = null;
+  if (!SOC.smallGame) return;
+  const n = W * H, g = new Float32Array(n);
+  let sum = 0, m = 0;
+  for (let i = 0; i < n; i++) {
+    if (water[i] || rock[i] || pit[i]) continue;
+    g[i] = TF[ter[i]] * clamp((meanTemp(i) - 2) / 13, 0, 1.15);
+    if (g[i] > 0) { sum += g[i]; m++; }
+  }
+  SMALLCAP = SMALLKINDS.map((k) => g.map((q) => (m ? (q * LV(LAWS.smallGame[k.km2]) * SMALLSQKM) / (sum / m) : 0)));
+  SMALL = SMALLCAP.map((c) => c.slice());
+  SMALLSTAT = { grown: [0, 0, 0], caught: [0, 0, 0], met: [0, 0, 0], tried: [0, 0, 0], start: SMALL.map((p) => p.reduce((t, q) => t + q, 0)), window: [0, 0, 0] };
+}
+function smallGameTick() {
+  if (!SMALL) return;
+  if (tick % DAY === 0)
+    SMALL.forEach((P, c) => {
+      const f = (smallBreed(LV(LAWS.smallGame[SMALLKINDS[c].kg])) * DAY) / TY, K = SMALLCAP[c];
+      for (let i = 0; i < P.length; i++) if (K[i] > 0 && P[i] < K[i]) { const d = f * P[i] * (1 - P[i] / K[i]); P[i] += d; SMALLSTAT.grown[c] += d; }
+    });
+  const strip = LV(LAWS.smallGame.stripM) / 1000;
+  for (const a of ag) {
+    if (a.sp !== 0 || a.dead) continue;
+    a.smet = -1;
+    const i = idx(a.x, a.y), walked = a.smAt === undefined ? 0 : Math.min(3, Math.hypot(a.x - a.smAt[0], a.y - a.smAt[1])) * 0.25; // km since the last step
+    a.smAt = [a.x, a.y];
+    if (a.asleep || a.up || carried(a) || water[i] || !walked) continue;
+    used('smallGame:weighed');
+    if (!a.smGap) a.smGap = [rnd2(), rnd2(), rnd2()]; // where in the gap between two hidden animals it happens to start
+    for (let c = 0; c < 3; c++) {
+      a.smGap[c] += (SMALL[c][i] / SMALLSQKM) * walked * strip; // how many hid in the strip it walked
+      if (a.smGap[c] >= 1 && SMALL[c][i] >= 1) { a.smGap[c] %= 1; a.smet = c; SMALLSTAT.met[c]++; used('smallGame'); }
+    }
+  }
+}
+// It chose to go at the animal at its feet. Caught, the animal leaves the count and its body lies there to be eaten by whoever eats it.
+function smallTry(a) {
+  const c = a.smet, k = SMALLKINDS[c], i = idx(a.x, a.y), kg = LV(LAWS.smallGame[k.kg]);
+  a.kcd = 4; // as for any attack
+  a.smet = -1;
+  SMALLSTAT.tried[c]++;
+  if (rnd() >= Math.min(1, LV(LAWS.smallGame.grab) * (a.hand === 2 ? 1.5 : a.hand === 3 ? 1.25 : 1))) { a.ev[2] = 'it grabbed at a ' + k.n.toLowerCase() + ' and missed on day ' + dayN(); return false; }
+  SMALL[c][i] = Math.max(0, SMALL[c][i] - 1);
+  SMALLSTAT.caught[c]++;
+  leaveBody({ sp: 1, S: { n: k.n, mass: kg, size: k.size, mat: 0 }, x: a.x, y: a.y, age: 1, eaten: 0, name: '', killer: a, drawKg: kg }, 'caught by a person');
+  did(a, 'hunt');
+  if (!firsts.hunt) { firsts.hunt = 1; log(a.name + ' caught a ' + k.n.toLowerCase() + '. Nobody taught them.'); }
+  a.ev[2] = 'it caught a ' + k.n.toLowerCase() + ' on day ' + dayN();
   return true;
 }

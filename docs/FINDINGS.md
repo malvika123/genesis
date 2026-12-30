@@ -7894,6 +7894,42 @@ the biggest cause, over 40%: half right (together 44%, but falls alone took 48%)
 **What it means.** Hunters speed the end but are not the only cause. A world where a generation can live without hunters comes first.
 **Strength.** One seed; strong that hunters alone do not explain it.
 
+### 460. Slipping sleepers catch their limb, and apes no longer attack what they cannot beat: falls all but end, hunger and thirst take over (30 Dec 2026)
+
+**Built.** --slip-catch: a sleeper that slips is jolted awake and grips; it holds if two hands' grip, less for wounds, hunger and pain, stops its weight.
+**Result** (seed 11, no hunters, up to 3 years; data/findings/460-slip-catch; "before" is entry 459):
+
+| | Before | Reflex | Reflex + --no-big-attacks |
+|---|---|---|---|
+| alive day 60 / 120 / 240 / 360 | 15 / 7 / 1 / 0 | 22 / 14 / 7 / 3 | 25 / 13 / 6 / 6 |
+| last death, day | 291 | 708 | 949 |
+| fell / hunger / thirst / other | 12 / 6 / 5 / 2 | 1 / 14 / 9 / 1 burned | 0 / 17 / 7 / 0 |
+| pregnancies / births | 0 / 0 | 2 / 0 | 1 / 0 |
+
+**Guesses.** Falls under 10% of deaths: held. Over half alive at day 120: held, just (14 and 13 of 25). Hunger and thirst over half of deaths: held. The second arm
+20% better at day 120: wrong (13 against 14). A birth within a year: wrong.
+**What it means.** Falls were real but only the first in line. Without hunters this band starves and dries out. **Strength.** One seed; strong for falls, weak between the two arms.
+
+### 461. Small animals on the land: they hunt with nothing telling them to, but it does not feed them (30 Dec 2026)
+
+**Why.** The owner: "they have small animals to hunt, are they not hunters yet?" The land held five hares in 3,000 km2.
+**Built (--small-game).** Grass rats, hares and dik-dik at counted densities, as numbers on each square. An ape meets one only by walking through the strip where it
+hides; its brain chooses whether to grab. They breed back by the weight law already used for big prey. Test: tests/small-game.test.js.
+**Result** (seed 11, small world of 750 km2, no hunters, 120 days; data/findings/461-small-prey):
+
+| | Without | With |
+|---|---|---|
+| alive day 60 / 90 / 120 | 22 / 19 / 15 | 22 / 19 / 15 |
+| hunger / thirst deaths | 7 / 3 | 6 / 4 |
+| average energy day 90 | 45 | 52 |
+| meat eaten, kg | 0 | 9.9 (about 4 g an ape a day) |
+
+Met 5,648 rats, 90 hares, 281 dik-dik; went for 208, 5, 9; caught 44, 1, 2. 14 of the 25 caught something. One catch in about 660 waking ape-hours (12 h days), against one in about
+1,830 monkey-hours for Amboseli baboons (Hausfater 1976, search excerpt; theirs may leave rats out).
+**Guesses.** A catch in 10 days: held. They go for 10-60% of those met: wrong (4%). Meat over 5 times, under 100 g a day: held. Over 80% rats: held (94%). Energy within 10 points: held.
+**Bug caught on the way.** The tally was wiped each time the window moved with the band (zeros for 20 days); fixed, and the books now balance (test).
+**Strength.** One seed, one course. The grab's success (0.2) and the 2 m strip are assumptions, not yet tested at both ends. Not in it: bushbabies, hidden fawns, birds and eggs.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

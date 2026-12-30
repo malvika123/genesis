@@ -1,0 +1,1432 @@
+{
+ "seed": 11,
+ "births": [],
+ "deaths": [
+  {
+   "day": 3,
+   "name": "Koteni",
+   "years": 20.7,
+   "sex": "M",
+   "born": "founder",
+   "cause": "fell from a tree",
+   "energy": 67,
+   "water": 93,
+   "lastHurts": [
+    {
+     "day": 2,
+     "lost": 8,
+     "why": "it was hurt by a antelope it attacked on day 3",
+     "w": 99,
+     "e": 66,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 2,
+     "lost": 8,
+     "why": "it was hurt by a antelope it attacked on day 3",
+     "w": 95,
+     "e": 67,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 3,
+     "lost": 8,
+     "why": "it was hurt by a antelope it attacked on day 4",
+     "w": 99,
+     "e": 67,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 3,
+     "lost": 65,
+     "why": "it fell 10 m out of a tree in its sleep on day 4, from a limb 2.8 m out from the trunk",
+     "w": 93,
+     "e": 67,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    }
+   ]
+  },
+  {
+   "day": 4,
+   "name": "Teete",
+   "years": 11.4,
+   "sex": "F",
+   "born": "founder",
+   "cause": "thirst",
+   "energy": 56,
+   "water": 0,
+   "lastHurts": [
+    {
+     "day": 2,
+     "lost": 8,
+     "why": "it was hurt by a antelope it attacked on day 3",
+     "w": 32,
+     "e": 63,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 2,
+     "lost": 8,
+     "why": "it was hurt by a antelope it attacked on day 3",
+     "w": 30,
+     "e": 62,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 3,
+     "lost": 8,
+     "why": "it was hurt by a antelope it attacked on day 4",
+     "w": 16,
+     "e": 60,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 4,
+     "lost": 9,
+     "why": "it was hurt by a antelope it attacked on day 5",
+     "w": 3,
+     "e": 57,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    }
+   ]
+  },
+  {
+   "day": 56,
+   "name": "Rani",
+   "years": 27.6,
+   "sex": "M",
+   "born": "founder",
+   "cause": "hunger",
+   "energy": 0,
+   "water": 85,
+   "lastHurts": [
+    {
+     "day": 0,
+     "lost": 9,
+     "why": "it was hurt by a antelope it attacked on day 1",
+     "w": 97,
+     "e": 75,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 2,
+     "lost": 9,
+     "why": "it was hurt by a antelope it attacked on day 3",
+     "w": 100,
+     "e": 59,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 9,
+     "lost": 9,
+     "why": "it was hurt by a antelope it attacked on day 10",
+     "w": 78,
+     "e": 44,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 35,
+     "lost": 9,
+     "why": "it was hurt by a antelope it attacked on day 36",
+     "w": 98,
+     "e": 42,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    }
+   ]
+  },
+  {
+   "day": 62,
+   "name": "Soto",
+   "years": 16.3,
+   "sex": "F",
+   "born": "founder",
+   "cause": "hunger",
+   "energy": 0,
+   "water": 94,
+   "lastHurts": [
+    {
+     "day": 3,
+     "lost": 8,
+     "why": "it was hurt by a antelope it attacked on day 4",
+     "w": 86,
+     "e": 56,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 12,
+     "lost": 9,
+     "why": "it was hurt by a antelope it attacked on day 13",
+     "w": 87,
+     "e": 50,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 36,
+     "lost": 23,
+     "why": "it was hurt by a buffalo it attacked on day 37",
+     "w": 98,
+     "e": 68,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 47,
+     "lost": 9,
+     "why": "it was hurt by a antelope it attacked on day 48",
+     "w": 87,
+     "e": 35,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    }
+   ]
+  },
+  {
+   "day": 69,
+   "name": "Nika",
+   "years": 30.7,
+   "sex": "M",
+   "born": "founder",
+   "cause": "hunger",
+   "energy": 0,
+   "water": 75,
+   "lastHurts": [
+    {
+     "day": 47,
+     "lost": 8,
+     "why": "it was hurt by a antelope it attacked on day 48",
+     "w": 97,
+     "e": 40,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 48,
+     "lost": 8,
+     "why": "it was hurt by a antelope it attacked on day 49",
+     "w": 73,
+     "e": 37,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 51,
+     "lost": 8,
+     "why": "it was hurt by a antelope it attacked on day 52",
+     "w": 72,
+     "e": 22,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 56,
+     "lost": 9,
+     "why": "it was hurt by a antelope it attacked on day 57",
+     "w": 74,
+     "e": 13,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    }
+   ]
+  },
+  {
+   "day": 79,
+   "name": "Ea",
+   "years": 3.1,
+   "sex": "F",
+   "born": "founder",
+   "cause": "hunger",
+   "energy": 0,
+   "water": 66,
+   "lastHurts": [
+    {
+     "day": 64,
+     "lost": 9,
+     "why": "it was hurt by a antelope it attacked on day 65",
+     "w": 97,
+     "e": 60,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 67,
+     "lost": 9,
+     "why": "it was hurt by a antelope it attacked on day 68",
+     "w": 93,
+     "e": 24,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 67,
+     "lost": 8,
+     "why": "it was hurt by a antelope it attacked on day 68",
+     "w": 89,
+     "e": 23,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    }
+   ]
+  },
+  {
+   "day": 86,
+   "name": "Mami",
+   "years": 41.5,
+   "sex": "F",
+   "born": "founder",
+   "cause": "hunger",
+   "energy": 0,
+   "water": 87,
+   "lastHurts": [
+    {
+     "day": 70,
+     "lost": 23,
+     "why": "it was hurt by a buffalo it attacked on day 71",
+     "w": 96,
+     "e": 31,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 70,
+     "lost": 8,
+     "why": "it was hurt by a antelope it attacked on day 71",
+     "w": 99,
+     "e": 30,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 71,
+     "lost": 8,
+     "why": "it was hurt by a antelope it attacked on day 72",
+     "w": 95,
+     "e": 28,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 72,
+     "lost": 8,
+     "why": "it was hurt by a antelope it attacked on day 73",
+     "w": 97,
+     "e": 26,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    }
+   ]
+  },
+  {
+   "day": 86,
+   "name": "Rivi",
+   "years": 43.6,
+   "sex": "M",
+   "born": "founder",
+   "cause": "hunger",
+   "energy": 0,
+   "water": 83,
+   "lastHurts": [
+    {
+     "day": 0,
+     "lost": 9,
+     "why": "it was hurt by a antelope it attacked on day 1",
+     "w": 97,
+     "e": 74,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 16,
+     "lost": 9,
+     "why": "it was hurt by a antelope it attacked on day 17",
+     "w": 86,
+     "e": 52,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    }
+   ]
+  },
+  {
+   "day": 96,
+   "name": "Mate",
+   "years": 27.1,
+   "sex": "F",
+   "born": "founder",
+   "cause": "hunger",
+   "energy": 0,
+   "water": 99,
+   "lastHurts": [
+    {
+     "day": 0,
+     "lost": 9,
+     "why": "it was hurt by a antelope it attacked on day 1",
+     "w": 97,
+     "e": 75,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 1,
+     "lost": 8,
+     "why": "it was hurt by a antelope it attacked on day 2",
+     "w": 97,
+     "e": 69,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    }
+   ]
+  },
+  {
+   "day": 98,
+   "name": "Oeso",
+   "years": 9.2,
+   "sex": "F",
+   "born": "founder",
+   "cause": "hunger",
+   "energy": 0,
+   "water": 86,
+   "lastHurts": [
+    {
+     "day": 0,
+     "lost": 9,
+     "why": "it was hurt by a antelope it attacked on day 1",
+     "w": 94,
+     "e": 74,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 2,
+     "lost": 23,
+     "why": "it was hurt by a buffalo it attacked on day 3",
+     "w": 86,
+     "e": 67,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 4,
+     "lost": 8,
+     "why": "it was hurt by a antelope it attacked on day 5",
+     "w": 97,
+     "e": 60,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    }
+   ]
+  },
+  {
+   "day": 109,
+   "name": "Koko",
+   "years": 24.4,
+   "sex": "M",
+   "born": "founder",
+   "cause": "thirst",
+   "energy": 28,
+   "water": 0,
+   "lastHurts": [
+    {
+     "day": 8,
+     "lost": 8,
+     "why": "it was hurt by a antelope it attacked on day 9",
+     "w": 79,
+     "e": 64,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 18,
+     "lost": 9,
+     "why": "it was hurt by a antelope it attacked on day 19",
+     "w": 99,
+     "e": 62,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 36,
+     "lost": 4,
+     "why": "it got sick from red berries on day 37",
+     "w": 68,
+     "e": 61,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 75,
+     "lost": 9,
+     "why": "it was hurt by a antelope it attacked on day 76",
+     "w": 96,
+     "e": 60,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    }
+   ]
+  },
+  {
+   "day": 123,
+   "name": "Erida",
+   "years": 2.1,
+   "sex": "M",
+   "born": "founder",
+   "cause": "hunger",
+   "energy": 0,
+   "water": 93,
+   "lastHurts": []
+  },
+  {
+   "day": 158,
+   "name": "Tee",
+   "years": 12.7,
+   "sex": "F",
+   "born": "founder",
+   "cause": "hunger",
+   "energy": 0,
+   "water": 74,
+   "lastHurts": [
+    {
+     "day": 39,
+     "lost": 4,
+     "why": "it got sick from red berries on day 40",
+     "w": 89,
+     "e": 90,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 39,
+     "lost": 8,
+     "why": "it was hurt by a antelope it attacked on day 40",
+     "w": 98,
+     "e": 91,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 48,
+     "lost": 9,
+     "why": "it was hurt by a antelope it attacked on day 49",
+     "w": 100,
+     "e": 81,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 139,
+     "lost": 5,
+     "why": "it got sick from red berries on day 140",
+     "w": 92,
+     "e": 44,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    }
+   ]
+  },
+  {
+   "day": 167,
+   "name": "Rarari",
+   "years": 41.8,
+   "sex": "M",
+   "born": "founder",
+   "cause": "hunger",
+   "energy": 0,
+   "water": 85,
+   "lastHurts": [
+    {
+     "day": 1,
+     "lost": 8,
+     "why": "it was hurt by a antelope it attacked on day 2",
+     "w": 94,
+     "e": 71,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 2,
+     "lost": 8,
+     "why": "it was hurt by a antelope it attacked on day 3",
+     "w": 94,
+     "e": 67,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 3,
+     "lost": 8,
+     "why": "it was hurt by a antelope it attacked on day 4",
+     "w": 98,
+     "e": 65,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 127,
+     "lost": 22,
+     "why": "it got sick from red berries on day 128",
+     "w": 99,
+     "e": 27,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    }
+   ]
+  },
+  {
+   "day": 213,
+   "name": "Sodasa",
+   "years": 21,
+   "sex": "F",
+   "born": "founder",
+   "cause": "hunger",
+   "energy": 0,
+   "water": 85,
+   "lastHurts": [
+    {
+     "day": 0,
+     "lost": 9,
+     "why": "it was hurt by a antelope it attacked on day 1",
+     "w": 78,
+     "e": 76,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 3,
+     "lost": 23,
+     "why": "it was hurt by a buffalo it attacked on day 4",
+     "w": 84,
+     "e": 54,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 8,
+     "lost": 5,
+     "why": "it got sick from red berries on day 9",
+     "w": 65,
+     "e": 40,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 103,
+     "lost": 22,
+     "why": "it got sick from red berries on day 104",
+     "w": 97,
+     "e": 90,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    }
+   ]
+  },
+  {
+   "day": 217,
+   "name": "Somi",
+   "years": 25.7,
+   "sex": "M",
+   "born": "founder",
+   "cause": "hunger",
+   "energy": 0,
+   "water": 66,
+   "lastHurts": [
+    {
+     "day": 55,
+     "lost": 9,
+     "why": "it was hurt by a antelope it attacked on day 56",
+     "w": 79,
+     "e": 61,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 81,
+     "lost": 9,
+     "why": "it was hurt by a antelope it attacked on day 82",
+     "w": 82,
+     "e": 46,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 82,
+     "lost": 8,
+     "why": "it was hurt by a antelope it attacked on day 83",
+     "w": 84,
+     "e": 43,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 129,
+     "lost": 22,
+     "why": "it got sick from red berries on day 130",
+     "w": 91,
+     "e": 80,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    }
+   ]
+  },
+  {
+   "day": 222,
+   "name": "Rama",
+   "years": 7.2,
+   "sex": "F",
+   "born": "founder",
+   "cause": "thirst",
+   "energy": 43,
+   "water": 0,
+   "lastHurts": [
+    {
+     "day": 70,
+     "lost": 23,
+     "why": "it was hurt by a buffalo it attacked on day 71",
+     "w": 99,
+     "e": 80,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 86,
+     "lost": 9,
+     "why": "it was hurt by a antelope it attacked on day 87",
+     "w": 97,
+     "e": 73,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 97,
+     "lost": 14,
+     "why": "it got sick from red berries on day 98",
+     "w": 99,
+     "e": 64,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    }
+   ]
+  },
+  {
+   "day": 227,
+   "name": "Vitoka",
+   "years": 2.4,
+   "sex": "F",
+   "born": "founder",
+   "cause": "thirst",
+   "energy": 8,
+   "water": -2,
+   "lastHurts": []
+  },
+  {
+   "day": 248,
+   "name": "Lukora",
+   "years": 7.3,
+   "sex": "M",
+   "born": "founder",
+   "cause": "thirst",
+   "energy": 10,
+   "water": 0,
+   "lastHurts": [
+    {
+     "day": 2,
+     "lost": 9,
+     "why": "it was hurt by a antelope it attacked on day 3",
+     "w": 95,
+     "e": 64,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 8,
+     "lost": 15,
+     "why": "it got sick from rotting meat on day 9",
+     "w": 100,
+     "e": 56,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 63,
+     "lost": 9,
+     "why": "it was hurt by a antelope it attacked on day 64",
+     "w": 74,
+     "e": 68,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 117,
+     "lost": 22,
+     "why": "it got sick from red berries on day 118",
+     "w": 88,
+     "e": 79,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    }
+   ]
+  },
+  {
+   "day": 260,
+   "name": "Eko",
+   "years": 5,
+   "sex": "M",
+   "born": "founder",
+   "cause": "thirst",
+   "energy": 76,
+   "water": 0,
+   "lastHurts": [
+    {
+     "day": 3,
+     "lost": 9,
+     "why": "it was hurt by a antelope it attacked on day 4",
+     "w": 91,
+     "e": 66,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 74,
+     "lost": 10,
+     "why": "it got sick from red berries on day 75",
+     "w": 89,
+     "e": 100,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 182,
+     "lost": 22,
+     "why": "it got sick from red berries on day 183",
+     "w": 95,
+     "e": 31,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    }
+   ]
+  },
+  {
+   "day": 261,
+   "name": "Teka",
+   "years": 13.8,
+   "sex": "M",
+   "born": "founder",
+   "cause": "thirst",
+   "energy": 2,
+   "water": 0,
+   "lastHurts": [
+    {
+     "day": 2,
+     "lost": 9,
+     "why": "it was hurt by a antelope it attacked on day 3",
+     "w": 97,
+     "e": 61,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 2,
+     "lost": 8,
+     "why": "it was hurt by a antelope it attacked on day 3",
+     "w": 95,
+     "e": 60,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 70,
+     "lost": 9,
+     "why": "it was hurt by a antelope it attacked on day 71",
+     "w": 99,
+     "e": 78,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 230,
+     "lost": 22,
+     "why": "it got sick from red berries on day 231",
+     "w": 88,
+     "e": 28,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    }
+   ]
+  },
+  {
+   "day": 317,
+   "name": "Erae",
+   "years": 25.4,
+   "sex": "F",
+   "born": "founder",
+   "cause": "burned",
+   "energy": 81,
+   "water": 95,
+   "lastHurts": [
+    {
+     "day": 0,
+     "lost": 8,
+     "why": "it was hurt by a antelope it attacked on day 1",
+     "w": 82,
+     "e": 79,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 1,
+     "lost": 8,
+     "why": "it was hurt by a antelope it attacked on day 2",
+     "w": 65,
+     "e": 71,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 4,
+     "lost": 8,
+     "why": "it was hurt by a antelope it attacked on day 5",
+     "w": 93,
+     "e": 56,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 222,
+     "lost": 22,
+     "why": "it got sick from red berries on day 223",
+     "w": 98,
+     "e": 95,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    }
+   ]
+  },
+  {
+   "day": 460,
+   "name": "Too",
+   "years": 6,
+   "sex": "M",
+   "born": "founder",
+   "cause": "hunger",
+   "energy": 0,
+   "water": 89,
+   "lastHurts": [
+    {
+     "day": 0,
+     "lost": 8,
+     "why": "it was hurt by a antelope it attacked on day 1",
+     "w": 73,
+     "e": 79,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 1,
+     "lost": 8,
+     "why": "it was hurt by a antelope it attacked on day 2",
+     "w": 57,
+     "e": 72,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 2,
+     "lost": 8,
+     "why": "it was hurt by a antelope it attacked on day 3",
+     "w": 93,
+     "e": 66,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 2,
+     "lost": 8,
+     "why": "it was hurt by a antelope it attacked on day 3",
+     "w": 92,
+     "e": 66,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    }
+   ]
+  },
+  {
+   "day": 464,
+   "name": "Rio",
+   "years": 27.5,
+   "sex": "M",
+   "born": "founder",
+   "cause": "thirst",
+   "energy": 1,
+   "water": -1,
+   "lastHurts": [
+    {
+     "day": 223,
+     "lost": 23,
+     "why": "it was hurt by a buffalo it attacked on day 224",
+     "w": 98,
+     "e": 66,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 236,
+     "lost": 9,
+     "why": "it was hurt by a antelope it attacked on day 237",
+     "w": 98,
+     "e": 36,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 246,
+     "lost": 22,
+     "why": "it got sick from red berries on day 247",
+     "w": 100,
+     "e": 60,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 291,
+     "lost": 9,
+     "why": "it was hurt by a antelope it attacked on day 292",
+     "w": 99,
+     "e": 72,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    }
+   ]
+  },
+  {
+   "day": 708,
+   "name": "Satoo",
+   "years": 26.9,
+   "sex": "F",
+   "born": "founder",
+   "cause": "thirst",
+   "energy": 82,
+   "water": 0,
+   "lastHurts": [
+    {
+     "day": 113,
+     "lost": 6,
+     "why": "it got sick from red berries on day 114",
+     "w": 96,
+     "e": 38,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 232,
+     "lost": 22,
+     "why": "it got sick from red berries on day 233",
+     "w": 81,
+     "e": 85,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 462,
+     "lost": 22,
+     "why": "it got sick from red berries on day 463",
+     "w": 95,
+     "e": 18,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    },
+    {
+     "day": 588,
+     "lost": 22,
+     "why": "it got sick from red berries on day 589",
+     "w": 93,
+     "e": 77,
+     "heat": 0,
+     "cold": 0,
+     "asleep": false
+    }
+   ]
+  }
+ ],
+ "pregnancies": 2,
+ "every30": [
+  {
+   "day": 30,
+   "alive": 23,
+   "bornHere": 0,
+   "slips": 18,
+   "falls": 1,
+   "water": 90,
+   "pregnant": 0,
+   "energy": 72
+  },
+  {
+   "day": 60,
+   "alive": 22,
+   "bornHere": 0,
+   "slips": 42,
+   "falls": 1,
+   "water": 95,
+   "pregnant": 0,
+   "energy": 68
+  },
+  {
+   "day": 90,
+   "alive": 17,
+   "bornHere": 0,
+   "slips": 63,
+   "falls": 1,
+   "water": 93,
+   "pregnant": 0,
+   "energy": 58
+  },
+  {
+   "day": 120,
+   "alive": 14,
+   "bornHere": 0,
+   "slips": 82,
+   "falls": 1,
+   "water": 93,
+   "pregnant": 1,
+   "energy": 71
+  },
+  {
+   "day": 150,
+   "alive": 13,
+   "bornHere": 0,
+   "slips": 112,
+   "falls": 1,
+   "water": 92,
+   "pregnant": 1,
+   "energy": 63
+  },
+  {
+   "day": 180,
+   "alive": 11,
+   "bornHere": 0,
+   "slips": 127,
+   "falls": 1,
+   "water": 91,
+   "pregnant": 1,
+   "energy": 66
+  },
+  {
+   "day": 210,
+   "alive": 11,
+   "bornHere": 0,
+   "slips": 161,
+   "falls": 1,
+   "water": 91,
+   "pregnant": 1,
+   "energy": 51
+  },
+  {
+   "day": 240,
+   "alive": 7,
+   "bornHere": 0,
+   "slips": 175,
+   "falls": 1,
+   "water": 92,
+   "pregnant": 1,
+   "energy": 51
+  },
+  {
+   "day": 270,
+   "alive": 4,
+   "bornHere": 0,
+   "slips": 188,
+   "falls": 1,
+   "water": 93,
+   "pregnant": 1,
+   "energy": 80
+  },
+  {
+   "day": 300,
+   "alive": 4,
+   "bornHere": 0,
+   "slips": 203,
+   "falls": 1,
+   "water": 92,
+   "pregnant": 1,
+   "energy": 69
+  },
+  {
+   "day": 330,
+   "alive": 3,
+   "bornHere": 0,
+   "slips": 215,
+   "falls": 1,
+   "water": 92,
+   "pregnant": 0,
+   "energy": 76
+  },
+  {
+   "day": 360,
+   "alive": 3,
+   "bornHere": 0,
+   "slips": 215,
+   "falls": 1,
+   "water": 89,
+   "pregnant": 0,
+   "energy": 78
+  },
+  {
+   "day": 390,
+   "alive": 3,
+   "bornHere": 0,
+   "slips": 217,
+   "falls": 1,
+   "water": 100,
+   "pregnant": 1,
+   "energy": 70
+  },
+  {
+   "day": 420,
+   "alive": 3,
+   "bornHere": 0,
+   "slips": 233,
+   "falls": 1,
+   "water": 96,
+   "pregnant": 1,
+   "energy": 50
+  },
+  {
+   "day": 450,
+   "alive": 3,
+   "bornHere": 0,
+   "slips": 236,
+   "falls": 1,
+   "water": 77,
+   "pregnant": 1,
+   "energy": 18
+  },
+  {
+   "day": 480,
+   "alive": 1,
+   "bornHere": 0,
+   "slips": 237,
+   "falls": 1,
+   "water": 89,
+   "pregnant": 0,
+   "energy": 27
+  },
+  {
+   "day": 510,
+   "alive": 1,
+   "bornHere": 0,
+   "slips": 238,
+   "falls": 1,
+   "water": 99,
+   "pregnant": 0,
+   "energy": 65
+  },
+  {
+   "day": 540,
+   "alive": 1,
+   "bornHere": 0,
+   "slips": 239,
+   "falls": 1,
+   "water": 100,
+   "pregnant": 0,
+   "energy": 75
+  },
+  {
+   "day": 570,
+   "alive": 1,
+   "bornHere": 0,
+   "slips": 243,
+   "falls": 1,
+   "water": 98,
+   "pregnant": 0,
+   "energy": 63
+  },
+  {
+   "day": 600,
+   "alive": 1,
+   "bornHere": 0,
+   "slips": 243,
+   "falls": 1,
+   "water": 89,
+   "pregnant": 0,
+   "energy": 81
+  },
+  {
+   "day": 630,
+   "alive": 1,
+   "bornHere": 0,
+   "slips": 243,
+   "falls": 1,
+   "water": 97,
+   "pregnant": 0,
+   "energy": 80
+  },
+  {
+   "day": 660,
+   "alive": 1,
+   "bornHere": 0,
+   "slips": 243,
+   "falls": 1,
+   "water": 100,
+   "pregnant": 0,
+   "energy": 71
+  },
+  {
+   "day": 690,
+   "alive": 1,
+   "bornHere": 0,
+   "slips": 243,
+   "falls": 1,
+   "water": 99,
+   "pregnant": 0,
+   "energy": 72
+  },
+  {
+   "day": 709,
+   "alive": 0,
+   "bornHere": 0,
+   "slips": 243,
+   "falls": 1,
+   "water": 0,
+   "pregnant": 0,
+   "energy": 0
+  }
+ ],
+ "women": [
+  {
+   "name": "Mami",
+   "years": 41.2,
+   "nursingYearsLeft": 0
+  },
+  {
+   "name": "Tee",
+   "years": 12.3,
+   "nursingYearsLeft": 0
+  },
+  {
+   "name": "Teete",
+   "years": 11.4,
+   "nursingYearsLeft": 0
+  },
+  {
+   "name": "Satoo",
+   "years": 25,
+   "nursingYearsLeft": 0
+  },
+  {
+   "name": "Sodasa",
+   "years": 20.4,
+   "nursingYearsLeft": 2.2
+  },
+  {
+   "name": "Mate",
+   "years": 26.8,
+   "nursingYearsLeft": 2.2
+  },
+  {
+   "name": "Soto",
+   "years": 16.1,
+   "nursingYearsLeft": 1.1
+  },
+  {
+   "name": "Erae",
+   "years": 24.5,
+   "nursingYearsLeft": 0
+  }
+ ],
+ "hunters": 0,
+ "slipsHeld": 243,
+ "falls": 1
+}

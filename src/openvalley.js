@@ -124,7 +124,7 @@ const OVMARGIN = 30; // squares (7.5 km)
 let OVSHIFTS = 0; // how many times the window has moved
 // every layer that holds one number per square (found by running a valley world and testing each name), as the engine keeps them
 const windowArrays = () =>
-  [alt, BURNT, cave, CLD, CONV, COOK, CT, deep, DUG, FIRE, fkind, flake, food, fruit, HUM, MOIST, nut, OLIFT, pit, poison, PUD, PW, pyrite, RAIN, river, rock, ROOT, salt, SEDGE, SLIFT, SMOL, soil, stick, stone, tcap, ter, TERM, TERMCAP, THUNDER, tree, water, YL, SPRING, TH, SAND, SUB, SEEP, TOPS, CURE, WDEEP, WDEEPT, SHELL, SHELLT, LOOSE, LOOSET, FALLEN, FALLENT, LITTER, FRKIND, PITH, MOSQ, MOSQE, MOSQI, SNAKE, SNAKET, ...(PREY || []), ...(PCAP || [])].filter(
+  [...(typeof SMALL !== 'undefined' && SMALL ? SMALL : []), alt, BURNT, cave, CLD, CONV, COOK, CT, deep, DUG, FIRE, fkind, flake, food, fruit, HUM, MOIST, nut, OLIFT, pit, poison, PUD, PW, pyrite, RAIN, river, rock, ROOT, salt, SEDGE, SLIFT, SMOL, soil, stick, stone, tcap, ter, TERM, TERMCAP, THUNDER, tree, water, YL, SPRING, TH, SAND, SUB, SEEP, TOPS, CURE, WDEEP, WDEEPT, SHELL, SHELLT, LOOSE, LOOSET, FALLEN, FALLENT, LITTER, FRKIND, PITH, MOSQ, MOSQE, MOSQI, SNAKE, SNAKET, ...(PREY || []), ...(PCAP || [])].filter(
     (a) => a && a.length === W * H
   );
 // entry 314, the plant books: the valley is a window onto a larger land. When it moves, fruit scrolls out of view and new ground scrolls
@@ -167,7 +167,10 @@ function shiftWindowInner(dx, dy) {
     old = before.map((a) => a.slice()),
     bodies = BODIES,
     park = PARK,
-    pstat = PREYSTAT;
+    pstat = PREYSTAT,
+    sstat = typeof SMALLSTAT !== 'undefined' ? SMALLSTAT : null, // --small-game: its books go on when the window moves
+    sumSmall = () => SMALL.map((p) => p.reduce((t, q) => t + q, 0)),
+    small0 = SOC.smallGame && SMALL ? sumSmall() : null;
   OX += dx;
   OY += dy;
   // the land and everything that grows on it, afresh, for the new offset (the same calls as a new world; not the weather, fire or talk, which carry state of their own)
@@ -195,11 +198,13 @@ function shiftWindowInner(dx, dy) {
       }
     }
   });
+  if (small0) { SMALLSTAT = sstat; sumSmall().forEach((t, c) => (SMALLSTAT.window[c] += t - small0[c])); } // animals on land that came into view, less those that left it
   // everything that remembers a place moves with the window; animals that fall outside it are dropped (they live where nobody is: herds and hunters come back near people by themselves)
   const inside = (o) => o.x >= 0 && o.x < W && o.y >= 0 && o.y < H;
   for (const a of ag) {
     a.x -= dx;
     a.y -= dy;
+    if (a.smAt) a.smAt = [a.smAt[0] - dx, a.smAt[1] - dy];
     if (a.rx !== undefined) {
       a.rx -= dx;
       a.ry -= dy;
