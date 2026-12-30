@@ -2751,7 +2751,6 @@ function sim() {
           if (t.sp === 2) log('A starving predator ate another predator.');
         } else if (cleanMiss(a, t)) {
           // --clean-miss (entry 474): it got out of the way untouched. Awake now, it has seen what came at it and learns its look; a stalker that has been seen leaves (--surprise)
-          if (pkc) pkc.res = 'not touched'; // diagnostics only
           t.asleep = false;
           t.sawH = tick;
           learnSight(t, 5, 0.15);

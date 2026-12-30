@@ -21,7 +21,7 @@ function run(on, days) {
   E.setSeed(11);
   E.reset({ ...X.fromArgs({ ...R.ON, 'attack-scream': on }).cfg, valley: true, openValley: true, people: 25, spinupDays: 0 });
   for (let s = 0; s < days * E.DAY; s++) E.sim();
-  const r = { tries: globalThis.__PK.filter((t) => t.res !== 'not touched').length, // --clean-miss (entry 474): an attack that never touched it seizes nothing
+  const r = { tries: globalThis.__PK.filter((t) => t.res !== 'missed, unhurt').length, // --clean-miss (entry 474): an attack that never touched it seizes nothing
      outright: globalThis.__PK.filter((t) => t.res === 'killed outright').length, scr: { ...globalThis.__SCR }, killNoise: globalThis.__SS.killMade || 0 };
   delete globalThis.__PK; delete globalThis.__SCR; delete globalThis.__SS;
   return r;
