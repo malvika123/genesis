@@ -4,6 +4,7 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
+- --thirst-journey (entry 465, on): thirst pulls as hard toward remembered water as toward water beside it.
 - --viable-birth and --thirst-fast (entry 464, on): a baby near its day is born, not lost, when its mother starves; thirst puts an ape off its food.
 - --stomach-volume (entry 463, on): a fuller stomach empties faster, with a day's ceiling.
 - --small-game (entry 461, on): rats, hares and dik-dik hide on the land at counted densities; apes meet them by walking.

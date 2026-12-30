@@ -187,6 +187,7 @@ const ANIMALS = {
   'alarm-pull': 3, // the alarm call's pull: the pain scream's strength, the nearest inborn call we have (an assumption; tested 1.5-6, entry 421)
   'loss-stress': true, // missing and grief raise stress (monkey separation cortisol, Coe, Levine et al.; Engh et al. 2006; entry 426)
   'carry-age': 4, // infants ride more than they walk until about 3.5-4.5 (Gombe, Lonsdorf et al. 2014, Table 1); tested 3.5 and 4.5 (identical, entry 439); before, 2
+  'thirst-journey': true, // one need, one pull: thirsty mammals walk to water they know (elephants, baboons: the sources of water-recall); at 2.5 ours died with known water under 1 km off; entry 465
   'viable-birth': true, // chimpanzee young can live from about 200 of 228 days (PLoS ONE 2011, PMC3174954); entry 464
   'thirst-fast': true, // dry mammals go off their food in proportion (dehydration anorexia, PMC3225707); ours ate more when thirsty; entry 464
   'stomach-volume': true, // doubling a meal from 300 to 600 mL emptied it 0.72 kcal a minute faster (Hunt, Smith & Jiang 1985), ceiling 2.5 x rest (Thurber et al. 2019); at one fixed rate apes starved with full stomachs; entry 463

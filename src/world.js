@@ -531,6 +531,7 @@ function buildWorld(cfg) {
   SOC.atkHom = cfg.atkHom ?? (cfg.valley ? 0.18 : 0.6); // valley (entry 244): 4 of 22 leopard encounters with Taï chimpanzees fatal (Boesch 1991), 9-18% of attacks; // a hunter's base success per attack on a hominin (same as other prey, 0.6, until tuned against the measured rate)
   SOC.atkHomEasy = cfg.atkHomEasy ?? (cfg.valley ? 0.35 : 0.9); // valley (entry 244): an assumption, the top of the measured 9-35% (gelada 1 kill in 3 attempts); // the same on a sleeping or young hominin
   SOC.realDens = cfg.realDensities === true; // hunters at real densities near people, no rescue floor or caps (plan item 29)
+  SOC.thirstJourney = cfg.thirstJourney === true; // --thirst-journey (entry 465): thirst pulls as hard toward remembered water as toward water beside it
   SOC.viableBirth = cfg.viableBirth === true; // --viable-birth (entry 464): a young one far enough on is born, not lost, when its mother starves
   SOC.thirstFast = cfg.thirstFast === true; // --thirst-fast (entry 464): thirst puts an ape off its food
   SOC.stomachVolume = cfg.stomachVolume === true; // --stomach-volume (entry 463): a fuller stomach empties faster, up to a day's ceiling

@@ -7966,6 +7966,17 @@ A birth: wrong. Miri (22) conceived on day 6 and lost the young on day 231, abou
 **Thirst.** Those who died remembered water, often 0.5-1 km off. Apes under 40 of 100 water ate in 34-35% of waking steps, against 23% when well watered: the opposite of real mammals.
 **Mistake noted.** I first followed another Miri, aged 6; there are two in the band. **Strength.** One seed.
 
+### 464. Thirst that spoils the appetite and babies that are born early: neither saves anyone here; they sleep and sit within reach of water they know (30 Dec 2026)
+
+**Built.** --thirst-fast (dry mammals go off their food) and --viable-birth (from about 200 of 228 days a young one is born, not lost). Tests: tests/thirst-and-birth.test.js.
+**Result** (seed 11, small world, no hunters, 300 days; data/findings/464-thirst-birth). Both arms came out the same: 14 alive (15 in entry 463), 7 thirst and 4 hunger deaths, no birth. Two young were
+lost to starvation, at day 195 of Miri's pregnancy (about 3 days short of living) and day 135 of Koso's.
+**Guesses.** Thirst deaths 4 or fewer: wrong (7). Hunger 5 or fewer: held (4); over 60% alive at day 300: wrong (56%). A birth: wrong.
+**A wrong turn.** They seemed to remember water that was not there (0.8 km off, open water 5-8 km). Checked 1,440 memories: all true. The measure had left out springs, pans and tree holes.
+**Cause.** Beside water, apes under 40 of 100 water drink 87-100% of the time and gain about 20 a drink. Remembering water but not beside it, those of 4 and over (773 steps in 100 days) were asleep 55%,
+walked 15%, and 59% of those moves got closer. The pull to the walk was 2.5 x need against 5 x thirst + 6 x need for the drink. Entry 465 makes them one.
+Four of the seven were under 4 with no mother left, or had never found water. **Strength.** One seed.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

@@ -675,6 +675,12 @@ bit it was walked back into with no memory.
 | What it does | felt as a sense input where it is (a memory that feeds fear, the brain decides); within 4 squares (1 km), the same inborn pull away as from a hunter in sight, weighed by fear, falling to nothing at 5 squares | **assumption**: the reach; the pull is the existing flight pull, not a new size |
 | Not built | remembering safe sleeping sites as safe (baboons reuse preferred sites but switch after 1-2 nights, every ~45 nights per group, Kenya); hunters avoiding places full of apes | gaps |
 
+## Thirst pulls as hard toward remembered water as toward water beside it (30 Dec 2026, entry 465, `--thirst-journey`)
+
+| What | Value | Evidence, and what is assumed |
+|---|---|---|
+| Pull to walk to water it remembers, when none is in sight or beside it | the pull to drink beside water (5 x thirst + `SOC.hungerK` x need), in place of 2.5 x need | that thirsty mammals travel to known water: the sources of `--water-recall`. That the two pulls are equal, whatever the distance: **ASSUMPTION**, no measurement found. No new number. Where water is must still be learned |
+
 ## Thirst puts an ape off its food; a late baby is born, not lost (30 Dec 2026, entry 464, `--thirst-fast`, `--viable-birth`)
 
 | What | Value (range) | Evidence, and what is assumed |

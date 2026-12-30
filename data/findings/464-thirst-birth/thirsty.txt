@@ -1,0 +1,7 @@
+4 and over | beside hole, pan or spring            steps 15    drink 87%, asleep 13% | a drink gives 19.8 
+4 and over | beside open water                     steps 5     drink 100% | a drink gives 19.8 
+4 and over | knows no water                        steps 149   asleep 26%, move 15%, strike 14%, eat 11%, climb 9%, give 7% | a drink gives -0.2 
+4 and over | remembers water                       steps 773   asleep 55%, move 15%, stay 11%, eat 11%, climb 4%, drink 1% | a drink gives -0.5 | moves that get closer 59%
+orphan under 4 | beside hole, pan or spring        steps 3     drink 67%, eat 33% | a drink gives 18.8 
+orphan under 4 | beside open water                 steps 12    asleep 75%, drink 25% | a drink gives 19.5 
+orphan under 4 | remembers water                   steps 121   move 41%, asleep 36%, stay 9%, climb 4%, eat 3%, attack 2% | a drink gives -0.5 | moves that get closer 32%

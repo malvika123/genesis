@@ -43,6 +43,7 @@ return {
   foodIn: () => (globalThis.__FOOD ? globalThis.__FOOD.units || 0 : 0),
   startLog: () => { HUNTLOG = []; }, huntLog: () => HUNTLOG,
   smallGame: () => ({ SMALL, SMALLCAP, SMALLSTAT, SMALLKINDS, smallTry, smallGameTick, shiftWindow }),
+  drinkable: (i) => drinkable(i),
   pregnancy: (a, kids) => pregnancy(a, kids),
   kcalOfStore: (a) => kcalOfStore(a),
   prey: () => ({ PREY, PCAP, PARK, PREYSTAT, preyTotal: () => preyTotal() }),
