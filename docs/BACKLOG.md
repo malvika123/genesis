@@ -2676,3 +2676,11 @@ Now milk flows whenever mother and young share a square, awake or asleep, at 0.0
 - ~~Eating must be felt when it is eaten.~~ It already is (entry 487).
 - **Illness kills almost no child here** (1 of 89 deaths under 8 in 14 runs with hunters: 67 to hunters, 18 of hunger or thirst, 2 falls, 1 burned, 1 bad meat); at Gombe illness was 58% of deaths with a known cause (R9). Find out why.
 - **Choking** is not in the world. **Defending a young one** and **taking in an orphan** have no equipment: build what the body can do, the brain decides. Orphans are often taken in by older siblings (chimpanzees, search excerpt).
+
+## A whispering helper, as its own experiment (the owner, 31 Dec 2026)
+
+- **The idea, the owner's:** an AI that whispers to animals through emotions, memories and feelings until they learn language, trying to save
+  them and keep a balance. Never in the main world: it would gift survival and hide whether they could have lived by true causes.
+- **As an experiment, once the normal world is right:** two copies of one world, with and without whispers. Do the whispered ones live longer?
+  When the whispers stop, do they keep what they learned, and do their children learn it from them? src/whispers.js already turns words into
+  a small push in a brain, felt as its own hunch; no run setting uses it (searched real-world.js and experiment-core.js, 31 Dec).
