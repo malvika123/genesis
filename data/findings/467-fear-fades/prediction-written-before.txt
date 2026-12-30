@@ -1,0 +1,5 @@
+Entry 467, written before the run (30 Dec 2026). Small world, no hunters, seed 11, 300 days, --fear-fades on. Compared with entry 466 (11 alive in both arms; thirst 9 and 8; no pregnancy kept, no birth).
+- Thirst deaths at least 50% fewer in both arms (4 or fewer).
+- Over 60% of the 25 alive at day 300 in the arm with every rule.
+- At least one birth by day 300 in one arm (60%).
+- Hunger deaths do not rise by more than 3.

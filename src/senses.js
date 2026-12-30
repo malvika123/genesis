@@ -145,6 +145,20 @@ const LOOKRGB = {
   Homotherium: [0.76, 0.62, 0.4],
   'Giant hyena': [0.58, 0.5, 0.36],
 };
+// --fear-fades (entry 467): how much of the inborn alarm at a front-facing face, or at something coming closer, is left for this kind of animal: 1 new, 0 familiar.
+// Any such animal filled the 'hunter' sense for ever, so geladas and walking antelopes kept apes terrified up trees until they died of thirst, in a world with no
+// hunters. Time in view without harm wears it down; being hurt by that kind brings it back (sim.js). Alarm at meat-eaters does not wear down: macaques that
+// had never met a leopard still ran from a model of one (Coss & Ramakrishnan 2000, Behaviour 137:315-335). Weaned founders already know the harmless kinds.
+function alarmAt(a, o, seen) {
+  if (o.sp === 2) return 1;
+  used('fearFades:weighed');
+  const n = o.S.n, F = a.fam || (a.fam = {});
+  if (F[n] === undefined) F[n] = a.found && a.famOld !== 0 ? 1 : 0;
+  if (F[n] > 0) used('fearFades');
+  const left = 1 - F[n];
+  if (seen) F[n] += left / (LV(LAWS.fright.fadeHours) * 4);
+  return left;
+}
 function retina(a, x, r, night, dk = -1) {
   // no labelled view at all: only what is within reach (food underfoot, water to drink, someone
   // beside it) is still known, by touch, taste and smell
@@ -408,7 +422,7 @@ function sense(a, x, night) {
           else {
             const dNow = Math.hypot(dxw(o.x - a.x), o.y - a.y), dPrev = o._px !== undefined ? Math.hypot(dxw(o._px - a.x), o._py - a.y) : dNow,
               closer = dPrev - dNow > 0.2 ? 1 : 0, fwd = LV(SPo.eyesForward), big = clamp(((o.S && o.S.mass) || bodyKg(o) || 20) / 40, 0.3, 1);
-            const q5 = cl * hid * Math.max(fwd * big, closer), q3 = cl * hid * (1 - fwd) * big * (a.sp === 2 ? nwE : 1);
+            const q5 = cl * hid * Math.max(fwd * big, closer) * (SOC.fearFades && a.sp === 0 ? alarmAt(a, o, seen) : 1), q3 = cl * hid * (1 - fwd) * big * (a.sp === 2 ? nwE : 1);
             if (q5 > 0 && x[b + 5] < q5) x[b + 5] = q5;
             if (q3 > 0 && x[b + 3] < q3) x[b + 3] = q3;
           }

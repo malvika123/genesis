@@ -4,6 +4,7 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
+- --fear-fades (entry 467, on): alarm at harmless animals wears off with meetings, returns if one hurts it, and never wears off for meat-eaters.
 - --founders-water and --empty-patch (entry 466, on): founders start remembering their nearest lasting water; a spot that gives nothing is left.
 - --thirst-journey (entry 465, OFF: rested apes near water drink within the hour without it): thirst pulls as hard toward remembered water as toward water beside it.
 - --viable-birth and --thirst-fast (entry 464, on): a baby near its day is born, not lost, when its mother starves; thirst puts an ape off its food.

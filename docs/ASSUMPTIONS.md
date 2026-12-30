@@ -675,6 +675,15 @@ bit it was walked back into with no memory.
 | What it does | felt as a sense input where it is (a memory that feeds fear, the brain decides); within 4 squares (1 km), the same inborn pull away as from a hunter in sight, weighed by fear, falling to nothing at 5 squares | **assumption**: the reach; the pull is the existing flight pull, not a new size |
 | Not built | remembering safe sleeping sites as safe (baboons reuse preferred sites but switch after 1-2 nights, every ~45 nights per group, Kenya); hunters avoiding places full of apes | gaps |
 
+## Alarm at harmless animals wears off (30 Dec 2026, entry 467, `--fear-fades`, `LAWS.fright.fadeHours`)
+
+| What | Value (range) | Evidence, and what is assumed |
+|---|---|---|
+| Alarm at a kind of animal that never hurts it falls to a third | in 8 hours in view (2-48) | that it fades: young vervets alarm at harmless birds and stop as they learn (search excerpts). The rate: **ASSUMPTION**, none found |
+| Being hurt by that kind | alarm back in full | **ASSUMPTION** |
+| Meat-eaters | never wears off | macaques with no leopard experience ran from a leopard model (Coss & Ramakrishnan 2000, search excerpt) |
+| Weaned founders | already know the harmless kinds | the owner's rule: only founders start knowing |
+
 ## Founders know their nearest water; an empty spot is left (30 Dec 2026, entry 466, `--founders-water`, `--empty-patch`)
 
 | What | Value | Evidence, and what is assumed |

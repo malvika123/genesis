@@ -44,6 +44,7 @@ return {
   startLog: () => { HUNTLOG = []; }, huntLog: () => HUNTLOG,
   smallGame: () => ({ SMALL, SMALLCAP, SMALLSTAT, SMALLKINDS, smallTry, smallGameTick, shiftWindow }),
   drinkable: (i) => drinkable(i),
+  alarmAt: (a, o, seen) => alarmAt(a, o, seen),
   giveUpOf: (a) => giveUpOf(a),
   pregnancy: (a, kids) => pregnancy(a, kids),
   kcalOfStore: (a) => kcalOfStore(a),

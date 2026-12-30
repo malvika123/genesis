@@ -531,6 +531,7 @@ function buildWorld(cfg) {
   SOC.atkHom = cfg.atkHom ?? (cfg.valley ? 0.18 : 0.6); // valley (entry 244): 4 of 22 leopard encounters with Taï chimpanzees fatal (Boesch 1991), 9-18% of attacks; // a hunter's base success per attack on a hominin (same as other prey, 0.6, until tuned against the measured rate)
   SOC.atkHomEasy = cfg.atkHomEasy ?? (cfg.valley ? 0.35 : 0.9); // valley (entry 244): an assumption, the top of the measured 9-35% (gelada 1 kill in 3 attempts); // the same on a sleeping or young hominin
   SOC.realDens = cfg.realDensities === true; // hunters at real densities near people, no rescue floor or caps (plan item 29)
+  SOC.fearFades = cfg.fearFades === true; // --fear-fades (entry 467): alarm at a harmless kind of animal wears off with harmless meetings
   SOC.foundersWater = cfg.foundersWater === true; // --founders-water (entry 466): founders start remembering their nearest lasting water
   SOC.emptyPatch = cfg.emptyPatch === true; // --empty-patch (entry 466): a spot that gives nothing at all is left, however poor the usual
   SOC.thirstJourney = cfg.thirstJourney === true; // --thirst-journey (entry 465): thirst pulls as hard toward remembered water as toward water beside it
@@ -694,6 +695,7 @@ function buildWorld(cfg) {
   NID = 0;
   spawn(0, n, inst);
   if (cfg.band !== false) makeBand();
+  if (SOC.fearFades) for (const a of ag) if (a.sp === 0 && a.age < a.S.mat * a.S.wn) a.famOld = 0; // founders still at the breast have it to learn
   // --founders-water (entry 466; the owner, 26 Dec 2026: only the founders start knowing). They stand for apes who grew up here, yet none knew where any water
   // was, and one died of thirst on day 4 about a kilometre from it. Each weaned founder starts remembering the lasting fresh water nearest to it,
   // as a place it has known for a year. No one born here is given it.

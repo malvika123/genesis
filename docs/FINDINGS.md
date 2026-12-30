@@ -7989,6 +7989,17 @@ drank within an hour with or without it. OFF. (My first check had put them all t
 **The flaw.** --give-up compares a spot with what foraging usually pays. When the usual has sunk to nothing, an empty spot looks normal and is never left. Entry 466 mends both.
 **Still open.** The broken sleep of the starving. **Strength.** Two deaths, one seed.
 
+### 466. They died of thirst because they were terrified of monkeys (30 Dec 2026)
+
+**Built.** --founders-water (each weaned founder starts remembering its nearest lasting water) and --empty-patch (a spot that gives nothing is left). Tests: tests/founders-water.test.js.
+**Result** (seed 11, small world, no hunters, 300 days; data/findings/466-water-and-empty): 11 of 25 alive in both arms (14 in entry 464); thirst 9 and 8, hunger 3 and 3; no birth.
+**Guesses.** No founder dead of thirst in 30 days: wrong (Miri, day 21). Thirst down by 1-3: wrong. Hunger 2 or fewer: wrong (3). Over 65% alive: wrong (44%). Energy at day 90 over 63: wrong (57). A birth: wrong.
+**Cause.** Miri died at 78 of 100 energy, 500-750 m from water she remembered. Her fear had stood near its top for two days, in a world with no hunters. The senses put any animal
+with a front-facing face, or any animal coming closer, into the 'hunter' input, and nothing ever wore that off. The animals beside her were geladas and antelopes. Each scare also
+marked the place as one to dread. Frightened, she stayed up her tree, grew sleepy fast, and slept and chewed instead of going to drink. Sonani (entry 465) had fear of 0.5-1.0 in her last days too.
+The monkeys were given their front-facing eyes on 24 Dec (entry 361), so runs with monkeys since then may carry this fear. Deaths blamed on thirst, hunger or poor sleep in them need care.
+**Strength.** Strong for Miri; how many other deaths it explains is entry 467's question.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
