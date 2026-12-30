@@ -531,6 +531,8 @@ function buildWorld(cfg) {
   SOC.atkHom = cfg.atkHom ?? (cfg.valley ? 0.18 : 0.6); // valley (entry 244): 4 of 22 leopard encounters with Taï chimpanzees fatal (Boesch 1991), 9-18% of attacks; // a hunter's base success per attack on a hominin (same as other prey, 0.6, until tuned against the measured rate)
   SOC.atkHomEasy = cfg.atkHomEasy ?? (cfg.valley ? 0.35 : 0.9); // valley (entry 244): an assumption, the top of the measured 9-35% (gelada 1 kill in 3 attempts); // the same on a sleeping or young hominin
   SOC.realDens = cfg.realDensities === true; // hunters at real densities near people, no rescue floor or caps (plan item 29)
+  SOC.birthSex = cfg.birthSex === true; // --birth-biology (entry 484): sex from the father's sperm; twins from two eggs or one that split
+  SOC.founderMix = cfg.founderMix === true; // --founder-mix (entry 484): more grown females than males among the founders, as in a wild community
   SOC.herdsSpread = cfg.herdsSpread === true; // --herds-spread (entry 481): animals over what their ground can feed walk on to ground with room
   SOC.thirstDraws = cfg.thirstDraws === true; // --thirst-draws (entry 480): water draws a hunter in step with its thirst
   SOC.hunterHeat = cfg.hunterHeat === true; // --hunter-heat (entry 480): a female hunter is ready to mate about a week in a cycle, between litters, not always
@@ -799,6 +801,14 @@ function makeBand(ppl = ag.filter((a) => a.sp === 0)) {
     // ape childhood we do not simulate. Nobody born in this world is given it: they can only be bitten by a mosquito that got it here.
     if (SOC.malaria && rnd() < LV(LAWS.illness.apeStartInfected)) { a.malN = 1; a.mal = Math.round(LV(LAWS.illness.malariaDays) * DAY * rnd()); }
   });
+  // --founder-mix (entry 484): the grown founders were half and half by turn (on seed 11, 6 females to 8 males). A wild community has more grown females: Kasekela, Gombe, 13-26
+  // females to 10-13 males. Children keep the even mix they are born in.
+  if (SOC.founderMix) {
+    const grown = ppl.filter((a) => a.age >= Math.min(18 * yr, S.smat)), f = Math.round(LV(LAWS.birth.grownFemales) * grown.length);
+    grown.forEach((a, j) => (a.sex = Math.floor(((j + 1) * f) / grown.length) > Math.floor((j * f) / grown.length) ? 1 : 0));
+    used('founderMix');
+  }
+  if (SOC.birthSex) for (const a of ppl) a.chr = a.sex ? 'XX' : 'XY';
   const women = ppl.filter((a) => a.sex && a.age >= 18 * yr && a.age < 46 * yr),
     men = ppl.filter((a) => !a.sex && a.age >= 18 * yr && a.age < 60 * yr);
   // couples (only for kinds that form pair bonds)

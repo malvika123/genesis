@@ -675,6 +675,16 @@ bit it was walked back into with no memory.
 | What it does | felt as a sense input where it is (a memory that feeds fear, the brain decides); within 4 squares (1 km), the same inborn pull away as from a hunter in sight, weighed by fear, falling to nothing at 5 squares | **assumption**: the reach; the pull is the existing flight pull, not a new size |
 | Not built | remembering safe sleeping sites as safe (baboons reuse preferred sites but switch after 1-2 nights, every ~45 nights per group, Kenya); hunters avoiding places full of apes | gaps |
 
+## Boy or girl, twins, and the founders' mix (30 Dec 2026, entry 484; `--birth-biology`, `--founder-mix`, `LAWS.birth`)
+
+| What | Value (range) | Evidence, and what is assumed |
+|---|---|---|
+| Sex | the father's sperm brings an X or a Y, evenly | how sex chromosomes part when sperm are made; that both kinds arrive equally often is an **ASSUMPTION** (at Tai sons were likelier in wet years, search excerpt; not modelled) |
+| Two eggs in one cycle | 2.36% (0.7-3%) | captive chimpanzees, 1,865 maternities (Ely et al. 2006, search excerpt); people about a third to a half of it |
+| One egg that splits | 0.45% (0.3-0.5%) | 0.43% chimpanzees, 0.48% people (same) |
+| Grown founders that are female | 63% (50-72%) | Kasekela, Gombe: 13-26 females, 10-13 males (PMC3826206, search excerpt); the same for a hominin band: **ASSUMPTION** |
+| **Not in it** | a mother's death in birth is still a flat 1% (more when thin), with no cause: bleeding, infection and a stuck baby are to be built; a twin lost early | gaps |
+
 ## Why the hunters crowded together (30 Dec 2026, entry 480; `--hunter-heat`, `--thirst-draws`, `--see-herds`, `--rest-own-kind`; `LAWS.hunterHeat`)
 
 | What | Value (range) | Evidence, and what is assumed |

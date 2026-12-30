@@ -8265,6 +8265,17 @@ water.js: a leopard that had drunk its fill walked toward water as strongly as a
 **Still untrue.** No hunter died at all in a year, and they are always full: too easy a life. The one pregnancy ended when Miri was killed on day 104, and nobody else conceived.
 **Open.** No hunter ever kills a buffalo, though they strike at them by the thousand: herds have no calves, and a hunter picks by number, not by what it can bring down. In the first month a leopard killed about 0.46 antelope a day, several times a real one's rate.
 
+### 482. Why nobody conceived: nursing, as in life, and one mother too thin (30 Dec 2026)
+
+**Measured** (females.js, entry 481's world, 200 days). Of 6 grown females, 4 were nursing the whole time they were followed, 1 was pregnant when the world began and was not seen after day 54, and 1 (Koso) was free but below the energy at which a female cycles 69% of the time. 187 matings, one on a fertile day (the pregnancy already there from the first day).
+**What it means.** Nothing untrue stands in the way: chimpanzee mothers do not cycle for 3.9 years after a birth, so a band this small has a birth or two a year at most. What is left to question is why a free female is so thin (mean energy 37).
+
+### 484. Boy or girl from the father's X or Y; twins from real causes; more mothers among the founders (30 Dec 2026)
+
+**Why.** The owner: "everything should happen for a reason, like x chromosomes and y chromosomes"; "should we have ... more female and comparitively less male". Sex was a bare toss, twins a flat 2%, and seed 11 began with 6 grown females to 8 males.
+**Built (--birth-biology, --founder-mix, both on).** See ASSUMPTIONS. Seed 11 now begins with 9 grown females and 5 males, 5 females free to conceive, and no small child without a mother. Test: tests/birth-biology.test.js.
+**Still a bare chance:** a mother's death in birth, 1%. It needs its causes built, not three labels on the same roll. A year with it: below when done.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

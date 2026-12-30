@@ -806,6 +806,9 @@ const LAWS = (() => {
     fadeHours: v(8, 'ASSUMPTION: hours in view of a harmless kind of animal over which the inborn alarm at its face or approach falls to about a third. That it fades is seen: young vervets alarm at harmless birds and stop as they learn which are dangerous, and soon ignore a repeated false alarm (vervet reviews, PMC4541072 and others, read as search excerpts); no rate was found', 2, 48),
   };
   const birth = {
+    twoEggs: v(0.0236, 'chimpanzees: twins from two eggs in 2.36% of 1,865 captive maternities, similarly high among African ones; more than twice the human average (Ely et al. 2006, search excerpt)', 0.007, 0.03),
+    grownFemales: v(0.63, 'share of a community\'s grown members that are female: Kasekela, Gombe, 13-26 females to 10-13 males (PMC3826206, search excerpt), the middles of both; a hominin band taken as the same is an ASSUMPTION', 0.5, 0.72),
+    eggSplits: v(0.0045, 'one egg splitting: 0.43% in chimpanzees, 0.48% in people, about the same in every population (Ely et al. 2006, search excerpt)', 0.003, 0.005),
     viableShare: v(0.877, 'share of a full pregnancy after which a young one can live: about 200 of 228 days in captive chimpanzees, 78 live births (PLoS ONE 2011, PMC3174954, read as a search excerpt)', 0.8, 0.95),
   };
   const hunger = {

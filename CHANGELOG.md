@@ -4,6 +4,7 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
+- --birth-biology (entry 484, on): the father's X or Y decides a young one's sex; twins come from two eggs or one that split, at chimpanzee rates. --founder-mix (on): 63% of the grown founders are female, as in a wild community (before, half and half).
 - --herds-spread (entry 481, on): antelope and buffalo on ground too crowded to feed them walk on to ground with room. Before, herds that fled piled up for good (one of 5,484 by day 75) and hunters starved on emptied land. In a year: attacks an ape-year 5.3 to 1.4, 14 alive at the end against 7.
 - Fixed: --fear-fades kept its notes under the same name (a.fam) as childhood companions, so with both on the engine could crash.
 - Hunters no longer crowd together by the water (entry 480, on): --hunter-heat (a female is ready to mate about a week in a cycle, between litters, not always), --thirst-draws (water calls a thirsty hunter, not a watered one), --see-herds (herds are seen where nobody is near), --rest-own-kind (a tired leopard no longer lies down with hyenas).
