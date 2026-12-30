@@ -8112,6 +8112,26 @@ should not be trusted. What holds in every arm: leopards, a living species with 
 **Dead ends.** Two counts were wrong first (29 and 23 grabs of 214): a grab falls in the same step as the meeting and clears it. The world's own ledger showed the mismatch; a recorder in smallTry (measuring only) fixed it.
 **Strength.** One seed, 39 catches.
 
+### 474. A failed attack always wounded; now it can miss. Fewer die of wounds, the first birth among hunters, but the band is no safer overall (30 Dec 2026)
+
+**Found.** Entry 472's rerun (strikes.js, 60 days): all 21 failed attacks took a quarter of the ape's health; some were bitten again and again within two days until dead.
+**The record** (Boesch 1991, Behaviour 117:220-242, read in the text, pp. 224-230): 22 sure leopard meetings in 5 years; 13 left no wound, 6 wounded (5 recovered, one died two months later), 3 more killed.
+**Built (--clean-miss, on).** A failed attack wounds with chance 0.32 (6 of 19; range 0.15-0.7); either way that hunter leaves hominins alone for a day. Test: tests/clean-miss.test.js.
+**Result** (small world, hunters, seed 11; data/findings/474-clean-miss). Fair comparison: entry 471, which today's code with the switch off repeats exactly at days 10, 20 and 30.
+
+| alive at day | 30 | 60 | 100 | 180 | 240 | 360 | killed by hunters or wounds | births |
+|---|---|---|---|---|---|---|---|---|
+| without (471) | 22 | 17 | 14 | 7 | 2 | 2 | 17 of 23 | 0 |
+| with | 20 | 15 | 10 | 10 | 7 | 3 (one more born and lost) | 14 of 22 | 1 |
+
+Kote was born to Miri on day 226, the first birth in a world with hunters in this series; mother and child burned on day 255. Only 1 of the 14 hunter deaths came later from wounds.
+**Guesses.** At least 5 alive at day 360: wrong (3). Hunters over half of deaths: held (64%). Later wounds under half: held. A birth: held (a 30% guess).
+**My mistake.** The off arm was meant to repeat entry 471 but also switched off eight of the day's fixes (a line copied from entry 470). It shows what they are worth together, not what a clean miss is: 2 alive at day 100, none after day 212.
+**What it means.** Truer, but no clear gain in lives; one seed, and the arms cross. The large gap left is the one entry 441 found: each ape meets a leopard within 375 m about 0.65 times a day, where a collared leopard at Mpala came within 160 m
+of a whole baboon troop 0.09-1.7 times in 100 days (Isbell et al. 2018).
+**Correction.** Lack of company is not shown to be the cause: entry 419 found our apes alone about as often as Gombe females.
+**Next.** Why they meet so often: who walks up to whom, and whether an ape that sees a hunter far off keeps away from it.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

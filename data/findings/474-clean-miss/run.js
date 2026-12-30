@@ -1,4 +1,4 @@
-// Entry 474: --clean-miss in entry 471's world (small, hunters, seed 11, --pass-cd 96). Arms: on / off (off repeats entry 471).
+// Entry 474: --clean-miss in entry 471's world (small, hunters, seed 11, --pass-cd 96). Arms: on / off. NOTE, after the run: 'off' also dropped eight of the day's fixes through the line copied from entry 470, so its files are named all-fixes-off; the fair comparison is entry 471.
 const fs = require('fs'), G = require('path').resolve(__dirname, '../../..');
 const { createEngine } = require(G + '/tools/engine'), X = require(G + '/tools/experiment-core'), R = require(G + '/tools/real-world');
 const DAYS = +(process.argv[2] || 300), ARM = process.argv[3] || 'on';
