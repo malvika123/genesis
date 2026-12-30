@@ -8294,7 +8294,9 @@ water.js: a leopard that had drunk its fill walked toward water as strongly as a
 **The fault.** Whether an ape had eaten was read off its energy rising in the same step. With a stomach the food goes there first and the energy comes over hours. So a meal was seldom remembered: after 6 days 24 of 25 apes held no food place, and one came to mind 2% of the time awake (60% with the stomach off). Those beside it seldom saw it eat, and digging that paid could be charged as an empty try. The stomach and the place memory have been on together in the real world since at least 24 Dec 2026, so every real-world year since then was run by apes that could not remember where food was.
 **Mended (a bug, no switch):** what was swallowed is what counts. After: 24 of 25 hold a food place, in mind 59% of the time. Test: tests/food-memory.test.js.
 **Still wrong, next:** the brain's reward for eating is the fall in hunger, and a mouthful into a half-empty stomach hardly lowers it (--hunger-law); the relief comes hours later and is credited to whatever it is doing then.
-**The year again:** below when done.
+**The year again (small world, hunters, seed 11, one run).** 17 of 25 founders alive at day 360 (15 in entry 484) and one born: Sara, to Koso, on day 297, alive at the end. No death of hunger alone (2 before). 1.7 attacks an ape-year (1.9; leopards 1.1) and 0.28 hunter deaths (0.36). Deaths: 6 to hunters (3 leopard, 1 each Dinofelis, sabre-tooth, Homotherium), 2 of thirst: Sonani, who lost her pregnancy on day 184 at energy 3 and died on day 202 with both stores empty; and Tetevi, 2.2, three days after her mother Sorami was killed, with food in her (59) and no water. Kana lived until a leopard took her on day 255.
+**Guesses:** at most one hunger death (held); mean energy at day 100 above 49 (failed: 49 again, so the band is as thin in the dry months as before); one birth (held); attacks 1.0-3.0 (held). One run: the mended memory is right whatever it did to the numbers.
+**Two orphans now have died of what their mothers gave them** (Oea of hunger in entry 484, Tetevi of thirst here).
 
 ## Open questions (next tests)
 
