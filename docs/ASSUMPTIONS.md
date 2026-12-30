@@ -675,6 +675,14 @@ bit it was walked back into with no memory.
 | What it does | felt as a sense input where it is (a memory that feeds fear, the brain decides); within 4 squares (1 km), the same inborn pull away as from a hunter in sight, weighed by fear, falling to nothing at 5 squares | **assumption**: the reach; the pull is the existing flight pull, not a new size |
 | Not built | remembering safe sleeping sites as safe (baboons reuse preferred sites but switch after 1-2 nights, every ~45 nights per group, Kenya); hunters avoiding places full of apes | gaps |
 
+## Safety before ordinary wants (30 Dec 2026, entry 478, `--life-first`, `LAWS.fright.defend`, `LAWS.fright.alarmed`)
+
+| What | Value (range) | Evidence, and what is assumed |
+|---|---|---|
+| Pull to safety with a hunter in view | 8 (4-12), full from fear 0.25 (0.1-0.5) | target: near-certain climbing where a tree is at hand, as green monkeys always climbed at a leopard model (Price & Fischer 2013, search excerpt). The size and the fear mark: **ASSUMPTION**, set to that target and not to survival |
+| Defence grows with the nearness of danger | in step with fear | predatory imminence (Fanselow & Lester 1988, excerpt) |
+| With no tree here | toward trees and away from the hunter, equally | **ASSUMPTION** |
+
 ## Seeing a hunter frightens (30 Dec 2026, entry 475, `--sight-frightens`, `LAWS.fright.sight`)
 
 | What | Value (range) | Evidence, and what is assumed |

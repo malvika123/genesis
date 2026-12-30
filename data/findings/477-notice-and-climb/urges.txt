@@ -1,0 +1,4 @@
+0 none seen          n 4972 | fear 0.19 | urges: climb 1.47 best walk 0.59 eat 1.67 drink 0.53 | after the brain: climb 0.12 winner 0.50 | did walk 0.47, eat 0.29, climb 0.12, drink 0.02, strike 0.02, sleep 0.02
+1 faint 0.10-0.25    n 373 | fear 0.28 | urges: climb 1.27 best walk 0.83 eat 1.77 drink 0.56 | after the brain: climb 0.09 winner 0.47 | did walk 0.54, eat 0.26, climb 0.08, attack 0.03, sleep 0.02, stay 0.02
+2 clear 0.25-0.5     n 214 | fear 0.35 | urges: climb 1.24 best walk 1.01 eat 1.89 drink 0.45 | after the brain: climb 0.07 winner 0.47 | did walk 0.61, eat 0.21, climb 0.07, take 0.02, strike 0.02, drop 0.01
+3 strong over 0.5    n 29 | fear 0.50 | urges: climb 1.83 best walk 1.71 eat 1.34 drink 0.31 | after the brain: climb 0.10 winner 0.57 | did walk 0.66, eat 0.14, climb 0.07, strike 0.07, attack 0.03, drink 0.03

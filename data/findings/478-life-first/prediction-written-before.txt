@@ -1,0 +1,6 @@
+Entry 478, written before the run (30 Dec 2026). Small world, hunters, seed 11, up to 365 days, --life-first on and off.
+Scored FIRST on closeness to the record, not on how many live (the owner, 30 Dec): Tai, leopards only: attacks 0.30-0.60 and deaths 0.055 an ape-year (Boesch 1991). Five kinds of hunter in open country should be above that; how far is unknown.
+- Attacks per ape-year with the switch at least 30% lower than without (60%), and still over 5 (75%).
+- Hunter deaths per ape-year at least 30% lower (55%), and still over 0.3 (75%).
+- Share of daytime up a tree rises by at least 5 points (65%).
+Second: alive at day 100 more than without (60%); hunger and thirst deaths together no fewer than without (60%), since time up a tree is time not feeding.

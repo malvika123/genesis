@@ -189,6 +189,7 @@ const ANIMALS = {
   'carry-age': 4, // infants ride more than they walk until about 3.5-4.5 (Gombe, Lonsdorf et al. 2014, Table 1); tested 3.5 and 4.5 (identical, entry 439); before, 2
   'pass-cd': 96, // the pass-it-by shares (leopard 0.55, hyena 0.03; Hayward) are of kills, not hourly chances: drawn again each hour they fade; a day is an assumption; entry 471
   'thirst-journey': true, // thirsty mammals travel to water they know (sources of water-recall); 1.2-3 km off, 32 of 34 drank in 6 h with it, 18 of 33 without; entry 468
+  'life-first': true, // green monkeys shown a leopard model always climbed (Price & Fischer 2013, excerpt); here 7% did, under a tree with a hunter in clear view; entry 478
   'looks-to-mother': true, // young chimpanzees with their caretaker by them were wary, not distressed, before new things and strangers (1986, 1990 abstracts); entry 476
   'sight-frightens': true, // macaques that never met a leopard ran from a model (Coss & Ramakrishnan 2000, excerpt); here a hunter in view raised no fear; entry 475
   'clean-miss': true, // 13 of 22 leopard meetings at Tai left no wound (Boesch 1991, read); here all 21 failed attacks had wounded; entry 474

@@ -1,0 +1,12 @@
+(tree map not exposed: every square counted)
+noticed asleep hunter at 0       254 0.14
+noticed asleep hunter at 1       885 0.15
+noticed asleep hunter at 2       829 0.20
+noticed asleep hunter at 3       922 0.27
+noticed awake hunter at 0        225 0.19
+noticed awake hunter at 1        693 0.23
+noticed awake hunter at 2        709 0.23
+noticed awake hunter at 3        687 0.26
+1 hunter within 250 m, seen        n 163 | up the tree within 15 min 0.20 | within the hour 0.45 | dead in the hour 1
+2 hunter within 250 m, not seen    n 604 | up the tree within 15 min 0.06 | within the hour 0.19 | dead in the hour 0
+3 none within 2 km                 n 1146 | up the tree within 15 min 0.05 | within the hour 0.15 | dead in the hour 0
