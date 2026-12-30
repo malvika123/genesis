@@ -134,7 +134,7 @@
     { key: 'fearFades', kind: 'on', def: false, flag: 'fear-fades', label: 'The inborn alarm at a front-facing face or an approaching animal wears off for kinds that never hurt it, and returns if one does; never for meat-eaters', cfg: true },
     { key: 'foundersWater', kind: 'on', def: false, flag: 'founders-water', label: 'Weaned founders start remembering the lasting fresh water nearest to them; no one born here is given it', cfg: true },
     { key: 'emptyPatch', kind: 'on', def: false, flag: 'empty-patch', label: 'A feeding spot that gives nothing at all is left, however poor the usual has become (needs --give-up)', cfg: true },
-    { key: 'thirstJourney', kind: 'on', def: false, flag: 'thirst-journey', label: 'Test arm (entry 465: no effect found): thirst pulls as hard toward water it sees or remembers as toward water beside it (needs --water-recall)', cfg: true },
+    { key: 'thirstJourney', kind: 'on', def: false, flag: 'thirst-journey', label: 'Thirst pulls as hard toward water it sees or remembers as toward water beside it (needs --water-recall)', cfg: true },
     { key: 'viableBirth', kind: 'on', def: false, flag: 'viable-birth', label: 'When a mother starves late in pregnancy, a young one far enough on to live is born early instead of being lost', cfg: true },
     { key: 'thirstFast', kind: 'on', def: false, flag: 'thirst-fast', label: 'Thirst puts an ape off its food, in proportion to how dry it is', cfg: true },
     { key: 'stomachVolume', kind: 'on', def: false, flag: 'stomach-volume', label: 'A fuller stomach empties faster, and the gut takes in at most about 2.5 times the resting rate over a day (needs --gut-kcal)', cfg: true },

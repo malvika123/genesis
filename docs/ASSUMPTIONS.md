@@ -691,7 +691,7 @@ bit it was walked back into with no memory.
 | Each weaned founder starts remembering the nearest lasting fresh water | one place, known for a year | the owner's rule (26 Dec): only founders start knowing. That it is the nearest one, and only one: **ASSUMPTION** |
 | A spot that gave nothing for `LAWS.forage.hereSteps` eating steps in a row pushes it off fully | 4 steps, the number already used | leaving a patch that pays less than elsewhere: Charnov 1976, as in `--give-up`; that it still holds when elsewhere has also paid nothing: **ASSUMPTION** |
 
-## Thirst pulls as hard toward water in sight or remembered as toward water beside it (30 Dec 2026, entry 465, `--thirst-journey`, OFF: no effect found yet)
+## Thirst pulls as hard toward water in sight or remembered as toward water beside it (30 Dec 2026, entry 465, `--thirst-journey`; on since entry 468)
 
 | What | Value | Evidence, and what is assumed |
 |---|---|---|

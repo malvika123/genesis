@@ -1,0 +1,4 @@
+Entry 468, written before the run (30 Dec 2026). Small world, no hunters, seed 11, 365 days, --thirst-journey on. The off arm is entry 467 with every rule (300 days: 12 alive, 9 thirst, 5 hunger, 1 birth).
+- Thirst deaths by day 300: 4 or fewer (at least 50% fewer). 75% sure.
+- Over 60% of the 25 founders alive at day 300.
+- At least one birth by day 365 (60%); if born, over 50% that the first one is alive at day 365.

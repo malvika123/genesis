@@ -8000,6 +8000,22 @@ marked the place as one to dread. Frightened, she stayed up her tree, grew sleep
 The monkeys were given their front-facing eyes on 24 Dec (entry 361), so runs with monkeys since then may carry this fear. Deaths blamed on thirst, hunger or poor sleep in them need care.
 **Strength.** Strong for Miri; how many other deaths it explains is entry 467's question.
 
+### 467. The first birth: Raluri, day 232. Fear of monkeys was real but not what kills by thirst (30 Dec 2026)
+
+**Built (--fear-fades).** Alarm at a harmless kind of animal wears off with meetings and returns if one hurts the ape; it never wears off for meat-eaters. Test: tests/fear-fades.test.js.
+**Result** (seed 11, small world, no hunters, 300 days; data/findings/467-fear-fades):
+
+| | Entry 466, every rule | Fear fades, without --empty-patch | Fear fades, every rule |
+|---|---|---|---|
+| alive day 300 | 11 | 13 | 12, and 1 of them born here |
+| thirst / hunger deaths | 8 / 3 | 8 / 4 | 9 / 5 |
+| births | 0 | 0 | **1**: Raluri, to Miri (22), day 232, carried from day 6; alive at day 300 |
+
+**Guesses.** Thirst halved: wrong. Over 60% alive: wrong (48%). A birth: held. Hunger up by 3 at most: held (3 to 5).
+**CORRECTION to entry 466.** Its title says too much. Fear explains Miri's death, not most of the others: the five grown apes that died of thirst had a mean fear of 0.15-0.35 in their last two days.
+**What the five share.** Four of them were already thirsty (37-54 of 100) and 1.5-6 km from water they remembered, and spent their waking time attacking (Koso, 91 of 192 steps), eating or sitting.
+**Strength.** One seed; one birth can be chance. Weak for the arms, fair for the pattern of the deaths.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
