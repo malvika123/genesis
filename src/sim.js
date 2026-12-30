@@ -620,10 +620,12 @@ function sim() {
       // strength of the baby's cry (an assumption). Not for a mate, and not at a body: no evidence was found of primates calling in grief.
       // The cry stands for whimper and contact bark alike; whether it calls is still its choice, and the relief at finding them is already felt.
       if (SOC.contactCall && (a.miss || 0) > 0) {
-        const kid = a.kid && a.kid.mom === a && !a.kid.dead && !a.kid.gone && a.kid.age < a.kid.S.mat ? a.kid : null,
+        // Whether the missing one lives is not something it can know from afar (entry 490): the call used to stop the moment she died, unseen.
+        // Only beside the body itself is there no pull to call (no evidence was found of primates calling in grief).
+        const kid = a.kid && a.kid.mom === a && a.kid.age < a.kid.S.mat ? a.kid : null,
           r = Math.max(2, Math.round(a.g.v)),
-          kidAway = kid && (Math.abs(dxw(kid.x - a.x)) > r || Math.abs(kid.y - a.y) > r);
-        if (young ? a.mom && !a.mom.dead : kidAway) { RFV[1] += 4 * Math.min(1, a.miss / 0.6); used('contactCall'); }
+          kidAway = kid && (kid.dead || kid.gone || Math.abs(dxw(kid.x - a.x)) > r || Math.abs(kid.y - a.y) > r);
+        if ((young ? a.mom && !atBodyOf(a, a.mom) : kidAway && !atBodyOf(a, kid))) { RFV[1] += 4 * Math.min(1, a.miss / 0.6); used('contactCall'); }
       }
       // --alarm-call (entry 421): an inborn pull to call out at a hunter in sight. Chimpanzees give loud alarm barks and 'SOS' screams on
       // finding a deadly ambush threat such as a leopard (Crockford et al. 2012, Curr Biol 22:142-146, p. 142, the owner's PDF), and the form of
@@ -4127,6 +4129,8 @@ function bondsOf(a, young) {
   if (a.kid && a.kid.mom !== a && a.kid.mom === a.mate && a.kid.age < a.kid.S.mat) b.push(a.kid);
   return b;
 }
+// is it beside the body of this one (the same reach as finding it, in feelLoss)
+const atBodyOf = (a, who) => BODIES.some((b) => b.who === who && Math.abs(dxw(b.x - a.x)) <= 1 && Math.abs(b.y - a.y) <= 1);
 function feelLoss(a, young) {
   const bonds = bondsOf(a, young);
   if (!bonds.length) {

@@ -4,6 +4,8 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
+- Fixed (entry 490): a lost child stopped feeling the pull to call the moment its mother died, unseen (and a mother likewise): the program was telling it. It now calls while it misses her, and is still only beside her body.
+- Fixed (entry 491): who dies in an outbreak follows the record: infants under 5 and those of 30 and over most, 5 to 15 hardly at all.
 - Fixed (entry 486): apes with stomachs remembered almost no place where they had eaten, because a meal was read off the energy, which comes hours later. What they swallow is what counts now.
 - --come-down (entry 485, on): to drink, dig, pick up or strike at something on the ground, an ape in a tree climbs down first. Before, it did all of that from the treetop. Tests of smell and of slipping in sleep brought up to date.
 - --birth-biology (entry 484, on): the father's X or Y decides a young one's sex; twins come from two eggs or one that split, at chimpanzee rates. --founder-mix (on): 63% of the grown founders are female, as in a wild community (before, half and half).

@@ -71,3 +71,15 @@ test('an outbreak only begins in someone who was exposed', () => {
     }
   }
 });
+
+// Entry 491: who dies of an outbreak. The old chances spared children of 1-5 and killed those of 5-10. Checked against the record: 11.6 deaths of
+// respiratory illness per 1,000 chimpanzee-years at Kanyawara, none of them at 5-15 (Emery Thompson et al. 2018); 6 of 72 dead juveniles over 14 epidemics.
+test('outbreaks kill infants and the old most, and hardly anyone of 5 to 15', () => {
+  const ctx = {}; vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'src', 'laws.js'), 'utf8').replace(/^const /gm, 'var '), ctx);
+  const I = ctx.LAWS.illness, band = [[5, I.outbreakDieInfant.v], [5, I.outbreakDieJuvenile.v], [11, I.outbreakDieAdult.v], [4, I.outbreakDieOld.v]];
+  const dead = band.map(([n, c]) => n * 0.64 * c / 7), all = dead.reduce((x, y) => x + y, 0), per1000 = (1000 * all) / 25;
+  assert.ok(per1000 > 5 && per1000 < 23, 'deaths per 1,000 a year: ' + per1000.toFixed(1));
+  assert.ok(dead[0] / all >= 0.25, 'too few of the dead are infants: ' + (dead[0] / all).toFixed(2));
+  assert.ok(dead[1] / all <= 0.15, 'too many of the dead are 5 to 15: ' + (dead[1] / all).toFixed(2));
+});

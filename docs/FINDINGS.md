@@ -8305,6 +8305,19 @@ water.js: a leopard that had drunk its fill walked toward water as strongly as a
 **What it means.** The filling stomach already eases hunger at once, more so in the hungry. The switch would have made food matter 4 to 10 times less. Taken out. The mice and human evidence (hunger neurons fall at the meal) agrees with what was there.
 **Not asked:** the stomach's fullness goes by weight, so leaves may please as much as fruit.
 
+### 490. A lost child fell silent the moment its mother died, though it had not seen it (31 Dec 2026)
+
+**The fault.** The pull to call for a missing mother was felt only while she lived, and a mother's for her child only while it lived. A child far off cannot know that. The owner's questions about Tetevi ("later did she missed her what she felt") brought it out.
+**Mended (a bug, no switch):** it calls while it misses her, alive or dead; beside her body there is no pull to call, as no evidence was found of primates calling in grief. Test: tests/contact-call.test.js.
+
+### 491. Why illness hardly kills children here, and whom it should kill (31 Dec 2026)
+
+**Asked:** 14 one-year runs had no child dead of contagious illness, against 58% of deaths of known cause at Gombe.
+**Found (reading and arithmetic; no run):** nothing stops it. The 14 runs are 11.7 band-years; 1.6 outbreaks were to be expected and 0.3-0.65 deaths of under-8s, so none is likelier than not (52-74%). Hunters kill about 1.6 per child-year here against about 0.10 a year from all causes under five in the wild (Gurven & Gomes 2017): that is the gap, not illness.
+**The fault:** the age pattern. It killed 5-10s too often, and children of 1-5, grown ones and those of 30-35 too seldom. In the Ngogo 2017 outbreak the regression gives 25%, 1.6%, 6.3% and 20.5% dying of infants, juveniles, adults and those of 30 and over (Negrey et al. 2019, table S2); over 14 lethal epidemics the dead were 24 infants, 6 juveniles, 42 older (Emery Thompson et al. 2018, table 1; both read in the papers).
+**Mended:** those shares, turned into deaths per sick one and set at Kanyawara's 11.6 per 1,000 a year. That level is met by construction, not a test of the world. Test: tests/illness.test.js.
+**Not known:** how many fall sick in the valley (measured only in the old world: 40-87%); many of these viruses came from people, so ancient outbreaks may have been rarer.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

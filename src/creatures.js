@@ -510,10 +510,12 @@ function realDensities() {
 // more parasites in wild chimpanzees: 2021). Rainy seasons and hunger make apes more vulnerable.
 // Mechanism: an outbreak starts in one hominin; each sick one passes it, each step, to each well one within 2 squares with
 // chance DIS.beta (set so that most of a band falls sick, as observed); the illness lasts DIS.days days (day clock); at its end
-// the hominin dies with a chance by age (infants 0.3, juveniles 0.1, adults 0.02, old 0.1; twice that when starving) or
+// the hominin dies with a chance by age (LAWS.illness.outbreakDie*; twice that when starving) or
 // recovers and cannot catch that outbreak again. All of these are assumptions within the evidence. Drawn from the separate random
 // stream, so with `--no-disease` worlds are exactly as before.
-const DIS = { beta: 0.02, days: 1, cfr: [0.3, 0.1, 0.02, 0.1] };
+const DIS = { beta: 0.02, days: 1 },
+  // the chance that a sick one dies, by age in years (entry 491): infants under 5 and those of 30 and over die most, 5-15 hardly at all
+  outbreakDie = (age) => { const I = LAWS.illness; return LV(age < 5 ? I.outbreakDieInfant : age < 15 ? I.outbreakDieJuvenile : age < 30 ? I.outbreakDieAdult : I.outbreakDieOld); };
 let OUTBREAK = 0, // number of the current outbreak (0: none)
   OUTBREAKS = 0;
 function disease() {
@@ -575,7 +577,7 @@ function disease() {
       s.sick--;
       if (s.sick > 0) continue;
       const age = s.age / TY,
-        c = age < 1 ? DIS.cfr[0] : age < 10 ? DIS.cfr[1] : age < 35 ? DIS.cfr[2] : DIS.cfr[3];
+        c = outbreakDie(age);
       if (rnd() < c * (s.e < 30 ? 2 : 1)) {
         s.dead = true;
         s.cause = 'illness';
