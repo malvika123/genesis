@@ -3,11 +3,12 @@
 const test = require('node:test'), assert = require('node:assert');
 const { createEngine, readLaws } = require('../tools/engine'), X = require('../tools/experiment-core'), R = require('../tools/real-world');
 
+// --empty-patch (entry 466) calls a spot that brings in nothing empty at once, so it is off here; it has its own test.
 function ape(on, laws) {
   const E = createEngine({ valley: { W: 200, H: 240, lat: -0.122 }, yearDays: 365, ...(laws ? { laws } : {}) });
   E.setSeed(1);
   globalThis.__USED = {};
-  E.reset({ ...X.fromArgs({ ...R.ON, 'give-up': on }).cfg, valley: true, openValley: true, people: 3, spinupDays: 0 });
+  E.reset({ ...X.fromArgs({ ...R.ON, 'give-up': on, 'empty-patch': false }).cfg, valley: true, openValley: true, people: 3, spinupDays: 0 });
   const a = E.state().ag.find((b) => b.sp === 0);
   // feed it a run of eating steps on one spot, each bringing in `got` units, after a usual rate of 1 a step; returns the fed-up level after each
   return (gots) => {

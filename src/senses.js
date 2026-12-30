@@ -152,7 +152,7 @@ const LOOKRGB = {
 function alarmAt(a, o, seen) {
   if (o.sp === 2) return 1;
   used('fearFades:weighed');
-  const n = o.S.n, F = a.fam || (a.fam = {});
+  const n = o.S.n, F = a.usedTo || (a.usedTo = {});
   if (F[n] === undefined) F[n] = a.found && a.famOld !== 0 ? 1 : 0;
   if (F[n] > 0) used('fearFades');
   const left = 1 - F[n];

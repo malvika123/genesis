@@ -367,7 +367,7 @@ let EDGEK = [], // by kind: how many of its hunters have walked off this land, a
 const EDGEIN = 12,
   offLand = (x, y) => x < EDGEIN || x >= W - EDGEIN || y < EDGEIN || y >= H - EDGEIN;
 const huntLand = (i) => !water[i] && !rock[i] && !pit[i] && alt[i] < 1.5,
-  huntDens = (K) => (K.dens * SOC.densMul * (K.densGuess ? SOC.guessDensMul : 1) * 0.0625) / 100, // hunters per valley square
+  huntDens = (K) => (K.densGuess && SOC.guessDensMul !== 1 && used('guessDensMul'), K.dens * SOC.densMul * (K.densGuess ? SOC.guessDensMul : 1) * 0.0625) / 100, // hunters per valley square
   huntSuits = (K, i) => { const T = K.hab ? meanTemp(i) : 0; return !K.hab || (T >= K.hab.t[0] - 6 && T <= K.hab.t[1] + 6); };
 function hunterAt(k, i) {
   const c = mk(2, i % W, (i / W) | 0, rnd() < 0.5 ? 1 : 0, gene(2, true), 0, (KBIO[k].smat * (1 + rnd() * 0.3)) | 0, k);

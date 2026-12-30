@@ -8247,7 +8247,22 @@ water.js: a leopard that had drunk its fill walked toward water as strongly as a
 **Measured** (small world, seed 11; data/findings/481-hunters-dwindle). In a year hunters' mean energy fell from 96 to 11, and 2,890 died (1,841 killed by one another, 1,027 of hunger) on land that holds about 80; newcomers walked in as hungry as those here and died too, and all three extinct cats were gone by day 240. It is older than entry 480: energy falls with its four switches off too (75 to 60 in 120 days, against 95 to 41).
 **Where the attacks went** (funnel.js, 90 days): with nothing in reach, 45% of hyenas' at first and 68% by the third month, leopards' 34% and 72%. Over 4,300 strikes at buffalo, no kill.
 **The cause** (spread.js). A herd that fled was set aside where it stopped and joined to any herd there, and nothing ever spread it out. By day 75 one "herd" was 5,484 antelope, half of all were on 74 squares of about 11,000, and a quarter of the squares were half stocked. The total hardly fell, so the books looked right.
-**Mended (--herds-spread, on).** Animals on ground too crowded to feed them walk on, up to 3 km a day (impala in Kruger moved about 3 km a day, search excerpt). At day 75: 88% of squares half stocked, biggest herd 100. Test: tests/herds-spread.test.js. A year with it: below when done.
+**Mended (--herds-spread, on).** Animals on ground too crowded to feed them walk on, up to 3 km a day (impala in Kruger moved about 3 km a day, search excerpt). At day 75: 88% of squares half stocked, biggest herd 100. Test: tests/herds-spread.test.js.
+**A year with it** (small world, seed 11, hunters), against entry 480's, scored first on the record:
+
+| | Before (480) | Herds spread out | Tai, leopards only |
+|---|---|---|---|
+| attacks an ape-year (leopards') | 5.3 (2.9) | 1.4 (1.1) | 0.30-0.60 |
+| hunter deaths an ape-year | 1.24 | 0.33 | 0.055 |
+| hunters on the land, day 360 | 36 | 81 (about 82 is the real density) | |
+| hunters' mean energy, day 360 | about 11 | 99 | |
+| hunters dead in the year | 2,890 | 0 | |
+| alive day 100 / 360 | 13 / 7 | 21 / 14 | |
+| births | 1 | 0 | |
+
+**Guesses, all held:** hunters' energy over 60; under 300 dead; 60-110 on the land; attacks down 40% (74%); leopards' over 0.6; apes' deaths by hunters down 40% (73%) and over 0.055.
+**What it means.** Fed hunters leave apes alone far more, as the owner said they should. Starvation was the main reason ours were attacked so often. Leopards' attacks are now about 2 to 4 times the record's, and deaths about 6 times (6 deaths, few to judge by).
+**Still untrue.** No hunter died at all in a year, and they are always full: too easy a life. The one pregnancy ended when Miri was killed on day 104, and nobody else conceived.
 **Open.** No hunter ever kills a buffalo, though they strike at them by the thousand: herds have no calves, and a hunter picks by number, not by what it can bring down. In the first month a leopard killed about 0.46 antelope a day, several times a real one's rate.
 
 ## Open questions (next tests)

@@ -2764,7 +2764,7 @@ function sim() {
             a.hp -= 10 * Math.min(3, preyKg(t) / a.S.mass);
             a.painA = Math.min(1, a.painA + 0.6);
             ouch(a, 0.6, 'prey');
-            if (a.fam) a.fam[T.n] = 0; // --fear-fades: hurt by this kind, it is wary of it again
+            if (a.usedTo) a.usedTo[T.n] = 0; // --fear-fades: hurt by this kind, it is wary of it again
             a.ev[0] = 'it was hurt by a ' + T.n.toLowerCase() + ' it attacked on day ' + dn;
             if (a.hp <= 0) {
               a.dead = true;
@@ -2776,7 +2776,7 @@ function sim() {
             a.hp -= 10 * (T.size || 1);
             a.painA = Math.min(1, a.painA + 0.6);
             ouch(a, 0.6, 'prey');
-            if (a.fam) a.fam[T.n] = 0; // --fear-fades: hurt by this kind, it is wary of it again
+            if (a.usedTo) a.usedTo[T.n] = 0; // --fear-fades: hurt by this kind, it is wary of it again
             a.ev[0] = 'it was hurt by a ' + T.n.toLowerCase() + ' it attacked on day ' + dn;
           }
           // a bite harms big prey less: by the weight of the hunter (or its pack) against the prey's, full harm when the prey is no
