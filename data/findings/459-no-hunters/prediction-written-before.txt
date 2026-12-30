@@ -1,0 +1,7 @@
+Entry 459, written before the run (30 Dec 2026). A diagnosis, not a world to keep: the same run world, seed 11, with NO hunters on the land
+(--dens-mul 0), up to 3 years of real days. The owner: "we still don't know why a generation can't survive". It asks: if hunters are taken away,
+is a child born, does it live, and what kills them then?
+- At least one child is born within the first year (70%).
+- Over 50% of the 25 are still alive at day 120 (75%), against none by day 105 with hunters.
+- The band still shrinks: fewer than 25 alive at the end of year 2 (60%).
+- Without hunters the biggest cause of death is hunger or thirst, over 40% of deaths (55%).

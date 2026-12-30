@@ -7855,6 +7855,45 @@ gone before day 120: held.
 **Open.** The land held 424 hunters at the start and 316 at the end; why is not yet known. A world runs about 5 times slower.
 **Version.** the commit that adds this entry.
 
+### 458. Leopards walked away from their food; staying by a kill helps a little - and bodies had been vanishing past 400 (30 Dec 2026)
+
+**Why.** Entry 457: leopards here kill 92-111 times a year against a real 40-60, and eat 3.3 kg a day against a need of 4.2.
+**Measured** (seed 11, 15 days, 601 leopard kills with meat left after the first meal; data/findings/458-leopard-meals): the killer ate 69% of the edible meat, other hunters
+3%, rot, birds and the rest 27%. A day later 18% were within a square of the kill; 4% ever ate from it again. Collared Persian leopards stayed within
+200 m of a medium-sized kill 52 hours on average (SD 32; read as a search excerpt).
+**Guesses.** Under 40% near a day later: held. Killer eats under 50%: wrong (69%). Over 30% to rot and birds: wrong (27%). Under 25% come back: held.
+**Bug found and fixed.** The list of bodies held 400; when one more died the oldest vanished, meat and all. Test: tests/bodies-stay.test.js.
+**Built (--stay-by-kill 3).** A pull to keep to a kill, as strong as the meat left is worth. Test: tests/stay-by-kill.test.js.
+**Result** (seed 11, up to 120 days; data/findings/458-stay-by-kill):
+
+| | Off | On |
+|---|---|---|
+| leopard kills a leopard-year | 102 | 92 |
+| leopards eaten by leopards, per leopard-year | 0.76 (11) | 3.1 (56) |
+| hominin ape-years / last gone, day | 1.19 / 30 | 1.39 / 43 |
+| tries at grown-ups, per ape-year | 28.6 | 23.0 |
+| hominin deaths: hunters, wounds, falls, thirst | 14, 8, 1, 2 | 19, 3, 3, 0 |
+
+**Guesses.** Under 85 leopard kills a year: wrong. Leopards eaten down by over 30%: wrong (up; the on arm also ran longer, and hunger comes late).
+Tries per ape-year down by over 10%: held (20%). Hunters and wounds over half of deaths, all gone before day 120: held.
+**What it means.** The instinct is real and missing, but it is not the main reason leopards kill too often. Both bands died far sooner than in
+entry 457 (day 105): one world's course swings widely. **Strength.** Moderate for the measuring; weak for the comparison.
+
+### 459. With no hunters at all the band still dies out: falls, hunger and thirst - a generation is not stopped by hunters alone (30 Dec 2026)
+
+**Why.** The owner: "we still don't know why a generation can't survive". A diagnosis, not a world to keep: the run world, seed 11, hunters taken
+away (--dens-mul 0), real days (data/findings/459-no-hunters).
+**Result.** All 25 dead by day 291. No pregnancy, no birth. Deaths: 12 fell from a tree, 6 hunger, 5 thirst, 2 wounds. Alive at day 30, 60, 90, 120, 150, 210,
+240: 21, 15, 8, 7, 5, 5, 1. A first run recorded only the falls (those who die of wounds, hunger or thirst leave the list marked gone, not dead); fixed and rerun.
+- **Falls.** Every sleeper out on a limb falls at its first dream, from 7-18 m, and many fell two or three times. Entry 433 called this "the harshest
+  reading". Real: 51 falls described at Gombe, a quarter over 10 m, some fatal; at Tai 12 falls seen in 17 years, one confirmed death.
+- **Antelopes.** Most were hurt again and again by grown antelopes they attacked, which they have no chance of bringing down.
+- **Who could conceive.** Six females were 14 or over; three were still nursing. Of the other three, two were dead by day 75.
+**Guesses.** A child born in the first year: wrong. Over half alive at day 120: wrong (7 of 25). Fewer than 25 at the end of year 2: held (none). Hunger or thirst
+the biggest cause, over 40%: half right (together 44%, but falls alone took 48%).
+**What it means.** Hunters speed the end but are not the only cause. A world where a generation can live without hunters comes first.
+**Strength.** One seed; strong that hunters alone do not explain it.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
