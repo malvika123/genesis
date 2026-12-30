@@ -1,0 +1,5 @@
+Entry 471, written before the run (30 Dec 2026). Entry 470's on arm (small world, hunters, seed 11, up to 365 days) with --pass-cd 96 instead of 4. Compared with entry 470 on: 12 alive at day 60, 6 at day 100, 2 at day 360;
+16 of 23 deaths by hunters.
+- Deaths by hyenas at least 50% fewer (60% sure).
+- Only a modest gain overall, since cats made 29 of 42 attacks: 12 to 16 alive at day 60 (60%).
+- Hunters still over 50% of deaths (75%).

@@ -8060,6 +8060,22 @@ and Ate (day 855, about 2.6 years old at the end). Masa's pregnancy ended at day
 kinds of large hunter should be worse than a forest with leopards, and a 'try' here may not equal an attack there, but how much worse is not known. This is the next question.
 **Strength.** One seed, but the gap between the arms is large.
 
+### 471. Why the hunters go for the apes so often: not hunger, but shared water, and hyenas that decide again and again (30 Dec 2026)
+
+**The owner:** "if animals are full, they dont attack until provoked". Checked: so it is here. Adult hunters over half full made 0 attacks in 1,836 hours beside prey; with an empty stomach 22 per 100 hours (full.js).
+**Setup.** Small world, seed 11, hunters on, 25 to 60 days a script; all in data/findings/470-with-hunters.
+**Ruled out.**
+- Hunting too often in general: a leopard kills every 4.5 days here against 5.6 in the field (Odden & Wegge 2009, in ASSUMPTIONS); 0.6-0.9 attacks a day for each kind (rates.js). No field figure for the others was found today.
+- One hunter trying over and over: 49 tries were 41 separate attacks (bouts.js).
+- Apes picked over other prey: per hour a hungry hunter is beside one, 0.9 per 100 h for apes against 32 for antelope (choice.js). Herds already count by their heads (--fair-pick).
+**Found.**
+- Meetings happen at water. A quarter of the hyenas (9 of 36) are within 500 m of the band at any time; all those samples were near water, against 39% elsewhere (camp.js, dice.js).
+- A hyena passes an ape by with a chance (--hom-avoid, 0.03 for hyenas), but draws again within the hour (--pass-cd 4, an assumption). 222 decisions, 13 attacks in 40 days. The 0.03 is a share of KILLS against prey available
+  (Hayward), so redrawing it hourly at a shared waterhole makes it far weaker than the record it comes from. Entry 151 saw the same with --hom-try.
+- The cats are different: 43 decisions, 29 attacks. Three of the four cat kinds (sabre-tooth, Dinofelis, Homotherium) made 20 of those 29, and their numbers are guesses (densGuess, 1.4 per 100 km2 each).
+**Not settled.** What is a fair attack rate for open country: Tai's 0.30 a year is one forest and leopards only. **Gap:** the pass-it-by chance has no named cause; it should become one (what a hyena has learned to eat, or fear of a group).
+**Next.** A hunter that has passed apes by leaves them alone for a day (--pass-cd 96), against entry 470: data/findings/471-decides-once.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
