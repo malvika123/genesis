@@ -2668,3 +2668,6 @@ Now a strike is one draw against a chance: dead, bitten, or untouched, inside on
 - **What it leaves:** wounds by kind and place (bruise, cut, puncture, broken bone), each with bleeding, pain, limping, infection, healing and scars; fear and memory in those who lived or watched.
 - **The page:** the fight can be watched, move by move, with why it ended as it did.
 - **Check against the record first:** success per hunt by kind; Tai outcomes (Boesch 1991: 22 leopard meetings, 13 unhurt, 6 wounded, 3 more killed); injuries to hunters. Nothing tuned toward survival.
+
+## Nursing as a real act (the owner, 30 Dec 2026: "what kind of nursing she doing, what actions, milk and?")
+Now milk flows whenever mother and young share a square, awake or asleep, at 0.03 of her energy a step (2.88 a day beside a day's need of about 7), however starved she is and however old the young. To build: the young seeks and sucks; the mother offers, allows or pushes away; milk is made from what she eats and falls when she starves (figures first); solid food takes over as it grows; weaning quarrels. For every mammal here, not hominins alone.

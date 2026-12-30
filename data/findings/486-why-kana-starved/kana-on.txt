@@ -1,0 +1,42 @@
+day 33 Kana energy 63 health 100 milk yes at 34,80 fed up 0 last it dug into dry sand and water seeped in on day 27 
+    Kana eats 2.9 h/day (60% up a tree), brought in 10 a day, with something {"food":35}, stomach 0.43, squares 6 
+    others eats 2.7 h/day (63% up a tree), brought in 9 a day, with something {"food":257,"nothing":5}, stomach 0.39, squares 145
+day 36 Kana energy 58 health 100 milk yes at 33,78 fed up 0 last it grabbed at a grass rat and missed on day 35 
+    Kana eats 2.3 h/day (50% up a tree), brought in 8 a day, with something {"food":28}, stomach 0.35, squares 9 
+    others eats 2.7 h/day (57% up a tree), brought in 10 a day, with something {"food":258,"nothing":4}, stomach 0.42, squares 147
+day 39 Kana energy 40 health 100 milk yes at 30,77 fed up 0 last it dug up roots after going hungry on day 39 
+    Kana eats 2.3 h/day (4% up a tree), brought in 7 a day, with something {"food":12,"nothing":16}, stomach 0.18, squares 13 
+    others eats 2.7 h/day (60% up a tree), brought in 9 a day, with something {"food":253,"nothing":2}, stomach 0.39, squares 113
+day 42 Kana energy 34 health 100 milk yes at 27,77 fed up 0 last it ate fruit after going hungry on day 42 
+    Kana eats 5.0 h/day (15% up a tree), brought in 8 a day, with something {"food":35,"nothing":25}, stomach 0.48, squares 10 
+    others eats 2.7 h/day (58% up a tree), brought in 9 a day, with something {"food":228,"nothing":5}, stomach 0.41, squares 140
+day 45 Kana energy 22 health 100 milk yes at 26,77 fed up 0 last it dug up roots after going hungry on day 44 
+    Kana eats 4.0 h/day (0% up a tree), brought in 6 a day, with something {"food":11,"nothing":37}, stomach 0.32, squares 9 
+    others eats 2.9 h/day (42% up a tree), brought in 9 a day, with something {"food":237,"nothing":10}, stomach 0.37, squares 125
+day 48 Kana energy 15 health 100 milk yes at 26,75 fed up 0 last it dug up roots after going hungry on day 48 
+    Kana eats 6.5 h/day (0% up a tree), brought in 11 a day, with something {"food":15,"nothing":63}, stomach 0.47, squares 9 
+    others eats 2.6 h/day (65% up a tree), brought in 9 a day, with something {"food":206,"nothing":10}, stomach 0.39, squares 102
+day 51 Kana energy 4 health 100 milk yes at 26,77 fed up 0.14 last it dug up roots after going hungry on day 51 
+    Kana eats 9.3 h/day (0% up a tree), brought in 13 a day, with something {"nothing":94,"food":18}, stomach 0.57, squares 9 
+    others eats 2.6 h/day (54% up a tree), brought in 8 a day, with something {"food":199,"nothing":16}, stomach 0.36, squares 84
+day 54 Kana energy 1 health 100 milk yes at 30,79 fed up 0.47 last it dug up roots after going hungry on day 54 
+    Kana eats 9.5 h/day (7% up a tree), brought in 11 a day, with something {"nothing":70,"food":44}, stomach 0.68, squares 8 
+    others eats 3.1 h/day (44% up a tree), brought in 9 a day, with something {"food":220,"nothing":42}, stomach 0.38, squares 106
+day 57 Kana energy 5 health 100 milk yes at 29,77 fed up 0.03 last it ate fruit after going hungry on day 57 
+    Kana eats 11.8 h/day (38% up a tree), brought in 12 a day, with something {"nothing":32,"food":109}, stomach 0.90, squares 7 
+    others eats 2.7 h/day (42% up a tree), brought in 8 a day, with something {"food":190,"nothing":36}, stomach 0.34, squares 81
+day 60 Kana energy 11 health 100 milk yes at 27,75 fed up 0 last it ate fruit after going hungry on day 60 
+    Kana eats 12.0 h/day (50% up a tree), brought in 11 a day, with something {"food":130,"nothing":14}, stomach 0.93, squares 6 
+    others eats 3.5 h/day (43% up a tree), brought in 9 a day, with something {"nothing":65,"food":227}, stomach 0.40, squares 91
+day 63 Kana energy 8 health 100 milk yes at 27,78 fed up 0 last it ate fruit after going hungry on day 63 
+    Kana eats 10.4 h/day (34% up a tree), brought in 12 a day, with something {"food":68,"nothing":57}, stomach 0.84, squares 7 
+    others eats 3.3 h/day (35% up a tree), brought in 11 a day, with something {"food":215,"nothing":65}, stomach 0.48, squares 85
+day 66 Kana energy 2 health 100 milk yes at 30,85 fed up 0 last it dug up roots after going hungry on day 66 
+    Kana eats 11.6 h/day (29% up a tree), brought in 12 a day, with something {"food":59,"nothing":80}, stomach 0.82, squares 9 
+    others eats 3.6 h/day (26% up a tree), brought in 9 a day, with something {"nothing":92,"food":207}, stomach 0.42, squares 95
+day 69 Kana energy 1 health 100 milk yes at 34,81 fed up 0 last it dug up roots after going hungry on day 69 
+    Kana eats 10.3 h/day (6% up a tree), brought in 12 a day, with something {"nothing":100,"food":24}, stomach 0.75, squares 10 
+    others eats 3.8 h/day (25% up a tree), brought in 8 a day, with something {"nothing":124,"food":194}, stomach 0.36, squares 90
+day 72 Kana energy 1 health 100 milk yes at 35,82 fed up 0 last it dug up roots after going hungry on day 72 
+    Kana eats 11.1 h/day (0% up a tree), brought in 10 a day, with something {"food":16,"nothing":117}, stomach 0.51, squares 8 
+    others eats 4.1 h/day (38% up a tree), brought in 10 a day, with something {"nothing":125,"food":221}, stomach 0.45, squares 93
