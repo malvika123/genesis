@@ -531,6 +531,8 @@ function buildWorld(cfg) {
   SOC.atkHom = cfg.atkHom ?? (cfg.valley ? 0.18 : 0.6); // valley (entry 244): 4 of 22 leopard encounters with Taï chimpanzees fatal (Boesch 1991), 9-18% of attacks; // a hunter's base success per attack on a hominin (same as other prey, 0.6, until tuned against the measured rate)
   SOC.atkHomEasy = cfg.atkHomEasy ?? (cfg.valley ? 0.35 : 0.9); // valley (entry 244): an assumption, the top of the measured 9-35% (gelada 1 kill in 3 attempts); // the same on a sleeping or young hominin
   SOC.realDens = cfg.realDensities === true; // hunters at real densities near people, no rescue floor or caps (plan item 29)
+  SOC.walkOut = cfg.walkOut === true; // --walk-out (entry 493): an ape that walks beyond the window has left, instead of meeting a wall
+  SOC.expect = cfg.expect === true; // --expect (entry 492): it learns what usually follows from what it does, and is puzzled when that fails
   SOC.comeDown = cfg.comeDown === true; // --come-down (entry 485): what lies on the ground is used on the ground
   SOC.birthSex = cfg.birthSex === true; // --birth-biology (entry 484): sex from the father's sperm; twins from two eggs or one that split
   SOC.founderMix = cfg.founderMix === true; // --founder-mix (entry 484): more grown females than males among the founders, as in a wild community
@@ -603,6 +605,7 @@ function buildWorld(cfg) {
   kills = [0, 0, 0, 0];
   fished = 0;
   deaths = {};
+  LEFT.length = 0;
   killKg = {};
   eatKg = {};
   firsts = {};

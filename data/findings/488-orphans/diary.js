@@ -1,0 +1,7 @@
+// Chapter 1 of docs/stories: the world of entry 486 lived again to day 293, with the diary of Tetevi and her mother Sorami kept. GEN: a copy of the code as it was (commit 2c8fb34).
+const HERE = require('path').resolve(__dirname, '../../..'), G = process.env.GEN, fs = require('fs'), { createEngine } = require(G + '/tools/engine'), X = require(G + '/tools/experiment-core'), R = require(G + '/tools/real-world'), diary = require(HERE + '/tools/diary');
+const E = createEngine({ valley: { W: 100, H: 120, lat: -0.122 }, yearDays: 365 }); E.setSeed(11);
+E.reset({ ...X.fromArgs({ ...R.RUN_WORLD, 'no-big-attacks': true, 'thirst-journey': true, 'clean-miss': true, 'sight-frightens': true, 'life-first': true, 'own-square': true, 'hunter-heat': true, 'thirst-draws': true, 'see-herds': true, 'rest-own-kind': true, 'herds-spread': true, 'come-down': true, 'birth-biology': true, 'founder-mix': true }).cfg, valley: true, openValley: true, people: 25, spinupDays: 0 });
+const by = (n) => E.state().ag.find((a) => a.name === n && a.sp === 0), T = by('Tetevi'), D = diary(E, [T, T.mom]);
+for (let s = 0; s < 96 * 293; s++) { E.sim(); D.step(); if ((s + 1) % (96 * 10) === 0) { D.save(HERE + '/docs/stories/1-tetevi', { seed: 11, code: '2c8fb34', day: (s + 1) / 96 }); console.log((s + 1) / 96, T.dead ? 'Tetevi dead' : '', T.mom.dead ? 'Sorami dead' : ''); } if (T.dead && T.mom.dead) break; }
+D.save(HERE + '/docs/stories/1-tetevi', { seed: 11, code: '2c8fb34' }); console.log('done');

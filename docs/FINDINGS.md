@@ -8318,6 +8318,33 @@ water.js: a leopard that had drunk its fill walked toward water as strongly as a
 **Mended:** those shares, turned into deaths per sick one and set at Kanyawara's 11.6 per 1,000 a year. That level is met by construction, not a test of the world. Test: tests/illness.test.js.
 **Not known:** how many fall sick in the valley (measured only in the old world: 40-87%); many of these viruses came from people, so ancient outbreaks may have been rarer.
 
+### 488. Why Tetevi, 2, walked to the world's edge and died of thirst (31 Dec 2026)
+
+**What happened** (entry 486's year lived again, every pull recorded: pulls.js). Her mother Sorami was killed on day 289.65 beside her; she came on the body and her grief went to its highest. At nearly every step her brain gave "walk east" the whole of its choice, while her inborn pulls pointed west, toward the group and the water. 9.5 km in a straight line to the window's edge, and there to her death on day 292. Her mother's death did not cause it: it had been so already, unseen, because she was carried.
+**Not the cause:** the window's edges being joined like the globe's (they are not); fear of remembered places; grief.
+
+### 489. A habit learned from steps never taken (31 Dec 2026)
+
+**First guess, half right:** carried young ones got the joy of play for choosing "walk" without moving. Taken away alone, over 60 days the four carried children grew about as stuck as before.
+**The fault:** walking and climbing, chosen while carried, were credited with whatever came (milk, new places seen from her back), and dreamt over again in sleep.
+**Measured** (stuck.js: the same world from day 0, one run each; share of "east" in Tetevi's choices, 10-day means). As it was: day 90 41%, 100 47%, 110 51%, 120 52%, 130 58%, 140 89%. Mended: no walking direction ever led in any of the four to day 150. Stopped there, as the question was answered.
+**Also seen:** when one choice nears certainty the learning step for it nears nothing, so punishment cannot undo it. Entry 492's puzzlement loosens it in part. Fading what was learned by 18% a night (as synapses shrink over sleep in mice, de Vivo et al. 2017, abstract) made no clear difference in 60 days and is not built.
+**Not claimed:** that no brain can lock any more. One child, one world.
+
+### 492. "Why am I not able to go further?": a brain that expects (31 Dec 2026)
+
+**The owner's question** about Tetevi at the world's edge: could they ever think that? They could not: a brain learned only how good things turned out, never what to expect, so nothing could puzzle it.
+**Built** (--expect): a slow and a quick memory of what follows from each thing it does; when they part by more than chance it is puzzled, which it feels, and which loosens its choices. No rule about walls.
+**Measured** (wall.js: one grown ape, a learned habit of walking east held at strength B, a day against the end of the land, a life of walking behind it; one world). Keeps pushing east, without and with: B 8: 43% and 33%; 12: 92% and 40%; 16: 100% and 70%; 40: 100% and 100% (puzzled, but the habit wins). In ordinary life an ape is puzzled in under a tenth of its waking steps.
+**Two faults found on the way:** with each of the eight directions learned apart, "east" had too little history to be surprised by (walking is now one thing); and a step into the east or west end of the window landed on the same square, counted as a step and cost energy (mended).
+**Not claimed:** that it wonders why. It holds what follows from what, not causes. Whether it lives longer is not known.
+
+### 493. The invisible wall, and danger places left behind (31 Dec 2026)
+
+**The owner:** "valley has an ending, and outside it we count them as gone". True of hunters; hominins met a wall. The window follows the band (one ape set at the edge was back in the middle within a day), but gives up when apes stand near both sides.
+**Mended:** --walk-out: an ape that walks on has left, with the child it carries, and is listed by name, neither dead nor alive.
+**Found while reading:** when the window moved, remembered water and food moved with it but not danger places, nor where company was last seen, so apes shied from the wrong ground. Mended (a bug, no switch). Tests: tests/walk-out.test.js.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

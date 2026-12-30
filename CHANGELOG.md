@@ -4,6 +4,10 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
+- Fixed (entry 489): a carried young one was credited, rewarded and made to dream of walking and climbing its own body never did, until one habit could fill its brain (Tetevi walked east to her death). What its body did not do, it no longer learns from.
+- --expect (entry 492, on; the owner's idea): every brain also learns what usually follows from what it does, feels puzzled when that fails, and then decides less sharply. Shown on the page.
+- --walk-out (entry 493, on): an ape that walks beyond the land we watch has left it (gone, fate unknown; listed apart from deaths). Before, it stood against an invisible wall.
+- Fixed (entries 492, 493): a step into the east or west end of the window counted and cost as a step; danger places and the place company was last seen did not move with the window, so apes shied from the wrong ground after every move.
 - Fixed (entry 490): a lost child stopped feeling the pull to call the moment its mother died, unseen (and a mother likewise): the program was telling it. It now calls while it misses her, and is still only beside her body.
 - Fixed (entry 491): who dies in an outbreak follows the record: infants under 5 and those of 30 and over most, 5 to 15 hardly at all.
 - Fixed (entry 486): apes with stomachs remembered almost no place where they had eaten, because a meal was read off the energy, which comes hours later. What they swallow is what counts now.

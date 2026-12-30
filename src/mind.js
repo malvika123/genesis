@@ -80,6 +80,7 @@ for (let k = 3; k < 5; k++) INNER[SEEPT - IB + k] = 'where someone close is look
 INNER[TREEIN - IB] = 'being up off the ground, in a tree';
 INNER[TREEIN - IB + 1] = 'a thin limb swaying under it';
 INNER[DANGERIN - IB] = 'a place where it was frightened before';
+INNER[PUZZLEIN - IB] = 'things not going as it expected';
 for (let k = 0; k < NAC; k++)
   for (let q = 0; q < 3; q++) INNER[ACALL - IB + 3 * k + q] = 'hearing a ' + ['howl', 'roar', 'call of alarm', 'cry of distress'][k];
 function featName(i) {

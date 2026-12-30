@@ -27,7 +27,7 @@ return {
   watch: (a) => { sel = a; },
   body: (a) => ({ kg: bodyKg(a), size: bodySize(a) }),
   muscle: (a) => ({ kg: musKg(a), strength: strengthOf(a) }),
-  state: () => ({ killKg, eatKg, events, SIBS, WSTAT, firsts, DONE, WATCHN, WATCHB, TOGETHER, deaths, CROSSED, ag, tick, logs, fished, kills, maxGen, nLessons, over, water, deep, food, fruit, ROOT, TERM, pit, cave, poison, rock, salt, river }),
+  state: () => ({ killKg, eatKg, events, SIBS, WSTAT, firsts, DONE, WATCHN, WATCHB, TOGETHER, deaths, CROSSED, LEFT, ag, tick, logs, fished, kills, maxGen, nLessons, over, water, deep, food, fruit, ROOT, TERM, pit, cave, poison, rock, salt, river }),
   items: () => ({ soil, rotten, bodies: BODIES, ROOT, meatAt, stone, stick, flake, nut, pyrite, lying, nutCap, blowForceN, canBreak, FORMS, handfulFor, gripForceN, oneHandLiftKg, graspableHere, meansOf, takeBy, armReachM, cavityLitres, heapLitres, reposeAt, heldLitres, wallHolds, handAreaM2, clingKg }),
   talk: () => ({ received, absorb, SND, ambient, WSTAT, acoustics, hearWord, heardAs, spell, wordOf, choicesFor, SNDSTAT, BASE, GENSTAT, meaning, SAYN, HEARD, CALLS }),
   fire: () => ({ FIRE, SMOL, BURNT, COOK, fireStats, BURNING, dryness, fuelOf, ignite, pyrite }),

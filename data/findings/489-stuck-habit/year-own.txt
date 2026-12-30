@@ -1,0 +1,399 @@
+DAY 10 apes from x 46 to 61
+  Asori     41.0 carried 0.00 mean top 0.65 stuck 0.15 surest 11 e 38 w 75 most eat 0.13 
+  Koso      33.1 carried 0.00 mean top 0.68 stuck 0.16 surest 10 e 41 w 82 most N 0.13 
+  Sokori    31.9 carried 0.00 mean top 0.59 stuck 0.16 surest 9 e 46 w 72 most S 0.11 
+  Tetevi     1.4 carried 1.00 mean top 0.59 stuck 0.29 surest 7 e 100 w 100 most stay 0.23 | pushed by live -0 back -0 sleep -0
+  Oea        1.0 carried 1.00 mean top 0.56 stuck 0.27 surest 9 e 100 w 100 most climb 0.24 | pushed by live 0 back 0 sleep -0
+  Mama       6.4 carried 0.00 mean top 0.59 stuck 0.08 surest 13 e 64 w 82 most climb 0.13 
+  Madae      6.9 carried 0.00 mean top 0.66 stuck 0.16 surest 10 e 58 w 89 most climb 0.21 
+  Teae       2.3 carried 1.00 mean top 0.56 stuck 0.22 surest 9 e 100 w 100 most stay 0.18 | pushed by back -0 live -0 sleep -0
+  Miri       5.7 carried 0.00 mean top 0.57 stuck 0.09 surest 8 e 54 w 85 most N 0.15 
+  Tolu       2.2 carried 1.00 mean top 0.58 stuck 0.25 surest 8 e 100 w 100 most stay 0.21 | pushed by live -0 sleep 1 back -0
+  Aluni      7.0 carried 0.00 mean top 0.63 stuck 0.13 surest 13 e 50 w 55 most climb 0.16 
+  Ate       10.6 carried 0.00 mean top 0.47 stuck 0.12 surest 10 e 63 w 86 most climb 0.18 
+  Malu      11.6 carried 0.00 mean top 0.50 stuck 0.15 surest 9 e 59 w 77 most stay 0.15 
+  Masa      12.3 carried 0.00 mean top 0.50 stuck 0.08 surest 9 e 59 w 95 most climb 0.11 
+  Telu      19.4 carried 0.00 mean top 0.54 stuck 0.09 surest 8 e 48 w 81 most N 0.12 
+  Ramisa    28.7 carried 0.00 mean top 0.56 stuck 0.11 surest 9 e 40 w 84 most stay 0.16 
+  Rae       28.8 carried 0.00 mean top 0.64 stuck 0.23 surest 12 e 48 w 69 most stay 0.15 
+  Mirio     20.4 carried 0.00 mean top 0.56 stuck 0.08 surest 10 e 42 w 77 most climb 0.12 
+  Samira    19.9 carried 0.00 mean top 0.52 stuck 0.16 surest 12 e 58 w 83 most climb 0.15 
+  Miri      21.6 carried 0.00 mean top 0.59 stuck 0.14 surest 11 e 61 w 93 most eat 0.12 
+  Sote      15.9 carried 0.00 mean top 0.53 stuck 0.10 surest 11 e 54 w 100 most stay 0.16 
+  Sonani    20.3 carried 0.00 mean top 0.62 stuck 0.18 surest 11 e 65 w 89 most climb 0.17 
+  Ralu      30.9 carried 0.00 mean top 0.64 stuck 0.13 surest 12 e 46 w 77 most drink 0.13 
+  Kana      20.8 carried 0.00 mean top 0.58 stuck 0.17 surest 12 e 43 w 96 most climb 0.14 
+  Sorami    27.0 carried 0.00 mean top 0.63 stuck 0.11 surest 8 e 36 w 74 most drink 0.15 
+  kinds: Person 25 top 0.58 stuck 0.15 one-way 0 | Hare 5 top 0.35 stuck 0.00 one-way 0 | Giraffe 2 top 0.35 stuck 0.00 one-way 0 | Hipparion 2 top 0.27 stuck 0.00 one-way 0 | Pig 1 top 0.37 stuck 0.00 one-way 0 | Hippo 2 top 0.28 stuck 0.00 one-way 0 | Rhino 2 top 0.39 stuck 0.01 one-way 0 | Elephant 2 top 0.33 stuck 0.00 one-way 0 | Rhinocolobus 27 top 0.39 stuck 0.01 one-way 0 | Papio 33 top 0.29 stuck 0.00 one-way 0 | Theropithecus 129 top 0.33 stuck 0.00 one-way 0 | Hyena 48 top 0.38 stuck 0.01 one-way 0 | Leopard 46 top 0.41 stuck 0.02 one-way 0 | Sabre-tooth 13 top 0.37 stuck 0.01 one-way 0 | Dinofelis 13 top 0.37 stuck 0.00 one-way 0 | Homotherium 15 top 0.34 stuck 0.00 one-way 0 | Fish 46 top 0.30 stuck 0.00 one-way 0 | Antelope 287 top 0.32 stuck 0.00 one-way 0 | Buffalo 88 top 0.38 stuck 0.00 one-way 0
+DAY 20 apes from x 46 to 62
+  Koso      33.1 carried 0.00 mean top 0.58 stuck 0.08 surest 8 e 60 w 72 most eat 0.14 
+  Tetevi     1.4 carried 1.00 mean top 0.47 stuck 0.15 surest 7 e 100 w 100 most climb 0.15 | pushed by live 0 sleep -0
+  Oea        1.0 carried 1.00 mean top 0.46 stuck 0.15 surest 8 e 100 w 100 most climb 0.19 | pushed by live -0 sleep -0 back -0
+  Mama       6.4 carried 0.00 mean top 0.57 stuck 0.13 surest 14 e 84 w 96 most climb 0.17 
+  Madae      7.0 carried 0.00 mean top 0.57 stuck 0.08 surest 13 e 79 w 98 most climb 0.15 
+  Teae       2.3 carried 1.00 mean top 0.55 stuck 0.16 surest 7 e 100 w 100 most climb 0.16 | pushed by sleep -0 live 0 back -0
+  Tolu       2.2 carried 1.00 mean top 0.65 stuck 0.35 surest 8 e 100 w 100 most climb 0.31 | pushed by live 0 sleep -0
+  Ate       10.7 carried 0.00 mean top 0.46 stuck 0.06 surest 9 e 75 w 94 most climb 0.14 
+  Malu      11.7 carried 0.00 mean top 0.47 stuck 0.07 surest 9 e 69 w 98 most eat 0.14 
+  Masa      12.3 carried 0.00 mean top 0.50 stuck 0.07 surest 8 e 71 w 93 most climb 0.14 
+  Telu      19.5 carried 0.00 mean top 0.70 stuck 0.20 surest 11 e 50 w 79 most S 0.14 
+  Ramisa    28.7 carried 0.00 mean top 0.59 stuck 0.11 surest 11 e 49 w 83 most eat 0.30 
+  Rae       28.8 carried 0.00 mean top 0.65 stuck 0.15 surest 10 e 50 w 93 most eat 0.17 
+  Mirio     20.4 carried 0.00 mean top 0.56 stuck 0.06 surest 9 e 47 w 76 most eat 0.26 
+  Samira    19.9 carried 0.00 mean top 0.59 stuck 0.10 surest 10 e 48 w 96 most climb 0.15 
+  Sote      16.0 carried 0.00 mean top 0.56 stuck 0.10 surest 9 e 61 w 97 most stay 0.19 
+  Sonani    20.3 carried 0.00 mean top 0.65 stuck 0.29 surest 9 e 55 w 43 most stay 0.27 
+  Ralu      31.0 carried 0.00 mean top 0.60 stuck 0.08 surest 9 e 42 w 90 most stay 0.20 
+  Kana      20.8 carried 0.00 mean top 0.57 stuck 0.08 surest 8 e 55 w 98 most eat 0.23 
+  Aluni      7.0 carried 0.00 mean top 0.60 stuck 0.06 surest 12 e 73 w 91 most eat 0.22 
+  Sokori    31.9 carried 0.00 mean top 0.64 stuck 0.09 surest 10 e 46 w 84 most eat 0.17 
+  Sorami    27.0 carried 0.00 mean top 0.61 stuck 0.13 surest 10 e 43 w 87 most eat 0.28 
+  Asori     41.0 carried 0.00 mean top 0.61 stuck 0.09 surest 11 e 51 w 82 most eat 0.25 
+  Miri      21.7 carried 0.00 mean top 0.60 stuck 0.14 surest 11 e 52 w 96 most eat 0.14 
+  Miri       5.7 carried 0.00 mean top 0.55 stuck 0.06 surest 10 e 85 w 79 most drink 0.15 
+  kinds: Person 25 top 0.57 stuck 0.12 one-way 0 | Hare 3 top 0.34 stuck 0.00 one-way 0 | Giraffe 2 top 0.36 stuck 0.00 one-way 0 | Hipparion 2 top 0.24 stuck 0.00 one-way 0 | Pig 1 top 0.42 stuck 0.00 one-way 0 | Rhinocolobus 2 top 0.36 stuck 0.00 one-way 0 | Papio 27 top 0.32 stuck 0.00 one-way 0 | Theropithecus 51 top 0.32 stuck 0.00 one-way 0 | Hyena 39 top 0.41 stuck 0.02 one-way 0 | Fish 20 top 0.27 stuck 0.00 one-way 0 | Leopard 48 top 0.43 stuck 0.02 one-way 0 | Sabre-tooth 18 top 0.42 stuck 0.04 one-way 0 | Buffalo 63 top 0.42 stuck 0.00 one-way 0 | Dinofelis 12 top 0.36 stuck 0.00 one-way 0 | Homotherium 8 top 0.38 stuck 0.02 one-way 0 | Antelope 190 top 0.37 stuck 0.00 one-way 0 | Hippo 2 top 0.31 stuck 0.00 one-way 0
+DAY 30 apes from x 44 to 80
+  Asori     41.1 carried 0.00 mean top 0.66 stuck 0.11 surest 8 e 62 w 98 most eat 0.27 
+  Koso      33.1 carried 0.00 mean top 0.66 stuck 0.11 surest 8 e 63 w 89 most climb 0.14 
+  Sokori    31.9 carried 0.00 mean top 0.60 stuck 0.08 surest 9 e 47 w 76 most eat 0.13 
+  Tetevi     1.5 carried 1.00 mean top 0.63 stuck 0.27 surest 8 e 100 w 100 most climb 0.27 | pushed by live 0 sleep -0
+  Oea        1.0 carried 1.00 mean top 0.41 stuck 0.08 surest 8 e 100 w 100 most stay 0.16 | pushed by live -1 sleep 0
+  Mama       6.5 carried 0.00 mean top 0.51 stuck 0.09 surest 7 e 99 w 94 most drink 0.23 
+  Madae      7.0 carried 0.00 mean top 0.55 stuck 0.06 surest 9 e 84 w 100 most drink 0.27 
+  Teae       2.4 carried 1.00 mean top 0.72 stuck 0.42 surest 8 e 100 w 100 most climb 0.37 | pushed by live 0 sleep -0
+  Tolu       2.2 carried 1.00 mean top 0.61 stuck 0.27 surest 9 e 100 w 100 most climb 0.25 | pushed by sleep -0 live -0 back -0
+  Aluni      7.0 carried 0.00 mean top 0.68 stuck 0.11 surest 13 e 80 w 70 most drink 0.26 
+  Ate       10.7 carried 0.00 mean top 0.58 stuck 0.11 surest 8 e 78 w 95 most stay 0.21 
+  Malu      11.7 carried 0.00 mean top 0.61 stuck 0.09 surest 10 e 72 w 97 most stay 0.22 
+  Masa      12.3 carried 0.00 mean top 0.50 stuck 0.07 surest 7 e 75 w 97 most drink 0.19 
+  Telu      19.5 carried 0.00 mean top 0.47 stuck 0.05 surest 9 e 58 w 83 most eat 0.15 
+  Ramisa    28.7 carried 0.00 mean top 0.59 stuck 0.10 surest 9 e 53 w 99 most eat 0.27 
+  Rae       28.8 carried 0.00 mean top 0.64 stuck 0.10 surest 9 e 50 w 98 most eat 0.17 
+  Mirio     20.4 carried 0.00 mean top 0.62 stuck 0.10 surest 10 e 51 w 99 most eat 0.24 
+  Samira    20.0 carried 0.00 mean top 0.54 stuck 0.08 surest 9 e 57 w 94 most drink 0.17 
+  Miri      21.7 carried 0.00 mean top 0.60 stuck 0.09 surest 9 e 45 w 98 most eat 0.15 
+  Sote      16.0 carried 0.00 mean top 0.69 stuck 0.13 surest 10 e 45 w 96 most drink 0.14 
+  Sonani    20.3 carried 0.00 mean top 0.64 stuck 0.10 surest 11 e 57 w 66 most stay 0.19 
+  Ralu      31.0 carried 0.00 mean top 0.61 stuck 0.07 surest 8 e 47 w 99 most eat 0.20 
+  Kana      20.9 carried 0.00 mean top 0.54 stuck 0.05 surest 10 e 66 w 93 most eat 0.25 
+  Sorami    27.0 carried 0.00 mean top 0.64 stuck 0.13 surest 10 e 44 w 71 most eat 0.24 
+  Miri       5.8 carried 0.00 mean top 0.55 stuck 0.03 surest 8 e 85 w 97 most drink 0.24 
+  kinds: Person 25 top 0.59 stuck 0.12 one-way 0 | Hare 3 top 0.34 stuck 0.00 one-way 0 | Giraffe 2 top 0.33 stuck 0.00 one-way 0 | Hipparion 2 top 0.20 stuck 0.00 one-way 0 | Pig 1 top 0.39 stuck 0.00 one-way 0 | Hippo 2 top 0.30 stuck 0.00 one-way 0 | Rhinocolobus 2 top 0.39 stuck 0.00 one-way 0 | Papio 20 top 0.30 stuck 0.00 one-way 0 | Theropithecus 45 top 0.32 stuck 0.00 one-way 0 | Hyena 45 top 0.34 stuck 0.00 one-way 0 | Leopard 40 top 0.35 stuck 0.00 one-way 0 | Sabre-tooth 10 top 0.34 stuck 0.00 one-way 0 | Dinofelis 9 top 0.32 stuck 0.00 one-way 0 | Fish 11 top 0.29 stuck 0.00 one-way 0 | Homotherium 12 top 0.31 stuck 0.00 one-way 0 | Antelope 373 top 0.31 stuck 0.00 one-way 0 | Buffalo 68 top 0.35 stuck 0.00 one-way 0
+DAY 40 apes from x 43 to 70
+  Asori     41.1 carried 0.00 mean top 0.68 stuck 0.20 surest 11 e 65 w 63 most eat 0.30 
+  Koso      33.1 carried 0.00 mean top 0.68 stuck 0.14 surest 10 e 47 w 99 most eat 0.11 
+  Sokori    32.0 carried 0.00 mean top 0.60 stuck 0.07 surest 9 e 42 w 100 most climb 0.14 
+  Tetevi     1.5 carried 1.00 mean top 0.65 stuck 0.40 surest 7 e 100 w 100 most climb 0.32 | pushed by live 0 sleep -0 back 0
+  Oea        1.1 carried 1.00 mean top 0.42 stuck 0.11 surest 6 e 100 w 100 most stay 0.16 | pushed by live -0 sleep 0 back 0
+  Madae      7.0 carried 0.00 mean top 0.60 stuck 0.06 surest 9 e 85 w 95 most drink 0.34 
+  Teae       2.4 carried 1.00 mean top 0.62 stuck 0.30 surest 8 e 100 w 100 most climb 0.31 | pushed by live 0 sleep -0
+  Miri       5.8 carried 0.00 mean top 0.59 stuck 0.07 surest 14 e 87 w 100 most drink 0.30 
+  Aluni      7.0 carried 0.00 mean top 0.66 stuck 0.12 surest 15 e 92 w 98 most drink 0.37 
+  Ate       10.7 carried 0.00 mean top 0.54 stuck 0.10 surest 11 e 74 w 75 most drink 0.16 
+  Malu      11.7 carried 0.00 mean top 0.48 stuck 0.04 surest 9 e 76 w 100 most drink 0.24 
+  Telu      19.5 carried 0.00 mean top 0.51 stuck 0.03 surest 9 e 53 w 92 most eat 0.11 
+  Rae       28.8 carried 0.00 mean top 0.65 stuck 0.14 surest 10 e 48 w 87 most mate 0.19 
+  Mirio     20.4 carried 0.00 mean top 0.62 stuck 0.08 surest 9 e 58 w 74 most eat 0.32 
+  Samira    20.0 carried 0.00 mean top 0.54 stuck 0.05 surest 9 e 74 w 93 most drink 0.25 
+  Miri      21.7 carried 0.00 mean top 0.63 stuck 0.08 surest 11 e 46 w 97 most eat 0.14 
+  Sote      16.0 carried 0.00 mean top 0.63 stuck 0.07 surest 10 e 63 w 100 most drink 0.30 
+  Sonani    20.4 carried 0.00 mean top 0.65 stuck 0.09 surest 10 e 56 w 97 most mate 0.26 
+  Ralu      31.0 carried 0.00 mean top 0.60 stuck 0.10 surest 10 e 41 w 100 most drink 0.19 
+  Kana      20.9 carried 0.00 mean top 0.52 stuck 0.05 surest 9 e 70 w 94 most drink 0.28 
+  Ramisa    28.7 carried 0.00 mean top 0.54 stuck 0.08 surest 7 e 58 w 99 most eat 0.24 
+  Masa      12.4 carried 0.00 mean top 0.43 stuck 0.02 surest 7 e 74 w 100 most drink 0.27 
+  Sorami    27.1 carried 0.00 mean top 0.65 stuck 0.12 surest 10 e 56 w 99 most eat 0.29 
+  Tolu       2.3 carried 1.00 mean top 0.62 stuck 0.27 surest 6 e 100 w 100 most climb 0.26 | pushed by live 0 sleep -0 back 0
+  Mama       6.5 carried 0.00 mean top 0.37 stuck 0.00 surest 3 e 98 w 98 most drink 0.22 
+  kinds: Person 25 top 0.58 stuck 0.11 one-way 0 | Hare 1 top 0.39 stuck 0.00 one-way 0 | Giraffe 2 top 0.32 stuck 0.00 one-way 0 | Hipparion 2 top 0.21 stuck 0.01 one-way 0 | Pig 1 top 0.31 stuck 0.00 one-way 0 | Hippo 1 top 0.34 stuck 0.00 one-way 0 | Papio 18 top 0.31 stuck 0.00 one-way 0 | Theropithecus 26 top 0.34 stuck 0.00 one-way 0 | Hyena 47 top 0.35 stuck 0.00 one-way 0 | Leopard 42 top 0.35 stuck 0.00 one-way 0 | Fish 1 top 0.33 stuck 0.00 one-way 0 | Sabre-tooth 9 top 0.32 stuck 0.00 one-way 0 | Homotherium 15 top 0.32 stuck 0.00 one-way 0 | Antelope 340 top 0.30 stuck 0.00 one-way 0 | Buffalo 88 top 0.34 stuck 0.00 one-way 0 | Dinofelis 12 top 0.32 stuck 0.00 one-way 0
+DAY 50 apes from x 40 to 69
+  Asori     41.1 carried 0.00 mean top 0.61 stuck 0.07 surest 9 e 47 w 95 most mate 0.32 
+  Koso      33.2 carried 0.00 mean top 0.57 stuck 0.06 surest 10 e 72 w 100 most drink 0.27 
+  Sokori    32.0 carried 0.00 mean top 0.57 stuck 0.08 surest 12 e 47 w 94 most stay 0.20 
+  Tetevi     1.5 carried 1.00 mean top 0.59 stuck 0.30 surest 9 e 100 w 100 most climb 0.21 | pushed by live -0 sleep -0
+  Oea        1.1 carried 1.00 mean top 0.45 stuck 0.14 surest 8 e 100 w 100 most climb 0.18 | pushed by live -0 sleep -0 back 0
+  Mama       6.5 carried 0.00 mean top 0.40 stuck 0.00 surest 3 e 88 w 99 most drink 0.29 
+  Madae      7.0 carried 0.00 mean top 0.58 stuck 0.07 surest 15 e 83 w 100 most drink 0.26 
+  Miri       5.8 carried 0.00 mean top 0.59 stuck 0.06 surest 10 e 78 w 97 most drink 0.31 
+  Aluni      7.1 carried 0.00 mean top 0.66 stuck 0.07 surest 11 e 86 w 96 most drink 0.46 
+  Malu      11.7 carried 0.00 mean top 0.58 stuck 0.02 surest 7 e 63 w 100 most drink 0.43 
+  Masa      12.4 carried 0.00 mean top 0.61 stuck 0.03 surest 5 e 79 w 100 most drink 0.39 
+  Telu      19.5 carried 0.00 mean top 0.59 stuck 0.07 surest 7 e 43 w 86 most stay 0.12 
+  Ramisa    28.8 carried 0.00 mean top 0.53 stuck 0.07 surest 10 e 56 w 73 most eat 0.23 
+  Rae       28.9 carried 0.00 mean top 0.53 stuck 0.06 surest 9 e 43 w 99 most drink 0.16 
+  Mirio     20.5 carried 0.00 mean top 0.60 stuck 0.05 surest 10 e 63 w 96 most drink 0.34 
+  Samira    20.0 carried 0.00 mean top 0.63 stuck 0.02 surest 9 e 73 w 99 most drink 0.51 
+  Miri      21.7 carried 0.00 mean top 0.59 stuck 0.04 surest 9 e 49 w 100 most drink 0.31 
+  Sote      16.0 carried 0.00 mean top 0.50 stuck 0.09 surest 11 e 59 w 95 most drink 0.25 
+  Sonani    20.4 carried 0.00 mean top 0.57 stuck 0.04 surest 7 e 84 w 92 most eat 0.21 
+  Ralu      31.0 carried 0.00 mean top 0.62 stuck 0.08 surest 10 e 34 w 96 most drink 0.30 
+  Kana      20.9 carried 0.00 mean top 0.54 stuck 0.02 surest 9 e 75 w 92 most drink 0.28 
+  Ate       10.7 carried 0.00 mean top 0.50 stuck 0.06 surest 10 e 76 w 99 most drink 0.27 
+  Tolu       2.3 carried 1.00 mean top 0.62 stuck 0.25 surest 7 e 100 w 100 most climb 0.26 | pushed by live -0 sleep -0
+  Teae       2.4 carried 1.00 mean top 0.56 stuck 0.19 surest 8 e 100 w 100 most climb 0.23 | pushed by live 0 sleep -0
+  Sorami    27.1 carried 0.00 mean top 0.60 stuck 0.07 surest 8 e 65 w 100 most eat 0.30 
+  kinds: Person 25 top 0.57 stuck 0.08 one-way 0 | Giraffe 2 top 0.31 stuck 0.00 one-way 0 | Pig 1 top 0.34 stuck 0.00 one-way 0 | Hippo 1 top 0.35 stuck 0.00 one-way 0 | Papio 11 top 0.33 stuck 0.00 one-way 0 | Theropithecus 18 top 0.41 stuck 0.01 one-way 0 | Leopard 47 top 0.43 stuck 0.03 one-way 0 | Hyena 41 top 0.37 stuck 0.00 one-way 0 | Dinofelis 8 top 0.41 stuck 0.04 one-way 0 | Homotherium 9 top 0.36 stuck 0.01 one-way 0 | Antelope 150 top 0.36 stuck 0.00 one-way 0 | Buffalo 70 top 0.42 stuck 0.00 one-way 0 | Sabre-tooth 10 top 0.36 stuck 0.00 one-way 0
+DAY 60 apes from x 35 to 60
+  Asori     41.2 carried 0.00 mean top 0.61 stuck 0.07 surest 9 e 43 w 88 most drink 0.29 
+  Koso      33.2 carried 0.00 mean top 0.61 stuck 0.12 surest 11 e 57 w 100 most drink 0.30 
+  Sokori    32.0 carried 0.00 mean top 0.64 stuck 0.07 surest 9 e 40 w 99 most stay 0.23 
+  Tetevi     1.5 carried 1.00 mean top 0.65 stuck 0.38 surest 7 e 100 w 100 most climb 0.34 | pushed by sleep -0 live 0 back 0
+  Mama       6.6 carried 0.00 mean top 0.52 stuck 0.00 surest 3 e 60 w 98 most drink 0.46 
+  Madae      7.1 carried 0.00 mean top 0.61 stuck 0.06 surest 11 e 77 w 100 most drink 0.42 
+  Teae       2.5 carried 1.00 mean top 0.59 stuck 0.11 surest 7 e 100 w 100 most sleep 0.31 | pushed by sleep 2 live 0 back 1
+  Miri       5.8 carried 0.00 mean top 0.66 stuck 0.12 surest 16 e 61 w 100 most drink 0.33 
+  Aluni      7.1 carried 0.00 mean top 0.69 stuck 0.08 surest 12 e 70 w 100 most drink 0.44 
+  Ate       10.8 carried 0.00 mean top 0.53 stuck 0.02 surest 6 e 69 w 98 most drink 0.39 
+  Malu      11.8 carried 0.00 mean top 0.56 stuck 0.03 surest 9 e 43 w 99 most drink 0.30 
+  Masa      12.4 carried 0.00 mean top 0.62 stuck 0.03 surest 9 e 70 w 100 most drink 0.47 
+  Telu      19.6 carried 0.00 mean top 0.56 stuck 0.12 surest 8 e 38 w 100 most eat 0.17 
+  Ramisa    28.8 carried 0.00 mean top 0.56 stuck 0.06 surest 10 e 39 w 90 most drink 0.26 
+  Miri      21.8 carried 0.00 mean top 0.68 stuck 0.09 surest 11 e 40 w 97 most eat 0.24 
+  Sonani    20.4 carried 0.00 mean top 0.64 stuck 0.04 surest 8 e 69 w 94 most eat 0.25 
+  Ralu      31.1 carried 0.00 mean top 0.65 stuck 0.13 surest 11 e 52 w 98 most drink 0.25 
+  Sorami    27.1 carried 0.00 mean top 0.65 stuck 0.12 surest 9 e 65 w 99 most drink 0.25 
+  Rae       28.9 carried 0.00 mean top 0.53 stuck 0.06 surest 7 e 48 w 91 most eat 0.18 
+  Tolu       2.3 carried 1.00 mean top 0.68 stuck 0.30 surest 7 e 100 w 100 most sleep 0.25 | pushed by live 1 sleep -0 back -0
+  Mirio     20.5 carried 0.00 mean top 0.66 stuck 0.05 surest 7 e 53 w 98 most drink 0.42 
+  Kana      21.0 carried 0.00 mean top 0.56 stuck 0.02 surest 6 e 70 w 100 most drink 0.35 
+  Oea        1.1 carried 1.00 mean top 0.36 stuck 0.08 surest 6 e 100 w 100 most stay 0.15 | pushed by live -1 sleep 0 back -0
+  Samira    20.0 carried 0.00 mean top 0.64 stuck 0.01 surest 6 e 47 w 100 most drink 0.54 
+  Sote      16.1 carried 0.00 mean top 0.59 stuck 0.08 surest 9 e 29 w 99 most drink 0.37 
+  kinds: Person 25 top 0.60 stuck 0.09 one-way 0 | Giraffe 2 top 0.32 stuck 0.00 one-way 0 | Pig 1 top 0.45 stuck 0.00 one-way 0 | Papio 4 top 0.27 stuck 0.00 one-way 0 | Theropithecus 15 top 0.38 stuck 0.00 one-way 0 | Hyena 43 top 0.40 stuck 0.03 one-way 0 | Leopard 57 top 0.40 stuck 0.03 one-way 0 | Sabre-tooth 9 top 0.37 stuck 0.04 one-way 0 | Dinofelis 11 top 0.36 stuck 0.01 one-way 0 | Buffalo 53 top 0.35 stuck 0.00 one-way 0 | Antelope 270 top 0.29 stuck 0.00 one-way 0 | Homotherium 12 top 0.35 stuck 0.01 one-way 0 | Hippo 1 top 0.32 stuck 0.00 one-way 0
+DAY 70 apes from x 38 to 58
+  Asori     41.2 carried 0.00 mean top 0.67 stuck 0.10 surest 9 e 44 w 99 most eat 0.45 
+  Koso      33.2 carried 0.00 mean top 0.54 stuck 0.08 surest 9 e 40 w 100 most drink 0.18 
+  Sokori    32.1 carried 0.00 mean top 0.57 stuck 0.06 surest 9 e 19 w 98 most drink 0.18 
+  Tetevi     1.6 carried 1.00 mean top 0.67 stuck 0.34 surest 7 e 100 w 100 most climb 0.28 | pushed by live -0 sleep -0 back -0
+  Oea        1.1 carried 1.00 mean top 0.51 stuck 0.19 surest 8 e 100 w 100 most climb 0.22 | pushed by live -0 sleep -0 back -0
+  Mama       6.6 carried 0.00 mean top 0.56 stuck 0.02 surest 6 e 68 w 98 most drink 0.45 
+  Madae      7.1 carried 0.00 mean top 0.67 stuck 0.09 surest 11 e 81 w 100 most drink 0.41 
+  Miri       5.9 carried 0.00 mean top 0.62 stuck 0.06 surest 8 e 51 w 92 most eat 0.32 
+  Tolu       2.4 carried 1.00 mean top 0.79 stuck 0.33 surest 6 e 100 w 100 most climb 0.32 | pushed by sleep -0 live -0 back -0
+  Aluni      7.1 carried 0.00 mean top 0.70 stuck 0.07 surest 11 e 53 w 100 most drink 0.51 
+  Ate       10.8 carried 0.00 mean top 0.61 stuck 0.09 surest 9 e 62 w 98 most drink 0.36 
+  Malu      11.8 carried 0.00 mean top 0.63 stuck 0.06 surest 10 e 21 w 98 most drink 0.35 
+  Masa      12.4 carried 0.00 mean top 0.61 stuck 0.04 surest 8 e 68 w 100 most drink 0.44 
+  Telu      19.6 carried 0.00 mean top 0.66 stuck 0.09 surest 10 e 45 w 97 most eat 0.50 
+  Ramisa    28.8 carried 0.00 mean top 0.67 stuck 0.14 surest 10 e 32 w 100 most eat 0.34 
+  Rae       28.9 carried 0.00 mean top 0.56 stuck 0.06 surest 9 e 36 w 98 most drink 0.17 
+  Mirio     20.5 carried 0.00 mean top 0.67 stuck 0.11 surest 9 e 42 w 92 most eat 0.34 
+  Samira    20.1 carried 0.00 mean top 0.63 stuck 0.01 surest 3 e 44 w 98 most drink 0.55 
+  Sote      16.1 carried 0.00 mean top 0.60 stuck 0.06 surest 11 e 49 w 98 most eat 0.31 
+  Sonani    20.4 carried 0.00 mean top 0.71 stuck 0.17 surest 12 e 47 w 99 most mate 0.35 
+  Ralu      31.1 carried 0.00 mean top 0.61 stuck 0.09 surest 8 e 34 w 100 most drink 0.32 
+  Kana      21.0 carried 0.00 mean top 0.63 stuck 0.04 surest 6 e 56 w 100 most drink 0.40 
+  Sorami    27.1 carried 0.00 mean top 0.62 stuck 0.09 surest 8 e 42 w 97 most drink 0.29 
+  Miri      21.8 carried 0.00 mean top 0.68 stuck 0.11 surest 8 e 57 w 95 most eat 0.26 
+  Teae       2.5 carried 1.00 mean top 0.74 stuck 0.22 surest 9 e 100 w 100 most sleep 0.36 | pushed by sleep 1 live -0 back -0
+  kinds: Person 25 top 0.64 stuck 0.11 one-way 0 | Giraffe 1 top 0.31 stuck 0.00 one-way 0 | Pig 1 top 0.31 stuck 0.00 one-way 0 | Hippo 1 top 0.33 stuck 0.00 one-way 0 | Theropithecus 8 top 0.33 stuck 0.00 one-way 0 | Hyena 55 top 0.37 stuck 0.02 one-way 0 | Leopard 45 top 0.35 stuck 0.00 one-way 0 | Homotherium 17 top 0.39 stuck 0.03 one-way 0 | Dinofelis 13 top 0.33 stuck 0.00 one-way 0 | Buffalo 81 top 0.36 stuck 0.00 one-way 0 | Antelope 258 top 0.30 stuck 0.00 one-way 0 | Sabre-tooth 16 top 0.37 stuck 0.01 one-way 0
+DAY 80 apes from x 31 to 58
+  Asori     41.2 carried 0.00 mean top 0.65 stuck 0.08 surest 10 e 35 w 43 most eat 0.44 
+  Koso      33.3 carried 0.00 mean top 0.54 stuck 0.06 surest 8 e 53 w 97 most eat 0.35 
+  Sokori    32.1 carried 0.00 mean top 0.51 stuck 0.06 surest 8 e 35 w 100 most eat 0.31 
+  Tetevi     1.6 carried 1.00 mean top 0.69 stuck 0.51 surest 7 e 100 w 100 most climb 0.38 | pushed by live 0 sleep -0 back -0
+  Mama       6.6 carried 0.00 mean top 0.58 stuck 0.07 surest 5 e 65 w 100 most drink 0.40 
+  Madae      7.1 carried 0.00 mean top 0.69 stuck 0.09 surest 12 e 61 w 98 most drink 0.46 
+  Teae       2.5 carried 1.00 mean top 0.81 stuck 0.21 surest 6 e 100 w 100 most sleep 0.52 | pushed by live -3 sleep 1 back -0
+  Miri       5.9 carried 0.00 mean top 0.64 stuck 0.05 surest 7 e 58 w 98 most eat 0.46 
+  Aluni      7.2 carried 0.00 mean top 0.66 stuck 0.09 surest 10 e 57 w 100 most drink 0.42 
+  Ate       10.8 carried 0.00 mean top 0.61 stuck 0.06 surest 6 e 31 w 99 most drink 0.41 
+  Malu      11.8 carried 0.00 mean top 0.60 stuck 0.09 surest 10 e 32 w 95 most eat 0.24 
+  Masa      12.5 carried 0.00 mean top 0.62 stuck 0.04 surest 8 e 62 w 100 most drink 0.48 
+  Telu      19.6 carried 0.00 mean top 0.60 stuck 0.05 surest 8 e 60 w 98 most eat 0.49 
+  Ramisa    28.9 carried 0.00 mean top 0.68 stuck 0.15 surest 14 e 21 w 81 most eat 0.56 
+  Rae       29.0 carried 0.00 mean top 0.55 stuck 0.08 surest 11 e 32 w 80 most eat 0.36 
+  Mirio     20.6 carried 0.00 mean top 0.71 stuck 0.18 surest 10 e 36 w 100 most eat 0.46 
+  Miri      21.8 carried 0.00 mean top 0.56 stuck 0.10 surest 10 e 55 w 99 most eat 0.23 
+  Sote      16.1 carried 0.00 mean top 0.68 stuck 0.11 surest 7 e 74 w 95 most eat 0.60 
+  Sonani    20.5 carried 0.00 mean top 0.68 stuck 0.14 surest 10 e 42 w 98 most eat 0.47 
+  Ralu      31.1 carried 0.00 mean top 0.54 stuck 0.04 surest 7 e 37 w 99 most eat 0.38 
+  Kana      21.0 carried 0.00 mean top 0.60 stuck 0.05 surest 10 e 36 w 100 most drink 0.33 
+  Oea        1.2 carried 1.00 mean top 0.53 stuck 0.30 surest 7 e 100 w 100 most climb 0.25 | pushed by live -0 sleep -0 back -0
+  Tolu       2.4 carried 1.00 mean top 0.75 stuck 0.20 surest 6 e 100 w 100 most sleep 0.40 | pushed by live -1 sleep 1 back 1
+  Sorami    27.2 carried 0.00 mean top 0.61 stuck 0.07 surest 9 e 37 w 100 most eat 0.35 
+  Samira    20.1 carried 0.00 mean top 0.45 stuck 0.00 surest 3 e 54 w 100 most drink 0.26 
+  kinds: Person 25 top 0.62 stuck 0.11 one-way 0 | Pig 1 top 0.19 stuck 0.00 one-way 0 | Hippo 1 top 0.36 stuck 0.00 one-way 0 | Theropithecus 4 top 0.32 stuck 0.00 one-way 0 | Hyena 37 top 0.41 stuck 0.05 one-way 0 | Leopard 41 top 0.40 stuck 0.00 one-way 0 | Dinofelis 8 top 0.36 stuck 0.01 one-way 0 | Sabre-tooth 13 top 0.37 stuck 0.00 one-way 0 | Homotherium 12 top 0.36 stuck 0.00 one-way 0 | Buffalo 64 top 0.42 stuck 0.00 one-way 0 | Antelope 165 top 0.36 stuck 0.00 one-way 0
+DAY 90 apes from x 40 to 64
+  Koso      33.3 carried 0.00 mean top 0.61 stuck 0.07 surest 6 e 56 w 94 most eat 0.43 
+  Sokori    32.1 carried 0.00 mean top 0.55 stuck 0.10 surest 11 e 33 w 76 most eat 0.37 
+  Tetevi     1.6 carried 1.00 mean top 0.74 stuck 0.43 surest 8 e 100 w 100 most climb 0.42 | pushed by live -0 sleep -0
+  Oea        1.2 carried 1.00 mean top 0.43 stuck 0.13 surest 9 e 100 w 100 most stay 0.21 | pushed by live -1 sleep 2
+  Mama       6.6 carried 0.00 mean top 0.55 stuck 0.08 surest 11 e 94 w 96 most drink 0.36 
+  Teae       2.5 carried 1.00 mean top 0.76 stuck 0.12 surest 5 e 100 w 100 most sleep 0.55 | pushed by live -0 sleep 0
+  Miri       5.9 carried 0.00 mean top 0.64 stuck 0.07 surest 8 e 54 w 76 most eat 0.45 
+  Aluni      7.2 carried 0.00 mean top 0.69 stuck 0.12 surest 12 e 54 w 81 most drink 0.39 
+  Malu      11.9 carried 0.00 mean top 0.59 stuck 0.03 surest 8 e 46 w 77 most eat 0.22 
+  Masa      12.5 carried 0.00 mean top 0.53 stuck 0.04 surest 12 e 59 w 100 most drink 0.34 
+  Telu      19.7 carried 0.00 mean top 0.64 stuck 0.10 surest 10 e 44 w 70 most eat 0.41 
+  Ramisa    28.9 carried 0.00 mean top 0.65 stuck 0.17 surest 12 e 10 w 92 most eat 0.49 
+  Rae       29.0 carried 0.00 mean top 0.58 stuck 0.15 surest 13 e 27 w 90 most eat 0.42 
+  Mirio     20.6 carried 0.00 mean top 0.68 stuck 0.12 surest 10 e 28 w 98 most eat 0.36 
+  Samira    20.1 carried 0.00 mean top 0.46 stuck 0.00 surest 3 e 72 w 98 most drink 0.23 
+  Miri      21.9 carried 0.00 mean top 0.57 stuck 0.06 surest 9 e 39 w 100 most eat 0.28 
+  Sonani    20.5 carried 0.00 mean top 0.69 stuck 0.28 surest 12 e 37 w 97 most eat 0.55 
+  Ralu      31.1 carried 0.00 mean top 0.60 stuck 0.16 surest 12 e 28 w 99 most eat 0.49 
+  Kana      21.0 carried 0.00 mean top 0.64 stuck 0.07 surest 10 e 41 w 91 most eat 0.32 
+  Sorami    27.2 carried 0.00 mean top 0.71 stuck 0.19 surest 14 e 25 w 94 most eat 0.50 
+  Ate       10.9 carried 0.00 mean top 0.50 stuck 0.04 surest 10 e 39 w 93 most drink 0.28 
+  Asori     41.2 carried 0.00 mean top 0.63 stuck 0.16 surest 8 e 30 w 100 most eat 0.54 
+  Madae      7.2 carried 0.00 mean top 0.65 stuck 0.07 surest 8 e 78 w 100 most drink 0.45 
+  Tolu       2.4 carried 1.00 mean top 0.65 stuck 0.06 surest 5 e 100 w 100 most sleep 0.55 | pushed by live -1 sleep 0
+  Sote      16.2 carried 0.00 mean top 0.51 stuck 0.01 surest 5 e 89 w 99 most eat 0.42 
+  kinds: Person 25 top 0.61 stuck 0.11 one-way 0 | Pig 1 top 0.20 stuck 0.00 one-way 0 | Theropithecus 1 top 0.28 stuck 0.00 one-way 0 | Hyena 40 top 0.34 stuck 0.00 one-way 0 | Leopard 35 top 0.37 stuck 0.02 one-way 0 | Homotherium 5 top 0.31 stuck 0.00 one-way 0 | Dinofelis 4 top 0.33 stuck 0.00 one-way 0 | Sabre-tooth 7 top 0.32 stuck 0.00 one-way 0 | Antelope 236 top 0.30 stuck 0.00 one-way 0 | Buffalo 53 top 0.36 stuck 0.00 one-way 0
+DAY 100 apes from x 41 to 58
+  Asori     41.3 carried 0.00 mean top 0.71 stuck 0.25 surest 12 e 17 w 63 most eat 0.62 
+  Tetevi     1.6 carried 1.00 mean top 0.63 stuck 0.26 surest 8 e 100 w 100 most climb 0.29 | pushed by live 0 sleep -0
+  Oea        1.2 carried 1.00 mean top 0.39 stuck 0.07 surest 7 e 100 w 100 most stay 0.23 | pushed by live -1 sleep 1
+  Mama       6.7 carried 0.00 mean top 0.58 stuck 0.06 surest 8 e 81 w 95 most drink 0.38 
+  Madae      7.2 carried 0.00 mean top 0.63 stuck 0.07 surest 9 e 64 w 98 most drink 0.42 
+  Miri       6.0 carried 0.00 mean top 0.63 stuck 0.12 surest 8 e 47 w 97 most eat 0.49 
+  Tolu       2.4 carried 1.00 mean top 0.64 stuck 0.08 surest 6 e 100 w 100 most sleep 0.53 | pushed by live -1 sleep 1
+  Aluni      7.2 carried 0.00 mean top 0.66 stuck 0.07 surest 10 e 58 w 65 most eat 0.35 
+  Masa      12.5 carried 0.00 mean top 0.62 stuck 0.05 surest 8 e 46 w 100 most drink 0.37 
+  Telu      19.7 carried 0.00 mean top 0.61 stuck 0.07 surest 6 e 36 w 86 most eat 0.39 
+  Rae       29.0 carried 0.00 mean top 0.63 stuck 0.17 surest 11 e 26 w 97 most eat 0.50 
+  Mirio     20.6 carried 0.00 mean top 0.65 stuck 0.13 surest 10 e 19 w 98 most eat 0.45 
+  Miri      21.9 carried 0.00 mean top 0.58 stuck 0.09 surest 8 e 37 w 98 most eat 0.37 
+  Sote      16.2 carried 0.00 mean top 0.58 stuck 0.02 surest 4 e 57 w 98 most mate 0.31 
+  Sonani    20.5 carried 0.00 mean top 0.68 stuck 0.09 surest 9 e 33 w 98 most eat 0.49 
+  Ralu      31.2 carried 0.00 mean top 0.64 stuck 0.13 surest 11 e 23 w 91 most eat 0.54 
+  Sorami    27.2 carried 0.00 mean top 0.67 stuck 0.14 surest 12 e 13 w 87 most eat 0.49 
+  Teae       2.6 carried 1.00 mean top 0.76 stuck 0.13 surest 6 e 100 w 100 most sleep 0.52 | pushed by sleep 0 live -0
+  Ramisa    28.9 carried 0.00 mean top 0.82 stuck 0.44 surest 16 e 4 w 88 most eat 0.71 
+  Sokori    32.1 carried 0.00 mean top 0.48 stuck 0.06 surest 5 e 33 w 96 most eat 0.34 
+  Malu      11.9 carried 0.00 mean top 0.51 stuck 0.01 surest 5 e 37 w 100 most eat 0.29 
+  Kana      21.1 carried 0.00 mean top 0.59 stuck 0.08 surest 8 e 25 w 92 most eat 0.38 
+  Ate       10.9 carried 0.00 mean top 0.52 stuck 0.03 surest 10 e 49 w 100 most drink 0.28 
+  Samira    20.2 carried 0.00 mean top 0.47 stuck 0.00 surest 5 e 80 w 50 most strike 0.31 
+  kinds: Person 24 top 0.61 stuck 0.11 one-way 0 | Pig 1 top 0.18 stuck 0.00 one-way 0 | Theropithecus 1 top 0.24 stuck 0.00 one-way 0 | Hyena 44 top 0.37 stuck 0.01 one-way 0 | Dinofelis 14 top 0.40 stuck 0.05 one-way 0 | Leopard 30 top 0.35 stuck 0.00 one-way 0 | Sabre-tooth 6 top 0.34 stuck 0.01 one-way 0 | Homotherium 10 top 0.33 stuck 0.00 one-way 0 | Buffalo 55 top 0.36 stuck 0.00 one-way 0 | Antelope 231 top 0.31 stuck 0.00 one-way 0
+DAY 110 apes from x 37 to 66
+  Sokori    32.2 carried 0.00 mean top 0.53 stuck 0.06 surest 11 e 43 w 96 most eat 0.40 
+  Tetevi     1.7 carried 1.00 mean top 0.48 stuck 0.12 surest 8 e 100 w 100 most sleep 0.28 | pushed by live -0 sleep 0
+  Oea        1.2 carried 1.00 mean top 0.56 stuck 0.29 surest 8 e 100 w 100 most climb 0.25 | pushed by live 0 sleep -0
+  Madae      7.2 carried 0.00 mean top 0.66 stuck 0.08 surest 11 e 84 w 98 most drink 0.40 
+  Teae       2.6 carried 1.00 mean top 0.75 stuck 0.08 surest 8 e 100 w 100 most sleep 0.67 | pushed by sleep -0 live 1
+  Aluni      7.2 carried 0.00 mean top 0.65 stuck 0.11 surest 11 e 61 w 100 most eat 0.49 
+  Ate       10.9 carried 0.00 mean top 0.48 stuck 0.02 surest 8 e 79 w 100 most eat 0.32 
+  Malu      11.9 carried 0.00 mean top 0.54 stuck 0.06 surest 10 e 50 w 100 most eat 0.41 
+  Masa      12.6 carried 0.00 mean top 0.61 stuck 0.09 surest 7 e 67 w 100 most drink 0.35 
+  Telu      19.7 carried 0.00 mean top 0.67 stuck 0.18 surest 11 e 44 w 93 most eat 0.51 
+  Ramisa    28.9 carried 0.00 mean top 0.88 stuck 0.56 surest 20 e 12 w 78 most eat 0.85 
+  Rae       29.0 carried 0.00 mean top 0.76 stuck 0.38 surest 15 e 37 w 55 most eat 0.69 
+  Mirio     20.6 carried 0.00 mean top 0.79 stuck 0.31 surest 15 e 19 w 100 most eat 0.71 
+  Samira    20.2 carried 0.00 mean top 0.60 stuck 0.01 surest 7 e 96 w 78 most strike 0.54 
+  Miri      21.9 carried 0.00 mean top 0.54 stuck 0.09 surest 7 e 53 w 96 most eat 0.39 
+  Sote      16.2 carried 0.00 mean top 0.55 stuck 0.03 surest 8 e 56 w 70 most eat 0.40 
+  Ralu      31.2 carried 0.00 mean top 0.72 stuck 0.21 surest 11 e 30 w 69 most eat 0.66 
+  Kana      21.1 carried 0.00 mean top 0.67 stuck 0.13 surest 11 e 35 w 93 most eat 0.50 
+  Sorami    27.2 carried 0.00 mean top 0.82 stuck 0.41 surest 20 e 10 w 94 most eat 0.72 
+  Asori     41.3 carried 0.00 mean top 0.78 stuck 0.34 surest 18 e 17 w 85 most eat 0.64 
+  Tolu       2.5 carried 1.00 mean top 0.64 stuck 0.00 surest 3 e 100 w 100 most sleep 0.64 | pushed by live -0 sleep 1
+  Mama       6.7 carried 0.00 mean top 0.55 stuck 0.02 surest 8 e 92 w 99 most drink 0.43 
+  Sonani    20.5 carried 0.00 mean top 0.71 stuck 0.24 surest 12 e 42 w 100 most eat 0.62 
+  Miri       6.0 carried 0.00 mean top 0.66 stuck 0.10 surest 11 e 57 w 100 most eat 0.45 
+  kinds: Person 24 top 0.65 stuck 0.16 one-way 0 | Hyena 38 top 0.40 stuck 0.02 one-way 0 | Leopard 39 top 0.39 stuck 0.00 one-way 0 | Dinofelis 8 top 0.36 stuck 0.00 one-way 0 | Sabre-tooth 5 top 0.47 stuck 0.08 one-way 0 | Homotherium 14 top 0.34 stuck 0.00 one-way 0 | Buffalo 62 top 0.42 stuck 0.00 one-way 0 | Antelope 115 top 0.35 stuck 0.00 one-way 0 | Theropithecus 1 top 0.21 stuck 0.00 one-way 0
+DAY 120 apes from x 31 to 61
+  Asori     41.3 carried 0.00 mean top 0.78 stuck 0.30 surest 18 e 41 w 76 most eat 0.74 
+  Sokori    32.2 carried 0.00 mean top 0.54 stuck 0.06 surest 10 e 64 w 78 most eat 0.39 
+  Tetevi     1.7 carried 1.00 mean top 0.46 stuck 0.03 surest 5 e 100 w 100 most sleep 0.40 | pushed by live 0 sleep 0 back -0
+  Oea        1.3 carried 1.00 mean top 0.53 stuck 0.17 surest 8 e 100 w 100 most stay 0.29 | pushed by live 0 sleep 1
+  Mama       6.7 carried 0.00 mean top 0.69 stuck 0.13 surest 10 e 93 w 100 most drink 0.47 
+  Miri       6.0 carried 0.00 mean top 0.60 stuck 0.06 surest 7 e 74 w 100 most drink 0.30 
+  Tolu       2.5 carried 1.00 mean top 0.84 stuck 0.09 surest 4 e 100 w 100 most sleep 0.84 | pushed by sleep 0 live 0
+  Aluni      7.3 carried 0.00 mean top 0.61 stuck 0.04 surest 8 e 99 w 98 most eat 0.42 
+  Ate       10.9 carried 0.00 mean top 0.49 stuck 0.02 surest 6 e 99 w 100 most drink 0.30 
+  Malu      11.9 carried 0.00 mean top 0.45 stuck 0.02 surest 8 e 62 w 97 most eat 0.25 
+  Masa      12.6 carried 0.00 mean top 0.60 stuck 0.06 surest 9 e 91 w 99 most drink 0.29 
+  Telu      19.7 carried 0.00 mean top 0.69 stuck 0.20 surest 12 e 39 w 86 most eat 0.48 
+  Ramisa    29.0 carried 0.00 mean top 0.90 stuck 0.66 surest 19 e 14 w 64 most eat 0.87 
+  Rae       29.1 carried 0.00 mean top 0.62 stuck 0.12 surest 10 e 62 w 100 most eat 0.49 
+  Mirio     20.7 carried 0.00 mean top 0.75 stuck 0.24 surest 16 e 24 w 89 most eat 0.65 
+  Samira    20.2 carried 0.00 mean top 0.58 stuck 0.00 surest 3 e 95 w 96 most strike 0.53 
+  Sonani    20.6 carried 0.00 mean top 0.65 stuck 0.08 surest 8 e 80 w 89 most eat 0.51 
+  Sorami    27.3 carried 0.00 mean top 0.87 stuck 0.47 surest 21 e 25 w 86 most eat 0.84 
+  Sote      16.2 carried 0.00 mean top 0.61 stuck 0.04 surest 8 e 53 w 100 most eat 0.54 
+  Ralu      31.2 carried 0.00 mean top 0.62 stuck 0.15 surest 13 e 35 w 98 most eat 0.56 
+  Teae       2.6 carried 1.00 mean top 0.79 stuck 0.29 surest 10 e 100 w 100 most sleep 0.44 | pushed by live -1 sleep -0
+  Miri      21.9 carried 0.00 mean top 0.55 stuck 0.06 surest 7 e 73 w 100 most eat 0.38 
+  Kana      21.1 carried 0.00 mean top 0.63 stuck 0.10 surest 8 e 59 w 100 most eat 0.46 
+  Madae      7.2 carried 0.00 mean top 0.64 stuck 0.07 surest 10 e 100 w 93 most drink 0.37 
+  kinds: Person 24 top 0.64 stuck 0.14 one-way 0 | Theropithecus 1 top 0.19 stuck 0.00 one-way 0 | Hyena 44 top 0.35 stuck 0.01 one-way 0 | Dinofelis 16 top 0.34 stuck 0.00 one-way 0 | Leopard 51 top 0.36 stuck 0.00 one-way 0 | Sabre-tooth 5 top 0.32 stuck 0.00 one-way 0 | Homotherium 6 top 0.31 stuck 0.00 one-way 0 | Buffalo 54 top 0.35 stuck 0.00 one-way 0 | Antelope 247 top 0.30 stuck 0.00 one-way 0
+DAY 130 apes from x 19 to 66
+  Asori     41.4 carried 0.00 mean top 0.70 stuck 0.18 surest 11 e 51 w 99 most eat 0.57 
+  Sokori    32.2 carried 0.00 mean top 0.54 stuck 0.11 surest 6 e 62 w 97 most eat 0.29 
+  Tetevi     1.7 carried 1.00 mean top 0.58 stuck 0.17 surest 8 e 100 w 100 most sleep 0.28 | pushed by live 0 sleep 0
+  Oea        1.3 carried 1.00 mean top 0.51 stuck 0.15 surest 7 e 100 w 100 most climb 0.22 | pushed by sleep -0 live 0
+  Mama       6.7 carried 0.00 mean top 0.58 stuck 0.07 surest 9 e 93 w 98 most drink 0.46 
+  Miri       6.0 carried 0.00 mean top 0.57 stuck 0.04 surest 11 e 87 w 99 most drink 0.29 
+  Tolu       2.5 carried 1.00 mean top 0.78 stuck 0.07 surest 4 e 100 w 100 most sleep 0.78 | pushed by live 1 sleep 1 back 0
+  Aluni      7.3 carried 0.00 mean top 0.61 stuck 0.02 surest 7 e 100 w 94 most drink 0.42 
+  Ate       11.0 carried 0.00 mean top 0.49 stuck 0.03 surest 6 e 99 w 99 most eat 0.23 
+  Malu      12.0 carried 0.00 mean top 0.44 stuck 0.04 surest 7 e 60 w 100 most eat 0.24 
+  Masa      12.6 carried 0.00 mean top 0.51 stuck 0.02 surest 11 e 78 w 100 most drink 0.32 
+  Telu      19.8 carried 0.00 mean top 0.75 stuck 0.18 surest 11 e 46 w 96 most eat 0.58 
+  Ramisa    29.0 carried 0.00 mean top 0.90 stuck 0.63 surest 25 e 23 w 84 most eat 0.86 
+  Rae       29.1 carried 0.00 mean top 0.52 stuck 0.04 surest 6 e 74 w 97 most eat 0.36 
+  Mirio     20.7 carried 0.00 mean top 0.73 stuck 0.19 surest 16 e 33 w 90 most eat 0.64 
+  Samira    20.2 carried 0.00 mean top 0.71 stuck 0.00 surest 4 e 69 w 98 most strike 0.66 
+  Miri      22.0 carried 0.00 mean top 0.67 stuck 0.18 surest 8 e 67 w 94 most eat 0.58 
+  Sote      16.3 carried 0.00 mean top 0.68 stuck 0.13 surest 10 e 53 w 95 most eat 0.59 
+  Ralu      31.3 carried 0.00 mean top 0.67 stuck 0.14 surest 10 e 68 w 94 most eat 0.58 
+  Kana      21.1 carried 0.00 mean top 0.62 stuck 0.04 surest 7 e 78 w 71 most eat 0.45 
+  Sorami    27.3 carried 0.00 mean top 0.80 stuck 0.31 surest 13 e 34 w 85 most eat 0.74 
+  Sonani    20.6 carried 0.00 mean top 0.68 stuck 0.04 surest 7 e 60 w 78 most drink 0.44 
+  Teae       2.6 carried 1.00 mean top 0.73 stuck 0.19 surest 8 e 100 w 100 most sleep 0.46 | pushed by sleep 0 live -0
+  Madae      7.3 carried 0.00 mean top 0.65 stuck 0.06 surest 12 e 91 w 100 most drink 0.46 
+  kinds: Person 24 top 0.64 stuck 0.13 one-way 0 | Hyena 47 top 0.37 stuck 0.01 one-way 0 | Dinofelis 7 top 0.34 stuck 0.00 one-way 0 | Leopard 48 top 0.36 stuck 0.01 one-way 0 | Homotherium 9 top 0.33 stuck 0.00 one-way 0 | Antelope 254 top 0.31 stuck 0.00 one-way 0 | Buffalo 70 top 0.36 stuck 0.00 one-way 0 | Sabre-tooth 15 top 0.38 stuck 0.02 one-way 0
+DAY 140 apes from x 16 to 75
+  Sokori    32.2 carried 0.00 mean top 0.63 stuck 0.12 surest 6 e 83 w 77 most eat 0.36 
+  Tetevi     1.8 carried 1.00 mean top 0.70 stuck 0.40 surest 7 e 100 w 100 most climb 0.33 | pushed by live -0 sleep -0
+  Oea        1.3 carried 1.00 mean top 0.41 stuck 0.06 surest 8 e 100 w 100 most stay 0.17 | pushed by live -2 sleep 2
+  Mama       6.8 carried 0.00 mean top 0.57 stuck 0.00 surest 3 e 96 w 100 most drink 0.52 
+  Madae      7.3 carried 0.00 mean top 0.66 stuck 0.05 surest 13 e 90 w 100 most drink 0.41 
+  Teae       2.7 carried 1.00 mean top 0.77 stuck 0.49 surest 8 e 100 w 100 most climb 0.53 | pushed by sleep -0 live 0
+  Tolu       2.5 carried 1.00 mean top 0.74 stuck 0.06 surest 4 e 100 w 100 most sleep 0.74 | pushed by live -0 sleep 0
+  Aluni      7.3 carried 0.00 mean top 0.61 stuck 0.04 surest 8 e 100 w 100 most drink 0.33 
+  Malu      12.0 carried 0.00 mean top 0.42 stuck 0.04 surest 6 e 64 w 98 most eat 0.28 
+  Masa      12.6 carried 0.00 mean top 0.48 stuck 0.00 surest 2 e 68 w 100 most drink 0.32 
+  Telu      19.8 carried 0.00 mean top 0.66 stuck 0.16 surest 10 e 69 w 70 most eat 0.55 
+  Ramisa    29.0 carried 0.00 mean top 0.88 stuck 0.60 surest 19 e 18 w 65 most eat 0.85 
+  Rae       29.1 carried 0.00 mean top 0.63 stuck 0.13 surest 6 e 73 w 100 most drink 0.29 
+  Mirio     20.7 carried 0.00 mean top 0.73 stuck 0.17 surest 14 e 43 w 97 most eat 0.61 
+  Samira    20.3 carried 0.00 mean top 0.60 stuck 0.00 surest 4 e 70 w 97 most strike 0.50 
+  Miri      22.0 carried 0.00 mean top 0.54 stuck 0.09 surest 6 e 73 w 72 most eat 0.22 
+  Sote      16.3 carried 0.00 mean top 0.80 stuck 0.44 surest 14 e 46 w 93 most mate 0.50 
+  Sonani    20.6 carried 0.00 mean top 0.67 stuck 0.07 surest 7 e 37 w 100 most eat 0.42 
+  Sorami    27.3 carried 0.00 mean top 0.73 stuck 0.18 surest 11 e 51 w 95 most eat 0.64 
+  Ralu      31.3 carried 0.00 mean top 0.59 stuck 0.08 surest 11 e 93 w 100 most eat 0.34 
+  Kana      21.2 carried 0.00 mean top 0.58 stuck 0.06 surest 7 e 93 w 95 most eat 0.44 
+  Ate       11.0 carried 0.00 mean top 0.40 stuck 0.00 surest 2 e 81 w 98 most drink 0.32 
+  Miri       6.1 carried 0.00 mean top 0.53 stuck 0.01 surest 8 e 88 w 66 most drink 0.23 
+  Asori     41.4 carried 0.00 mean top 0.61 stuck 0.11 surest 11 e 26 w 99 most eat 0.47 
+  kinds: Person 24 top 0.62 stuck 0.14 one-way 0 | Hyena 49 top 0.40 stuck 0.01 one-way 0 | Leopard 39 top 0.41 stuck 0.02 one-way 0 | Dinofelis 4 top 0.38 stuck 0.00 one-way 0 | Sabre-tooth 11 top 0.37 stuck 0.00 one-way 0 | Homotherium 11 top 0.36 stuck 0.01 one-way 0 | Buffalo 85 top 0.42 stuck 0.00 one-way 0 | Antelope 149 top 0.35 stuck 0.00 one-way 0
+DAY 150 apes from x 28 to 78
+  Asori     41.4 carried 0.00 mean top 0.69 stuck 0.21 surest 15 e 32 w 94 most eat 0.64 
+  Tetevi     1.8 carried 1.00 mean top 0.65 stuck 0.28 surest 6 e 100 w 100 most climb 0.30 | pushed by live 0 sleep -0
+  Oea        1.4 carried 1.00 mean top 0.39 stuck 0.03 surest 7 e 100 w 100 most sleep 0.21 | pushed by live 0 sleep 0
+  Mama       6.8 carried 0.00 mean top 0.58 stuck 0.00 surest 3 e 90 w 95 most drink 0.52 
+  Madae      7.3 carried 0.00 mean top 0.63 stuck 0.03 surest 7 e 96 w 100 most drink 0.48 
+  Teae       2.7 carried 1.00 mean top 0.79 stuck 0.59 surest 9 e 100 w 100 most climb 0.55 | pushed by sleep -0 live 0
+  Tolu       2.6 carried 1.00 mean top 0.76 stuck 0.05 surest 4 e 100 w 100 most sleep 0.76 | pushed by live -0 sleep 1
+  Aluni      7.3 carried 0.00 mean top 0.58 stuck 0.03 surest 11 e 95 w 97 most drink 0.31 
+  Ate       11.0 carried 0.00 mean top 0.41 stuck 0.00 surest 3 e 82 w 98 most drink 0.30 
+  Malu      12.0 carried 0.00 mean top 0.40 stuck 0.00 surest 5 e 72 w 97 most eat 0.20 
+  Masa      12.7 carried 0.00 mean top 0.56 stuck 0.06 surest 8 e 69 w 97 most eat 0.43 
+  Rae       29.1 carried 0.00 mean top 0.53 stuck 0.01 surest 5 e 87 w 100 most drink 0.31 
+  Mirio     20.7 carried 0.00 mean top 0.68 stuck 0.07 surest 10 e 50 w 100 most eat 0.45 
+  Miri      22.0 carried 0.00 mean top 0.53 stuck 0.03 surest 5 e 84 w 100 most eat 0.29 
+  Sote      16.3 carried 0.00 mean top 0.52 stuck 0.07 surest 13 e 69 w 99 most eat 0.40 
+  Sonani    20.7 carried 0.00 mean top 0.71 stuck 0.15 surest 10 e 41 w 99 most eat 0.46 
+  Ralu      31.3 carried 0.00 mean top 0.63 stuck 0.10 surest 10 e 94 w 100 most climb 0.28 
+  Sorami    27.4 carried 0.00 mean top 0.68 stuck 0.11 surest 7 e 67 w 93 most eat 0.58 
+  Ramisa    29.0 carried 0.00 mean top 0.91 stuck 0.67 surest 22 e 17 w 74 most eat 0.86 
+  Sokori    32.3 carried 0.00 mean top 0.48 stuck 0.02 surest 9 e 93 w 94 most eat 0.34 
+  Miri       6.1 carried 0.00 mean top 0.53 stuck 0.02 surest 8 e 82 w 100 most drink 0.25 
+  Telu      19.8 carried 0.00 mean top 0.57 stuck 0.04 surest 5 e 88 w 95 most eat 0.28 
+  Samira    20.3 carried 0.00 mean top 0.52 stuck 0.00 surest 3 e 100 w 98 most drink 0.23 
+  Kana      21.2 carried 0.00 mean top 0.56 stuck 0.02 surest 4 e 99 w 98 most eat 0.39 
+  kinds: Person 24 top 0.59 stuck 0.11 one-way 0 | Hyena 35 top 0.37 stuck 0.01 one-way 0 | Sabre-tooth 13 top 0.33 stuck 0.01 one-way 0 | Homotherium 7 top 0.31 stuck 0.00 one-way 0 | Dinofelis 11 top 0.34 stuck 0.00 one-way 0 | Leopard 40 top 0.39 stuck 0.03 one-way 0 | Antelope 217 top 0.31 stuck 0.00 one-way 0 | Buffalo 49 top 0.36 stuck 0.00 one-way 0

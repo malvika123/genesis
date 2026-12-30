@@ -640,6 +640,7 @@ function doingText(a) {
   return (
     now +
     call +
+    (SOC.expect && a.puz > 0.3 ? ', puzzled: ' + (a.puzLess ? ['it walks, but the ground does not go by', 'it feeds, but nothing goes down', 'it drinks, but its thirst does not ease', 'its hand does not come away as it expected', 'it climbs, but gets nowhere', 'what used to hurt does not'][a.puzW] : ['it is moving, and did not expect to', 'it got food where it expected none', 'it got water where it expected none', 'something changed in its hand', 'it is suddenly higher or lower', 'it hurts, and never did before'][a.puzW]) : '') +
     (SOC.dangerPlaces && a.td && a.td.length ? ', remembers ' + a.td.length + (a.td.length === 1 ? ' place' : ' places') + ' where it was frightened' + (a.td.some((o) => Math.hypot(o.x - a.x, o.y - a.y) <= 1.5) ? ' (one is here)' : '') : '') +
     (SOC.keepClose && a.kcT !== undefined && tick - a.kcT <= 1 ? (a.age < a.S.mat ? ', keeping close to its mother' : ', going back to keep its young one close') : '') +
     (a.up ? (SOC.duskNest && !a.asleep && duskK(a) >= 1 && knows(a) ? ', up a tree, keeping its nest for the night' : ', up a tree') : '') +

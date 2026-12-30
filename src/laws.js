@@ -791,6 +791,12 @@ const LAWS = (() => {
   // with a week of energy left and some fruit inside barely felt hungry, never reached the hunger-first boost, and starved among fruit
   // (probes, 27 Dec 2026: felt hunger 0.28 at store 44%, stomach half full). Measured instead: stretch only cuts eating once the stomach is
   // well filled, and going short of food dulls the stretch signal itself.
+  // What a brain makes of its own doings (entry 492, --expect). No measured figure for wild apes: all three are assumptions with a range.
+  const mind = {
+    expectSlow: v(200, 'assumption: how many times it does a thing before a new way of its turning out has become the usual (about two waking days of one act)', 50, 1000),
+    expectQuick: v(4, 'assumption: over how many tries it feels how a thing is going just now (four 15-minute steps, an hour)', 2, 12),
+    puzzleLoosens: v(3, 'assumption: how much a full puzzle loosens its choices (3 = decides four times less sharply). Direction from rats, whose choices turn variable when noradrenaline in the anterior cingulate signals that their model has failed (Tervo et al. 2014, Cell); the size is not known', 1, 10)
+  };
   const strike = {
     contactShare: v(0.32, 'Of the sure leopard-chimpanzee meetings at Tai that did not kill at once, the share that left wounds: 22 meetings, 3 killed at once, 6 wounded (one died of it two months later), 13 unhurt: 6 of 19 (Boesch 1991, pp. 224-228, read). ASSUMPTION: that each meeting stands for one try; some may have been no more than a leopard seen, so the true share may be higher; other hunters taken as the leopard', 0.15, 0.7),
   };
@@ -927,7 +933,7 @@ const LAWS = (() => {
       1
     )
   };
-  const ALL = { phys, fall, fruitKinds: FRUITKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness, attract, light, nest, inTree, smallGame, sleepStage, strike, herds, hunterHeat, fright, birth, hunger, forage };
+  const ALL = { mind, phys, fall, fruitKinds: FRUITKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness, attract, light, nest, inTree, smallGame, sleepStage, strike, herds, hunterHeat, fright, birth, hunger, forage };
   // A sensitivity run may set an unknown inside its own range before the laws are frozen (entry 432): globalThis.__LAWSET = { 'inTree.wake': 0 }.
   // Outside its range, or on a number that is not a law entry, it refuses. Frozen afterwards, as always. Normal runs and the page never set it.
   const LS = typeof globalThis !== 'undefined' && globalThis.__LAWSET;

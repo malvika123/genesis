@@ -37,7 +37,7 @@ for (const k of [9, 11, 12, 13, 14, 15]) MEM_IN[IB + k] = 1; // loneliness, memo
 for (let j = 0; j < NM; j++) MEM_IN[IB + 27 + j] = 1; // what it was just thinking
 for (let i = HEAR; i < FIREIN; i++) WORD_IN[i] = 1; // voices, and what words sound like
 for (let i = ACALL; i < SEEPT + 5; i++) WORD_IN[i] = 1; // animals' calls, others pointing and looking
-FEAR_IN[TREEIN] = FEAR_IN[TREEIN + 1] = 1; FEAR_IN[DANGERIN] = MEM_IN[DANGERIN] = 1; // (and a place where it was frightened before: a memory that feeds fear)
+FEAR_IN[TREEIN] = FEAR_IN[TREEIN + 1] = 1; FEAR_IN[DANGERIN] = MEM_IN[DANGERIN] = 1; MEM_IN[PUZZLEIN] = 1; // (and a place where it was frightened before: a memory that feeds fear)
 // (above: being up off the ground, and a thin limb swaying under it)
 WORD_IN[IB + 11] = 1;
 // the layout our ape-like ancestors start with: 1 unit in 8 fear, 1 in 8 memory, 1 in 16 sound and
@@ -178,7 +178,8 @@ function newW(sp, inst, H = SP[sp].hmax) {
 
 // ---------- thinking: from senses to a choice ----------
 // nh: how many thinking units are grown and working (the rest are silent)
-function forward(w, x, h, z, nh, rf = null, zv = null, rfv = null) {
+// gain: how sharply it decides (1; less when it is puzzled: --expect)
+function forward(w, x, h, z, nh, rf = null, zv = null, rfv = null, gain = 1) {
   const H = hOf(w),
     O2 = O2of(H),
     OV = OVof(H);
@@ -210,7 +211,7 @@ function forward(w, x, h, z, nh, rf = null, zv = null, rfv = null) {
   }
   let sm = 0;
   for (let k = 0; k < NA; k++) {
-    z[k] = Math.exp(z[k] - mx);
+    z[k] = Math.exp(gain === 1 ? z[k] - mx : (z[k] - mx) * gain);
     sm += z[k];
   }
   for (let k = 0; k < NA; k++) z[k] /= sm;

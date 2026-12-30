@@ -407,6 +407,7 @@ function sim() {
     if (a.wh && (a.asleep || (a.fear < 0.2 && a.painA < 0.2 && rnd() < 0.02))) deliver(a);
     a.xl.set(a.xi); // what it sensed when it made its last choice
     const lastAct = a.act;
+    if (SOC.expect && a.sp !== 3) feelOutcome(a, lastAct);
     if (SOC.traces && a.sp === 0) traceStep(a);
     if (SOC.dangerPlaces && a.sp === 0) dangerFade(a);
     // --night-wakings (entry 455): a sleep cycle ends in a brief waking, minutes long (shorter than a step). The eyes and ears are open for that
@@ -1260,7 +1261,7 @@ function sim() {
     // the brain grows through childhood, and prunes unused connections from then until fully adult
     a.nh = grownUnits(a);
     if (!a.found && a.age % DAY === a.id % DAY && a.age >= S.mat && a.age < S.mat * 1.6) a.pruned += prune(a);
-    const V = forward(a.lw, x, a.h, a.z, a.nh, RF, a.zv, RFV);
+    const V = forward(a.lw, x, a.h, a.z, a.nh, RF, a.zv, RFV, SOC.expect && a.puz > 0 ? 1 / (1 + LV(LAWS.mind.puzzleLoosens) * a.puz) : 1);
     if (globalThis.__RFDBG) a.rfd = Float32Array.from(RF); // diagnostics only (entry 183): the inborn pushes of this step
     // the brain's state now becomes its short-term memory for the next step
     for (let j = 0; j < NM; j++) a.hm[j] = a.h[j];
@@ -1274,10 +1275,13 @@ function sim() {
     // size over about a day, at least 0.02 (an assumption). Off: 0.3, which after real feeding speed no meal reaches (entry 239).
     if (SOC.adaptiveReward && a.sp === 0) a.rAvg = (a.rAvg ?? 0.05) * MOODKEEP + (1 - MOODKEEP) * Math.abs(r);
     const rGate = SOC.adaptiveReward && a.sp === 0 ? Math.max(0.02, 3 * (a.rAvg ?? 0.05)) : 0.3;
-    if (a.has && a.sp !== 3 && Math.abs(r) > rGate) remember(a, lastAct, r, V);
+    // What its own body did not do it cannot learn from (entry 489). A carried young one's walking and climbing are its mother's: it used to be
+    // credited, given the joy of play and made to dream of steps it never took, until "go east" was all Tetevi's brain could choose.
+    const ownAct = !a.borneAct;
+    if (ownAct && a.has && a.sp !== 3 && Math.abs(r) > rGate) remember(a, lastAct, r, V);
     // the path that led here, replayed backwards at a good surprise (brain.js; research log entry 51; --no-back-replay: none)
     if (SOC.backReplay && a.sp === 0 && a.has) {
-      notePath(a, a.xl, lastAct, r);
+      if (ownAct) notePath(a, a.xl, lastAct, r);
       if (r > rGate) {
         // youngsters watching in the same square learn from the whole sequence that led to it (brain.js: copySequence)
         if (SOC.copySeq && !SOC.noPathCopy && S.imit && SOC.copying && (SOC.copyNuts || !(lastAct === A_STRIKE && a.nutT === tick - 1)))
@@ -1310,6 +1314,7 @@ function sim() {
       let mod = 1;
       if (d < 0) mod *= 1 + 0.5 * a.fear;
       if (tick - (a.novel ?? -9) < 2) mod *= 1.25;
+      else if (SOC.expect && a.puz > 0) mod *= 1 + 0.25 * a.puz; // what breaks its expectation is learned from as something new is (infants: Stahl & Feigenson 2015)
       // a big, unexpected success — a burst of dopamine — makes that moment stick after one try
       if (d > 0.5) mod *= 1 + 3 * Math.min(1, (d - 0.5) / 1.5);
       if (a.stress > 0.5) mod *= 0.7;
@@ -1385,11 +1390,13 @@ function sim() {
     }
     a.voice = voice;
     a.vc = vc;
-    if (act === chosen) trace(a, act, vc);
+    a.borneAct = (act < 8 || act === A_CLIMB) && !!carried(a);
+    if (act === chosen && !a.borneAct) trace(a, act, vc);
     else fadeTraces(a);
     a.Vp = V;
     a.has = true;
     a.act = act;
+    if (SOC.expect && a.sp !== 3) beforeAct(a);
     if (globalThis.__HUN && a.sp === 0 && !a.asleep && a.age >= a.S.mat && a.e < 50) { const M = globalThis.__HUN, q = a.sex ? 'f' : 'm'; M[q + 'Steps'] = (M[q + 'Steps'] || 0) + 1; if (act === A_EAT) M[q + 'Eat'] = (M[q + 'Eat'] || 0) + 1; else if (act >= 0 && act <= 7) M[q + 'Move'] = (M[q + 'Move'] || 0) + 1; else if (act === A_MATE) M[q + 'Mate'] = (M[q + 'Mate'] || 0) + 1; else M[q + 'Other'] = (M[q + 'Other'] || 0) + 1; } // diagnostics only (entry 215): what hungry adults do; no effect on worlds
     if (globalThis.__HUN && a.sp === 0 && act === A_EAT) { const hh = idx(a.x, a.y), mh = meatAt(a.x, a.y, 0); a._ce = !water[hh] && (fruit[hh] > 0.05 || COOK[hh] > 0.05 || (mh && !rotten(mh) && mh.meat > 0.05) || ROOT[hh] > 0.05 || leafy(a, hh) || (TERM && TERM[hh] > 0.05)) ? 1 : 0; } // diagnostics only (entry 217): was there anything edible under foot when it chose to eat
     if (globalThis.__HUN && a.sp === 0 && act === A_EAT) { const hh = idx(a.x, a.y), mh = meatAt(a.x, a.y, 0); a._ty = COOK[hh] > 0.05 ? 'cook' : poison[hh] && food[hh] > 0.05 ? 'poison' : mh && mh.meat > 0 ? 'meat' : fruit[hh] > 0.05 ? 'fruit' : ROOT[hh] > 0.05 || (SOC.digAct && DUG[hh] > 0.02) ? (SOC.digAct && DUG[hh] > 0.02 ? 'dug' : 'root') : leafy(a, hh) ? 'leaf' : TERM && TERM[hh] > 0.05 ? 'term' : food[hh] > 0.05 ? 'grass' : 'none'; } // diagnostics only (entry 217b): which branch of the eating chain would take this step
@@ -1511,6 +1518,7 @@ function sim() {
       a.fear < 0.2 &&
       a.painA < 0.1 &&
       seeOwn &&
+      !a.borneAct && !(act < 8 && a.up) && // play is in the moving: not while carried, nor "walking" up in a tree
       (act < 8 || act === A_TAKE || act === A_STRIKE || (SOC.childTrees && act === A_CLIMB && a.sp === 0)) // --child-trees: climbing is play too (young apes are the most arboreal of any age; solitary locomotor play peaks first: Saers et al. 2023, Cordoni & Palagi)
     ) {
       a.bonus[6] += 0.02;
@@ -1727,6 +1735,7 @@ function sim() {
       if (carried(a)) a.mvv = 0; // a carried infant goes where its mother goes
       a.mvd = act;
       a.acc += a.mvv;
+      if (SOC.expect) { if (a.stopDir !== act) a.stopDir = -1; a.grd = a.mvv > 0 && !(a.trap > 0) && a.stopDir !== act ? 1 : 0; } // the ground goes by, or it does not
       if (a.trap > 0) {
         a.trap--;
         a.acc = 0;
@@ -1738,7 +1747,14 @@ function sim() {
           Y = a.y + MV[act][1];
         // --hunters-walk-in: over the edge of the watched land it has left it (before: it came out on the far side, 50 km off, or was stopped)
         if (SOC.walkIn && a.sp === 2 && offLand(a.x + MV[act][0], Y)) { a.crossed = true; used('huntersWalkIn:out'); }
-        else if (inb(X, Y) && !rock[idx(X, Y)] && (!fish || water[idx(X, Y)])) {
+        // --walk-out (entry 493): the window follows the band, but cannot when apes stand near both its sides. An ape that walks on then has left the
+        // land we watch: gone, its fate unknown; neither dead nor alive to us. Before, it stood against a wall that no valley has (Tetevi, two days, to her death)
+        else if (SOC.walkOut && a.sp === 0 && (used('walkOut:weighed'), true) && (a.x + MV[act][0] < 0 || a.x + MV[act][0] >= W || Y < 0 || Y >= H)) {
+          for (const o of [a, carriedBy(a)]) if (o) { o.crossed = o.gone = true; LEFT.push({ name: o.name, years: +(o.age / TY).toFixed(1), day: dayN() }); log((o.name || 'Someone') + ' walked out of the land we can see. What became of them we do not know.'); }
+          used('walkOut');
+        }
+        // (a step that would end where it began - the east or west end of the window - is no step: it used to count and cost as one, entry 492)
+        else if (inb(X, Y) && !(X === a.x && Y === a.y) && !rock[idx(X, Y)] && (!fish || water[idx(X, Y)])) {
           // climbing is hard work, and steep slopes slow you down
           const climb = fish ? 0 : Math.max(0, alt[idx(X, Y)]) - Math.max(0, alt[idx(a.x, a.y)]);
           if (climb > 0) {
@@ -1775,7 +1791,7 @@ function sim() {
               log(a.name + ' fell into a pit.');
             }
           }
-        }
+        } else if (SOC.expect) { a.stopDir = act; a.grd = 0; } // rock or the end of the land: it pushes on and the ground does not go by
       }
     } else if (act === A_EAT && a.sp === 3 && onW) {
       const i = idx(a.x, a.y),
@@ -3025,6 +3041,40 @@ function fireMade(a, how) {
 // --ground-sabres (entry 422, a test arm): a hunter that climbs only by assumption (S.climbUnknown: Megantereon and Dinofelis - the fossils
 // leave it open: Megantereon's robust forelimbs made it an ambusher, 'if a capable climber' it could have taken kills up, as leopards do -
 // Christiansen & Adolfssen 2007, Zool J Linn Soc 151; climbing is rarer in bigger cats) does not climb. Off: both climb, as before.
+// --expect (entry 492; the owner: "can they ever develop thinking like - why am I not able to go further?"). A brain that only learns how
+// GOOD things turn out has nothing to be puzzled by. So each one also learns what usually HAPPENS to its body when it does a thing, on the
+// ground and off it (up a tree, or carried): the ground goes by, something is swallowed, thirst eases, what it holds changes, it goes up or
+// down, it hurts. Two memories of that: a slow one (what doing this is like) and a quick one (how it has gone just now). When they part by
+// more than chance would do, it is puzzled: a feeling its brain gets as a sense, that loosens its choices and makes it learn as from
+// something new. Nothing here says what to do. If it goes on, the slow memory comes round and the puzzle fades: it has got used to it.
+// Evidence: infants of 11 months explore and learn more about what broke their expectation (Stahl & Feigenson 2015); chimpanzees look longer
+// at impossible events; in rats noradrenaline in the anterior cingulate frees choice from a model that has stopped working (Tervo et al. 2014).
+const NOUT = 6;
+function beforeAct(a) {
+  const b = a.bef || (a.bef = { x: 0, y: 0, w: 0, p: 0, hand: 0, up: false, off: 0, e: 0, gk: 0, on: false });
+  b.on = !a.asleep; b.x = a.x; b.y = a.y; b.w = a.w; b.p = a.painA || 0; b.hand = a.hand; b.up = !!a.up; b.off = a.up || carried(a) ? 1 : 0; b.e = a.e; b.gk = a.gk || 0;
+  a.grd = 0;
+}
+function feelOutcome(a, act) {
+  const b = a.bef;
+  if (!b || !b.on || act === undefined) { a.puz = 0; return; }
+  if (!a.exS) { a.exS = new Float32Array(2 * NA * NOUT); a.exQ = new Float32Array(2 * NA * NOUT); a.exN = new Uint16Array(2 * NA); }
+  used('expect:weighed');
+  // walking is one thing to do, whichever way (as in ONEMOVE)
+  const c = b.off * NA + (act < 8 ? 0 : act), o = c * NOUT, n = (a.exN[c] = Math.min(60000, a.exN[c] + 1)),
+    ks = Math.max(1 / n, 1 / LV(LAWS.mind.expectSlow)), kq = Math.max(1 / n, 1 / LV(LAWS.mind.expectQuick)), sure = n / (n + 20);
+  let most = 0, what = -1;
+  for (let k = 0; k < NOUT; k++) {
+    const f = k === 0 ? (a.grd || a.x !== b.x || a.y !== b.y ? 1 : 0) : k === 1 ? ((a.gk || 0) > b.gk || a.e > b.e + 0.01 ? 1 : 0) : k === 2 ? (a.w > b.w ? 1 : 0) : k === 3 ? (a.hand !== b.hand ? 1 : 0) : k === 4 ? (!!a.up !== b.up ? 1 : 0) : (a.painA || 0) > b.p + 0.02 ? 1 : 0;
+    const s = (a.exS[o + k] += ks * (f - a.exS[o + k])), q = (a.exQ[o + k] += kq * (f - a.exQ[o + k]));
+    // how far a quick memory strays by chance alone from a slow one of s: a run of dry mouthfuls is no puzzle where most are dry
+    const chance = Math.sqrt((s * (1 - s) * kq) / (2 - kq)), g = Math.max(0, Math.abs(q - s) - 2 * chance) * sure;
+    if (g > most) { most = g; what = k; }
+  }
+  a.puz = most > 0.05 ? Math.min(1, most) : 0;
+  a.puzW = a.puz ? what : -1; a.puzA = act; a.puzLess = a.puz && what >= 0 ? a.exQ[o + what] < a.exS[o + what] : false;
+  if (a.puz > 0.3) used('expect');
+}
 // --come-down (entry 485): reach. Before, whatever a body chose while up a tree it did from up there: in 6 days on seed 11 apes 10 m up drank 167 times from water on the ground, picked
 // up stones, dug, and struck 104 times at antelope below (and were gored by them). An arm is not 10 m long: to use what lies on the ground it climbs down first, and is then on the
 // ground, within reach of whatever hunts there. What the tree itself holds (fruit, leaves, water in a hollow) it can take where it sits. The brain's choice of act is untouched.
@@ -3867,7 +3917,7 @@ function fixedHabit(a) {
 function d1(x, y, cx, cy) { return Math.abs(x - cx) <= 1 && Math.abs(y - cy) <= 1; }
 const leafy = (a, i) => a.sp === 0 && SOC.leaves && a.S.leaf > 0 && tree[i] > (SOC.coverCut > 0 ? SOC.coverCut : 0.3) && !water[i] && (!SOC.youngLeaves || YL[i] > 0.05);
 // treeMin: the cover a square needs to have a tree to sleep up (0.4 was set for the globe's 3 km squares, where it means a forest); nestPull: how strongly dusk pulls an ape up it (both: docs/design/tree-nests.md)
-const SOC = { comeDown: false, birthSex: false, founderMix: false, herdsSpread: false, thirstDraws: false, hunterHeat: false, seeHerds: false, restOwn: false, ownSquare: false, lifeFirst: false, looksToMother: false, sightFrightens: false, cleanMiss: false, fearFades: false, foundersWater: false, emptyPatch: false, thirstJourney: false, viableBirth: false, thirstFast: false, stomachVolume: false, smallGame: false, slipCatch: false, stayByKill: 0, walkIn: false, darkSight: false, nightWakings: false, giveUp: false, hungerLaw: false, maleRank: false, rankPrime: 0.2, coerce: false, coerceRate: 0.5, coercePat: 1, coerceYears: 2.5, lawsMask: 1023, laws: false, materials: false, soiling: false, parasites: false, sandStreams: 0, sandDays: 120, waterRoots: 0, middayLog: false, urine: false, infantPull: 0, lightningReal: false, lightIgn: 0.01, earsAll: false, treeHoleL: 0, leafSeason: false, fecesNet: false, cgDensity: 2, ears: false, waterStrength: 0, waterLasting: false, waterTrust: 0, waterRecall: 0, feces: 0, noises: false, strikeSound: false, homGut: 0, homGutShare: 0.05, foodWaterKind: false, springs: 0, treeHoles: 0, waterPlaces: 0, waterMemDays: 0, waterHear: 0, croc: 0, crocShare: 0, crocSeed: 0, sedgeRate: 0, oneVoice: false, mateReady: 0, bodyReserve: 0, founderNursing: false, coverCut: 0, digNet: false, drinkLitres: false, diurnal: 0, passFix: false, mateHunger: false, mateCredit: false, giveHandful: false, starveSlow: 0, adaptiveReward: false, smallPreySense: false, bodyHeat: false, sunHeat: 0, waterCool: 6, actPhys: false, palRest: 0, meatSame: false, foodWater: 0, workHeat: 0, confront: false, aversionDays: 0, passCd: 4, homTry: 1, valleyPrey: false, kidPull: 1, noBigAtk: false, treeMin: 0.4, nestPull: 1, valleySpeed: 1, openValley: false, dexterity: false, dexMean: 0.75, homAvoid: false, atkHom: 0.6, atkHomEasy: 0.9, realDens: false, densMul: 1, densZone: 1, densTau: 5, extraN: 2, extraHerdN: 2, youngLeaves: false, ylRate: 0.03, ylRed: 0.6, colourEye: false, tasteK: 0, termites: false, moundDens: 1, termRate: 0.05, termVal: 120, bodyModel: false, bodySpread: 0.08, growFloor: 0.2, catchUp: 0.3, growEnd: 16, protW: 1, effRef: 400, musShareF: 0.37, musShareM: 0.45, musGain: 0.0007, musLoss: 0.003, ledger: false, fullBrakeOn: true, fullBrake: 12, atkP: 0.6, atkEasy: 0.9, fruitCal: true, fruitHang: 1 / 12, mutP: 0.2, mutStep: 0.3, wireMutP: 0.03, wireMutSd: 0.4, digAct: true, preyFlight: true, campFix: true, cutAct: true, cutKg: 0.75, fleshOnly: true, fleshShare: 0.5, rotBySize: true, marrowKg: true, marrowFrac: 0.0025, marrowKcal: 7860, stickHumid: true, brandByDry: true, fireNatural: true, rotByKg: true, homMeatKg: true, biteBareKg: 0.25, biteFlakeKg: 0.75, meatKcal: 1140, herdYoung: true, youngShare: 0.25, forestPrey: 1000, meatMemory: true, keepKill: true, homStrikeKg: true, huntPull: true, atkFixed: 0.25, gut: true, gutShare: 0.25, digestH: 24, mealSleep: 2, preyMap: false, preyLevel: 5000, buffShare: 0.5, preyRegrow: 0.3, preyZone: 1, preyRule: 'soft', bigK: 2, preyMaxX: 1, smallPrey: true, maxPreyKg: 15, marrow: true, marrowShare: 0.15, marrowVal: 110, digStick: 0.55, digFlake: 0.4, digStone: 0.3, digBare: 0.15, sedges: true, sedgeCap: 0.5, africanNuts: true, rootVal: 80, voiceGenes: true, fireMaking: true, founderElders: 0.12, brainCost: true, brainF: 0.1, carry: true, carryAge: 2, walkE: true, walkJ: 4, pal: 1.7, growBodies: true, massF: 30, massM: 42, swimLearn: true, swimDeep: 0.02, swimShallow: 0.004, swimWatch: false, homFish: false, huntP: 0.25, flakeP: 0.05, cutFlake: 0.35, cutBare: 0.12, hairy: true, hardNuts: true, nutP0: 0.02, nutCeil: 0.83, nutG: 1 - Math.pow(0.2, 1 / 500), copyNuts: true, fireWatch: false, copying: true, copyByResult: true, copySeq: true, copyClose: true, copyWorked: true, backReplay: true, calmValue: true, grassPull: false, disease: true, diseaseRate: 1 / 7, cycleChance: true, conceive: 0.2, nearPrey: true, preyRadius: 8, rescue: true, rescueRate: 1, rescueBelow: 4, newMating: true, maleWaitH: 1, vicarGene: true, peopleCap: false, apeCare: true, refeed: true, refeedAt: 20, momPull: true, needEye: false, babyNoAttack: true, watchWho: false, watchWhat: false, noPathCopy: false, noVoiceCopy: false, honestHurt: false, watchSuccess: false, watchSteps: 2, peerHi: 0.5, peerLo: 0.19, peerTool: 3, peerMom: 3, copyThin: 0, cycle: true, mood: true, oneMove: true, temper: true, pcare: true, hungerFirst: true, hungerK: 6, practice: false, flight: true, kleiber: true, grassEye: false, loss: true, resume: 74 / 365, lust: 2, leaves: true, vic: true, pick: true, sound: true, calls: true, modern: false, home: true, earth: false, care: true, shelter: true, shield: false, trees: true },
+const SOC = { walkOut: false, expect: false, comeDown: false, birthSex: false, founderMix: false, herdsSpread: false, thirstDraws: false, hunterHeat: false, seeHerds: false, restOwn: false, ownSquare: false, lifeFirst: false, looksToMother: false, sightFrightens: false, cleanMiss: false, fearFades: false, foundersWater: false, emptyPatch: false, thirstJourney: false, viableBirth: false, thirstFast: false, stomachVolume: false, smallGame: false, slipCatch: false, stayByKill: 0, walkIn: false, darkSight: false, nightWakings: false, giveUp: false, hungerLaw: false, maleRank: false, rankPrime: 0.2, coerce: false, coerceRate: 0.5, coercePat: 1, coerceYears: 2.5, lawsMask: 1023, laws: false, materials: false, soiling: false, parasites: false, sandStreams: 0, sandDays: 120, waterRoots: 0, middayLog: false, urine: false, infantPull: 0, lightningReal: false, lightIgn: 0.01, earsAll: false, treeHoleL: 0, leafSeason: false, fecesNet: false, cgDensity: 2, ears: false, waterStrength: 0, waterLasting: false, waterTrust: 0, waterRecall: 0, feces: 0, noises: false, strikeSound: false, homGut: 0, homGutShare: 0.05, foodWaterKind: false, springs: 0, treeHoles: 0, waterPlaces: 0, waterMemDays: 0, waterHear: 0, croc: 0, crocShare: 0, crocSeed: 0, sedgeRate: 0, oneVoice: false, mateReady: 0, bodyReserve: 0, founderNursing: false, coverCut: 0, digNet: false, drinkLitres: false, diurnal: 0, passFix: false, mateHunger: false, mateCredit: false, giveHandful: false, starveSlow: 0, adaptiveReward: false, smallPreySense: false, bodyHeat: false, sunHeat: 0, waterCool: 6, actPhys: false, palRest: 0, meatSame: false, foodWater: 0, workHeat: 0, confront: false, aversionDays: 0, passCd: 4, homTry: 1, valleyPrey: false, kidPull: 1, noBigAtk: false, treeMin: 0.4, nestPull: 1, valleySpeed: 1, openValley: false, dexterity: false, dexMean: 0.75, homAvoid: false, atkHom: 0.6, atkHomEasy: 0.9, realDens: false, densMul: 1, densZone: 1, densTau: 5, extraN: 2, extraHerdN: 2, youngLeaves: false, ylRate: 0.03, ylRed: 0.6, colourEye: false, tasteK: 0, termites: false, moundDens: 1, termRate: 0.05, termVal: 120, bodyModel: false, bodySpread: 0.08, growFloor: 0.2, catchUp: 0.3, growEnd: 16, protW: 1, effRef: 400, musShareF: 0.37, musShareM: 0.45, musGain: 0.0007, musLoss: 0.003, ledger: false, fullBrakeOn: true, fullBrake: 12, atkP: 0.6, atkEasy: 0.9, fruitCal: true, fruitHang: 1 / 12, mutP: 0.2, mutStep: 0.3, wireMutP: 0.03, wireMutSd: 0.4, digAct: true, preyFlight: true, campFix: true, cutAct: true, cutKg: 0.75, fleshOnly: true, fleshShare: 0.5, rotBySize: true, marrowKg: true, marrowFrac: 0.0025, marrowKcal: 7860, stickHumid: true, brandByDry: true, fireNatural: true, rotByKg: true, homMeatKg: true, biteBareKg: 0.25, biteFlakeKg: 0.75, meatKcal: 1140, herdYoung: true, youngShare: 0.25, forestPrey: 1000, meatMemory: true, keepKill: true, homStrikeKg: true, huntPull: true, atkFixed: 0.25, gut: true, gutShare: 0.25, digestH: 24, mealSleep: 2, preyMap: false, preyLevel: 5000, buffShare: 0.5, preyRegrow: 0.3, preyZone: 1, preyRule: 'soft', bigK: 2, preyMaxX: 1, smallPrey: true, maxPreyKg: 15, marrow: true, marrowShare: 0.15, marrowVal: 110, digStick: 0.55, digFlake: 0.4, digStone: 0.3, digBare: 0.15, sedges: true, sedgeCap: 0.5, africanNuts: true, rootVal: 80, voiceGenes: true, fireMaking: true, founderElders: 0.12, brainCost: true, brainF: 0.1, carry: true, carryAge: 2, walkE: true, walkJ: 4, pal: 1.7, growBodies: true, massF: 30, massM: 42, swimLearn: true, swimDeep: 0.02, swimShallow: 0.004, swimWatch: false, homFish: false, huntP: 0.25, flakeP: 0.05, cutFlake: 0.35, cutBare: 0.12, hairy: true, hardNuts: true, nutP0: 0.02, nutCeil: 0.83, nutG: 1 - Math.pow(0.2, 1 / 500), copyNuts: true, fireWatch: false, copying: true, copyByResult: true, copySeq: true, copyClose: true, copyWorked: true, backReplay: true, calmValue: true, grassPull: false, disease: true, diseaseRate: 1 / 7, cycleChance: true, conceive: 0.2, nearPrey: true, preyRadius: 8, rescue: true, rescueRate: 1, rescueBelow: 4, newMating: true, maleWaitH: 1, vicarGene: true, peopleCap: false, apeCare: true, refeed: true, refeedAt: 20, momPull: true, needEye: false, babyNoAttack: true, watchWho: false, watchWhat: false, noPathCopy: false, noVoiceCopy: false, honestHurt: false, watchSuccess: false, watchSteps: 2, peerHi: 0.5, peerLo: 0.19, peerTool: 3, peerMom: 3, copyThin: 0, cycle: true, mood: true, oneMove: true, temper: true, pcare: true, hungerFirst: true, hungerK: 6, practice: false, flight: true, kleiber: true, grassEye: false, loss: true, resume: 74 / 365, lust: 2, leaves: true, vic: true, pick: true, sound: true, calls: true, modern: false, home: true, earth: false, care: true, shelter: true, shield: false, trees: true },
   OUCH = [],
   PREPARED = { bitten: 1, killed: 1, prey: 0.9, fire: 1, fall: 1, drowned: 1, berries: 1, meat: 1, lightning: 0.6, wounds: 0.5, snake: 1 }, // snake (entry 303): primates are prepared to fear snakes from one sight of another's fear (Mineka)
   OUCHW = {

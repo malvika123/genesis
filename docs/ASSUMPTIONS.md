@@ -675,6 +675,17 @@ bit it was walked back into with no memory.
 | What it does | felt as a sense input where it is (a memory that feeds fear, the brain decides); within 4 squares (1 km), the same inborn pull away as from a hunter in sight, weighed by fear, falling to nothing at 5 squares | **assumption**: the reach; the pull is the existing flight pull, not a new size |
 | Not built | remembering safe sleeping sites as safe (baboons reuse preferred sites but switch after 1-2 nights, every ~45 nights per group, Kenya); hunters avoiding places full of apes | gaps |
 
+## It expects, and is puzzled; and the land has no wall (31 Dec 2026, entries 492-493; `--expect`, `LAWS.mind`, `--walk-out`)
+
+| What | Value (range) | Evidence, and what is assumed |
+|---|---|---|
+| What a brain expects | for each thing it does, on the ground and off it: does the ground go by, is something swallowed, does thirst ease, does its hand's load change, does it go up or down, does it hurt; learned only from its own doing | 11-month-olds explore and learn more about what broke their expectation (Stahl & Feigenson 2015, Science, abstract); chimpanzees look longer at some impossible events (search excerpts). The six things felt are an **ASSUMPTION** |
+| The slow memory, the quick one | 200 tries (50-1000); 4 tries (2-12) | no figure found: **ASSUMPTIONS** |
+| When it is puzzled | the two part by more than twice what chance alone would give | so a dry mouthful where most are dry is no puzzle: **ASSUMPTION** |
+| What it does to it | a raw sense; choices up to 4 times less sharp (2-11); learns as from something new | in rats noradrenaline in the anterior cingulate makes choice variable when their model fails (Tervo et al. 2014, Cell); the size is an **ASSUMPTION** |
+| Walking beyond the land we watch | it has left: gone, fate unknown, counted neither dead nor alive | a real valley has no wall; leavers are listed by name so that no result hides them |
+| **Not in it** | WHY: it holds no picture of causes, only of what follows from what; very strong habits still win | gaps |
+
 ## What lies on the ground is used on the ground (30 Dec 2026, entry 485; `--come-down`)
 
 | What | Value | Evidence, and what is assumed |

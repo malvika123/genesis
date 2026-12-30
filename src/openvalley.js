@@ -209,7 +209,9 @@ function shiftWindowInner(dx, dy) {
       a.rx -= dx;
       a.ry -= dy;
     }
-    for (const m of [a.mw, a.mf, a.hf, ...(a.tr || []), ...(a.wp || [])]) if (m) ((m.x -= dx), (m.y -= dy));
+    // every place it holds in mind moves with the land; danger places and where it last saw company were forgotten here (entry 493)
+    for (const m of [a.mw, a.mf, a.hf, a.bef, ...(a.tr || []), ...(a.wp || []), ...(a.td || [])]) if (m) ((m.x -= dx), (m.y -= dy));
+    for (const [u, v] of [['cx', 'cy'], ['hurtX', 'hurtY'], ['spotX', 'spotY']]) if (a[u] !== undefined) ((a[u] -= dx), (a[v] -= dy));
     if (!inside(a) || (SOC.walkIn && a.sp === 2 && offLand(a.x, a.y))) { a.left = true; if (SOC.walkIn && a.sp === 2) CROSSED.out[a.k] = (CROSSED.out[a.k] || 0) + 1; }
   }
   ag = ag.filter((a) => !a.left || ((a.left = false), false));
