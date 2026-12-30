@@ -8160,6 +8160,15 @@ of 6 months to 5 years with their caretaker present were wary rather than fearfu
 **Built (--looks-to-mother, on).** Beside its awake mother it is as frightened as she is. Test: tests/sight-frightens.test.js. No run yet with a birth in it.
 **Gap.** Strangers of its own kind and new objects raise no wariness; another's fear without a hurt teaches nothing.
 
+### 477. Seeing a hunter does not send them up a tree, and they notice one in three at any distance (30 Dec 2026, a diagnosis; not fixed)
+
+**Setup.** Small world, hunters, seed 11, 30 days, today's rules; awake apes of 5 and over on the ground by day (data/findings/477-notice-and-climb).
+**Result.** With a hunter within 250 m and seen, 10% were up a tree within the hour (344 cases); within 250 m and not seen, 13%; with none within 2 km, 14%. So the sight of a hunter does not make them climb.
+A hunter is noticed in 31-37% of steps, the same on the ape's own square as 750 m off, and the same asleep or awake.
+**Limits.** All squares counted, treed or not (the tree map is not exposed to the script); in entry 475, 51 of 72 attacks were where climbable trees stood. One seed.
+**The record.** Bonnet macaques run to trees at a leopard model, vervets at a leopard alarm (sources in entry 475 and sim.js).
+**Next.** Why the inborn pull to climb loses to the others at that moment; why nearness does not help them notice.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
