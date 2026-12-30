@@ -1,0 +1,2 @@
+3 kcal/min | day 30: 24 alive, energy 77, pregnant 1 | day 60: 23 alive, energy 68, pregnant 1 | day 90: 20 alive, energy 60, pregnant 2 | {"thirst":3,"hunger":2}
+5 kcal/min | day 30: 24 alive, energy 81, pregnant 0 | day 60: 23 alive, energy 77, pregnant 0 | day 90: 23 alive, energy 70, pregnant 1 | {"thirst":2}

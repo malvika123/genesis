@@ -7930,6 +7930,25 @@ Met 5,648 rats, 90 hares, 281 dik-dik; went for 208, 5, 9; caught 44, 1, 2. 14 o
 **Bug caught on the way.** The tally was wiped each time the window moved with the band (zeros for 20 days); fixed, and the books now balance (test).
 **Strength.** One seed, one course. The grab's success (0.2) and the 2 m strip are assumptions, not yet tested at both ends. Not in it: bushbabies, hidden fawns, birds and eggs.
 
+### 462. Why they starve with food in front of them: the stomach lets energy through too slowly (30 Dec 2026, a diagnosis; not fixed yet)
+
+**Seen** (seed 11, small world, no hunters; scripts and output in data/findings/461-small-prey). Hungry apes (energy under 25) spent 67% of waking steps eating, with fruit on their square
+60% of the time and roots 84%, and 87-100% of those steps gave no energy. Their stomachs were full 63% of the time (fed ones 7%), holding 1.15 kg on average.
+**Cause.** --gut-kcal (entry 326) empties the stomach at 2.5 kcal a minute for 70 kg, scaled down: at most about 2,370 kcal a day for 40 kg, if it never runs empty. Wild chimpanzees take in
+about 2,400-3,000 (Uwimbabazi et al., the source already used for feeding rates). An ape that falls behind can hardly catch up.
+**Test** (90 days, only that number changed):
+
+| kcal a minute (70 kg) | alive | average energy | hunger / thirst deaths |
+|---|---|---|---|
+| 2.5 (now) | 19 | 52 | not split at day 90 (6 / 4 by day 120) |
+| 3 (top of its stated range) | 20 | 60 | 2 / 3 |
+| 5 (outside its range: a diagnosis only) | 23 | 70 | 0 / 2 |
+
+A first try gave two identical worlds: the laws are frozen at start, so the change never took. Redone with a check.
+**Evidence for a better law, read as search excerpts:** grams emptied a minute rise with the weight of the meal, and calories slow it but do not cancel that; meals from 50 to 1,250 mL
+delivered more energy when richer. So one fixed rate for every meal is too simple. Look up the law before building; do not pick the number that keeps them alive.
+**Strength.** Strong that this rate starves them here; one seed. Thirst is separate and still open.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

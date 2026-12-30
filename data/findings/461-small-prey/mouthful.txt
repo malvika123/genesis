@@ -1,0 +1,32 @@
+fed |                            steps 166 energy a step -0.003 gave nothing 28% fruit 0.00
+fed | fruit leaf                 steps 180 energy a step 0.012 gave nothing 11% fruit 0.32
+fed | fruit root                 steps 845 energy a step 0.011 gave nothing 15% fruit 0.35
+fed | fruit root leaf            steps 2430 energy a step 0.021 gave nothing 14% fruit 0.32
+fed | leaf                       steps 303 energy a step 0.274 gave nothing 3% fruit 0.00
+fed | root leaf                  steps 276 energy a step -0.101 gave nothing 95% fruit 0.01
+fed | up fruit leaf              steps 250 energy a step 0.006 gave nothing 17% fruit 0.36
+fed | up fruit root              steps 677 energy a step 0.010 gave nothing 13% fruit 0.35
+fed | up fruit root leaf         steps 1734 energy a step 0.015 gave nothing 14% fruit 0.31
+fed | up root leaf               steps 162 energy a step -0.154 gave nothing 97% fruit 0.02
+hungry | fruit root leaf         steps 435 energy a step -0.009 gave nothing 87% fruit 0.24
+hungry | root leaf               steps 348 energy a step -0.111 gave nothing 100% fruit 0.01
+hungry | up fruit root leaf      steps 341 energy a step -0.011 gave nothing 97% fruit 0.25
+mid |                            steps 247 energy a step -0.008 gave nothing 62% fruit 0.01
+mid | fruit leaf                 steps 224 energy a step -0.005 gave nothing 60% fruit 0.30
+mid | fruit root                 steps 589 energy a step 0.002 gave nothing 45% fruit 0.32
+mid | fruit root leaf            steps 2213 energy a step 0.007 gave nothing 46% fruit 0.27
+mid | leaf                       steps 381 energy a step 0.110 gave nothing 15% fruit 0.01
+mid | root leaf                  steps 898 energy a step -0.143 gave nothing 96% fruit 0.02
+mid | up fruit leaf              steps 301 energy a step 0.000 gave nothing 47% fruit 0.26
+mid | up fruit root              steps 502 energy a step 0.001 gave nothing 50% fruit 0.30
+mid | up fruit root leaf         steps 1578 energy a step 0.004 gave nothing 54% fruit 0.30
+mid | up root leaf               steps 356 energy a step -0.141 gave nothing 94% fruit 0.03
+Asori 41 y steps under 40: 555 eating 31% gain/eat -0.031 other/step 0.015
+Miri 6 y steps under 40: 1356 eating 1% gain/eat -0.021 other/step -0.030
+Aluni 7 y steps under 40: 496 eating 22% gain/eat -0.109 other/step 0.014
+Telu 19 y steps under 40: 352 eating 19% gain/eat -0.102 other/step -0.001
+Ramisa 29 y steps under 40: 4668 eating 18% gain/eat -0.022 other/step -0.006
+Rae 29 y steps under 40: 1344 eating 26% gain/eat -0.141 other/step 0.019
+Mirio 20 y steps under 40: 8282 eating 10% gain/eat -0.014 other/step -0.004
+Sonani 20 y steps under 40: 6244 eating 19% gain/eat -0.023 other/step -0.002
+Sorami 27 y steps under 40: 1195 eating 15% gain/eat -0.039 other/step 0.001
