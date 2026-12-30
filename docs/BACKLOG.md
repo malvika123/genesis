@@ -2660,6 +2660,7 @@ Order: hunters first (they kill most hominins), then antelope and buffalo, then 
 - Founders: 6 grown females to 8 males; a Gombe community had 13-26 females to 10-13 males (search excerpt).
 
 ## A fight is an event with steps, not one roll (the owner, 30 Dec 2026: "it shouldnt be like a dot game ... a real action in jungle")
+Design and figures: docs/design/real-fights.md.
 Now a strike is one draw against a chance: dead, bitten, or untouched, inside one 15-minute step and one 250 m square. To build, for every kind and by body, not by name:
 - **Its own short clock** (seconds and metres) opened only while a fight lasts: stalk and distance, noticed or not, rush, flight or up a tree, contact, grip, struggle, let go or kill.
 - **What decides it:** weight, muscle, teeth and claws, speed and stamina, surprise, who else is there, what is in the hand, fear, hunger, old wounds. The hunter risks its own body too, and breaks off when that costs more than the meal.

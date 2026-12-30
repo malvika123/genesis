@@ -1,0 +1,41 @@
+# Real fights: a design (30 Dec 2026; not built)
+
+The owner: "it shouldnt be like a dot game ... it needs to kill, with action, which will decide if it wins, gets injured, techniques and survival, fear, bruises, cuts"; "all is brains choice, again we will give equipments, they will use it"; and it holds for every kind, not hominins alone.
+
+## What happens now
+One draw against a chance fixed by size, inside one 15-minute step: dead, bitten (always 25 of 100 health for a hominin) or untouched. The grip, the struggle and the breaking off do not exist. Until entry 485 even height was ignored.
+
+## The shape
+A fight opens its own small world: metres and seconds, only while it lasts, only for the animals in it. When it ends, wounds, tiredness, fear and memory go back to the valley.
+1. **Close in.** Distance, cover, light, wind and footsteps already exist and decide who notices whom, and how far away.
+2. **Every fraction of a second each body feels** (distance, being held and where, pain, breath, its own wounds, others near, a tree near) **and its brain picks a move its body can make**: creep, rush, run, turn, climb, bite, claw, grip, kick, gore, push, shake off, hit with what is in the hand, scream, let go.
+3. **Mechanics decide what the move does**: speed and turning from mass and muscle; whether a grip holds from force against force; whether a bite breaks skin, muscle or bone from force, tooth and tissue; breath stopped by a throat hold. No chance of "winning" is set anywhere.
+4. **Wounds** are kept by kind (bruise, cut, puncture, break) and place, each with bleeding, pain, lost use, infection, healing, scar.
+5. **It ends** when one is dead, away, or both have stopped choosing to go on.
+
+**The hard question, to settle first: which brain.** The valley brain chooses once in 15 minutes and has 19 acts. Either it gains the fight's moves and senses, or each animal has a second, faster part for fights (real brains do have fast midbrain and brainstem circuits for freezing, flight and fight; to be sourced). Inborn pulls only where a source shows them for that kind; the rest learned.
+
+## The record to check against (written before building; nothing is to be tuned toward survival)
+| What | Figure | Source, and how far it was read |
+|---|---|---|
+| Leopard meets chimpanzee | 22 sure meetings: 13 unhurt, 6 wounded, 3 killed at once | Boesch 1991 (read) |
+| Leopard hunts that kill | 12% (males), 23% (mothers with cubs) in the Kalahari; 38% in Namibia; 15% (2 of 13) in Bailey 1993 | secondary sources, excerpts |
+| Leopard's rush | mean about 10 m (0-117) | review, excerpt |
+| Leopard's kill | throat bite, asphyxia, for large prey | zoo fact sheet citing Bailey 1993, excerpt |
+| Hyena on wildebeest calves, Serengeti | alone 15%, pairs 23%, three or more 31% | Kruuk 1972 through a later paper, excerpt |
+| Hyenas, Masai Mara | about a third of hunts succeed; full skill only at 5-6 years | excerpt |
+| Predator against its prey | fibre power +20%, acceleration +37%, braking +72% (lion-zebra, cheetah-impala) | Wilson et al. 2018, excerpt; leopards not measured |
+| Chimpanzee muscle | about 1.35 times human, per unit | O'Neill et al. 2017, excerpt |
+| Hunters get hurt | tooth fracture highest in hyenas, higher in lions than leopards; blunt injuries from prey higher where prey is larger | Van Valkenburgh & White 2021, excerpt; percentages to be read |
+| Healing | chimpanzees like other primates, about 3 times faster than people | 2025 comparison, excerpt |
+
+**Not found yet:** bite force in newtons for the leopard, hyena and chimpanzee; force needed to break skin and bone; how long a throat hold takes to kill; infection rates of bites; how often a hunter breaks off, and why. Each is needed before its part is built; where none exists it is registered as an assumption with a range.
+
+## The animals' lives: figures gathered so far
+- Baboons in Kenya rested 9.0 h a night (accelerometers, rest not proven sleep; excerpt). Here they sleep 3.8 h a day.
+- Leopard cubs: 37-60% reach independence, by study; infanticide, lions and hyenas the main killers (excerpts). Here there are no cubs.
+- Adult leopard survival: Swanepoel et al. 2015, Oryx (162 leopards), to be read.
+
+## Order
+1. Settle the brain question on paper. 2. Leopard against antelope alone, in a bench test outside the valley, checked against the hunt figures. 3. Leopard against ape, against Tai. 4. Groups (hyenas, mobbing, rescue). 5. Buffalo and other dangerous prey. 6. Into the valley, behind a switch, with the page showing each fight move by move.
+Testing on antelope before apes keeps the bodies honest: they are not adjusted to make the ape's result come out.
