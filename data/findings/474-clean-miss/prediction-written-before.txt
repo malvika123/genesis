@@ -1,0 +1,6 @@
+Entry 474, written before the run (30 Dec 2026). Small world, hunters, seed 11, up to 365 days. Off should repeat entry 471 (14 alive at day 100, 2 at day 360).
+One world of 25 carries much chance (entry 472), so only large differences count.
+- On: at least 5 alive at day 360 (50%).
+- On: deaths by hunters or wounds still over 50% (65%): the attack rate, 8 to 25 per ape-year, is still far over Tai's 0.30-0.60 and nothing here lowers it much.
+- On: deaths from wounds that came later fewer than half of the hunter deaths (70%).
+- A birth: 30%.

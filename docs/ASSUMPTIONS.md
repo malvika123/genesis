@@ -675,6 +675,14 @@ bit it was walked back into with no memory.
 | What it does | felt as a sense input where it is (a memory that feeds fear, the brain decides); within 4 squares (1 km), the same inborn pull away as from a hunter in sight, weighed by fear, falling to nothing at 5 squares | **assumption**: the reach; the pull is the existing flight pull, not a new size |
 | Not built | remembering safe sleeping sites as safe (baboons reuse preferred sites but switch after 1-2 nights, every ~45 nights per group, Kenya); hunters avoiding places full of apes | gaps |
 
+## A failed attack often leaves no wound (30 Dec 2026, entry 474, `--clean-miss`, `LAWS.strike.contactShare`)
+
+| What | Value (range) | Evidence, and what is assumed |
+|---|---|---|
+| Share of a hunter's failed attacks on a hominin that wound it | 0.32 (0.15-0.7) | 22 sure leopard meetings at Tai: 3 killed at once, 6 wounded, 13 unhurt, so 6 of 19 (Boesch 1991, pp. 224-228, read). **ASSUMPTION:** a meeting there is a try here; every hunter as the leopard |
+| A failed attack ends the meeting | that hunter leaves hominins alone for `--pass-cd` (a day) | the counts above are per meeting, and 5 of 6 wounded chimpanzees were not finished off. **ASSUMPTION:** the length, a day |
+| How deep a wound is | 25 of 100 health, as before | **ASSUMPTION**; 5 of the 6 wounded at Tai recovered fully, with 5-19 wounds each |
+
 ## Alarm at harmless animals wears off (30 Dec 2026, entry 467, `--fear-fades`, `LAWS.fright.fadeHours`)
 
 | What | Value (range) | Evidence, and what is assumed |
