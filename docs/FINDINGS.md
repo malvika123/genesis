@@ -8169,6 +8169,35 @@ A hunter is noticed in 31-37% of steps, the same on the ape's own square as 750 
 **The record.** Bonnet macaques run to trees at a leopard model, vervets at a leopard alarm (sources in entry 475 and sim.js).
 **Next.** Why the inborn pull to climb loses to the others at that moment; why nearness does not help them notice.
 
+### 478. The instinct to live was there but far too weak: under a tree with a hunter in view 7% climbed, now 90% - and the year is no safer (30 Dec 2026)
+
+**Why.** The owner: "they are still not scared for their life ... even animals do that".
+**Measured** (urges.js, data/findings/477-notice-and-climb). Awake, under a climbable tree, a hunter in clear view: walked on 61%, ate 21%, climbed 7%. The pull to climb was no greater than with none in view (1.24 against 1.47), eating 1.9.
+**The record.** Green monkeys shown a leopard model always climbed (Price & Fischer 2013, search excerpt); defence comes before other wants as danger nears (Fanselow & Lester 1988, excerpt).
+**Built (--life-first, on).** Afraid with a hunter in view: up a tree here, else toward trees and away, at a strength set to that record. Now 90%. Test: tests/life-first.test.js.
+**A year** (small world, seed 11; data/findings/478-life-first), scored first on the record (Tai, leopards only: 0.30-0.60 attacks, 0.055 deaths an ape-year):
+
+| | Without | With |
+|---|---|---|
+| attacks an ape-year (leopards') | 19.4 (7.7) | 16.9 (9.0) |
+| hunter deaths an ape-year | 2.71 | 3.31 |
+| of the day up a tree | 29% | 28% |
+| alive day 60 / 100 / 360 | 12 / 10 / 2 | 8 / 6 / 2 |
+| falls | 0 | 3 |
+
+**Guesses.** Attacks down 30%: wrong (13%). Still over 5: held. Deaths down 30%: wrong (up). More daytime up a tree: wrong. More alive at day 100: wrong. Hunger and thirst no fewer: wrong (1 against 4).
+**What it means.** An instinct that needs the hunter to be seen does little when it is not seen: entry 479. Kept: it is what the record shows.
+
+### 479. The nearest hunter was the one they could not see; and the hunters live packed together by the water (30 Dec 2026)
+
+**A fault found.** The list of squares an eye reads starts at the next square (state.js OFF leaves out 0,0), so a hunter in the ape's own 250 m was invisible to it. The antelopes had a separate rule to bolt from a hunter in their own square; the apes had none.
+**Fixed (--own-square, on).** Seen by the same rules as farther off. By day in the same square, noticed 16% before, 96% now (unseen.js; 61 and 28 cases). Test: tests/own-square.test.js. A year with it: below when done.
+**Too good?** Inside a square there is no distance, so a leopard at 20 m and one at 240 m look alike; a baboon troop first saw a leopard at about 20 m (Isbell et al. 2018). Real ones may miss more.
+**The crowd** (478-life-first/crowd.js, 25 days). Within 250 m of water, where the apes spend 95% of their time awake on the ground, 90 grown hunters per 100 km2, 28 of them leopards; 250 m-2 km off, 3. A leopard has on average 5.4 other grown leopards within
+1 km, and at least one 91% of the time. Real breeding females at Northern Tuli hold ranges of about 33 km2, overlapping 26%, with core areas of their own (search excerpt). Ours have the right number on the whole land, and no ranges.
+**Dead ends.** I first blamed the direction given to the own square, then chance misses in recognition; both were wrong, the square was never read.
+**Next.** Home ranges for the hunters, from the record.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

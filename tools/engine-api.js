@@ -45,6 +45,7 @@ return {
   smallGame: () => ({ SMALL, SMALLCAP, SMALLSTAT, SMALLKINDS, smallTry, smallGameTick, shiftWindow }),
   drinkable: (i) => drinkable(i),
   gutFill: (a) => gutFill(a),
+  grid: () => G,
   sightFright: (a) => sightFright(a),
   cleanMiss: (a, t) => cleanMiss(a, t),
   alarmAt: (a, o, seen) => alarmAt(a, o, seen),

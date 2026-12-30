@@ -436,6 +436,24 @@ function sense(a, x, night) {
         if (o.hand === 4 && x[b + 15] < cl * 0.6) x[b + 15] = cl * 0.6; // someone carrying fire
       }
   }
+  // --own-square (entry 479): what shares its own square. The eye's list of squares starts at the next one, so a hunter in an ape's own 250 m was seen by nobody's eyes,
+  // while one farther off was. Awake, it now sees it by the same rules (cover, lying still, the light, harmless kinds it knows); the place inside the square is not
+  // kept, so it is taken to be on the side it came in from or, if it did not come in just now, on a side fixed for the pair.
+  if (SOC.ownSquare && a.sp === 0 && !a.asleep && LW('perceive') && G[here0]) {
+    used('ownSquare:weighed');
+    for (const o of G[here0]) {
+      if (o === a || o.dead || (o.k === a.k && o.sp === a.sp) || o.sp === 3) continue;
+      if (dk >= 0 && 0.5 > darkReach(S, lookSizeM(o), dk)) continue; // too dark to make it out at half the square's width
+      const ex = o._px !== undefined ? Math.sign(dxw(o._px - a.x)) : 0, ey = o._py !== undefined ? Math.sign(o._py - a.y) : 0,
+        s = ex || ey ? (Math.round(Math.atan2(ey, ex) / (Math.PI / 4)) + 8) % 8 : (a.id * 5 + o.id * 3) % 8;
+      if (!VIEW[s]) continue; // behind it while its head is down
+      const SPo = (o.S && o.S.n && LAWS.kinds && LAWS.kinds[o.S.n]) || LAWS.species[o.sp] || LAWS.species[0],
+        still = SOC.stillHidden && o.act >= A_STAY && o.act !== A_ATK && o.act !== A_CLIMB,
+        hid = (1 - 0.6 * cover(here0)) * (still ? LV(LAWS.rate.stillSeen) : 1), big = clamp(((o.S && o.S.mass) || bodyKg(o) || 20) / 40, 0.3, 1),
+        q = hid * Math.max(LV(SPo.eyesForward) * big, ex || ey ? 1 : 0) * (SOC.fearFades ? alarmAt(a, o, true) : 1), b = s * NCH;
+      if (q > x[b + 5]) { x[b + 5] = q; used('ownSquare'); }
+    }
+  }
   if (a.sp === 0 && (RETINA || a.raw)) retina(a, x, r, night, dk); // entry 312: a.raw - born in this world, so no labelled view
   else if (a.sp === 0 && a.per) perceive(a, x);
   if (a.rd) {

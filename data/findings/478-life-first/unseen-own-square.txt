@@ -1,0 +1,13 @@
+all                                          n 265 | noticed 0.27 | mean strength 0.15
+ape was: eating or drinking (head down)      n 37 | noticed 0.08 | mean strength 0.04
+ape was: other                               n 8 | noticed 0.00 | mean strength 0.00
+ape was: walking                             n 220 | noticed 0.31 | mean strength 0.17
+hunter: moving                               n 239 | noticed 0.26 | mean strength 0.15
+hunter: still                                n 26 | noticed 0.38 | mean strength 0.13
+kind: Dinofelis                              n 67 | noticed 0.36 | mean strength 0.17
+kind: Homotherium                            n 64 | noticed 0.11 | mean strength 0.08
+kind: Hyena                                  n 63 | noticed 0.24 | mean strength 0.15
+kind: Leopard                                n 70 | noticed 0.37 | mean strength 0.18
+kind: Sabre-tooth                            n 1 | noticed 0.00 | mean strength 0.00
+same square: no                              n 237 | noticed 0.19 | mean strength 0.06
+same square: yes                             n 28 | noticed 0.96 | mean strength 0.84

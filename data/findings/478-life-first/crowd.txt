@@ -1,0 +1,8 @@
+within 250 m of water    land 53 km2 | hunters per 100 km2 90 | leopards per 100 km2 27.7
+250 m-2 km               land 201 km2 | hunters per 100 km2 3 | leopards per 100 km2 1.1
+over 2 km                land 496 km2 | hunters per 100 km2 9 | leopards per 100 km2 3.4
+Hyena        others of its kind within 1 km, on average 10.30 | share of time with at least one 0.93
+Leopard      others of its kind within 1 km, on average 5.44 | share of time with at least one 0.91
+Sabre-tooth  others of its kind within 1 km, on average 2.69 | share of time with at least one 0.84
+Dinofelis    others of its kind within 1 km, on average 1.45 | share of time with at least one 0.74
+Homotherium  others of its kind within 1 km, on average 3.16 | share of time with at least one 0.75

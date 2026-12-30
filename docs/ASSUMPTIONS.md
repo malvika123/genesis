@@ -680,6 +680,7 @@ bit it was walked back into with no memory.
 | What | Value (range) | Evidence, and what is assumed |
 |---|---|---|
 | Pull to safety with a hunter in view | 8 (4-12), full from fear 0.25 (0.1-0.5) | target: near-certain climbing where a tree is at hand, as green monkeys always climbed at a leopard model (Price & Fischer 2013, search excerpt). The size and the fear mark: **ASSUMPTION**, set to that target and not to survival |
+| Sight within its own 250 m square (`--own-square`, entry 479) | cover, stillness, light and known harmless kinds as farther off | the same rules as the next square; which side it is on: where it came in from, else fixed for the pair (**ASSUMPTION**). **Gap:** no distance inside a square, so a leopard at 20 m and one at 240 m look alike |
 | Defence grows with the nearness of danger | in step with fear | predatory imminence (Fanselow & Lester 1988, excerpt) |
 | With no tree here | toward trees and away from the hunter, equally | **ASSUMPTION** |
 

@@ -1,0 +1,6 @@
+Entry 479, written before the run (30 Dec 2026). Small world, hunters, seed 11, up to 365 days, --own-square on. Compared with entry 478 on: 16.9 attacks and 3.31 hunter deaths an ape-year, 28% of the day up a tree.
+Scored first against the record (Tai, leopards only: 0.30-0.60 attacks, 0.055 deaths an ape-year).
+- Attacks per ape-year at least 40% lower (65%); still over 3 (75%), since hunters stay packed by the water.
+- Hunter deaths per ape-year at least 40% lower (55%), still over 0.3 (75%).
+- Leopard attacks fall more than others' (55%): a stalker that is seen gives up.
+Second: hunger and thirst deaths rise above entry 478's 1 (60%).
