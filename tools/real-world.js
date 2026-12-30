@@ -190,6 +190,8 @@ const ANIMALS = {
   'pass-cd': 96, // the pass-it-by shares (leopard 0.55, hyena 0.03; Hayward) are of kills, not hourly chances: drawn again each hour they fade; a day is an assumption; entry 471
   'thirst-journey': true, // thirsty mammals travel to water they know (sources of water-recall); 1.2-3 km off, 32 of 34 drank in 6 h with it, 18 of 33 without; entry 468
   'expect': true, // a brain knew only how GOOD things turned out, never WHAT to expect, so nothing could puzzle it; 11-month-olds explore what breaks their expectation (Stahl & Feigenson 2015); entry 492
+  'fidelity': 1, // apes keep to ground they know; without it the band used 226 km2 in 60 days and came apart; the weakest pull tried gave 45, inside the 10-63 of real bands (Fongoli 63: Pruetz 2006); chosen by that alone; entry 499
+  'hf-tau': 365, // that ground is learned over about a year, as apes keep ranges for years; an assumption; entry 499
   'hunt-record': true, // a fault: leopards won 45% of their tries and hyenas 61%, against 8-28% and about 5-31%, and chasing and walking cost them nothing; entry 494
   'walk-out': true, // a fault: where the window could not follow, apes stood against a wall no valley has (Tetevi, two days, to her death); entry 493
   'come-down': true, // reach: apes 10 m up a tree drank from the ground 167 times in 6 days and struck at antelope below; entry 485
@@ -336,7 +338,6 @@ const NEEDS_A_VALUE = {
   'taste-curious': 'how strong the young\'s pull to try an unfamiliar food is (range 0-5 registered, both ends to be run)',
   'water-trust': 'how much a remembered water place is trusted',
   'water-strength': 'how strongly remembered water pulls',
-  'fidelity': 'how strongly a person is drawn back to its own home range',
   'infant-pull': 'how strongly an infant pulls its mother',
   'empty-eat': 'the pull to eat where food was found before and is now gone',
   'hunger-search': 'how much hunger widens the search',

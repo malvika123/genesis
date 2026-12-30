@@ -712,22 +712,7 @@ function buildWorld(cfg) {
   NID = 0;
   spawn(0, n, inst);
   if (cfg.band !== false) makeBand();
-  if (SOC.fearFades) for (const a of ag) if (a.sp === 0 && a.age < a.S.mat * a.S.wn) a.famOld = 0; // founders still at the breast have it to learn
-  // --founders-water (entry 466; the owner, 26 Dec 2026: only the founders start knowing). They stand for apes who grew up here, yet none knew where any water
-  // was, and one died of thirst on day 4 about a kilometre from it. Each weaned founder starts remembering the lasting fresh water nearest to it,
-  // as a place it has known for a year. No one born here is given it.
-  if (SOC.foundersWater && SOC.waterPlaces > 0)
-    for (const a of ag) {
-      if (a.sp !== 0 || a.age < a.S.mat * a.S.wn) continue;
-      let best = -1, bd = Infinity;
-      for (let i = 0; i < W * H; i++) if (water[i] && !salt[i]) { const d = Math.hypot((i % W) - a.x, ((i / W) | 0) - a.y); if (d < bd) { bd = d; best = i; } }
-      if (best < 0) continue;
-      used('foundersWater');
-      addWaterPlace(a, best % W, (best / W) | 0, 1);
-      a.wp[a.wp.length - 1].f = tick - TY;
-      a.mw = { x: best % W, y: (best / W) | 0 };
-      a.mwT = tick;
-    }
+  raisedHere(ag);
   spawn(1, nh, inst);
   EDGEK = []; EDGESQ = null;
   if (SOC.walkIn) huntersOfTheLand(Array.from({ length: W * H }, (_, i) => i));
@@ -757,6 +742,30 @@ function buildWorld(cfg) {
     if (cfg.band !== false) makeBand(added);
     USE2 = false;
   }
+  // --bands N (entry 500; the owner, 31 Dec 2026: "neighbouring band"): more bands of the same size, each on ground of its own, made last and from the
+  // separate random stream, so the first band, the animals and the land are the same as with one. a.band is for the record: no ape is told its band.
+  for (const a of ag) if (a.sp === 0) a.band = 0;
+  const nbands = Math.round(clamp(cfg.bands ?? 1, 1, 4));
+  if (nbands > 1) {
+    USE2 = true;
+    const mid = (L) => [L.reduce((t, a) => t + a.x, 0) / L.length, L.reduce((t, a) => t + a.y, 0) / L.length], camps = [mid(ag.filter((a) => a.sp === 0))];
+    for (let b = 1; b < nbands; b++) {
+      const c = nextCamp(camps, cfg.bandDist ?? 40);
+      if (!c) { log('There is no ground in this land for another band.'); break; }
+      used('bands');
+      camps.push(c);
+      const before = ag.length;
+      spawn(0, n, inst);
+      const added = ag.slice(before).filter((a) => a.sp === 0);
+      for (const a of added) {
+        a.band = b; a.x = c[0]; a.y = c[1];
+        for (let k = 0; k < 30; k++) { const x = clamp(c[0] + Math.round((rnd() - 0.5) * 8), 0, W - 1), y = clamp(c[1] + Math.round((rnd() - 0.5) * 8), 0, H - 1); if (!water[idx(x, y)] && !rock[idx(x, y)]) { a.x = x; a.y = y; break; } }
+      }
+      if (cfg.band !== false) makeBand(added);
+      raisedHere(added);
+    }
+    USE2 = false;
+  }
   const tally = (sp) =>
     KINDS.map((K, k) => [K, ag.filter((a) => a.k === k).length])
       .filter(([K, c]) => K.sp === sp && c)
@@ -775,6 +784,45 @@ function buildWorld(cfg) {
   );
 }
 
+// What the founders of a band bring from a childhood we do not simulate
+function raisedHere(L) {
+  if (SOC.fearFades) for (const a of L) if (a.sp === 0 && a.age < a.S.mat * a.S.wn) a.famOld = 0; // founders still at the breast have it to learn
+  // --founders-water (entry 466; the owner, 26 Dec 2026: only the founders start knowing). They stand for apes who grew up here, yet none knew where any water
+  // was, and one died of thirst on day 4 about a kilometre from it. Each weaned founder starts remembering the lasting fresh water nearest to it,
+  // as a place it has known for a year. No one born here is given it.
+  if (SOC.foundersWater && SOC.waterPlaces > 0)
+    for (const a of L) {
+      if (a.sp !== 0 || a.age < a.S.mat * a.S.wn) continue;
+      let best = -1, bd = Infinity;
+      for (let i = 0; i < W * H; i++) if (water[i] && !salt[i]) { const d = Math.hypot((i % W) - a.x, ((i / W) | 0) - a.y); if (d < bd) { bd = d; best = i; } }
+      if (best < 0) continue;
+      used('foundersWater');
+      addWaterPlace(a, best % W, (best / W) | 0, 1);
+      a.wp[a.wp.length - 1].f = tick - TY;
+      a.mw = { x: best % W, y: (best / W) | 0 };
+      a.mwT = tick;
+    }
+}
+// Ground for another band (--bands): dry land at least D squares from every other camp and as near to that as can be, fresh water within a kilometre,
+// 12 squares from the edges, and as wooded round about as the first band's own (or the most wooded there is)
+function nextCamp(camps, D) {
+  const wood = (x, y) => { let t = 0, n = 0; for (let j = -4; j <= 4; j++) for (let i = -4; i <= 4; i++) { const X = x + i, Y = y + j; if (X >= 0 && X < W && Y >= 0 && Y < H) { t += tree[idx(X, Y)]; n++; } } return t / n; };
+  const home = wood(Math.round(camps[0][0]), Math.round(camps[0][1])), L = [];
+  for (let y = 12; y < H - 12; y++)
+    for (let x = 12; x < W - 12; x++) {
+      const i = idx(x, y);
+      if (water[i] || rock[i] || pit[i]) continue;
+      const far = Math.min(...camps.map((c) => Math.hypot(c[0] - x, c[1] - y)));
+      if (far < D) continue;
+      let wet = false;
+      for (let j = -4; j <= 4 && !wet; j++) for (let k = -4; k <= 4; k++) if (water[idx(x + k, y + j)] && !salt[idx(x + k, y + j)]) { wet = true; break; }
+      if (wet) L.push({ x, y, far, w: wood(x, y) });
+    }
+  if (!L.length) return null;
+  const ok = L.filter((s) => s.w >= home), P = ok.length ? ok.sort((p, q) => p.far - q.far) : L.sort((p, q) => q.w - p.w);
+  const s = P[(rnd() * Math.min(20, P.length)) | 0];
+  return [s.x, s.y];
+}
 // The first people are a band, as foragers lived: families of all ages — about a third children, a few
 // teenagers, adults in couples, and a few elders — rather than a handful of young adults alone (Kelly
 // 2013; bands of 20–40, rarely fewer than two or three families). Each child has its mother in the

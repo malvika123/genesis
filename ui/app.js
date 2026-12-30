@@ -4010,7 +4010,11 @@ function updateDock() {
     sx = sel.sp === 3 ? '' : sel.sex ? ' · female' : ' · male',
     // a hunter's stomach (A30): how full it is, from its real state
     gut = typeof gutOn === 'function' && gutOn(sel) ? ' · stomach ' + Math.round(100 * gutFill(sel)) + '% full' + (SOC.huntRecord ? ' · body ' + (sel.e > LV(LAWS.hunt.reserveFrom) ? 'has enough laid by, so little wish to hunt' : sel.e > 50 ? 'using up what it has laid by' : 'running low') : '') : '',
-    sub = age + sx + kg + gut + (iq ? ' · IQ ' + iq.iq : '');
+    // its band (for us to tell them apart; no ape is told) and how far it is from the ground it knows (--fidelity)
+    bnd = sel.sp === 0 && sel.band !== undefined && ag.some((o) => o.sp === 0 && o.band > 0) ? ' · born to band ' + (sel.band + 1) : '',
+    hk = sel.sp === 0 && SOC.fidelity > 0 && sel.hf ? Math.hypot(sel.hf.x - sel.x, sel.hf.y - sel.y) * 0.25 : -1,
+    hm = hk < 0 ? '' : hk < 3 ? ' · on its home ground' : ' · ' + Math.round(hk) + ' km from its home ground',
+    sub = age + sx + kg + gut + bnd + hm + (iq ? ' · IQ ' + iq.iq : '');
   // a herd on the prey map (--prey-map): the one animal shown stands for all of its square's animals of its kind
   const nm = sel.herd ? 'A herd of ' + sel.head + ' ' + (sel.head > 1 ? plural(sel.S.n) : sel.S.n).toLowerCase() : sel.name || sel.S.n;
   if ($('dname').textContent !== nm) $('dname').textContent = nm;

@@ -772,6 +772,7 @@ function sim() {
       }
       // --fidelity (entry 190): site fidelity. Each person keeps a slowly moving centre of the places it has been (a mean of its own positions over about SOC.hfTau days) and is drawn back toward it by an inborn pull that grows with the distance (to about 20 squares = 5 km, then flat). Wild apes keep to a home range they know: chimpanzee communities use about 10-40 km2, individual males stay faithful to the area their mother used, mangabeys and others show site fidelity (Lehmann & Boesch 2003; Janmaat et al. 2009, 2013). A pull, not a command; no area is built in: it is the person's own history. Off by default (an assumption: docs/ASSUMPTIONS.md).
       if (SOC.fidelity > 0 && a.sp === 0 && !a.asleep) {
+        used('fidelity');
         const hf = a.hf || (a.hf = { x: a.x, y: a.y }),
           al = 1 / (SOC.hfTau * DAY);
         hf.x += dxw(a.x - hf.x) * al;
@@ -4323,6 +4324,7 @@ function pregnancy(a, kids) {
     c.w = 100;
     c.mom = a;
     a.borne = (a.borne || 0) + 1; // how many young she has borne (--infant-pull: mothers lose the pull to others' infants)
+    c.band = a.band; // for the record: the band it is born to
     c.dad = P.dad; // recorded for science (who the father is); nobody in the world is told
     a.kid = c;
     // fathers of pair-bonding kinds help raise the young (if he is still her partner); others leave
