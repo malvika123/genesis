@@ -681,7 +681,7 @@ bit it was walked back into with no memory.
 |---|---|---|
 | The pull back to ground it knows | 1 (0, 1, 3, 6), growing to 5 km off, then the same | strength: no figure exists. Set ONLY by the ground a band uses: 226 km2 in 60 days without, 45 with, against 63 at Fongoli (32 savanna chimpanzees, Pruetz 2006) and about 10-40 in forest. One seed |
 | How long that ground takes to learn | the mean of where it has been over 365 days (5-365) | apes keep ranges for years (Janmaat et al. 2009, 2013); a year is an **ASSUMPTION**. The home can move, slowly |
-| Another band | same size and make-up, at least 10 km off (3-20) | two ranges of 45-63 km2 side by side are 8-9 km from middle to middle. That neighbours were as near, and as many, at 2.5 Ma is an **ASSUMPTION**: no density is known |
+| Another band | same size and make-up, at least 10 km off (3-20) | two ranges of 45-63 km2 side by side are 8-9 km from middle to middle. Seed 11: the nearest ground with fresh water within a kilometre is 14 km off, and as wooded as the first band's 15, so the second camp stands 15-17 km away. That neighbours were as near, and as many, at 2.5 Ma is an **ASSUMPTION**: no density is known |
 | How bands feel about each other | nothing is built: to one another they are apes never met | chimpanzee neighbours are often hostile and grown females move between groups; whether early hominins were so is unknown. **GAP** |
 
 ## Hunts fail, and cost (31 Dec 2026, entry 494; `--hunt-record`, `LAWS.hunt`)

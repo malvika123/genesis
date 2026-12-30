@@ -8396,6 +8396,23 @@ water.js: a leopard that had drunk its fill walked toward water as strongly as a
 **The hungry months.** Fruit over the whole window fell from 750 (day 15) to 169 (day 90); no good crop stood anywhere in 25 x 30 km from day 75. All lived on roots, 5-11 units a day for up to 10 hours' work. Those who starved first were nursing or carrying young: Nioa, Rada, Luri. It is not that there was better food near which they missed.
 **Found in our own log:** entry 190 built a pull to known ground (`--fidelity`), saw the lone starve without it, and left it off because no study gives its strength. It stayed off. Entry 499 sets it against the ground real bands use.
 
+### 499. How much ground does a band use? The pull to known ground, set against real ranges (31 Dec 2026)
+
+**Target written first** (target-written-before.txt): the band's ground over 60 days between about 10 and 63 km2; if two strengths meet it, the weaker. Not survival.
+**Measured** (range.js, seed 11, one run each; everyone's positions, convex outline):
+
+| pull | day 20 | day 40 | day 60 | others within 1 km, day 60 | alone, day 60 | walked out |
+|---|---|---|---|---|---|---|
+| none | 38 km2 | 146 | 226 | 4.6 | 25% | 2 |
+| 1, learned over 365 days | 17 | 32 | 45 | 6.5 | 13% | 0 |
+| 3, 365 days | 7 | - | - | 14.3 (day 20) | 1% (day 20) | - |
+| 6, 365 days | 5 | - | - | 16.3 (day 20) | 0% (day 20) | - |
+
+**Taken: 1.** The runs at 3 and 6 were stopped after day 20, and 3 with 30 days was never run: a weaker one had met the target, so they could not change the choice.
+**The other targets.** Distance walked 4.0 km a day (Fongoli 3.3). Young of 4-9 were within a kilometre of the mother 88% of the time (87% without the pull).
+**Not certain.** The ground still grew at day 60 (17, 32, 44 km2 in each 20 days). The field's 63 km2 covers years, this 60 days. One seed.
+**The owner's question:** "we cant keep them together in valley forever, thats how we propagated throughout the world?" It is a pull, not a fence, and the home moves with where an ape has lived over the year. What was missing for spreading is a neighbour: entry 500.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
