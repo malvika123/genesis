@@ -4,6 +4,7 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
+- Each ape chooses its own food (`--food-choice`, entry 509): by its inherited tongue and by what each food has given it before. Before, a fixed list chose: fruit first, termites last. The ape's page lists the foods it likes, best first.
 - Fruit ripens in its own time (`--fruit-seasons`, entry 508): every fig tree by its own clock, desert date in the dry season. Before, the seasons written in the laws were read by nothing and all fruit failed at once when the rains began.
 - A grass fire is a thin line that passes each spot once, slower than a walk (`--fire-line`, entry 507): whoever is awake steps aside, whoever is up a tree is above it, a deep sleeper on the ground is burned. Before, everything on a burning square burned, and 11 of 51 apes died of it in one year.
 - A young one has a young one's body (`--young-body`, entry 504): it eats by the size of its mouth and its teeth, and walks and climbs alone only as far as its age allows. Before, a baby of half a year ate as fast as a grown ape and could live without its mother. The page says how well a young one could manage alone.

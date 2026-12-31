@@ -1,0 +1,8 @@
+Entry 509, written before measuring (31 Dec 2026). The owner: "are they being choosy and starving to get good food ... track what type of food do they like more, taste i mean".
+Before, a fixed list chose for them (fruit first, termites last) and the pull to eat beside roots or leaves was far weaker than beside fruit, by two numbers with no source.
+Real pictures to hold it to: chimpanzees keep to ripe fruit and turn to other foods when it is short; apes differ in taste from birth (Wooding et al. 2006, abstract).
+Guesses, one band, seed 11, no other animals, 100 days, against entry 506 (choosy.js; fruit seasons of 508 are also on, so a difference is not from this change alone):
+- in the lean months, hungry, beside roots alone, they eat in over 50% of steps (40% before) (65%);
+- the best-liked food differs from the band's commonest favourite in at least a quarter of them (60%);
+- termites are eaten by at least half the apes (55%).
+With the other animals, 110 days, against 508 (18 of 21 alive, store 32 at day 100): within 2 apes either way (60%).

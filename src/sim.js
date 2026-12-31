@@ -846,12 +846,17 @@ function sim() {
         if (RF[A_EAT] > 0) RF[A_EAT] += LV(Hm.tastePref) * hu * Math.min(1, good / LV(Hm.tasteFull));
         a._bitter = bit;
       } else RF[A_EAT] = taste > 0.05 && !water[h] ? 8 * hu : 0;
+      if (SOC.foodChoice) {
+        // --food-choice: one pull for every food: hunger, times what the best food here is worth to this ape, and the hungrier it is the less that matters
+        const b = water[h] ? null : bestFood(a, h, false), wv = b ? clamp(b.worth, 0, 1.25) : 0;
+        RF[A_EAT] = b ? LV(LAWS.species[0].sweetPull) * hu * (wv + (1 - Math.min(1, wv)) * hu) : 0;
+      }
       // and hunger alone makes any primate try putting plants in its mouth: a weaker pull, which the
       // gut then rewards or not
       // — but only on plants it could get something from: hominins cannot digest grass (entry 22), so the pull no longer fires
       // on grass alone; before, it drew hungry hominins to chew grass again and again for nothing, and their brains learned that
       // eating does not pay, even on fruit (research log entry 48). --old-plant-pull: the old rule (grass too).
-      if (!RF[A_EAT] && hu > 0.35 && !water[h] && ((SOC.grassPull && food[h] > 0.1) || ROOT[h] > 0.05 || leafy(a, h) || (SOC.termites && TERM[h] > 0.05))) RF[A_EAT] = 2.5 * (hu - 0.35);
+      if (!SOC.foodChoice && !RF[A_EAT] && hu > 0.35 && !water[h] && ((SOC.grassPull && food[h] > 0.1) || ROOT[h] > 0.05 || leafy(a, h) || (SOC.termites && TERM[h] > 0.05))) RF[A_EAT] = 2.5 * (hu - 0.35);
       // --taste-curious K (entry 124; docs/design/colour-eye-and-curiosity.md): a general, inborn, fading pull to try an unfamiliar food where something edible is within reach: scaled by the individual's curiosity,
       // youth (strongest in infants and juveniles, a low adult level by about 8 years), caution (rises with age, fades with each safe taste of that food kind: about 10 tastes; sickness resets it) and fear, and boosted when its mother
       // (or others) visibly ate there. No pull to any particular food or colour; no reward for tasting (the gut and copying teach). Qualitative ranking from the evidence (juvenile with mother eating > juvenile alone >
@@ -885,7 +890,7 @@ function sim() {
     if (a.sp === 0 && SOC.hungerFirst && !a.asleep) {
       const hh = idx(a.x, a.y),
         mh = meatAt(a.x, a.y, 0),
-        canEat = !water[hh] && (fruit[hh] > 0.05 || COOK[hh] > 0.05 || (mh && !rotten(mh) && mh.meat > 0.05) || ROOT[hh] > 0.05 || leafy(a, hh));
+        canEat = !water[hh] && (fruit[hh] > 0.05 || COOK[hh] > 0.05 || (mh && !rotten(mh) && mh.meat > 0.05) || ROOT[hh] > 0.05 || leafy(a, hh) || (SOC.foodChoice && !!bestFood(a, hh, false)));
       let close = 0;
       for (let s = 0; s < 8; s++) close = Math.max(close, x[s * NCH + 5]);
       if (close < 0.6) {
@@ -926,7 +931,7 @@ function sim() {
       } else a.smellPull = 0;
     }
     if (LW('senses') && a.sp === 0 && !a.asleep) { const pu = putridAt(idx(a.x, a.y), a.x, a.y); if (pu > 5) RF[A_EAT] -= LV(LAWS.species[0].putridAversion) * Math.min(1, pu / 200); }
-    if (LW('senses') && a.sp === 0 && a._bitter > 0) RF[A_EAT] -= LV(LAWS.species[0].bitterCaution) * a._bitter; // entry 300: bitter makes the mouth cautious
+    if (LW('senses') && a.sp === 0 && a._bitter > 0 && !SOC.foodChoice) RF[A_EAT] -= LV(LAWS.species[0].bitterCaution) * a._bitter; // entry 300: bitter makes the mouth cautious
     // --berry-aversion (entry 156): a person who refuses the red berries is not drawn to eat on that square (else it stood there choosing to eat and starved)
     if (SOC.aversionDays > 0 && a.sp === 0 && a.poisonT !== undefined && tick - a.poisonT < SOC.aversionDays * DAY && poison[idx(a.x, a.y)]) RF[A_EAT] = 0;
     // --starve K (entry 173): a person below SOC.starveAt % energy stops everything but finding and eating food: a strong pull to eat anything edible where it stands, and none to mate, give food away or stand still (hunger overrides the other urges; fasting animals turn sharply to feeding, Koubi et al. 1991; mice: Burnett et al. 2016). A pull, not a command; sleep stays.
@@ -1857,12 +1862,14 @@ function sim() {
         f = food[i],
         inTr = SOC.comeDown && a.up && treeFood(a, i); // --come-down: it eats what the tree holds; with nothing in the tree it climbs down to what is on the ground
       if (SOC.comeDown && a.sp === 0) used('comeDown:weighed');
+      const pick = SOC.foodChoice && a.sp === 0 ? bestFood(a, i, inTr) : null, is = (k) => !pick || pick.kind === k; // --food-choice: which of the foods here it takes
+      if (pick) { a.pick = pick; used('foodChoice'); }
       if (!inTr) comeDown(a);
       if (f > 0.3 && !poison[i] && !(SOC.traces && a.sp === 0)) {
         a.mf = { x: a.x, y: a.y };
         a.mfT = tick;
       }
-      if (!inTr && (a.sp === 0 || a.S.omni) && COOK[i] > 0.05) {
+      if (is('cooked') && !inTr && (a.sp === 0 || a.S.omni) && COOK[i] > 0.05) {
         // food cooked by fire: soft, easy to chew, and it gives more energy than raw
         const b = Math.min(COOK[i], 0.3);
         COOK[i] -= b;
@@ -1873,7 +1880,7 @@ function sim() {
           firsts.cooked = 1;
           log(a.name + ' ate food cooked by a fire.');
         }
-      } else if (!inTr && poison[i] && f > 0.05) {
+      } else if (is('berry') && !inTr && poison[i] && f > 0.05) {
         // --berry-aversion DAYS (entry 155): one sickness is enough to refuse those berries for that long (conditioned taste aversion is learned in one trial in monkeys); 0 = the old rule
         if (SOC.aversionDays > 0 && a.poisonT !== undefined && tick - a.poisonT < SOC.aversionDays * DAY) {
           a.refused = (a.refused || 0) + 1;
@@ -1902,7 +1909,7 @@ function sim() {
           log(who(a) + ' ate red berries and got sick.');
         }
         }
-      } else if (!inTr && (a.sp === 0 || a.S.omni) && meatAt(a.x, a.y, a.sp === 0 ? 0 : -1)) {
+      } else if (is('meat') && !inTr && (a.sp === 0 || a.S.omni) && meatAt(a.x, a.y, a.sp === 0 ? 0 : -1)) {
         // meat from a body: torn off slowly with bare hands and teeth, much faster cut with a sharp stone
         // (stone flakes were used to butcher carcasses 3 million years ago). Fresh, it is the richest food
         // there is; after a couple of days it is rotting, and often makes you sick.
@@ -1951,7 +1958,7 @@ function sim() {
           firsts.butcher = 1;
           log(a.name + ' cut meat from a body with a sharp stone.');
         }
-      } else if (!inTr && SOC.fallenFruit && FALLEN && FALLEN[i] > 0.05 && (a.sp === 0 || a.S.omni || a.sp === 1)) {
+      } else if (is('fallen') && !inTr && SOC.fallenFruit && FALLEN && FALLEN[i] > 0.05 && (a.sp === 0 || a.S.omni || a.sp === 1)) {
         // --fallen-fruit (entry 313): fruit off the ground. No climbing needed, so infants, the injured and the heavy can reach it too;
         // plant-eaters take it as well, which is part of why it does not last.
         let b = Math.min(FALLEN[i], 0.4);
@@ -1959,7 +1966,7 @@ function sim() {
         if (hu > 0.5) a.ev[2] = 'it ate fruit off the ground after going hungry on day ' + dayN();
         did(a, 'fruit');
         if (a.sp === 0 && !firsts.fallen) { firsts.fallen = 1; log(a.name + ' ate fruit that had fallen to the ground.'); }
-      } else if ((a.sp === 0 || a.S.omni) && fruit[i] > 0.05) {
+      } else if (is('fruit') && (a.sp === 0 || a.S.omni) && fruit[i] > 0.05) {
         // fruit from the trees: more filling than leaves and roots
         let b = Math.min(fruit[i], 0.4);
         { const u0 = b * 70 * MEAL(a), u = eatCap(a, u0, SOC.rateFruit, 'fruit'); b *= u0 > 0 ? u / u0 : 1; fruit[i] -= b; plantLog('fruit', -b, 'eaten'); const got = Math.min(u, Math.max(0, 100 - a.e)); { const e0_ = a.e; a.e = Math.min(100, a.e + u); el(a, a.e - e0_, 1301); } ledgerEat(a, got, 'fruit'); }
@@ -1973,7 +1980,7 @@ function sim() {
           firsts.fruit = 1;
           log(a.name + ' ate fruit from the trees.');
         }
-      } else if (!inTr && a.sp === 0 && SAND !== null && SAND[i] && SUB[i] > 0.05 && SUB[i] <= 0.9 && !(SEEP[i] > 0)) {
+      } else if ((!pick || 1 - a.w / 100 >= hu) && !inTr && a.sp === 0 && SAND !== null && SAND[i] && SUB[i] > 0.05 && SUB[i] <= 0.9 && !(SEEP[i] > 0)) {
         // --sand-streams (entry 276): digging into a dry sandy stream bed by hand. The water lies higher in the sand the more the bed holds,
         // so each step of digging reaches it with chance SUB (a high water table needs a shallow well, a low one a deep well: Semliki);
         // then the scoop hole holds water for about a day (an assumption). Nothing tells anyone water is there: only digging shows it.
@@ -1995,7 +2002,7 @@ function sim() {
           if (globalThis.__WS) globalThis.__WS.seepsOpened = (globalThis.__WS.seepsOpened || 0) + 1;
           if (!firsts.well) { firsts.well = 1; log(a.name + ' dug into a dry stream bed and found water. Nobody showed them how.'); }
         }
-      } else if (!inTr && a.sp === 0 && (ROOT[i] > 0.05 || (SOC.digAct && DUG[i] > 0.02))) {
+      } else if (is('root') && !inTr && a.sp === 0 && (ROOT[i] > 0.05 || (SOC.digAct && DUG[i] > 0.02))) {
         // digging for roots: hard with bare hands, much easier with a stick. Since entry 85 (A44, the same false link as the flake's):
         // holding a tool no longer digs by itself — eating here digs bare-handed, or eats roots someone already dug up with a tool (a
         // strike with a stick, flake or stone on the ground, below). --tool-in-hand-digs: the old rule
@@ -2024,7 +2031,7 @@ function sim() {
             log(a.name + ' dug for roots with a stick.');
           }
         }
-      } else if (leafy(a, i)) {
+      } else if (is('leaf') && leafy(a, i)) {
         // young leaves and shoots off the trees: a fallback when there is no fruit, as for chimpanzees, who
         // spend about a fifth of their feeding time on leaves and lean on them when fruit is scarce. They give
         // less a minute than ripe fruit (S.leaf of it: Kibale chimpanzees, Uwimbabazi et al. 2016); a band
@@ -2888,6 +2895,7 @@ function sim() {
     // hours later, so almost no meal was remembered (24 of 25 apes held no food place after 6 days; the place came to mind 2% of the time awake, 60% without a stomach), and those
     // around it seldom saw it eat. What it swallowed is what counts. Without a stomach: as before.
     const ate = a.sp === 0 && act === A_EAT ? (homGutOn(a) ? a.mealU || 0 : a.e - eAct) : 0;
+    if (a.pick) { likeLearn(a, a.pick, ate); a.pick = null; }
     a.mealU = 0;
     if (SOC.traces && a.sp === 0 && act === A_EAT && ate > 0) traceGain(a, ate);
     if (SOC.emptyEat > 0 && a.sp === 0 && act === A_EAT && eAct < 99.5 && ate <= 0) { const e0_ = a.e; a.e = Math.max(0, a.e - (a.S.dE / DAY) * SOC.emptyEat * BURN(a)); el(a, a.e - e0_, 1986); } // entry 220 (off = 0): an eat step that raised nothing, with room to eat, costs this many extra steps' worth of resting burn (reaching, digging, searching); nothing forbids it
@@ -3236,6 +3244,42 @@ const strengthOf = (a) => Math.pow(musKg(a), 2 / 3);
 const PROT = { fruit: 1.4, leaf: 6.2, root: 1.2, nut: 2.7, meat: 17.5, marrow: 1.0, insect: 10 }; // insect: termites about 50-60% protein of dry weight at about 5 kcal/g dry (memory: low confidence)
 // kcal in one unit of the energy store (the inverse of homKgE's conversion): 86 W^0.792 / (dE x BURN)
 const kcalOfStore = (a) => (SOC.meatSame ? SOC.pal * 70 * bodyKg(a) ** 0.75 : 86 * bodyKg(a) ** 0.792) / (a.S.dE * BURN(a)); // --meat-same (entry 244, off): the same daily need as the body burns by (off: Leonard & Robertson's formula, about 20% lower, so meat was worth about 20% too much)
+// --food-choice (entry 509; the owner: "are they being choosy ... track what type of food do they like more"). A fixed list used to choose for them: fruit first, termites last;
+// and the inborn pull to eat was 8 x hunger beside fruit but 2.5 x (hunger - 0.35) beside roots and leaves, two numbers with no source. Now each food on the spot is worth
+// what it has given THIS ape before (its pace of feeding it, 1 = ripe fruit in a grown hand) plus how it tastes on its own tongue, and hunger makes every food worth trying.
+function foodsHere(a, i, inTree) {
+  const L = [];
+  if (!inTree) {
+    if (COOK[i] > 0.05) L.push(['cooked', LAWS.subst.nut]);
+    const m = meatAt(a.x, a.y, 0); if (m) L.push(['meat', LAWS.subst.meat]);
+    if (SOC.fallenFruit && FALLEN && FALLEN[i] > 0.05) L.push(['fallen', fruitSub(i)]);
+    if (ROOT[i] > 0.05 || (SOC.digAct && DUG[i] > 0.02)) L.push(['root', LAWS.subst.root]);
+    if (SOC.termites && TERM[i] > 0.05) L.push(['insect', LAWS.subst.insect]);
+    if (poison[i] && food[i] > 0.05 && !(SOC.aversionDays > 0 && a.poisonT !== undefined && tick - a.poisonT < SOC.aversionDays * DAY)) L.push(['berry', LAWS.subst.berry]); // it cannot tell they are poison: only that they are bitter
+  }
+  if (fruit[i] > 0.05) L.push(['fruit', fruitSub(i)]);
+  if (leafy(a, i)) L.push(['leaf', LAWS.subst.leaf]);
+  return L;
+}
+const likeKey = (kind, sub) => (kind === 'fruit' || kind === 'fallen' ? sub.name : kind);
+function worthOf(a, kind, sub) {
+  const p = (k) => (sub[k] ? LV(sub[k]) : 0), g = a.g;
+  return ((a.like && a.like[likeKey(kind, sub)]) || 0) + LV(LAWS.liking.taste) * (p('sweet') * (g.ts ?? 1) + p('umami') - p('bitter') * (g.tb ?? 1));
+}
+function bestFood(a, i, inTree) {
+  let best = null, w = -Infinity;
+  for (const [kind, sub] of foodsHere(a, i, inTree)) { if (kind === 'meat' && rotten(meatAt(a.x, a.y, 0))) continue; const v = worthOf(a, kind, sub); if (v > w) { w = v; best = { kind, sub, worth: v }; } }
+  return best;
+}
+// what this quarter hour of eating gave it, against ripe fruit in a grown hand of its size. A stomach with no room left teaches nothing about the food.
+function likeLearn(a, pick, units) {
+  const pace = SOC.rateFruit * 15 * Math.max(0.05, mouthOf(a)), ks = kcalOfStore(a);
+  if (units <= 0 && gutRoomUnits(a, 'fruit') * ks < pace) return;
+  if (units > 0 && gutRoomUnits(a, 'fruit') <= 0) return;
+  const L = a.like || (a.like = {}), k = likeKey(pick.kind, pick.sub);
+  L[k] = (L[k] || 0) + LV(LAWS.liking.learn) * ((units * ks) / pace - (L[k] || 0));
+  used('foodChoice:learned');
+}
 function tasteNote(a, cls) {
   const t = a.tasted || (a.tasted = {});
   t[cls] = (t[cls] || 0) + 1;
@@ -3974,7 +4018,7 @@ function fixedHabit(a) {
 function d1(x, y, cx, cy) { return Math.abs(x - cx) <= 1 && Math.abs(y - cy) <= 1; }
 const leafy = (a, i) => a.sp === 0 && SOC.leaves && a.S.leaf > 0 && tree[i] > (SOC.coverCut > 0 ? SOC.coverCut : 0.3) && !water[i] && (!SOC.youngLeaves || YL[i] > 0.05);
 // treeMin: the cover a square needs to have a tree to sleep up (0.4 was set for the globe's 3 km squares, where it means a forest); nestPull: how strongly dusk pulls an ape up it (both: docs/design/tree-nests.md)
-const SOC = { fruitSeasons: false, fireLine: false, youngBody: false, apeMemory: false, foundersRange: false, huntRecord: false, walkOut: false, expect: false, comeDown: false, birthSex: false, founderMix: false, herdsSpread: false, thirstDraws: false, hunterHeat: false, seeHerds: false, restOwn: false, ownSquare: false, lifeFirst: false, looksToMother: false, sightFrightens: false, cleanMiss: false, fearFades: false, foundersWater: false, emptyPatch: false, thirstJourney: false, viableBirth: false, thirstFast: false, stomachVolume: false, smallGame: false, slipCatch: false, stayByKill: 0, walkIn: false, darkSight: false, nightWakings: false, giveUp: false, hungerLaw: false, maleRank: false, rankPrime: 0.2, coerce: false, coerceRate: 0.5, coercePat: 1, coerceYears: 2.5, lawsMask: 1023, laws: false, materials: false, soiling: false, parasites: false, sandStreams: 0, sandDays: 120, waterRoots: 0, middayLog: false, urine: false, infantPull: 0, lightningReal: false, lightIgn: 0.01, earsAll: false, treeHoleL: 0, leafSeason: false, fecesNet: false, cgDensity: 2, ears: false, waterStrength: 0, waterLasting: false, waterTrust: 0, waterRecall: 0, feces: 0, noises: false, strikeSound: false, homGut: 0, homGutShare: 0.05, foodWaterKind: false, springs: 0, treeHoles: 0, waterPlaces: 0, waterMemDays: 0, waterHear: 0, croc: 0, crocShare: 0, crocSeed: 0, sedgeRate: 0, oneVoice: false, mateReady: 0, bodyReserve: 0, founderNursing: false, coverCut: 0, digNet: false, drinkLitres: false, diurnal: 0, passFix: false, mateHunger: false, mateCredit: false, giveHandful: false, starveSlow: 0, adaptiveReward: false, smallPreySense: false, bodyHeat: false, sunHeat: 0, waterCool: 6, actPhys: false, palRest: 0, meatSame: false, foodWater: 0, workHeat: 0, confront: false, aversionDays: 0, passCd: 4, homTry: 1, valleyPrey: false, kidPull: 1, noBigAtk: false, treeMin: 0.4, nestPull: 1, valleySpeed: 1, openValley: false, dexterity: false, dexMean: 0.75, homAvoid: false, atkHom: 0.6, atkHomEasy: 0.9, realDens: false, densMul: 1, densZone: 1, densTau: 5, extraN: 2, extraHerdN: 2, youngLeaves: false, ylRate: 0.03, ylRed: 0.6, colourEye: false, tasteK: 0, termites: false, moundDens: 1, termRate: 0.05, termVal: 120, bodyModel: false, bodySpread: 0.08, growFloor: 0.2, catchUp: 0.3, growEnd: 16, protW: 1, effRef: 400, musShareF: 0.37, musShareM: 0.45, musGain: 0.0007, musLoss: 0.003, ledger: false, fullBrakeOn: true, fullBrake: 12, atkP: 0.6, atkEasy: 0.9, fruitCal: true, fruitHang: 1 / 12, mutP: 0.2, mutStep: 0.3, wireMutP: 0.03, wireMutSd: 0.4, digAct: true, preyFlight: true, campFix: true, cutAct: true, cutKg: 0.75, fleshOnly: true, fleshShare: 0.5, rotBySize: true, marrowKg: true, marrowFrac: 0.0025, marrowKcal: 7860, stickHumid: true, brandByDry: true, fireNatural: true, rotByKg: true, homMeatKg: true, biteBareKg: 0.25, biteFlakeKg: 0.75, meatKcal: 1140, herdYoung: true, youngShare: 0.25, forestPrey: 1000, meatMemory: true, keepKill: true, homStrikeKg: true, huntPull: true, atkFixed: 0.25, gut: true, gutShare: 0.25, digestH: 24, mealSleep: 2, preyMap: false, preyLevel: 5000, buffShare: 0.5, preyRegrow: 0.3, preyZone: 1, preyRule: 'soft', bigK: 2, preyMaxX: 1, smallPrey: true, maxPreyKg: 15, marrow: true, marrowShare: 0.15, marrowVal: 110, digStick: 0.55, digFlake: 0.4, digStone: 0.3, digBare: 0.15, sedges: true, sedgeCap: 0.5, africanNuts: true, rootVal: 80, voiceGenes: true, fireMaking: true, founderElders: 0.12, brainCost: true, brainF: 0.1, carry: true, carryAge: 2, walkE: true, walkJ: 4, pal: 1.7, growBodies: true, massF: 30, massM: 42, swimLearn: true, swimDeep: 0.02, swimShallow: 0.004, swimWatch: false, homFish: false, huntP: 0.25, flakeP: 0.05, cutFlake: 0.35, cutBare: 0.12, hairy: true, hardNuts: true, nutP0: 0.02, nutCeil: 0.83, nutG: 1 - Math.pow(0.2, 1 / 500), copyNuts: true, fireWatch: false, copying: true, copyByResult: true, copySeq: true, copyClose: true, copyWorked: true, backReplay: true, calmValue: true, grassPull: false, disease: true, diseaseRate: 1 / 7, cycleChance: true, conceive: 0.2, nearPrey: true, preyRadius: 8, rescue: true, rescueRate: 1, rescueBelow: 4, newMating: true, maleWaitH: 1, vicarGene: true, peopleCap: false, apeCare: true, refeed: true, refeedAt: 20, momPull: true, needEye: false, babyNoAttack: true, watchWho: false, watchWhat: false, noPathCopy: false, noVoiceCopy: false, honestHurt: false, watchSuccess: false, watchSteps: 2, peerHi: 0.5, peerLo: 0.19, peerTool: 3, peerMom: 3, copyThin: 0, cycle: true, mood: true, oneMove: true, temper: true, pcare: true, hungerFirst: true, hungerK: 6, practice: false, flight: true, kleiber: true, grassEye: false, loss: true, resume: 74 / 365, lust: 2, leaves: true, vic: true, pick: true, sound: true, calls: true, modern: false, home: true, earth: false, care: true, shelter: true, shield: false, trees: true },
+const SOC = { foodChoice: false, fruitSeasons: false, fireLine: false, youngBody: false, apeMemory: false, foundersRange: false, huntRecord: false, walkOut: false, expect: false, comeDown: false, birthSex: false, founderMix: false, herdsSpread: false, thirstDraws: false, hunterHeat: false, seeHerds: false, restOwn: false, ownSquare: false, lifeFirst: false, looksToMother: false, sightFrightens: false, cleanMiss: false, fearFades: false, foundersWater: false, emptyPatch: false, thirstJourney: false, viableBirth: false, thirstFast: false, stomachVolume: false, smallGame: false, slipCatch: false, stayByKill: 0, walkIn: false, darkSight: false, nightWakings: false, giveUp: false, hungerLaw: false, maleRank: false, rankPrime: 0.2, coerce: false, coerceRate: 0.5, coercePat: 1, coerceYears: 2.5, lawsMask: 1023, laws: false, materials: false, soiling: false, parasites: false, sandStreams: 0, sandDays: 120, waterRoots: 0, middayLog: false, urine: false, infantPull: 0, lightningReal: false, lightIgn: 0.01, earsAll: false, treeHoleL: 0, leafSeason: false, fecesNet: false, cgDensity: 2, ears: false, waterStrength: 0, waterLasting: false, waterTrust: 0, waterRecall: 0, feces: 0, noises: false, strikeSound: false, homGut: 0, homGutShare: 0.05, foodWaterKind: false, springs: 0, treeHoles: 0, waterPlaces: 0, waterMemDays: 0, waterHear: 0, croc: 0, crocShare: 0, crocSeed: 0, sedgeRate: 0, oneVoice: false, mateReady: 0, bodyReserve: 0, founderNursing: false, coverCut: 0, digNet: false, drinkLitres: false, diurnal: 0, passFix: false, mateHunger: false, mateCredit: false, giveHandful: false, starveSlow: 0, adaptiveReward: false, smallPreySense: false, bodyHeat: false, sunHeat: 0, waterCool: 6, actPhys: false, palRest: 0, meatSame: false, foodWater: 0, workHeat: 0, confront: false, aversionDays: 0, passCd: 4, homTry: 1, valleyPrey: false, kidPull: 1, noBigAtk: false, treeMin: 0.4, nestPull: 1, valleySpeed: 1, openValley: false, dexterity: false, dexMean: 0.75, homAvoid: false, atkHom: 0.6, atkHomEasy: 0.9, realDens: false, densMul: 1, densZone: 1, densTau: 5, extraN: 2, extraHerdN: 2, youngLeaves: false, ylRate: 0.03, ylRed: 0.6, colourEye: false, tasteK: 0, termites: false, moundDens: 1, termRate: 0.05, termVal: 120, bodyModel: false, bodySpread: 0.08, growFloor: 0.2, catchUp: 0.3, growEnd: 16, protW: 1, effRef: 400, musShareF: 0.37, musShareM: 0.45, musGain: 0.0007, musLoss: 0.003, ledger: false, fullBrakeOn: true, fullBrake: 12, atkP: 0.6, atkEasy: 0.9, fruitCal: true, fruitHang: 1 / 12, mutP: 0.2, mutStep: 0.3, wireMutP: 0.03, wireMutSd: 0.4, digAct: true, preyFlight: true, campFix: true, cutAct: true, cutKg: 0.75, fleshOnly: true, fleshShare: 0.5, rotBySize: true, marrowKg: true, marrowFrac: 0.0025, marrowKcal: 7860, stickHumid: true, brandByDry: true, fireNatural: true, rotByKg: true, homMeatKg: true, biteBareKg: 0.25, biteFlakeKg: 0.75, meatKcal: 1140, herdYoung: true, youngShare: 0.25, forestPrey: 1000, meatMemory: true, keepKill: true, homStrikeKg: true, huntPull: true, atkFixed: 0.25, gut: true, gutShare: 0.25, digestH: 24, mealSleep: 2, preyMap: false, preyLevel: 5000, buffShare: 0.5, preyRegrow: 0.3, preyZone: 1, preyRule: 'soft', bigK: 2, preyMaxX: 1, smallPrey: true, maxPreyKg: 15, marrow: true, marrowShare: 0.15, marrowVal: 110, digStick: 0.55, digFlake: 0.4, digStone: 0.3, digBare: 0.15, sedges: true, sedgeCap: 0.5, africanNuts: true, rootVal: 80, voiceGenes: true, fireMaking: true, founderElders: 0.12, brainCost: true, brainF: 0.1, carry: true, carryAge: 2, walkE: true, walkJ: 4, pal: 1.7, growBodies: true, massF: 30, massM: 42, swimLearn: true, swimDeep: 0.02, swimShallow: 0.004, swimWatch: false, homFish: false, huntP: 0.25, flakeP: 0.05, cutFlake: 0.35, cutBare: 0.12, hairy: true, hardNuts: true, nutP0: 0.02, nutCeil: 0.83, nutG: 1 - Math.pow(0.2, 1 / 500), copyNuts: true, fireWatch: false, copying: true, copyByResult: true, copySeq: true, copyClose: true, copyWorked: true, backReplay: true, calmValue: true, grassPull: false, disease: true, diseaseRate: 1 / 7, cycleChance: true, conceive: 0.2, nearPrey: true, preyRadius: 8, rescue: true, rescueRate: 1, rescueBelow: 4, newMating: true, maleWaitH: 1, vicarGene: true, peopleCap: false, apeCare: true, refeed: true, refeedAt: 20, momPull: true, needEye: false, babyNoAttack: true, watchWho: false, watchWhat: false, noPathCopy: false, noVoiceCopy: false, honestHurt: false, watchSuccess: false, watchSteps: 2, peerHi: 0.5, peerLo: 0.19, peerTool: 3, peerMom: 3, copyThin: 0, cycle: true, mood: true, oneMove: true, temper: true, pcare: true, hungerFirst: true, hungerK: 6, practice: false, flight: true, kleiber: true, grassEye: false, loss: true, resume: 74 / 365, lust: 2, leaves: true, vic: true, pick: true, sound: true, calls: true, modern: false, home: true, earth: false, care: true, shelter: true, shield: false, trees: true },
   OUCH = [],
   PREPARED = { bitten: 1, killed: 1, prey: 0.9, fire: 1, fall: 1, drowned: 1, berries: 1, meat: 1, lightning: 0.6, wounds: 0.5, snake: 1 }, // snake (entry 303): primates are prepared to fear snakes from one sight of another's fear (Mineka)
   OUCHW = {

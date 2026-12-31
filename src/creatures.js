@@ -36,7 +36,7 @@ const gene = (sp, inst) => ({
 // observational fear learning uses its own brain systems (Olsson & Phelps 2007), and attention to threat and to others
 // are separate, weakly heritable traits in rhesus monkeys (8–14% and 10%); no study shows they are inherited apart, so the
 // split is a way to measure which one selection acts on (`--one-social-gene`: one gene for both, the old rule).
-const laterTraits = () => ({ tm: 0.4 + rnd2() * 1.2, pc: 0.4 + rnd2() * 1.2, ...(SOC.vicarGene ? { vf: 0.1 + rnd2() * 1.6 } : {}) });
+const laterTraits = () => ({ tm: 0.4 + rnd2() * 1.2, pc: 0.4 + rnd2() * 1.2, ...(SOC.vicarGene ? { vf: 0.1 + rnd2() * 1.6 } : {}), ...(SOC.foodChoice ? { ts: 1 + LV(LAWS.liking.tongueSpread) * (2 * rnd2() - 1), tb: 1 + LV(LAWS.liking.tongueSpread) * (2 * rnd2() - 1) } : {}) }); // ts, tb: how strongly it tastes sweet and bitter
 const mut2 = (v, lo, hi) => clamp(rnd2() < SOC.mutP ? v + (rnd2() - 0.5) * SOC.mutStep * v : v, lo, hi);
 function mk(sp, x, y, sex, g, gen, age, k = KDEF[sp]) {
   const a = {
@@ -190,6 +190,7 @@ function child(p, q) {
     cf: mutA(pk('cf') ?? 0.3, 0, 1),
     tm: mut2((rnd2() < 0.5 ? p.g.tm : q.g.tm) ?? 1, 0.3, 1.8),
     pc: mut2((rnd2() < 0.5 ? p.g.pc : q.g.pc) ?? 1, 0.3, 1.8),
+    ...(SOC.foodChoice ? { ts: mut2((rnd2() < 0.5 ? p.g.ts : q.g.ts) ?? 1, 0.1, 2), tb: mut2((rnd2() < 0.5 ? p.g.tb : q.g.tb) ?? 1, 0.1, 2) } : {}),
     ...(SOC.vicarGene ? { vf: mut2((rnd2() < 0.5 ? p.g.vf : q.g.vf) ?? 1, 0.05, 3) } : {}),
     nm: mut3((rnd3() < 0.5 ? p.g.nm : q.g.nm) ?? 0.5),
     ...(SOC.bodyHeat && p.g.sw !== undefined ? { sw: mut2((rnd2() < 0.5 ? p.g.sw : q.g.sw) ?? 1, 0.5, 5) } : {}),

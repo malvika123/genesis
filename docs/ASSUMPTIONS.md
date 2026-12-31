@@ -947,3 +947,13 @@ ground it has just found used up (Van Moorter et al. 2009; Bracis et al. 2015; f
 | Desert date: middle of its season | 4 months after the rains end (3-7) | December-March (Ethiopian thesis), height of the dry season (Sahel), March-June (one survey): search excerpts |
 | Desert date: length of its season | 4 months (2-6) | the same thesis; **assumption** elsewhere |
 | Grewia, marula | the shared calendar | sources disagree; not moved |
+
+## Choosing what to eat (31 Dec 2026, entry 509, `--food-choice`)
+
+| What | Value (range) | Evidence, and what is assumed |
+|---|---|---|
+| How fast a food's worth is learned | 0.15 a quarter hour of eating (0.05-0.4) | rats preferred a flavour that fed them by the second test (search excerpt); no figure for apes: **assumption** |
+| Taste against food value | 0.3 (0-1) | sugar predicts choice in some monkey studies, energy in others (search excerpts); the weight is an **assumption** |
+| How far tongues differ from birth | 1 +/- 0.6 (0.2-0.8), inherited | chimpanzees differ in tasting bitter by the gene TAS2R38 (Wooding et al. 2006, abstract); the same for sweet, and the size of both: **assumption** |
+| Grown founders start knowing each food's pace | the measured eating rates over that of ripe fruit | founders only; nobody born here is given it |
+| Hunger makes an ape less choosy | the pull is hunger x worth, and the worth counts less the hungrier it is | **assumption**: no source found for apes |

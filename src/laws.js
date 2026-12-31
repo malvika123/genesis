@@ -799,6 +799,12 @@ const LAWS = (() => {
     chaseKm: v(0.3, 'assumption: km run at a strike, there and back; half of hyena chases at Kruger ended within 100 m and 9% passed 1 km (Henschel thesis); leopards rush far less', 0.05, 1),
     fleshMJ: v(4.8, 'MJ in a kg of raw game flesh (1,140 kcal, as for hominins: entry A37)', 4, 6)
   };
+  // Choosing what to eat (entry 509, --food-choice): a tongue it was born with, and what each food has done for it
+  const liking = {
+    learn: v(0.15, 'ASSUMPTION: how far one quarter hour of eating a food moves what the ape expects of it. Rats came to prefer a flavour that fed them by the second test (search excerpt), so it is quick; no figure for apes', 0.05, 0.4),
+    taste: v(0.3, 'ASSUMPTION: how much taste weighs against food value (1 = the pace of ripe fruit). Sugar predicts what monkeys choose in some studies, energy in others (search excerpts)', 0, 1),
+    tongueSpread: v(0.6, 'ASSUMPTION: how far apes differ from birth in how strongly they taste sweet and bitter (1 +/- this). That they differ in bitter, by an inherited gene (TAS2R38), is measured in chimpanzees (Wooding et al. 2006, abstract); the size is not', 0.2, 0.8)
+  };
   // A grass fire is a line, not a carpet (entry 507, --fire-line): the flames pass any one spot once, quickly, at less than a walk
   const fireLine = {
     speedMs: v(0.13, 'm/s, how fast the line of flame moves: 0.14 mid-season, 0.12 late (nine plots, Lamto savanna, Ivory Coast: N\'Dri et al. 2018, search excerpt)', 0.05, 0.3),
@@ -963,7 +969,7 @@ const LAWS = (() => {
       1
     )
   };
-  const ALL = { hunt, young, fireLine, memory, mind, phys, fall, fruitKinds: FRUITKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness, attract, light, nest, inTree, smallGame, sleepStage, strike, herds, hunterHeat, fright, birth, hunger, forage };
+  const ALL = { hunt, young, liking, fireLine, memory, mind, phys, fall, fruitKinds: FRUITKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness, attract, light, nest, inTree, smallGame, sleepStage, strike, herds, hunterHeat, fright, birth, hunger, forage };
   // A sensitivity run may set an unknown inside its own range before the laws are frozen (entry 432): globalThis.__LAWSET = { 'inTree.wake': 0 }.
   // Outside its range, or on a number that is not a law entry, it refuses. Frozen afterwards, as always. Normal runs and the page never set it.
   const LS = typeof globalThis !== 'undefined' && globalThis.__LAWSET;
