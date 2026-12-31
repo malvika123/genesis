@@ -1,0 +1,10 @@
+Entry 506, written before measuring (31 Dec 2026). The owner: "not enough food in valley for them?" In entry 505 energy fell from 64 (day 40) to 25 (day 80-90) and 7 of 49 were lost in 10 days.
+Three possible answers, and what each would look like:
+ 1. Too little food: what stands on the ground they use is less than ten days of their need.
+ 2. Food is there but they do not reach it: plenty within 3 km, little on the squares they stand on.
+ 3. They stand in food but take it in too slowly: many eating steps, few kcal a step (the smaller mouth of entry 504, or poorer foods).
+Guess: 2 (50%), 1 (30%), 3 (20%). Real figure to hold it to: chimpanzees at Kibale feed about 304 minutes a day, for about 2,400-3,000 kcal a grown ape (Uwimbabazi et al., as used in entry 239).
+
+Second part, written before measuring (31 Dec 2026). The owner: are they "being choosy and starving to get good food", and "track what type of food do they like more".
+In the code the inborn pull to eat is 8 x hunger beside fruit or meat, but beside roots or leaves 2.5 x (hunger - 0.35), nothing until the store is under 65. (Both get the same extra when very hungry.)
+Guesses: hungry (store under 50) and awake beside fruit, they eat in over 60% of steps; beside roots or leaves alone, in under 35% (70% sure). Each ape has a favourite fruit that differs from the band's in at least a quarter of them (50%).

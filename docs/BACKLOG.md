@@ -2720,3 +2720,12 @@ Now milk flows whenever mother and young share a square, awake or asleep, at 0.0
 ## Teeth wear out (from a question of the owner's, 31 Dec 2026)
 
 - Teeth now come in with age (entry 504) but never wear down: an old ape chews as well as a young one. Real teeth stop growing once they are through, and grind away on gritty food. Find measured wear and its effect on old apes' feeding (wild chimpanzees; antelope and other grazers too, for every animal) before building.
+
+## Food as real ones had it (entry 506, 31 Dec 2026; the owner asked)
+
+1. Which of memory or home pull made the lean months worse (runs going on).
+2. The ape chooses among the foods on its square by its own liking and hunger, instead of a fixed list (fruit first, termites last).
+3. Roots of several kinds, each with its own taste and sugar (Vigna 6%, Ipomoea 48%), as fruits have.
+4. Likes that differ: the scent memory fills to its top for every fruit; it should weigh how good each was against the others.
+5. Missing foods, each from a source: honey, flowers, seeds and pods, bark, pith, ants and larvae, eggs. Baobab grows nowhere in this valley: check whether it should.
+6. Fire: 11 of 51 burned in entry 505. How real savanna apes act near fire, and what ours sense.

@@ -8495,6 +8495,27 @@ The leopard is now not far from the record. The largest killer is a 200 kg cat t
 **Not built.** Milk that falls as a mother starves; a baby that burns energy while it nurses (it now burns none, so it is always full and never hungry); another female's milk; adoption.
 **A crash found on the way, mine (entry 489).** A newborn only ever carried had no path of its own to look back on, and a good surprise stopped the world. Fixed; tests/borne-act.test.js fails on the old code.
 
+### 505. The two-band year with everything mended went worse: 8 of 51 left (31 Dec 2026)
+
+**Setup.** Entry 500 again (two bands, hunters, one year, seed 11), with the memory of 502, the big cats of 503, the young bodies of 504 and the pull to home at 2 (was 1). One run. Several things differ, so no single one is blamed here.
+**Result at day 360.** 8 alive (entry 500: 21). Lost: hunger 19 (18 of them on days 78-101), hunters 10 (0.35 an ape-year; the record 0.055), burned 11 (days 256-346), falls 3, walked out 0 (7 before). One birth (Mada, day 287). Nioa starved on day 94; Kosaa, 0.6 years, was taken by a leopard 8 days later.
+**Against the guesses.** Hunters 0.15-0.35: right, at the edge. Homotherium and Dinofelis under 5: right (4 and 0). Young under 1 dead within 30 days of the mother: right (one case, taken by a leopard). Fewer than 7 walk out: right (0). Each band under 100 km2: right (8-58). Hunger at least 5: right (19). 18-30 there at the end: WRONG (8).
+**Fire.** 11 burned, one after another, in the second dry season; in entry 500 it was 2. Wild savanna chimpanzees are known for keeping clear of fires, so this many is suspect: to be looked at next.
+
+### 506. Is there too little food, and are they choosy? (31 Dec 2026, in progress)
+
+**The owner:** "not enough food in valley for them?" and "are they being choosy and starving to get good food ... track what type of food do they like more".
+**Measured** (food.js, choosy.js; one band, seed 11, no other animals unless said).
+- *Food is there.* Within 3 km, in days of the band's need, day 30 against day 100: fruit 59 and 8.5; roots and young leaves 132 and 106. Fruit truly thins for about two months.
+- *They break even at best.* They swallow about 1,700 kcal a day against 1,510 for resting and moving, and grow thin (store 62 to 31).
+- *Small mouths are not the cause.* With the old mouths: 21 of 21 alive at day 110 against 19, and as thin (33 against 31 at day 100).
+- *Other animals matter.* With them: 14 of 21 at day 110.
+- *Choosy? Only partly.* Lean months, awake, store under 50: beside fruit they eat in 55% of steps, beside roots alone they dig in 40% (food in 6%), beside roots and leaves 34%, beside leaves 35%. They rest in 25-31% of the steps beside roots or leaves, 15% beside fruit. The inborn pull beside roots and leaves is far weaker than beside fruit (2.5 x (hunger - 0.35) against 8 x hunger).
+- *Likes.* Share of all food in 100 days: marula 28%, roots 27%, fig 19%, leaves 12%, Grewia 10%, desert date 4%. Eaten when beside it: Grewia 36%, desert date 33%, fig 32%, marula 29%: hardly a liking. The scent memory stood at its top for nearly every fruit in nearly every ape, so no favourites can form. And where two foods stand on one square the code takes fruit first, by a fixed list: the ape does not choose.
+**Against the guesses.** Food out of reach rather than missing: partly. Beside fruit over 60%: WRONG (55%). Beside roots or leaves under 35%: WRONG for roots (40%). A favourite fruit of its own in a quarter of them: WRONG (4 of 21).
+**What real ones ate.** Issa chimpanzees: at least 69 plants, figs in 84% of samples, termites, ants, beetle larvae; probably bark when better food was scarce (Piel et al. 2017, read). Hadza tubers differ greatly: sugars 6.2 g per 100 g in Vigna frutescens, 48.3 in Ipomoea transvaalensis (2001, abstract). Hadza rank honey first and tubers last (2009, abstract). Ugalla chimpanzees dig roots with tools, in the rains, not in the lean months (Hernandez-Aguilar et al. 2007, abstract).
+**What we have and lack.** Have: fig, Grewia, marula, desert date, one kind of root (sedge corms pay more), young leaves, nuts, termites, meat, marrow, small animals. Baobab is written in the laws but grows nowhere in this valley. Lack: honey, eggs, flowers, seeds and pods, bark, pith as food, ants and larvae, and roots that differ in taste. Termites were not eaten once in 100 days: they stand last in the fixed list, and the extra pull of hunger leaves them out.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
