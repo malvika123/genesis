@@ -208,6 +208,7 @@ const ANIMALS = {
   'sight-frightens': true, // macaques that never met a leopard ran from a model (Coss & Ramakrishnan 2000, excerpt); here a hunter in view raised no fear; entry 475
   'clean-miss': true, // 13 of 22 leopard meetings at Tai left no wound (Boesch 1991, read); here all 21 failed attacks had wounded; entry 474
   'fear-fades': true, // young vervets stop alarming at harmless animals as they learn (vervet reviews); geladas had been read as hunters for ever; entry 467
+  'food-kinds': true, // wild roots and berries as they were weighed at the Hadza's camps (Schoeninger et al. 2001; Murray et al. 2001); entry 510
   'food-choice': true, // a fixed list chose what to eat; animals learn to like what feeds them, and chimpanzees are born with different tongues (Wooding et al. 2006); entry 509
   'fruit-seasons': true, // Issa chimpanzees ate figs in 37 of 41 months (Piel et al. 2017); here all fruit failed at once when the rains began; entry 508
   'fire-line': true, // 11 of 51 burned in a year; wild savanna chimpanzees watch a grass fire come and move away (Pruetz & LaDuke 2010); entry 507

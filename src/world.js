@@ -549,6 +549,7 @@ function buildWorld(cfg) {
   SOC.sightFrightens = cfg.sightFrightens === true; // --sight-frightens (entry 475): seeing a hunter raises fear
   SOC.cleanMiss = cfg.cleanMiss === true; // --clean-miss (entry 474): a failed attack on a hominin may leave it unhurt
   SOC.fearFades = cfg.fearFades === true; // --fear-fades (entry 467): alarm at a harmless kind of animal wears off with harmless meetings
+  SOC.foodKinds = cfg.foodKinds === true; // --food-kinds (entry 510): roots of four kinds, and every kind of fruit and root fills the stomach by its own measured food value
   SOC.foodChoice = cfg.foodChoice === true; // --food-choice (entry 509): each ape picks among the foods here by its own tongue and what each has given it
   SOC.fruitSeasons = cfg.fruitSeasons === true; // --fruit-seasons (entry 508): each kind of fruit ripens in its own time
   SOC.fireLine = cfg.fireLine === true; // --fire-line (entry 507): a grass fire is a line that passes a spot once
@@ -819,6 +820,7 @@ function knowsFoods(L) {
     if (a.sp !== 0 || a.age < a.S.mat * a.S.wn) continue;
     a.like = { root: SOC.rateRoot / SOC.rateFruit, leaf: SOC.rateLeaf / SOC.rateFruit, insect: SOC.rateInsect / SOC.rateFruit, meat: 1, fruit: 1 };
     for (const k of LAWS.fruitKinds) a.like[k] = 1;
+    for (const k of LAWS.rootKinds) a.like[k] = (k === 'sedgeCorm' && SOC.sedgeRate > 0 ? SOC.sedgeRate : SOC.rateRoot) / SOC.rateFruit;
   }
 }
 // --founders-range (entry 502): grown founders have fed on this ground for years, yet not one knew a place to eat. Each weaned founder starts knowing where the woods stand

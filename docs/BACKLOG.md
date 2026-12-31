@@ -2729,3 +2729,10 @@ Now milk flows whenever mother and young share a square, awake or asleep, at 0.0
 4. Likes that differ: the scent memory fills to its top for every fruit; it should weigh how good each was against the others.
 5. Missing foods, each from a source: honey, flowers, seeds and pods, bark, pith, ants and larvae, eggs. Baobab grows nowhere in this valley: check whether it should.
 6. Fire: 11 of 51 burned in entry 505. How real savanna apes act near fire, and what ours sense.
+
+## Found while building entries 509 and 510 (31 Dec 2026)
+- Nobody eats termites even when free to: by food a minute they are the poorest thing on the square. Real chimpanzees eat them all the same. What is missing may be a hunger for protein and fat: the body's protein is counted already (`PROT`), but nothing feels the lack of it. Check the evidence first.
+- Root depth: the roots the Hadza dig lie up to 3 m down (Schoeninger et al. 2001); one site's chimpanzee digging holes averaged 11 cm. Which roots can bare hands reach?
+- 33 numbers in the laws are read by nothing (list from a sweep on 31 Dec). Most are records of a source. `sour`, `nutCoulaN`, `nutPandaN`, `nutParinariN`, `wetGrainHoldN` and `openVesselLossPerStep` look like features that were never joined up.
+- A run with `spinupDays: 0` starts with no fruit on any tree; it takes about 8 days to fill, and the band eats 1,000 kcal a day meanwhile.
+

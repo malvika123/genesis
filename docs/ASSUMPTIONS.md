@@ -957,3 +957,16 @@ ground it has just found used up (Van Moorter et al. 2009; Bracis et al. 2015; f
 | How far tongues differ from birth | 1 +/- 0.6 (0.2-0.8), inherited | chimpanzees differ in tasting bitter by the gene TAS2R38 (Wooding et al. 2006, abstract); the same for sweet, and the size of both: **assumption** |
 | Grown founders start knowing each food's pace | the measured eating rates over that of ripe fruit | founders only; nobody born here is given it |
 | Hunger makes an ape less choosy | the pull is hunger x worth, and the worth counts less the hungrier it is | **assumption**: no source found for apes |
+
+## Roots of several kinds, and food as it was weighed (31 Dec 2026, entry 510, `--food-kinds`)
+
+| What | Value (range) | Evidence, and what is assumed |
+|---|---|---|
+| Three dry-ground roots: food value, sugar, water | 0.33, 0.40, 0.42 kcal a gram fresh; sugar 6, 23, 48% of dry | Schoeninger et al. 2001, Table 4 (read): edible part of peeled tubers eaten by the Hadza. Before: 0.9, **assumed** |
+| How common each is | 60, 20, 20% of root ground, in patches of 750 m | the first is the one the Hadza eat most; the shares and the patch: **assumption** |
+| Sedge corms | 2.1 kcal a gram, sugar 19% | farmed tiger nuts, dried (search excerpts); fresh water content 50%: **assumption** |
+| Grewia, marula, baobab | 1.2, 0.39, 1.9 kcal a gram; sugar 69, 50, 36% of dry | Murray et al. 2001, Table 1 (read). Grewia's flesh is 2.5; that half the swallowed berry is seed is an **assumption** |
+| Desert date | 2.3 kcal a gram, sugar 38% | search excerpts, which disagree widely |
+| Sweetness | the share of the dry food that is sugar | **assumption**: a plain stand-in for taste |
+| Giving up a dig | after 16 quarter hours with nothing | **assumption** |
+| Depth | not modelled | Hadza roots lie mostly up to 3 m deep (Schoeninger et al. 2001), chimpanzees' digging holes at one Ugalla site averaged 11 cm (search excerpt). Our roots may be too easy to reach |

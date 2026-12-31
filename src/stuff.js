@@ -89,6 +89,18 @@ function rotEverything() {
 
 // What kind of fruit is this, here? (entry 327.) The one place that answers it. Everything that tastes, sees or smells fruit asks here, so
 // no process needs to know the kinds exist: a kind added to the laws is tasted, seen and smelled with no further code.
+// What kind of root is this, here? (entry 510, --food-kinds.) Corms where the sedges stand; elsewhere one kind holds a patch of ground, by the shares in the laws.
+const ROOTPATCH = 3; // squares across: ASSUMPTION, about 750 m of one sort of soil
+function rootSub(i) {
+  if (!SOC.foodKinds) return LAWS.subst.root;
+  if (typeof SEDGE !== 'undefined' && SEDGE && SEDGE[i]) return LAWS.subst.sedgeCorm;
+  const at = (o, n) => Math.floor((n + (o || 0)) / ROOTPATCH), K = LAWS.rootKinds.filter((k) => LAWS.subst[k].share), all = K.reduce((t, k) => t + LV(LAWS.subst[k].share), 0);
+  let h = hash2(at(typeof OX !== 'undefined' ? OX : 0, i % W), at(typeof OY !== 'undefined' ? OY : 0, (i / W) | 0), 5101) * all;
+  for (const k of K) { h -= LV(LAWS.subst[k].share); if (h < 0) return LAWS.subst[k]; }
+  return LAWS.subst[K[0]];
+}
+// Which food is it that this ape is eating now? The class ('fruit', 'root') is what the books are kept in; the kind says how heavy, how wet and how stringy it is.
+const foodName = (a, cls) => (SOC.foodKinds && a.pick && (a.pick.kind === cls || (a.pick.kind === 'fallen' && cls === 'fruit')) && a.pick.sub.name ? (used('foodKinds'), a.pick.sub.name) : cls);
 function fruitSub(i) {
   if (!SOC.fruitKinds || typeof FRKIND === 'undefined' || !FRKIND) return LAWS.subst.fruit;
   const k = FRKIND[i];

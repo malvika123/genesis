@@ -17,7 +17,7 @@ return {
   sightShare: (S, X, Y, night) => sightShare(S, X, Y, night),
   stepDbAt: (i) => stepDbAt(i), stepOver: (o) => stepOver(o), // --footsteps (entry 453)
   hands: () => ({ pickUp, graspableHere }),
-  eating: () => ({ foodsHere, worthOf, bestFood, likeLearn, likeKey }), // choosing what to eat (entry 509; for tests)
+  eating: () => ({ rootSub, foodName, foodKcalPerG, foodsHere, worthOf, bestFood, likeLearn, likeKey }), // choosing what to eat (entry 509; for tests)
   ripening: (i, m) => ripeningOf(i, m), // how fast a square's kind of fruit ripens in a month, 1 = the year's mean (entry 508; for tests)
   young: () => ({ teethOf, mouthOf, legsOf, eatCap }), // a young one's mouth, teeth and legs (entry 504; for tests)
   memory: () => ({ traceGain, traceStep, nothingThere, ROOT, fruit, TERM, FALLEN }), // feeding places held in mind (entry 502; for tests)

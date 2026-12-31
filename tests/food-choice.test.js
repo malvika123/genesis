@@ -13,7 +13,7 @@ test('a food that pays is liked more, one that gives nothing is liked less, and 
   const a = A[0], i = E.idx(a.x, a.y), F = E.forest(), st = E.state(); a.gk = 0; a.gkE = 0; F.fruit[i] = 0.5; st.ROOT[i] = 0.5;
   assert.strictEqual(Q.bestFood(a, i, false).kind, 'fruit');
   const fr = Q.foodsHere(a, i, false).find((k) => k[0] === 'fruit'), rt = Q.foodsHere(a, i, false).find((k) => k[0] === 'root'), pace = 12.2 * 15 / E.kcalOfStore(a);
-  for (let n = 0; n < 25; n++) { Q.likeLearn(a, { kind: 'fruit', sub: fr[1] }, 0); Q.likeLearn(a, { kind: 'root', sub: rt[1] }, pace); }
+  a.digN = 0; for (let n = 0; n < 25; n++) { Q.likeLearn(a, { kind: 'fruit', sub: fr[1] }, 0); Q.likeLearn(a, { kind: 'root', sub: rt[1] }, pace); }
   assert.strictEqual(Q.bestFood(a, i, false).kind, 'root');
 });
 test('poison berries are not taken before fruit, but they are not refused by name', () => {
