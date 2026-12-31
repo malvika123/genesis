@@ -871,6 +871,7 @@ const LAWS = (() => {
   };
   const hunger = {
     thirstCut: v(0.8, 'most of its appetite a dry body loses: rats made dry ate about 20% of usual at night, in proportion to how dry they were; reported in dogs, cows, camels and people too (dehydration anorexia, PMC3225707 and others, read as search excerpts). ASSUMPTION for an ape: the same share, rising from the point thirst is first felt to an empty body', 0.4, 0.95),
+    emptyBelly: v(0.58, 'how hungry an empty stomach alone makes a body that is not short of anything: hungry people rated it 58 of 100, sated ones 11 (one table, search excerpt), and ghrelin nearly doubles before each meal in well-fed people (Cummings et al. 2001, abstract). ASSUMPTION that an ape feels it as people do', 0.3, 0.7),
     fullFrom: v(
       0.36,
       'the share of the stomach that must be full before its stretch starts to damp hunger. Measured in people: a gastric balloon cut the meal eaten only from 400 mL up (p < 0.01; 0-800 mL tried), against a lean gastric capacity of about 1,100 mL (Geliebter 1988, Physiol Behav 44:665-668; Geliebter et al. 1988, Am J Clin Nutr 48:592-594): 400 / 1,100 = 0.36. A balloon is not food, and well-fed people may not want food until the stomach is nearly empty (Sepple & Read 1989, Appetite 13:183-191), so the range is wide',

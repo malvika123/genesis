@@ -981,3 +981,11 @@ ground it has just found used up (Van Moorter et al. 2009; Bracis et al. 2015; f
 | Protein in ripe fruit, figs, young leaves | 2.2, 2.15, 9.7 g per 100 kcal | worked out from the same paper's Table 1. Before: 1.4 for fruit, 6.2 for leaves, from memory |
 | Protein in the roots, Grewia, marula, baobab | 0.8 to 3.5 g per 100 kcal | the tables of entry 510 |
 | Protein in corms and termites | 6% and 15% | **assumption**; termites from memory (entry 123) |
+
+## An empty stomach is felt (31 Dec 2026, entry 512, `--empty-belly`)
+
+| What | Value (range) | Evidence, and what is assumed |
+|---|---|---|
+| Hunger of an empty stomach in a body that lacks nothing | 0.58 (0.3-0.7) | hungry people rated 58 of 100, sated ones 11 (one table, search excerpt); ghrelin rises before each meal (Cummings et al. 2001, abstract). That apes feel it as people do: **assumption** |
+| When it begins | below the filling where stretch is felt (0.36), rising in a straight line to empty | the straight line: **assumption** |
+| No brake from body fat | none | fat makes meals end sooner in mice (search excerpt); no size for apes, so left out |

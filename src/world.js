@@ -549,6 +549,7 @@ function buildWorld(cfg) {
   SOC.sightFrightens = cfg.sightFrightens === true; // --sight-frightens (entry 475): seeing a hunter raises fear
   SOC.cleanMiss = cfg.cleanMiss === true; // --clean-miss (entry 474): a failed attack on a hominin may leave it unhurt
   SOC.fearFades = cfg.fearFades === true; // --fear-fades (entry 467): alarm at a harmless kind of animal wears off with harmless meetings
+  SOC.emptyBelly = cfg.emptyBelly === true; // --empty-belly (entry 512): an empty stomach is felt as hunger even when the body's store is good
   SOC.proteinHunger = cfg.proteinHunger === true; // --protein-hunger (entry 511): a body short of protein feels it, and wants the foods that give it
   SOC.foodKinds = cfg.foodKinds === true; // --food-kinds (entry 510): roots of four kinds, and every kind of fruit and root fills the stomach by its own measured food value
   SOC.foodChoice = cfg.foodChoice === true; // --food-choice (entry 509): each ape picks among the foods here by its own tongue and what each has given it

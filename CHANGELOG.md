@@ -4,6 +4,7 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
+- An empty stomach is felt as hunger even in a well-fed ape (`--empty-belly`, entry 512), so apes eat while food is plentiful. Before, a well-fed band hardly ate for three days.
 - A hunger for protein (`--protein-hunger`, entry 511): an ape short of protein feels it and turns to foods that have given it protein. Fruit, leaves and roots carry their measured protein.
 - Roots of four kinds, from bland to sweet, and every root and fruit with its measured food value (`--food-kinds`, entry 510). Wild roots hold less than half the food we had given them.
 - Fixed: digging by hand was a 15% chance of up to 1,300 kcal in one quarter hour, and what the stomach had no room for had to be dug for again. It pays steadily now, and the rest stays in the ground (entry 510).
