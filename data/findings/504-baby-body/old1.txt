@@ -1,0 +1,1 @@
+{"args":"{\"young-body\":false,\"ape-memory\":false,\"founders-range\":false}","keep":false,"rep":1,"days":40,"young":[[0.5,"alive e90"],[0.5,"alive e84"],[1,"alive e51"],[1,"alive e40"],[2,"alive e54"],[2,"alive e98"],[3,"alive e89"],[3,"alive e67"],[4,"alive e100"],[4,"alive e93"],[6,"alive e76"]],"grownAlive":"7 of 7","grownEnergy":68}

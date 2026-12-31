@@ -799,6 +799,15 @@ const LAWS = (() => {
     chaseKm: v(0.3, 'assumption: km run at a strike, there and back; half of hyena chases at Kruger ended within 100 m and 9% passed 1 km (Henschel thesis); leopards rush far less', 0.05, 1),
     fleshMJ: v(4.8, 'MJ in a kg of raw game flesh (1,140 kcal, as for hominins: entry A37)', 4, 6)
   };
+  // The body of a young one (entry 504, --young-body): why it cannot live without milk. Nothing says 'needs milk': its mouth, teeth and legs are what they are.
+  const young = {
+    mouthPower: v(0.71, 'how fast a mouth of any size takes in food: weight to this power (39 observations on mammalian plant-eaters; bite size 0.72, chewing 0.70: Shipley et al. 1994, abstract). Young chimpanzees ate ripe fruit clearly more slowly than adults until about 5 (Bray et al. 2017, search excerpt)', 0.6, 0.8),
+    mouthKg: v(37, 'assumption: weight of the grown chimpanzees whose feeding rates we use (Kibale), kg', 30, 43),
+    firstFood: v(0.42, 'years at which it can first take solid food: about 5 months (Badescu et al. 2022, read; 4 months at Mahale, 6 at Tai and Kanyawara)', 0.33, 0.5),
+    grinders: v(3.3, 'years at which it chews as well as its size allows: the first grown-up grinding tooth is through by 3.3 at Kanyawara (Smith et al. 2013, search excerpt). ASSUMPTION: that chewing improves evenly from its first food until then, as the milk teeth come and the skill with them', 1.2, 5),
+    firstSteps: v(0.4, 'years at which it first moves by itself: 4-5 months in African apes (Saers 2023, read); never leaves its mother until 3-5 months (Gombe, Tai)', 0.25, 0.5),
+    ownLegs: v(5, 'years at which it travels wholly by itself (Sarringhaus et al. 2014, abstract); it begins at about 3 (Gombe). ASSUMPTION: an even rise in between, for walking and for climbing alone', 4, 6)
+  };
   // Memory of places that fed it (entry 502, --ape-memory). The shape is published, not ours: a slow memory that draws an animal back to good ground and a quick one
   // that keeps it off ground it has just found used up (Van Moorter et al. 2009, Oikos; Bracis et al. 2015, PLoS ONE; fitted to roe deer: Ranc et al. 2022, Ecology Letters).
   const memory = {
@@ -947,7 +956,7 @@ const LAWS = (() => {
       1
     )
   };
-  const ALL = { hunt, memory, mind, phys, fall, fruitKinds: FRUITKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness, attract, light, nest, inTree, smallGame, sleepStage, strike, herds, hunterHeat, fright, birth, hunger, forage };
+  const ALL = { hunt, young, memory, mind, phys, fall, fruitKinds: FRUITKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness, attract, light, nest, inTree, smallGame, sleepStage, strike, herds, hunterHeat, fright, birth, hunger, forage };
   // A sensitivity run may set an unknown inside its own range before the laws are frozen (entry 432): globalThis.__LAWSET = { 'inTree.wake': 0 }.
   // Outside its range, or on a number that is not a law entry, it refuses. Frozen afterwards, as always. Normal runs and the page never set it.
   const LS = typeof globalThis !== 'undefined' && globalThis.__LAWSET;

@@ -920,3 +920,12 @@ ground it has just found used up (Van Moorter et al. 2009; Bracis et al. 2015; f
 | What the founders know | where the woods stand within 4.5 km of their camp (a circle of Fongoli's 63 km2), stronger the denser; not what hangs there today | the owner's rule: only the founders start knowing. The whole circle, and the same for all weaned ones: **assumption** |
 | Places of danger (`--danger-places`) | unchanged: six places, 120 days | a gap: no measured figure found |
 | Not built | WHEN a place feeds (the season); that a place empty every time is worth less; the place it grew up in; missing home | gaps (BACKLOG: homesick) |
+
+## The body of a young one (31 Dec 2026, entry 504, `--young-body`, `LAWS.young`)
+
+| What | Value (range) | Evidence, and what is assumed |
+|---|---|---|
+| How fast a mouth takes in food | (weight / 37 kg) to the power 0.71 (0.6-0.8), times its teeth | 39 observations on mammalian plant-eaters (Shipley et al. 1994, abstract). **Assumption**: that it holds within one kind as it grows. Young chimpanzees ate ripe fruit more slowly than adults until about 5 (Bray et al., search excerpt) |
+| Teeth and chewing skill | none before 5 months, full for its size at 3.3 years, evenly between | first solids: Badescu et al. 2022 (read); first grown-up grinder by 3.3: Smith et al. 2013 (search excerpt). The even rise: **assumption** |
+| Its own legs | from 0.4 to 5 years, evenly | first steps at 4-5 months (Saers 2023, read); wholly alone at about 5 (Sarringhaus et al. 2014, abstract). The even rise, and the same for climbing: **assumption**; wild infants climb about near their mothers earlier |
+| Orphans | no rule; read from the run | checked against Hobaiter et al. 2014 and Badescu et al. 2022 |

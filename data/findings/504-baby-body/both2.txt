@@ -1,0 +1,1 @@
+{"args":"all on","keep":false,"rep":2,"days":40,"young":[[0.5,"1.9 thirst"],[0.5,"9.8 hunger"],[1,"29.8 hunger"],[1,"alive e11"],[2,"alive e23"],[2,"alive e56"],[3,"alive e78"],[3,"alive e49"],[4,"alive e81"],[4,"alive e85"],[6,"alive e77"]],"grownAlive":"7 of 7","grownEnergy":62}

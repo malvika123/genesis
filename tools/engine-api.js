@@ -17,6 +17,7 @@ return {
   sightShare: (S, X, Y, night) => sightShare(S, X, Y, night),
   stepDbAt: (i) => stepDbAt(i), stepOver: (o) => stepOver(o), // --footsteps (entry 453)
   hands: () => ({ pickUp, graspableHere }),
+  young: () => ({ teethOf, mouthOf, legsOf, eatCap }), // a young one's mouth, teeth and legs (entry 504; for tests)
   memory: () => ({ traceGain, traceStep, nothingThere, ROOT, fruit, TERM, FALLEN }), // feeding places held in mind (entry 502; for tests)
   danger: () => ({ dangerAt, dangerNote, dangerCue, dangerFade, DANGERIN }),
   carried: (a) => carried(a), carriedBy: (m) => carriedBy(m), // a carried infant and who carries it (for tests)

@@ -8472,6 +8472,29 @@ The leopard is now not far from the record. The largest killer is a 200 kg cat t
 **Honestly.** We looked because it killed most, so this is where a wish to save them could creep in. The number is the lion's, by the method already used for the leopard, and not one chosen for its effect. That extinct cats chose like living ones is an **ASSUMPTION**.
 **Not yet measured.** Attacks are too rare for a short run: the next year will show.
 
+### 504. Why does a baby need milk? Because of its mouth, not because a rule says so (31 Dec 2026)
+
+**Found in the diary of entry 500.** Kosaa's mother starved on day 88, when Kosaa was half a year old; Kosaa walked, climbed, foraged and drank alone for 107 days.
+**The owner:** "need milk why should also be answered, and why not feed itself too and half year old walking climbing, is it not wrong".
+**The cause.** Every body, whatever its size, took in food at a grown chimpanzee's pace (12.2 kcal of ripe fruit a minute). A toothless baby of 2.6 kg had its day's food in 20 minutes. And it walked at a grown ape's speed.
+**The record** (target-written-before.txt). Orphans alive a year on: 20% of those under 1, 42% under 4, 95% of 4 and over (Hobaiter et al. 2014, read). They "can only survive without nursing after 3 years old" (Badescu et al. 2022, read). First solid food at about 5 months; first steps at 4-5 months; travelling alone from about 3, wholly at about 5.
+**What was built** (`--young-body`, `LAWS.young`). Nothing says "needs milk". A mouth takes in food by its size (weight to the power 0.71, Shipley et al. 1994) and chews by its teeth (from the first solid food to the first grown-up grinder at 3.3 years); legs carry it alone from first steps to 5 years; a trunk takes a small one several goes. It is the same mouth law for grown apes: a 30 kg female eats at 0.86 of the old pace, and needs that much less.
+**What the law says** (law.js): share of a day's need taken in by feeding on ripe fruit as long as chimpanzees do: 6% at half a year, 46% at one, 85% at one and a half, over 100% from two.
+**Measured** (orphans.js: every mother dies on day 0; seed 11, two lots of luck, 40 days, no hunters; alive of all):
+
+| age | old | young bodies | and the memory of 502 | mothers living, all on |
+|---|---|---|---|---|
+| half a year | 4 of 4 | 0 of 4 (1.9 to 10 days: thirst, hunger) | 0 of 4 (1.9 to 9.8 days) | 4 of 4 |
+| 1 | 4 of 4 | 2 of 4 | 2 of 4 | 4 of 4 |
+| 2 | 4 of 4 | 4 of 4, thinner | 4 of 4, thinner | 4 of 4 |
+| 3 to 6 | 10 of 10 | 10 of 10 | 10 of 10 | 10 of 10 |
+
+**With the memory fix together:** no difference to be seen in who lives. Memory cannot feed a mouth that cannot chew.
+**Against the guesses.** Over 90% of half-year orphans die in 30 days: right (8 of 8). Under 40% before: right (0 of 4). Orphans of 5 and over live as before: right, but only one ape of that age a run. Babies with mothers as before: right.
+**Still too hardy.** Our two-year-olds all lived 40 days; wild ones under 3 do not live long without milk. 40 days without hunters is a kind test, and they were thin (store 23-75). Not pushed further: nothing measured says how.
+**Not built.** Milk that falls as a mother starves; a baby that burns energy while it nurses (it now burns none, so it is always full and never hungry); another female's milk; adoption.
+**A crash found on the way, mine (entry 489).** A newborn only ever carried had no path of its own to look back on, and a good surprise stopped the world. Fixed; tests/borne-act.test.js fails on the old code.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

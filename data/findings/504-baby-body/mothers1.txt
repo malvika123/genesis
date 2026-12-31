@@ -1,0 +1,1 @@
+{"args":"all on","keep":true,"rep":1,"days":40,"young":[[0.5,"alive e100"],[0.5,"alive e100"],[1,"alive e100"],[1,"alive e100"],[2,"alive e100"],[2,"alive e100"],[3,"alive e84"],[3,"alive e100"],[4,"alive e62"],[4,"alive e89"],[6,"alive e75"]],"grownAlive":"7 of 7","grownEnergy":53}
