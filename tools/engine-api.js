@@ -110,11 +110,15 @@ return {
     const put = names.map((n) => `if (${JSON.stringify(n)} in s) ${n} = s[${JSON.stringify(n)}];`).join('\n');
     return `\nfunction __snapAll() { const s = { __skipped: [] };\n${take}\nreturn s; }\nfunction __restoreAll(s) {\n${put}\n}\n`;
   }
+  function yearSource(src, days) { // one place that sets the year's length, for the tools and the valley page alike
+    if (!src.includes('TY = 288,')) throw new Error('the length of the year was not found in src/config.js');
+    return src.replace('TY = 288,', 'TY = ' + Math.round(96 * days) + ',');
+  }
   function build(src, opts = {}) {
     if (opts.valley) src = valleySource(src, opts.valley);
     src += snapCode(src);
     // opts.yearDays: how many days a year lasts (BACKLOG B6; default 3 = 288 steps; 365 = the real year). Ageing, nursing, pregnancy, the seasons and the cycle all run on this year
-    if (opts.yearDays) src = src.replace('TY = 288,', 'TY = ' + Math.round(96 * opts.yearDays) + ',');
+    if (opts.yearDays) src = yearSource(src, opts.yearDays);
     // opts.gam: the learning's discount per step (default 0.97: a reward is credited to choices about 30 steps back); a test lever, entry 180
     if (opts.gam) src = src.replace('GAM = 0.97,', 'GAM = ' + opts.gam + ',');
     if (opts.brain) {
@@ -123,5 +127,5 @@ return {
     }
     return new Function(src + '\n' + API)();
   }
-  return { API, build, valleySource };
+  return { API, build, valleySource, yearSource };
 });

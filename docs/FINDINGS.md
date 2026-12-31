@@ -8644,6 +8644,17 @@ a child keeping near its mother (one child in one world was too few; now three w
 
 **Version.** small-game, 1 Jan 2027, seed 11. **Data.** The tests themselves.
 
+### 518. The public valley page was still on the 3-day year (1 Jan 2027)
+
+**What was found.** At the page check before release the valley page showed "Year 77" after 238 days. The experiments set a 365-day year when they build the engine;
+the page builds its own engine and never did, so it ran on the globe's 3-day year: ageing, nursing, pregnancy and the seasons 122 times too fast. The runs behind
+the findings were not affected, only what a visitor to the valley page saw.
+
+**The fix.** One function sets the year's length for the tools and the page alike (`yearSource`), and `tests/page-engine.test.js` checks that the page asks for 365 days.
+The globe keeps its 3-day year, and the page says so. A browser that had kept an older helper file showed an empty page, so those files now carry a version.
+
+**Version.** small-game, 1 Jan 2027. **Data.** The page itself.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

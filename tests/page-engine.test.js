@@ -44,3 +44,11 @@ test('every name the page calls is defined somewhere the page loads', () => {
     }
   }
 });
+
+test('the valley page runs on the real year of 365 days, as every experiment does', () => {
+  // Until 1 Jan 2027 it ran on the globe's 3-day year: everyone aged 122 times too fast on the one page people look at, and no test noticed.
+  assert.match(fs.readFileSync(path.join(root, 'index.html'), 'utf8'), /src = GenesisEngineAPI\.yearSource\(src, 365\);/);
+  const { yearSource } = require('../tools/engine-api');
+  assert.match(yearSource(fs.readFileSync(path.join(root, 'src', 'config.js'), 'utf8'), 365), /TY = 35040,/);
+  assert.throws(() => yearSource('no year here', 365));
+});

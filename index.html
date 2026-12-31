@@ -1025,7 +1025,7 @@
           humans had none; yellow-green ovals are herbivores, red diamonds are predators, white fish swim in
           the water, faded means asleep. Rivers and ponds have shallow edges for drinking and a darker deep
           middle that can drown you. Black holes are pits that trap and hurt. Red dots on grass are poisonous
-          berries. One cell is about 3 km, one step is 15 minutes, and a year is squeezed into 3 days. Click a
+          berries. On the globe one cell is about 3 km, one step is 15 minutes, and a year is squeezed into 3 days; in the valley a square is 250 m and a year is a real 365 days. Click a
           creature to see its thoughts.
         </p>
         <p class="sub">
@@ -1172,7 +1172,7 @@
         </p>
       </div>
     </section>
-    <script src="tools/engine-api.js"></script>
+    <script src="tools/engine-api.js?v=year1"></script>
     <script>
       // The engine's source files, in order. Normal page: loaded as before. With ?valley in the address (plan item 35, docs/design/valley-on-globe.md): the same files are fetched, patched for the
       // 200 x 240 valley grid of 250 m squares by the same function the tools use (GenesisEngineAPI.valleySource), with the recorded Gona weather added, and run as one script.
@@ -1194,6 +1194,7 @@
           },
           src = files.map(get).join('\n') + '\n' + get('src/valleyforce.js');
         src = GenesisEngineAPI.valleySource(src, { W: 200, H: 240, lat: -0.122 });
+        src = GenesisEngineAPI.yearSource(src, 365); // the real year, as in every experiment (until 1 Jan 2027 the valley page ran on the globe's 3-day year)
         var s = document.createElement('script');
         s.text = src;
         document.head.appendChild(s);
@@ -1203,9 +1204,9 @@
     <script src="ui/figtex.js"></script>
     <script src="ui/globe3d.js"></script>
     <script src="ui/valley3d.js?v=follow1"></script>
-    <script src="tools/experiment-core.js"></script>
-    <script src="tools/real-world.js"></script>
-    <script src="ui/app.js?v=food5"></script>
+    <script src="tools/experiment-core.js?v=year1"></script>
+    <script src="tools/real-world.js?v=year1"></script>
+    <script src="ui/app.js?v=year1"></script>
     <dialog id="readme" aria-labelledby="rm-title">
       <div class="rm-body">
         <button class="rm-x" id="readme-close" aria-label="Close">Close</button>
@@ -1229,7 +1230,7 @@
         <ul>
           <li><strong>Works:</strong> honest senses (creatures are not handed labelled signals), learning by reward, watching others through the brain, a feeding day close to a chimpanzee's, a world that follows real Earth.</li>
           <li><strong>Not yet right:</strong> only 3 of 5 sourced reality checks pass. A band of 25 dies out within decades (a small closed band under chance, not too much predation), the population shrinks, babies die less often than real ones, and meat is eaten too fast.</li>
-          <li><strong>Not built:</strong> fire, several bands, a body with bones and muscles, the full set of predators of that time, a real-length year (the year is squeezed into 3 days).</li>
+          <li><strong>Not built:</strong> fire, several bands, a body with bones and muscles, the full set of predators of that time, a real-length year on the globe (it is squeezed into 3 days there; the valley has the real one).</li>
           <li><strong>Not shown:</strong> that brains grow. Runs last only a few generations, and a first test showed today's learner could not use extra brain units anyway.</li>
         </ul>
 
