@@ -3,7 +3,7 @@
 // call. Heard, an awake prey sees the hunter and a sleeper not in deep sleep wakes; a stalker that has been seen gives up (--surprise).
 const test = require('node:test'), assert = require('node:assert');
 const { createEngine } = require('../tools/engine'), X = require('../tools/experiment-core'), R = require('../tools/real-world');
-const VALLEY = { W: 200, H: 240, lat: -0.122 };
+const VALLEY = { W: 100, H: 120, lat: -0.122 };
 function world(extra, days, laws) {
   globalThis.__USED = {}; globalThis.__FS = {};
   const E = createEngine({ valley: VALLEY, yearDays: 365, ...(laws ? { laws } : {}) }); E.setSeed(11);

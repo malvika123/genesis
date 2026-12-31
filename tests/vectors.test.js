@@ -11,7 +11,7 @@ const L = require('../tools/engine-api');
 
 const world = (flags, seed = 3, spin = 20) => {
   const cfg = X.fromArgs({ 'weather-year': true, 'soil-cap-mm': 330, 'env-clock': true, 'leaf-cal': true, ...flags }).cfg;
-  const E = createEngine({ valley: { W: 200, H: 240, lat: -0.122 }, yearDays: 365, gam: 0.97 });
+  const E = createEngine({ valley: { W: 100, H: 120, lat: -0.122 }, yearDays: 365, gam: 0.97 });
   E.setSeed(seed);
   globalThis.__USED = {};
   E.reset({ ...cfg, valley: true, openValley: true, spinupDays: spin });

@@ -6,7 +6,7 @@ const test = require('node:test'), assert = require('node:assert');
 const { createEngine } = require('../tools/engine'), X = require('../tools/experiment-core');
 function world(extra, days) {
   const cfg = X.fromArgs({ 'weather-year': true, 'soil-cap-mm': 330, pans: true, 'band-infants': true, ...extra }).cfg;
-  const E = createEngine({ valley: { W: 200, H: 240, lat: -0.122 }, yearDays: 365, gam: 0.97 });
+  const E = createEngine({ valley: { W: 100, H: 120, lat: -0.122 }, yearDays: 365, gam: 0.97 });
   E.setSeed(9); E.reset({ ...cfg, valley: true, openValley: true, spinupDays: 0 });
   for (let t = 0; t < days * 96; t++) E.sim();
   return E;
@@ -32,7 +32,7 @@ test('a child born without labels can still eat and drink what is right under it
 // The dream (entry 312, the owner's design): one continuous world. Founders keep labels and are never removed; everyone born here is raw.
 test('after the dream the founders still alive keep labels, and everyone born here has raw senses', () => {
   const cfg = X.fromArgs({ 'weather-year': true, 'soil-cap-mm': 330, pans: true, 'band-infants': true, 'dream-years': 2 }).cfg;
-  const E = createEngine({ valley: { W: 200, H: 240, lat: -0.122 }, yearDays: 365, gam: 0.97 });
+  const E = createEngine({ valley: { W: 100, H: 120, lat: -0.122 }, yearDays: 365, gam: 0.97 });
   E.setSeed(9); E.reset({ ...cfg, valley: true, openValley: true, spinupDays: 0 });
   const ag = E.state().ag.filter((a) => a.sp === 0 && !a.dead);
   for (const a of ag) assert.ok(a.found ? !a.raw : a.raw, (a.found ? 'a founder lost labels' : 'someone born here has labels'));

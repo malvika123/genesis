@@ -7,7 +7,7 @@
 // Copyright (c) 2026 Malvika Sen. MIT License.
 const test = require('node:test'), assert = require('node:assert');
 const { createEngine } = require('../tools/engine'), X = require('../tools/experiment-core'), R = require('../tools/real-world');
-const VALLEY = { W: 200, H: 240, lat: -0.122 };
+const VALLEY = { W: 100, H: 120, lat: -0.122 };
 
 function run(over, days) {
   globalThis.__RSC = { pulled: 0, atk: 0 };
