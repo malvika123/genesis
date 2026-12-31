@@ -2710,3 +2710,9 @@ Now milk flows whenever mother and young share a square, awake or asleep, at 0.0
 - **Also seen:** the baby's own store stood at 100 through its mother's last month while hers ran to nothing. Whether a real starving mother gives less milk is to be read before touching it.
 - **Evidence (search excerpts, to be read):** solid food first at 2-5 months (Ngogo, few newborns); milk falls gradually after 1-2 years, much less at about 3; weaned by about 4.5 (Badescu et al. 2016, 2017). Gombe daughters orphaned before 5 survived less (Stanton et al. 2020). Orphans are sometimes adopted, often by older siblings.
 - **To build:** the share of its needs a body can meet from adult food, growing with age; steps and climbs of its own growing with age; an orphan's life then hangs on milk or care from another, which stays a choice. This will make survival HARDER, and that is right.
+
+## Milk itself (from entry 504, 31 Dec 2026)
+
+- A nursing baby burns no energy and drinks a fixed amount whatever its mother has: its store stood at 100 while Nioa's ran to nothing. Real milk costs the mother and must run low when she starves. How it falls in a starving ape was **not found** yet: look again (captive baboon and rhesus work on food-restricted mothers).
+- Orphans of 2 still live 40 days alone, though thin; wild ones under 3 do not live long without milk. Find what else is missing (warmth, fear, sleep, weak digestion of fibre) before touching a number.
+- Adoption and another female's milk, as choices: 33 orphans at four sites (Hobaiter et al. 2014).
