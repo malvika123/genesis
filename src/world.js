@@ -820,7 +820,7 @@ function knowsFoods(L) {
     if (a.sp !== 0 || a.age < a.S.mat * a.S.wn) continue;
     a.like = { root: SOC.rateRoot / SOC.rateFruit, leaf: SOC.rateLeaf / SOC.rateFruit, insect: SOC.rateInsect / SOC.rateFruit, meat: 1, fruit: 1 };
     for (const k of LAWS.fruitKinds) a.like[k] = 1;
-    for (const k of LAWS.rootKinds) a.like[k] = (k === 'sedgeCorm' && SOC.sedgeRate > 0 ? SOC.sedgeRate : SOC.rateRoot) / SOC.rateFruit;
+    for (const k of LAWS.rootKinds) { a.like[k] = (k === 'sedgeCorm' && SOC.sedgeRate > 0 ? SOC.sedgeRate : SOC.rateRoot) / SOC.rateFruit; a.like['dug ' + k] = chewPace(LAWS.subst[k]) / SOC.rateFruit; }
   }
 }
 // --founders-range (entry 502): grown founders have fed on this ground for years, yet not one knew a place to eat. Each weaned founder starts knowing where the woods stand

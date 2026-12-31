@@ -968,5 +968,6 @@ ground it has just found used up (Van Moorter et al. 2009; Bracis et al. 2015; f
 | Grewia, marula, baobab | 1.2, 0.39, 1.9 kcal a gram; sugar 69, 50, 36% of dry | Murray et al. 2001, Table 1 (read). Grewia's flesh is 2.5; that half the swallowed berry is seed is an **assumption** |
 | Desert date | 2.3 kcal a gram, sugar 38% | search excerpts, which disagree widely |
 | Sweetness | the share of the dry food that is sugar | **assumption**: a plain stand-in for taste |
-| Giving up a dig | after 16 quarter hours with nothing | **assumption** |
+| Chewing pace | 4.5 g of dry food a minute (2.5-8) | from ripe fruit at Kibale, 12.2 kcal a minute; the same pace for roots: **assumption**. It gives corms 19 kcal a minute, inside Macho 2014's 14-20, which it was not fitted to |
+| Pay for digging by hand | steady, 6 kcal a minute, corms 14 | the rates already in use, digging and chewing together; before, a 15% chance of a lump |
 | Depth | not modelled | Hadza roots lie mostly up to 3 m deep (Schoeninger et al. 2001), chimpanzees' digging holes at one Ugalla site averaged 11 cm (search excerpt). Our roots may be too easy to reach |

@@ -100,7 +100,7 @@ function rootSub(i) {
   return LAWS.subst[K[0]];
 }
 // Which food is it that this ape is eating now? The class ('fruit', 'root') is what the books are kept in; the kind says how heavy, how wet and how stringy it is.
-const foodName = (a, cls) => (SOC.foodKinds && a.pick && (a.pick.kind === cls || (a.pick.kind === 'fallen' && cls === 'fruit')) && a.pick.sub.name ? (used('foodKinds'), a.pick.sub.name) : cls);
+const foodName = (a, cls) => (SOC.foodKinds && a.pick && (a.pick.kind === cls || (a.pick.kind === 'fallen' && cls === 'fruit') || (a.pick.kind === 'dug' && cls === 'root')) && a.pick.sub.name ? (used('foodKinds'), a.pick.sub.name) : cls);
 function fruitSub(i) {
   if (!SOC.fruitKinds || typeof FRKIND === 'undefined' || !FRKIND) return LAWS.subst.fruit;
   const k = FRKIND[i];

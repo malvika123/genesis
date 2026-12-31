@@ -5,7 +5,7 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 ## Unreleased
 
 - Roots of four kinds, from bland to sweet, and every root and fruit with its measured food value (`--food-kinds`, entry 510). Wild roots hold less than half the food we had given them.
-- Fixed: bare-handed digging was a roll of the dice while digging with a tool was kept as part-done work. Both are work now, and end when the root is reached (entry 510).
+- Fixed: digging by hand was a 15% chance of up to 1,300 kcal in one quarter hour, and what the stomach had no room for had to be dug for again. It pays steadily now, and the rest stays in the ground (entry 510).
 - Each ape chooses its own food (`--food-choice`, entry 509): by its inherited tongue and by what each food has given it before. Before, a fixed list chose: fruit first, termites last. The ape's page lists the foods it likes, best first.
 - Fruit ripens in its own time (`--fruit-seasons`, entry 508): every fig tree by its own clock, desert date in the dry season. Before, the seasons written in the laws were read by nothing and all fruit failed at once when the rains began.
 - A grass fire is a thin line that passes each spot once, slower than a walk (`--fire-line`, entry 507): whoever is awake steps aside, whoever is up a tree is above it, a deep sleeper on the ground is burned. Before, everything on a burning square burned, and 11 of 51 apes died of it in one year.

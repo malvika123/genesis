@@ -14,14 +14,17 @@ test('a stringy root fills the stomach more than a corm for the same food, and e
   assert.strictEqual(room('root', 'ekwa', 'root'), 0.33); assert.ok(room('root', 'sedgeCorm', 'root') > 4 * 0.33); assert.strictEqual(room('fallen', 'marula', 'fruit'), 0.39);
   for (const k of [...L.fruitKinds, ...L.rootKinds]) assert.strictEqual(room(L.rootKinds.includes(k) ? 'root' : 'fruit', k, L.rootKinds.includes(k) ? 'root' : 'fruit'), L.subst[k].kcalPerG.v, k + ' has a food value nobody reads');
 });
-test('a long dig is judged once the root is up: luck and order do not sway it', () => {
-  const pick = { kind: 'root', sub: L.subst.ekwa }, pace = 12.2 * 15 / E.kcalOfStore(a); a.gk = 0; a.gkE = 0; a.digN = 0; a.like = { ekwa: 0.5 };
-  for (let r = 0; r < 20; r++) for (let n = 1; n <= 7; n++) { Q.likeLearn(a, pick, n === 7 ? 7 * 0.5 * pace : 0); if (n < 7) assert.ok(a.like.ekwa > 0.4 && a.like.ekwa < 0.65); }
-  for (let n = 0; n < 200; n++) Q.likeLearn(a, pick, 0); assert.ok(a.like.ekwa < 0.05, 'digging for nothing is learned to be worth nothing');
+test('a tool brings roots up and leaves them lying: none made, none lost, and at the pace in use', () => {
+  const st0 = st(), i = E.idx(a.x, a.y), was = st0.ROOT[i], m = E.young().mouthOf(a); st0.ROOT[i] = 0.4; Q.DUG[i] = 0;
+  Q.digUp(a, i, 1); assert.ok(Q.DUG[i] > 0 && Math.abs(st0.ROOT[i] + Q.DUG[i] - 0.4) < 1e-6, 'roots made or lost');
+  const kcal = Q.DUG[i] * E.soc().rootVal * E.meal(a) * E.kcalOfStore(a), sub = Q.rootSub(i), net = sub.name === 'sedgeCorm' ? E.soc().sedgeRate : E.soc().rateRoot, mins = 15 + kcal / (Q.chewPace(sub) * m);
+  assert.ok(Math.abs(kcal / mins / m - net) < 0.05, sub.name + ' pays ' + kcal / mins / m + ' not ' + net); st0.ROOT[i] = was; Q.DUG[i] = 0;
 });
-test('bare hands reach a root by digging down to it', () => {
+test('bare hands at the roots are paid steadily, never a day of food at once', () => {
   const E2 = createEngine({ valley: { W: 100, H: 120, lat: -0.122 }, yearDays: 365 }); E2.setSeed(11);
   E2.reset({ ...X.fromArgs({ ...R.RUN_WORLD, 'dens-mul': 0 }).cfg, valley: true, openValley: true, people: 25, spinupDays: 0 });
-  globalThis.__LED = 1; let deep = 0; for (let s = 0; s < 96 * 6; s++) { for (const q of E2.state().ag) if (q.sp === 0) { const i = E2.idx(q.x, q.y); E2.forest().fruit[i] = 0; } E2.sim(); for (const q of E2.state().ag) if (q.sp === 0 && q.digN > 1) deep = Math.max(deep, q.digN); }
-  globalThis.__LED = undefined; assert.ok(E2.state().ag.some((q) => q.sp === 0 && q._kc && q._kc.root > 0), 'nobody got a root'); console.log('   longest dig so far', deep, 'quarter hours'); assert.ok(deep >= 2 && deep <= 16);
+  globalThis.__LED = 1; const pays = [], L2 = E2.state().ag.filter((q) => q.sp === 0 && q.age > 15 * E2.TY), kc = (q) => ((q._kc && q._kc.root) || 0) * E2.kcalOfStore(q);
+  for (let s = 0; s < 96 * 5; s++) { E2.forest().fruit.fill(0); const b = L2.map(kc); E2.sim(); L2.forEach((q, n) => { const d = kc(q) - b[n]; if (d > 0.5) pays.push(d); }); }
+  globalThis.__LED = undefined; const max = Math.max(...pays); console.log('   meals of roots', pays.length, ', the largest quarter hour', Math.round(max), 'kcal');
+  assert.ok(pays.length > 50); assert.ok(max < 15 * 20 * 1.4, 'a quarter hour paid ' + max); // corms 14-20 kcal a minute (Macho 2014), in the biggest mouth
 });

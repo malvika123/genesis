@@ -2002,11 +2002,11 @@ function sim() {
           if (globalThis.__WS) globalThis.__WS.seepsOpened = (globalThis.__WS.seepsOpened || 0) + 1;
           if (!firsts.well) { firsts.well = 1; log(a.name + ' dug into a dry stream bed and found water. Nobody showed them how.'); }
         }
-      } else if (is('root') && !inTr && a.sp === 0 && (ROOT[i] > 0.05 || (SOC.digAct && DUG[i] > 0.02))) {
+      } else if ((is('root') || is('dug')) && !inTr && a.sp === 0 && (ROOT[i] > 0.05 || dugLies(i))) {
         // digging for roots: hard with bare hands, much easier with a stick. Since entry 85 (A44, the same false link as the flake's):
         // holding a tool no longer digs by itself — eating here digs bare-handed, or eats roots someone already dug up with a tool (a
         // strike with a stick, flake or stone on the ground, below). --tool-in-hand-digs: the old rule
-        const dugHere = SOC.digAct && DUG[i] > 0.02,
+        const steady = SOC.foodKinds, dugHere = dugLies(i) && !(pick && steady && pick.kind === 'root'),
           pd = dugHere ? 1 : SOC.digAct ? SOC.digBare : a.hand === 2 ? SOC.digStick : a.hand === 3 ? SOC.digFlake * dexOf(a) : a.hand === 1 ? SOC.digStone : SOC.digBare;
         if (!dugHere) { { const e0_ = a.e; a.e -= 0.15; el(a, a.e - e0_, 1326); } ledgerWork(a, 0.15); }
         // entry 227 (--dig-soil D, off = 0): bare hands dig wet soil and fail on dry, hard ground (savanna chimpanzees dig only in the rainy season; Hernandez-Aguilar et al. 2007): the chance is dig-bare on soaked ground and (1 - D) times that on bone-dry ground, by this square's own soil moisture (the map that grows the plants). Tools are not changed.
@@ -2014,12 +2014,12 @@ function sim() {
         if (globalThis.__HUN && soilF < 1) { globalThis.__HUN.soilN = (globalThis.__HUN.soilN || 0) + 1; globalThis.__HUN.soilSum = (globalThis.__HUN.soilSum || 0) + soilF; } // diagnostics only (entry 227): dig tries and their mean soil factor
         // entry 510: --effort-counts kept part-done digging for tools and left bare hands to a roll of the dice, so an ape could dig all day for nothing or be paid at once.
         // Digging is work: each quarter hour goes so much deeper, and the root comes when it is reached. The average is the same.
-        const byWork = SOC.effortCounts && !dugHere;
+        const byWork = SOC.effortCounts && !dugHere && !steady;
         if (byWork) { LOOSE[i] = Math.min(1, (LOOSE[i] || 0) + pd * soilF); LOOSET[i] = tick; }
-        if (byWork ? LOOSE[i] >= 1 - 1e-6 : rnd() < pd * soilF) {
+        if (steady || (byWork ? LOOSE[i] >= 1 - 1e-6 : rnd() < pd * soilF)) {
           if (byWork) LOOSE[i] = 0;
           let b = Math.min(dugHere ? DUG[i] : ROOT[i], 0.3);
-          const u0 = b * SOC.rootVal * MEAL(a), rr = SOC.sedgeRate > 0 && SEDGE && SEDGE[i] ? SOC.sedgeRate : SOC.rateRoot, uc = eatCap(a, u0, SOC.digNet && !dugHere ? rr / Math.max(0.05, pd) : rr, 'root'); // --sedge-rate K (entry 256, off = 0): sedge corms at the water's edge (tiger nuts, Cyperus) pay K kcal a minute of feeding, extraction included, instead of the general root rate (Macho 2014, PLoS ONE 9:e84942, from Amboseli baboon feeding: a 34-49 kg hominin with adult hand skills gets about 9,700 kJ in 133-150 minutes of C4 feeding, 94-112 of them on corms, so corms about 14-20 kcal a minute; corms 400-450 kcal per 100 g dry, starch 30-33%, oil 25-29%) // --dig-net (entry 250): the root rate is the net rate per step of digging, so a success may take what the registered rate divided by the chance of success allows (before, the 15% roll and the cap both cut the return: about 0.9 kcal a minute)
+          const u0 = b * SOC.rootVal * MEAL(a), rr = SOC.foodKinds && dugHere ? chewPace(rootSub(i)) : rootNet(i), uc = eatCap(a, u0, steady ? rr * soilF : SOC.digNet && !dugHere ? rr / Math.max(0.05, pd) : rr, 'root'); // --sedge-rate K (entry 256, off = 0): sedge corms at the water's edge (tiger nuts, Cyperus) pay K kcal a minute of feeding, extraction included, instead of the general root rate (Macho 2014, PLoS ONE 9:e84942, from Amboseli baboon feeding: a 34-49 kg hominin with adult hand skills gets about 9,700 kJ in 133-150 minutes of C4 feeding, 94-112 of them on corms, so corms about 14-20 kcal a minute; corms 400-450 kcal per 100 g dry, starch 30-33%, oil 25-29%) // --dig-net (entry 250): the root rate is the net rate per step of digging, so a success may take what the registered rate divided by the chance of success allows (before, the 15% roll and the cap both cut the return: about 0.9 kcal a minute)
           b *= u0 > 0 ? uc / u0 : 1;
           if (dugHere) DUG[i] -= b;
           else ROOT[i] -= b;
@@ -2472,8 +2472,9 @@ function sim() {
         const pd = LW('tools') ? toolDig(a) * (a.hand === 3 ? dexOf(a) : 1) : a.hand === 2 ? SOC.digStick : a.hand === 3 ? SOC.digFlake * dexOf(a) : SOC.digStone; // --laws: by the tool's properties (tools.js)
         // --effort-counts (entry 306): soil you have broken stays broken. Each thrust adds its chance to the loosening here (LOOSE); the roots
         // come free when it is complete. The average number of thrusts is unchanged; it packs down again over days.
-        if (SOC.effortCounts) { used('effortCounts'); LOOSE[i] = Math.min(1, (LOOSE[i] || 0) + pd); LOOSET[i] = tick; }
-        if (SOC.effortCounts ? LOOSE[i] >= 1 : rnd() < pd) {
+        if (SOC.foodKinds) { digUp(a, i, pd / SOC.digBare); a.stkOk = tick; did(a, 'dig'); if (!firsts.dig) { firsts.dig = 1; log(a.name + ' dug for roots with a tool.'); } } // the same digging, faster by as much as the tool is better than a hand
+        else if (SOC.effortCounts) { used('effortCounts'); LOOSE[i] = Math.min(1, (LOOSE[i] || 0) + pd); LOOSET[i] = tick; }
+        if (!SOC.foodKinds && (SOC.effortCounts ? LOOSE[i] >= 1 : rnd() < pd)) {
           if (SOC.effortCounts) LOOSE[i] = 0;
           a.stkOk = tick;
           const b = Math.min(ROOT[i], 0.3);
@@ -3252,13 +3253,26 @@ const kcalOfStore = (a) => (SOC.meatSame ? SOC.pal * 70 * bodyKg(a) ** 0.75 : 86
 // --food-choice (entry 509; the owner: "are they being choosy ... track what type of food do they like more"). A fixed list used to choose for them: fruit first, termites last;
 // and the inborn pull to eat was 8 x hunger beside fruit but 2.5 x (hunger - 0.35) beside roots and leaves, two numbers with no source. Now each food on the spot is worth
 // what it has given THIS ape before (its pace of feeding it, 1 = ripe fruit in a grown hand) plus how it tastes on its own tongue, and hunger makes every food worth trying.
+// --food-kinds: a quarter hour at the roots with bare hands is digging a little and chewing a little, over and over, so it pays its rate steadily (SOC.rateRoot, SOC.sedgeRate) and what the
+// belly has no room for stays in the ground. Before, it was a 15% chance of everything at once: up to 1,300 kcal in a quarter hour, and the overflow had to be dug for again (entry 510).
+// A tool is an act of its own: it brings roots up and leaves them lying (DUG), to be chewed at a mouth's pace by whoever is there.
+const dugLies = (i) => SOC.digAct && DUG[i] > (SOC.foodKinds ? 0.002 : 0.02);
+const rootNet = (i) => (SOC.sedgeRate > 0 && SEDGE && SEDGE[i] ? SOC.sedgeRate : SOC.rateRoot); // kcal a minute, digging and chewing together, bare hands
+const chewPace = (sub) => (LV(LAWS.liking.mouthDryGramsMin) / (1 - LV(sub.water))) * LV(sub.kcalPerG); // kcal a minute
+function digUp(a, i, times) { // a quarter hour of digging alone, so many times as fast as bare hands
+  used('foodKinds:dug');
+  const net = rootNet(i), pace = Math.max(net * 1.05, chewPace(rootSub(i))), kcal = (15 / (1 / net - 1 / pace)) * times * mouthOf(a), b = Math.min(ROOT[i], kcal / (SOC.rootVal * MEAL(a) * kcalOfStore(a)));
+  ROOT[i] -= b;
+  DUG[i] += b;
+}
 function foodsHere(a, i, inTree) {
   const L = [];
   if (!inTree) {
     if (COOK[i] > 0.05) L.push(['cooked', LAWS.subst.nut]);
     const m = meatAt(a.x, a.y, 0); if (m) L.push(['meat', LAWS.subst.meat]);
     if (SOC.fallenFruit && FALLEN && FALLEN[i] > 0.05) L.push(['fallen', fruitSub(i)]);
-    if (ROOT[i] > 0.05 || (SOC.digAct && DUG[i] > 0.02)) L.push(['root', rootSub(i)]);
+    if (SOC.foodKinds ? ROOT[i] > 0.05 : ROOT[i] > 0.05 || dugLies(i)) L.push(['root', rootSub(i)]);
+    if (SOC.foodKinds && dugLies(i)) L.push(['dug', rootSub(i)]); // roots already up, lying ready
     if (SOC.termites && TERM[i] > 0.05) L.push(['insect', LAWS.subst.insect]);
     if (poison[i] && food[i] > 0.05 && !(SOC.aversionDays > 0 && a.poisonT !== undefined && tick - a.poisonT < SOC.aversionDays * DAY)) L.push(['berry', LAWS.subst.berry]); // it cannot tell they are poison: only that they are bitter
   }
@@ -3266,7 +3280,7 @@ function foodsHere(a, i, inTree) {
   if (leafy(a, i)) L.push(['leaf', LAWS.subst.leaf]);
   return L;
 }
-const likeKey = (kind, sub) => (kind === 'fruit' || kind === 'fallen' || kind === 'root' ? sub.name : kind);
+const likeKey = (kind, sub) => (kind === 'fruit' || kind === 'fallen' || kind === 'root' ? sub.name : kind === 'dug' ? 'dug ' + sub.name : kind);
 function worthOf(a, kind, sub) {
   const p = (k) => (sub[k] ? LV(sub[k]) : 0), g = a.g;
   return ((a.like && a.like[likeKey(kind, sub)]) || 0) + LV(LAWS.liking.taste) * (p('sweet') * (g.ts ?? 1) + p('umami') - p('bitter') * (g.tb ?? 1));
@@ -3281,11 +3295,8 @@ function likeLearn(a, pick, units) {
   const pace = SOC.rateFruit * 15 * Math.max(0.05, mouthOf(a)), ks = kcalOfStore(a);
   if (units <= 0 && gutRoomUnits(a, 'fruit') * ks < pace) return;
   if (units > 0 && gutRoomUnits(a, 'fruit') <= 0) return;
-  // a dig is one piece of work: it is judged when the root is up, or given up as a bad job
-  let n = 1;
-  if (pick.kind === 'root') { n = a.digN = (a.digN || 0) + 1; if (units <= 0 && n < LV(LAWS.liking.digPatience)) return; a.digN = 0; }
   const L = a.like || (a.like = {}), k = likeKey(pick.kind, pick.sub);
-  L[k] = (L[k] || 0) + (1 - (1 - LV(LAWS.liking.learn)) ** n) * ((units * ks) / pace / n - (L[k] || 0));
+  L[k] = (L[k] || 0) + LV(LAWS.liking.learn) * ((units * ks) / pace - (L[k] || 0));
   used('foodChoice:learned');
 }
 function tasteNote(a, cls) {

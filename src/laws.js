@@ -811,7 +811,7 @@ const LAWS = (() => {
   const liking = {
     learn: v(0.15, 'ASSUMPTION: how far one quarter hour of eating a food moves what the ape expects of it. Rats came to prefer a flavour that fed them by the second test (search excerpt), so it is quick; no figure for apes', 0.05, 0.4),
     taste: v(0.3, 'ASSUMPTION: how much taste weighs against food value (1 = the pace of ripe fruit). Sugar predicts what monkeys choose in some studies, energy in others (search excerpts)', 0, 1),
-    digPatience: v(16, 'ASSUMPTION: quarter hours of digging with nothing to show before it counts the root as worth nothing (four hours: about twice what a bare-handed dig takes)', 8, 32),
+    mouthDryGramsMin: v(4.5, 'grams of dry matter an ape chews through in a minute: 12.2 kcal a minute of ripe fruit at Kibale (Uwimbabazi et al.) over 0.5 kcal a gram, of which a little under a fifth is dry. ASSUMPTION that roots go down at the same pace by dry weight', 2.5, 8),
     tongueSpread: v(0.6, 'ASSUMPTION: how far apes differ from birth in how strongly they taste sweet and bitter (1 +/- this). That they differ in bitter, by an inherited gene (TAS2R38), is measured in chimpanzees (Wooding et al. 2006, abstract); the size is not', 0.2, 0.8)
   };
   // A grass fire is a line, not a carpet (entry 507, --fire-line): the flames pass any one spot once, quickly, at less than a walk

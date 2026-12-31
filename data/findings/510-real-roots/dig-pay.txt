@@ -1,0 +1,4 @@
+corm, wet soil           quarter hours 1011 | paid in 100% | kcal a pay 205 | kcal a minute over all 13.7 | stomach nearly full 0%
+dry ground, wet soil     quarter hours 263 | paid in 100% | kcal a pay 84 | kcal a minute over all 5.6 | stomach nearly full 4%
+dry ground, dry soil     quarter hours 124 | paid in 100% | kcal a pay 80 | kcal a minute over all 5.3 | stomach nearly full 2%
+corm, dry soil           quarter hours 66 | paid in 100% | kcal a pay 186 | kcal a minute over all 12.4 | stomach nearly full 30%

@@ -1,7 +1,9 @@
-Entry 510, written before measuring (31 Dec 2026). Roots of four kinds and every fruit and root with its measured food value (Schoeninger et al. 2001; Murray et al. 2001, both read); bare-handed digging is work that ends at the root, not a 15% chance each quarter hour.
+Entry 510, written before measuring (31 Dec 2026). Roots of four kinds and every fruit and root with its measured food value (Schoeninger et al. 2001; Murray et al. 2001, both read); bare-handed digging pays steadily, not by a 15% chance each quarter hour.
 What must follow if it is right: wild roots hold 0.33-0.42 kcal a gram, not 0.9, so a belly of roots is worth under half of what it was. This can only make the lean months harder. That is no reason to undo it.
 Guesses, one band, seed 11, no other animals, 100 days, against 509:
 - roots' share of what is eaten goes down (17% in 509) (60%);
 - of the dry-ground roots, the sweet one (panjuko) is liked best by at least two thirds of the apes (75%);
 - hungry beside roots alone, they eat in over 50% of steps (41% in 509), now that luck no longer decides what a root is worth (55%).
 With the other animals, 110 days: fewer alive or thinner at day 100 than in 509 (60%).
+
+Added the same day, before any run with it: the first 100 days alone (choosy-alone-dice.txt) still had each dig pay as one lump, up to 1,300 kcal at once, which overfilled the stomach: 2.5 kcal a minute on dry ground instead of 6 (dig-pay.js). Mended, so digging now pays MORE than in that run. The guesses above stand and are judged on the mended version.
