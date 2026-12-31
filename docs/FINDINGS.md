@@ -8548,6 +8548,17 @@ The leopard is now not far from the record. The largest killer is a 200 kg cat t
 **Against the guesses.** Roots alone over 50%: wrong (41%). The best-liked food is not the commonest favourite in at least a quarter: right (9 of 21; for two of them it was roots, by luck in digging, see 510). Termites eaten by half: wrong (by nobody). Within 2 of 508: wrong (4 fewer).
 **What it uncovered.** How much an ape liked roots swung from 0 to 1.9 with its last few digs, because digging was a roll of the dice. That led to entry 510.
 
+### 510. Real roots, and a day of food in one lucky dig (31 Dec 2026)
+
+**The question** (the owner): "roots can be sweet too". One bland root stood for all, at 0.9 kcal a gram, an assumption.
+**The record** (both papers read). Roots dug by the Hadza hold 0.33 to 0.42 kcal a gram fresh, and 6, 23 or 48% of the dry root is sugar, by kind (Schoeninger et al. 2001). Grewia, marula and baobab were weighed too (Murray et al. 2001).
+**What was built** (`--food-kinds`). Four kinds of roots, and every root and fruit fills the stomach by its own food value. Each kind had carried its own value since entry 327; nothing read it.
+**The fault it uncovered.** A dig by hand was a 15% chance of everything at once, up to 1,300 kcal in a quarter hour. With real, watery roots that overfilled the stomach: on dry ground it paid 2.5 kcal a minute where the rules say 6 (dig-pay.js). Now it pays steadily, 5.6, and what the belly cannot hold stays in the ground.
+**A fault of my own.** My run scripts since entry 500 skipped the valley's warm-up year. The bands met bare trees and ground at 0.51 wet, not 0.17. Those runs can be compared with each other; their numbers of survivors should not be trusted. The check before a run now refuses it.
+**One band with the other animals, 110 days** (one run each, alive of 21, store at day 100): 508, 18 and 32; 509, 14 and 34; 510, 17 and 33; 510 after the warm-up year, 19 and 34.
+**One band alone, 100 days.** Roots are 29% of the food, figs 25%, marula 21%, leaves 13%.
+**Against the guesses.** Roots' share goes down: wrong (up from 17 to 29%, the mended digging pays more). The sweet root liked best of the dry-ground ones by two thirds: right (21 of 21). Hungry beside roots alone they eat over half the time: wrong, narrowly (48%). Fewer alive or thinner than in 509: wrong. After the warm-up, over 1,400 kcal a day in the first ten days: wrong (1,133), so the poor start has another cause. Within 3 alive at day 100: right.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
