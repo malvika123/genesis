@@ -9,7 +9,7 @@ const { createEngine } = require('../tools/engine'), X = require('../tools/exper
 function world(on) {
   globalThis.__USED = {};
   globalThis.__ALM = {};
-  const E = createEngine({ valley: { W: 200, H: 240, lat: -0.122 }, yearDays: 365 });
+  const E = createEngine({ valley: { W: 100, H: 120, lat: -0.122 }, yearDays: 365 });
   E.setSeed(11);
   E.reset({ ...X.fromArgs({ ...R.ON, 'alarm-call': on }).cfg, valley: true, openValley: true, people: 25, spinupDays: 0 });
   for (let s = 0; s < 3 * E.DAY; s++) E.sim();

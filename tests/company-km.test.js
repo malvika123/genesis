@@ -9,7 +9,7 @@ const { createEngine } = require('../tools/engine'), X = require('../tools/exper
 test('--company-km 0.25: company seen only far off no longer eases loneliness; off: any company in sight does', () => {
   const run = (km) => {
     globalThis.__USED = {}; globalThis.__CK = { far: 0, notEased: 0 };
-    const E = createEngine({ valley: { W: 200, H: 240, lat: -0.122 }, yearDays: 365 });
+    const E = createEngine({ valley: { W: 100, H: 120, lat: -0.122 }, yearDays: 365 });
     E.setSeed(11);
     E.reset({ ...X.fromArgs({ ...R.ON, 'company-km': km }).cfg, valley: true, openValley: true, people: 25, spinupDays: 0 });
     for (let s = 0; s < 2 * E.DAY; s++) E.sim();

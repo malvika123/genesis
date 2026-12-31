@@ -4,7 +4,7 @@ const test = require('node:test'), assert = require('node:assert');
 const { createEngine } = require('../tools/engine'), X = require('../tools/experiment-core'), R = require('../tools/real-world');
 test('no hunter try is ever at an infant being carried', () => {
   globalThis.__PK = [];
-  const E = createEngine({ valley: { W: 200, H: 240, lat: -0.122 }, yearDays: 365 }); E.setSeed(11);
+  const E = createEngine({ valley: { W: 100, H: 120, lat: -0.122 }, yearDays: 365 }); E.setSeed(11);
   E.reset({ ...X.fromArgs({ ...R.ON }).cfg, valley: true, openValley: true, people: 25, spinupDays: 0 });
   for (let s = 0; s < 25 * E.DAY; s++) E.sim();
   const P = globalThis.__PK; globalThis.__PK = undefined;
@@ -15,7 +15,7 @@ test('no hunter try is ever at an infant being carried', () => {
 // Only a mother's latest young is carried (fix, entry 439): with carrying to 4 years an older child under 4 was held still but never moved
 // with her, and children of 2 died of thirst 11 squares from their mother (data/findings/439-carried-to-four, seed 12).
 test('an older child is not carried once a younger one is born, and every carried infant is with its mother', () => {
-  const E = createEngine({ valley: { W: 200, H: 240, lat: -0.122 }, yearDays: 365 }); E.setSeed(12);
+  const E = createEngine({ valley: { W: 100, H: 120, lat: -0.122 }, yearDays: 365 }); E.setSeed(12);
   E.reset({ ...X.fromArgs({ ...R.ON, 'carry-age': 4 }).cfg, valley: true, openValley: true, people: 25, spinupDays: 0 });
   const TY = 365 * E.DAY, hum = () => E.state().ag.filter((a) => a.sp === 0 && !a.dead && !a.gone);
   // founding families are now spaced (entry 439), so the case is made by hand: a mother whose older child is 3 and younger 0.5

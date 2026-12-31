@@ -18,7 +18,7 @@ const DAYS = 30;
 
 function measure(extra) {
   const cfg = X.fromArgs({ 'weather-year': true, 'soil-cap-mm': 330, pans: true, 'fire-clock': true, 'env-clock': true, 'leaf-cal': true, ...extra }).cfg;
-  const E = createEngine({ valley: { W: 200, H: 240, lat: -0.122 }, yearDays: 365, gam: 0.97 });
+  const E = createEngine({ valley: { W: 100, H: 120, lat: -0.122 }, yearDays: 365, gam: 0.97 });
   E.setSeed(11);
   E.reset({ ...cfg, valley: true, openValley: true, spinupDays: 0 });
   globalThis.__FOOD = { units: 0 };

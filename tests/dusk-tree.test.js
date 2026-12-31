@@ -9,7 +9,7 @@ const { createEngine } = require('../tools/engine'), X = require('../tools/exper
 function world(on, days) {
   globalThis.__USED = {};
   globalThis.__DT = { pulled: 0 };
-  const E = createEngine({ valley: { W: 200, H: 240, lat: -0.122 }, yearDays: 365 });
+  const E = createEngine({ valley: { W: 100, H: 120, lat: -0.122 }, yearDays: 365 });
   E.setSeed(11);
   E.reset({ ...X.fromArgs({ ...R.ON, 'dusk-tree': on, 'dusk-nest': true }).cfg, valley: true, openValley: true, people: 25, spinupDays: 0 });
   let ground = 0;
