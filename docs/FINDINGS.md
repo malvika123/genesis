@@ -8464,6 +8464,14 @@ The leopard is now not far from the record. The largest killer is a 200 kg cat t
 **Meaning.** Truer, not better fed. 24 days do not reach the lean season, when knowing many places should matter most.
 **Not built.** When a place feeds; that a place always empty is worth less; the place it grew up in and missing it; the other animals' memory (BACKLOG).
 
+### 503. A 200 kg cat with a leopard's taste for apes: the big extinct cats now choose as the lion does (31 Dec 2026)
+
+**Found in entry 500.** Homotherium made 20 of 60 attacks and 6 of 13 kills. How seldom a hunter takes a primate (`homAvoid`) had been copied from the leopard to every extinct cat, whatever its size.
+**The record.** Lions: baboons were 4.22% of the available prey and 1.25% of kills at 5 places, a share of 0.30; vervets 0 of 0.96% at 4 places (Hayward & Kerley 2005, Table 3, read). Leopards: 0.55, from the same kind of table. *Homotherium* in Texas ate open-country grazers and young mammoths (DeSantis et al. 2021, search excerpt).
+**Changed.** Each extinct cat takes the figure of the living cat nearest in size: Dinofelis (149 kg) and Homotherium (200 kg) the lion's 0.30; the African sabre-tooth (66.6 kg) keeps the leopard's 0.55. Range 0.06 (the paper's index averaged over places) to 0.55.
+**Honestly.** We looked because it killed most, so this is where a wish to save them could creep in. The number is the lion's, by the method already used for the leopard, and not one chosen for its effect. That extinct cats chose like living ones is an **ASSUMPTION**.
+**Not yet measured.** Attacks are too rare for a short run: the next year will show.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

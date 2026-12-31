@@ -131,6 +131,7 @@ function buildWorld(cfg) {
     if (cfg.africanMegantereon) {
       // the African Megantereon whitei weighed 66.6 kg (Wikipedia, citing the estimate), not the 110 kg of the European form the base kind was set from
       KINDS[6].mass = 66.6;
+      KINDS[6].homAvoid = 0.55; // nearer a leopard in size than a lion (entry 503)
       KINDS[6].need = Math.round(66.6 * 0.076 * 10) / 10;
       for (const key of Object.keys(KBIO[6])) delete KBIO[6][key];
       Object.assign(KBIO[6], bioOf(KINDS[6]));

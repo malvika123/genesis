@@ -369,7 +369,7 @@ const HKINDS = {
   5: { sp: 2, n: 'Leopard', solo: 1, stalk: 1, dens: 6.8, homAvoid: 0.55, look: 'Big cat', preyMax: 40, mass: 45, need: 4.2, fov: 200, nv: 1.3, cap: 8, swim: 0.75, share: 0.3, size: 1, lit: [1, 3], mat: 2 * TY, smat: 3 * TY, life: 15 * TY, gest: 0.27 * TY, cd: 1.3 * TY, cold: 2, hot: 38, walk: 0.1, run: 0.55, climb: 1, roar: 1, hab: { t: [10, 32], tree: [0, 1] } },
   // sabre-toothed cat (Megantereon, about 100 kg; in East Africa about 3.5–1.4 million years ago): extinct, so its
   // life history is a living cat's of its size (jaguar, lioness); probably a climber (an assumption)
-  6: { sp: 2, n: 'Sabre-tooth', stalk: 1, climbUnknown: 1, dens: 1.4, densGuess: 1, homAvoid: 0.55, look: 'Big cat', preyMax: 350, mass: 110, need: 8.4, fov: 200, nv: 1.3, cap: 6, swim: 0.75, share: 0.2, size: 1.8, lit: [1, 4], mat: 2.5 * TY, smat: 3.5 * TY, life: 15 * TY, gest: 0.3 * TY, cd: 1.7 * TY, cold: 2, hot: 38, walk: 0.1, run: 0.5, climb: 1, hab: { t: [12, 32], tree: [0.1, 1] } },
+  6: { sp: 2, n: 'Sabre-tooth', stalk: 1, climbUnknown: 1, dens: 1.4, densGuess: 1, homAvoid: 0.3, look: 'Big cat', preyMax: 350, mass: 110, need: 8.4, fov: 200, nv: 1.3, cap: 6, swim: 0.75, share: 0.2, size: 1.8, lit: [1, 4], mat: 2.5 * TY, smat: 3.5 * TY, life: 15 * TY, gest: 0.3 * TY, cd: 1.7 * TY, cold: 2, hot: 38, walk: 0.1, run: 0.5, climb: 1, hab: { t: [12, 32], tree: [0.1, 1] } },
 };
 
 // More of the large carnivores of the time (entry 127; docs/design/world-cast-social-smell-flora.md): ADDED after the base kinds,
@@ -382,9 +382,13 @@ const HKINDS = {
 // big cat or hyena, how many start (SOC.extraN, a pair) and prey size. climbUnknown marks a climber by assumption only (--ground-sabres tests
 // the other end: no climbing; entry 422). Whether Dinofelis climbed, and whether Homotherium hunted
 // in groups, are unknown (Dinofelis: climbs as an assumption; Homotherium: does not).
+// homAvoid of the extinct cats: that of the living cat nearest in size. The lion's for Dinofelis (149 kg), Homotherium (200) and the 110 kg European sabre-tooth; the leopard's
+// for the African sabre-tooth (66.6 kg; set in src/world.js with its weight). Baboons were 4.22% of the prey there and 1.25% of what lions killed
+// (5 places; Hayward & Kerley 2005, Table 3, read), a share of 0.30, worked out as for the leopard (2.8% of 5.1%, 0.55), whose figure they had been given until entry 503.
+// ASSUMPTION: that cats long gone chose like a lion, and saw an ape as a baboon. The paper's own index averaged over places (-0.89) would give about 0.06.
 const EXTRA_HUNTERS = {
-  dinofelis: { sp: 2, stalk: 1, climbUnknown: 1, dens: 1.4, densGuess: 1, n: 'Dinofelis', homAvoid: 0.55, look: 'Big cat', extra: 1, preyMax: 350, mass: 149, need: 11.2, fov: 200, nv: 1.3, cap: 4, swim: 0.75, share: 0, size: 2, lit: [1, 3], mat: 2.5 * TY, smat: 3.5 * TY, life: 15 * TY, gest: 0.3 * TY, cd: 1.7 * TY, cold: 2, hot: 38, walk: 0.1, run: 0.5, climb: 1, hab: { t: [12, 32], tree: [0.1, 1] } },
-  homotherium: { sp: 2, dens: 1.4, densGuess: 1, n: 'Homotherium', homAvoid: 0.55, look: 'Big cat', extra: 1, preyMax: 500, mass: 200, need: 15, fov: 200, nv: 1.3, cap: 3, swim: 0.75, share: 0, size: 2.3, lit: [1, 4], mat: 2.5 * TY, smat: 3.5 * TY, life: 15 * TY, gest: 0.3 * TY, cd: 1.7 * TY, cold: 2, hot: 38, walk: 0.1, run: 0.55, hab: { t: [12, 32], tree: [0, 0.6] } },
+  dinofelis: { sp: 2, stalk: 1, climbUnknown: 1, dens: 1.4, densGuess: 1, n: 'Dinofelis', homAvoid: 0.3, look: 'Big cat', extra: 1, preyMax: 350, mass: 149, need: 11.2, fov: 200, nv: 1.3, cap: 4, swim: 0.75, share: 0, size: 2, lit: [1, 3], mat: 2.5 * TY, smat: 3.5 * TY, life: 15 * TY, gest: 0.3 * TY, cd: 1.7 * TY, cold: 2, hot: 38, walk: 0.1, run: 0.5, climb: 1, hab: { t: [12, 32], tree: [0.1, 1] } },
+  homotherium: { sp: 2, dens: 1.4, densGuess: 1, n: 'Homotherium', homAvoid: 0.3, look: 'Big cat', extra: 1, preyMax: 500, mass: 200, need: 15, fov: 200, nv: 1.3, cap: 3, swim: 0.75, share: 0, size: 2.3, lit: [1, 4], mat: 2.5 * TY, smat: 3.5 * TY, life: 15 * TY, gest: 0.3 * TY, cd: 1.7 * TY, cold: 2, hot: 38, walk: 0.1, run: 0.55, hab: { t: [12, 32], tree: [0, 0.6] } },
   pachycrocuta: { sp: 2, dens: 3.6, densGuess: 1, n: 'Giant hyena', homAvoid: 0.03, look: 'Wolf', extra: 1, preyMax: 182, mass: 105, need: 7.9, cap: 6, swim: 0.85, share: 0, size: 1.5, lit: [1, 3], mat: 2 * TY, smat: 3.5 * TY, life: 20 * TY, gest: 0.3 * TY, cd: 1 * TY, nv: 1.2, cold: 0, hot: 40, pack: 1, allBreed: 1, hab: { t: [12, 32], tree: [0, 0.6] } },
 };
 

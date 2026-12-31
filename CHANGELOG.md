@@ -4,6 +4,7 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
+- The two biggest extinct cats take apes as seldom as lions take baboons (1.25% of kills against 4.22% of prey, Hayward & Kerley 2005; entry 503). Before, a 200 kg cat had been given the leopard's taste for primates.
 - Memory like a real ape's (`--ape-memory`, `--founders-range`, entry 502): hundreds of feeding places kept for years, not six; an empty visit is remembered for days instead of rubbing the place out; founders know the woods of their own ground. The page says how many places an ape remembers and how many it lately found empty.
 - Apes keep to ground they know (`--fidelity 2`, `--hf-tau 365`, entries 499 and 502): the strength was set by the ground real chimpanzee bands use, and by nothing else. The page says how far an ape is from home.
 - Neighbouring bands (`--bands 2`, entry 500): a second band on ground of its own about 10 km off. The page says which band an ape was born to.
