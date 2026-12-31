@@ -12,3 +12,4 @@
   day 91 Nalu 24 F died: killed by a predator (Leopard) asleep in a tree hour 16 | store 46 water 66 health 100.00
   day 97 Nioa 15 F died: hunger awake on the ground hour 22 | store 0 water 64 health 100.00
 {"day":100,"alive":17,"proteinG":79,"energy":45,"needKcal":1527,"ateKcal":1658,"ate":{"root":1090,"leaf":304,"fruit":264},"hours":{"awake":14.1,"eat":6.8,"got":5.6,"up":5.1,"hungryIdle":4.7},"squares":213,"daysOfFoodOnTheirSquares":{"fruit":5.7,"fallen":0.1,"root":29.4,"leaf":3.8,"insect":1.3},"within3km":{"fruit":10.3,"fallen":0.1,"root":104,"leaf":5.6,"insect":2.9}}
+{"day":110,"alive":17,"proteinG":72,"energy":46,"needKcal":1528,"ateKcal":1774,"ate":{"leaf":250,"fruit":630,"root":894},"hours":{"awake":14,"eat":6.8,"got":5.7,"up":4.8,"hungryIdle":4.7},"squares":204,"daysOfFoodOnTheirSquares":{"fruit":8.4,"fallen":0.2,"root":23.2,"leaf":3.7,"insect":1.1},"within3km":{"fruit":19.7,"fallen":0.2,"root":99.6,"leaf":5,"insect":2.9}}
