@@ -3,11 +3,11 @@ Before: entry 505, the same without them: 8 of 51 alive at day 360; hunger 19, h
 Real record: leopards attack a chimpanzee 0.30-0.60 times an ape-year at Tai and kill 0.055 (Boesch 1991); chimpanzee yearly deaths of all causes in wild groups are a few in a hundred for adults (Hill et al. 2001, from memory, to be checked).
 Two 110-day runs of one band just gave 13 attacks and 1 attack, so a year of two bands is needed to say how often they come.
 Guesses:
-1. Over 50% alive at day 360 (65%).
-2. Hunger kills fewer than 5 (70%).
-3. Fewer than 3 burn (75%).
-4. Leopard attacks over 0.60 an ape-year (65%); killed by hunters over 0.15 (70%).
-5. Hunters are the first cause of death (60%).
-6. At least 2 births (55%).
-7. At least one ape gets termites with a stick (90%).
-If guess 1 fails because of hunger, the food is not solved: say so.
+- Over 50% alive at day 360 (65%).
+- Hunger kills fewer than 5 (70%).
+- Fewer than 3 burn (75%).
+- Leopard attacks over 0.60 an ape-year (65%); killed by hunters over 0.15 (70%).
+- Hunters are the first cause of death (60%).
+- At least 2 births (55%).
+- At least one ape gets termites with a stick (90%).
+If the first guess fails because of hunger, the food is not solved: say so.
