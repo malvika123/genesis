@@ -1,0 +1,3 @@
+K 2 TAU 365 day 20 | band ground so far 10 km2, each 20 days 10 | one ape, middle 3 km2 | km a day 5.1 | others within 1 km 11.3 none 1% | young of 4-9 within 1 km of mother 94% | here 25 left 0 food 61
+K 2 TAU 365 day 40 | band ground so far 18 km2, each 20 days 10 15 | one ape, middle 4 km2 | km a day 4.3 | others within 1 km 10.9 none 3% | young of 4-9 within 1 km of mother 87% | here 24 left 0 food 68
+K 2 TAU 365 day 60 | band ground so far 21 km2, each 20 days 10 15 17 | one ape, middle 6 km2 | km a day 3.6 | others within 1 km 9.4 none 4% | young of 4-9 within 1 km of mother 86% | here 24 left 0 food 50

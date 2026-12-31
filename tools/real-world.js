@@ -190,7 +190,7 @@ const ANIMALS = {
   'pass-cd': 96, // the pass-it-by shares (leopard 0.55, hyena 0.03; Hayward) are of kills, not hourly chances: drawn again each hour they fade; a day is an assumption; entry 471
   'thirst-journey': true, // thirsty mammals travel to water they know (sources of water-recall); 1.2-3 km off, 32 of 34 drank in 6 h with it, 18 of 33 without; entry 468
   'expect': true, // a brain knew only how GOOD things turned out, never WHAT to expect, so nothing could puzzle it; 11-month-olds explore what breaks their expectation (Stahl & Feigenson 2015); entry 492
-  'fidelity': 1, // apes keep to ground they know; without it the band used 226 km2 in 60 days and came apart; the weakest pull tried gave 45, inside the 10-63 of real bands (Fongoli 63: Pruetz 2006); chosen by that alone; entry 499
+  'fidelity': 2, // apes keep to ground they know; without it the band used 226 km2 in 60 days and came apart. The weakest whole pull that keeps it inside the 10-63 km2 of real bands (Fongoli 63: Pruetz 2006), chosen by that alone: 1 gave 45 with the old memory (entry 499) but 67 once they remembered many places; 2 gives 21 (entry 502)
   'hf-tau': 365, // that ground is learned over about a year, as apes keep ranges for years; an assumption; entry 499
   'hunt-record': true, // a fault: leopards won 45% of their tries and hyenas 61%, against 8-28% and about 5-31%, and chasing and walking cost them nothing; entry 494
   'walk-out': true, // a fault: where the window could not follow, apes stood against a wall no valley has (Tetevi, two days, to her death); entry 493

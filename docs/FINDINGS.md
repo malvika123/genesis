@@ -8413,6 +8413,57 @@ water.js: a leopard that had drunk its fill walked toward water as strongly as a
 **Not certain.** The ground still grew at day 60 (17, 32, 44 km2 in each 20 days). The field's 63 km2 covers years, this 60 days. One seed.
 **The owner's question:** "we cant keep them together in valley forever, thats how we propagated throughout the world?" It is a pull, not a fence, and the home moves with where an ape has lived over the year. What was missing for spreading is a neighbour: entry 500.
 
+### 500. Two neighbouring bands for a year: three young born, 21 of 50 there at the end, and hunters, not hunger, took the most (31 Dec 2026)
+
+**Version.** Commit 18b94db (saved copy); `--bands 2`, `--fidelity 1`, `--hf-tau 365`, hunters on, 365 days a year. **Data.** data/findings/500-two-bands/ (run.js, result-two.json, run-two.log, the diary of the youngest child and its mother). One run, seed 11, 34.6 ape-years.
+**What happened.** 50 apes; 3 born (day 242, 245, 262; all alive, with their mothers, at the last look on day 330); 32 lost; 21 there at the end (11 and 10).
+
+| lost to | first band | second band |
+|---|---|---|
+| hunters | 6 | 7 |
+| wounds | 0 | 1 |
+| hunger | 6 | 1 |
+| walked out of the land we watch | 4 | 3 |
+| burned | 0 | 2 |
+| a fall from a tree | 0 | 2 |
+
+**Against the guesses written before.** Ground under 100 km2 in every 30 days: WRONG once (212 km2, second band, day 240-270). Middles over 5 km apart: right (17-21.5 km). Under 15% walk out: right, barely (7 of 50). Hunters between 0.10 and 0.40 an ape-year: WRONG by a hair with wounds counted (0.41). Hunger first: WRONG (7, against 13 to hunters). 3-8 births: right (3). A father from the other band: none (guessed 25% likely).
+**The bands never met.** No ape was within a kilometre of one of the other band at any of the 12 monthly looks. 15-17 km is a long way; nothing yet makes a grown female want to leave.
+**The bands still came apart inside.** Others within 1 km: 8.5 at day 30, about 2 from day 120. The seven who walked out were well fed (energy 68-99): it was not hunger that moved them.
+**Hunger came early.** Six of seven between day 88 and 116; mothers and young first.
+**Who killed.** Attacks and kills by kind:
+
+| hunter | attacks an ape-year | killed at once | victims asleep |
+|---|---|---|---|
+| Leopard | 0.72 (Tai: 0.30-0.60) | 4 of 25 | 21 of 25 |
+| Homotherium | 0.58 | 6 of 20 | 1 of 20 |
+| Dinofelis | 0.29 | 1 of 10 | 5 of 10 |
+| Hyena | 0.12 | 1 of 4 | 1 of 4 |
+| Sabre-tooth | 0.03 | 1 of 1 | 0 of 1 |
+
+The leopard is now not far from the record. The largest killer is a 200 kg cat that passes up hominins no more than a leopard does (0.55, copied from the leopard, an assumption). That is the next thing to check.
+**Not certain.** One seed, one run. Entry 495 (one band, no home ground) had 4 of 25 left at day 270 and no births; here 25 of 53 at day 270. Two things changed, so neither gets the credit. Births here lean on the founders' head start (entry 497).
+
+### 502. Do the apes remember as real apes do? No: six places. Now they do, and they eat no better for it (31 Dec 2026)
+
+**The owner:** "i feel the memory they have is a problem, no?" and "explore how memory works, [so] we dont write everything from scratch".
+**What was wrong.** At most six feeding places; one empty visit cut a place to 30%; the founders, standing for apes who grew up here, knew none. Two Tai chimpanzee females fed in 391 and 506 different trees in up to 28 days (Normand, Ban & Boesch 2009).
+**What was built** (`--ape-memory`, `--founders-range`, `LAWS.memory`). The published shape, a slow memory that draws back to good ground and a quick one that keeps off ground just found empty (Van Moorter 2009; Bracis 2015; Ranc 2022), our own code, with chimpanzee numbers. Nobody born here is given anything.
+**Measured** (places.js, seed 11, 24 days, targets and guesses written first):
+
+| | old | many places | and founders know their woods |
+|---|---|---|---|
+| places eaten at | 10.7 | 10.2 | 10.7 |
+| of those still known | 6.2 | 8.9 | 10.1 |
+| days before coming back (after a day or more) | 3.8 | 3.7 | 4.1 (trees at Tai: 5.4) |
+| swallowed a day | 7.1 | 7.1 | 6.9 |
+| energy | 62 | 61 | 60 |
+
+**Against the guesses.** Over 95% still known: WRONG, 94%. Old under 70%: right, 58%. Food up by less than 15%: right, it did not rise. Ground under 63 km2 at 60 days: WRONG, 67.
+**The pull to home set again.** By entry 499's rule (at most 63 km2, the weakest that fits): 1 gave 67, 2 gives 21. Taken: 2. Others within 1 km at day 60: 9.4, against 6.5 before the new memory at pull 1.
+**Meaning.** Truer, not better fed. 24 days do not reach the lean season, when knowing many places should matter most.
+**Not built.** When a place feeds; that a place always empty is worth less; the place it grew up in and missing it; the other animals' memory (BACKLOG).
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
