@@ -8559,6 +8559,22 @@ The leopard is now not far from the record. The largest killer is a 200 kg cat t
 **One band alone, 100 days.** Roots are 29% of the food, figs 25%, marula 21%, leaves 13%.
 **Against the guesses.** Roots' share goes down: wrong (up from 17 to 29%, the mended digging pays more). The sweet root liked best of the dry-ground ones by two thirds: right (21 of 21). Hungry beside roots alone they eat over half the time: wrong, narrowly (48%). Fewer alive or thinner than in 509: wrong. After the warm-up, over 1,400 kcal a day in the first ten days: wrong (1,133), so the poor start has another cause. Within 3 alive at day 100: right.
 
+### 511. A hunger for protein (31 Dec 2026)
+
+**The record** (read). Chimpanzee mothers at Kibale took 89 g of protein a day, steady while their other energy moved (Uwimbabazi et al. 2021). Ours took 27 g, partly because fruit and leaves carried too little, from memory.
+**What was built** (`--protein-hunger`). Measured protein in fruit, leaves and roots; a body short of it feels the lack.
+**Result.** With animals, 110 days: 53 to 65 g a day all through, 17 of 21 alive against 19 without (one run each). Alone, 100 days: 50 to 82 g, 20 of 21 alive.
+**Against the guesses.** Steady between 45 and 65 g in both seasons: right in the fruit months, wrong in the lean ones (up to 82). Termites eaten by a third: wrong, none; there were none to eat (see the backlog). Leaves over 20% of the food: wrong, 11 to 27, mostly under 20. Within 3 alive: right.
+**Taken back.** Once an empty stomach is felt (512), apes that cannot feel the lack get as much protein (54 g against 51, 12 days). By itself the sense still matters: 57 against 32.
+
+### 512. An empty stomach (31 Dec 2026)
+
+**The question.** Even after the warm-up year a band ate 330 kcal a day for its first three days.
+**The cause.** Hunger was made of the body's store alone. A well-fed ape with nothing in its belly hardly cared to eat, so nobody laid anything up while fruit was plenty.
+**The record** (abstracts). The hunger hormone rises before every meal in well-fed people (Cummings et al. 2001); chimpanzees at Gombe are heavier in the wet season (Pusey et al. 2005).
+**Result** (`--empty-belly`). Alone: 1,185 kcal a day in the first three days; store at day 45, 88 against 60. With animals: store 90 at day 30, 45 at day 100 (34 without); 17 alive.
+**Against the guesses.** Over 900 kcal at first: right. Store over 75 at day 45: right. No grown ape over 1.6 times its need in days 10 to 45: wrong, narrowly (1.64 and 1.63), and it was 1.64 without the sense too. With animals, store at day 100 higher: right; alive within 3: right.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
