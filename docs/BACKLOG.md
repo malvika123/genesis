@@ -2684,3 +2684,12 @@ Now milk flows whenever mother and young share a square, awake or asleep, at 0.0
 - **As an experiment, once the normal world is right:** two copies of one world, with and without whispers. Do the whispered ones live longer?
   When the whispers stop, do they keep what they learned, and do their children learn it from them? src/whispers.js already turns words into
   a small push in a brain, felt as its own hunch; no run setting uses it (searched real-world.js and experiment-core.js, 31 Dec).
+
+## Homesick, then a new home, and the old one remembered (the owner, 31 Dec 2026)
+
+- **The owner's words:** "we also feel home sick ... no matter where we go ... but then we make home in new place and call it home, sometime or never vists the home we grown in, just remember it sometimes".
+- **What is there already** (`--fidelity`, entry 499): the pull is to the mean of where an ape has been over a year. One that moves far is drawn back, less each month, until the new place is home. To be checked in a run, not assumed.
+- **What is missing:** the place it grew up in is forgotten altogether as the mean moves on. And being away from home is a pull only: it is not FELT (no missing, no stress), so the record cannot say it was homesick.
+- **To build, as instruments:** (1) a slow memory of the place of its early years, laid down by living there, never told; (2) being far from home felt as a mild missing, as for a lost companion, fading as the new home forms, differing from ape to ape; (3) what it does with them is its brain's choice. No rule to visit.
+- **Evidence so far (search excerpts):** in many mammals the place of early life shapes the land they choose later (natal habitat preference induction: rodents, canids, ungulates; expected in large mammals whose young stay long with the mother). NOT found: homesickness in apes; visits of moved females to their birth community. So (2) would be an **ASSUMPTION**.
+- **When:** with young ones leaving for the neighbouring band (entry 500's next step), where it first matters.
