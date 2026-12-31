@@ -1,0 +1,48 @@
+{"day":10,"alive":50,"energy":82,"hunters":74,"hunterEnergy":86,"hunterDeaths":0,"pregnant":4,"born":0}
+{"day":20,"alive":50,"energy":89,"hunters":85,"hunterEnergy":89,"hunterDeaths":0,"pregnant":4,"born":0}
+GROUND {"day":30,"alive":[25,25],"km2":[14,23],"apartKm":17.4,"besideTheOther":0,"company":8.1}
+{"day":30,"alive":50,"energy":92,"hunters":71,"hunterEnergy":89,"hunterDeaths":0,"pregnant":4,"born":0}
+{"day":40,"alive":50,"energy":94,"hunters":85,"hunterEnergy":87,"hunterDeaths":0,"pregnant":5,"born":0}
+{"day":50,"alive":50,"energy":89,"hunters":78,"hunterEnergy":89,"hunterDeaths":0,"pregnant":5,"born":0}
+GROUND {"day":60,"alive":[25,25],"km2":[29,30],"apartKm":16.6,"besideTheOther":0,"company":4.7}
+{"day":60,"alive":50,"energy":85,"hunters":76,"hunterEnergy":88,"hunterDeaths":0,"pregnant":5,"born":0}
+{"day":70,"alive":49,"energy":78,"hunters":73,"hunterEnergy":88,"hunterDeaths":0,"pregnant":5,"born":0}
+{"day":80,"alive":49,"energy":77,"hunters":75,"hunterEnergy":89,"hunterDeaths":0,"pregnant":5,"born":0}
+GROUND {"day":90,"alive":[24,25],"km2":[34,39],"apartKm":17.4,"besideTheOther":0,"company":3.3}
+{"day":90,"alive":49,"energy":72,"hunters":80,"hunterEnergy":87,"hunterDeaths":0,"pregnant":5,"born":0}
+{"day":100,"alive":47,"energy":68,"hunters":85,"hunterEnergy":88,"hunterDeaths":0,"pregnant":5,"born":0}
+{"day":110,"alive":47,"energy":70,"hunters":88,"hunterEnergy":89,"hunterDeaths":0,"pregnant":6,"born":0}
+GROUND {"day":120,"alive":[22,25],"km2":[42,43],"apartKm":17,"besideTheOther":0,"company":3.1}
+{"day":120,"alive":47,"energy":73,"hunters":81,"hunterEnergy":87,"hunterDeaths":0,"pregnant":7,"born":0}
+{"day":130,"alive":47,"energy":75,"hunters":91,"hunterEnergy":88,"hunterDeaths":0,"pregnant":7,"born":0}
+{"day":140,"alive":47,"energy":78,"hunters":85,"hunterEnergy":88,"hunterDeaths":0,"pregnant":7,"born":0}
+GROUND {"day":150,"alive":[22,24],"km2":[47,47],"apartKm":17.5,"besideTheOther":0,"company":3.1}
+{"day":150,"alive":46,"energy":79,"hunters":80,"hunterEnergy":87,"hunterDeaths":0,"pregnant":7,"born":0}
+{"day":160,"alive":45,"energy":82,"hunters":81,"hunterEnergy":87,"hunterDeaths":0,"pregnant":8,"born":0}
+{"day":170,"alive":44,"energy":82,"hunters":78,"hunterEnergy":88,"hunterDeaths":0,"pregnant":8,"born":0}
+GROUND {"day":180,"alive":[20,24],"km2":[41,51],"apartKm":16.9,"besideTheOther":0,"company":1.9}
+{"day":180,"alive":44,"energy":82,"hunters":78,"hunterEnergy":86,"hunterDeaths":0,"pregnant":9,"born":0}
+{"day":190,"alive":44,"energy":79,"hunters":82,"hunterEnergy":87,"hunterDeaths":0,"pregnant":9,"born":0}
+{"day":200,"alive":44,"energy":78,"hunters":84,"hunterEnergy":89,"hunterDeaths":0,"pregnant":9,"born":0}
+GROUND {"day":210,"alive":[20,23],"km2":[54,57],"apartKm":17.3,"besideTheOther":0,"company":1.9}
+{"day":210,"alive":43,"energy":81,"hunters":76,"hunterEnergy":87,"hunterDeaths":0,"pregnant":9,"born":0}
+{"day":220,"alive":42,"energy":80,"hunters":79,"hunterEnergy":87,"hunterDeaths":0,"pregnant":9,"born":0}
+{"day":230,"alive":42,"energy":78,"hunters":74,"hunterEnergy":89,"hunterDeaths":0,"pregnant":6,"born":3}
+GROUND {"day":240,"alive":[20,22],"km2":[52,54],"apartKm":17.4,"besideTheOther":0,"company":2.9}
+{"day":240,"alive":42,"energy":80,"hunters":69,"hunterEnergy":87,"hunterDeaths":0,"pregnant":5,"born":4}
+{"day":250,"alive":42,"energy":81,"hunters":91,"hunterEnergy":89,"hunterDeaths":0,"pregnant":6,"born":4}
+{"day":260,"alive":40,"energy":79,"hunters":79,"hunterEnergy":88,"hunterDeaths":0,"pregnant":5,"born":4}
+GROUND {"day":270,"alive":[21,20],"km2":[78,46],"apartKm":17.5,"besideTheOther":0,"company":1.9}
+{"day":270,"alive":41,"energy":87,"hunters":84,"hunterEnergy":85,"hunterDeaths":0,"pregnant":4,"born":5}
+{"day":280,"alive":39,"energy":83,"hunters":84,"hunterEnergy":85,"hunterDeaths":0,"pregnant":4,"born":5}
+{"day":290,"alive":37,"energy":85,"hunters":82,"hunterEnergy":88,"hunterDeaths":0,"pregnant":3,"born":5}
+GROUND {"day":300,"alive":[19,17],"km2":[73,51],"apartKm":17.7,"besideTheOther":0,"company":1.5}
+{"day":300,"alive":36,"energy":86,"hunters":82,"hunterEnergy":88,"hunterDeaths":0,"pregnant":3,"born":5}
+{"day":310,"alive":34,"energy":89,"hunters":78,"hunterEnergy":89,"hunterDeaths":0,"pregnant":3,"born":5}
+{"day":320,"alive":34,"energy":88,"hunters":79,"hunterEnergy":88,"hunterDeaths":0,"pregnant":3,"born":5}
+GROUND {"day":330,"alive":[17,16],"km2":[89,47],"apartKm":17.8,"besideTheOther":0,"company":1.8}
+{"day":330,"alive":33,"energy":91,"hunters":72,"hunterEnergy":87,"hunterDeaths":0,"pregnant":3,"born":5}
+{"day":340,"alive":33,"energy":89,"hunters":73,"hunterEnergy":88,"hunterDeaths":0,"pregnant":3,"born":5}
+{"day":350,"alive":32,"energy":90,"hunters":82,"hunterEnergy":87,"hunterDeaths":0,"pregnant":3,"born":5}
+GROUND {"day":360,"alive":[17,14],"km2":[70,42],"apartKm":17.4,"besideTheOther":0,"company":2.2}
+{"day":360,"alive":31,"energy":88,"hunters":85,"hunterEnergy":85,"hunterDeaths":0,"pregnant":3,"born":5}

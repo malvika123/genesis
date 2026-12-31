@@ -8595,6 +8595,15 @@ The leopard is now not far from the record. The largest killer is a 200 kg cat t
 **Against the guesses.** At least one ape: right. A third or more: wrong (5 of 21). Under 3% of the food: right. Mostly winged ones by hand: wrong, none.
 **Also.** The store at day 100 was 71, against 53 in entry 512: digging is no longer overcharged (entry 513). Nobody starved. Tevi, 30, died of illness from a carcass.
 
+### 515. A year of two bands with the food mended (31 Dec 2026)
+
+**The question.** Entry 505 left 8 of 51 alive after a year; hunger took 19. With entries 507 to 514 in, does a band get through a year?
+**Result** (seed 11, one run, 42.7 ape-years, warm-up year first; data in 515-year). 31 alive at day 360: 26 of the 50 founders and all 5 babies born (days 227 to 262). None of the five pregnancies that came to term was lost. Lost: hunters 19 (leopard 13, *Homotherium* 5, *Dinofelis* 1), thirst 4, hunger 1. Nobody burned, nobody walked out. The store never fell under 68.
+**Against the record.** Tries at an ape: 1.7 an ape-year; by leopards 1.2 (50 tries) against 0.30-0.60 at Tai. Killed by hunters: 0.45 an ape-year against 0.055. By the chances they had, 16 should have died; 19 did. So too many meetings, not too deadly ones.
+**Who was attacked.** 66 of 74 had no waking adult beside them; 32 had no grown ape at all within 750 m. 23 were asleep on the ground (9 of the 19 killed). Each ape had 1.5 to 3 others near it after day 90, against 8 in the first month. The bands come apart, and an ape alone is what a leopard looks for.
+**The four who died of thirst** were 7 to 13 years old, all on days 221 to 237, three of them well fed. The water they remembered was 0.5 to 1.8 km off; the nearest real water was mostly 1 to 3 km off, somewhere else. Several sat in a tree to the end.
+**Against the guesses.** Over half alive: right (52% of the founders). Hunger under 5: right. Under 3 burned: right. Leopards over 0.60, killed over 0.15: right. Hunters first: right. Two births: right. Termites with a stick: not recorded in this run, so not judged.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
