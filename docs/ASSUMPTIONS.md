@@ -989,3 +989,11 @@ ground it has just found used up (Van Moorter et al. 2009; Bracis et al. 2015; f
 | Hunger of an empty stomach in a body that lacks nothing | 0.58 (0.3-0.7) | hungry people rated 58 of 100, sated ones 11 (one table, search excerpt); ghrelin rises before each meal (Cummings et al. 2001, abstract). That apes feel it as people do: **assumption** |
 | When it begins | below the filling where stretch is felt (0.36), rising in a straight line to empty | the straight line: **assumption** |
 | No brake from body fat | none | fat makes meals end sooner in mice (search excerpt); no size for apes, so left out |
+
+## What digging costs, and milk in a baby's belly (31 Dec 2026, entry 513)
+
+| What | Value (range) | Evidence, and what is assumed |
+|---|---|---|
+| Digging up roots | 4.54 kcal an hour a kg of body, over resting (3.55-6) | adults of three peoples (Kraft et al. 2021, as given by Mateos et al. 2022, read); 40 youngsters 4.01. That bare hands cost an ape what a stick costs a person: **assumption** |
+| How much of the time is digging | what is left after chewing at the mouth's own pace | our reckoning from two rates. For the commonest root it leaves only about a tenth of the time for digging: the 6 kcal a minute of bare-handed root feeding is itself an **assumption**, and may be too generous |
+| Milk in the stomach | half gone in 47 minutes (30-65) | newborns, breath test (Van den Driessche et al. 1999, abstract). For an ape baby: **assumption** |

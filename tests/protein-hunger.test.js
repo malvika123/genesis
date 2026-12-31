@@ -10,7 +10,8 @@ test('short of protein, leaves come before figs; with enough, figs come first', 
   a.like = { fig: 1, leaf: 0.64 }; const pick = () => Q.worthOf(a, 'leaf', S.leaf) > Q.worthOf(a, 'fruit', S.fig); fed(1.1); assert.strictEqual(pick(), false); fed(0.2); assert.strictEqual(pick(), true);
 });
 test('a food it has never been fed by is not wanted for its protein: nothing is told to it', () => { fed(0.1); a.like = {}; const w0 = Q.worthOf(a, 'insect', S.insect); fed(1.1); const w1 = Q.worthOf(a, 'insect', S.insect); assert.ok(w0 - w1 <= E.laws().liking.taste.v * S.insect.umami.v + 1e-9); });
+// Both without --empty-belly: since entry 512 apes that feel an empty stomach eat enough to get their protein anyway (51 g a day feeling the lack, 54 not feeling it), so here the sense is looked at alone
 test('over twelve days the band finds more protein than one that cannot feel the lack', () => {
   const run = (o) => { const W = make(o); for (let s = 0; s < 96 * 12; s++) W.sim(); const L = W.state().ag.filter((q) => q.sp === 0 && !q.dead && q.age > 15 * W.TY); return L.reduce((t, q) => t + (q.ledProt / q.ledDays) * W.body(q).kg, 0) / L.length; };
-  const on = run({}), off = run({ 'protein-hunger': false }); console.log('   grams a day: feeling it', Math.round(on), ', not feeling it', Math.round(off)); assert.ok(on > off * 1.1);
+  const on = run({ 'empty-belly': false }), off = run({ 'empty-belly': false, 'protein-hunger': false }); console.log('   grams a day: feeling it', Math.round(on), ', not feeling it', Math.round(off)); assert.ok(on > off * 1.1);
 });

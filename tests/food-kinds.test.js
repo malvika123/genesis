@@ -28,3 +28,13 @@ test('bare hands at the roots are paid steadily, never a day of food at once', (
   globalThis.__LED = undefined; const max = Math.max(...pays); console.log('   meals of roots', pays.length, ', the largest quarter hour', Math.round(max), 'kcal');
   assert.ok(pays.length > 50); assert.ok(max < 15 * 20 * 1.4, 'a quarter hour paid ' + max); // corms 14-20 kcal a minute (Macho 2014), in the biggest mouth
 });
+test('digging costs what digging costs, and chewing is not charged as digging', () => { // entry 513
+  const e0 = a.e = 60, kg = E.body(a).kg; Q.digPay(a, 1);
+  assert.ok(Math.abs((e0 - a.e) * E.kcalOfStore(a) - 4.54 * kg * 0.25) < 1e-6);
+  const E2 = createEngine({ valley: { W: 100, H: 120, lat: -0.122 }, yearDays: 365 }); E2.setSeed(11);
+  E2.reset({ ...X.fromArgs({ ...R.RUN_WORLD, 'dens-mul': 0 }).cfg, valley: true, openValley: true, people: 25, spinupDays: 0 });
+  globalThis.__EL = {}; for (let s = 0; s < 96 * 5; s++) { E2.forest().fruit.fill(0); E2.sim(); }
+  const spent = -globalThis.__EL.L1326, got = globalThis.__EL.L1336; globalThis.__EL = undefined;
+  console.log('   digging took', Math.round((100 * spent) / got), '% of what the roots gave');
+  assert.ok(spent > 0 && spent < 0.4 * got, 'digging took ' + spent / got); // it was over half (Nioa, entry 513)
+});

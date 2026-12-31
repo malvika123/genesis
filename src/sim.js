@@ -168,6 +168,7 @@ function sim() {
     // let it nurse from up to 6 squares (about 18 km) away
     if (baby && mom && (SOC.carry && ERA === 'hominin' && a.sp === 0 ? mom.x === a.x && mom.y === a.y : dxw(mom.x - a.x) ** 2 + (mom.y - a.y) ** 2 <= 36)) {
       { const e0_ = a.e; a.e = Math.min(100, a.e + 0.12); el(a, a.e - e0_, 161); }
+      a.milkT = tick; // its belly holds milk (entry 513: felt by --empty-belly)
       { const w0 = a.w; a.w = Math.min(100, a.w + 0.2); wl(a, a.w - w0, 'milk'); }
       // --laws (entry 279): the milk's water comes out of the mother (primate milk about 87% water); before, it came from nowhere
       if (LW('body') && mom.sp === 0) { const L = 0.2 * 0.0009 * (bodyKg(a) || 3); const w0 = mom.w; mom.w -= L / (0.0009 * (bodyKg(mom) || 35)); wl(mom, mom.w - w0, 'milkGiven'); }
@@ -2008,7 +2009,7 @@ function sim() {
         // strike with a stick, flake or stone on the ground, below). --tool-in-hand-digs: the old rule
         const steady = SOC.foodKinds, dugHere = dugLies(i) && !(pick && steady && pick.kind === 'root'),
           pd = dugHere ? 1 : SOC.digAct ? SOC.digBare : a.hand === 2 ? SOC.digStick : a.hand === 3 ? SOC.digFlake * dexOf(a) : a.hand === 1 ? SOC.digStone : SOC.digBare;
-        if (!dugHere) { { const e0_ = a.e; a.e -= 0.15; el(a, a.e - e0_, 1326); } ledgerWork(a, 0.15); }
+        if (!dugHere && !steady) { { const e0_ = a.e; a.e -= 0.15; el(a, a.e - e0_, 1326); } ledgerWork(a, 0.15); }
         // entry 227 (--dig-soil D, off = 0): bare hands dig wet soil and fail on dry, hard ground (savanna chimpanzees dig only in the rainy season; Hernandez-Aguilar et al. 2007): the chance is dig-bare on soaked ground and (1 - D) times that on bone-dry ground, by this square's own soil moisture (the map that grows the plants). Tools are not changed.
         const soilF = SOC.digSoil > 0 && !dugHere && (SOC.digAct || !(a.hand >= 1 && a.hand <= 3)) ? 1 - SOC.digSoil * (1 - clamp(MOIST[i], 0, 1)) : 1;
         if (globalThis.__HUN && soilF < 1) { globalThis.__HUN.soilN = (globalThis.__HUN.soilN || 0) + 1; globalThis.__HUN.soilSum = (globalThis.__HUN.soilSum || 0) + soilF; } // diagnostics only (entry 227): dig tries and their mean soil factor
@@ -2020,6 +2021,9 @@ function sim() {
           if (byWork) LOOSE[i] = 0;
           let b = Math.min(dugHere ? DUG[i] : ROOT[i], 0.3);
           const u0 = b * SOC.rootVal * MEAL(a), rr = SOC.foodKinds && dugHere ? chewPace(rootSub(i)) : rootNet(i), uc = eatCap(a, u0, steady ? rr * soilF : SOC.digNet && !dugHere ? rr / Math.max(0.05, pd) : rr, 'root'); // --sedge-rate K (entry 256, off = 0): sedge corms at the water's edge (tiger nuts, Cyperus) pay K kcal a minute of feeding, extraction included, instead of the general root rate (Macho 2014, PLoS ONE 9:e84942, from Amboseli baboon feeding: a 34-49 kg hominin with adult hand skills gets about 9,700 kJ in 133-150 minutes of C4 feeding, 94-112 of them on corms, so corms about 14-20 kcal a minute; corms 400-450 kcal per 100 g dry, starch 30-33%, oil 25-29%) // --dig-net (entry 250): the root rate is the net rate per step of digging, so a success may take what the registered rate divided by the chance of success allows (before, the 15% roll and the cap both cut the return: about 0.9 kcal a minute)
+          // Only the digging part of it costs digging (entry 513): what it swallowed took so long to chew, and the rest of the time it was at it went on the ground. Before, the
+          // whole quarter hour was charged as digging, chewing included, and a nursing mother spent 1,232 kcal a day on it, over half of what the roots gave her
+          if (steady && !dugHere && uc > 0) digPay(a, clamp((uc * kcalOfStore(a)) / (15 * mouthOf(a)) * (1 / Math.max(0.01, rr * soilF) - 1 / Math.max(rr * 1.05, chewPace(rootSub(i)))), 0, 1));
           b *= u0 > 0 ? uc / u0 : 1;
           if (dugHere) DUG[i] -= b;
           else ROOT[i] -= b;
@@ -2467,7 +2471,7 @@ function sim() {
       } else if (SOC.digAct && (a.hand === 1 || a.hand === 2 || a.hand === 3) && ROOT[i] > 0.05 && !(a.hand === 3 && meatAt(a.x, a.y, 0)) && !(a.hand === 1 && (nut[i] > 0.05 || stone[i] > 0 || marrowAt(a.x, a.y)))) {
         // digging with a tool is an act (entry 85): a strike with a stick, flake or stone into the ground where roots are loosens them
         // with the tool's chance (SOC.digStick, digFlake, digStone, as before), leaving them dug up and lying ready to eat
-        { { const e0_ = a.e; a.e -= 0.15; el(a, a.e - e0_, 1717); } ledgerWork(a, 0.15); }
+        if (SOC.foodKinds) digPay(a, 1); else { { const e0_ = a.e; a.e -= 0.15; el(a, a.e - e0_, 1717); } ledgerWork(a, 0.15); }
         a.stk = 'dig';
         const pd = LW('tools') ? toolDig(a) * (a.hand === 3 ? dexOf(a) : 1) : a.hand === 2 ? SOC.digStick : a.hand === 3 ? SOC.digFlake * dexOf(a) : SOC.digStone; // --laws: by the tool's properties (tools.js)
         // --effort-counts (entry 306): soil you have broken stays broken. Each thrust adds its chance to the loosening here (LOOSE); the roots
@@ -3259,6 +3263,10 @@ const kcalOfStore = (a) => (SOC.meatSame ? SOC.pal * 70 * bodyKg(a) ** 0.75 : 86
 const dugLies = (i) => SOC.digAct && DUG[i] > (SOC.foodKinds ? 0.002 : 0.02);
 const rootNet = (i) => (SOC.sedgeRate > 0 && SEDGE && SEDGE[i] ? SOC.sedgeRate : SOC.rateRoot); // kcal a minute, digging and chewing together, bare hands
 const chewPace = (sub) => (LV(LAWS.liking.mouthDryGramsMin) / (1 - LV(sub.water))) * LV(sub.kcalPerG); // kcal a minute
+function digPay(a, share) { // what so much of a quarter hour spent digging costs this body (LAWS.liking.digKcalPerKgHour)
+  const u = (LV(LAWS.liking.digKcalPerKgHour) * bodyKg(a) * 0.25 * share) / kcalOfStore(a), e0_ = a.e;
+  a.e -= u; el(a, a.e - e0_, 1326); ledgerWork(a, u);
+}
 function digUp(a, i, times) { // a quarter hour of digging alone, so many times as fast as bare hands
   used('foodKinds:dug');
   const net = rootNet(i), pace = Math.max(net * 1.05, chewPace(rootSub(i))), kcal = (15 / (1 / net - 1 / pace)) * times * mouthOf(a), b = Math.min(ROOT[i], kcal / (SOC.rootVal * MEAL(a) * kcalOfStore(a)));
@@ -3524,7 +3532,8 @@ const gutOn = (a) => SOC.gut && a.sp === 2 && !!a.S.mass,
         brake = clamp((gutFill(a) - ff) / (1 - ff), 0, 1) * (1 - LV(LAWS.hunger.deprivedDamp) * dep);
       // --empty-belly (entry 512): the stomach speaks for itself. As it empties below the point where stretch is felt, hunger rises whatever the store holds.
       if (SOC.emptyBelly) {
-        const empty = clamp(1 - gutFill(a) / ff, 0, 1);
+        const milk = a.milkT !== undefined ? Math.pow(0.5, ((tick - a.milkT) * STEP_MIN()) / LV(LAWS.hunger.milkHalfMin)) : 0, // how much of its last milk is still there
+          empty = clamp(1 - gutFill(a) / ff, 0, 1) * (1 - milk);
         if (empty > 0) used('emptyBelly');
         return (dep + (1 - dep) * LV(LAWS.hunger.emptyBelly) * empty) * (1 - brake);
       }

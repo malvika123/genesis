@@ -811,6 +811,7 @@ const LAWS = (() => {
   const liking = {
     learn: v(0.15, 'ASSUMPTION: how far one quarter hour of eating a food moves what the ape expects of it. Rats came to prefer a flavour that fed them by the second test (search excerpt), so it is quick; no figure for apes', 0.05, 0.4),
     taste: v(0.3, 'ASSUMPTION: how much taste weighs against food value (1 = the pace of ripe fruit). Sugar predicts what monkeys choose in some studies, energy in others (search excerpts)', 0, 1),
+    digKcalPerKgHour: v(4.54, 'kcal an hour a kg of body, over resting, while digging roots up with a stick: adults of three peoples (Hadza, Tsimane, Bwindi), Kraft et al. 2021 Table S6 as given by Mateos et al. 2022 (read), who measured 4.01 (3.55-4.35 by age) in 40 youngsters of 8 to 14, about 5.7 times resting. That hands cost an ape the same: ASSUMPTION', 3.55, 6),
     mouthDryGramsMin: v(4.5, 'grams of dry matter an ape chews through in a minute: 12.2 kcal a minute of ripe fruit at Kibale (Uwimbabazi et al.) over 0.5 kcal a gram, of which a little under a fifth is dry. ASSUMPTION that roots go down at the same pace by dry weight', 2.5, 8),
     proteinShare: v(0.15, 'the share of the day\'s energy that came as protein in wild chimpanzee mothers, held steady (355 kcal; 327 to 395 between days of different foods) while the rest moved from 1,795 to 2,384: Uwimbabazi et al. 2021 (read). It is what the body aims at', 0.1, 0.2),
     feedMinutes: v(304, 'minutes a day wild chimpanzees feed, over which the day\'s protein is found (Uwimbabazi et al., Kibale)', 240, 420),
@@ -871,6 +872,7 @@ const LAWS = (() => {
   };
   const hunger = {
     thirstCut: v(0.8, 'most of its appetite a dry body loses: rats made dry ate about 20% of usual at night, in proportion to how dry they were; reported in dogs, cows, camels and people too (dehydration anorexia, PMC3225707 and others, read as search excerpts). ASSUMPTION for an ape: the same share, rising from the point thirst is first felt to an empty body', 0.4, 0.95),
+    milkHalfMin: v(47, 'minutes for half a meal of breast milk to leave a baby\'s stomach: 47 in 15 newborns given breast milk, 65 in 14 given formula (Van den Driessche et al. 1999, abstract). ASSUMPTION that an ape baby is alike', 30, 65),
     emptyBelly: v(0.58, 'how hungry an empty stomach alone makes a body that is not short of anything: hungry people rated it 58 of 100, sated ones 11 (one table, search excerpt), and ghrelin nearly doubles before each meal in well-fed people (Cummings et al. 2001, abstract). ASSUMPTION that an ape feels it as people do', 0.3, 0.7),
     fullFrom: v(
       0.36,

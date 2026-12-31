@@ -1,0 +1,15 @@
+{"day":3,"alive":21,"store":72,"kcalADay":1185,"proteinGrown":25,"share":{"fruit":75,"root":24,"leaf":0}}
+{"day":10,"alive":21,"store":71,"kcalADay":1716,"proteinGrown":53,"share":{"fruit":52,"root":26,"leaf":22}}
+{"day":20,"alive":21,"store":80,"kcalADay":1871,"proteinGrown":56,"share":{"fruit":67,"root":22,"leaf":11,"meat":0}}
+{"day":30,"alive":21,"store":88,"kcalADay":1878,"proteinGrown":55,"share":{"fruit":65,"root":26,"leaf":9,"meat":0}}
+{"day":40,"alive":21,"store":88,"kcalADay":1754,"proteinGrown":55,"share":{"fruit":69,"root":21,"leaf":9,"meat":0,"nut":2}}
+{"day":45,"alive":21,"store":88,"kcalADay":1885,"proteinGrown":58,"share":{"fruit":57,"root":31,"leaf":8,"meat":0,"nut":3}}
+{"day":50,"alive":21,"store":89,"kcalADay":1805,"proteinGrown":62,"share":{"fruit":62,"root":25,"leaf":11,"meat":0,"nut":2}}
+{"day":60,"alive":21,"store":84,"kcalADay":1727,"proteinGrown":61,"share":{"fruit":54,"root":29,"leaf":17,"meat":0,"nut":1}}
+{"day":70,"alive":21,"store":76,"kcalADay":1662,"proteinGrown":58,"share":{"fruit":41,"root":46,"leaf":13,"meat":0,"nut":0}}
+  day 72 Nioa 15 left the valley store 0
+{"day":80,"alive":20,"store":67,"kcalADay":1641,"proteinGrown":68,"share":{"fruit":31,"root":46,"leaf":21,"nut":2,"meat":0}}
+{"day":90,"alive":20,"store":59,"kcalADay":1725,"proteinGrown":73,"share":{"fruit":23,"root":63,"leaf":14,"nut":0,"meat":0}}
+{"day":100,"alive":20,"store":53,"kcalADay":1704,"proteinGrown":78,"share":{"fruit":24,"root":57,"leaf":19,"nut":0,"meat":0}}
+eaten over need, days 10 to 45, grown, highest first: 1.64 1.63 1.58 1.56 1.54 1.51 1.51 1.49 1.48 1.47 1.42 1.4 1.33
+ate termites (over 1 kcal): 0 of 21 ; most 0 kcal

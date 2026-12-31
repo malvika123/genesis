@@ -7,7 +7,7 @@ const need = (a) => 86 * E.body(a).kg ** 0.792, mid = new Map(), told = new Set(
 const mean = (L, f) => L.reduce((t, a) => t + f(a), 0) / (L.length || 1);
 for (let d = 1; d <= DAYS; d++) {
   for (let s = 0; s < 96; s++) E.sim();
-  for (const a of A) if ((a.dead || a.gone) && !told.has(a)) { told.add(a); console.log('  day', d, a.name, (a.age / E.TY).toFixed(0), a.gone ? 'left the valley' : 'died: ' + a.cause, 'store', a.e.toFixed(0)); }
+  for (const a of A) if ((a.dead || a.gone) && !told.has(a)) { told.add(a); console.log('  day', d, a.name, (a.age / E.TY).toFixed(0), a.crossed ? 'left the valley' : 'died: ' + a.cause, 'store', a.e.toFixed(0)); }
   if (d === 3 || d === 10 || d === 45 || d % 10 === 0) {
     const L = A.filter((a) => !a.dead && !a.gone), gr = grown.filter((a) => L.includes(a)), now = new Map(A.map((a) => [a, kcal(a)])), days = d - (last.day || 0), by = {};
     for (const a of L) for (const k in now.get(a)) by[k] = (by[k] || 0) + (now.get(a)[k] - (last.get(a)[k] || 0)) / days / L.length;

@@ -21,7 +21,7 @@ function wlCheck(a) {
 // The energy ledger: the same for a body's energy store. Every change goes through el(a, delta, line), recorded by the source line
 // that made it (sim.js); at each turn the change since last time must equal what was recorded.
 function el(a, delta, line) {
-  if (!globalThis.__EL || a.sp !== 0 || !delta) return;
+  if (!globalThis.__EL || a.sp !== 0 || !delta || (globalThis.__ELWHO && a.name !== globalThis.__ELWHO)) return; // __ELWHO: the books of one alone
   const Q = globalThis.__EL, k = 'L' + line;
   Q[k] = (Q[k] || 0) + delta;
   a._er = (a._er || 0) + delta;

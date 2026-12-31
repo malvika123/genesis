@@ -8,8 +8,8 @@ test('founders know their foods; a newborn knows none', () => {
   assert.ok(E.state().ag.filter((a) => a.sp === 0 && a.age < 0.5 * E.TY).every((a) => !a.like));
 });
 test('apes are born with different tongues', () => { const t = A.map((a) => a.g.ts), b = A.map((a) => a.g.tb); assert.ok(Math.max(...t) - Math.min(...t) > 0.3 && Math.max(...b) - Math.min(...b) > 0.3); });
-E.sim(); // the trees get their kinds in the world's first step
 test('a food that pays is liked more, one that gives nothing is liked less, and the choice follows', () => {
+  E.sim(); // the trees get their kinds in the world's first step
   const a = A[0], i = E.idx(a.x, a.y), F = E.forest(), st = E.state(); a.gk = 0; a.gkE = 0; F.fruit[i] = 0.5; st.ROOT[i] = 0.5;
   assert.strictEqual(Q.bestFood(a, i, false).kind, 'fruit');
   const fr = Q.foodsHere(a, i, false).find((k) => k[0] === 'fruit'), rt = Q.foodsHere(a, i, false).find((k) => k[0] === 'root'), pace = 12.2 * 15 / E.kcalOfStore(a);
