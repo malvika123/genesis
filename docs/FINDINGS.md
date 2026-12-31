@@ -8539,6 +8539,15 @@ The leopard is now not far from the record. The largest killer is a 200 kg cat t
 **Against the guesses.** Figs never under half their mean: right (32 of 49). Lowest point up by under 25%: right (21%). Yearly mean within 15%: right (-10%).
 **What it does not mend.** Four kinds of fruit cannot do what 69 plants do at Issa, where the number of kinds eaten did not follow the fruit supply. The missing foods come next.
 
+### 509. Each ape chooses its own food (31 Dec 2026)
+
+**The question** (the owner): are they choosy, starving while they wait for good food, and what does each like? Until now a fixed list chose: fruit first, termites last. The pull to eat beside roots or leaves was far weaker than beside fruit, by two numbers with no source.
+**What was built** (`--food-choice`). Each food where the ape stands is worth what it has given that ape before, against the pace of ripe fruit, plus how it tastes on that ape's own tongue. Tongues differ from birth and are inherited; that chimpanzees differ in tasting bitter is measured (Wooding et al. 2006, abstract), how much is not. The hungrier it is, the less the choice matters. Only the grown founders start knowing their foods.
+**One band alone, 100 days** (choosy-alone.txt; the fruit seasons of 508 are on too). Eaten: figs 31%, marula 26%, roots 17%, leaves 16%, Grewia 7%, desert date 2%. Hungry beside fruit in the lean months they eat in 52% of quarter hours, beside roots and leaves 52% (34% before), beside roots alone 41% (40% before).
+**With the other animals, 110 days** (one run each): 14 of 21 alive, against 18 in entry 508; store 24 against 37 at day 90.
+**Against the guesses.** Roots alone over 50%: wrong (41%). The best-liked food is not the commonest favourite in at least a quarter: right (9 of 21; for two of them it was roots, by luck in digging, see 510). Termites eaten by half: wrong (by nobody). Within 2 of 508: wrong (4 fewer).
+**What it uncovered.** How much an ape liked roots swung from 0 to 1.9 with its last few digs, because digging was a roll of the dice. That led to entry 510.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
