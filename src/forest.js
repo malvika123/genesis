@@ -105,7 +105,7 @@ function updateForest() {
       continue;
     }
     const g = growthAt(i),
-      c = cal ? rip * FRUITCAL[latOfRow((i / W) | 0) >= 0 ? mN : mS] : 1;
+      c = cal ? rip * (SOC.fruitSeasons ? ripeningOf(i, latOfRow((i / W) | 0) >= 0 ? mN : mS) : FRUITCAL[latOfRow((i / W) | 0) >= 0 ? mN : mS]) : 1;
     const was = fruit[i], grew = 0.0012 * c * tree[i] * Math.max(0, g - 0.3), left = was * (1 - keep);
     fruit[i] = Math.min(tree[i] * 0.7, fruit[i] * keep + grew);
     // --fallen-fruit (entry 313): ripe fruit leaving the tree used to vanish as a number. Much of it really falls, and apes eat it off the
@@ -138,6 +138,23 @@ const UVINZA = [0.1350, 0.1111, 0.1541, 0.1437, 0.0371, 0.0013, 0.0013, 0.0042, 
       m = d.reduce((u, v) => u + v, 0) / 12;
     return d.map((v) => v / m);
   })();
+// --fruit-seasons (entry 508): each kind of fruit in its own time. The laws gave every kind a season (entry 327) that nothing read, so all of them,
+// figs too, failed together when the rains began. The year's ripening of a kind is the same as before (each calendar averages 1); only its timing is its own.
+// crops: every tree has its own clock. afterRains: ripe so many months after the rains end (April in Uvinza's year). Neither stated: the shared calendar.
+function ripeningOf(i, m) {
+  const K = typeof FRKIND !== 'undefined' && FRKIND && FRKIND[i] !== 255 ? LAWS.subst[LAWS.fruitKinds[FRKIND[i]]] : null;
+  if (K && K.crops) {
+    used('fruitSeasons');
+    return 1 + Math.cos(2 * Math.PI * ((LV(K.crops) * (tick % TY)) / TY + hash2((i % W) + (typeof OX !== 'undefined' ? OX : 0), ((i / W) | 0) + (typeof OY !== 'undefined' ? OY : 0), 9091)));
+  }
+  if (K && K.afterRains) {
+    const w = LV(K.ripeMonths), from = 4 + LV(K.afterRains) - w / 2; // its season, in months of Uvinza's year
+    let share = 0;
+    for (const y of [-12, 0, 12]) share += Math.max(0, Math.min(m + 1 + y, from + w) - Math.max(m + y, from)); // how much of this month lies in it
+    return (share * 12) / w;
+  }
+  return FRUITCAL[m];
+}
 // which month of Uvinza's (southern) year it is: the world's southern midsummer (season() lowest, three quarters through the year)
 // is about 21 December; the north is six months apart
 function fruitMonth(north) {

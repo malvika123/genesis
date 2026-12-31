@@ -8516,6 +8516,11 @@ The leopard is now not far from the record. The largest killer is a 200 kg cat t
 **What real ones ate.** Issa chimpanzees: at least 69 plants, figs in 84% of samples, termites, ants, beetle larvae; probably bark when better food was scarce (Piel et al. 2017, read). Hadza tubers differ greatly: sugars 6.2 g per 100 g in Vigna frutescens, 48.3 in Ipomoea transvaalensis (2001, abstract). Hadza rank honey first and tubers last (2009, abstract). Ugalla chimpanzees dig roots with tools, in the rains, not in the lean months (Hernandez-Aguilar et al. 2007, abstract).
 **What we have and lack.** Have: fig, Grewia, marula, desert date, one kind of root (sedge corms pay more), young leaves, nuts, termites, meat, marrow, small animals. Baobab is written in the laws but grows nowhere in this valley. Lack: honey, eggs, flowers, seeds and pods, bark, pith as food, ants and larvae, and roots that differ in taste. Termites were not eaten once in 100 days: they stand last in the fixed list, and the extra pull of hunger leaves them out.
 
+**Which of our changes made the hunger worse? None on its own** (food.js; one band, the other animals; one run each, alive of 21 at day 110, store at day 100): all on 14 and 15; pull to home back at 1, 19 and 24; memory of 502 off, 16 and 16. All grew thin. 14 against 19 in single runs is too few to tell apart, so the pull stays where the range rule set it; it is not moved for survival.
+**Where the energy goes** (budget.js, no other animals, days 75-95): swallowed 1,654 kcal a day, spent about 1,770: effort 437 (248 in the fruit months), most of the rise from digging. Walking halves, from 16 to 8.5 squares a day.
+**A slip of mine.** The same table seemed to show 600 kcal a day going on calls. It was the number of calls, not their cost. Calls cost next to nothing.
+**What the valley does** (year-of-fruit.js, nobody eating): when the rains begin in May every kind of fruit falls together, from 421 to 124 on day 90. See entry 508.
+
 ### 507. A grass fire is a line, not a carpet (31 Dec 2026, built; the year with it still to run)
 
 **Why.** 11 of 51 apes burned in entry 505. Entry 232 had already noted that apes' calm way with fire was not modelled.
@@ -8524,6 +8529,15 @@ The leopard is now not far from the record. The largest killer is a 200 kg cat t
 **What was built** (`--fire-line`, `LAWS.fireLine`; the same for every land animal). The line crosses about 47% of the square in a quarter hour, so that is the chance it passes the body's own spot. Up a tree: it passes below. Awake, or woken from light or dreaming sleep: it steps aside. Deep asleep on the ground, trapped, or too young to walk alone: the flames run over it. How badly that burns is an assumption (60 of 100 health at full fire).
 **Staged** (tests/fire-line.test.js, 14 grown apes, five hours of burning grass): old rule, over half burned; new, awake 0, in a tree 0, held in deep sleep on the ground over a third.
 **Left out.** Smoke; the older ones showing the young; seeing a fire far off and keeping away (they see it, but must learn what it means).
+
+### 508. All the fruit failed at once: the seasons in the laws were read by nothing (31 Dec 2026)
+
+**The fault.** Entry 327 gave each kind of fruit its own season and said figs matter because they fruit out of step. No code read it. Every tree followed one calendar.
+**The record.** Figs: 1 to 5 crops a tree a year, out of step from tree to tree (Budongo, Uganda; a review), fruit all year in F. sycomorus (South Africa); Issa chimpanzees ate them in 37 of 41 months (Piel et al. 2017, read). One park in Zimbabwe found few in the dry season. Desert date: December to March in one Ethiopian thesis, the height of the dry season in the Sahel, March to June in one survey. All but Issa are search excerpts. Grewia and marula: sources disagree, left on the shared calendar.
+**What was built** (`--fruit-seasons`). Each fig tree keeps its own clock, three crops a year; desert date ripens over four months, centred four months after the rains end. Each kind ripens as much in a year as before.
+**The year with nobody eating.** Lowest point 150 against 124 (day 90); figs then 51 against 17. Yearly mean standing 308 against 342, since a tree can hold only so much of a crop that comes all together.
+**Against the guesses.** Figs never under half their mean: right (32 of 49). Lowest point up by under 25%: right (21%). Yearly mean within 15%: right (-10%).
+**What it does not mend.** Four kinds of fruit cannot do what 69 plants do at Issa, where the number of kinds eaten did not follow the fruit supply. The missing foods come next.
 
 ## Open questions (next tests)
 

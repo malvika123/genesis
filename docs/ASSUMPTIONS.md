@@ -938,3 +938,12 @@ ground it has just found used up (Van Moorter et al. 2009; Bracis et al. 2015; f
 | Height of the flames | 1.5 m (0.7-3) | 0.7-1.4 m in one grassland (Seger et al., search excerpt); a little more in tall savanna grass: **assumption** |
 | Who gets out of the way | whoever is awake and walks faster than the line; a light or dreaming sleeper wakes | wild chimpanzees do so calmly (Pruetz & LaDuke 2010, search excerpt); the waking uses the sleep law already in the world |
 | Harm when the flames run over a body | 60 of 100 health at full fire (30-100) | **assumption**: no figure found |
+
+## Fruit in its own time (31 Dec 2026, entry 508, `--fruit-seasons`)
+
+| What | Value (range) | Evidence, and what is assumed |
+|---|---|---|
+| Fig crops a year | 3 (1-5), each tree by its own clock | 1-5 in Budongo, Uganda; asynchronous between trees (search excerpts); figs eaten in 37 of 41 months at Issa (read). Even spacing: **assumption**. Against: Gonarezhou, Zimbabwe |
+| Desert date: middle of its season | 4 months after the rains end (3-7) | December-March (Ethiopian thesis), height of the dry season (Sahel), March-June (one survey): search excerpts |
+| Desert date: length of its season | 4 months (2-6) | the same thesis; **assumption** elsewhere |
+| Grewia, marula | the shared calendar | sources disagree; not moved |

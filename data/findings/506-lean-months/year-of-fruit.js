@@ -1,0 +1,9 @@
+// Entry 506, fourth part: the valley's fruit through one year with nobody eating it (no animals, no apes): standing fruit by kind, days of need of 21 apes per 3 km circle, soil moisture, rain and growth. Seed 11.
+const G = process.env.GEN || require('path').resolve(__dirname, '../../..'), { createEngine } = require(G + '/tools/engine'), X = require(G + '/tools/experiment-core'), R = require(G + '/tools/real-world');
+const E = createEngine({ valley: { W: 100, H: 120, lat: -0.122 }, yearDays: 365 }); E.setSeed(11);
+E.reset({ ...X.fromArgs({ ...R.RUN_WORLD, 'dens-mul': 0, ...(process.env.ARGS ? JSON.parse(process.env.ARGS) : {}) }).cfg, valley: true, openValley: true, people: 25, spinupDays: 0 });
+for (const a of E.state().ag) a.dead = true; let rain = 0; const K = E.laws().fruitKinds, DAYS = +(process.env.DAYS || 365), M = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+for (let s = 0; s < 96 * DAYS; s++) { E.sim(); const W = E.wx(); if (s % 24 === 0) for (let i = 0; i < 12000; i += 97) rain += W.RAIN[i];
+  if (s % (96 * 15) === 96 * 15 - 1) { const F = E.forest(), n = {}; let tot = 0, mo = 0, g = 0, yl = 0, tr = 0, rt = 0; const st = E.state(); for (let i = 0; i < F.fruit.length; i++) { tot += F.fruit[i]; const k = K[W.FRKIND[i]]; if (k) n[k] = (n[k] || 0) + F.fruit[i]; mo += W.MOIST[i]; g += Math.max(0, E.growth(i)); yl += F.YL ? F.YL[i] : 0; tr += F.tree[i]; rt += st.ROOT[i]; }
+    const p = ((s / 96 / 365) % 1), m = (((11.67 + (p - 0.75) * 12) % 12) + 12) % 12, N = F.fruit.length;
+    console.log('day', String((s + 1) / 96).padStart(3), M[Math.floor(m)], '| fruit', tot.toFixed(0).padStart(5), JSON.stringify(Object.fromEntries(K.map((k) => [k, Math.round(n[k] || 0)]))), '| moisture', (mo / N).toFixed(2), 'growth', (g / N).toFixed(2), 'rain', rain.toFixed(2), 'young leaves', yl.toFixed(0), 'trees', (tr / N).toFixed(3), 'roots', rt.toFixed(0)); rain = 0; } }
