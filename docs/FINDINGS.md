@@ -8575,6 +8575,14 @@ The leopard is now not far from the record. The largest killer is a 200 kg cat t
 **Result** (`--empty-belly`). Alone: 1,185 kcal a day in the first three days; store at day 45, 88 against 60. With animals: store 90 at day 30, 45 at day 100 (34 without); 17 alive.
 **Against the guesses.** Over 900 kcal at first: right. Store over 75 at day 45: right. No grown ape over 1.6 times its need in days 10 to 45: wrong, narrowly (1.64 and 1.63), and it was 1.64 without the sense too. With animals, store at day 100 higher: right; alive within 3: right.
 
+### 514. The termites that were never there (31 Dec 2026)
+
+**The fault.** Nobody ate termites in entries 509 to 512, and 511 blamed a missing hunger for protein. The valley was set to 1 mound a km2, a number with no source, so no square ever held enough to eat. The switch was on and the food did not exist.
+**What was built** (`--termite-mounds`). 46 large mounds a km2 (Davies et al. 2014, search excerpt), each standing in its place. The termites come up as the rains add up and go down when the winged ones have flown (Issa, Tanzania: Phillips et al. 2023, read in part). Winged ones can be picked up by hand; the rest only with a stick in the hand. Nobody is told.
+**Result.** One band alone, 100 days (one run): 5 of 21 ate termites, one of them 557 kcal in all, every time with a stick in the hand; 53 quarter hours together, under 1% of the food. These 100 days ran into the dry season, so the winged ones hardly had a chance.
+**Against the guesses.** At least one ape: right. A third or more: wrong (5 of 21). Under 3% of the food: right. Mostly winged ones by hand: wrong, none.
+**Also.** The store at day 100 was 71, against 53 in entry 512: digging is no longer overcharged (entry 513). Nobody starved. Tevi, 30, died of illness from a carcass.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

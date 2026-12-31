@@ -1,0 +1,17 @@
+{"day":3,"alive":21,"store":74,"kcalADay":1380,"proteinGrown":28,"share":{"fruit":69,"root":31,"leaf":0}}
+{"day":10,"alive":21,"store":70,"kcalADay":1550,"proteinGrown":50,"share":{"fruit":58,"root":19,"leaf":23}}
+{"day":20,"alive":21,"store":79,"kcalADay":1846,"proteinGrown":55,"share":{"fruit":66,"root":22,"leaf":12,"meat":0}}
+{"day":30,"alive":21,"store":88,"kcalADay":1815,"proteinGrown":53,"share":{"fruit":75,"root":17,"leaf":8,"meat":0}}
+{"day":40,"alive":21,"store":90,"kcalADay":1734,"proteinGrown":57,"share":{"fruit":72,"root":14,"leaf":13,"meat":0}}
+{"day":45,"alive":21,"store":90,"kcalADay":1709,"proteinGrown":57,"share":{"fruit":67,"root":15,"leaf":17,"meat":0,"insect":0}}
+{"day":50,"alive":21,"store":85,"kcalADay":1523,"proteinGrown":63,"share":{"fruit":58,"root":15,"leaf":26,"meat":0,"insect":0}}
+{"day":60,"alive":21,"store":84,"kcalADay":1702,"proteinGrown":64,"share":{"fruit":48,"root":36,"leaf":16,"insect":0,"meat":0}}
+  day 61 Tevi 30 died: illness from a carcass store 83
+{"day":70,"alive":20,"store":84,"kcalADay":1665,"proteinGrown":66,"share":{"fruit":48,"root":34,"leaf":18,"insect":0,"meat":0}}
+{"day":80,"alive":20,"store":75,"kcalADay":1484,"proteinGrown":65,"share":{"fruit":43,"root":31,"leaf":26,"insect":0,"meat":0,"nut":0}}
+{"day":90,"alive":20,"store":68,"kcalADay":1602,"proteinGrown":71,"share":{"fruit":37,"root":37,"leaf":26,"insect":0,"meat":0,"nut":1}}
+{"day":100,"alive":20,"store":71,"kcalADay":1641,"proteinGrown":70,"share":{"fruit":33,"root":44,"leaf":23,"insect":0,"meat":0,"nut":0}}
+eaten over need, days 10 to 45, grown, highest first: 1.65 1.64 1.56 1.53 1.52 1.52 1.49 1.49 1.47 1.39 1.37 1.33 1.26
+ate termites (over 1 kcal): 5 of 21 ; most 557 kcal
+quarter hours at termites: 53 , winged by hand 0 , with a stick 53
+rain since the dry season, mm, middle of the valley, at the end: 0
