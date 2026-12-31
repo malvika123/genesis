@@ -8584,6 +8584,7 @@ The leopard is now not far from the record. The largest killer is a 200 kg cat t
 **Result.** With the other animals, 110 days (one run): nobody starved, for the first time. Store 68 at day 100 (45 in 512, 34 in 510). 17 of 21 alive; leopards killed the other four (Teluso, Omie, Saso, Mato).
 **The hunters.** 13 tries at an ape in about 6 ape-years, 10 of them by leopards: 1.6 an ape-year against 0.30-0.60 at Tai. By the chances they had, 2 of the 13 should have killed; 4 did. Not one try came in the first 57 days. Kills 0.65 an ape-year against 0.055.
 **Against the guesses.** Nioa not starved: right. Store over 50: right. Over 1.2 attacks an ape-year: right (2.1, all hunters). More than half of the kills on sleepers: wrong (2 of 4).
+**The same days again, with termites in the valley** (entry 514's code; hunters.txt). One try at an ape in 110 days (*Homotherium* took Okote on day 33); 24 of 25 alive at day 110, children counted. So two runs that differ by a few meals gave 13 tries and 1: how often hunters come cannot be judged from 110 days of one band. No hunter near the band was hungry (stores 78 to 97), so hunger for lack of antelope is not what sends them. Leopards: 23 to 38 in 750 km2, 3 to 5 in 100 km2 (Serengeti about 5.5).
 **A correction.** Hours given while this was being worked on were 12 out: the valley's clock starts at noon.
 
 ### 514. The termites that were never there (31 Dec 2026)
