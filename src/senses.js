@@ -360,7 +360,7 @@ function sense(a, x, night) {
       const fall = SOC.fallenFruit && typeof FALLEN !== 'undefined' && FALLEN ? FALLEN[i] * 1.4 : 0; // entry 313: fruit on the ground is food in plain sight
       const f =
         (a.sp === 0
-          ? Math.max(GRASSEYE * food[i], fruit[i] * 1.4, COOK[i] * 1.6, fall, 0.6 * ROOT[i], SOC.termites ? 0.5 * TERM[i] : 0)
+          ? Math.max(GRASSEYE * food[i], fruit[i] * 1.4, COOK[i] * 1.6, fall, 0.6 * ROOT[i], SOC.mounds ? (termReach(a, i) ? 0.4 : 0) : SOC.termites ? 0.5 * TERM[i] : 0)
           : a.S.omni
           ? Math.max(food[i], fruit[i] * 1.4, COOK[i] * 1.6)
           : a.sp === 1

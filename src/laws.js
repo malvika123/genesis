@@ -870,6 +870,17 @@ const LAWS = (() => {
     eggSplits: v(0.0045, 'one egg splitting: 0.43% in chimpanzees, 0.48% in people, about the same in every population (Ely et al. 2006, search excerpt)', 0.003, 0.005),
     viableShare: v(0.877, 'share of a full pregnancy after which a young one can live: about 200 of 228 days in captive chimpanzees, 78 live births (PLoS ONE 2011, PMC3174954, read as a search excerpt)', 0.8, 0.95),
   };
+  // Termite mounds (entry 514, --termite-mounds)
+  const termites = {
+    moundsKm2: v(46, 'large mounds a km2: 0.46 a hectare on average and up to 2 in the Kruger region (Davies et al. 2014, search excerpt); 275-825, living and dead together and mostly another genus, on black cotton soil at Mpala, Kenya (Charles et al. 2021, read). For Pliocene Hadar: ASSUMPTION', 10, 200),
+    gramsPerMound: v(100, 'ASSUMPTION: grams of termites near the holes of one mound at the best time, within reach of a stalk, before they must come up again. No open figure found (the Gombe yields, O\'Malley & Power 2014, are not open)', 30, 500),
+    refillHours: v(24, 'ASSUMPTION: hours for a mound to send up as many again', 6, 96),
+    bestMm: v(200, 'mm of rain since the dry season at which fishing works best: success at Issa, Tanzania rose to about 200 mm and fell sharply after (Phillips et al. 2023, read in part, this from a summary)', 100, 300),
+    endMm: v(400, 'mm by which the winged ones have flown and the season is over (the same paper, from a summary)', 300, 800),
+    flightFromMm: v(50, 'mm from which the winged ones begin to leave (the same: most at the holes at about 50-200 mm; the authors expected flights after the first 100)', 20, 150),
+    offSeason: v(0.1, 'ASSUMPTION: the share still within reach out of season. At Issa fishing fails out of season; at Fongoli, Senegal, chimpanzees fish all year (search excerpts)', 0, 0.6),
+    dryDays: v(30, 'ASSUMPTION: days without rain after which the count of the rains begins again', 14, 60),
+  };
   const hunger = {
     thirstCut: v(0.8, 'most of its appetite a dry body loses: rats made dry ate about 20% of usual at night, in proportion to how dry they were; reported in dogs, cows, camels and people too (dehydration anorexia, PMC3225707 and others, read as search excerpts). ASSUMPTION for an ape: the same share, rising from the point thirst is first felt to an empty body', 0.4, 0.95),
     milkHalfMin: v(47, 'minutes for half a meal of breast milk to leave a baby\'s stomach: 47 in 15 newborns given breast milk, 65 in 14 given formula (Van den Driessche et al. 1999, abstract). ASSUMPTION that an ape baby is alike', 30, 65),
@@ -984,7 +995,7 @@ const LAWS = (() => {
       1
     )
   };
-  const ALL = { hunt, young, liking, fireLine, memory, mind, phys, fall, fruitKinds: FRUITKINDS, rootKinds: ROOTKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness, attract, light, nest, inTree, smallGame, sleepStage, strike, herds, hunterHeat, fright, birth, hunger, forage };
+  const ALL = { hunt, young, liking, termites, fireLine, memory, mind, phys, fall, fruitKinds: FRUITKINDS, rootKinds: ROOTKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness, attract, light, nest, inTree, smallGame, sleepStage, strike, herds, hunterHeat, fright, birth, hunger, forage };
   // A sensitivity run may set an unknown inside its own range before the laws are frozen (entry 432): globalThis.__LAWSET = { 'inTree.wake': 0 }.
   // Outside its range, or on a number that is not a law entry, it refuses. Frozen afterwards, as always. Normal runs and the page never set it.
   const LS = typeof globalThis !== 'undefined' && globalThis.__LAWSET;

@@ -176,17 +176,37 @@ const cover = (i) => (water[i] ? 0 : Math.max(cave[i] ? Math.max(tree[i], 0.9) :
 // (SOC.termRate); the cap scales with the mound density over the square's area (SOC.moundDens per km2, an assumption: none sourced; a globe square is 9 km2, a valley square 0.0625 km2).
 let YL = null,
   TERM = null,
-  TERMCAP = null;
+  TERMCAP = null,
+  // --termite-mounds (entry 514): the mounds standing on each square, the rain since the last dry season (mm) and the time since it last rained (steps)
+  MOUND = null, SEASMM = null, RAINT = null;
+const mmOf = (r) => r * SOC.soilCapMm * 1.2; // a step's rain in mm
+// how near the surface the termites are: they come up into the holes the winged ones leave by as the rains add up, and go down when those have flown
+function termUp(mm) {
+  const L = LAWS.termites, best = LV(L.bestMm), end = LV(L.endMm), off = LV(L.offSeason);
+  return Math.max(off, mm <= best ? mm / best : clamp((end - mm) / (end - best), 0, 1));
+}
+const winged = (i) => RAINT[i] < DAY && SEASMM[i] >= LV(LAWS.termites.flightFromMm) && SEASMM[i] < LV(LAWS.termites.endMm); // the day after rain in that season the winged ones are out and can be picked up
+// can this one get at termites here? The winged ones by hand; the rest live behind walls as hard as brick, and only something thin and long in the hand reaches them
+function termReach(a, i) {
+  if (!SOC.termites || !TERM) return false;
+  if (!SOC.mounds) return TERM[i] > 0.05;
+  return TERM[i] > 1 && (a.hand === 2 || winged(i));
+}
 function initDiet() {
   const n = W * H;
   YL = new Float32Array(n);
   TERM = new Float32Array(n);
   TERMCAP = new Float32Array(n);
+  MOUND = new Float32Array(n); SEASMM = new Float32Array(n); RAINT = new Float32Array(n).fill(1e6);
   const km2 = SOC.valley ? 0.0625 : 9;
   for (let i = 0; i < n; i++) {
     if (water[i] || rock[i]) continue;
     if (SOC.youngLeaves) YL[i] = tree[i] * 0.5;
-    if (SOC.termites && ter[i] !== 1) {
+    if (SOC.termites && SOC.mounds && ter[i] !== 1) {
+      // mounds stand where they stand, by chance over the land (Poisson); TERM and TERMCAP are then grams of termites
+      const m = LV(LAWS.termites.moundsKm2) * km2; let k = 0, p = Math.exp(-m), F = p; const u = rnd(); while (u > F && k < 60) { k++; p *= m / k; F += p; }
+      MOUND[i] = k; TERMCAP[i] = k * LV(LAWS.termites.gramsPerMound); TERM[i] = TERMCAP[i] * termUp(0);
+    } else if (SOC.termites && ter[i] !== 1) {
       TERMCAP[i] = Math.min(1, SOC.moundDens * km2 * 0.1) * (tree[i] < 0.7 ? 1 : 0.5) * (0.5 + 0.5 * rnd());
       TERM[i] = TERMCAP[i];
     }
@@ -200,6 +220,7 @@ function updateDiet() {
     ageK = litOn ? plantStep(LV(LAWS.rate.leafLifeMonths) * 30.4) : 0,
     upK = lw ? plantStep(LV(LAWS.rate.leafRiseDays)) : SOC.clkLeaf ? 1 / (30 * DAY) : SOC.ylRate,
     downK = lw ? plantStep(LV(LAWS.rate.leafFallDays)) : SOC.clkLeaf ? 1 / (15 * DAY) : 0.05;
+  const dryK = LV(LAWS.termites.dryDays) * DAY, fillK = 24 / LV(LAWS.termites.refillHours) / DAY;
   let litShed = 0;
   for (let i = 0; i < n; i++) {
     if (doYL && tree[i] > 0.05) {
@@ -214,7 +235,11 @@ function updateDiet() {
       // and old leaves die of age and fall all year, replaced by new growth (LAWS.rate.leafLifeMonths): the evergreen part of leaf fall
       if (litOn && !water[i]) { const kg = YL[i] * leafKgM2 * ageK; LITTER[i] += kg; litShed += kg; }
     }
-    if (TERM && SOC.termites && TERMCAP[i] > 0 && TERM[i] < TERMCAP[i]) TERM[i] = Math.min(TERMCAP[i], TERM[i] + SOC.termRate * TERMCAP[i]);
+    if (SOC.mounds && MOUND) {
+      if (RAIN[i] > 0.002) { RAINT[i] = 0; } else if (++RAINT[i] > dryK) SEASMM[i] = 0;
+      SEASMM[i] += mmOf(RAIN[i]);
+      if (MOUND[i] > 0) { const top = TERMCAP[i] * termUp(SEASMM[i]); TERM[i] = Math.min(top, TERM[i] + top * fillK); if (SEASMM[i] > 0) used('termiteMounds:weighed'); }
+    } else if (TERM && SOC.termites && TERMCAP[i] > 0 && TERM[i] < TERMCAP[i]) TERM[i] = Math.min(TERMCAP[i], TERM[i] + SOC.termRate * TERMCAP[i]);
   }
   if (litOn) { used('leafLitter:weighed'); if (litShed > 0) { used('leafLitter'); plantLog('leaf', litShed, 'shedByTrees'); if (globalThis.__LIT) globalThis.__LIT.shed = (globalThis.__LIT.shed || 0) + litShed; } }
 }

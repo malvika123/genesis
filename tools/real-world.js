@@ -208,6 +208,7 @@ const ANIMALS = {
   'sight-frightens': true, // macaques that never met a leopard ran from a model (Coss & Ramakrishnan 2000, excerpt); here a hunter in view raised no fear; entry 475
   'clean-miss': true, // 13 of 22 leopard meetings at Tai left no wound (Boesch 1991, read); here all 21 failed attacks had wounded; entry 474
   'fear-fades': true, // young vervets stop alarming at harmless animals as they learn (vervet reviews); geladas had been read as hunters for ever; entry 467
+  'termite-mounds': true, // the old number of mounds (1 a km2, no source) left every square with too few termites to eat, ever; real counts run from 46 a km2 up (Davies et al. 2014); entry 514
   'empty-belly': true, // hunger rises before every meal in people who lack nothing (Cummings et al. 2001); here a well-fed ape with an empty stomach did not care to eat; entry 512
   'protein-hunger': true, // chimpanzee mothers at Kibale keep protein steady at about 15% of their energy whatever they eat (Uwimbabazi et al. 2021); entry 511
   'food-kinds': true, // wild roots and berries as they were weighed at the Hadza's camps (Schoeninger et al. 2001; Murray et al. 2001); entry 510

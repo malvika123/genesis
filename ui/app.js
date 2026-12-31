@@ -427,7 +427,8 @@ function doingHTML(a, S, stage, night) {
     const here = idx(a.x, a.y);
     o += '<br>Sees: something reddish, orange or yellow standing out against green (ripe fruit, young leaves and poison berries look alike to it; it has to taste or watch others to learn which is which)';
     if (SOC.youngLeaves && YL && leafy(a, here)) o += '<br>Standing among young leaves it can eat (' + Math.round(100 * YL[here]) + '% of what could grow here)';
-    if (SOC.termites && TERM && TERM[here] > 0.05) o += '<br>A termite mound is within reach';
+    if (SOC.mounds && MOUND && MOUND[here] > 0) o += '<br>' + MOUND[here] + (MOUND[here] > 1 ? ' termite mounds' : ' termite mound') + ' on this ground: ' + (TERM[here] <= 1 ? 'the termites are deep inside' : winged(here) ? 'winged termites are coming out and can be picked up' : a.hand === 2 ? 'the stick in its hand could reach them' : 'the termites are behind hard walls, out of reach of bare fingers');
+    else if (!SOC.mounds && SOC.termites && TERM && TERM[here] > 0.05) o += '<br>A termite mound is within reach';
   }
   if (a.sp === 0 && SOC.tasteK > 0) {
     const yrs = a.age / TY,

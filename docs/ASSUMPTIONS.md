@@ -997,3 +997,15 @@ ground it has just found used up (Van Moorter et al. 2009; Bracis et al. 2015; f
 | Digging up roots | 4.54 kcal an hour a kg of body, over resting (3.55-6) | adults of three peoples (Kraft et al. 2021, as given by Mateos et al. 2022, read); 40 youngsters 4.01. That bare hands cost an ape what a stick costs a person: **assumption** |
 | How much of the time is digging | what is left after chewing at the mouth's own pace | our reckoning from two rates. For the commonest root it leaves only about a tenth of the time for digging: the 6 kcal a minute of bare-handed root feeding is itself an **assumption**, and may be too generous |
 | Milk in the stomach | half gone in 47 minutes (30-65) | newborns, breath test (Van den Driessche et al. 1999, abstract). For an ape baby: **assumption** |
+
+## Termite mounds (31 Dec 2026, entry 514, `--termite-mounds`, `LAWS.termites`)
+
+| What | Value (range) | Evidence, and what is assumed |
+|---|---|---|
+| Large mounds | 46 a km2 (10-200) | Kruger region, 0.46 a hectare, up to 2 (Davies et al. 2014, search excerpt). For Pliocene Hadar: **assumption** |
+| Season | best at 200 mm since the dry season, over by 400; winged ones from 50 | Issa, Tanzania (Phillips et al. 2023, read in part; these figures from a summary) |
+| Out of season | a tenth within reach (0-0.6) | none at Issa, all year at Fongoli: **assumption** |
+| Termites near the holes of a mound | 100 g (30-500), back in a day (6-96 h) | **assumption**: no open figure found |
+| A new season | after 30 days without rain (14-60) | **assumption** |
+| Who can reach them | winged ones by any hand on the day after rain in season; the rest with a stick in the hand | chimpanzees fish with stalks. That one of our sticks will do, and that no skill is needed: **assumption** |
+| Pace of eating | 2.8 kcal a minute | as before: **assumption** |
