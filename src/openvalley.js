@@ -168,6 +168,7 @@ function shiftWindowInner(dx, dy) {
     bodies = BODIES,
     park = PARK,
     pstat = PREYSTAT,
+    prey0 = pstat ? preyTotal() : 0,
     sstat = typeof SMALLSTAT !== 'undefined' ? SMALLSTAT : null, // --small-game: its books go on when the window moves
     sumSmall = () => SMALL.map((p) => p.reduce((t, q) => t + q, 0)),
     small0 = SOC.smallGame && SMALL ? sumSmall() : null;
@@ -224,6 +225,7 @@ function shiftWindowInner(dx, dy) {
     }
     PREYSTAT = pstat;
   }
+  if (pstat && PREYSTAT === pstat) pstat.window += preyTotal() - prey0; // fix, 1 Jan 2027 (entry 517): animals on land that left view, or came into it, are named, not lost from the books
   for (const s of STORMS) ((s.x -= dx), (s.y -= dy));
   if (BANDAT) BANDAT = [BANDAT[0] - dx, BANDAT[1] - dy];
   CALLS.length = 0;

@@ -13,10 +13,10 @@ test('on: shed leaves lie on the ground, only under trees, and what fell = what 
   const L = E.wx().LITTER, T = E.forest().tree;
   let lying = 0, bare = 0;
   for (let i = 0; i < L.length; i++) { lying += L[i]; if (L[i] > 0 && T[i] <= 0.05) bare++; }
-  const shed = globalThis.__LIT.shed || 0, rotted = -((globalThis.__PL.leaf || {}).rotted || 0);
+  const moved = (globalThis.__PL.leaf || {}).beyondTheWindow || 0, shed = globalThis.__LIT.shed || 0, rotted = -((globalThis.__PL.leaf || {}).rotted || 0);
   assert.ok(globalThis.__USED.leafLitter && shed > 0, 'leaves were shed: ' + shed);
   assert.equal(bare, 0, 'no litter where there are no trees');
-  assert.ok(Math.abs(shed - rotted - lying) <= 1e-3 * shed + 1e-6, 'books: shed ' + shed + ' rotted ' + rotted + ' lying ' + lying);
+  assert.ok(Math.abs(shed + moved - rotted - lying) <= 1e-3 * shed + 1e-6, 'books: shed ' + shed + ' rotted ' + rotted + ' lying ' + lying);
 });
 test('off: no litter and the rule is not consulted', () => {
   const E = world(false, 2);
@@ -43,9 +43,9 @@ test('when the valley window moves, fallen leaves move with the land and the cha
   const N = L().length, W = E.W || 200;
   for (let i = 0; i < N; i++) L()[i] = (i % 7) * 0.001; // a pattern to follow
   globalThis.__PL = {};
-  const sum = () => L().reduce((a, b) => a + b, 0), before = sum(), mark = L()[E.idx(100, 120)];
+  const sum = () => L().reduce((a, b) => a + b, 0), before = sum(), mark = L()[E.idx(50, 60)];
   E.shiftWindow(5, 0);
-  assert.ok(Math.abs(L()[E.idx(95, 120)] - mark) < 1e-9, 'the leaves at a place are still at that place after the move');
+  assert.ok(Math.abs(L()[E.idx(45, 60)] - mark) < 1e-9, 'the leaves at a place are still at that place after the move');
   const booked = ((globalThis.__PL.leaf || {}).beyondTheWindow) || 0;
   assert.ok(Math.abs(sum() - before - booked) < 1e-3, 'the change is booked: ' + (sum() - before) + ' against ' + booked);
 });

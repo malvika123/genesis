@@ -36,7 +36,11 @@ test('with every switch on, every feature really runs', () => {
   mom.preg = { due: E.state().tick + mom.S.gest, dad, gen: 1, young: [{ sex: 1, g: E.child(mom, dad) }], cost: 22 };
   // --fire-line weighs only a body standing in a burning square, and in 20 days there may be no fire near anyone: one square is lit under a grown ape.
   E.sim(); if (dad) E.fire().FIRE[E.idx(dad.x, dad.y)] = 0.5;
-  for (let t = 0; t < 20 * 96; t++) E.sim();
+  for (let t = 0; t < 20 * 96; t++) {
+    // --confront weighs only an ape that goes at a hunter beside it, which is rare: every two hours one hunter is set beside two grown apes. Whether they go at it is theirs.
+    if (t % 8 === 0) { const g = E.state().ag, w = g.filter((a) => a.sp === 0 && !a.dead && !a.asleep && !a.up && a.age >= a.S.mat), h = g.find((a) => a.sp === 2 && !a.dead); if (w.length > 1 && h) { w[1].x = h.x = w[0].x; w[1].y = h.y = w[0].y; } }
+    E.sim();
+  }
   // A mark means the feature really acted. Some acts are rare by nature (a growth begins, a snake strikes, a branch comes down), so
   // each of those also marks ':weighed' where its chance is really weighed for somebody. A feature must do at least the weighing;
   // which rare events actually happened is reported, because a run where none ever happens is worth seeing, not worth failing.

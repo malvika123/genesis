@@ -33,6 +33,6 @@ test('--herd-round on: buffalo herds appear at the real prey level; off: none', 
 test('--herd-round: the prey weight still balances - borrowing moves kg, it does not make it', () => {
   const on = world(true), S = on.stat;
   // start + grown - died - eaten-by-nobody... the ledger the prey-map test uses: the total now equals the start plus growth minus deaths
-  const expect = S.start + S.grown - S.died;
+  const expect = S.start + S.grown - S.died + S.window; // and what came into or left view as the window moved (84 tonnes in one step here, unbooked before 1 Jan 2027)
   assert.ok(Math.abs(on.total - expect) / expect < 1e-4, 'total ' + Math.round(on.total) + ' against the ledger ' + Math.round(expect));
 });

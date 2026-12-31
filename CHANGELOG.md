@@ -4,6 +4,7 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
+- Fix: animals on land that slides into or out of view are named in the prey books (entry 517).
 - Fix: a child is calmed by its mother beside a hunter only if she has seen the hunter too (entry 516).
 - Real termite mounds (`--termite-mounds`, entry 514), standing where they stand, their termites coming up as the rains add up. Before, no square ever held enough termites to eat.
 - Digging up roots costs what it was measured to cost, and only for the time spent digging; chewing used to be charged as digging too. Milk now counts as food in a baby's belly (entry 513).

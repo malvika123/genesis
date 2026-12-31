@@ -75,7 +75,7 @@ function initPreyMap() {
       start += PREY[c][i];
     }
   });
-  PREYSTAT = { start, grown: 0, died: 0, herds: 0, made: 0 };
+  PREYSTAT = { start, grown: 0, died: 0, window: 0 /* came into view less went out of it, as the valley window moves */, herds: 0, made: 0 };
 }
 // Is there prey that a hunter could live on within r squares? (where hunters start and newcomers arrive, with the map on)
 function preyNear(x, y, r) {

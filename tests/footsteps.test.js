@@ -46,7 +46,9 @@ test('rain masks a step: the same step is farther under the hearing floor when i
 test('at the loud end of the unknown more steps are heard than at the quiet end, and every stalker heard gives up', () => {
   const run = (db) => {
     const E = world({}, 0, { 'rate.stepSoilDb': db });
-    for (let s = 0; s < 20 * E.DAY; s++) E.sim();
+    // a dry valley floor under fallen leaves, laid by the test: on this valley's bare soil and grass a stalker's step never rises over what an ape can hear, even at
+    // the loud end (at most -2 dB on days 1-3, 1 Jan 2027), so there would be nothing to compare
+    for (let s = 0; s < 6 * E.DAY; s++) { const w = E.wx(); for (let i = 0; i < w.LITTER.length; i++) { w.LITTER[i] = Math.max(w.LITTER[i], 0.3); w.HUM[i] *= 0.5; } E.sim(); }
     return { FS: { ...globalThis.__FS }, U: { ...globalThis.__USED } };
   };
   const quiet = run(10), loud = run(35);

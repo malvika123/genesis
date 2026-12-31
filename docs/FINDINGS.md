@@ -8625,6 +8625,25 @@ change lowered it was not traced.
 
 **Version.** small-game, 1 Jan 2027. **Data.** The tests themselves; seeds are given above.
 
+### 517. Animals that passed out of view were missing from the books (1 Jan 2027)
+
+**Question.** After entry 516 the full round gave 129 passes of 135. Why did the prey weight not balance once its test used the small valley?
+
+**What was found.** The window we watch slides along the valley with the apes, and land passes into and out of view. Leaves and fruit were booked by name when that
+happens; the weight of the prey animals was not. In one step 84 tonnes left view with no entry. It is now booked (`window` in the prey ledger) and the books
+balance. Behaviour is unchanged: three days of the same world, before and after, give the same sum over every animal's place, energy, water and act.
+
+The other five were tests, not faults in the world: leaves (the test did not count what passed out of view); footsteps (on this valley's ground a leopard's
+creeping step is never loud enough to be heard, at most 2 dB below what an ape can hear, even at the loud end of the unknown, so the test now lays dry leaves);
+a child keeping near its mother (one child in one world was too few; now three worlds, with no other animals); a failed attack, and an ape going at a hunter
+(too rare to wait for; the hunters are now brought near, and what the apes do is their own choice).
+
+**How it was checked.** The six were run again and pass. The other 129 were not run again after the booking fix, because it changes no behaviour (above).
+
+**Worth noting.** Apes hardly ever go at a hunter unless one is set right beside two of them.
+
+**Version.** small-game, 1 Jan 2027, seed 11. **Data.** The tests themselves.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

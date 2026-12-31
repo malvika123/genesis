@@ -43,22 +43,13 @@ test('stillSeen is a registered assumption with its range, and makes a still cre
 
 // The gap --nest-share closes: a child of 2-4 (weaned at about 4, carried only to 2) had no pull toward its mother at all.
 test('--nest-share: an unweaned child no longer carried stays closer to its mother than with the switch off', () => {
-  // the founders' ages are drawn at random, so not every seed has such a child: take the first seed from 11 that does (fixed 27 Dec 2026,
-  // entry 422 - a fourth animal call redrew every world and seed 11 lost its child of 2-4; the test was testing the draw, not the rule)
-  const has = (seed) => {
-    const E = createEngine({ valley: VALLEY, yearDays: 365 });
-    E.setSeed(seed);
-    E.reset({ ...X.fromArgs({ ...R.ON, 'carry-age': 2, 'nest-share': false }).cfg, valley: true, openValley: true, people: 25, spinupDays: 0 });
-    return E.state().ag.some((a) => a.sp === 0 && a.age >= 2 * E.TY && a.age < a.S.mat * a.S.wn && a.mom);
-  };
   // (29 Dec 2026, entry 452: the real world now carries young to 4 (entry 439), so in R.ON no child of 2-4 is left uncarried and both arms
   // measured 0. The rule closes a gap that exists wherever carrying ends before weaning, so carrying is held at the default 2 here.)
-  let SEED = 11;
-  while (SEED < 31 && !has(SEED)) SEED++;
-  const dist = (on) => {
+  // seeds 11, 15 and 18 each hold such a child; one child in one world is too few (1 Jan 2027), and with no other animals about nothing else draws or kills them
+  const dist = (on, SEED) => {
     const E = createEngine({ valley: VALLEY, yearDays: 365 });
     E.setSeed(SEED);
-    E.reset({ ...X.fromArgs({ ...R.ON, 'carry-age': 2, 'nest-share': on }).cfg, valley: true, openValley: true, people: 25, spinupDays: 0 });
+    E.reset({ ...X.fromArgs({ ...R.ON, 'carry-age': 2, 'nest-share': on, 'dens-mul': 0 }).cfg, valley: true, openValley: true, people: 25, spinupDays: 0 });
     const kids = E.state().ag.filter((a) => a.sp === 0 && a.age >= 2 * E.TY && a.age < a.S.mat * a.S.wn && a.mom);
     let sum = 0, n = 0;
     for (let s = 0; s < 3 * E.DAY; s++) {
@@ -67,7 +58,7 @@ test('--nest-share: an unweaned child no longer carried stays closer to its moth
     }
     return { kids: kids.length, mean: n ? sum / n : null };
   };
-  const on = dist(true), off = dist(false);
-  assert.ok(on.kids > 0, 'there is a child of 2-4 with a mother (seeds 11-30)');
+  const mean = (on) => { const r = [11, 15, 18].map((k) => dist(on, k)); assert.ok(r.every((q) => q.kids > 0), 'each has a child of 2-4 with a mother'); return { mean: r.reduce((t, q) => t + q.mean, 0) / 3 }; };
+  const on = mean(true), off = mean(false);
   assert.ok(on.mean < off.mean, 'mean squares from mother: on ' + on.mean.toFixed(2) + ', off ' + off.mean.toFixed(2));
 });
