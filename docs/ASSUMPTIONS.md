@@ -971,3 +971,13 @@ ground it has just found used up (Van Moorter et al. 2009; Bracis et al. 2015; f
 | Chewing pace | 4.5 g of dry food a minute (2.5-8) | from ripe fruit at Kibale, 12.2 kcal a minute; the same pace for roots: **assumption**. It gives corms 19 kcal a minute, inside Macho 2014's 14-20, which it was not fitted to |
 | Pay for digging by hand | steady, 6 kcal a minute, corms 14 | the rates already in use, digging and chewing together; before, a 15% chance of a lump |
 | Depth | not modelled | Hadza roots lie mostly up to 3 m deep (Schoeninger et al. 2001), chimpanzees' digging holes at one Ugalla site averaged 11 cm (search excerpt). Our roots may be too easy to reach |
+
+## Hunger for protein (31 Dec 2026, entry 511, `--protein-hunger`)
+
+| What | Value (range) | Evidence, and what is assumed |
+|---|---|---|
+| What the body aims at | 15% of the day's energy (10-20%) | 14 chimpanzee mothers at Kibale: 355 kcal of protein in 2,479, steady at 327-395 while other energy moved 1,795-2,384 (Uwimbabazi et al. 2021, read). That it holds for all ages and for hominins: **assumption** |
+| How strongly a lack pulls | 1 (0.3-2) | short of protein, rats and mice turn to protein-rich food (search excerpts); the strength in apes: **assumption** |
+| Protein in ripe fruit, figs, young leaves | 2.2, 2.15, 9.7 g per 100 kcal | worked out from the same paper's Table 1. Before: 1.4 for fruit, 6.2 for leaves, from memory |
+| Protein in the roots, Grewia, marula, baobab | 0.8 to 3.5 g per 100 kcal | the tables of entry 510 |
+| Protein in corms and termites | 6% and 15% | **assumption**; termites from memory (entry 123) |

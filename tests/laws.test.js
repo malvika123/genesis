@@ -104,7 +104,8 @@ test('species are a family tree: every species inherits the body laws of Animal 
   assert.ok(car.hearing.hi.v > hom.hearing.hi.v, 'cats hear higher pitches than people');
 });
 
-test('food protein a gram gives the old grams per 100 kcal', () => {
-  const S = LAWS.subst, old = { fruit: 1.4, leaf: 6.2, root: 1.2, nut: 2.7, meat: 17.5, marrow: 1.0, insect: 10 };
+// fruit and leaves: measured at Kibale (Uwimbabazi et al. 2021, Table 1; entry 511). The rest are still entry 123's remembered conversions.
+test('food protein a gram gives the stated grams per 100 kcal', () => {
+  const S = LAWS.subst, old = { fruit: 2.24, leaf: 9.67, root: 1.2, nut: 2.7, meat: 17.5, marrow: 1.0, insect: 10 };
   for (const [f, g] of Object.entries(old)) assert.ok(Math.abs((100 * S[f].protein.v) / S[f].kcalPerG.v - g) < 0.01, f);
 });

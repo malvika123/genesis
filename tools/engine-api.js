@@ -18,7 +18,7 @@ return {
   stepDbAt: (i) => stepDbAt(i), stepOver: (o) => stepOver(o), // --footsteps (entry 453)
   hands: () => ({ pickUp, graspableHere }),
   meal: (a) => MEAL(a),
-  eating: () => ({ digUp, dugLies, chewPace, DUG, rootSub, foodName, foodKcalPerG, foodsHere, worthOf, bestFood, likeLearn, likeKey }), // choosing what to eat (entry 509; for tests)
+  eating: () => ({ proteinAim, proteinLack, digUp, dugLies, chewPace, DUG, rootSub, foodName, foodKcalPerG, foodsHere, worthOf, bestFood, likeLearn, likeKey }), // choosing what to eat (entry 509; for tests)
   ripening: (i, m) => ripeningOf(i, m), // how fast a square's kind of fruit ripens in a month, 1 = the year's mean (entry 508; for tests)
   young: () => ({ teethOf, mouthOf, legsOf, eatCap }), // a young one's mouth, teeth and legs (entry 504; for tests)
   memory: () => ({ traceGain, traceStep, nothingThere, ROOT, fruit, TERM, FALLEN }), // feeding places held in mind (entry 502; for tests)

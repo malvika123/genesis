@@ -2735,4 +2735,5 @@ Now milk flows whenever mother and young share a square, awake or asleep, at 0.0
 - Root depth: the roots the Hadza dig lie up to 3 m down (Schoeninger et al. 2001); one site's chimpanzee digging holes averaged 11 cm. Which roots can bare hands reach?
 - 33 numbers in the laws are read by nothing (list from a sweep on 31 Dec). Most are records of a source. `sour`, `nutCoulaN`, `nutPandaN`, `nutParinariN`, `wetGrainHoldN` and `openVesselLossPerStep` look like features that were never joined up.
 - A run with `spinupDays: 0` starts with no fruit on any tree; it takes about 8 days to fill, and the band eats 1,000 kcal a day meanwhile.
-
+- Bark, flowers, seeds and pith as foods: what wild chimpanzees got from each on days they ate it is measured (Uwimbabazi et al. 2021, Table 1): bark 9.7 g protein, 43.5 fibre, 1.2 sugar and starch; flowers 19.8, 41.4, 11.1; seeds 18.1, 26.3, 9.5; pith 4.9, 36.5, 16.0. Bark was eaten most in the late wet season at Issa, when fruit was lowest.
+- Apes get energy from fibre (1.6 kcal a gram, same paper); the Hadza tables count none. Our roots may be a little too poor for an ape.
