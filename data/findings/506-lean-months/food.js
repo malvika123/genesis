@@ -1,7 +1,7 @@
 // Entry 506: is there too little food, is it out of reach, or is it eaten too slowly? One band, seed 11. Every 10 days: food standing within 3 km of the band's middle and on the squares it used, against need; what was swallowed, by kind; and how the time went.
 const G = process.env.GEN || require('path').resolve(__dirname, '../../..'), { createEngine } = require(G + '/tools/engine'), X = require(G + '/tools/experiment-core'), R = require(G + '/tools/real-world');
-const E = createEngine({ valley: { W: 100, H: 120, lat: -0.122 }, yearDays: 365 }), DAYS = +(process.env.DAYS || 100); E.setSeed(11); globalThis.__LED = 1;
-E.reset({ ...X.fromArgs({ ...R.RUN_WORLD, 'no-big-attacks': true, ...(process.env.ARGS ? JSON.parse(process.env.ARGS) : {}) }).cfg, valley: true, openValley: true, people: 25, spinupDays: 0 });
+/* BARE=1: no warm-up on purpose, as entries 506-510 were run */ const E = createEngine({ valley: { W: 100, H: 120, lat: -0.122 }, yearDays: 365 }), DAYS = +(process.env.DAYS || 100); E.setSeed(11); globalThis.__LED = 1;
+E.reset({ ...X.fromArgs({ ...R.RUN_WORLD, 'no-big-attacks': true, ...(process.env.ARGS ? JSON.parse(process.env.ARGS) : {}) }).cfg, valley: true, openValley: true, people: 25, ...(process.env.BARE ? { spinupDays: 0 } : {}) });
 const A = E.state().ag.filter((a) => a.sp === 0 && a.age > 5 * E.TY), S = E.soc(), M = A.find((a) => !a.sex && a.age > 15 * E.TY), k1 = E.kcalOfStore(M) / E.body(M).size;
 let used = new Set(), T = { awake: 0, eat: 0, got: 0, up: 0, hungryIdle: 0 }, apeDays = 0, was = new Map(); const kc = {}, sum = (o) => Object.values(o || {}).reduce((t, v) => t + v, 0);
 let F, W; const kcals = (i, st) => ({ fruit: F.fruit[i] * 70 * k1, fallen: (W.FALLEN ? W.FALLEN[i] : 0) * 70 * k1, root: st.ROOT[i] * S.rootVal * k1, leaf: F.YL && F.tree[i] > 0.3 ? F.YL[i] * 70 * M.S.leaf * k1 : 0, insect: st.TERM[i] * S.termVal * k1 });

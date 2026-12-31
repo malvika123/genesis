@@ -142,6 +142,12 @@ if (folder) {
     if (guesses < 2) fail('the prediction in ' + folder + ' makes fewer than two guesses: one pattern is too weak a constraint');
     else note(guesses + ' guesses written before the run');
   }
+  // 31 Dec 2026 (entry 510): entries 500 to 509 all began with `spinupDays: 0`, so every band walked into bare trees and ground three times too wet.
+  // The valley must have lived its year first. A script that measures the bare start on purpose says so in a comment: // no warm-up on purpose
+  for (const f of fs.existsSync(folder) ? fs.readdirSync(folder).filter((n) => /\.js$/.test(n)) : []) {
+    const src = fs.readFileSync(path.join(folder, f), 'utf8');
+    if (/spinupDays\s*:\s*0\b/.test(src) && !/\/\/ no warm-up on purpose/.test(src)) fail(f + ' skips the valley\'s warm-up year (spinupDays: 0): the band would meet bare trees and wet ground. Leave spinupDays out');
+  }
   const runSh = path.join(folder, 'run.sh');
   if (fs.existsSync(runSh)) {
     const r = fs.readFileSync(runSh, 'utf8');

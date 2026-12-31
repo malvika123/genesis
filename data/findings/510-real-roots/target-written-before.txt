@@ -7,3 +7,7 @@ Guesses, one band, seed 11, no other animals, 100 days, against 509:
 With the other animals, 110 days: fewer alive or thinner at day 100 than in 509 (60%).
 
 Added the same day, before any run with it: the first 100 days alone (choosy-alone-dice.txt) still had each dig pay as one lump, up to 1,300 kcal at once, which overfilled the stomach: 2.5 kcal a minute on dry ground instead of 6 (dig-pay.js). Mended, so digging now pays MORE than in that run. The guesses above stand and are judged on the mended version.
+
+Added the same day, before the run: the same band with other animals, but after the valley's warm-up year (band-with-animals-warm.txt). All runs of 500 to 510 so far had skipped it, by my own scripts: bare trees, ground at 0.51 wet instead of 0.17.
+- in the first 10 days they eat over 1,400 kcal a day (1,000 to 1,060 before) (80%);
+- at day 100 no clear change in how many are alive, within 3 of the run without the warm-up (60%).
