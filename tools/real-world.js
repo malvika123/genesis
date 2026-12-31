@@ -208,6 +208,8 @@ const ANIMALS = {
   'sight-frightens': true, // macaques that never met a leopard ran from a model (Coss & Ramakrishnan 2000, excerpt); here a hunter in view raised no fear; entry 475
   'clean-miss': true, // 13 of 22 leopard meetings at Tai left no wound (Boesch 1991, read); here all 21 failed attacks had wounded; entry 474
   'fear-fades': true, // young vervets stop alarming at harmless animals as they learn (vervet reviews); geladas had been read as hunters for ever; entry 467
+  'ape-memory': true, // Tai chimpanzee females fed in 391 and 506 different trees in up to 28 days (Normand et al. 2009); ours could hold six; entry 502
+  'founders-range': true, // the founders stand for apes who grew up here (the owner, 26 Dec 2026), and knew no feeding place at all; entry 502
   'founders-water': true, // the founders stand for apes who grew up here (the owner, 26 Dec 2026); one died of thirst on day 4 knowing no water; entry 466
   'empty-patch': true, // leave a patch when it pays less than elsewhere (Charnov 1976); at a usual of nothing the old rule never let them leave; entry 466
   'viable-birth': true, // chimpanzee young can live from about 200 of 228 days (PLoS ONE 2011, PMC3174954); entry 464

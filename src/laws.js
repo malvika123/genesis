@@ -799,6 +799,13 @@ const LAWS = (() => {
     chaseKm: v(0.3, 'assumption: km run at a strike, there and back; half of hyena chases at Kruger ended within 100 m and 9% passed 1 km (Henschel thesis); leopards rush far less', 0.05, 1),
     fleshMJ: v(4.8, 'MJ in a kg of raw game flesh (1,140 kcal, as for hominins: entry A37)', 4, 6)
   };
+  // Memory of places that fed it (entry 502, --ape-memory). The shape is published, not ours: a slow memory that draws an animal back to good ground and a quick one
+  // that keeps it off ground it has just found used up (Van Moorter et al. 2009, Oikos; Bracis et al. 2015, PLoS ONE; fitted to roe deer: Ranc et al. 2022, Ecology Letters).
+  const memory = {
+    places: v(400, 'how many feeding places it can hold: two Tai chimpanzee females fed in 391 and 506 different trees while followed for up to 28 days (Normand, Ban & Boesch 2009, read). ASSUMPTION: that one of our places, about 750 m across, counts as one tree; a band range of 45-63 km2 holds only about 100-140 such places, so this limit is hardly ever met', 100, 1000),
+    keepDays: v(1095, 'days over which a place that fed it fades from mind (to about a third): the memory window needed to watch over fruit trees as Tai chimpanzees did ran from two months to three years (Janmaat, Ban & Boesch 2013; from the press release). The long end, as for water', 60, 1095),
+    againDays: v(5.37, 'days over which "there was nothing there" wears off: Tai chimpanzees came back to a tree within 5.37 days on average (Normand et al. 2009, read). ASSUMPTION: that the time to come back stands for how long the finding holds; roe deer lost theirs within hours (Ranc et al.)', 0.25, 24)
+  };
   const mind = {
     expectSlow: v(200, 'assumption: how many times it does a thing before a new way of its turning out has become the usual (about two waking days of one act)', 50, 1000),
     expectQuick: v(4, 'assumption: over how many tries it feels how a thing is going just now (four 15-minute steps, an hour)', 2, 12),
@@ -940,7 +947,7 @@ const LAWS = (() => {
       1
     )
   };
-  const ALL = { hunt, mind, phys, fall, fruitKinds: FRUITKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness, attract, light, nest, inTree, smallGame, sleepStage, strike, herds, hunterHeat, fright, birth, hunger, forage };
+  const ALL = { hunt, memory, mind, phys, fall, fruitKinds: FRUITKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness, attract, light, nest, inTree, smallGame, sleepStage, strike, herds, hunterHeat, fright, birth, hunger, forage };
   // A sensitivity run may set an unknown inside its own range before the laws are frozen (entry 432): globalThis.__LAWSET = { 'inTree.wake': 0 }.
   // Outside its range, or on a number that is not a law entry, it refuses. Frozen afterwards, as always. Normal runs and the page never set it.
   const LS = typeof globalThis !== 'undefined' && globalThis.__LAWSET;

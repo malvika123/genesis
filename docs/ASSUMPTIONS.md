@@ -904,3 +904,19 @@ be on the ground at all: before, a canopy thinning in the dry season lost its le
 | How it goes | rots by the leaf's own decay (`decayDaysAt20` 60, slower when cool and dry) in the one rotting sweep | East African grass litter loses 1-2% a week in the dry season, 7-11% in the wet (Ngatia et al. 2014) |
 | Leaves dying of age | all year, the leaves present x one step / leaf life (12 months, 4-26) | tropical tree leaves lived 4 to over 26 months (saplings); more than 20-fold spread in evergreen forests. **Assumption** in its value; added after the first year shed nothing for ten months on wet soil (entry 450) |
 | Not built | litter as fuel for fire, wind carrying leaves (needs a real changing wind) | gaps |
+
+## Memory of places that feed it (31 Dec 2026, entry 502, `--ape-memory`, `--founders-range`, `LAWS.memory`)
+
+The owner: "i feel the memory they have is a problem, no?" and "explore how memory works, so we dont write everything from scratch". An ape could hold six feeding places
+and one empty visit all but rubbed a place out. The shape is now the published one: a slow memory that draws an animal back to good ground, and a quick one that keeps it off
+ground it has just found used up (Van Moorter et al. 2009; Bracis et al. 2015; fitted to reintroduced roe deer by Ranc et al. 2022, where it was needed for home ranges to form).
+
+| What | Value | Evidence, and what is assumed |
+|---|---|---|
+| How many places | 400 (100-1000) | two Tai females fed in 391 and 506 different trees while followed for up to 28 days (Normand, Ban & Boesch 2009, read). **Assumption**: one of our places, 750 m across, counts as one tree |
+| How long the slow memory lasts | fades over 1095 days (60-1095) | the window needed to watch over fruit trees ran from two months to three years (Janmaat, Ban & Boesch 2013, from the press release). Roe deer: half gone in 9.5 days (Ranc et al., preprint). The ape figure is taken |
+| How long "nothing there" lasts | fades over 5.37 days (0.25-24) | mean time before coming back to a tree (Normand et al. 2009, read). **Assumption** that this measures the memory; roe deer: hours |
+| What strengthens a place | food swallowed there, as before (`traceK` 0.1) | **assumption** (entry 168); chimpanzees came back more to trees they had fed in longer (Normand et al. 2009, from a reader's summary) |
+| What the founders know | where the woods stand within 4.5 km of their camp (a circle of Fongoli's 63 km2), stronger the denser; not what hangs there today | the owner's rule: only the founders start knowing. The whole circle, and the same for all weaned ones: **assumption** |
+| Places of danger (`--danger-places`) | unchanged: six places, 120 days | a gap: no measured figure found |
+| Not built | WHEN a place feeds (the season); that a place empty every time is worth less; the place it grew up in; missing home | gaps (BACKLOG: homesick) |

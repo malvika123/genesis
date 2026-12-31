@@ -548,6 +548,8 @@ function buildWorld(cfg) {
   SOC.sightFrightens = cfg.sightFrightens === true; // --sight-frightens (entry 475): seeing a hunter raises fear
   SOC.cleanMiss = cfg.cleanMiss === true; // --clean-miss (entry 474): a failed attack on a hominin may leave it unhurt
   SOC.fearFades = cfg.fearFades === true; // --fear-fades (entry 467): alarm at a harmless kind of animal wears off with harmless meetings
+  SOC.apeMemory = cfg.apeMemory === true; // --ape-memory (entry 502): many places, two memories of each
+  SOC.foundersRange = cfg.foundersRange === true; // --founders-range (entry 502): founders start knowing the woods of their own ground
   SOC.foundersWater = cfg.foundersWater === true; // --founders-water (entry 466): founders start remembering their nearest lasting water
   SOC.emptyPatch = cfg.emptyPatch === true; // --empty-patch (entry 466): a spot that gives nothing at all is left, however poor the usual
   SOC.thirstJourney = cfg.thirstJourney === true; // --thirst-journey (entry 465): thirst pulls as hard toward remembered water as toward water beside it
@@ -786,6 +788,7 @@ function buildWorld(cfg) {
 
 // What the founders of a band bring from a childhood we do not simulate
 function raisedHere(L) {
+  { const A = L.filter((a) => a.sp === 0); if (A.length) knowsWoods(A, A.reduce((t, a) => t + a.x, 0) / A.length, A.reduce((t, a) => t + a.y, 0) / A.length); }
   if (SOC.fearFades) for (const a of L) if (a.sp === 0 && a.age < a.S.mat * a.S.wn) a.famOld = 0; // founders still at the breast have it to learn
   // --founders-water (entry 466; the owner, 26 Dec 2026: only the founders start knowing). They stand for apes who grew up here, yet none knew where any water
   // was, and one died of thirst on day 4 about a kilometre from it. Each weaned founder starts remembering the lasting fresh water nearest to it,
@@ -802,6 +805,23 @@ function raisedHere(L) {
       a.mw = { x: best % W, y: (best / W) | 0 };
       a.mwT = tick;
     }
+}
+// --founders-range (entry 502): grown founders have fed on this ground for years, yet not one knew a place to eat. Each weaned founder starts knowing where the woods stand
+// within a band's range of its camp: the ground, not what hangs there today. The more wooded, the stronger. Nobody born here is given it.
+const RANGE_SQ = 17.9; // squares: a circle of 63 km2, the savanna chimpanzees of Fongoli (entry 499's target)
+function knowsWoods(L, x0, y0) {
+  if (!SOC.foundersRange || !SOC.traces) return;
+  const P = [];
+  for (let y = 0; y < H; y++)
+    for (let x = 0; x < W; x++) {
+      const i = idx(x, y);
+      if (!water[i] && !rock[i] && tcap[i] > 0.05 && Math.hypot(x - x0, y - y0) <= RANGE_SQ) P.push({ x, y, s: Math.min(1, tcap[i]) });
+    }
+  P.sort((p, q) => q.s - p.s);
+  const keep = [];
+  for (const p of P) if (!keep.some((q) => Math.hypot(q.x - p.x, q.y - p.y) <= 1.5)) keep.push(p);
+  for (const a of L)
+    if (a.sp === 0 && a.age >= a.S.mat * a.S.wn) { used('foundersRange'); a.tr = keep.slice(0, placesHeld()).map((p) => ({ x: p.x, y: p.y, s: p.s })); }
 }
 // Ground for another band (--bands): dry land at least D squares from every other camp and as near to that as can be, fresh water within a kilometre,
 // 12 squares from the edges, and as wooded round about as the first band's own (or the most wooded there is)

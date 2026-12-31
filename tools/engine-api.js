@@ -17,6 +17,7 @@ return {
   sightShare: (S, X, Y, night) => sightShare(S, X, Y, night),
   stepDbAt: (i) => stepDbAt(i), stepOver: (o) => stepOver(o), // --footsteps (entry 453)
   hands: () => ({ pickUp, graspableHere }),
+  memory: () => ({ traceGain, traceStep, nothingThere, ROOT, fruit, TERM, FALLEN }), // feeding places held in mind (entry 502; for tests)
   danger: () => ({ dangerAt, dangerNote, dangerCue, dangerFade, DANGERIN }),
   carried: (a) => carried(a), carriedBy: (m) => carriedBy(m), // a carried infant and who carries it (for tests)
   soc: () => SOC, // the settings a world was made with (read only, for tests) // for sensitivity runs: set one law's value (its .v) inside its own range, to test an unknown at both ends
