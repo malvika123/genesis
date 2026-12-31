@@ -51,7 +51,7 @@ test('with a capacity, drinking really draws a hole down', () => {
   const { createEngine } = require('../tools/engine');
   const cfg = X.fromArgs({ ...RW.ON, 'tree-holes': 1, 'tree-hole-litres': 20 }).cfg;
   assert.ok(cfg.treeHoleLitres > 0, 'the litre capacity did not reach the config, so this test proves nothing');
-  const E = createEngine({ valley: { W: 200, H: 240, lat: -0.122 }, yearDays: 365, gam: 0.97 });
+  const E = createEngine({ valley: { W: 100, H: 120, lat: -0.122 }, yearDays: 365, gam: 0.97 });
   E.setSeed(15);
   globalThis.__USED = {};
   E.reset({ ...cfg, valley: true, openValley: true, spinupDays: 365 });

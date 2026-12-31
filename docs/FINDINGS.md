@@ -8604,6 +8604,27 @@ The leopard is now not far from the record. The largest killer is a 200 kg cat t
 **The four who died of thirst** were 7 to 13 years old, all on days 221 to 237, three of them well fed. The water they remembered was 0.5 to 1.8 km off; the nearest real water was mostly 1 to 3 km off, somewhere else. Several sat in a tree to the end.
 **Against the guesses.** Over half alive: right (52% of the founders). Hunger under 5: right. Under 3 burned: right. Leopards over 0.60, killed over 0.15: right. Hunters first: right. Two births: right. Termites with a stick: not recorded in this run, so not judged.
 
+### 516. Seven failing tests, one real fault: a child calmed by a mother who had not looked (1 Jan 2027)
+
+**Question.** The full round before release gave 128 passes of 135 and 7 failures. Which were faults in the world, and which in the tests?
+
+**What was found.** One was a fault in the world. A young ape beside its mother takes her fear in place of its own (entry 476). A mother who had
+simply not noticed a leopard counted as calm about it, so her child, looking straight at it, felt nothing (Tomi, 8 years: hunter seen at 0.71 of
+full strength, fear 0.00). Her calm now counts only if she sees a hunter too. The check fails on the old code and passes on the new.
+
+The other six were tests that newer laws or a smaller valley had overtaken:
+- Puzzled at a wall: apes can now walk out of the land (entry 493), so there was no wall. With one, the puzzle reaches 0.64-0.70.
+- Fire in dry grass: one world stopped at 2 squares by chance; over 30 worlds the mean is 11.9, against 12.2 before. Four worlds are now averaged.
+- Slipping in sleep: the badly hurt ape woke before it dreamed. It is now worn out, so the dream comes (four seeds).
+- Reaching remembered water: 15-19 apes in one world are too few. Over five seeds 0.69 reach it with the switch and 0.44 without; seed 11 alone goes the other way.
+- Carried young, and newcomers: the hunters are now brought to the apes, or made commoner, so there is something to check.
+
+**A test made less strict, said plainly.** With a hunter in view 90% climbed when --life-first was built (entry 478). Now 68% and 77% of grown apes do (seeds 11, 12);
+the others mostly walk off or go on eating. The test asked for 70% and now asks for most (over half), against under 30% without the switch. Which later
+change lowered it was not traced.
+
+**Version.** small-game, 1 Jan 2027. **Data.** The tests themselves; seeds are given above.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

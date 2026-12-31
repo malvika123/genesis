@@ -4167,7 +4167,7 @@ function sightFright(a) {
   if (SOC.looksToMother && a.age < a.S.mat) {
     used('looksToMother:weighed');
     const m = a.mom;
-    if (m && !m.dead && !m.gone && !m.asleep && Math.abs(dxw(m.x - a.x)) <= 1 && Math.abs(m.y - a.y) <= 1) { f = m.fear || 0; used('looksToMother'); }
+    if (m && !m.dead && !m.gone && !m.asleep && Math.abs(dxw(m.x - a.x)) <= 1 && Math.abs(m.y - a.y) <= 1 && hunterSeen(m.xi)) { f = m.fear || 0; used('looksToMother'); } // only if she sees the hunter too: one who has not noticed it is not calm about it (fix, 1 Jan 2027)
   }
   if (f > (a.fear || 0)) { a.fear = f; used('sightFrightens'); }
 }

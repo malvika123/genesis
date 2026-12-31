@@ -56,7 +56,10 @@ test('fire needs fuel that is dry: dry grass catches, wet grass and water do not
 });
 
 test('a fire in dry grass spreads; in wet grass it dies; rain puts it out', () => {
-  let r = grassland();
+  // four worlds: whether a small fire takes to the next square is partly luck, and one world in thirty stops at 2 (1 Jan 2027: mean 12 over 30)
+  let r, dry = 0;
+  for (let seed = 4; seed < 8; seed++) {
+  r = grassland(seed);
   r.set(0.15);
   r.F.ignite(r.c, 0.3);
   // a drought: the patch stays dry while it burns
@@ -69,8 +72,9 @@ test('a fire in dry grass spreads; in wet grass it dies; rain puts it out', () =
       }
     r.E.sim();
   }
-  const dry = [...r.F.BURNT].filter((v) => v > 0.05).length;
-  assert.ok(dry >= 3, `in dry grass the fire spread (${dry} squares burnt)`);
+  dry += [...r.F.BURNT].filter((v) => v > 0.05).length / 4;
+  }
+  assert.ok(dry >= 5, `in dry grass the fire spread (${dry} squares burnt)`);
   r = grassland();
   r.set(0.6);
   r.F.ignite(r.c, 0.3);

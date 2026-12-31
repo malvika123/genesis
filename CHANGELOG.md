@@ -4,6 +4,7 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
+- Fix: a child is calmed by its mother beside a hunter only if she has seen the hunter too (entry 516).
 - Real termite mounds (`--termite-mounds`, entry 514), standing where they stand, their termites coming up as the rains add up. Before, no square ever held enough termites to eat.
 - Digging up roots costs what it was measured to cost, and only for the time spent digging; chewing used to be charged as digging too. Milk now counts as food in a baby's belly (entry 513).
 - An empty stomach is felt as hunger even in a well-fed ape (`--empty-belly`, entry 512), so apes eat while food is plentiful. Before, a well-fed band hardly ate for three days.

@@ -6,7 +6,11 @@ test('no hunter try is ever at an infant being carried', () => {
   globalThis.__PK = [];
   const E = createEngine({ valley: { W: 100, H: 120, lat: -0.122 }, yearDays: 365 }); E.setSeed(11);
   E.reset({ ...X.fromArgs({ ...R.ON }).cfg, valley: true, openValley: true, people: 25, spinupDays: 0 });
-  for (let s = 0; s < 25 * E.DAY; s++) E.sim();
+  for (let s = 0; s < 6 * E.DAY; s++) {
+    // the test brings the leopards to the apes (as in attack-scream.test.js), or it could wait weeks for one; what they do there is their own choice
+    if (s % 4 === 0) { const L = E.state().ag.filter((a) => a.sp === 2 && !a.dead && a.S.n === 'Leopard').slice(0, 6), P = E.state().ag.filter((a) => a.sp === 0 && !a.dead && !a.gone && a.kid && !a.kid.dead); L.forEach((c, k) => { const p = P[(s / 4 + k) % P.length]; if (p) { c.x = p.x; c.y = p.y; c.e = 30; c.gut = 0; } }); }
+    E.sim();
+  }
   const P = globalThis.__PK; globalThis.__PK = undefined;
   assert.ok(P.length > 0, 'hunters tried hominins');
   assert.strictEqual(P.filter((p) => p.carried).length, 0);

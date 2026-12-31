@@ -15,7 +15,7 @@
 const test = require('node:test'), assert = require('node:assert');
 const { createEngine } = require('../tools/engine'), X = require('../tools/experiment-core'), R = require('../tools/real-world');
 
-const VALLEY = { W: 200, H: 240, lat: -0.122 };
+const VALLEY = { W: 100, H: 120, lat: -0.122 };
 
 // the nearest hominin to each hunter newcomer at the step it first appears, in squares (Chebyshev, wrap-aware across x)
 function newcomerGaps(extra, days) {
@@ -44,7 +44,7 @@ test('valley: hunter newcomers arrive at least 2.5 km (10 squares) from every ho
 });
 
 test('valley with the old --dens-zone 1: newcomers walk in beside the hominins (the bug this guards)', () => {
-  const g = newcomerGaps({ 'dens-zone': 1 }, 15); // few newcomers under the old zone: 15 days to see some
+  const g = newcomerGaps({ 'dens-zone': 1, 'dens-mul': 20 }, 2); // so small a zone wants few hunters: twenty times the density, so some come; where they come in is what is tested
   assert.ok(g.length > 0, 'some newcomers arrived');
   assert.ok(Math.min(...g) <= 2, 'nearest newcomer was ' + Math.min(...g) + ' squares');
 });

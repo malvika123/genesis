@@ -17,10 +17,12 @@ test('on: more fear the more strongly it is seen; already more afraid, it stays 
   assert.equal(see(0.8, 0.1, { sp: 1 }), 0.1);
 });
 test('--looks-to-mother: beside its awake mother a young one takes her fear; alone, with her asleep or far off, or grown, its own', () => {
-  const see = make(true), S = { mat: 100 }, mom = (o) => ({ x: 5, y: 5, fear: 0.05, ...o }), kid = { age: 10, S, x: 5, y: 5 };
+  const see = make(true), S = { mat: 100 }, sees = new Float32Array(400).fill(0.5), blind = new Float32Array(400), mom = (o) => ({ x: 5, y: 5, fear: 0.05, xi: sees, ...o }), kid = { age: 10, S, x: 5, y: 5 };
   const near = (v, w) => assert.ok(Math.abs(v - w) < 1e-6, v + ' not ' + w);
   near(see(0.8, 0, { ...kid, mom: mom({}) }), 0.05);
   near(see(0.3, 0, { ...kid, mom: mom({ fear: 0.9 }) }), 0.9);
+  // she has not noticed the hunter: that is not calm about it, and the child's own alarm stands (before 1 Jan 2027 it felt nothing; found on Tomi, 8 years, seed 11)
+  near(see(0.8, 0, { ...kid, mom: mom({ xi: blind }) }), 0.8);
   near(see(0.8, 0, { ...kid }), 0.8);
   near(see(0.8, 0, { ...kid, mom: mom({ asleep: true }) }), 0.8);
   near(see(0.8, 0, { ...kid, mom: mom({ x: 20 }) }), 0.8);

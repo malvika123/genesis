@@ -3,7 +3,7 @@ const test = require('node:test'), assert = require('node:assert');
 const { createEngine } = require('../tools/engine'), X = require('../tools/experiment-core'), R = require('../tools/real-world');
 function day(on) {
   const E = createEngine({ valley: { W: 100, H: 120, lat: -0.122 }, yearDays: 365 }); E.setSeed(11);
-  E.reset({ ...X.fromArgs({ ...R.RUN_WORLD, 'no-big-attacks': true, expect: on }).cfg, valley: true, openValley: false, people: 25, spinupDays: 0 });
+  E.reset({ ...X.fromArgs({ ...R.RUN_WORLD, 'no-big-attacks': true, expect: on, 'walk-out': false /* a wall is needed here: with it the ape just leaves the land */ }).cfg, valley: true, openValley: false, people: 25, spinupDays: 0 });
   let n = 0, often = 0;
   for (let s = 0; s < 96; s++) { E.sim(); for (const a of E.state().ag) if (a.sp === 0 && !a.asleep) { n++; if (a.puz > 0.3) often++; } }
   // one ape with a strong habit of walking east, against the end of the land, with a life of walking behind it
