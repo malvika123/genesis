@@ -2716,3 +2716,7 @@ Now milk flows whenever mother and young share a square, awake or asleep, at 0.0
 - A nursing baby burns no energy and drinks a fixed amount whatever its mother has: its store stood at 100 while Nioa's ran to nothing. Real milk costs the mother and must run low when she starves. How it falls in a starving ape was **not found** yet: look again (captive baboon and rhesus work on food-restricted mothers).
 - Orphans of 2 still live 40 days alone, though thin; wild ones under 3 do not live long without milk. Find what else is missing (warmth, fear, sleep, weak digestion of fibre) before touching a number.
 - Adoption and another female's milk, as choices: 33 orphans at four sites (Hobaiter et al. 2014).
+
+## Teeth wear out (from a question of the owner's, 31 Dec 2026)
+
+- Teeth now come in with age (entry 504) but never wear down: an old ape chews as well as a young one. Real teeth stop growing once they are through, and grind away on gritty food. Find measured wear and its effect on old apes' feeding (wild chimpanzees; antelope and other grazers too, for every animal) before building.
