@@ -8575,6 +8575,17 @@ The leopard is now not far from the record. The largest killer is a 200 kg cat t
 **Result** (`--empty-belly`). Alone: 1,185 kcal a day in the first three days; store at day 45, 88 against 60. With animals: store 90 at day 30, 45 at day 100 (34 without); 17 alive.
 **Against the guesses.** Over 900 kcal at first: right. Store over 75 at day 45: right. No grown ape over 1.6 times its need in days 10 to 45: wrong, narrowly (1.64 and 1.63), and it was 1.64 without the sense too. With animals, store at day 100 higher: right; alive within 3: right.
 
+### 513. What digging costs, and who is left to blame (31 Dec 2026)
+
+**The question.** In entry 512 one ape starved in every run: Nioa, 15, 30 kg, nursing Kosaa.
+**The cause.** Nioa ate 2,250 kcal a day at the end and spent more. Digging took 1,232 of it: a whole quarter hour was charged as digging even while the ape sat chewing. A fault of my own (entry 510).
+**The record** (read). Adults of three peoples spend 4.54 kcal an hour a kg on digging (Kraft et al. 2021, as given by Mateos et al. 2022, who measured 4.01 in 40 youngsters).
+**Mended.** Digging is charged at that price, for the digging part only. Also: milk now fills a baby's belly (half gone in 47 minutes, Van den Driessche et al. 1999, abstract), or an empty stomach would have been felt at the breast.
+**Result.** With the other animals, 110 days (one run): nobody starved, for the first time. Store 68 at day 100 (45 in 512, 34 in 510). 17 of 21 alive; leopards killed the other four (Teluso, Omie, Saso, Mato).
+**The hunters.** 13 tries at an ape in about 6 ape-years, 10 of them by leopards: 1.6 an ape-year against 0.30-0.60 at Tai. By the chances they had, 2 of the 13 should have killed; 4 did. Not one try came in the first 57 days. Kills 0.65 an ape-year against 0.055.
+**Against the guesses.** Nioa not starved: right. Store over 50: right. Over 1.2 attacks an ape-year: right (2.1, all hunters). More than half of the kills on sleepers: wrong (2 of 4).
+**A correction.** Hours given while this was being worked on were 12 out: the valley's clock starts at noon.
+
 ### 514. The termites that were never there (31 Dec 2026)
 
 **The fault.** Nobody ate termites in entries 509 to 512, and 511 blamed a missing hunger for protein. The valley was set to 1 mound a km2, a number with no source, so no square ever held enough to eat. The switch was on and the food did not exist.
