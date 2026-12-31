@@ -8516,6 +8516,15 @@ The leopard is now not far from the record. The largest killer is a 200 kg cat t
 **What real ones ate.** Issa chimpanzees: at least 69 plants, figs in 84% of samples, termites, ants, beetle larvae; probably bark when better food was scarce (Piel et al. 2017, read). Hadza tubers differ greatly: sugars 6.2 g per 100 g in Vigna frutescens, 48.3 in Ipomoea transvaalensis (2001, abstract). Hadza rank honey first and tubers last (2009, abstract). Ugalla chimpanzees dig roots with tools, in the rains, not in the lean months (Hernandez-Aguilar et al. 2007, abstract).
 **What we have and lack.** Have: fig, Grewia, marula, desert date, one kind of root (sedge corms pay more), young leaves, nuts, termites, meat, marrow, small animals. Baobab is written in the laws but grows nowhere in this valley. Lack: honey, eggs, flowers, seeds and pods, bark, pith as food, ants and larvae, and roots that differ in taste. Termites were not eaten once in 100 days: they stand last in the fixed list, and the extra pull of hunger leaves them out.
 
+### 507. A grass fire is a line, not a carpet (31 Dec 2026, built; the year with it still to run)
+
+**Why.** 11 of 51 apes burned in entry 505. Entry 232 had already noted that apes' calm way with fire was not modelled.
+**The fault.** While a square burned, everything on it lost health for the whole quarter hour: 250 m of ground alight at once, and an ape 12 m up in a tree burned like one on the grass.
+**The record.** The line of flame moves at 0.12-0.14 m/s (nine plots, Lamto, Ivory Coast: N'Dri et al. 2018, search excerpt), far slower than a walk. Chimpanzees at Fongoli watch fires come and move away without fear, sometimes from trees (Pruetz & LaDuke 2010, search excerpt).
+**What was built** (`--fire-line`, `LAWS.fireLine`; the same for every land animal). The line crosses about 47% of the square in a quarter hour, so that is the chance it passes the body's own spot. Up a tree: it passes below. Awake, or woken from light or dreaming sleep: it steps aside. Deep asleep on the ground, trapped, or too young to walk alone: the flames run over it. How badly that burns is an assumption (60 of 100 health at full fire).
+**Staged** (tests/fire-line.test.js, 14 grown apes, five hours of burning grass): old rule, over half burned; new, awake 0, in a tree 0, held in deep sleep on the ground over a third.
+**Left out.** Smoke; the older ones showing the young; seeing a fire far off and keeping away (they see it, but must learn what it means).
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

@@ -799,6 +799,13 @@ const LAWS = (() => {
     chaseKm: v(0.3, 'assumption: km run at a strike, there and back; half of hyena chases at Kruger ended within 100 m and 9% passed 1 km (Henschel thesis); leopards rush far less', 0.05, 1),
     fleshMJ: v(4.8, 'MJ in a kg of raw game flesh (1,140 kcal, as for hominins: entry A37)', 4, 6)
   };
+  // A grass fire is a line, not a carpet (entry 507, --fire-line): the flames pass any one spot once, quickly, at less than a walk
+  const fireLine = {
+    speedMs: v(0.13, 'm/s, how fast the line of flame moves: 0.14 mid-season, 0.12 late (nine plots, Lamto savanna, Ivory Coast: N\'Dri et al. 2018, search excerpt)', 0.05, 0.3),
+    flameM: v(1.5, 'm, how high the flames stand: 0.7-1.4 m measured in one grassland (Seger et al., search excerpt). ASSUMPTION: that tall savanna grass gives a little more; nothing here reaches a sleeping nest', 0.7, 3),
+    stepMs: v(1, 'm/s, a walk: whatever walks faster than the line can step out of its way (wild chimpanzees watch it come and move off, without fear: Pruetz & LaDuke 2010, search excerpt)', 0.6, 1.4),
+    burnHp: v(60, 'ASSUMPTION: health lost by a body the flames run over, at full fire (100 = all of it). No figure found for apes or other animals', 30, 100)
+  };
   // The body of a young one (entry 504, --young-body): why it cannot live without milk. Nothing says 'needs milk': its mouth, teeth and legs are what they are.
   const young = {
     mouthPower: v(0.71, 'how fast a mouth of any size takes in food: weight to this power (39 observations on mammalian plant-eaters; bite size 0.72, chewing 0.70: Shipley et al. 1994, abstract). Young chimpanzees ate ripe fruit clearly more slowly than adults until about 5 (Bray et al. 2017, search excerpt)', 0.6, 0.8),
@@ -956,7 +963,7 @@ const LAWS = (() => {
       1
     )
   };
-  const ALL = { hunt, young, memory, mind, phys, fall, fruitKinds: FRUITKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness, attract, light, nest, inTree, smallGame, sleepStage, strike, herds, hunterHeat, fright, birth, hunger, forage };
+  const ALL = { hunt, young, fireLine, memory, mind, phys, fall, fruitKinds: FRUITKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness, attract, light, nest, inTree, smallGame, sleepStage, strike, herds, hunterHeat, fright, birth, hunger, forage };
   // A sensitivity run may set an unknown inside its own range before the laws are frozen (entry 432): globalThis.__LAWSET = { 'inTree.wake': 0 }.
   // Outside its range, or on a number that is not a law entry, it refuses. Frozen afterwards, as always. Normal runs and the page never set it.
   const LS = typeof globalThis !== 'undefined' && globalThis.__LAWSET;

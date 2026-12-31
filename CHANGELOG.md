@@ -4,6 +4,7 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
+- A grass fire is a thin line that passes each spot once, slower than a walk (`--fire-line`, entry 507): whoever is awake steps aside, whoever is up a tree is above it, a deep sleeper on the ground is burned. Before, everything on a burning square burned, and 11 of 51 apes died of it in one year.
 - A young one has a young one's body (`--young-body`, entry 504): it eats by the size of its mouth and its teeth, and walks and climbs alone only as far as its age allows. Before, a baby of half a year ate as fast as a grown ape and could live without its mother. The page says how well a young one could manage alone.
 - Fixed: a newborn that had only ever been carried could crash the world at its first good surprise.
 - The two biggest extinct cats take apes as seldom as lions take baboons (1.25% of kills against 4.22% of prey, Hayward & Kerley 2005; entry 503). Before, a 200 kg cat had been given the leopard's taste for primates.

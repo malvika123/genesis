@@ -208,6 +208,7 @@ const ANIMALS = {
   'sight-frightens': true, // macaques that never met a leopard ran from a model (Coss & Ramakrishnan 2000, excerpt); here a hunter in view raised no fear; entry 475
   'clean-miss': true, // 13 of 22 leopard meetings at Tai left no wound (Boesch 1991, read); here all 21 failed attacks had wounded; entry 474
   'fear-fades': true, // young vervets stop alarming at harmless animals as they learn (vervet reviews); geladas had been read as hunters for ever; entry 467
+  'fire-line': true, // 11 of 51 burned in a year; wild savanna chimpanzees watch a grass fire come and move away (Pruetz & LaDuke 2010); entry 507
   'young-body': true, // a motherless baby of half a year fed itself for 107 days; wild orphans live without milk only after about 3 (Badescu et al. 2022; Hobaiter et al. 2014); entry 504
   'ape-memory': true, // Tai chimpanzee females fed in 391 and 506 different trees in up to 28 days (Normand et al. 2009); ours could hold six; entry 502
   'founders-range': true, // the founders stand for apes who grew up here (the owner, 26 Dec 2026), and knew no feeding place at all; entry 502

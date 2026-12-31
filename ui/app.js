@@ -100,7 +100,7 @@ function doingWord(a, k) {
 
 function placeOf(a) {
   const i = idx(a.x, a.y);
-  if (FIRE[i] > 0.03) return 'in the middle of a fire';
+  if (FIRE[i] > 0.03) return SOC.fireLine ? 'where a line of fire is crossing the grass' : 'in the middle of a fire';
   if (fireNear(a.x, a.y) > 0.03) return 'by a fire';
   if (iced(i)) return salt[i] ? 'on the sea ice' : 'on frozen water';
   if (salt[i]) return deep[i] ? 'out in the deep sea' : 'in the shallow sea';

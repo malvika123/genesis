@@ -549,6 +549,7 @@ function buildWorld(cfg) {
   SOC.sightFrightens = cfg.sightFrightens === true; // --sight-frightens (entry 475): seeing a hunter raises fear
   SOC.cleanMiss = cfg.cleanMiss === true; // --clean-miss (entry 474): a failed attack on a hominin may leave it unhurt
   SOC.fearFades = cfg.fearFades === true; // --fear-fades (entry 467): alarm at a harmless kind of animal wears off with harmless meetings
+  SOC.fireLine = cfg.fireLine === true; // --fire-line (entry 507): a grass fire is a line that passes a spot once
   SOC.youngBody = cfg.youngBody === true; // --young-body (entry 504): mouth by size, teeth and legs by age
   SOC.apeMemory = cfg.apeMemory === true; // --ape-memory (entry 502): many places, two memories of each
   SOC.foundersRange = cfg.foundersRange === true; // --founders-range (entry 502): founders start knowing the woods of their own ground

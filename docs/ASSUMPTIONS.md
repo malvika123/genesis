@@ -929,3 +929,12 @@ ground it has just found used up (Van Moorter et al. 2009; Bracis et al. 2015; f
 | Teeth and chewing skill | none before 5 months, full for its size at 3.3 years, evenly between | first solids: Badescu et al. 2022 (read); first grown-up grinder by 3.3: Smith et al. 2013 (search excerpt). The even rise: **assumption** |
 | Its own legs | from 0.4 to 5 years, evenly | first steps at 4-5 months (Saers 2023, read); wholly alone at about 5 (Sarringhaus et al. 2014, abstract). The even rise, and the same for climbing: **assumption**; wild infants climb about near their mothers earlier |
 | Orphans | no rule; read from the run | checked against Hobaiter et al. 2014 and Badescu et al. 2022 |
+
+## A grass fire as a line (31 Dec 2026, entry 507, `--fire-line`, `LAWS.fireLine`)
+
+| What | Value (range) | Evidence, and what is assumed |
+|---|---|---|
+| Speed of the line | 0.13 m/s (0.05-0.3) | 0.14 and 0.12 at Lamto (N'Dri et al. 2018, search excerpt) |
+| Height of the flames | 1.5 m (0.7-3) | 0.7-1.4 m in one grassland (Seger et al., search excerpt); a little more in tall savanna grass: **assumption** |
+| Who gets out of the way | whoever is awake and walks faster than the line; a light or dreaming sleeper wakes | wild chimpanzees do so calmly (Pruetz & LaDuke 2010, search excerpt); the waking uses the sleep law already in the world |
+| Harm when the flames run over a body | 60 of 100 health at full fire (30-100) | **assumption**: no figure found |
