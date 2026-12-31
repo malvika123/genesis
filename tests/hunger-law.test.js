@@ -7,7 +7,7 @@ function felt(on, laws) {
   const E = createEngine({ valley: { W: 200, H: 240, lat: -0.122 }, yearDays: 365, ...(laws ? { laws } : {}) });
   E.setSeed(1);
   globalThis.__USED = {};
-  E.reset({ ...X.fromArgs({ ...R.ON, 'hunger-law': on }).cfg, valley: true, openValley: true, people: 3, spinupDays: 0 });
+  E.reset({ ...X.fromArgs({ ...R.ON, 'hunger-law': on, 'empty-belly': false /* the brake alone; the empty stomach's own hunger has its test in empty-belly.test.js */ }).cfg, valley: true, openValley: true, people: 3, spinupDays: 0 });
   const a = E.state().ag.find((b) => b.sp === 0), cap = 0.05 * E.body(a).kg;
   return (store, fill) => { a.e = store; a.gk = fill * cap; return E.feltHunger(a); };
 }
