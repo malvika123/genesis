@@ -2702,3 +2702,11 @@ Now milk flows whenever mother and young share a square, awake or asleep, at 0.0
 - **Watch for:** prey that remember danger and hunters that remember kills act on each other: kill rates must be set against the field again (entry 494). Speed too: thousands of animals.
 - **Hunters, read 31 Dec (Gurarie et al. 2022, eight summers of GPS-followed wolves in Finland):** a recent kill moved where the next trip went for only about 1.25-4 days, and each wolf its own way: one was drawn back (4 days; perhaps to meat it had stored), another stayed away (1.25 days). Territory edges mattered at lags of 3-8.5 days. They cite lions that change ground after a hunt because prey there are now wary (Valeix et al. 2011, to be read). So our hunters' one kill place for 8 days is NOT too short by this measure; what is missing is that they differ, that prey get wary, and any lasting knowledge of their own range.
 - **Order:** apes first (entry 502, being measured), then hunters, antelope and buffalo, then monkeys.
+
+## A baby cannot live without milk (31 Dec 2026, found in entry 500's diary; NEXT)
+
+- **Seen:** Kosaa's mother starved on day 88, when Kosaa was about half a year old. Kosaa then walked, climbed, foraged and drank alone for 107 days (food 4 to 85) until a hyena killed it at 0.8 years. No wild ape that young could.
+- **Cause:** nothing in src/ limits what an unweaned body can eat, digest, walk or climb; weaning age only decides who nurses and who is carried. So a dead mother costs a baby far too little.
+- **Also seen:** the baby's own store stood at 100 through its mother's last month while hers ran to nothing. Whether a real starving mother gives less milk is to be read before touching it.
+- **Evidence (search excerpts, to be read):** solid food first at 2-5 months (Ngogo, few newborns); milk falls gradually after 1-2 years, much less at about 3; weaned by about 4.5 (Badescu et al. 2016, 2017). Gombe daughters orphaned before 5 survived less (Stanton et al. 2020). Orphans are sometimes adopted, often by older siblings.
+- **To build:** the share of its needs a body can meet from adult food, growing with age; steps and climbs of its own growing with age; an orphan's life then hangs on milk or care from another, which stays a choice. This will make survival HARDER, and that is right.
