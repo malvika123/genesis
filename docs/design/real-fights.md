@@ -18,8 +18,10 @@ A fight opens its own small world: metres and seconds, only while it lasts, only
 **Settled, 1 Jan 2027: two parts, as in real brains.** Vertebrates have a midbrain part for threats (the superior colliculus and its neighbours) whose escape responses are inborn and shared across
 species, but changed by experience and overruled by slower parts of the brain (Evans, Stempel, Vale & Branco 2019, PMC6438863, read in part). So:
 - **The valley brain** decides, as now, whether to go at something, and keeps what came of it.
-- **A fast part** opens with the fight and picks the moves, many times a second. Its weights start from that kind's inborn pulls, only where a source shows them, and change by the same learning
-  rule from what the body feels. It is kept for life, so skill is what is left of earlier fights and of play. It is never given a score for skill.
+- **A fast part** opens with the fight and picks the moves, many times a second. It is never given an order of moves (the owner, 1 Jan 2027: "we wont give them steps, its their choice, if we give it to them that will be gifting"): a body has its
+  moves and its senses, and which move comes when is its brain's. Born here, it starts with true reflexes only (flinch, grip, startle), each with a source. Its wiring is inherited with small
+  changes, so whoever fights or flees better leaves more young: selection, not us. Founders, and the first hunters, are grown animals that have lived: they get their skill by practising
+  beforehand under the same learning rule, never by weights we write. It changes in life from what the body feels. It is kept for life, so skill is what is left of earlier fights and of play. It is never given a score for skill.
 - Muscle (inherited, changed by food and age) sets force in every grip, push and blow. Today a blow reads body weight alone.
 
 **What winning and losing leave behind (the owner, 1 Jan 2027: "that builds character, confidence no?").** Winner and loser effects were found in wild male baboons, and how strongly each one is moved
