@@ -10,3 +10,11 @@ Guesses
 - A typical day nap lasts 75 to 105 minutes, one sleep cycle.
 - With hunters, attacks on apes asleep by day fall by more than 50%; all attacks fall by less than 30%, since an awake ape alone is still attacked.
 What would prove it wrong: day sleep stays above 20% of all sleep, or naps stay over 3 hours: then something other than the clock makes them sleep by day.
+
+The year with hunters (written before it ran): two bands of 25, one year after the warm-up year, seed 11, the same as entry 515 but for the clock and for the fix of entry 516 (a mother who has not seen a hunter no longer calms her child).
+Entry 515: 74 attacks (26 on apes asleep by day, 15 asleep by night), 1.7 an ape-year, 19 killed by hunters, 0.45 an ape-year; 31 alive at day 360; 5 born and all alive.
+- Attacks on apes asleep by day fall from 26 to under 8 (80%).
+- Attacks in all fall by less than 30%, to between 50 and 75 (60%).
+- At least 31 alive at day 360 (55%).
+- Leopard attacks are still over 0.60 an ape-year (70%): being alone is the larger cause.
+One seed: a difference of a few deaths is chance.
