@@ -15,6 +15,18 @@ A fight opens its own small world: metres and seconds, only while it lasts, only
 
 **The hard question, to settle first: which brain.** The valley brain chooses once in 15 minutes and has 19 acts. Either it gains the fight's moves and senses, or each animal has a second, faster part for fights (real brains do have fast midbrain and brainstem circuits for freezing, flight and fight; to be sourced). Inborn pulls only where a source shows them for that kind; the rest learned.
 
+**Settled, 1 Jan 2027: two parts, as in real brains.** Vertebrates have a midbrain part for threats (the superior colliculus and its neighbours) whose escape responses are inborn and shared across
+species, but changed by experience and overruled by slower parts of the brain (Evans, Stempel, Vale & Branco 2019, PMC6438863, read in part). So:
+- **The valley brain** decides, as now, whether to go at something, and keeps what came of it.
+- **A fast part** opens with the fight and picks the moves, many times a second. Its weights start from that kind's inborn pulls, only where a source shows them, and change by the same learning
+  rule from what the body feels. It is kept for life, so skill is what is left of earlier fights and of play. It is never given a score for skill.
+- Muscle (inherited, changed by food and age) sets force in every grip, push and blow. Today a blow reads body weight alone.
+
+**What winning and losing leave behind (the owner, 1 Jan 2027: "that builds character, confidence no?").** Winner and loser effects were found in wild male baboons, and how strongly each one is moved
+by them may be inherited (Franz, McLean, Tung, Altmann & Alberts 2015, Proc. R. Soc. B 282:20151512; abstract only). So: each ape keeps a memory of how its meetings ended, which leans it toward
+holding its ground or backing off the next time, by an inherited measure. A caution from the same field: a winner may win again only because it is strong, so the test must set two equal bodies with
+different pasts against the same rival. The size and how long it lasts are not known to us yet: an assumption with a range until the full text is read.
+
 ## The record to check against (written before building; nothing is to be tuned toward survival)
 | What | Figure | Source, and how far it was read |
 |---|---|---|
@@ -29,7 +41,7 @@ A fight opens its own small world: metres and seconds, only while it lasts, only
 | Hunters get hurt | tooth fracture highest in hyenas, higher in lions than leopards; blunt injuries from prey higher where prey is larger | Van Valkenburgh & White 2021, excerpt; percentages to be read |
 | Healing | chimpanzees like other primates, about 3 times faster than people | 2025 comparison, excerpt |
 
-**Not found yet:** bite force in newtons for the leopard, hyena and chimpanzee; force needed to break skin and bone; how long a throat hold takes to kill; infection rates of bites; how often a hunter breaks off, and why. Each is needed before its part is built; where none exists it is registered as an assumption with a range.
+**Not found yet:** (1 Jan 2027: the two papers that hold bite forces, Wroe et al. 2005 and Christiansen & Wroe 2007, could not be opened by the tools; only relative figures seen) bite force in newtons for the leopard, hyena and chimpanzee; force needed to break skin and bone; how long a throat hold takes to kill; infection rates of bites; how often a hunter breaks off, and why. Each is needed before its part is built; where none exists it is registered as an assumption with a range.
 
 ## The animals' lives: figures gathered so far
 - Baboons in Kenya rested 9.0 h a night (accelerometers, rest not proven sleep; excerpt). Here they sleep 3.8 h a day.
