@@ -8677,7 +8677,7 @@ inner clock (the two-process model: Borbely, Daan, Wirz-Justice & Deboer 2016). 
 | Killed by hunters (an ape-year) | 19 (0.45) | 16 (0.37) |
 | Leopard attacks an ape-year (Tai 0.30-0.60) | 1.2 | 0.9 |
 | Alive at day 360 | 31 | 30 |
-| Born, alive at the end | 5, 5 | 4, 2 |
+| Born in the year, alive at the end | 5, 5 | 4, 3 |
 
 **The guesses.** Attacks on day sleepers under 8: **wrong**, 16. Attacks in all between 50 and 75: right, 64. At least 31 alive: **wrong**, 30. Leopard attacks still over 0.60: right, 0.9.
 
