@@ -1,0 +1,4 @@
+body clock on days 20 asleep by hour 0:98% 1:99% 2:99% 3:99% 4:100% 5:99% 6:3% 7:0% 8:0% 9:0% 10:0% 11:0% 12:0% 13:1% 14:1% 15:4% 16:4% 17:3% 18:22% 19:61% 20:80% 21:85% 22:93% 23:97%
+hours asleep by day 7-18: 0.1 by night: 10.4 | day naps 21 median min 90 longest 90 | worn out 0 chosen 21 tiredness at start median 0.57
+body clock off days 20 asleep by hour 0:79% 1:66% 2:42% 3:33% 4:32% 5:36% 6:33% 7:34% 8:30% 9:26% 10:26% 11:24% 12:21% 13:21% 14:21% 15:21% 16:23% 17:23% 18:39% 19:62% 20:74% 21:81% 22:82% 23:81%
+hours asleep by day 7-18: 2.7 by night: 7.4 | day naps 135 median min 270 longest 450 | worn out 0 chosen 137 tiredness at start median 0.93
