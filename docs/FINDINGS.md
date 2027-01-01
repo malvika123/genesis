@@ -8690,6 +8690,25 @@ Nobody can take over nursing or feed an orphan here yet. Masa, 2 months old, was
 
 **Version.** small-game, `f41934e`, 1 Jan 2027. **Data.** `data/findings/519-body-clock/`.
 
+### 520. Why leopards reach them in trees: they sleep alone (1 Jan 2027)
+
+**The question.** In entry 519 31 attacks fell on apes asleep in trees and 9 were killed. Nothing was run anew; the year's records were set against the field.
+
+**What the model already weighs.** Whether the limb holds the hunter near enough, and whether the climb wakes the sleeper (only deep sleep does not). One that wakes ends the attack. So the 31 are those caught in
+deep sleep where the limb holds a hunter. The last step, a kill, is a fixed share (0.35 of a sleeper's 0.35, so 12%) with no source. 9 killed where 12% gives about 4: one chance in a hundred on its own, but the other five groups of attacks in
+the two years fit their chances, so luck is likely.
+
+**The record.** Busse 1980 (read; Moremi, Botswana) kept watch on baboon roosts: a leopard at the roost set off alarm barks from the whole troop, the baboons went to thin outer branches where the heavier cat stood near the trunk and could not
+follow, and it might go on for hours. Of five night attacks described, two ended in a kill. In 14 months in Kenya (Isbell et al. 2018, read in part) leopards took at least 0.02 of the baboons a year, mostly at night at their sleeping sites. Here hunters took 0.21 of the apes a year in trees.
+Bonobos at Wamba slept in groups about as large as their daytime parties, nests within 30 m of each other (abstract, 10.1002/ajp.20810).
+
+**What differs here.** In 27 of the 31 attacks no grown ape within a square was awake, and in 10 none was within 750 m at all. Nioa, the one grown ape with an hourly record, had nobody within 300 m in 68% of the night hours. Alone there is no one to bark.
+Two more things: 9 of the 31 attacks were by Megantereon and Dinofelis, which climb here by assumption only (contested; the test arm is `--ground-sabres`). And a leopard that is seen leaves at once here, while at the roosts it stayed: that makes our leopards gentler than the record, not harsher.
+
+**What follows.** Gather them by true causes first: calls across the distance toward evening, and whether an alarm wakes the others and sends them out along the limb by their own choice. Then let a seen leopard stay, as it does. The fixed last step goes when the real fight replaces it; no figure for it exists, since Busse saw no night kill happen.
+
+**Version.** small-game, `f41934e`, 1 Jan 2027. **Data.** `data/findings/519-body-clock/`, `data/findings/515-year/`.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
