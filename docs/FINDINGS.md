@@ -8655,6 +8655,41 @@ The globe keeps its 3-day year, and the page says so. A browser that had kept an
 
 **Version.** small-game, 1 Jan 2027. **Data.** The page itself.
 
+### 519. They had no inner clock, so they slept by day (1 Jan 2027)
+
+**The question.** In entry 515, 26 of 74 attacks fell on apes asleep by day, 22 of them with nobody awake beside. Why do they nap alone?
+
+**What was found.** Sleep followed tiredness alone. They had slept enough by about 3 a.m., woke in the dark, tired again and slept for hours by day. Real sleep is also held by an
+inner clock (the two-process model: Borbely, Daan, Wirz-Justice & Deboer 2016). A first idea, that a resting call was missing, was wrong: chimpanzees resting alone hardly give it.
+
+**The change (`--body-clock`).** At night the clock holds sleep until light; by day a nap ends with its sleep cycle. Pain, thirst, hunger and danger still wake them.
+
+**Measured alone, 20 days after the warm-up year (one band, no other animals).** Asleep at 4 a.m. 32% before, 100% after; by day 2.7 h before, 0.1 h after; by night 7.4 h before, 10.4 h after.
+
+**The year with hunters, against entry 515 (two bands, seed 11).** Entry 515 also lacked the fix of entry 516, so the clock is not the only difference.
+
+| | 515 | 519 |
+|---|---|---|
+| Attacks (an ape-year) | 74 (1.7) | 64 (1.5) |
+| On apes asleep by day, killed | 26, 8 | 16, 3 |
+| On apes asleep by night, killed | 15, 4 | 31, 9 |
+| On apes awake, killed | 33, 7 | 17, 4 |
+| Killed by hunters (an ape-year) | 19 (0.45) | 16 (0.37) |
+| Leopard attacks an ape-year (Tai 0.30-0.60) | 1.2 | 0.9 |
+| Alive at day 360 | 31 | 30 |
+| Born, alive at the end | 5, 5 | 4, 2 |
+
+**The guesses.** Attacks on day sleepers under 8: **wrong**, 16. Attacks in all between 50 and 75: right, 64. At least 31 alive: **wrong**, 30. Leopard attacks still over 0.60: right, 0.9.
+
+**What it means.** The sleep is nearer the record; survival did not change. The danger moved from day to night: attacks on night sleepers doubled, and all 31 of those apes were up in trees.
+Three fewer deaths by hunters in one world is within chance. The next question is why hunters reach so many sleepers in trees.
+
+**Still not explained.** 12 attacks still fell on apes asleep in full daylight (7 to 17 h). One nursing mother, Nioa, slept 18% of the daylight hours sampled in the year and had 7 of 100 energy when a
+leopard killed her; being woken by hunger at night may be the reason, not tested. Her son Kosaa, 10 months old, had been full of milk every day; he found her body, then ate fruit and roots for ten days beside others and starved.
+Nobody can take over nursing or feed an orphan here yet. Masa, 2 months old, was killed by a leopard, and three children of 4 to 7 died of thirst.
+
+**Version.** small-game, `f41934e`, 1 Jan 2027. **Data.** `data/findings/519-body-clock/`.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and
