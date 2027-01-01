@@ -572,6 +572,7 @@ function buildWorld(cfg) {
   SOC.densMul = cfg.densMul ?? 1; // all hunter densities times this (sensitivity; the extinct kinds' densities are assumptions)
   SOC.treeMin = cfg.treeMin ?? (cfg.realTrees ? TREES.minCover : 0.4); // the cover a square needs for a hominin to climb a tree in it. 0.4 had no source; with --real-trees a square can be climbed wherever it holds a tree (src/trees.js), as savanna chimpanzees nest in open woodland
   SOC.nestPull = cfg.nestPull ?? 1; // times the dusk pull to climb
+  SOC.bodyClock = cfg.bodyClock === true; // --body-clock (entry 519): an inner clock holds sleep through the dark; by day a nap ends with its cycle
   SOC.nightWakings = cfg.nightWakings === true; // --night-wakings (entry 455): a sleep cycle ends in a brief waking, eyes and ears open
   SOC.darkSight = cfg.darkSight === true; // --dark-sight (entry 456): how far an eye sees by the light and the size of the thing
   SOC.footsteps = cfg.footsteps === true; // --footsteps (entry 453): a stalker's last creep can be heard, by what lies underfoot

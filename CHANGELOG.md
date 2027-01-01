@@ -4,6 +4,7 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
+- An inner clock (`--body-clock`, entry 519): apes sleep through to dawn, and a day nap ends with its sleep cycle. Before, tiredness alone ruled: fewer than half slept at 4 in the morning and naps lasted 4.5 hours.
 - Fix: the valley page runs on the real year of 365 days, as every experiment does. It was still on the globe's 3-day year, so everyone there aged 122 times too fast (entry 518).
 - Fix: animals on land that slides into or out of view are named in the prey books (entry 517).
 - Fix: a child is calmed by its mother beside a hunter only if she has seen the hunter too (entry 516).

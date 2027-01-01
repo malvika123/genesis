@@ -656,6 +656,7 @@ function doingText(a) {
     (a.up && SOC.realTrees && a.inTree && typeof treeOf === 'function' && treeOf(a) ? ' (' + treeOf(a).heightM.toFixed(0) + ' m tall, ' + (a.hM || 0).toFixed(0) + ' m up, ' + (a.outM || 0).toFixed(1) + ' m out on a limb about ' + Math.round(100 * limbDiam(treeOf(a), a.outM || 0)) + ' cm thick)' : '') +
     (SOC.fallsCaused && a.up && a.inTree && typeof heldWhenSlack === 'function' ? (heldWhenSlack(a) ? ', sitting in the crotch against the trunk' : ', out on a single limb') : '') +
     (SOC.fallsCaused && a.asleep && typeof sleepStageOf === 'function' && sleepStageOf(a) ? ({ light: ', in light sleep', deep: ', in deep sleep', rem: ', dreaming, its muscles slack' })[sleepStageOf(a)] : '') +
+    (SOC.bodyClock && a.sp === 0 && a.asleep && a.sl <= 0.08 ? ', rested already: its inner clock keeps it asleep until light' : '') +
     (SOC.nightWakings && a.stirT !== undefined && tick - a.stirT <= 1 ? (a.asleep ? ', it lifted its head, looked and went back to sleep' : ', it has just woken') : '') +
     (SOC.duskNest && a.sp === 0 && !a.up && !a.asleep && duskK(a) > 0 && knows(a) ? (tree[i] >= SOC.treeMin ? ', dusk is falling: it wants to climb this tree for the night' : ', dusk is falling: it wants to reach the trees for the night') : '') +
     ', ' +

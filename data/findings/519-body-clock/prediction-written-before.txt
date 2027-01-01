@@ -1,0 +1,12 @@
+Entry 519, --body-clock. Written 1 Jan 2027 before any run with it. Seed 11, the small valley.
+
+What we compare with: wild orangutans nap on 41% of days, about 76 minutes in all, and longer after a short night (Ashbury et al. 2025, press release of the Max Planck Society);
+captive chimpanzees sleep 8.8 hours a night (Videan 2006, as cited in a search result); one sleep cycle is 86 minutes in chimpanzees (Freemon et al. 1971).
+Before (20 days, band alone, grown apes): 7.5 hours asleep by night, 2.4 by day, 42% asleep at 4 in the morning, a typical day nap 270 minutes.
+
+Guesses
+- At 4 in the morning over 75% are asleep (it was 42%).
+- Sleep by night 8.5 to 10.5 hours; sleep by day under 1 hour, that is under 10% of all sleep (it was 24%).
+- A typical day nap lasts 75 to 105 minutes, one sleep cycle.
+- With hunters, attacks on apes asleep by day fall by more than 50%; all attacks fall by less than 30%, since an awake ape alone is still attacked.
+What would prove it wrong: day sleep stays above 20% of all sleep, or naps stay over 3 hours: then something other than the clock makes them sleep by day.

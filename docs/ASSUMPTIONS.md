@@ -861,6 +861,17 @@ law for every kind: range = size of the thing x reach in that light, the light m
 | Size of the land's marks | 5 m (3-15) | ASSUMPTION |
 | **Not in it** | the shade under a crown at night; contrast; firelight (keeps the old rule); a hunter still goes at prey in the next square whether or not it has sensed it | gaps |
 
+## An inner clock for sleep (1 Jan 2027, entry 519, `--body-clock`)
+
+Sleep is ruled by tiredness and by an inner clock that works against tiredness by day and holds sleep at night, which joins it into one long sleep (the two-process model:
+Borbely, Daan, Wirz-Justice & Deboer 2016, abstract; Dijk 2026, PMC13287481, measured in people). No new number is used.
+
+| Assumption | In the model | What is known |
+|---|---|---|
+| The clock holds sleep through the dark | a rested sleeper sleeps on while it is dark where it lies, unless in pain, parched, starving, badly hurt or alarmed | the direction is measured in people; that an ape's clock follows local darkness so exactly is assumed |
+| By day the clock lets go | a day nap ends with its sleep cycle (86 minutes, measured in chimpanzees); then the ape chooses | wild orangutans nap about 76 minutes in all on the 41% of days they nap (Ashbury et al. 2025, press release; it does not say whether 76 is over all days). Ending at one cycle is assumed |
+| Hominins only | monkeys and the other animals keep the old rule | most monkeys also sleep by night: to do |
+
 ## Brief wakings in the night (29 Dec 2026, entry 455, `--night-wakings`)
 
 | What | Value | Evidence, and what is assumed |
