@@ -1,0 +1,17 @@
+Entry 521, written on 2 January 2027 before either run was started.
+
+What is run: the same valley, seed 11, two bands, hunters on, 90 days after the warm-up year, twice.
+  before - the code at commit 8d0b23c: an ape in the same square as another felt alone, loneliness took a week to fill, nobody called to find the others.
+  after  - the mended feeling of company, --need-company (27 waking hours to the full) and --far-call (out of touch: it may ask, others may answer, a voice draws it).
+
+Known before the runs: a first look of 12 days without hunters or warm-up (23 asking calls, 27 answers, the apes still close together). Nothing later than day 20 has been seen.
+
+My guesses for the third month (days 61-90), grown apes:
+- At midnight, grown apes with no other grown ape within 1 km: 30-50% before, under 25% after.
+- Loud calls of an awake grown ape: 0.1-0.2 an hour before, 0.25-0.6 after, which is still under 50% of what Issa males and Loango males give (1.91 and 1.21 an hour).
+- Of the asking calls, 60-90% are answered by somebody within half an hour (Loango: 76%).
+- Of those that asked, 25-60% have another grown ape within 250 m half an hour later (Loango: 68%).
+- The calls do not gather in the morning and late afternoon as the real ones do: no hour holds more than 10% of them.
+- Attacks by hunters over the 90 days: no clear change (within 30% of each other); there are too few in 90 days to tell.
+
+What would show I am wrong: the apes are as far apart at midnight in the third month as before, although they ask and are answered. Then it is not touch that they lack.

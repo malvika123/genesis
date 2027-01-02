@@ -8505,7 +8505,7 @@ The leopard is now not far from the record. The largest killer is a 200 kg cat t
 ### 506. Is there too little food, and are they choosy? (31 Dec 2026, in progress)
 
 **The owner:** "not enough food in valley for them?" and "are they being choosy and starving to get good food ... track what type of food do they like more".
-**Measured** (food.js, choosy.js; one band, seed 11, no other animals unless said).
+**Measured** (food.js, choosy.js; one band, seed 11, no hunters unless said).
 - *Food is there.* Within 3 km, in days of the band's need, day 30 against day 100: fruit 59 and 8.5; roots and young leaves 132 and 106. Fruit truly thins for about two months.
 - *They break even at best.* They swallow about 1,700 kcal a day against 1,510 for resting and moving, and grow thin (store 62 to 31).
 - *Small mouths are not the cause.* With the old mouths: 21 of 21 alive at day 110 against 19, and as thin (33 against 31 at day 100).
@@ -8517,7 +8517,7 @@ The leopard is now not far from the record. The largest killer is a 200 kg cat t
 **What we have and lack.** Have: fig, Grewia, marula, desert date, one kind of root (sedge corms pay more), young leaves, nuts, termites, meat, marrow, small animals. Baobab is written in the laws but grows nowhere in this valley. Lack: honey, eggs, flowers, seeds and pods, bark, pith as food, ants and larvae, and roots that differ in taste. Termites were not eaten once in 100 days: they stand last in the fixed list, and the extra pull of hunger leaves them out.
 
 **Which of our changes made the hunger worse? None on its own** (food.js; one band, the other animals; one run each, alive of 21 at day 110, store at day 100): all on 14 and 15; pull to home back at 1, 19 and 24; memory of 502 off, 16 and 16. All grew thin. 14 against 19 in single runs is too few to tell apart, so the pull stays where the range rule set it; it is not moved for survival.
-**Where the energy goes** (budget.js, no other animals, days 75-95): swallowed 1,654 kcal a day, spent about 1,770: effort 437 (248 in the fruit months), most of the rise from digging. Walking halves, from 16 to 8.5 squares a day.
+**Where the energy goes** (budget.js, no hunters, days 75-95): swallowed 1,654 kcal a day, spent about 1,770: effort 437 (248 in the fruit months), most of the rise from digging. Walking halves, from 16 to 8.5 squares a day.
 **A slip of mine.** The same table seemed to show 600 kcal a day going on calls. It was the number of calls, not their cost. Calls cost next to nothing.
 **What the valley does** (year-of-fruit.js, nobody eating): when the rains begin in May every kind of fruit falls together, from 421 to 124 on day 90. See entry 508.
 
@@ -8664,7 +8664,7 @@ inner clock (the two-process model: Borbely, Daan, Wirz-Justice & Deboer 2016). 
 
 **The change (`--body-clock`).** At night the clock holds sleep until light; by day a nap ends with its sleep cycle. Pain, thirst, hunger and danger still wake them.
 
-**Measured alone, 20 days after the warm-up year (one band, no other animals).** Asleep at 4 a.m. 32% before, 100% after; by day 2.7 h before, 0.1 h after; by night 7.4 h before, 10.4 h after.
+**Measured alone, 20 days after the warm-up year (one band, no hunters).** Asleep at 4 a.m. 32% before, 100% after; by day 2.7 h before, 0.1 h after; by night 7.4 h before, 10.4 h after.
 
 **The year with hunters, against entry 515 (two bands, seed 11).** Entry 515 also lacked the fix of entry 516, so the clock is not the only difference.
 
@@ -8710,6 +8710,82 @@ Two more things: 9 of the 31 attacks were by Megantereon and Dinofelis, which cl
 **What follows.** Gather them by true causes first: calls across the distance toward evening, and whether an alarm wakes the others and sends them out along the limb by their own choice. Then let a seen leopard stay, as it does. The fixed last step goes when the real fight replaces it; no figure for it exists, since Busse saw no night kill happen.
 
 **Version.** small-game, `f41934e`, 1 Jan 2027. **Data.** `data/findings/519-body-clock/`, `data/findings/515-year/`.
+
+### 521. Out of touch, they may now call and ask; it helps only a little, and here is why (2 Jan 2027)
+
+**The question.** Entry 520: after the first months most apes sleep with nobody near. Real ones call to find each other. Could ours?
+
+**Faults found first, and mended.** (1) An animal felt alone beside one of its own kind in the same 250 m square: the eye's list of squares starts at the next one. (2) Those born here see with raw eyes, and no label reaches their
+brain; but the feeling of company was read from the labels too, so a child born here could never feel company, nor come to want it, except its mother's. What they notice close by, by sound and smell, now reaches the feeling and nothing
+else. (3) A call in the air when the view of the valley shifted was deleted. (4) Loneliness took a week to fill, asleep or awake, with no source; people kept alone for 10 waking hours rated their wish for company 66 of 100
+(Tomova et al. 2020, a summary of the preprint was read), and with `--need-company` it fills in about 27 waking hours.
+
+**What was built.** `--far-call`: one that has neither seen nor heard its kind for a while is pulled to call and ask; one that hears may answer; a voice draws the one that asked. Whether, when and to whom is each ape's own choice. In the
+field: Loango males gave 1.21 loud calls an hour, a fifth of them asking; 267 of 352 were answered and 238 of 352 ended in joining, about 5 minutes later
+([Southern, Deschner & Pika 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12699367/), read).
+
+**Test.** Seed 11, two bands, hunters on, 90 days after the warm-up year, before and after. Guesses were written first.
+
+| | before | after |
+|---|---|---|
+| alive (of 50) | 49 | 47 |
+| attacks by hunters | 15 | 7 |
+| month 3, midnight: grown apes with no grown one within 1 km / within a square | 20% / 53% | 18% / 46% |
+| nearest grown ape; others within 360 m | 0.65 km; 1.8 | 0.59 km; 2.1 |
+| loud calls an awake hour, month 3 | males 0.30, females 0.04 | males 0.71, females 0.15 |
+| asked, months 1, 2, 3 | nobody can | 324, 767, 923 |
+| answered; joined within 2 hours | | 48, 54, 36%; 9, 4, 2% |
+
+**The guesses.** Right: under 25% alone within 1 km after (18%); no hour holds over 10% of the calls. Wrong: 30-50% alone before (20%); calls 0.25-0.6 an hour (males above it, females below); 60-90% answered; 25-60% joined; attacks within
+30% of each other (15 against 7, too few to read anything into).
+
+**So** calling brings them a little closer, far less than it does real ones. A second look (75 days, `data/findings/523-roost-hunt/with.txt`) shows why. When a grown ape asks by day the nearest grown one is already **2.1 km** away. In the next
+two hours it walks in 22% of the quarter hours and ends 0.3 km from where it was: no walker here can go faster than one square a step, 1 km an hour, where apes walk 3 to 4. And it asks so late because until then it still saw somebody: our
+eyes look through a kilometre of bush (entry 524).
+
+**How badly do they spread?** Less than feared. At Issa, a savanna like ours, nests stood in groups of 2.9 on average (SD 1.8, 332 groups, nests within 100 m: [Vink et al. 2020](https://researchonline.ljmu.ac.uk/id/eprint/12091/15/Vink2020_Article_ComparingMethodsForAssessingCh.pdf), read).
+Ours have about 3 within 360 m, itself included: a looser measure, so they are still more scattered than that, but sleeping in small groups is normal, and large sleeping groups are not the goal.
+
+**Corrections to earlier words.** The "ghost" alarm I spoke of was monkeys and approaching antelope. Entries 506-510 and 519 said "no other animals" where it was "no hunters". The 66 of 100 is a level; the rise over the ten hours may be only about 21 points.
+
+**After these runs** the distance an ape judges a voice to come from was mended (a voice 1 km off seemed over 5 km away): it now allows for spreading, air and leaves.
+
+**Version.** small-game, this commit. **Data.** `data/findings/521-far-call/`.
+
+### 522. A loud enough sound now wakes a sleeper (2 Jan 2027)
+
+**The fault.** No voice, however loud and near, ever woke anyone: a mother slept through her baby's cry in her arms, a band through an alarm beside it.
+
+**The law** (`--sound-wakes`). Any sound wakes any sleeper when it arrives loud enough above the faintest it could hear there awake: 30 dB in light or dreaming sleep, 45 in deep sleep, 55 for the young in any stage. All three come from people
+([Bruck & Thomas 2009](https://publications.iafss.org/publications/fss/9/403/view/fss_9-403.pdf), read): half of 12 young adults woke at 54 dB, all at 55 to 60; in deep sleep none of 24 woke to a low sound at 75; 94% of children slept on at 60. That apes
+and other animals are alike in this is an assumption. Woken by a scream, an alarm or a distress call it stays awake and chooses; by anything else it sinks back. An ape's alarm bark now also counts as a cue of danger to its own kind: only screams did.
+
+**What it did.** In 75 days the apes were stirred 5,625 times by thunder, about 1.5 times a night each, and 1,018 times by a cry. Real sleepers get used to a sound that keeps coming; ours do not yet (backlog).
+
+**Version.** small-game, this commit. **Data.** `data/findings/523-roost-hunt/with.txt`.
+
+### 523. A leopard at a sleeping tree no longer leaves because it was seen (2 Jan 2027)
+
+**The record.** By day a stalker that is seen gives up. At night at a sleeping site it does not: leopards at Moremi stayed by baboons for hours, once until sunrise, held one at a branch tip for two and a half hours, and killed in 3 of 6 attacks (one of the three at dusk, on or near the
+ground; entry 520 counted the five at night, with two kills), two of them at least an hour after they first came (Busse 1980, read). In Laikipia collared leopards came within 160 m of sleeping baboons on 18 of 1,253 group-nights and stayed a median of 90 minutes, 15 to 420
+([Bidner et al. 2018](https://laisbell.faculty.ucdavis.edu/wp-content/uploads/sites/741/2022/04/bidner_et_al_2018_ajp.pdf), read).
+
+**What was built** (`--roost-hunt`). Being seen matters to a hunter as far as the prey can get away. In the dark up a tree it cannot, so the leopard stays, tries again within the hour, and takes only what the limb lets it reach. One that only now
+finds it there moves first; one that knew and stayed within reach can be struck.
+
+**What it did,** 75 days after the warm-up year, seed 11, waking and leopard rules on against both off. No guess was written beforehand, so this is a look, not a test.
+
+| | with | without | record |
+|---|---|---|---|
+| leopard visits to squares with sleeping apes | 44, 2.2% of site-nights | 38, 1.9% | 1.4% of group-nights, by collared leopards only |
+| how long, median; longest; over an hour | 30 min; 195; 16% | 30 min; 105; 5% | 90 min; 420 |
+| tries in trees | 70 | 33 | |
+| attacks on apes; up a tree; killed | 15; 12; 0 | 5; 1; 0 | |
+
+**So** the leopard comes to one sleeping place about as often as real ones do. It still leaves sooner than they did. What differs most is that 47 grown apes sleep in about 26 separate squares, and each is a place to visit. The new rule makes the nights more
+dangerous, as it should if the record is right; it is kept because it is nearer the record, not because it helps.
+
+**Version.** small-game, this commit. **Data.** `data/findings/523-roost-hunt/`.
 
 ## Open questions (next tests)
 

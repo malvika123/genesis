@@ -444,6 +444,14 @@ function sim() {
       used('nightWakings:weighed');
       if (cycleEnded(a)) { stirs = true; a.asleep = false; a.stirT = tick; used('nightWakings'); }
     }
+    // --sound-wakes (entry 522): a sound loud enough at its ear for how deeply it sleeps wakes it, whoever or whatever made it. Before, only thunder, a blow or a kill
+    // above 85 dB woke anyone: no voice ever did, so a scream at a leopard in the tree left everyone beside the screamer asleep.
+    let woke = null;
+    if (SOC.soundWakes && a.asleep && a.sp !== 3) {
+      used('soundWakes:weighed');
+      woke = wokenBy(a);
+      if (woke) { stirs = true; a.asleep = false; a.stirT = tick; a.wokeT = tick; a.wokeBy = woke.alarm ? 'alarm bark' : woke.an !== undefined ? SND.animal[woke.an].n : ['cry', 'scream', 'voice'][woke.k] || woke.k; used('soundWakes'); if (globalThis.__SW) globalThis.__SW.push({ t: tick, a, by: a.wokeBy, from: woke.a }); }
+    }
     sense(a, a.xi, night);
     // --surprise (entry 420): an awake animal that sees a hunter remembers when (read by a stalking hunter: a spotted cat gives up)
     if (SOC.surprise && a.sp !== 2 && !a.asleep && hunterSeen(a.xi)) a.sawH = tick;
@@ -451,7 +459,7 @@ function sim() {
     const x = a.xi,
       own = a.sp === 3 ? 8 : a.sp === 1 ? 3 : a.sp === 0 ? 4 : 5;
     if (a.sp === 0 && (tick + a.id) % 4 === 0) tally(BASE, context(a));
-    let seeOwn = false;
+    let seeOwn = !!(a.besideOwn || (a.raw && a.nearOwn)); // one beside it is company too; raw eyes give no labels, so what is noticed near by sound and smell (entry 521)
     for (let s = 0; s < 8; s++) if (x[s * NCH + own] > 0) seeOwn = true;
     if (seeOwn) {
       if (!a.metAny) {
@@ -466,7 +474,8 @@ function sim() {
         // --company (entry 160): it remembers where, roughly, it last saw its own kind: the nearest sector the eye reported, at the nearness it reported
         let bs = -1,
           bv = 0;
-        for (let s = 0; s < 8; s++) if (x[s * NCH + own] > bv) (bv = x[s * NCH + own]), (bs = s);
+        if (a.besideOwn) { a.cx = a.x; a.cy = a.y; } // here (entry 521)
+        else for (let s = 0; s < 8; s++) if (x[s * NCH + own] > bv) (bv = x[s * NCH + own]), (bs = s);
         if (bs >= 0) {
           const d = (1 - bv) * (Math.max(1.5, a.g.v) + 1),
             L = Math.hypot(MV[bs][0], MV[bs][1]);
@@ -494,12 +503,14 @@ function sim() {
       }
       a.bond = Math.min(1, a.bond + 0.004); // the habit of company is kept up by seeing its own kind, as before
       if (ease >= 1) a.lo = Math.max(0, a.lo - 0.05);
-      else { const lo0 = a.lo; a.lo = Math.min(a.bond, a.lo + 0.0015 * a.bond * (1 - ease)); if (globalThis.__CK) { globalThis.__CK.far++; if (a.lo >= lo0) globalThis.__CK.notEased++; } } // seen only far off: loneliness still grows, more slowly the nearer they are (__CK: diagnostics for the test)
+      else { const lo0 = a.lo; a.lo = Math.min(a.bond, a.lo + loneK(a) * a.bond * (1 - ease)); if (globalThis.__CK) { globalThis.__CK.far++; if (a.lo >= lo0) globalThis.__CK.notEased++; } } // seen only far off: loneliness still grows, more slowly the nearer they are (__CK: diagnostics for the test)
     } else {
       a.bond = Math.max(0, a.bond - 0.0002);
-      a.lo = Math.min(a.bond, a.lo + 0.0015 * a.bond);
+      a.lo = Math.min(a.bond, a.lo + loneK(a) * a.bond);
     }
-    let fam = 0;
+    // --far-call (entry 521): in touch means seeing one of its kind, having one beside it, or hearing one's voice
+    if (SOC.farCall && a.sp === 0 && (seeOwn || a.hvT === tick || a.touchT === undefined)) a.touchT = tick;
+    let fam = a.besideFam ? 1 : a.raw ? a.nearFam || 0 : 0; // in its own square, or in its arms (entry 521)
     for (let s = 0; s < 8; s++) fam = Math.max(fam, x[s * NCH + 7]);
     a.pr = a.kid && !a.kid.gone && a.kid.age < S.mat ? fam : 0;
     if (a.pr > 0.5) a.bonus[7] += a.sex ? 0.01 : 0.005;
@@ -654,6 +665,27 @@ function sim() {
           r = Math.max(2, Math.round(a.g.v)),
           kidAway = kid && (kid.dead || kid.gone || Math.abs(dxw(kid.x - a.x)) > r || Math.abs(kid.y - a.y) > r);
         if ((young ? a.mom && !atBodyOf(a, a.mom) : kidAway && !atBodyOf(a, kid))) { RFV[1] += 4 * Math.min(1, a.miss / 0.6); used('contactCall'); }
+      }
+      // --far-call (entry 521): one that has neither seen nor heard any of its kind for a while is pulled to call out and ask; one that hears somebody ask is pulled to answer.
+      // Chimpanzee males give such asking calls, wait and look about them, more in small parties and with their favourite partner away; three in four were answered (Southern,
+      // Deschner & Pika 2025). Baboon females bark when apart from the group, and answer mostly when apart themselves (Cheney, Seyfarth & Palombit 1996). Weaned apes only: a lost
+      // infant has its cry. How strongly each is pulled is its own inborn sociability (g.so). Nothing says when in the day, nor who must answer. The voice is its own to use.
+      if (SOC.farCall && a.age >= S.mat * S.wn) {
+        used('farCall:weighed');
+        const co = LAWS.company;
+        a.outFor = seeOwn ? 0 : ((tick - a.touchT) * 24) / DAY;
+        if (a.outFor > 0) RFV[3] += LV(co.callPull) * (a.g.so ?? 1) * Math.min(1, a.outFor / LV(co.outHours));
+        if (a.askedT === tick) { RFV[3] += LV(co.answerPull) * (a.g.so ?? 1); used('farCall:askedOf'); }
+        // and the voice it heard draws it, if it asked or is lonely, until it sees somebody, gets there and finds nobody, or has walked long enough
+        if (a.vcT !== undefined) {
+          const dx = dxw(a.vcX - a.x), dy = a.vcY - a.y, L0 = Math.hypot(dx, dy), hrs = (t) => ((tick - t) * 24) / DAY;
+          if (seeOwn || L0 < 1 || hrs(a.vcT) > LV(co.voiceHours)) a.vcT = undefined;
+          else {
+            const w = LV(co.goPull) * (a.g.so ?? 1) * Math.max(a.lo, a.askT !== undefined && hrs(a.askT) <= LV(co.voiceHours) ? 1 : 0);
+            for (let s = 0; s < 8; s++) RF[s] += (w * (MV[s][0] * dx + MV[s][1] * dy)) / (L0 * Math.hypot(MV[s][0], MV[s][1]));
+            if (w > 0) { a.goVoice = tick; used('farCall:goes'); }
+          }
+        }
       }
       // --alarm-call (entry 421): an inborn pull to call out at a hunter in sight. Chimpanzees give loud alarm barks and 'SOS' screams on
       // finding a deadly ambush threat such as a leopard (Crockford et al. 2012, Curr Biol 22:142-146, p. 142, the owner's PDF), and the form of
@@ -971,9 +1003,9 @@ function sim() {
     if ((SOC.surprise || SOC.alarmCall) && a.sp === 2 && a.S.stalk && !a.asleep) {
       if (SOC.surprise) used('surprise:weighed');
       if (a.spotT !== undefined && tick - a.spotT <= 4) {
-        const dx = dxw(a.x - a.spotX), dy = a.y - a.spotY, L0 = Math.hypot(dx, dy);
-        RF[A_ATK] -= 3;
-        if (L0 > 0) for (let s = 0; s < 8; s++) RF[s] += (3 * (MV[s][0] * dx + MV[s][1] * dy)) / (Math.hypot(MV[s][0], MV[s][1]) * L0);
+        const dx = dxw(a.x - a.spotX), dy = a.y - a.spotY, L0 = Math.hypot(dx, dy), k = 3 * (a.spotK ?? 1); // --roost-hunt: as strong as the chance that what saw it gets away
+        RF[A_ATK] -= k;
+        if (L0 > 0) for (let s = 0; s < 8; s++) RF[s] += (k * (MV[s][0] * dx + MV[s][1] * dy)) / (Math.hypot(MV[s][0], MV[s][1]) * L0);
       }
     }
     const thr = SOC.chargeRetreat && a.sp === 2 && a.threatT !== undefined && tick - a.threatT <= 4 ? a.threat || 0 : 0;
@@ -1056,8 +1088,8 @@ function sim() {
         RF[s] +=
           k *
           ((kn ? 1.4 * wet * x[s * NCH + 12] : 0) + // --founders-know: where cover is, is knowledge
-            1.2 * chill * x[s * NCH + 7] +
-            0.8 * chill * (kin ? kin[s] : x[s * NCH + own]) -
+            1.2 * chill * (a.besideFam ? 0 : x[s * NCH + 7]) + // those it wants near are already here: no pull to leave them for others (entry 521)
+            0.8 * chill * (kin ? kin[s] : a.besideOwn ? 0 : x[s * NCH + own]) -
             1.5 * x[s * NCH + 2]);
       const here = idx(a.x, a.y);
       // apes settle for the night up a tree: under a big one, a pull to climb it first
@@ -1090,6 +1122,7 @@ function sim() {
         for (let s = 0; s < 8 && wNear < 1; s++) wNear = Math.max(wNear, x[s * NCH]);
         if (wNear > 0.3) RF[A_SLEEP] += LV(LAWS.illness.waterCampPull) * k * wNear;
       }
+      if (a.besideOwn) safe = 1; // company in its own square (entry 521); an infant in her arms makes nobody safer
       for (let s = 0; s < 8 && !safe; s++) if (x[s * NCH + 7] > 0.6 || (kin ? kin[s] : x[s * NCH + own]) > 0.6) safe = 1;
       RF[A_SLEEP] += safe ? 2 * k : 0;
       if (water[here] && !river[here] && !iced(here)) RF[A_SLEEP] -= 6;
@@ -1258,7 +1291,7 @@ function sim() {
               L = Math.hypot(dx, dy) || 1;
             for (let s = 0; s < 8; s++) RF[s] += (k * (MV[s][0] * dx + MV[s][1] * dy)) / (L * Math.hypot(MV[s][0], MV[s][1]));
           }
-        } else for (let s = 0; s < 8; s++) RF[s] += 1.5 * x[s * NCH + 4];
+        } else if (!a.besideOwn) for (let s = 0; s < 8; s++) RF[s] += 1.5 * x[s * NCH + 4];
         // --nest-share (entry 411): closeness includes height. A child not yet weaned shares its mother's night nest: chimpanzees build their
         // first nests in play at 8-12 months but make their own night nests only after weaning at 3-5 years (wild immature chimpanzee nest
         // studies, Am J Primatol 2025; gorillas likewise nest with the mother until about 3). So when its mother is up a tree in its own square
@@ -1387,10 +1420,10 @@ function sim() {
     // --night-wakings: with nothing alarming seen, heard or felt, a body still short of sleep sinks back (the same bodily rule as the line above, so the
     // same sleep goes on, its cycles too). If it saw a hunter, was hurt or heard a scream, it stays awake and what it does is its own brain's choice.
     if (stirs) {
-      const alarmed = dangerCue(a), NW = globalThis.__NW;
+      const alarmed = dangerCue(a) || (woke && (woke.k === 1 || woke.an === 2 || woke.an === 3)), NW = woke ? null : globalThis.__NW; // woken by a scream, an alarm or a distress call, of any kind. __NW counts the wakings of the sleep cycle only; those by a sound are in __SW
       if (NW) { NW.stirs = (NW.stirs || 0) + 1; if (alarmed) { NW.alarmed = (NW.alarmed || 0) + 1; if (hunterSeen(x)) NW.saw = (NW.saw || 0) + 1; NW['act' + act] = (NW['act' + act] || 0) + 1; } }
-      if (alarmed) { used('nightWakings:alarmed'); if (hunterSeen(x)) a.ev[0] = 'it woke for a moment on day ' + dn + ' and saw a hunter'; }
-      else if ((clocked ? night : a.sl > 0.08) && a.painA < 0.3 && a.painW < 0.3 && a.hp > 40 && !(SOC.needWakes && (a.e < 20 || a.w < 20))) { act = A_SLEEP; a.asleep = true; }
+      if (alarmed) { used(woke ? 'soundWakes:alarmed' : 'nightWakings:alarmed'); if (a.ev && hunterSeen(x)) a.ev[0] = 'it woke for a moment on day ' + dn + ' and saw a hunter'; }
+      else if ((clocked ? night : a.sl > 0.08) && a.painA < 0.3 && a.painW < 0.3 && a.hp > 40 && !(SOC.needWakes && a.sp === 0 && (a.e < 20 || a.w < 20))) { act = A_SLEEP; a.asleep = true; }
     }
     if (wade && act === A_SLEEP) act = A_STAY; // no sleeping standing in a lake or the sea
     if (SOC.duskNest && a.sp === 0 && ERA === 'hominin' && SOC.trees && a.age >= a.S.mat * a.S.wn && knows(a)) {
@@ -1618,7 +1651,12 @@ function sim() {
       // Its loudness and pitch are the scream's (an assumption). Without this split, hunters learned that any scream meant a seized ape, and
       // came to the alarm (entry 421: a hunter within three squares 26% of the time against 9%).
       if (SOC.alarmCall && k === 1 && hunterSeen(a.xi) && (a.painA || 0) <= 0.5) CALLS.push({ x: a.x, y: a.y, an: 2, a, t: tick, L: SND.voice[1].L, f: SND.voice[1].f, alarm: 1 });
-      else CALLS.push({ x: a.x, y: a.y, k, a, t: tick, L: SND.voice[k].L, f: SND.voice[k].f, w, word, p: pitchOf(a) });
+      else {
+        const ask = SOC.farCall && k === 2 && a.outFor > 0 && a.age >= S.mat * S.wn ? 1 : 0; // --far-call: a call from one out of touch asks who is there (chimpanzees: then they wait and look about)
+        CALLS.push({ x: a.x, y: a.y, k, a, t: tick, L: SND.voice[k].L, f: SND.voice[k].f, w, word, p: pitchOf(a), ask });
+        if (ask) { a.askT = tick; used('farCall'); if (globalThis.__FC) globalThis.__FC.push({ t: tick, a, x: a.x, y: a.y }); }
+        else if (SOC.farCall && k === 2 && a.askedT === tick) { a.ansT = tick; used('farCall:answers'); }
+      }
       let st = k < 2 ? SNDSTAT[k] : WSTAT.get(word);
       if (!st) {
         st = { n: 0, pred: 0, food: 0, kin: 0, alone: 0, hungry: 0, hurt: 0, hear: 0, come: 0, flee: 0, answer: 0, who: new Set(), first: tick };
@@ -2570,7 +2608,8 @@ function sim() {
         used('alarmCall:weighed');
         for (const c of HEARD)
           if (c.an === 2 && !c.seized && c.a !== a && Math.abs(dxw(c.x - a.x)) <= 1 && Math.abs(c.y - a.y) <= 1) { // any alarm call: an ape's bark or a plant-eater's snort
-            a.spotT = tick; a.spotX = c.x; a.spotY = c.y; a.alarmedT = tick; used('alarmCall:deterred');
+            if (seenBy(a, c.a && !c.a.dead ? c.a : null, c.x, c.y) < 0.5) continue; // --roost-hunt: barked at from a tree in the dark, it stays
+            a.alarmedT = tick; used('alarmCall:deterred');
             if (globalThis.__ALM) globalThis.__ALM.deterred = (globalThis.__ALM.deterred || 0) + 1;
             break;
           }
@@ -2579,7 +2618,7 @@ function sim() {
       // every body in reach, so a cat took a carried infant off a sleeping mother's belly at the easy rate and left her untouched: 10 of the
       // 11 tries at children under 4 on seed 11 were at infants being carried. The tree case already met the mother first (below); now the
       // ground does too: the hunter meets the mother, with the infant on her.
-      const canTake = (o) => !(a.sp === 2 && o.sp === 0 && carried(o)) && Math.abs(dxw(o.x - a.x)) <= 1 && Math.abs(o.y - a.y) <= 1 && edible(a, o) && (!o.up || climbs(a)) && !(a.alarmedT === tick && !o.asleep) && !(spotted(o) && ((a.spotT = tick), (a.spotX = o.x), (a.spotY = o.y), used('surprise'), globalThis.__SUR && (globalThis.__SUR[o.sp === 0 ? 'hom' : 'other'] = (globalThis.__SUR[o.sp === 0 ? 'hom' : 'other'] || 0) + 1), true)) && !(SOC.passFix && a.sp === 2 && o.sp === 0 && tick < (a.homCd || 0)) && !(SOC.noBigAtk && a.sp === 0 && o.sp === 1 && o.S.mass && preyKg(o) > SOC.maxPreyKg);
+      const canTake = (o) => !(a.sp === 2 && o.sp === 0 && carried(o)) && Math.abs(dxw(o.x - a.x)) <= 1 && Math.abs(o.y - a.y) <= 1 && edible(a, o) && (!o.up || climbs(a)) && !(a.alarmedT === tick && !o.asleep) && !(spotted(o) && seenBy(a, o, o.x, o.y) >= 0.5 && (used('surprise'), globalThis.__SUR && (globalThis.__SUR[o.sp === 0 ? 'hom' : 'other'] = (globalThis.__SUR[o.sp === 0 ? 'hom' : 'other'] || 0) + 1), true)) && !(SOC.passFix && a.sp === 2 && o.sp === 0 && tick < (a.homCd || 0)) && !(SOC.noBigAtk && a.sp === 0 && o.sp === 1 && o.S.mass && preyKg(o) > SOC.maxPreyKg);
       let t = null;
       if (SOC.fairPick) {
         used('fairPick');
@@ -2676,6 +2715,8 @@ function sim() {
           // wake from; in light or dreaming sleep the claws on bark and the tree moving wake it (LAWS.sleepStage). Woken, it has seen the
           // hunter, and a stalker that has been seen gives up (--surprise); where it sits is where it chose to sit.
           const fcW = SOC.fallsCaused, stg = fcW ? sleepStageOf(who) : null;
+          const knew = !who.asleep && who.sawH !== undefined && tick - who.sawH <= 2, held = getsAway(who) < 0.5; // --roost-hunt: did it know before this step, and is it held in its tree by the dark?
+          if (held) { used('roostHunt'); for (const o of [who, ck]) if (o) { o.inTreeT = tick; o.inTreeBy = a.S.n; } }
           if (t.asleep && (fcW ? stg !== 'deep' : rnd() < LV(LAWS.inTree.wake))) {
             for (const o of [t, who, ck]) if (o) ((o.asleep = false), (o.sawH = tick));
             used('realTrees:woke');
@@ -2693,14 +2734,16 @@ function sim() {
             used('realTrees:outOfReach');
             if (TS) TS.outOfReach = (TS.outOfReach || 0) + 1;
             t.ev[0] = 'a ' + a.S.n.toLowerCase() + ' climbed its tree on day ' + dn + ' but the limb would not hold it near enough (' + R.ox.toFixed(1) + ' m out; it got to ' + R.hx.toFixed(1) + ' m)';
-            if (SOC.passFix) a.homCd = tick + SOC.passCd; else a.kcd = SOC.passCd;
+            if (held) a.kcd = 4; // --roost-hunt: it may try again in an hour (Busse 1980: attacks went on for hours, two kills at least an hour after the first)
+            else if (SOC.passFix) a.homCd = tick + SOC.passCd; else a.kcd = SOC.passCd;
             t = null;
-          } else if (SOC.surprise && a.S.stalk && who.sawH === tick && !who.asleep) { // whoever holds the limb has seen it: the infant asleep on her is not left to it
+          } else if (SOC.surprise && a.S.stalk && who.sawH === tick && !who.asleep && (!held || !knew)) { // whoever holds the limb has seen it: the infant asleep on her is not left to it
             used('surprise');
             if (TS) TS.detected = (TS.detected || 0) + 1;
-            a.spotT = tick; a.spotX = t.x; a.spotY = t.y;
+            if (held) { a.kcd = 1; used('roostHunt:found'); if (TS) TS.warned = (TS.warned || 0) + 1; } // it has only now found out: what it does next is its own move, and the hunter comes on after it
+            else seenBy(a, t, t.x, t.y);
             t = null;
-          } else if (TS) TS.reached = (TS.reached || 0) + 1;
+          } else if (TS) { TS.reached = (TS.reached || 0) + 1; if (held && knew) TS.stillThere = (TS.stillThere || 0) + 1; } // it knew, had its move, and sits within reach
         }
       }
       // --footsteps (entry 453): a stalker creeps the last metres to its prey on the ground (to about 5 m before the rush: Stander et al.
@@ -2719,7 +2762,7 @@ function sim() {
           t.sawH = tick;
           if (FS) { FS.heard = (FS.heard || 0) + 1; if (woke) FS.woke = (FS.woke || 0) + 1; }
           if (t.ev) t.ev[0] = (woke ? 'it woke to' : 'it heard') + ' a ' + a.S.n.toLowerCase() + ' creeping close on day ' + dn + ' and saw it';
-          if (SOC.surprise) { used('surprise'); a.spotT = tick; a.spotX = t.x; a.spotY = t.y; t = null; if (FS) FS.gaveUp = (FS.gaveUp || 0) + 1; }
+          if (SOC.surprise) { used('surprise'); seenBy(a, t, t.x, t.y); t = null; if (FS) FS.gaveUp = (FS.gaveUp || 0) + 1; }
         }
       }
       // Hunters take primates less than their share of the available prey (Hayward et al. prey-preference papers: leopard 2.8% of kills against 5.1% of prey, ratio 0.55; spotted hyena 0.75% against 26.1%, ratio 0.03): a try at a hominin is dropped with chance 1 - homAvoid (--hom-avoid)
@@ -2784,7 +2827,7 @@ function sim() {
                 : (t.sp === 0 ? (t.asleep || t.age < T.mat * T.wn ? SOC.atkHomEasy : SOC.atkHom) : t.asleep || t.age < T.mat * T.wn ? SOC.atkEasy : SOC.atkP) * Math.min(1, odds) * (t.up ? 0.35 : 1) * (bigRule === 'soft' && over > 1 ? over ** -SOC.bigK : 1) * (SOC.huntRecord && a.sp === 2 && t.sp !== 0 ? huntWin(a) : 1);
         if (SOC.huntRecord && a.sp === 2) huntEffort(a);
         const hit = rnd() < pc;
-        if (!hit && SOC.cleanMiss && a.sp === 2 && t.sp === 0) a.homCd = tick + SOC.passCd; // --clean-miss (entry 474): a failed attack ends the meeting; the record's outcomes are per meeting (Boesch 1991), and 5 of its 6 wounded were not finished off
+        if (!hit && SOC.cleanMiss && a.sp === 2 && t.sp === 0) a.homCd = tick + (getsAway(t) < 0.5 ? 4 : SOC.passCd); // --roost-hunt: in a tree in the dark it goes on trying. --clean-miss (entry 474): a failed attack ends the meeting; the record's outcomes are per meeting (Boesch 1991), and 5 of its 6 wounded were not finished off
         if (pkc) { pkc.pc = +pc.toFixed(3); pkc.res = hit ? 'killed outright' : 'missed'; } // diagnostics only (entry 406)
         if (globalThis.__ENC && a.sp === 2 && t.sp === 0) { const e = globalThis.__ENC[a.id + ':' + t.id + ':' + ((tick / DAY) | 0)]; if (e) { e.tried++; if (hit) e.killed = 1; } }
         if (hit) {
@@ -2849,7 +2892,7 @@ function sim() {
           t.asleep = false;
           t.sawH = tick;
           learnSight(t, 5, 0.15);
-          if (SOC.surprise && a.S.stalk) { a.spotT = tick; a.spotX = t.x; a.spotY = t.y; }
+          if (SOC.surprise && a.S.stalk) seenBy(a, t, t.x, t.y);
           t.ev[0] = 'a ' + a.S.n.toLowerCase() + ' sprang at it and missed on day ' + dn;
           if (pkc) pkc.res = 'missed, unhurt'; // diagnostics only
         } else if (t.sp !== 3 && !tooBig) {
@@ -3992,6 +4035,16 @@ const noCap = (a) => a.sp === 0 && !SOC.peopleCap;
 // Without the switch every hand is 1. Evidence for the size of dx is split (Alba et al. 2003 human-like thumb; Rolian et al. 2013 between gorilla and human; docs/design/hands.md).
 const dexOf = (a) => (SOC.dexterity && a.g && a.g.dx !== undefined ? a.g.dx : 1);
 // a hunter in sight (or heard close by), from the senses
+// How much lonelier a step alone makes it. The old figure (0.0015 a step, no source) took 7 days and nights to the full, and rose in sleep too.
+// --need-company (entry 521): over waking hours, as measured in people (LAWS.company.fullHours); asleep nothing is felt.
+const loneK = (a) => (SOC.needCompany && a.sp === 0 ? (used('needCompany'), a.asleep ? 0 : 24 / (LV(LAWS.company.fullHours) * DAY)) : 0.0015);
+// --roost-hunt (entry 523): how well an animal that has seen a hunter can get away, 0 to 1. A stalker that is seen gives up because its prey is then gone (FitzGibbon 1994:
+// gazelles by day). Up a tree an ape or a monkey gets away as well as it sees to leap; in the dark it cannot, and there leopards do not rely on surprise: they kept at baboon
+// roosts for hours, sometimes all night, two kills coming an hour or more after the first attack, and never attacked by day (Busse 1980). Near sleeping baboons collared leopards
+// stayed 90 minutes (median of 18, 15-420), near empty sites 30 (Bidner et al. 2018). What it can take is then a matter of reach: how far out the ape has gone (treeReach).
+const getsAway = (o) => (SOC.roostHunt && o && o.up ? (used('roostHunt:weighed'), seeK(lightAt(o.x, o.y))) : 1);
+// a stalker knows that it has been seen: when, where from, and how likely that one is to get away
+function seenBy(h, o, x, y) { const g = getsAway(o); h.spotT = tick; h.spotX = x; h.spotY = y; h.spotK = g; return g; }
 const hunterSeen = (x) => {
   for (let s = 0; s < 8; s++) if (x[s * NCH + 5] > 0.1) return true;
   return false;
@@ -4070,7 +4123,7 @@ function fixedHabit(a) {
 function d1(x, y, cx, cy) { return Math.abs(x - cx) <= 1 && Math.abs(y - cy) <= 1; }
 const leafy = (a, i) => a.sp === 0 && SOC.leaves && a.S.leaf > 0 && tree[i] > (SOC.coverCut > 0 ? SOC.coverCut : 0.3) && !water[i] && (!SOC.youngLeaves || YL[i] > 0.05);
 // treeMin: the cover a square needs to have a tree to sleep up (0.4 was set for the globe's 3 km squares, where it means a forest); nestPull: how strongly dusk pulls an ape up it (both: docs/design/tree-nests.md)
-const SOC = { bodyClock: false, mounds: false, emptyBelly: false, proteinHunger: false, foodKinds: false, foodChoice: false, fruitSeasons: false, fireLine: false, youngBody: false, apeMemory: false, foundersRange: false, huntRecord: false, walkOut: false, expect: false, comeDown: false, birthSex: false, founderMix: false, herdsSpread: false, thirstDraws: false, hunterHeat: false, seeHerds: false, restOwn: false, ownSquare: false, lifeFirst: false, looksToMother: false, sightFrightens: false, cleanMiss: false, fearFades: false, foundersWater: false, emptyPatch: false, thirstJourney: false, viableBirth: false, thirstFast: false, stomachVolume: false, smallGame: false, slipCatch: false, stayByKill: 0, walkIn: false, darkSight: false, nightWakings: false, giveUp: false, hungerLaw: false, maleRank: false, rankPrime: 0.2, coerce: false, coerceRate: 0.5, coercePat: 1, coerceYears: 2.5, lawsMask: 1023, laws: false, materials: false, soiling: false, parasites: false, sandStreams: 0, sandDays: 120, waterRoots: 0, middayLog: false, urine: false, infantPull: 0, lightningReal: false, lightIgn: 0.01, earsAll: false, treeHoleL: 0, leafSeason: false, fecesNet: false, cgDensity: 2, ears: false, waterStrength: 0, waterLasting: false, waterTrust: 0, waterRecall: 0, feces: 0, noises: false, strikeSound: false, homGut: 0, homGutShare: 0.05, foodWaterKind: false, springs: 0, treeHoles: 0, waterPlaces: 0, waterMemDays: 0, waterHear: 0, croc: 0, crocShare: 0, crocSeed: 0, sedgeRate: 0, oneVoice: false, mateReady: 0, bodyReserve: 0, founderNursing: false, coverCut: 0, digNet: false, drinkLitres: false, diurnal: 0, passFix: false, mateHunger: false, mateCredit: false, giveHandful: false, starveSlow: 0, adaptiveReward: false, smallPreySense: false, bodyHeat: false, sunHeat: 0, waterCool: 6, actPhys: false, palRest: 0, meatSame: false, foodWater: 0, workHeat: 0, confront: false, aversionDays: 0, passCd: 4, homTry: 1, valleyPrey: false, kidPull: 1, noBigAtk: false, treeMin: 0.4, nestPull: 1, valleySpeed: 1, openValley: false, dexterity: false, dexMean: 0.75, homAvoid: false, atkHom: 0.6, atkHomEasy: 0.9, realDens: false, densMul: 1, densZone: 1, densTau: 5, extraN: 2, extraHerdN: 2, youngLeaves: false, ylRate: 0.03, ylRed: 0.6, colourEye: false, tasteK: 0, termites: false, moundDens: 1, termRate: 0.05, termVal: 120, bodyModel: false, bodySpread: 0.08, growFloor: 0.2, catchUp: 0.3, growEnd: 16, protW: 1, effRef: 400, musShareF: 0.37, musShareM: 0.45, musGain: 0.0007, musLoss: 0.003, ledger: false, fullBrakeOn: true, fullBrake: 12, atkP: 0.6, atkEasy: 0.9, fruitCal: true, fruitHang: 1 / 12, mutP: 0.2, mutStep: 0.3, wireMutP: 0.03, wireMutSd: 0.4, digAct: true, preyFlight: true, campFix: true, cutAct: true, cutKg: 0.75, fleshOnly: true, fleshShare: 0.5, rotBySize: true, marrowKg: true, marrowFrac: 0.0025, marrowKcal: 7860, stickHumid: true, brandByDry: true, fireNatural: true, rotByKg: true, homMeatKg: true, biteBareKg: 0.25, biteFlakeKg: 0.75, meatKcal: 1140, herdYoung: true, youngShare: 0.25, forestPrey: 1000, meatMemory: true, keepKill: true, homStrikeKg: true, huntPull: true, atkFixed: 0.25, gut: true, gutShare: 0.25, digestH: 24, mealSleep: 2, preyMap: false, preyLevel: 5000, buffShare: 0.5, preyRegrow: 0.3, preyZone: 1, preyRule: 'soft', bigK: 2, preyMaxX: 1, smallPrey: true, maxPreyKg: 15, marrow: true, marrowShare: 0.15, marrowVal: 110, digStick: 0.55, digFlake: 0.4, digStone: 0.3, digBare: 0.15, sedges: true, sedgeCap: 0.5, africanNuts: true, rootVal: 80, voiceGenes: true, fireMaking: true, founderElders: 0.12, brainCost: true, brainF: 0.1, carry: true, carryAge: 2, walkE: true, walkJ: 4, pal: 1.7, growBodies: true, massF: 30, massM: 42, swimLearn: true, swimDeep: 0.02, swimShallow: 0.004, swimWatch: false, homFish: false, huntP: 0.25, flakeP: 0.05, cutFlake: 0.35, cutBare: 0.12, hairy: true, hardNuts: true, nutP0: 0.02, nutCeil: 0.83, nutG: 1 - Math.pow(0.2, 1 / 500), copyNuts: true, fireWatch: false, copying: true, copyByResult: true, copySeq: true, copyClose: true, copyWorked: true, backReplay: true, calmValue: true, grassPull: false, disease: true, diseaseRate: 1 / 7, cycleChance: true, conceive: 0.2, nearPrey: true, preyRadius: 8, rescue: true, rescueRate: 1, rescueBelow: 4, newMating: true, maleWaitH: 1, vicarGene: true, peopleCap: false, apeCare: true, refeed: true, refeedAt: 20, momPull: true, needEye: false, babyNoAttack: true, watchWho: false, watchWhat: false, noPathCopy: false, noVoiceCopy: false, honestHurt: false, watchSuccess: false, watchSteps: 2, peerHi: 0.5, peerLo: 0.19, peerTool: 3, peerMom: 3, copyThin: 0, cycle: true, mood: true, oneMove: true, temper: true, pcare: true, hungerFirst: true, hungerK: 6, practice: false, flight: true, kleiber: true, grassEye: false, loss: true, resume: 74 / 365, lust: 2, leaves: true, vic: true, pick: true, sound: true, calls: true, modern: false, home: true, earth: false, care: true, shelter: true, shield: false, trees: true },
+const SOC = { roostHunt: false, soundWakes: false, needCompany: false, farCall: false, bodyClock: false, mounds: false, emptyBelly: false, proteinHunger: false, foodKinds: false, foodChoice: false, fruitSeasons: false, fireLine: false, youngBody: false, apeMemory: false, foundersRange: false, huntRecord: false, walkOut: false, expect: false, comeDown: false, birthSex: false, founderMix: false, herdsSpread: false, thirstDraws: false, hunterHeat: false, seeHerds: false, restOwn: false, ownSquare: false, lifeFirst: false, looksToMother: false, sightFrightens: false, cleanMiss: false, fearFades: false, foundersWater: false, emptyPatch: false, thirstJourney: false, viableBirth: false, thirstFast: false, stomachVolume: false, smallGame: false, slipCatch: false, stayByKill: 0, walkIn: false, darkSight: false, nightWakings: false, giveUp: false, hungerLaw: false, maleRank: false, rankPrime: 0.2, coerce: false, coerceRate: 0.5, coercePat: 1, coerceYears: 2.5, lawsMask: 1023, laws: false, materials: false, soiling: false, parasites: false, sandStreams: 0, sandDays: 120, waterRoots: 0, middayLog: false, urine: false, infantPull: 0, lightningReal: false, lightIgn: 0.01, earsAll: false, treeHoleL: 0, leafSeason: false, fecesNet: false, cgDensity: 2, ears: false, waterStrength: 0, waterLasting: false, waterTrust: 0, waterRecall: 0, feces: 0, noises: false, strikeSound: false, homGut: 0, homGutShare: 0.05, foodWaterKind: false, springs: 0, treeHoles: 0, waterPlaces: 0, waterMemDays: 0, waterHear: 0, croc: 0, crocShare: 0, crocSeed: 0, sedgeRate: 0, oneVoice: false, mateReady: 0, bodyReserve: 0, founderNursing: false, coverCut: 0, digNet: false, drinkLitres: false, diurnal: 0, passFix: false, mateHunger: false, mateCredit: false, giveHandful: false, starveSlow: 0, adaptiveReward: false, smallPreySense: false, bodyHeat: false, sunHeat: 0, waterCool: 6, actPhys: false, palRest: 0, meatSame: false, foodWater: 0, workHeat: 0, confront: false, aversionDays: 0, passCd: 4, homTry: 1, valleyPrey: false, kidPull: 1, noBigAtk: false, treeMin: 0.4, nestPull: 1, valleySpeed: 1, openValley: false, dexterity: false, dexMean: 0.75, homAvoid: false, atkHom: 0.6, atkHomEasy: 0.9, realDens: false, densMul: 1, densZone: 1, densTau: 5, extraN: 2, extraHerdN: 2, youngLeaves: false, ylRate: 0.03, ylRed: 0.6, colourEye: false, tasteK: 0, termites: false, moundDens: 1, termRate: 0.05, termVal: 120, bodyModel: false, bodySpread: 0.08, growFloor: 0.2, catchUp: 0.3, growEnd: 16, protW: 1, effRef: 400, musShareF: 0.37, musShareM: 0.45, musGain: 0.0007, musLoss: 0.003, ledger: false, fullBrakeOn: true, fullBrake: 12, atkP: 0.6, atkEasy: 0.9, fruitCal: true, fruitHang: 1 / 12, mutP: 0.2, mutStep: 0.3, wireMutP: 0.03, wireMutSd: 0.4, digAct: true, preyFlight: true, campFix: true, cutAct: true, cutKg: 0.75, fleshOnly: true, fleshShare: 0.5, rotBySize: true, marrowKg: true, marrowFrac: 0.0025, marrowKcal: 7860, stickHumid: true, brandByDry: true, fireNatural: true, rotByKg: true, homMeatKg: true, biteBareKg: 0.25, biteFlakeKg: 0.75, meatKcal: 1140, herdYoung: true, youngShare: 0.25, forestPrey: 1000, meatMemory: true, keepKill: true, homStrikeKg: true, huntPull: true, atkFixed: 0.25, gut: true, gutShare: 0.25, digestH: 24, mealSleep: 2, preyMap: false, preyLevel: 5000, buffShare: 0.5, preyRegrow: 0.3, preyZone: 1, preyRule: 'soft', bigK: 2, preyMaxX: 1, smallPrey: true, maxPreyKg: 15, marrow: true, marrowShare: 0.15, marrowVal: 110, digStick: 0.55, digFlake: 0.4, digStone: 0.3, digBare: 0.15, sedges: true, sedgeCap: 0.5, africanNuts: true, rootVal: 80, voiceGenes: true, fireMaking: true, founderElders: 0.12, brainCost: true, brainF: 0.1, carry: true, carryAge: 2, walkE: true, walkJ: 4, pal: 1.7, growBodies: true, massF: 30, massM: 42, swimLearn: true, swimDeep: 0.02, swimShallow: 0.004, swimWatch: false, homFish: false, huntP: 0.25, flakeP: 0.05, cutFlake: 0.35, cutBare: 0.12, hairy: true, hardNuts: true, nutP0: 0.02, nutCeil: 0.83, nutG: 1 - Math.pow(0.2, 1 / 500), copyNuts: true, fireWatch: false, copying: true, copyByResult: true, copySeq: true, copyClose: true, copyWorked: true, backReplay: true, calmValue: true, grassPull: false, disease: true, diseaseRate: 1 / 7, cycleChance: true, conceive: 0.2, nearPrey: true, preyRadius: 8, rescue: true, rescueRate: 1, rescueBelow: 4, newMating: true, maleWaitH: 1, vicarGene: true, peopleCap: false, apeCare: true, refeed: true, refeedAt: 20, momPull: true, needEye: false, babyNoAttack: true, watchWho: false, watchWhat: false, noPathCopy: false, noVoiceCopy: false, honestHurt: false, watchSuccess: false, watchSteps: 2, peerHi: 0.5, peerLo: 0.19, peerTool: 3, peerMom: 3, copyThin: 0, cycle: true, mood: true, oneMove: true, temper: true, pcare: true, hungerFirst: true, hungerK: 6, practice: false, flight: true, kleiber: true, grassEye: false, loss: true, resume: 74 / 365, lust: 2, leaves: true, vic: true, pick: true, sound: true, calls: true, modern: false, home: true, earth: false, care: true, shelter: true, shield: false, trees: true },
   OUCH = [],
   PREPARED = { bitten: 1, killed: 1, prey: 0.9, fire: 1, fall: 1, drowned: 1, berries: 1, meat: 1, lightning: 0.6, wounds: 0.5, snake: 1 }, // snake (entry 303): primates are prepared to fear snakes from one sight of another's fear (Mineka)
   OUCHW = {
@@ -4264,7 +4317,7 @@ function traceGain(a, gain) {
 // sight, a bite or blow from one, or another's scream heard. Its strength is the fear felt there at its worst. What it then does near that
 // place is its own choice; the shying away is the same inborn escape as from a hunter in sight, weighed by its fear (below).
 function dangerCue(a) {
-  return hunterSeen(a.xi) || (tick - (a.hurtT ?? -9) <= 1 && (a.hurtK === 'bitten' || a.hurtK === 'hunter')) || a.heardK === 1;
+  return hunterSeen(a.xi) || (tick - (a.hurtT ?? -9) <= 1 && (a.hurtK === 'bitten' || a.hurtK === 'hunter')) || a.heardK === 1 || a.heardAlarm === tick;
 }
 function dangerNote(a) {
   if (!SOC.dangerPlaces || a.sp !== 0 || a.asleep && !(tick - (a.hurtT ?? -9) <= 1)) return;
@@ -4595,13 +4648,33 @@ function hearStrike(a) {
 // (Davis 1984), thunder included. Thunder does not carry by spreading alone: past about 16 km by day, about 25 km on a still night, the
 // air bends it up and away (an acoustic shadow; NOAA: usually heard to about 16 km; Met Office: rarely beyond 20 km). The head turns
 // toward the sound that stands out most above its floor.
+// Thunder is bent up and away past a distance; anything else reaches as far as the sound physics takes it.
+const inShadow = (c, a, dKm) => c.k === 'thunder' && dKm > (isNightAt(a.x) ? (LW('sound') ? LV(LAWS.rate.thunderNightKm) : 25) : LW('sound') ? LV(LAWS.rate.thunderDayKm) : 16);
+// --sound-wakes (entry 522): the loudest sound of the last step that wakes this sleeper, or null. One law for every sound and every sleeping animal: how far it stands out above
+// the faintest sound that ear could pick out awake there (its own threshold at that pitch, or wind and rain), against how deeply it sleeps and whether it is grown.
+// A young one in arms and the one that carries it are an arm's length apart, not the width of a square.
+function wokenBy(a) {
+  const Z = LAWS.sleepStage, need = LV(a.age < a.S.mat ? Z.wakeYoungDb : sleepStageOf(a) === 'deep' ? Z.wakeDeepDb : Z.wakeLightDb), j = idx(a.x, a.y), K = sqKm();
+  let best = null, most = 0;
+  for (const list of [HEARD, STRIKEHEARD])
+    for (const c of list) {
+      if (c.a === a) continue;
+      const held = c.a && ((c.a.mom === a && carried(c.a)) || (a.mom === c.a && carried(a))), dKm = Math.max(K / 6, Math.hypot(dxw(c.x - a.x), c.y - a.y) * K),
+        fl = SOC.ears ? hearFloor(a.sp, j, c.f) : ambient(j) - (HEARBETTER[a.sp] || 0);
+      if (!held && c.L - 20 * Math.log10(dKm * 1000) - fl < need) continue; // distance alone has made it too faint
+      if (inShadow(c, a, dKm)) continue;
+      const over = (held ? c.L : received(c, a.x, a.y)) - fl;
+      if (over >= need && over > most) { most = over; best = c; }
+    }
+  return best;
+}
 function hearAll(a) {
-  const j = idx(a.x, a.y), K = sqKm(), night = isNightAt(a.x);
+  const j = idx(a.x, a.y), K = sqKm();
   let best = 0, bs = null, startled = false;
   for (const c of STRIKEHEARD) {
     if (c.a === a) continue;
     const dx = dxw(c.x - a.x), dy = c.y - a.y, dKm = Math.hypot(dx, dy) * K;
-    if (c.k === 'thunder' ? dKm > (night ? (LW('sound') ? LV(LAWS.rate.thunderNightKm) : 25) : LW('sound') ? LV(LAWS.rate.thunderDayKm) : 16) : c.L - 20 * Math.log10(Math.max(1, dKm * 1000)) < -10) continue; // shadow; or too faint even for the best ear
+    if (c.k === 'thunder' ? inShadow(c, a, dKm) : c.L - 20 * Math.log10(Math.max(1, dKm * 1000)) < -10) continue; // shadow; or too faint even for the best ear
     const L = received(c, a.x, a.y), over = L - hearFloor(a.sp, j, c.f);
     if (over <= 0) continue;
     if (globalThis.__SS) { const Q = globalThis.__SS, p = a.sp ? 'sp' + a.sp + '_' : ''; Q[p + 'heard'] = (Q[p + 'heard'] || 0) + 1; Q[p + 'heard_' + c.k] = (Q[p + 'heard_' + c.k] || 0) + 1; }

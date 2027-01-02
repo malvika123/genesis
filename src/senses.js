@@ -307,6 +307,7 @@ function sense(a, x, night) {
     VIEW[s] = look || diff <= S.fov / 2 + 22.5 ? 1 : 0;
   }
   if (a === sel) a.view = [];
+  a.besideOwn = a.besideFam = a.nearOwn = a.nearFam = 0; // who is beside it, and who within two squares (entry 521, below)
   for (let k = 0; k < OFF.length; k++) {
     const [dx, dy, d, s] = OFF[k];
     if (d > r) break;
@@ -412,6 +413,10 @@ function sense(a, x, night) {
         const seen = seenLand && (dk < 0 || (used('darkSight:weighed'), d <= darkReach(S, lookSizeM(o), dk)));
         if (seenLand && !seen) used('darkSight');
         if (!seen && LW('senses') && d >= 1 && !(o.k === a.k && o.sp === a.sp)) continue;
+        if (near && o.k === a.k && o.sp === a.sp && !o.gone) { // entry 521
+          if (o.age >= o.S.mat * (o.S.wn || 0)) a.nearOwn = 1;
+          if ((o === a.kid || o === a.mom || o.mom === a) && a.nearFam < cl) a.nearFam = cl;
+        }
         // anyone among thick trees is harder to spot
         // --still-hidden (entry 411): a creature that is not travelling (not walking, attacking or climbing) is harder to see than one on the
         // move - for every eye and every creature: a leopard lying in ambush and an ape that freezes alike. Motion gives prey away to predators,
@@ -448,6 +453,19 @@ function sense(a, x, night) {
         if (o.hand === 4 && x[b + 15] < cl * 0.6) x[b + 15] = cl * 0.6; // someone carrying fire
       }
   }
+  // BUG FIXED 1 Jan 2027 (entry 521): WHO IS BESIDE IT. The eye's list of squares starts at the next one, so since the first version one of its own kind in
+  // an animal's own 250 m was not company at all: two apes side by side each grew lonelier, a mother felt the nearness of her child only from 250 m off, and a
+  // sleepy one was drawn away from those beside it. Its own kind within two squares was already noticed unseen and asleep (by sound and smell, above), so the
+  // same holds here. Kept apart from the eight directions, since there is nowhere to go: it is there. An infant is family, not company: the field
+  // counts a party without infants (juveniles, subadults and adults: Crunchant et al. 2021).
+  // Those born here see with raw eyes (retina, below, empties the eight directions), and the wish for company starts only from company noticed: so a child born here
+  // could never come to want anyone. What is noticed within two squares by sound and smell is kept for the feeling (a.nearOwn, a.nearFam); no label reaches its brain.
+  if (G[here0])
+    for (const o of G[here0]) {
+      if (o === a || o.dead || o.gone || o.k !== a.k || o.sp !== a.sp) continue;
+      if (o === a.kid || o === a.mom || o.mom === a) a.besideFam = 1;
+      if (o.age >= o.S.mat * (o.S.wn || 0)) a.besideOwn = 1;
+    }
   // --own-square (entry 479): what shares its own square. The eye's list of squares starts at the next one, so a hunter in an ape's own 250 m was seen by nobody's eyes,
   // while one farther off was. Awake, it now sees it by the same rules (cover, lying still, the light, harmless kinds it knows); the place inside the square is not
   // kept, so it is taken to be on the side it came in from or, if it did not come in just now, on a side fixed for the pair.

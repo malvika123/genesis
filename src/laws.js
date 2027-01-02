@@ -905,6 +905,40 @@ const LAWS = (() => {
   // to go next is not given. Field tests back the direction of the rule better than its exact numbers (Nonacs 2001 review), so the
   // strengths below are assumptions, run at both ends. Probe 8 (entry 403): starving apes dug one square of roots until they died,
   // with fruit 1-8 km away.
+  // --need-company, --far-call (entry 521): the wish for company, and the voice that finds it
+  const company = {
+    fullHours: v(
+      27,
+      'waking hours alone from content to as lonely as it can be. People kept alone for 10 waking hours rated their wish for company 66 of 100 (SD 25, n = 40: Tomova et al. 2020, a summary of the preprint was read; where they began was not in it). If they began at nothing, full takes 15 h; worked back from their test figure (t = 5.35) the rise was about 21 points, so 48 h; the default is the geometric middle. That an ape of 2.5 Ma is like people in this is an ASSUMPTION',
+      15,
+      48
+    ),
+    outHours: v(
+      1,
+      'ASSUMPTION: how long without seeing or hearing any of its kind until the wish to call is at its full. Grown males at Loango gave a loud call about every 50 minutes (1.21 an hour: Southern, Deschner & Pika 2025), so silence longer than that is out of the ordinary',
+      0.25,
+      4
+    ),
+    callPull: v(
+      4,
+      'ASSUMPTION: the pull to call out when it has lost touch with its kind: the strength a lost young one already has (--contact-call). Chimpanzee males call to ask who is about more in small parties and with their favourite partner away (Southern et al. 2025); baboon females bark when apart from the group (Cheney, Seyfarth & Palombit 1996)',
+      2,
+      6
+    ),
+    answerPull: v(
+      4,
+      'ASSUMPTION: the pull to answer one heard asking: the same strength. 267 of 352 asking calls at Loango were answered (Southern et al. 2025); how many could have answered was not given',
+      2,
+      6
+    ),
+    goPull: v(
+      3,
+      'ASSUMPTION: the pull toward a voice of its own kind for one that asked, or is lonely: the strength of the pull of a mother to a cry, already in the world. At Loango 238 of 352 who asked were together with another within half an hour, after 5 minutes on average (Southern et al. 2025)',
+      1,
+      6
+    ),
+    voiceHours: v(2, 'ASSUMPTION: how long it keeps toward the place a voice came from, when it hears no more and finds nobody; walking 1 km takes about an hour here', 0.5, 6),
+  };
   const forage = {
     habitatDays: v(
       2,
@@ -962,6 +996,10 @@ const LAWS = (() => {
     cycleMin: v(86, 'minutes from the start of one sleep cycle to the next in chimpanzees (86, and 85 from one REM onset to the next: Freemon et al. 1971, two companion papers; measured on 2-3 captive animals)', 75, 100),
     remShare: v(0.23, 'share of each cycle in dreaming (REM) sleep, when the muscles go slack: 23% (Freemon, McNew & Adey 1971), 19.3% in the companion paper', 0.19, 0.25),
     deepShare: v(0.25, 'share of each cycle in deep (slow-wave, stages 3-4) sleep, the stage hardest to wake from: 15% + 10% (Freemon, McNew & Adey 1971). Waking is hardest in slow-wave sleep; stage 2 and REM are about equal (Zeitlin; a 2010 study of tonic and phasic REM, J Sleep Res 19:400). ASSUMPTION: every cycle has the same make-up; in life deep sleep comes early in the night and REM late', 0.2, 0.3),
+    // --sound-wakes (entry 522): how much louder than the faintest sound it could hear awake a sound must be to wake a sleeper. All of it is from people; that apes and other animals are alike in this is an ASSUMPTION
+    wakeLightDb: v(30, 'in light or dreaming sleep: in quiet wild country (25 dB) this is 55 dB at the ear. Half of 12 young adults woke at 54 dB, all of 10 at 55, all of 16 at 60, 80% of 8 at 60 (alarm studies reviewed by Bruck & Thomas 2009, read); in day sleepers about 35 dB above the waking threshold, and about 15 dB less in the stage 2 of people asleep at night (Bonnet & Johnson 1978, search excerpt): so 20 to 35, and the default lies between. Dreaming sleep is mostly as light as stage 2 (Ermis et al. 2010, abstract)', 20, 40),
+    wakeDeepDb: v(45, 'in deep sleep: 70 dB at the ear in quiet country. Of 24 young adults none slept through a low sound at 75 dB, of 14 who called themselves deep sleepers 14% slept through a voice at 75 (Bruck & Thomas 2009, read)', 35, 55),
+    wakeYoungDb: v(55, 'the young, in any stage of sleep: 80 dB in quiet country. 94% of children of 6-15 years did not reliably wake at 60 dB, and at 89 dB all but 3.5% woke to a voice (Bruck & Thomas 2009, read); in children the stages do not differ (Busby et al. 1994, abstract)', 45, 65),
   };
   const nest = {
     startLux: v(
@@ -995,7 +1033,7 @@ const LAWS = (() => {
       1
     )
   };
-  const ALL = { hunt, young, liking, termites, fireLine, memory, mind, phys, fall, fruitKinds: FRUITKINDS, rootKinds: ROOTKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness, attract, light, nest, inTree, smallGame, sleepStage, strike, herds, hunterHeat, fright, birth, hunger, forage };
+  const ALL = { company, hunt, young, liking, termites, fireLine, memory, mind, phys, fall, fruitKinds: FRUITKINDS, rootKinds: ROOTKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness, attract, light, nest, inTree, smallGame, sleepStage, strike, herds, hunterHeat, fright, birth, hunger, forage };
   // A sensitivity run may set an unknown inside its own range before the laws are frozen (entry 432): globalThis.__LAWSET = { 'inTree.wake': 0 }.
   // Outside its range, or on a number that is not a law entry, it refuses. Frozen afterwards, as always. Normal runs and the page never set it.
   const LS = typeof globalThis !== 'undefined' && globalThis.__LAWSET;

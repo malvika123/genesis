@@ -4,6 +4,14 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
+- A leopard at a sleeping tree in the dark is not put off by being seen (`--roost-hunt`, entry 523): an ape up a tree at night cannot get away, so the leopard stays and tries again, and takes only what it can reach. An ape that has just found it there moves first. By day, or on the ground, a stalker that is seen gives up as before. The page says when a hunter is up an ape's tree.
+- A sound wakes a sleeper when it is loud enough at its ear (`--sound-wakes`, entry 522): a scream or an alarm bark close by wakes the grown apes beside it, a child sleeps through more, a baby's cry in her arms wakes its mother. Before, no voice ever woke anyone. The page says what woke it.
+- Fix: an ape's alarm bark counts as a cue of danger to its own kind, as a scream does (entry 522).
+- An ape out of touch may call and ask who is there (`--far-call`, entry 521); those who hear may answer, and the voice draws it. Each of these is its own choice. The page says who is asking, answering or going to a voice.
+- The wish for company grows over waking hours alone (`--need-company`, entry 521), not over a week, and not in sleep.
+- Fix: an animal beside one of its own kind, in the same square, no longer feels alone; a mother feels her child near in her own arms, not only from 250 m off (entry 521).
+- Fix: those born here see with raw eyes, and so could never feel company or come to want it, except a mother's. What they notice close by, by sound and smell, now reaches the feeling; no label reaches the brain (entry 521).
+- Fix: a call or a blow in the air when the view of the valley shifts moves with the land; it used to be dropped (entry 521).
 - An inner clock (`--body-clock`, entry 519): apes sleep through to dawn, and a day nap ends with its sleep cycle. Before, tiredness alone ruled: fewer than half slept at 4 in the morning and naps lasted 4.5 hours.
 - Fix: the valley page runs on the real year of 365 days, as every experiment does. It was still on the globe's 3-day year, so everyone there aged 122 times too fast (entry 518).
 - Fix: animals on land that slides into or out of view are named in the prey books (entry 517).

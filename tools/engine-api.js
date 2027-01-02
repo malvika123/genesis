@@ -13,6 +13,7 @@ return {
   idx, inb, dxw, isNightAt, tempAt, cellTemp, updateClimate, iced, liquid, growth, coldOf, heatOf, W, H,
   forest: () => ({ tree, fruit, fkind, tcap, meanTemp, cover, YL }),
   laws: () => LAWS,
+  call: (a, k) => CALLS.push({ x: a.x, y: a.y, k, a, t: tick, L: SND.voice[k].L, f: SND.voice[k].f, w: k === 2 ? wordOf(VG.map(() => 0)) : null, word: SAYN[k], p: pitchOf(a) }), // tests only: this creature makes this sound now (entry 522)
   darkReach: (S, m, L) => darkReach(S, m, L), lookSizeM: (o) => lookSizeM(o), // --dark-sight (entry 456)
   sightShare: (S, X, Y, night) => sightShare(S, X, Y, night),
   stepDbAt: (i) => stepDbAt(i), stepOver: (o) => stepOver(o), // --footsteps (entry 453)

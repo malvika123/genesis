@@ -155,10 +155,21 @@ function passCalls() {
 }
 // Hearing: the loudest of each sound within earshot, and which way it came from. Remembers the
 // loudest sound of all, to see how the hearer responds to it.
+// How far off a voice of known loudness seems, km, to one that hears it at L dB at square j: the distance at which spreading, this air and leaves like those around the
+// hearer would have dulled it so much. (ASSUMPTION: an animal judges by the country it knows. Judged by spreading alone, a voice 1 km off seemed over 5 km away.)
+function howFarKm(c, L, j) {
+  const rh = typeof HUM !== 'undefined' && HUM ? clamp(HUM[j] / capacity(cellT(j)), 0.05, 1) : 0.5, air = absorb(c.f, rh), leaf = cover(j) * (c.f < 400 ? 0.03 : 0.05);
+  let lo = 0.01, hi = 15;
+  for (let i = 0; i < 18; i++) {
+    const d = Math.sqrt(lo * hi);
+    if (c.L - 20 * Math.log10(d * 1000) - air * d - leaf * Math.min(200, d * 1000) > L) lo = d; else hi = d;
+  }
+  return hi;
+}
 function hear(a, x) {
   a.heardK = -1;
   a.heardW = null;
-  let best = 0;
+  let best = 0, vL = -1e9;
   const j = idx(a.x, a.y),
     floor = ambient(j) - (HEARBETTER[a.sp] || 0);
   for (const c of HEARD) {
@@ -185,7 +196,19 @@ function hear(a, x) {
         a.heardWord = c.word; // what was really said (for the statistics)
       }
     }
+    if (c.alarm && c.a && c.a.k === a.k) a.heardAlarm = tick; // the alarm bark of its own kind (fix, entry 522: since barks were parted from screams in entry 421, only a scream still counted as a cue of danger)
     if (c.an !== undefined) continue; // animals' calls: heard, but not counted as speech
+    // --far-call (entry 521): a voice of its own kind (a scream apart, which means danger) tells it that somebody is there, and where: the bearing is heard well; how far is
+    // judged by how faint a voice of known loudness has become in country like that around the hearer (howFarKm).
+    if (SOC.farCall && a.sp === 0 && !a.asleep && c.k !== 1 && c.a && c.a.sp === 0) {
+      a.hvT = tick;
+      if (c.ask) a.askedT = tick;
+      if (d && L > vL) {
+        vL = L;
+        const far = clamp(howFarKm(c, L, j) / sqKm(), 1, R);
+        a.vcX = a.x + (dx / d) * far; a.vcY = a.y + (dy / d) * far; a.vcT = tick;
+      }
+    }
     if (q > best) {
       best = q;
       a.heardK = c.k;
@@ -198,8 +221,8 @@ function context(a) {
   const x = a.xi;
   let pred = 0,
     food = x[HB],
-    kin = 0,
-    others = 0;
+    kin = a.besideFam ? 1 : 0, // in its own square counts (entry 521)
+    others = a.besideOwn ? 1 : 0;
   for (let s = 0; s < 8; s++) {
     pred = Math.max(pred, x[s * NCH + 5]);
     food = Math.max(food, x[s * NCH + 1]);

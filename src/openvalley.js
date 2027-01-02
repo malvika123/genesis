@@ -212,7 +212,7 @@ function shiftWindowInner(dx, dy) {
     }
     // every place it holds in mind moves with the land; danger places and where it last saw company were forgotten here (entry 493)
     for (const m of [a.mw, a.mf, a.hf, a.bef, ...(a.tr || []), ...(a.wp || []), ...(a.td || [])]) if (m) ((m.x -= dx), (m.y -= dy));
-    for (const [u, v] of [['cx', 'cy'], ['hurtX', 'hurtY'], ['spotX', 'spotY']]) if (a[u] !== undefined) ((a[u] -= dx), (a[v] -= dy));
+    for (const [u, v] of [['cx', 'cy'], ['hurtX', 'hurtY'], ['spotX', 'spotY'], ['vcX', 'vcY']]) if (a[u] !== undefined) ((a[u] -= dx), (a[v] -= dy));
     if (!inside(a) || (SOC.walkIn && a.sp === 2 && offLand(a.x, a.y))) { a.left = true; if (SOC.walkIn && a.sp === 2) CROSSED.out[a.k] = (CROSSED.out[a.k] || 0) + 1; }
   }
   ag = ag.filter((a) => !a.left || ((a.left = false), false));
@@ -228,9 +228,8 @@ function shiftWindowInner(dx, dy) {
   if (pstat && PREYSTAT === pstat) pstat.window += preyTotal() - prey0; // fix, 1 Jan 2027 (entry 517): animals on land that left view, or came into it, are named, not lost from the books
   for (const s of STORMS) ((s.x -= dx), (s.y -= dy));
   if (BANDAT) BANDAT = [BANDAT[0] - dx, BANDAT[1] - dy];
-  CALLS.length = 0;
-  OUCH.length = 0;
-  STRIKES.length = 0;
+  // what was just called, hit or cried out is still in the air and in sight: it moves with the land (entry 521; until now it was dropped, and the sound of a kill kept its old place)
+  for (const L of [CALLS, OUCH, STRIKES, STRIKESND]) for (const c of L) if (c.x !== undefined) ((c.x -= dx), (c.y -= dy));
   OVSHIFTS++;
   // --hunters-walk-in: the land that has just come into view already had its hunters on it, as it had its trees and herds
   if (SOC.walkIn) {

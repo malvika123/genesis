@@ -644,9 +644,16 @@ function doingText(a) {
   const call =
     (a.voice > 0 && a.saidT === tick ? (a.voice === 3 ? ', saying “' : ', calling “') + a.word + '”' : '') +
     (a.ptT !== undefined && tick - a.ptT <= 1 && a.pt >= 0 ? ', pointing ' + CP[a.pt] : '');
+  // --far-call (entry 521): out of touch with its kind; asking, answering, going to a voice
+  const outH = SOC.farCall && a.sp === 0 && !a.asleep && a.touchT !== undefined ? ((tick - a.touchT) * 24) / DAY : 0,
+    touch = !SOC.farCall || a.sp !== 0 ? '' :
+      (a.askT === tick ? ', calling to ask who is there' : a.ansT === tick ? ', answering one that called' : '') +
+      (a.goVoice !== undefined && tick - a.goVoice <= 1 && a.vcT !== undefined ? ', drawn to a voice it heard to the ' + dirTo(a, { x: a.vcX, y: a.vcY }) : '') +
+      (outH >= 1 ? ', no sight or sound of its own kind for ' + (outH < 48 ? Math.round(outH) + (Math.round(outH) === 1 ? ' hour' : ' hours') : Math.round(outH / 24) + ' days') : '');
   return (
     now +
     call +
+    touch +
     (SOC.expect && a.puz > 0.3 ? ', puzzled: ' + (a.puzLess ? ['it walks, but the ground does not go by', 'it feeds, but nothing goes down', 'it drinks, but its thirst does not ease', 'its hand does not come away as it expected', 'it climbs, but gets nowhere', 'what used to hurt does not'][a.puzW] : ['it is moving, and did not expect to', 'it got food where it expected none', 'it got water where it expected none', 'something changed in its hand', 'it is suddenly higher or lower', 'it hurts, and never did before'][a.puzW]) : '') +
     (SOC.youngBody && a.sp === 0 && legsOf(a) < 1 ? ', so young that alone it could eat at ' + Math.round(100 * mouthOf(a)) + '% of a grown ape\'s pace and walk at ' + Math.round(100 * legsOf(a)) + '%' : '') +
     (SOC.apeMemory && a.tr && a.tr.length ? ', remembers ' + a.tr.length + (a.tr.length === 1 ? ' place' : ' places') + ' to feed' + ((n) => (n ? ' (' + n + ' it lately found empty)' : ''))(a.tr.filter((o) => nothingThere(o) > 0.5).length) : '') +
@@ -656,8 +663,9 @@ function doingText(a) {
     (a.up && SOC.realTrees && a.inTree && typeof treeOf === 'function' && treeOf(a) ? ' (' + treeOf(a).heightM.toFixed(0) + ' m tall, ' + (a.hM || 0).toFixed(0) + ' m up, ' + (a.outM || 0).toFixed(1) + ' m out on a limb about ' + Math.round(100 * limbDiam(treeOf(a), a.outM || 0)) + ' cm thick)' : '') +
     (SOC.fallsCaused && a.up && a.inTree && typeof heldWhenSlack === 'function' ? (heldWhenSlack(a) ? ', sitting in the crotch against the trunk' : ', out on a single limb') : '') +
     (SOC.fallsCaused && a.asleep && typeof sleepStageOf === 'function' && sleepStageOf(a) ? ({ light: ', in light sleep', deep: ', in deep sleep', rem: ', dreaming, its muscles slack' })[sleepStageOf(a)] : '') +
+    (SOC.roostHunt && a.up && a.inTreeT !== undefined && tick - a.inTreeT <= 4 ? ', a ' + String(a.inTreeBy || 'hunter').toLowerCase() + ' has come up its tree and has not left' : '') + // --roost-hunt (entry 523)
     (SOC.bodyClock && a.sp === 0 && a.asleep && a.sl <= 0.08 ? ', rested already: its inner clock keeps it asleep until light' : '') +
-    (SOC.nightWakings && a.stirT !== undefined && tick - a.stirT <= 1 ? (a.asleep ? ', it lifted its head, looked and went back to sleep' : ', it has just woken') : '') +
+    (SOC.nightWakings && a.stirT !== undefined && tick - a.stirT <= 1 ? (a.wokeT === a.stirT ? ', woken by ' + ({ cry: 'a cry', scream: 'a scream', voice: 'a voice', 'alarm bark': 'an alarm bark', 'alarm snort': 'an animal\'s alarm', 'distress call': 'an animal\'s distress call', howl: 'a far-off whoop', roar: 'a roar', thunder: 'thunder', kill: 'the noise of a kill', stone: 'the knock of a stone' }[a.wokeBy] || 'a noise') + (a.asleep ? ', then asleep again' : '') : a.asleep ? ', it lifted its head, looked and went back to sleep' : ', it has just woken') : '') +
     (SOC.duskNest && a.sp === 0 && !a.up && !a.asleep && duskK(a) > 0 && knows(a) ? (tree[i] >= SOC.treeMin ? ', dusk is falling: it wants to climb this tree for the night' : ', dusk is falling: it wants to reach the trees for the night') : '') +
     ', ' +
     placeOf(a) +

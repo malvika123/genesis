@@ -1,0 +1,15 @@
+flags {"roost-hunt":false,"sound-wakes":false} | warm-up 139 s | 75 days in 770 s
+ape : sleeping squares a night step 26.0 | visits 93 = 1.2 a night | by kind: Leopard 38 visits, median 30 min, longest 105, over an hour 5%; Hyena 33 visits, median 30 min, longest 345, over an hour 15%; Dinofelis 8 visits, median 45 min, longest 75, over an hour 25%; Homotherium 7 visits, median 30 min, longest 60, over an hour 0%; Sabre-tooth 7 visits, median 30 min, longest 45, over an hour 0%
+baboon : sleeping squares a night step 3.2 | visits 49 = 0.7 a night | by kind: Homotherium 7 visits, median 15 min, longest 30, over an hour 0%; Leopard 8 visits, median 30 min, longest 60, over an hour 0%; Hyena 31 visits, median 15 min, longest 75, over an hour 6%; Sabre-tooth 3 visits, median 45 min, longest 90, over an hour 33%
+attacks on apes 5 | fields day,hour,night,asleep,up,awakeAdultsNear1,adultsWithin3,hunter,pack,victimAge,carried,momAsleep,cover,ripe,victimHp,victimKg,res,name,fem,founder,x,y,act,e,w,fear,localHour,pc
+up a tree 1 asleep 2 killed 0
+woken by sound: 
+trees {"tries":33,"asleep":22,"deepAsleep":5,"reached":5,"woke":17,"detected":26,"felt":11,"outOfReach":2}
+alive 49
+all : asked 1129 | nearest then 1.68 km, already within 360 m 0% | nearest was asleep 27% | answered in 45 min 29% | knew where a voice was 26% | drawn to it 26% | together in 30 min 0% in 2 h 3% | nearest after 2 h 1.62 km, moved 0.16 km | next 2 h: act 9 30%, act 8 24%, asleep 17%, walking 11%, act 18 9%, act 10 4%
+in the dark : asked 404 | nearest then 1.33 km, already within 360 m 0% | nearest was asleep 60% | answered in 45 min 42% | knew where a voice was 43% | drawn to it 43% | together in 30 min 0% in 2 h 0% | nearest after 2 h 1.33 km, moved 0.01 km | next 2 h: act 8 45%, asleep 40%, act 9 10%, act 18 2%, act 11 1%, act 12 0%
+by day : asked 725 | nearest then 1.87 km, already within 360 m 0% | nearest was asleep 8% | answered in 45 min 22% | knew where a voice was 17% | drawn to it 17% | together in 30 min 1% in 2 h 4% | nearest after 2 h 1.79 km, moved 0.25 km | next 2 h: act 9 41%, walking 17%, act 18 13%, act 8 12%, act 10 7%, asleep 4%
+by day, apart over 360 m : asked 725 | nearest then 1.87 km, already within 360 m 0% | nearest was asleep 8% | answered in 45 min 22% | knew where a voice was 17% | drawn to it 17% | together in 30 min 1% in 2 h 4% | nearest after 2 h 1.79 km, moved 0.25 km | next 2 h: act 9 41%, walking 17%, act 18 13%, act 8 12%, act 10 7%, asleep 4%
+by day, answered : asked 229 | nearest then 1.65 km, already within 360 m 0% | nearest was asleep 4% | answered in 45 min 69% | knew where a voice was 24% | drawn to it 24% | together in 30 min 2% in 2 h 8% | nearest after 2 h 1.53 km, moved 0.33 km | next 2 h: act 9 38%, walking 23%, act 8 14%, act 18 12%, act 10 6%, asleep 2%
+asked by hour: 0h 20 1h 33 2h 23 3h 26 4h 26 5h 13 6h 63 7h 77 8h 60 9h 61 10h 61 11h 73 12h 61 13h 54 14h 58 15h 59 16h 54 17h 41 18h 39 19h 53 20h 42 21h 48 22h 56 23h 28
+nearest when asking, km, tenths of the list: 0.5 0.7 1 1.5 2 2.4 8.3
