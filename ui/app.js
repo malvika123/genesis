@@ -366,6 +366,7 @@ function doingHTML(a, S, stage, night) {
     const nm = { stone: 'stone striking stone', kill: 'an animal being killed', thunder: 'thunder', fire: 'fire crackling' }[a.lastSnd.k] || a.lastSnd.k;
     o += '<br>Last heard: ' + nm + ', ' + a.lastSnd.km + ' km away' + (a.lastSnd.st ? ' — it jumped at it' : '');
   }
+  if (a.sp === 0 && a.wkD !== undefined) { const d = Math.floor((tick + DAY / 2) / DAY); o += '<br>Walked today: ' + (a.wkD === d ? a.wkm : 0).toFixed(1) + ' km' + (a.wkD === d || a.wkD === d - 1 ? ', the day before ' + (a.wkD === d ? a.wkY || 0 : a.wkm || 0).toFixed(1) + ' km' : '') + ' (wild chimpanzees: 2 to 5 a day)'; } // --need-pulls (entry 527)
   if (a.sp === 0 && SOC.waterPlaces > 0) o += '<br>Water places it remembers: ' + (a.wp ? a.wp.length : 0) + (SOC.waterStrength > 0 && a.wp && a.wp.length ? ' (strongest ' + Math.round(100 * Math.max(...a.wp.map((p) => p.s ?? 0))) + '%, weakest ' + Math.round(100 * Math.min(...a.wp.map((p) => p.s ?? 0))) + '%)' : '') + (SOC.waterLasting && a.wp ? ' (expects water at ' + a.wp.filter((p) => !p.dry && p.t - p.f >= tick - p.t).length + ', knows ' + a.wp.filter((p) => p.dry).length + ' dried)' : '');
   if (a.sp === 0 && SOC.feces > 0) { const u = (a.rect || 0) / stoolBolus(a); o += '<br>Bowels: ' + (u < 0.6 ? 'no urge' : u < 1 ? 'needs to go' : u < 1.6 ? 'holding it, and it hurts' : 'cannot hold it') + (a.diar > 0 ? ' · has diarrhoea' : ''); }
   if (a.sp === 0 && SOC.feces > 0 && DUNG && DUNG[idx(a.x, a.y)] > 5) o += '<br>It smells of dung here';
@@ -402,7 +403,7 @@ function doingHTML(a, S, stage, night) {
   if (SOC.stomachVolume && a.sp === 0 && a.gk > 0.05) o += '<br>its stomach holds ' + a.gk.toFixed(1) + ' kg of food'; // --stomach-volume (entry 463)
   if (SOC.smallGame && a.ev && /(caught|grabbed at) a (grass rat|wild hare|dik-dik)/.test(a.ev[2] || '')) o += '<br>' + a.ev[2]; // --small-game (entry 461)
   if (SOC.slipCatch && a.ev && /caught hold of its limb/.test(a.ev[1] || '')) o += '<br>' + a.ev[1]; // --slip-catch (entry 460)
-  if (SOC.stayByKill > 0 && a.sp === 2 && a.mf && a.mfKg > 0.5) o += '<br>It is keeping to its kill, ' + (Math.hypot(dxw(a.mf.x - a.x), a.mf.y - a.y) * 0.25 < 0.2 ? 'right here' : (Math.hypot(dxw(a.mf.x - a.x), a.mf.y - a.y) * 0.25).toFixed(1) + ' km away') + ': about ' + a.mfKg.toFixed(0) + ' kg of meat left when it last looked.'; // --stay-by-kill (entry 458)
+  if (SOC.stayByKill > 0 && a.sp === 2 && a.mf && a.mfKg > 0.5) o += '<br>It is keeping to its kill, ' + (Math.hypot(dxw(a.mf.x - a.x), a.mf.y - a.y) * 0.25 < 0.2 ? 'right here' : (Math.hypot(dxw(a.mf.x - a.x), a.mf.y - a.y) * 0.25).toFixed(1) + ' km away') + ': about ' + a.mfKg.toFixed(0) + (SOC.wholeKill ? ' kg left that it can eat: flesh, organs, skin and thin bones' + (a.S.bone ? ', thick ones too' : '') : ' kg of meat left') + ', when it last looked.'; // --stay-by-kill (entry 458), --whole-kill (entry 528)
   if (a.downT !== undefined && tick - a.downT < 4) o += '<br>Just climbed down from its tree to use something on the ground.';
   if (a.chr) o += '<br>' + (a.chr === 'XX' ? 'Female: an X from its mother and an X from its father' : 'Male: an X from its mother and a Y from its father') + (a.twin ? '. A twin, from ' + a.twin : '') + '.';
   if (SOC.hunterHeat && a.sp === 2 && a.sex && a.age >= a.S.smat) o += hunterInHeat(a) ? '<br>She is in heat, and males who sense her will follow.' : '<br>She is not in heat now; males take no notice of her.';
@@ -647,9 +648,11 @@ function doingText(a) {
   // --clear-line (entry 524): how soon plants close its view here, and where it last noticed its mother or child
   const viewM = SOC.clearLine && a.sp !== 3 && !a.asleep ? 1 / Math.max(1e-6, plantsPerM(i)) : 0,
     lostKin = !SOC.clearLine || a.sp !== 0 || a.asleep ? [] : [a.age < a.S.mat * a.S.wn ? a.mom : null, a.kid].filter((o) => o && !o.dead && !o.gone && !noticed(a, o) && !(typeof carried === 'function' && (carried(o) || carried(a)))),
+    waitText = (a.waitT === tick && !a.asleep && a.act >= 8 ? ', waiting for its child to come along' : '') + (a.criesT === tick && a.voice === 1 ? ', crying for its ' + (a.age < a.S.mat ? 'mother' : 'child') : ''), // --stay-close (entry 525)
     sightText =
+      waitText +
       (viewM ? (viewM > 2500 ? ', open ground around it' : ', plants close its view after about ' + (viewM < 100 ? Math.round(viewM / 10) * 10 : Math.round(viewM / 50) * 50) + ' m here') : '') +
-      lostKin.map((o) => { const p = a.knw && a.knw.get(o.id), who = o === a.mom ? 'mother' : 'child'; return p ? ', its ' + who + ' is out of sight: it last noticed it to the ' + dirTo(a, p) : ', it does not know where its ' + who + ' is'; }).join('');
+      lostKin.map((o) => { const p = a.knw && a.knw.get(o.id), who = o === a.mom ? 'mother' : 'child'; return p && !p.none ? ', its ' + who + ' is out of sight: it last noticed it to the ' + dirTo(a, p) : ', it does not know where its ' + who + ' is'; }).join('');
   // --far-call (entry 521): out of touch with its kind; asking, answering, going to a voice
   const outH = SOC.farCall && a.sp === 0 && !a.asleep && a.touchT !== undefined ? ((tick - a.touchT) * 24) / DAY : 0,
     touch = !SOC.farCall || a.sp !== 0 ? '' :

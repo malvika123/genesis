@@ -407,7 +407,7 @@ const LAWS = (() => {
     selfPickHalfMin: v(2000, 'assumption: picking at oneself, far less well (two-handed social grooming cleans better: Zamma 2011)', 500, 10000),
     irritantPainPerHour: v(0.012, 'assumption: discomfort an hour at a heavy coating of a full irritant', 0.004, 0.04),
     heavyGrams: v(30, 'assumption: grams of paste that make a heavy soiling of the coat', 10, 100),
-    eatInfectPerHour: v(0.002, 'assumption: chance an hour of eating with a heavy pathogen load on the coat that a gut upset follows', 0.0004, 0.008),
+    eatInfectPerHour: v(0.0003, 'assumption, set to the field record together with upsetPerMeal (fouled ground), about half each (entry 526): chance an hour of eating with a heavy pathogen load on the coat that a gut upset follows. It was 0.002, without a source, and alone gave about two upsets a year for each ape', 0.00005, 0.002),
     // Tool laws (entry 280): the chance a 15-minute step of digging loosens roots is the bare-handed chance plus what the tool's
     // properties add: prying, by length (above a hand's span) times stiffness; cutting soil and roots, by a sharp edge; breaking the
     // crust, by a heavy hard mass. The three coefficients are set so the registered tool chances come out for the four kinds already in
@@ -630,6 +630,12 @@ const LAWS = (() => {
     cancerAgePower: v(5, 'cancer incidence rises steeply with age, roughly as the fifth power (the Armitage-Doll multistage model, a textbook result; cited from knowledge, not from a page read here)', 3, 6),
     cancerMonths: v(6, 'assumption: months from a cancer starting to death, with wasting throughout (no figure for untreated wild animals)', 2, 18),
     cancerWasting: v(0.25, 'assumption: share added to the day\'s energy use at the end of that course (wasting)', 0.1, 0.5),
+    // A gut upset (entry 526). It took half a litre a day from every body, large or small, so a child of 12 kg lost two and a half times the share of its water a grown one did; and any dung in a square of
+    // 62,500 m2 made every meal there a meal on fouled ground (91 in 100), so each ape had one six times a year.
+    upsetL70: v(0.5, 'assumption: litres of water a day that a gut upset takes, beyond the usual, from a body of 70 kg. A smaller body loses by its weight to the power 0.75 (metabolicExp), as all its other water and its dung go (mountain gorillas: infants 435 g a day, juveniles 1,346, silverbacks 3,609; Sinayitutse et al. 2021, abstract): 0.13 L for a child of 12 kg, 11 mL a kg. A mild upset: children lose from about 5 mL a kg a day, near normal, to over 200 (CDC, MMWR 2003, known from an excerpt; the page refused the tool)', 0.25, 1.5),
+    upsetDays: v(3, 'assumption: days a gut upset lasts (entry 266)', 1, 7),
+    upsetPerMeal: v(0.00007, 'assumption, set to the field record together with eatInfectPerHour (soiled hands), about half each: the chance that a quarter of an hour of eating on ground with much dung brings a gut upset. Wild chimpanzees at Gombe: each sign of illness was seen in fewer than 10 in 100 of those observed in a month (Lonsdorf et al. 2016, abstract read; for watery dung 0 to 5.8 in 100 by a reading aid, not checked word for word); they are not seen every day, so the truth may be twice that, or about 0.7 a year for each ape. It was 0.002, without a source: 6 a year', 0.00001, 0.0006),
+    upsetFullG: v(200, 'assumption: grams of dung in the 250 m square at which that chance is full (entry 266)', 50, 2000),
     heatPullStart: v(0.3, 'assumption: felt heat (0-1) above which the inborn pull to cool shade begins; moving to a comfortable temperature is an innate behaviour in warm-blooded animals (PMC5503995), and the heat-sensing cells are responsive from birth (PMC1280572), but no threshold figure exists', 0.15, 0.5),
     heatPullStrength: v(3, 'assumption: how strongly that pull weighs against hunger, thirst and fear (the old, unregistered value); tested at both ends', 1, 6),
     // What a hand and an arm can do (entry 333). Force comes from muscle, which the body model already tracks: a muscle's pull goes with
@@ -801,6 +807,10 @@ const LAWS = (() => {
   // well filled, and going short of food dulls the stretch signal itself.
   // What a brain makes of its own doings (entry 492, --expect). No measured figure for wild apes: all three are assumptions with a range.
   const hunt = {
+    // What of a body goes down a hunter's throat (entry 528, --whole-kill). Field studies of what hunters need a day count everything eaten, not the lean flesh alone.
+    eatShare: v(0.8, 'share of the live weight of prey up to 50 kg that the big African hunters eat: 80% (Viljoen 1993, as used by Rodriguez et al. 2023, Scientific Reports, open access). By parts an impala is about 48% flesh, 5% organs, 5% skin, 10% bones in the trunk and limbs, 6.5% head, 3% feet and 19% full gut (Needham et al. 2022, table 4)', 0.65, 0.87),
+    eatShareFall: v(0.069, 'how much of that share is lost for each natural logarithm of weight above 40 kg: the same source gives 75% at 50-150 kg, 70% at 151-250, 65% at 251-500, 60% at 500-1,000 and 55% above; a straight line through the steps is never more than 2 points off', 0.04, 0.1),
+    boneShare: v(0.8, 'ASSUMPTION from the parts: a bone-cracking hunter (hyenas) leaves what is in the gut (an eighth to a fifth of the body), hair, horns and hooves, whatever the size of the prey; spotted hyenas eat skin and bone, 2 kg a night each when the flesh is gone (Namib study, 1988, abstract)', 0.7, 0.87),
     winStalk: v(0.38, 'share of its old chance that a hunter which stalks keeps against prey (not hominins), set so that leopards win about 8-28% of their tries: Kalahari leopards won 8% (males) and 28% (mothers) of chases, and killed 12% and 23% of prey contacted (Bothma & le Riche 1984); the old rule gave 45%. Extinct cats follow the leopard: an assumption', 0.18, 0.62),
     winPack: v(0.4, 'the same for hyenas: 15% alone, 23% in pairs, 31% in threes and more on wildebeest calves (review: Hayward 2006), and 4.9% of 143 chases of all kinds at Kruger (Henschel thesis); the old rule gave 61%', 0.08, 0.5),
     reserveFrom: v(85, 'assumption: the store (0-100) above which the body begins to say enough; 100 to 85 is about five days of need, about what the flesh of one antelope lasts a leopard. Direction: body fat damps appetite in mammals through leptin (reviews, search excerpts; none on hunters). Checked against leopards: 47,470 kJ spent between kills at 20,029 kJ a day, about 2.4 days (Wilmers et al. 2017, read)', 70, 95),
@@ -832,7 +842,8 @@ const LAWS = (() => {
     firstFood: v(0.42, 'years at which it can first take solid food: about 5 months (Badescu et al. 2022, read; 4 months at Mahale, 6 at Tai and Kanyawara)', 0.33, 0.5),
     grinders: v(3.3, 'years at which it chews as well as its size allows: the first grown-up grinding tooth is through by 3.3 at Kanyawara (Smith et al. 2013, search excerpt). ASSUMPTION: that chewing improves evenly from its first food until then, as the milk teeth come and the skill with them', 1.2, 5),
     firstSteps: v(0.4, 'years at which it first moves by itself: 4-5 months in African apes (Saers 2023, read); never leaves its mother until 3-5 months (Gombe, Tai)', 0.25, 0.5),
-    ownLegs: v(5, 'years at which it travels wholly by itself (Sarringhaus et al. 2014, abstract); it begins at about 3 (Gombe). ASSUMPTION: an even rise in between, for walking and for climbing alone', 4, 6)
+    ownLegs: v(5, 'years at which it travels wholly by itself (Sarringhaus et al. 2014, abstract); it begins at about 3 (Gombe). ASSUMPTION: an even rise in between, for walking and for climbing alone', 4, 6),
+    paceBySize: v(1 / 6, 'how a small body walks: pace goes as weight to this power. Bodies of one shape move alike at the same Froude number, speed squared over (gravity x leg length) (Alexander 1989, through Lacquaniti et al. 2017, read), so pace goes with the square root of leg length, and length with the cube root of weight. ASSUMPTION: a young one has the shape of a grown one', 0.14, 0.2)
   };
   // Memory of places that fed it (entry 502, --ape-memory). The shape is published, not ours: a slow memory that draws an animal back to good ground and a quick one
   // that keeps it off ground it has just found used up (Van Moorter et al. 2009, Oikos; Bracis et al. 2015, PLoS ONE; fitted to roe deer: Ranc et al. 2022, Ecology Letters).
@@ -936,6 +947,12 @@ const LAWS = (() => {
       'ASSUMPTION: the pull toward a voice of its own kind for one that asked, or is lonely: the strength of the pull of a mother to a cry, already in the world. At Loango 238 of 352 who asked were together with another within half an hour, after 5 minutes on average (Southern et al. 2025)',
       1,
       6
+    ),
+    nearPull: v(
+      6,
+      'ASSUMPTION: the pull between a mother and a young one that still depends on her, at its full as soon as they are out of the same 250 m (--stay-close, entry 525). 3 is what the pull of a child under 5 already was at 750 m and more; at 250 m it was a third of that, and half again from 5 years on: three numbers with no source. Real ones turn back within metres: chimpanzee females of 5-8 years at Gombe spent three quarters of their time within 5 m of the mother, bonobo females half (Lee et al. 2020, through the table of Vlaeyen et al. 2026), and before adolescence chimpanzees are almost never left alone (Reddy, Sandel & Dahl 2022). So it is judged by how much of the time ours are together, never by how many live: in six days of trial (2 Jan 2027) a young one of 4-8 was out of her 250 m 78-92% of the time with the old numbers, 12% of the time at 3, 4% at 6',
+      3,
+      9
     ),
     voiceHours: v(2, 'ASSUMPTION: how long it keeps toward the place a voice came from, when it hears no more and finds nobody; walking 1 km takes about an hour here', 0.5, 6),
   };

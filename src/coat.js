@@ -55,8 +55,9 @@ function coatStep(a) {
   }
   if (inWater && !a.coat.water) coatAdd(a, 'water', 50); // a wet coat after wading: about 50 mL held in hair (assumption)
   a.painA = Math.min(1, a.painA + perStep(LV(R.irritantPainPerHour)) * Math.min(1, pain));
+  if (globalThis.__UPS && a.sp === 0 && a.act === A_EAT) globalThis.__UPS.hands += perStep(LV(R.eatInfectPerHour)) * Math.min(1, germ); // diagnostics only
   if (a.act === A_EAT && !(a.diar > 0) && rnd() < perStep(LV(R.eatInfectPerHour)) * Math.min(1, germ)) {
-    a.diar = 3 * DAY;
+    a.diar = Math.round(LV(LAWS.illness.upsetDays) * DAY);
     if (globalThis.__SO) globalThis.__SO.sick = (globalThis.__SO.sick || 0) + 1;
   }
   a.dirt = coatDirt(a);

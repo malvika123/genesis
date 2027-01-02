@@ -132,7 +132,6 @@ function buildWorld(cfg) {
       // the African Megantereon whitei weighed 66.6 kg (Wikipedia, citing the estimate), not the 110 kg of the European form the base kind was set from
       KINDS[6].mass = 66.6;
       KINDS[6].homAvoid = 0.55; // nearer a leopard in size than a lion (entry 503)
-      KINDS[6].need = Math.round(66.6 * 0.076 * 10) / 10;
       for (const key of Object.keys(KBIO[6])) delete KBIO[6][key];
       Object.assign(KBIO[6], bioOf(KINDS[6]));
     }
@@ -575,6 +574,9 @@ function buildWorld(cfg) {
   SOC.roostHunt = cfg.roostHunt === true; // --roost-hunt (entry 523): in the dark a leopard is not put off an ape in a tree by being seen; the ape cannot get away
   SOC.soundWakes = cfg.soundWakes === true; // --sound-wakes (entry 522): a loud enough sound wakes a sleeper, a voice as much as thunder
   SOC.needCompany = cfg.needCompany === true; // --need-company (entry 521): loneliness grows over waking hours alone, not over a week
+  SOC.wholeKill = cfg.wholeKill === true; // --whole-kill (entry 528): a hunter eats the organs, skin and thin bones of a kill as well as its flesh, less of a big one
+  SOC.needPulls = cfg.needPulls === true; // --need-pulls (entry 527): water, food and a mate in sight draw an ape by its need alone, and not while it has the same at hand
+  SOC.stayClose = cfg.stayClose === true; // --stay-close (entry 525): a mother and the young that depends on her pull at each other in full as soon as they are parted, she waits for it, and losing each other is felt at once
   SOC.clearLine = cfg.clearLine === true; // --clear-line (entry 524): plants stand in the way of every line of sight; where another is, is known only if seen, heard, or remembered
   SOC.farCall = cfg.farCall === true; // --far-call (entry 521): out of touch, it may call and ask; others may answer; it may go to the voice
   SOC.bodyClock = cfg.bodyClock === true; // --body-clock (entry 519): an inner clock holds sleep through the dark; by day a nap ends with its cycle

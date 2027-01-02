@@ -107,12 +107,12 @@ function notice(a, o) {
   if (o === a.kid || o === a.mom || o.mom === a) rememberPlace(a, o, o.x, o.y);
 }
 // where a mother last noticed her child, and a child its mother: that place, not the child's true one, is what she can go by
-function rememberPlace(a, o, x, y) { (a.knw || (a.knw = new Map())).set(o.id, { x, y, t: tick }); }
+function rememberPlace(a, o, x, y) { (a.knw || (a.knw = new Map())).set(o.id, { x, y, t: tick, o }); } // (o: of whom; t: when; none: the place was found empty)
 function lastKnown(a, o) {
   if (o.x === a.x && o.y === a.y) return o;
   const p = a.knw && a.knw.get(o.id);
-  if (!p) return null;
-  if (Math.round(p.x) === a.x && Math.round(p.y) === a.y && !a.asleep) { a.knw.delete(o.id); used('clearLine:notThere'); return null; } // it has come to the place and finds nobody
+  if (!p || p.none) return null;
+  if (Math.round(p.x) === a.x && Math.round(p.y) === a.y && !a.asleep) { p.none = true; used('clearLine:notThere'); return null; } // it has come to the place and finds nobody
   return p;
 }
 // ---------- learned perception (people) ----------

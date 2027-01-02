@@ -61,7 +61,7 @@ test('one that walks off is seen to go; two squares on it is lost; what is left 
   const t0 = E.state().tick, at = (t, bx) => { E.setTick(t0 + t); put(E, A, x, y); put(E, B, bx, y); look(E, A); return Q.noticed(A, B); };
   B.mom = A; // kin: the place is kept
   assert.ok(at(0, x), 'beside it'); assert.ok(at(1, x + 1), 'seen to go'); assert.ok(at(2, x + 2), 'and a little farther'); assert.ok(!at(3, x + 3), 'then the forest closes'); assert.ok(!at(4, x + 1), 'come nearer unseen, it is not known');
-  const p = Q.lastKnown(A, B); assert.ok(p && p.x === x + 2 && p.y === y, 'she goes by the place she last saw it at, not by where it is: ' + JSON.stringify(p));
+  const p = Q.lastKnown(A, B); assert.ok(p && p.x === x + 2 && p.y === y, 'she goes by the place she last saw it at, not by where it is: ' + (p && [p.x - x, p.y - y]));
   A.x = x + 2; assert.equal(Q.lastKnown(A, B), null, 'nobody there: she knows no place any more');
   A.asleep = true; assert.ok(!at(5, x + 1), 'asleep it sees nobody next door'); A.asleep = false;
 });

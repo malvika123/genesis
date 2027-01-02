@@ -54,6 +54,7 @@ return {
   gutFill: (a) => gutFill(a),
   fertilise: (f, m, n, room, gl) => fertilise(f, m, n, room, gl),
   grid: () => G,
+  stay: () => ({ pullNear, lostFor, sizeShare, atHerHeels }), // --stay-close (entry 525), for the tests
   passCalls: () => passCalls(), // the calls just made are the ones heard now (for tests)
   sight: () => ({ clearChance, clearHere, plantsPerM, noticed, notice, lastKnown, rememberPlace, OFF, cover, tree, stick }), // --clear-line (entry 524), for the tests and measuring scripts
   sightFright: (a) => sightFright(a),
@@ -61,6 +62,8 @@ return {
   alarmAt: (a, o, seen) => alarmAt(a, o, seen),
   giveUpOf: (a) => giveUpOf(a),
   pregnancy: (a, kids) => pregnancy(a, kids),
+  feed: () => ({ needKg, eatShare, unitKg, gutCap, leaveBody, preyKg, waterAt: (i) => (river[i] ? 'river' : water[i] ? 'open' : '') }), // what a hunter gets from a body (entry 528)
+  gut: () => ({ upsetL, upsetChance, dungAt: (x, y) => (DUNG ? DUNG[idx(x, y)] : 0) }),
   kcalOfStore: (a) => kcalOfStore(a),
   prey: () => ({ PREY, PCAP, PARK, PREYSTAT, preyTotal: () => preyTotal() }),
   social: () => ({ ouch, watchOthers, imitate, imitateVoice }),

@@ -126,6 +126,7 @@ function sim() {
           a.ev[0] = 'thunder cracked right over it on day ' + dn;
         }
       }
+  if (SOC.stayClose) atHerHeels();
   for (const a of ag) {
     if (a.dead) continue;
     LOGWHO = a; // news from this creature's turn is about it
@@ -200,7 +201,7 @@ function sim() {
         if (liquid(idx(a.x, a.y)) || (PUD && PUD[idx(a.x, a.y)] === 1 && a.act === A_DRINK)) a.dirt *= 0.85; // in a river, lake or pan, water washes it off (wading, swimming; or scooping water at a pan)
         else if (RAIN[idx(a.x, a.y)] > 0.002) a.dirt *= 0.97;
         else if (a.act === A_STAY && !a.asleep) a.dirt *= 0.995; // picking at itself
-        if (a.act === A_EAT && !(a.diar > 0) && rnd() < 0.0005 * a.dirt) { a.diar = 3 * DAY; if (globalThis.__SO) globalThis.__SO.sick = (globalThis.__SO.sick || 0) + 1; }
+        if (a.act === A_EAT && !(a.diar > 0) && rnd() < 0.0005 * a.dirt) { a.diar = Math.round(LV(LAWS.illness.upsetDays) * DAY); if (globalThis.__SO) globalThis.__SO.sick = (globalThis.__SO.sick || 0) + 1; }
         if (a.dirt < 0.01) a.dirt = 0;
         if (globalThis.__SO && tick % DAY === 0) { const Q = globalThis.__SO; Q.n = (Q.n || 0) + 1; Q.dirt = (Q.dirt || 0) + a.dirt; }
       }
@@ -650,7 +651,8 @@ function sim() {
       // Two calls are inborn in every human: a baby cries when hungry, hurt or cold, and anyone
       // screams when badly hurt — while still running, since the voice is its own. And a parent is
       // drawn toward the cry of its own young child.
-      if (young && (hu > 0.5 || a.painA > 0.3 || a.cold > 0.6)) RFV[1] += 4;
+      // --stay-close (entry 525): and when it is thirsty, which had been left out: for a suckling thirst and hunger are one (milk is nine tenths water), and a weaned one of six died of thirst beside its mother in silence.
+      if (young && (hu > 0.5 || (SOC.stayClose && th > 0.5) || a.painA > 0.3 || a.cold > 0.6)) { RFV[1] += 4; if (SOC.stayClose && th > 0.5) used('stayClose:thirstyCry'); }
       if (a.painA > 0.5) RFV[2] += 3;
       // --contact-call (entry 425): missing is felt (feelLoss: a.miss, up to 0.6) but had no voice; a lost young primate calls. Chimpanzee
       // infants give whimpers on losing contact with the mother (Plooij 1984, as reviewed in PMC4322583); baboon females give loud contact
@@ -659,7 +661,17 @@ function sim() {
       // missing its mother, or a mother missing her young child out of sight, is pulled to cry, as strongly as it misses: at most 4, the
       // strength of the baby's cry (an assumption). Not for a mate, and not at a body: no evidence was found of primates calling in grief.
       // The cry stands for whimper and contact bark alike; whether it calls is still its choice, and the relief at finding them is already felt.
-      if (SOC.contactCall && (a.miss || 0) > 0) {
+      // --stay-close (entry 525): the ache of missing (a.miss) begins after half a day and is full after four and a half, and the voice waited for it: a child that had lost its mother was silent for
+      // twelve hours. To lose her from sight and hearing is felt at once, and the pull to cry grows to its full in the hour after which silence is out of the ordinary (LAWS.company.outHours: one law
+      // for all who are out of touch), then fades as the ache does. The same for a mother and each young one that depends on her, alive or not: from afar she cannot know. Whether it cries is its own choice.
+      if (SOC.stayClose && SOC.clearLine && SOC.contactCall) {
+        const dep = LV(LAWS.inTree.dependYears) * TY;
+        let h = 0;
+        if (young) { if (a.mom && a.age < dep && !atBodyOf(a, a.mom)) h = lostFor(a, a.mom); }
+        else if (a.sex && a.knw) for (const p of a.knw.values()) if (p.o.mom === a && p.o.age < dep && !atBodyOf(a, p.o)) h = Math.max(h, lostFor(a, p.o));
+        used('stayClose:voice');
+        if (h > 0) { RFV[1] += LV(LAWS.company.callPull) * h; used('contactCall'); used('stayClose:cries'); a.criesT = tick; }
+      } else if (SOC.contactCall && (a.miss || 0) > 0) {
         // Whether the missing one lives is not something it can know from afar (entry 490): the call used to stop the moment she died, unseen.
         // Only beside the body itself is there no pull to call (no evidence was found of primates calling in grief).
         const kid = a.kid && a.kid.mom === a && a.kid.age < a.kid.S.mat ? a.kid : null,
@@ -709,14 +721,24 @@ function sim() {
       // her square, the more so the younger it is and the more afraid she is (an alarm, a hunter seen).
       if (SOC.keepClose && SOC.momPull && a.sex && a.sp === 0) {
         const dep = LV(LAWS.inTree.dependYears) * TY;
+        a.kidTh = 0;
         for (const k of ag) {
           if (k.mom !== a || k.dead || k.gone || k.age >= dep || carried(k)) continue;
           used('keepClose:weighed');
+          // --stay-close (entry 525): a grown one is moved to feed a hungry child; for a thirsty one there was nothing, though only going to water helps it. One that has cried within the hour, and that she hears or
+          // sees, is felt by how dry it is and by her inborn care (at most as her own thirst), and draws her to the water she sees or remembers (below). Mothers can tell from the cry what is wrong: chimpanzee
+          // infants' distress calls differ with what befell them (Dezecache et al. 2021).
+          if (SOC.stayClose && k.said === 0 && tick - k.saidT <= 4 && k.w < 70 && noticed(a, k)) a.kidTh = Math.max(a.kidTh, (1 - k.w / 100) * Math.min(1, SOC.pcare ? a.g.pc ?? 1 : 1));
           const at = SOC.clearLine ? lastKnown(a, k) : k; // --clear-line: where she last saw or heard it, not where it truly is
           if (!at) continue;
           const dx = dxw(at.x - a.x), dy = at.y - a.y, dd = Math.max(Math.abs(dx), Math.abs(dy));
-          if (dd < 1 || dd > 8) continue;
-          used('keepClose'); a.kcT = tick;
+          // --stay-close (entry 525): she does not walk off from one that cannot come at once. Wild ape mothers and young agree on leaving: she signals, waits for the answer (chimpanzees
+          // more than bonobos), and they go together (Frohlich et al. 2016). So a young one beside her that sleeps, or is up a tree while she is not, holds her as one left behind draws her back.
+          const cannot = SOC.stayClose && dd < 1 && (k.asleep || (k.up && !a.up));
+          if (cannot) { used('stayClose:waits'); a.waitT = tick; }
+          if ((dd < 1 && !cannot) || dd > 8) continue;
+          if (dd) { used('keepClose'); a.kcT = tick; }
+          if (SOC.stayClose) { pullNear(RF, dx, dy, LV(LAWS.company.nearPull) * (1 - k.age / dep) * (SOC.pcare ? a.g.pc ?? 1 : 1) * (1 + a.fear + (k.fear || 0)) * spare(hu, th)); continue; }
           const w = 3 * (1 - k.age / dep) * (SOC.pcare ? a.g.pc ?? 1 : 1) * (1 + a.fear + (k.fear || 0)) * clamp(dd / 3, 0.34, 1),
             L0 = Math.hypot(dx, dy);
           for (let s = 0; s < 8; s++) {
@@ -915,7 +937,10 @@ function sim() {
       // out females in full swelling, Deschner et al. 2004). A ready adult is drawn toward a ready partner it
       // senses, and to mate when one is beside it. Whom it mates with, and everything else, is still its own.
       if (a.rd && SOC.lust > 0) {
-        for (let s = 0; s < 8; s++) RF[s] += SOC.lust * x[s * NCH + 6];
+        // --need-pulls (entry 527): one with a ready partner beside it is not drawn off to another over there
+        if (SOC.needPulls) used('needPulls:weighed');
+        if (SOC.needPulls && x[HB + 3]) used('needPulls:atHand');
+        else for (let s = 0; s < 8; s++) RF[s] += SOC.lust * x[s * NCH + 6];
         if (x[HB + 3]) RF[A_MATE] = Math.max(RF[A_MATE], SOC.lust);
       }
     } else if (a.sp !== 3 || x[HB] > 0.05) RF[A_EAT] = 4 * hu * (x[HB] > 0.05 ? 1 : 0);
@@ -1033,7 +1058,7 @@ function sim() {
     // kill has nothing to keep to. A pull, not a command: thirst, fear and what it has learned still count.
     if (SOC.stayByKill > 0 && a.sp === 2 && !a.S.omni && !a.asleep && gutOn(a) && a.mf) {
       const dx = dxw(a.mf.x - a.x), dy = a.mf.y - a.y, L0 = Math.hypot(dx, dy);
-      if (L0 < 1.5) { const m = meatAt(a.mf.x, a.mf.y, 2); a.mfKg = m && m.kgU ? m.meat * m.kgU : 0; }
+      if (L0 < 1.5) { const m = meatAt(a.mf.x, a.mf.y, 2); a.mfKg = m && m.kgU ? m.meat * unitKg(a, m) : 0; }
       used('stayByKill:weighed');
       const k = SOC.stayByKill * Math.min(1, (a.mfKg || 0) / gutCap(a));
       if (k > 0) {
@@ -1183,9 +1208,11 @@ function sim() {
       // primate, and wapiti show no avoidance at all; the primate literature shows the opposite kind of memory - remembering where food IS,
       // for up to three years (Janmaat, Ban & Boesch 2013). Remembering an absence is a harder job than remembering a presence, and these
       // are ape-sized brains, so it is not given to them. Finding the first water stays luck. This only stops the search being a circle.
-      if (SOC.thirstSearch > 0 && th > 0.3 && wsee < 0.05 && a.act >= 0 && a.act <= 7 && !water[idx(a.x, a.y)]) {
+      const thw = SOC.stayClose && a.kidTh > th ? a.kidTh : th; // the thirst that sends it walking: its own, or the child's it hears crying (--stay-close)
+      if (thw > th && thw > 0.3) used('stayClose:kidThirst');
+      if (SOC.thirstSearch > 0 && thw > 0.3 && wsee < 0.05 && a.act >= 0 && a.act <= 7 && !water[idx(a.x, a.y)]) {
         used('thirstSearch');
-        RF[a.act] += SOC.thirstSearch * thr(th);
+        RF[a.act] += SOC.thirstSearch * thr(thw);
       }
       // --water-camp (entry 322): in dry periods a chimpanzee's range contracts around a fallback water source, every core area holding one.
       // So when the land is dry and it remembers water it cannot see, there is a pull back toward it BEFORE thirst sets in - a pull, not a
@@ -1194,10 +1221,10 @@ function sim() {
       // --thirst-journey (entry 465): one thirst, one pull. Beside water it draws an ape to drink with 5 x thirst + hungerK x need; the walk to water it
       // remembers got 2.5 x need, so thirsty apes sat, slept and died with water they saw or knew under a kilometre off. Now the walk is felt as strongly as the drink.
       if (SOC.thirstJourney && a.sp === 0) used('thirstJourney:weighed');
-      const journey = SOC.thirstJourney && a.sp === 0 && (wsee >= 0.05 || a.mw) && th > 0.3 && !x[HB + 1],
-        jPull = journey ? (5 * th + SOC.hungerK) * thr(th) : 0; // toward the best water in sight, or, with none in sight, the water it remembers
+      const journey = SOC.thirstJourney && a.sp === 0 && (wsee >= 0.05 || a.mw) && thw > 0.3 && !x[HB + 1],
+        jPull = journey ? (5 * thw + SOC.hungerK) * thr(thw) : 0; // toward the best water in sight, or, with none in sight, the water it remembers
       if (journey) used('thirstJourney');
-      const recall = (SOC.waterRecall > 0 && wsee < 0.05 && a.mw && th > 0.3 ? (journey ? jPull : SOC.waterRecall * thr(th)) : 0) + dryTether,
+      const recall = (SOC.waterRecall > 0 && wsee < 0.05 && a.mw && thw > 0.3 ? (journey ? jPull : SOC.waterRecall * thr(thw)) : 0) + dryTether,
         rmx = recall ? dxw(a.mw.x - a.x) : 0, rmy = recall ? a.mw.y - a.y : 0, rmd = Math.hypot(rmx, rmy) || 1;
       // --danger-places: shying away from where it was frightened, as from a hunter in sight (the same inborn escape and the same weight,
       // wary): each remembered place within 4 squares pushes it the other way, by its strength and by how near it is
@@ -1212,7 +1239,7 @@ function sim() {
         }
       }
       for (let s = 0; s < 8; s++) {
-        RF[s] += seek * x[s * NCH + 1] + (journey && wsee >= 0.05 ? (jPull * x[s * NCH]) / wsee : 2.5 * thr(th) * x[s * NCH]) + (recall ? recall * Math.max(0, (MV[s][0] * rmx + MV[s][1] * rmy) / (rmd * Math.hypot(MV[s][0], MV[s][1]))) : 0);
+        RF[s] += seek * x[s * NCH + 1] + (journey && wsee >= 0.05 ? (jPull * x[s * NCH]) / wsee : SOC.needPulls && x[HB + 1] ? 0 : 2.5 * thr(thw) * x[s * NCH]) + (recall ? recall * Math.max(0, (MV[s][0] * rmx + MV[s][1] * rmy) / (rmd * Math.hypot(MV[s][0], MV[s][1]))) : 0);
         const p = x[s * NCH + 5];
         if (p > 0.1) {
           RF[s] -= wary * p;
@@ -1288,8 +1315,18 @@ function sim() {
             }
         if (c) {
           // --keep-close: while it depends on its mother (to about 8) it keeps to her square, not within 250 m to 5 and 750 m after
-          const close = SOC.keepClose && c === m && a.age < LV(LAWS.inTree.dependYears) * TY ? 0 : yrs < 5 ? 1 : 3,
+          const dep = a.age < LV(LAWS.inTree.dependYears) * TY,
+            close = SOC.keepClose && c === m && dep ? 0 : yrs < 5 ? 1 : 3,
             k = (yrs < 5 ? 3 : 1.5) * SOC.kidPull * (1 + a.fear) * clamp((cd - close) / 3, 0, 1); // SOC.kidPull: --kid-pull (entry 146), 1 = the old strength
+          // --stay-close (entry 525): while it depends on her it is drawn to her in full as soon as it is out of her square, and held from walking off from her by the same pull (pullNear); with its
+          // mother gone or not to be found, to the nearest grown one it notices ("if temporarily apart from mothers (or orphaned), juveniles typically remain in the company of other adults":
+          // Reddy, Sandel & Dahl 2022). What else it does beside her is its own affair, and thirst, hunger or fear can still be stronger.
+          if (SOC.stayClose && dep) {
+            used('stayClose:weighed'); used(cd ? 'stayClose:follows' : 'stayClose:holds');
+            if (cd) a.kcT = tick;
+            pullNear(RF, dxw(at.x - a.x), at.y - a.y, LV(LAWS.company.nearPull) * SOC.kidPull * (1 + a.fear) * spare(hu, th));
+            if (spare(hu, th) < 1) used('stayClose:needFirst');
+          } else
           if (k > 0) {
             if (SOC.keepClose && close === 0) { used('keepClose:child'); a.kcT = tick; }
             const dx = dxw(at.x - a.x),
@@ -1445,7 +1482,7 @@ function sim() {
         if (kb >= 0) { act = kb; used('duskTreeWalk'); if (globalThis.__DT) globalThis.__DT.walked = (globalThis.__DT.walked || 0) + 1; }
       }
       // and once up at night it keeps the nest: no climbing down to wander, unless hurt, starving or parched
-      else if (a.up && !a.asleep && (act < 8 || (SOC.comeDown && (act === A_DRINK || act === A_ATK || act === A_TAKE || act === A_STRIKE || (act === A_EAT && !treeFood(a, idx(a.x, a.y))))) || (act === A_CLIMB && !(SOC.fallsCaused && SOC.realTrees))) && duskK(a) >= 1 && a.painA < 0.3 && a.painW < 0.3 && a.hp > 40 && a.e >= 20 && a.w >= 20) { act = A_STAY; used('duskNestStay'); }
+      else if (a.up && !a.asleep && (act < 8 || (SOC.comeDown && (act === A_DRINK || act === A_ATK || act === A_TAKE || act === A_STRIKE || (act === A_EAT && !treeFood(a, idx(a.x, a.y))))) || (act === A_CLIMB && !(SOC.fallsCaused && SOC.realTrees))) && duskK(a) >= 1 && a.painA < 0.3 && a.painW < 0.3 && a.hp > 40 && a.e >= 20 && a.w >= 20 && !(SOC.stayClose && a.kidTh > 0.8)) { act = A_STAY; used('duskNestStay'); } // --stay-close: nor while a child of hers cries, parched
     }
     if (a.whO === 'berries' && x[IB + 16] && hu > 0.4 && act !== A_EAT)
       followed(a, 'berries', 'walked past the red berries, hungry as it was');
@@ -1806,7 +1843,7 @@ function sim() {
         (a.sp === 2 && hu > 0.25 && preyS) ||
         (a.sp === 0 && a.painA > 0.2);
       const fe = 0.3 + 0.7 * clamp(a.e / 100, 0, 1),
-        gr = clamp(0.25 + (0.75 * a.age) / S.mat, 0.25, 1),
+        gr = SOC.stayClose ? sizeShare(a) ** LV(LAWS.young.paceBySize) : clamp(0.25 + (0.75 * a.age) / S.mat, 0.25, 1), // --stay-close (entry 525): a small body's pace, by the law of pace and size; the old rule had no source (a child of four at half pace)
         old = 1 - 0.5 * clamp((a.age / a.lf - 0.7) / 0.3, 0, 1);
       // how far it gets this step toward the next square (kept for drawing smooth, steady walking)
       // late in pregnancy the body is heavier: a little slower to walk, and much slower to run
@@ -1814,9 +1851,18 @@ function sim() {
       a.mvv = (fast ? S.run : S.walk) * a.g.s * fe * gr * old * (wade ? 0.5 : 1) * (1 - (fast ? 0.35 : 0.15) * late);
       // the valley's squares are 12 times smaller than the globe's (250 m against 3 km) but every kind's speed is in squares per step as set for the globe: --valley-speed X multiplies it (12 = the same km per step as on the globe);
       // one step can move one square at most, so it stops at 1 (docs/design/valley-speed.md)
+      // BUG FIXED 2 Jan 2027 (entry 525): a young one's legs (--young-body) cut its pace AFTER this cap, so at 1 km/h, a stroll, a child of four fell behind its mother by a fifth of every step.
+      // The cap is ours (a square a step), not the body's: the legs come first, and a child keeps up with anyone who goes no faster than its legs can.
+      a.mvv *= legsOf(a); // --young-body: a young one alone gets no further than its legs take it
       if (SOC.valley && SOC.valleySpeed !== 1) a.mvv = Math.min(1, a.mvv * SOC.valleySpeed);
       if (a.up && !a.asleep) a.mvv = 0; // up a tree: it stays there until it climbs down
-      a.mvv *= legsOf(a); // --young-body: a young one alone gets no further than its legs take it
+      // --stay-close (entry 525): walking side by side. Each walker's way across a square is counted for itself, so two that set off together the same way, at the same pace, came apart by our
+      // counting and not by their legs: a child a step behind its mother, a friend a step behind a friend. One that goes the way one of its kind has just gone from beside it gets where that one
+      // gets in this quarter of an hour, if its own legs keep that pace. Every kind alike.
+      if (SOC.stayClose && a.mvv > 0 && a.acc + a.mvv < 1) {
+        const beside = (G[idx(a.x, a.y)] || []).some((o) => o !== a && o.k === a.k && o.sp === a.sp && o.mvT === tick && o.ox === a.x && o.oy === a.y && o.mvD === act && a.mvv >= o.mvv - 1e-6);
+        if (beside) { a.acc = 1 - a.mvv; used('stayClose:together'); }
+      }
       if (carried(a)) a.mvv = 0; // a carried infant goes where its mother goes
       a.mvd = act;
       a.acc += a.mvv;
@@ -1857,6 +1903,7 @@ function sim() {
           a.oy = a.y;
           a.mvT = tick;
           a.mvD = act;
+          if (a.sp === 0 && SOC.valley) { const d = Math.floor((tick + DAY / 2) / DAY); if (a.wkD !== d) { a.wkY = a.wkD === d - 1 ? a.wkm || 0 : 0; a.wkm = 0; a.wkD = d; } a.wkm = (a.wkm || 0) + 0.25 * Math.hypot(MV[act][0], MV[act][1]); } // how far it has walked since midnight, and the day before: for the page only
           a.x = X;
           a.y = Y;
           // her infant clings to her and comes along (the infant's grasp reflex)
@@ -1893,10 +1940,11 @@ function sim() {
       const m = meatAt(a.x, a.y, 2);
       if (m && gutOn(a) && m.kgU) {
         // into the stomach, as much as fits (A30)
-        const b = Math.min(m.meat, 0.3, (gutCap(a) - (a.gut || 0)) / m.kgU);
+        const kg1 = unitKg(a, m),
+          b = Math.min(m.meat, 0.3, (gutCap(a) - (a.gut || 0)) / kg1);
         if (b > 0) {
           m.meat -= b;
-          gulp(a, b * m.kgU);
+          gulp(a, b * kg1);
           m.owner = a; // a hunter feeding on it holds it now (A35)
           if (SOC.meatMemory) ((a.mf = { x: a.x, y: a.y }), (a.mfT = tick)); // where it ate (A38)
           if (hu > 0.5) a.ev[2] = 'it ate from a carcass on day ' + dn;
@@ -2858,7 +2906,8 @@ function sim() {
             a.nfish = (a.nfish || 0) + 1;
             followed(a, 'fish', 'caught a fish');
           }
-          const meatKg = (t.sp === 0 ? bodyKg(t) : t.sp !== 3 && t.S.mass ? preyKg(t) : 0) * (SOC.fleshOnly ? SOC.fleshShare : 1); // the edible flesh (A42)
+          const preyW = t.sp === 0 ? bodyKg(t) : t.sp !== 3 && t.S.mass ? preyKg(t) : 0,
+            meatKg = preyW * eatShare(a, preyW); // what of it can be eaten: the edible flesh (A42), or what this hunter's jaws manage (--whole-kill)
           // it remembers where it ate, as every creature remembers where it found food (A38, entry 71); before, only eating plants
           // wrote this memory, so a hunter could not find its way back to its own kill. --hunters-forget-kills: the old rule
           if (a.sp === 2 && SOC.meatMemory) ((a.mf = { x: t.x, y: t.y }), (a.mfT = tick));
@@ -3527,6 +3576,12 @@ function ledgerDay(a) {
   a.ledEff = (a.ledEff || 0) + (a.effD || 0);
   a.protD = a.effD = a.kcalD = 0;
 }
+// how much of its full-grown weight a body has (1 when grown), for every kind
+function sizeShare(a) {
+  const S = a.S, pts = a.sex ? S.growF : S.growM,
+    full = pts ? pts[pts.length - 1] * (a.sex ? SOC.massF : SOC.massM) * (SOC.bodyModel && a.sp === 0 ? a.g.sz ?? 1 : 1) : S.mass || 55;
+  return clamp(bodyKg(a) / full, 0.01, 1);
+}
 function bodyKg(a) {
   const S = a.S,
     pts = a.sex ? S.growF : S.growM,
@@ -3577,7 +3632,7 @@ const HOMKPG = { fruit: 0.5, leaf: 0.3, root: 0.9, meat: 1.14, insect: 1.5, nut:
   homGutKg = (a) => SOC.homGutShare * (bodyKg(a) || 40);
 const gutOn = (a) => SOC.gut && a.sp === 2 && !!a.S.mass,
   gutCap = (a) => SOC.gutShare * a.S.mass,
-  needKg = (a) => a.S.need || 4.2 * (a.S.mass / 45) ** 0.75, // kinds without a measured need: a leopard's, by Kleiber's law
+  needKg = (a) => a.S.need || (a.S.bone ? 3.9 * (a.S.mass / 60) ** 0.75 : 4.2 * (a.S.mass / 45) ** 0.75), // kinds without a measured need (the extinct ones): a leopard's, or for a bone-cracker a hyena's, by weight^0.75
   eKg = (a) => a.S.dE / needKg(a), // energy (% of the store) from one kg of meat
   gutFill = (a) => (gutOn(a) ? Math.min(1, (a.gut || 0) / gutCap(a)) : homGutOn(a) ? Math.min(1, (a.gk || 0) / homGutKg(a)) : 0),
   feltHunger = (a) => {
@@ -3598,6 +3653,17 @@ const gutOn = (a) => SOC.gut && a.sp === 2 && !!a.S.mass,
     }
     return (1 - a.e / 100) * (1 - gutFill(a));
   };
+// --whole-kill (entry 528): what of a body a hunter eats, as a share of its live weight. Every hunter got the lean flesh alone (SOC.fleshShare, half:
+// what a person can cut off), while the need it must fill was measured in the field as everything eaten; so each had to kill 1.6 times as often. The
+// big African hunters eat about 80% of prey under 50 kg (flesh, organs, skin, gristle, thin bones), less of bigger bodies, whose bones and hide
+// beat their jaws; a bone-cracker (S.bone) leaves only the gut's contents, hair, horns and hooves. It all goes down together, in proportion: a simplification.
+const fleshPart = () => (SOC.fleshOnly ? SOC.fleshShare : 1),
+  eatShare = (a, kg) => {
+    if (!SOC.wholeKill || a.sp !== 2) return fleshPart();
+    used('wholeKill');
+    return a.S.bone ? LV(LAWS.hunt.boneShare) : LV(LAWS.hunt.eatShare) - LV(LAWS.hunt.eatShareFall) * Math.log(Math.max(40, kg || 0) / 40);
+  },
+  unitKg = (a, m) => (m.kgU * eatShare(a, m.kg0)) / fleshPart(); // kg this eater gets from one unit of a body's meat
 // eat kg of meat into the stomach, as much as fits; returns the kg eaten
 function gulp(a, kg) {
   const k = Math.max(0, Math.min(kg, gutCap(a) - (a.gut || 0)));
@@ -4130,7 +4196,7 @@ function fixedHabit(a) {
 function d1(x, y, cx, cy) { return Math.abs(x - cx) <= 1 && Math.abs(y - cy) <= 1; }
 const leafy = (a, i) => a.sp === 0 && SOC.leaves && a.S.leaf > 0 && tree[i] > (SOC.coverCut > 0 ? SOC.coverCut : 0.3) && !water[i] && (!SOC.youngLeaves || YL[i] > 0.05);
 // treeMin: the cover a square needs to have a tree to sleep up (0.4 was set for the globe's 3 km squares, where it means a forest); nestPull: how strongly dusk pulls an ape up it (both: docs/design/tree-nests.md)
-const SOC = { clearLine: false, roostHunt: false, soundWakes: false, needCompany: false, farCall: false, bodyClock: false, mounds: false, emptyBelly: false, proteinHunger: false, foodKinds: false, foodChoice: false, fruitSeasons: false, fireLine: false, youngBody: false, apeMemory: false, foundersRange: false, huntRecord: false, walkOut: false, expect: false, comeDown: false, birthSex: false, founderMix: false, herdsSpread: false, thirstDraws: false, hunterHeat: false, seeHerds: false, restOwn: false, ownSquare: false, lifeFirst: false, looksToMother: false, sightFrightens: false, cleanMiss: false, fearFades: false, foundersWater: false, emptyPatch: false, thirstJourney: false, viableBirth: false, thirstFast: false, stomachVolume: false, smallGame: false, slipCatch: false, stayByKill: 0, walkIn: false, darkSight: false, nightWakings: false, giveUp: false, hungerLaw: false, maleRank: false, rankPrime: 0.2, coerce: false, coerceRate: 0.5, coercePat: 1, coerceYears: 2.5, lawsMask: 1023, laws: false, materials: false, soiling: false, parasites: false, sandStreams: 0, sandDays: 120, waterRoots: 0, middayLog: false, urine: false, infantPull: 0, lightningReal: false, lightIgn: 0.01, earsAll: false, treeHoleL: 0, leafSeason: false, fecesNet: false, cgDensity: 2, ears: false, waterStrength: 0, waterLasting: false, waterTrust: 0, waterRecall: 0, feces: 0, noises: false, strikeSound: false, homGut: 0, homGutShare: 0.05, foodWaterKind: false, springs: 0, treeHoles: 0, waterPlaces: 0, waterMemDays: 0, waterHear: 0, croc: 0, crocShare: 0, crocSeed: 0, sedgeRate: 0, oneVoice: false, mateReady: 0, bodyReserve: 0, founderNursing: false, coverCut: 0, digNet: false, drinkLitres: false, diurnal: 0, passFix: false, mateHunger: false, mateCredit: false, giveHandful: false, starveSlow: 0, adaptiveReward: false, smallPreySense: false, bodyHeat: false, sunHeat: 0, waterCool: 6, actPhys: false, palRest: 0, meatSame: false, foodWater: 0, workHeat: 0, confront: false, aversionDays: 0, passCd: 4, homTry: 1, valleyPrey: false, kidPull: 1, noBigAtk: false, treeMin: 0.4, nestPull: 1, valleySpeed: 1, openValley: false, dexterity: false, dexMean: 0.75, homAvoid: false, atkHom: 0.6, atkHomEasy: 0.9, realDens: false, densMul: 1, densZone: 1, densTau: 5, extraN: 2, extraHerdN: 2, youngLeaves: false, ylRate: 0.03, ylRed: 0.6, colourEye: false, tasteK: 0, termites: false, moundDens: 1, termRate: 0.05, termVal: 120, bodyModel: false, bodySpread: 0.08, growFloor: 0.2, catchUp: 0.3, growEnd: 16, protW: 1, effRef: 400, musShareF: 0.37, musShareM: 0.45, musGain: 0.0007, musLoss: 0.003, ledger: false, fullBrakeOn: true, fullBrake: 12, atkP: 0.6, atkEasy: 0.9, fruitCal: true, fruitHang: 1 / 12, mutP: 0.2, mutStep: 0.3, wireMutP: 0.03, wireMutSd: 0.4, digAct: true, preyFlight: true, campFix: true, cutAct: true, cutKg: 0.75, fleshOnly: true, fleshShare: 0.5, rotBySize: true, marrowKg: true, marrowFrac: 0.0025, marrowKcal: 7860, stickHumid: true, brandByDry: true, fireNatural: true, rotByKg: true, homMeatKg: true, biteBareKg: 0.25, biteFlakeKg: 0.75, meatKcal: 1140, herdYoung: true, youngShare: 0.25, forestPrey: 1000, meatMemory: true, keepKill: true, homStrikeKg: true, huntPull: true, atkFixed: 0.25, gut: true, gutShare: 0.25, digestH: 24, mealSleep: 2, preyMap: false, preyLevel: 5000, buffShare: 0.5, preyRegrow: 0.3, preyZone: 1, preyRule: 'soft', bigK: 2, preyMaxX: 1, smallPrey: true, maxPreyKg: 15, marrow: true, marrowShare: 0.15, marrowVal: 110, digStick: 0.55, digFlake: 0.4, digStone: 0.3, digBare: 0.15, sedges: true, sedgeCap: 0.5, africanNuts: true, rootVal: 80, voiceGenes: true, fireMaking: true, founderElders: 0.12, brainCost: true, brainF: 0.1, carry: true, carryAge: 2, walkE: true, walkJ: 4, pal: 1.7, growBodies: true, massF: 30, massM: 42, swimLearn: true, swimDeep: 0.02, swimShallow: 0.004, swimWatch: false, homFish: false, huntP: 0.25, flakeP: 0.05, cutFlake: 0.35, cutBare: 0.12, hairy: true, hardNuts: true, nutP0: 0.02, nutCeil: 0.83, nutG: 1 - Math.pow(0.2, 1 / 500), copyNuts: true, fireWatch: false, copying: true, copyByResult: true, copySeq: true, copyClose: true, copyWorked: true, backReplay: true, calmValue: true, grassPull: false, disease: true, diseaseRate: 1 / 7, cycleChance: true, conceive: 0.2, nearPrey: true, preyRadius: 8, rescue: true, rescueRate: 1, rescueBelow: 4, newMating: true, maleWaitH: 1, vicarGene: true, peopleCap: false, apeCare: true, refeed: true, refeedAt: 20, momPull: true, needEye: false, babyNoAttack: true, watchWho: false, watchWhat: false, noPathCopy: false, noVoiceCopy: false, honestHurt: false, watchSuccess: false, watchSteps: 2, peerHi: 0.5, peerLo: 0.19, peerTool: 3, peerMom: 3, copyThin: 0, cycle: true, mood: true, oneMove: true, temper: true, pcare: true, hungerFirst: true, hungerK: 6, practice: false, flight: true, kleiber: true, grassEye: false, loss: true, resume: 74 / 365, lust: 2, leaves: true, vic: true, pick: true, sound: true, calls: true, modern: false, home: true, earth: false, care: true, shelter: true, shield: false, trees: true },
+const SOC = { wholeKill: false, needPulls: false, stayClose: false, clearLine: false, roostHunt: false, soundWakes: false, needCompany: false, farCall: false, bodyClock: false, mounds: false, emptyBelly: false, proteinHunger: false, foodKinds: false, foodChoice: false, fruitSeasons: false, fireLine: false, youngBody: false, apeMemory: false, foundersRange: false, huntRecord: false, walkOut: false, expect: false, comeDown: false, birthSex: false, founderMix: false, herdsSpread: false, thirstDraws: false, hunterHeat: false, seeHerds: false, restOwn: false, ownSquare: false, lifeFirst: false, looksToMother: false, sightFrightens: false, cleanMiss: false, fearFades: false, foundersWater: false, emptyPatch: false, thirstJourney: false, viableBirth: false, thirstFast: false, stomachVolume: false, smallGame: false, slipCatch: false, stayByKill: 0, walkIn: false, darkSight: false, nightWakings: false, giveUp: false, hungerLaw: false, maleRank: false, rankPrime: 0.2, coerce: false, coerceRate: 0.5, coercePat: 1, coerceYears: 2.5, lawsMask: 1023, laws: false, materials: false, soiling: false, parasites: false, sandStreams: 0, sandDays: 120, waterRoots: 0, middayLog: false, urine: false, infantPull: 0, lightningReal: false, lightIgn: 0.01, earsAll: false, treeHoleL: 0, leafSeason: false, fecesNet: false, cgDensity: 2, ears: false, waterStrength: 0, waterLasting: false, waterTrust: 0, waterRecall: 0, feces: 0, noises: false, strikeSound: false, homGut: 0, homGutShare: 0.05, foodWaterKind: false, springs: 0, treeHoles: 0, waterPlaces: 0, waterMemDays: 0, waterHear: 0, croc: 0, crocShare: 0, crocSeed: 0, sedgeRate: 0, oneVoice: false, mateReady: 0, bodyReserve: 0, founderNursing: false, coverCut: 0, digNet: false, drinkLitres: false, diurnal: 0, passFix: false, mateHunger: false, mateCredit: false, giveHandful: false, starveSlow: 0, adaptiveReward: false, smallPreySense: false, bodyHeat: false, sunHeat: 0, waterCool: 6, actPhys: false, palRest: 0, meatSame: false, foodWater: 0, workHeat: 0, confront: false, aversionDays: 0, passCd: 4, homTry: 1, valleyPrey: false, kidPull: 1, noBigAtk: false, treeMin: 0.4, nestPull: 1, valleySpeed: 1, openValley: false, dexterity: false, dexMean: 0.75, homAvoid: false, atkHom: 0.6, atkHomEasy: 0.9, realDens: false, densMul: 1, densZone: 1, densTau: 5, extraN: 2, extraHerdN: 2, youngLeaves: false, ylRate: 0.03, ylRed: 0.6, colourEye: false, tasteK: 0, termites: false, moundDens: 1, termRate: 0.05, termVal: 120, bodyModel: false, bodySpread: 0.08, growFloor: 0.2, catchUp: 0.3, growEnd: 16, protW: 1, effRef: 400, musShareF: 0.37, musShareM: 0.45, musGain: 0.0007, musLoss: 0.003, ledger: false, fullBrakeOn: true, fullBrake: 12, atkP: 0.6, atkEasy: 0.9, fruitCal: true, fruitHang: 1 / 12, mutP: 0.2, mutStep: 0.3, wireMutP: 0.03, wireMutSd: 0.4, digAct: true, preyFlight: true, campFix: true, cutAct: true, cutKg: 0.75, fleshOnly: true, fleshShare: 0.5, rotBySize: true, marrowKg: true, marrowFrac: 0.0025, marrowKcal: 7860, stickHumid: true, brandByDry: true, fireNatural: true, rotByKg: true, homMeatKg: true, biteBareKg: 0.25, biteFlakeKg: 0.75, meatKcal: 1140, herdYoung: true, youngShare: 0.25, forestPrey: 1000, meatMemory: true, keepKill: true, homStrikeKg: true, huntPull: true, atkFixed: 0.25, gut: true, gutShare: 0.25, digestH: 24, mealSleep: 2, preyMap: false, preyLevel: 5000, buffShare: 0.5, preyRegrow: 0.3, preyZone: 1, preyRule: 'soft', bigK: 2, preyMaxX: 1, smallPrey: true, maxPreyKg: 15, marrow: true, marrowShare: 0.15, marrowVal: 110, digStick: 0.55, digFlake: 0.4, digStone: 0.3, digBare: 0.15, sedges: true, sedgeCap: 0.5, africanNuts: true, rootVal: 80, voiceGenes: true, fireMaking: true, founderElders: 0.12, brainCost: true, brainF: 0.1, carry: true, carryAge: 2, walkE: true, walkJ: 4, pal: 1.7, growBodies: true, massF: 30, massM: 42, swimLearn: true, swimDeep: 0.02, swimShallow: 0.004, swimWatch: false, homFish: false, huntP: 0.25, flakeP: 0.05, cutFlake: 0.35, cutBare: 0.12, hairy: true, hardNuts: true, nutP0: 0.02, nutCeil: 0.83, nutG: 1 - Math.pow(0.2, 1 / 500), copyNuts: true, fireWatch: false, copying: true, copyByResult: true, copySeq: true, copyClose: true, copyWorked: true, backReplay: true, calmValue: true, grassPull: false, disease: true, diseaseRate: 1 / 7, cycleChance: true, conceive: 0.2, nearPrey: true, preyRadius: 8, rescue: true, rescueRate: 1, rescueBelow: 4, newMating: true, maleWaitH: 1, vicarGene: true, peopleCap: false, apeCare: true, refeed: true, refeedAt: 20, momPull: true, needEye: false, babyNoAttack: true, watchWho: false, watchWhat: false, noPathCopy: false, noVoiceCopy: false, honestHurt: false, watchSuccess: false, watchSteps: 2, peerHi: 0.5, peerLo: 0.19, peerTool: 3, peerMom: 3, copyThin: 0, cycle: true, mood: true, oneMove: true, temper: true, pcare: true, hungerFirst: true, hungerK: 6, practice: false, flight: true, kleiber: true, grassEye: false, loss: true, resume: 74 / 365, lust: 2, leaves: true, vic: true, pick: true, sound: true, calls: true, modern: false, home: true, earth: false, care: true, shelter: true, shield: false, trees: true },
   OUCH = [],
   PREPARED = { bitten: 1, killed: 1, prey: 0.9, fire: 1, fall: 1, drowned: 1, berries: 1, meat: 1, lightning: 0.6, wounds: 0.5, snake: 1 }, // snake (entry 303): primates are prepared to fear snakes from one sight of another's fear (Mineka)
   OUCHW = {
@@ -4389,6 +4455,35 @@ function traceStep(a) {
 //   · finding them: coming across the body of one it was bonded to is a sharp distress (elephants and
 //     chimpanzee mothers stay with, or carry, their dead).
 // Whether it ever links bodies with the one who is missing is left to its brain.
+// --stay-close (entry 525). How strongly it feels that it has lost this one: 0 while it notices it (by eye, by voice, or beside it), growing to 1 in the hour after (LAWS.company.outHours), and
+// fading between the fifth and the twentieth day, as the ache of missing does (feelLoss)
+function lostFor(a, o) {
+  if (noticed(a, o) || carried(a) || carried(o)) return 0;
+  const p = a.knw && a.knw.get(o.id), h = p ? ((tick - p.t) * 24) / DAY : 24;
+  return Math.min(1, h / LV(LAWS.company.outHours)) * clamp(1 - (h / 24 - 5) / 15, 0, 1);
+}
+// Hunger and thirst come first (CLAUDE.md; mice: Burnett et al. 2016): what they leave over for the wish to be near another, all of it while the body is well, nothing when it is parched or starving, on the curve by which
+// the two draw it to water and food. Without it the thirst of a child of six made it afraid, the fear made it cling the harder, and it died 700 m from water it knew (entry 525).
+const spare = (hu, th) => 1 - clamp((Math.max(hu, th) - 0.3) / 0.7, 0, 1);
+// What draws it to a place is to be nearer: each step is worth as much as it brings it nearer, and costs as much as it takes it farther off. Far away that is the old pull by direction. From the next
+// square, only the step that gets there counts (the old pull gave the steps to either side seven tenths of it, so one that saw its mother went past her nearly every second time); and beside
+// her every step away costs the whole pull.
+function pullNear(RF, dx, dy, w) {
+  const d = Math.hypot(dx, dy);
+  for (let s = 0; s < 8; s++) RF[s] += (w * (d - Math.hypot(dx - MV[s][0], dy - MV[s][1]))) / Math.hypot(MV[s][0], MV[s][1]);
+}
+// A young one walks at its mother's heels. The world gives each creature its turn one after another, a quarter of an hour at a time; a founder's child could have its turn before its mother's, and
+// was then always a step behind her. So the young have their turn after their mothers, as those born here have in any case (they are added after her). Every kind alike.
+function atHerHeels() {
+  const at = new Map(), kids = new Map(), early = (a) => a.mom && at.get(a.mom) > at.get(a);
+  ag.forEach((a, i) => at.set(a, i));
+  for (const a of ag) if (early(a)) { if (!kids.has(a.mom)) kids.set(a.mom, []); kids.get(a.mom).push(a); }
+  if (!kids.size) return;
+  const out = [], put = (a) => { out.push(a); for (const k of kids.get(a) || []) put(k); };
+  for (const a of ag) if (!early(a)) put(a);
+  ag = out;
+  used('stayClose:atHerHeels');
+}
 function bondsOf(a, young) {
   const b = [];
   if (a.mate) b.push(a.mate);
@@ -4713,7 +4808,7 @@ const STOOLDRY = { fruit: 0.16, leaf: 0.35, root: 0.08, insect: 0.05, nut: 0.02,
 let DUNG = null;
 const stoolBolus = (a) => 120 * (bodyKg(a) || 40) / 40;
 function bowel(a) {
-  if (a.diar > 0) { a.diar--; const w0 = a.w; a.w -= 0.5 / (0.0009 * (bodyKg(a) || 40)) / DAY; wl(a, a.w - w0, 'diarrhoea'); }
+  if (a.diar > 0) { a.diar--; const w0 = a.w, kg = bodyKg(a) || 40; a.w -= upsetL(kg) / (0.0009 * kg) / DAY; wl(a, a.w - w0, 'diarrhoea'); }
   if (a.col > 0) {
     const f = a.col / (SOC.feces * 4);
     a.col -= f;
@@ -4816,13 +4911,16 @@ function updateDung() {
   for (let i = 0; i < DUNG.length; i++) if (DUNG[i] > 0) { const d0 = DUNG[i]; DUNG[i] = DUNG[i] < 1 ? 0 : DUNG[i] * k; dd += DUNG[i] - d0; }
   ml('dung', dd, 'brokenDown'); // dung beetles and drying (the matter ledger)
 }
+// What a gut upset costs and how easily it comes (entry 526; the numbers and where they come from: LAWS.illness)
+const upsetL = (kg) => LV(LAWS.illness.upsetL70) * Math.pow(kg / 70, LV(LAWS.species[0].metabolicExp)); // litres of water a day beyond the usual, by the size of the body
+const upsetChance = (g) => LV(LAWS.illness.upsetPerMeal) * Math.min(1, g / LV(LAWS.illness.upsetFullG)); // for one step of eating with g grams of dung in the square
 function dungInfect(a) {
   if (!SOC.feces || !DUNG || a.sp !== 0) return;
   const d = DUNG[idx(a.x, a.y)];
-  // a gut upset, not an epidemic: diarrhoea for about 3 days, losing about half a litre of extra water a day (assumptions; faecal-oral
-  // parasites are common in wild apes and mostly not deadly)
-  if (d > 5 && !(a.diar > 0) && rnd() < 0.002 * Math.min(1, d / 200)) {
-    a.diar = 3 * DAY;
+  // a gut upset, not an epidemic: diarrhoea for about 3 days (faecal-oral parasites are common in wild apes and mostly not deadly)
+  if (globalThis.__UPS && d > 5) globalThis.__UPS.ground += upsetChance(d); // diagnostics only
+  if (d > 5 && !(a.diar > 0) && rnd() < upsetChance(d)) {
+    a.diar = Math.round(LV(LAWS.illness.upsetDays) * DAY);
     if (globalThis.__FC) { const Q = globalThis.__FC; Q.infected = (Q.infected || 0) + 1; }
   }
 }

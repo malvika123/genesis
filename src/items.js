@@ -192,7 +192,10 @@ function updateItems() {
 function leaveBody(a, cause) {
   if (a.sp === 3) return; // fish: not drawn lying about (they sink)
   const sz = a.S.size || 1,
-    young = a.age < a.S.mat ? 0.4 : 1;
+    young = a.age < a.S.mat ? 0.4 : 1,
+    // BUG FIXED 2 Jan 2027 (entry 528): a river square is mostly bank, and the living on it stand on the bank (sim.js, onW), but a body there was 'in the
+    // water', out of everybody's reach: a fifth of the kills of the big cats were lost to them after the first stomachful. Out of reach is open water.
+    sunk = !!water[idx(a.x, a.y)] && !river[idx(a.x, a.y)];
   BODIES.push({
     x: a.x,
     y: a.y,
@@ -204,10 +207,10 @@ function leaveBody(a, cause) {
     cause,
     germ: typeof carcassGerm === 'function' ? carcassGerm(cause, a.sp) : false, // entry 303: --carcass-disease
     size: sz,
-    w: !!water[idx(a.x, a.y)],
+    w: sunk,
     // meat on it: what a hunter already ate is gone; bodies in the water are out of reach
-    meat: water[idx(a.x, a.y)] ? 0 : sz * young * (1 - (a.eaten || 0)),
-    meat0: water[idx(a.x, a.y)] ? 0 : sz * young, // the flesh it had at death (for drawing how much is left; changes nothing)
+    meat: sunk ? 0 : sz * young * (1 - (a.eaten || 0)),
+    meat0: sunk ? 0 : sz * young, // the flesh it had at death (for drawing how much is left; changes nothing)
     // kg of meat in one unit of 'meat' above (for hunters' stomachs, A30)
     // only the edible flesh is meat (A42, entry 81): about half of an animal's weight (impala 54%, Thomson's gazelle 48%, wildebeest 44%,
     // hartebeest 58%: Blumenschine & Madrigal 1993 via Kuipers et al. 2010); --whole-body-meat: the old rule (the whole body)
@@ -215,7 +218,7 @@ function leaveBody(a, cause) {
     // marrow sealed in the long bones of plant-eaters and hunters: only a stone opens it (SOC.marrowShare, an assumption)
     // in kg since entry 79 (SOC.marrowKg): about 0.25% of body weight (impala 154 g of 55 kg, wildebeest 365 g of 165 kg: Blumenschine &
     // Madrigal 1993, via Kuipers et al. 2010); --marrow-units: the old rule (0.15 of the meat, in units)
-    marrow: water[idx(a.x, a.y)] || a.sp === 0 || !SOC.marrow ? 0 : SOC.marrowKg && a.S.mass ? SOC.marrowFrac * preyKg(a) : sz * young * SOC.marrowShare,
+    marrow: sunk || a.sp === 0 || !SOC.marrow ? 0 : SOC.marrowKg && a.S.mass ? SOC.marrowFrac * preyKg(a) : sz * young * SOC.marrowShare,
     kg0: a.S.mass ? preyKg(a) : a.sp === 0 && typeof bodyKg === 'function' ? bodyKg(a) : 0, // the body's weight at death (A39)
     marrowKg0: SOC.marrowKg && a.S.mass ? SOC.marrowFrac * preyKg(a) : 0, // the carcass's marrow at death, kg (one long bone is an eighth)
   });

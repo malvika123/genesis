@@ -1,0 +1,27 @@
+no-need {"need-pulls":false} | 75 days | alive 50 -> 44 | born 0 | deaths 15:Vivi (28.6) Leopard, 20:Sori (10.1) Leopard, 43:Tomi (8.5) Dinofelis, 57:Tekoka (17.8) Leopard, 57:Rimaso (44.4) Leopard, 68:Saso (14.1) left the land
+attacks on apes 28 = 2.73 an ape-year; up a tree 13 asleep 8 ; by {"Dinofelis":9,"Leopard":17,"Sabre-tooth":1,"Homotherium":1}
+an awake ape has a hunter in view 3% of the time
+days 1-25 | midnight: nobody within a square 29% , within 1 km 7% , nearest (median) 0.25 km, together 4.0 | lonely 0.05 | energy 76
+days 26-50 | midnight: nobody within a square 38% , within 1 km 13% , nearest (median) 0.25 km, together 2.6 | lonely 0.05 | energy 86
+days 51-75 | midnight: nobody within a square 54% , within 1 km 19% , nearest (median) 0.50 km, together 1.8 | lonely 0.10 | energy 78
+a child of 2-8 with a living mother: not in her square 6% , more than 500 m off 0%
+asked all 3405 | nearest then (median) 0.56 km | answered in 45 min 81% | somebody with it in 30 min 39% , in 2 h 54%
+asked by day 2591 | nearest then (median) 0.71 km | answered in 45 min 91% | somebody with it in 30 min 41% , in 2 h 59%
+asked in the dark 814 | nearest then (median) 0.56 km | answered in 45 min 53% | somebody with it in 30 min 35% , in 2 h 37%
+sleeping squares 25.9 | leopard visits 52 = 3% of site-nights, median 45 min, longest 345 , over an hour 27% | all hunters 157
+a call within 250 m in the two hours before: at any sleeping square 17% of the time; when a hunter came 21% of 157
+the grown walk 5.2 km a day, 27% of it straight back to the square just left | hours a day: sleep 10.4, eat 4.7, walk 4.7, stay 1.2, mate 0.8, climb 0.7, drink 0.7, strike 0.3, put down 0.2, give 0.2, pick up 0.1, grab 0.1
+water, grown 84 , very dry 0% | the young over 2 84 , very dry 0% | gut upsets 20 = 2.05 an ape-year, 2% of the time sick
+matings 3997 = 1.15 an hour for a waking female who is ready; conceived 5
+the young who died: none | attacks on those under 8: 5 , by day 16
+hunts: Hyena 2784 tries 715 kills; Leopard 4725 tries 763 kills; Sabre-tooth 784 tries 198 kills; Dinofelis 1384 tries 323 kills; Homotherium 1403 tries 331 kills
+hunters, number and energy, every 15 days: day 15 Hyena 37/90, Leopard 27/83, Sabre-tooth 7/90, Dinofelis 5/82, Homotherium 4/87 | day 30 Hyena 27/90, Leopard 29/85, Sabre-tooth 6/91, Dinofelis 5/88, Homotherium 5/89 | day 45 Hyena 32/91, Leopard 31/87, Sabre-tooth 7/89, Dinofelis 8/86, Homotherium 8/87 | day 60 Hyena 29/93, Leopard 23/86, Sabre-tooth 7/89, Dinofelis 7/84, Homotherium 8/86 | day 75 Hyena 32/90, Leopard 30/86, Sabre-tooth 7/87, Homotherium 5/85, Dinofelis 4/86
+hunters dead: {} | marks {"stayClose:atHerHeels":1,"clearLine:weighed":4003345,"clearLine":20286406,"stayClose:voice":225335,"farCall:weighed":211230,"stayClose:weighed":41398,"stayClose:holds":29701,"stayClose:needFirst":23936,"clearLine:unnoticed":112056,"stayClose:follows":11697,"clearLine:sawItGo":2186687,"soundWakes:weighed":905118,"stayClose:together":5329,"stayClose:waits":10517,"farCall:goes":29592,"stayClose:cries":1618,"soundWakes":49019,"farCall":3415,"farCall:askedOf":12397,"farCall:answers":3926,"clearLine:heardKin":3789,"stayClose:kidThirst":653,"soundWakes:alarmed":4859,"roostHunt:weighed":151,"roostHunt":45,"roostHunt:found":25,"stayClose:thirstyCry":1215,"clearLine:notThere":43}
+who is noticed, by distance, in daylight:
+  ape sees its own kind: 0.00 km 100%, 0.25 km 61%, 0.50 km 30%, 0.75 km 10%, 1.00 km 5%, 1.25 km 2%, 1.50 km 1%, 1.75 km 0%, 2.00 km 0%
+  ape sees hunter: 0.00 km -, 0.25 km 23%, 0.50 km 8%, 0.75 km 4%, 1.00 km 3%, 1.25 km 1%, 1.50 km 1%, 1.75 km 0%, 2.00 km 0%
+  ape sees other animal: 0.00 km 100%, 0.25 km 29%, 0.50 km 20%, 0.75 km 13%, 1.00 km 7%, 1.25 km 3%, 1.50 km 1%, 1.75 km 0%, 2.00 km 0%
+  hunter sees other animal: 0.00 km 100%, 0.25 km 20%, 0.50 km 17%, 0.75 km 11%, 1.00 km 3%, 1.25 km 1%, 1.50 km 0%, 1.75 km 0%, 2.00 km 0%
+  hunter sees hunter: 0.00 km -, 0.25 km 17%, 0.50 km 9%, 0.75 km 5%, 1.00 km 1%, 1.25 km 0%, 1.50 km 0%, 1.75 km 0%, 2.00 km 0%
+  hunter sees ape: 0.00 km -, 0.25 km 22%, 0.50 km 8%, 0.75 km 2%, 1.00 km 2%, 1.25 km 0%, 1.50 km 0%, 1.75 km 0%, 2.00 km 0%
+  hunter sees its own kind: 0.00 km 100%, 0.25 km 53%, 0.50 km 18%, 0.75 km 6%, 1.00 km 4%, 1.25 km 1%, 1.50 km 0%, 1.75 km 0%, 2.00 km 0%

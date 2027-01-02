@@ -8826,6 +8826,86 @@ hunter a kilometre off. Now most attacks come by day. And calling works at last:
 
 **Found with it.** Children of 2 to 8 are out of their mother's square more than half the time, far from the record: entry 525. **Version.** small-game, `c82c7bc`. **Data.** `data/findings/524-clear-line/`.
 
+### 525. Children strayed from their mothers; and the first mend killed one (2 Jan 2027)
+
+**What was wrong.** A child of 2 to 8 was out of its mother's 250 m for 63% of the time and more than half a kilometre off for 18% (entry 524). Before adolescence real chimpanzees are almost never alone
+([Reddy, Sandel & Dahl 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9699942/), read).
+
+**What was built** (`--stay-close`). The two draw each other in full as soon as they are parted, and she waits for one that sleeps or is up a tree. A small body walks at the pace of its legs, which is not half a grown one's. A child that has lost her cries, and she may go to
+it. All of these are pulls: hunger, thirst and fear can be stronger, and the brain chooses. Six-day trials put a child out of her square 68% of the time before, 24% and 12% on the way, 3% at the strength kept. The strength was set by that, never by how many live.
+
+**The first long run failed,** and I stopped it on day 18. A child died of thirst beside its living mother, which I had written could not happen. Step by step: a gut upset took half a litre a day from a body of 12 kg (entry 526); its thirst fed its fear; fear doubled its
+wish to be near her, and that wish beat thirst; it did not cry, because our young cried only for milk and when lost; and nothing in her moved.
+
+**Mended.** Thirst and hunger come before the bond, as they come before fear and company in mice (Burnett et al. 2016). A young one cries for thirst as for hunger; a mother who notices hers, and has heard it within the hour, feels its thirst and walks to water for it. That calls differ
+with what is wrong is measured in chimpanzee infants ([Dezecache et al. 2021](https://researchportal.port.ac.uk/en/publications/machine-learning-reveals-adaptive-maternal-responses-to-infant-di/fingerprints/), abstract); that she acts on thirst is ours. In the test four parched children drank
+after 2 to 3 hours with their mothers beside them. In the 75 days of entry 527 no young one died beside a living mother. **Version.** small-game. **Data.** `data/findings/525-stay-close/`.
+
+### 526. A gut upset dried out a child like a grown ape, and came six times a year (2 Jan 2027)
+
+**What was wrong.** An upset stomach took half a litre of water a day from any body, large or small, for three days: 42 mL for each kg of a child of 12 kg, 11 for a grown ape. And each ape had about six of them a year. At Gombe each sign of illness was seen in fewer than 10 in 100 of the
+chimpanzees watched in a month ([Lonsdorf et al. 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5112147), abstract), which I read as about 0.7 a year for each, counting those nobody saw.
+
+**Mended.** The water goes by the size of the body, as all its water does (0.13 L a day at 12 kg). How often was mended twice. First I lowered the chance from eating on fouled ground. The tests over two days looked right (0.4 a year), but over 75 days the apes had 2.0 to 2.9. There was a second
+way in: eating with soiled hands, 0.002 an hour, without a source, and it alone gave about two a year as the dirt built up. Now each way is given about half of what the field allows: 0.35 a year over two days of a test, 0.73 over ten. The split between them is a guess.
+
+**Learned:** two days of a clean start cannot show what builds up over weeks. The test now counts both ways in. **Version.** small-game. **Data.** `data/findings/527-need-pulls/` (the 75 days), `tests/gut-upset.test.js`.
+
+### 527. Apes walked to and fro all day, because every need was written twice (2 Jan 2027)
+
+**What was wrong.** Grown apes walked 9 to 12 km a day, and half of their steps led straight back to the square just left. Real chimpanzees cover 2.1 to 4.8 km at seven sites ([Gruber et al. 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4972540), table), and females at Taï 4.0
+([Jang et al. 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6667462)). Besides the pulls that go by need, the starting brain carried a fixed leaning to water, food and mates in sight, put there years ago and never at rest: an ape with its fill of water still crossed back to the river in view.
+
+**Mended** (`--need-pulls`). The fixed leanings are gone for apes, and one that has water or a ready mate at hand is not drawn to the same over there. In mice with their fill, the sight of food or water sets off no seeking ([Livneh 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5577930),
+[2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7083695), abstracts).
+
+**What it did,** 75 days after the warm-up year, seed 11, hunters on. "With all" has 525, 526 and this; "without" has only this one off.
+
+| | entry 524 | without | with all |
+|---|---|---|---|
+| a grown ape walks a day; straight back | 9-12 km; about 50% | 5.2 km; 27% | 3.1 km; 17% |
+| energy, last 25 days | | 78 | 88 |
+| a child of 2-8 out of its mother's square; over 500 m off | 63%; 18% | 6%; 0% | 6%; 0% |
+| calls asking who is there: answered; company within two hours | 76%; 52% | 81%; 54% | 86%; 63% |
+| at midnight nobody within a square (three periods) | 28, 34, 46% | 29, 38, 54% | 29, 42, 46% |
+| gut upsets, an ape-year | 7.4 | 2.05 | 2.86 |
+| matings an hour, for a waking female who is ready; conceptions | | 1.15; 5 | 0.78; 4 |
+| attacks on apes (an ape-year) | 19 (1.85) | 28 (2.73) | 23 (2.24) |
+| alive of 50 | 45 | 44 | 43 |
+
+Deaths with all: six by hunters, and a baby of 0.4 years that starved after its mother was killed. Without: five by hunters, and one that left the land. Nobody died of thirst.
+
+**The guesses.** Right: 2-5 km; more energy; the child in reach; attacks 18% fewer; matings within the field's range; conceptions. **Wrong:** less than 10% straight back (17%); 8-12 km without it (5.2: they unlearn a good part of it by themselves, which I had not
+expected of them); gut upsets 0.2-1.5 (entry 526); three times as many matings (fewer).
+
+**Do calls bring hunters?** In the two hours before a hunter came to a sleeping place there had been a call nearby 34% of the time, against 27% at any time (21 against 17 without). That is 1.25 times as often, between what I had named no reason (1.2) and a reason (1.5). Open.
+
+**What still kills is hunters:** 0.58 an ape-year, ten times what was counted at Taï (0.055). That led to entry 528. **Version.** small-game. **Data.** `data/findings/527-need-pulls/`.
+
+### 528. Hunters got half of what they killed, so they killed twice as much (2 Jan 2027)
+
+**What was wrong.** Our leopard went for prey 2.9 times a day and killed every two days. Collared ones dash 1.2 times a day ([Hubel et al. 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC5936723/), read). I followed kills hour by hour. The leopard ate what there was, and was soon hungry again, because
+there was too little: every hunter got the lean flesh alone, half of the body, which is what a person can cut off. But the food it needs a day was measured in the field as everything it eats. A yearling antelope was gone in one meal.
+
+**The record.** Big African hunters eat about 80% of prey under 50 kg, 75% to 150 kg, and so on down to 55% of the giants (Viljoen 1993, as used by [Rodríguez et al. 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10539305), read). The parts of an impala agree: 48% flesh, 5% organs, 5% skin, 10%
+bones of the trunk and limbs, 6.5% head, 3% feet, 19% full gut ([Needham et al. 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9659003), table 4). In Nepal leopards ate all that could be eaten of every kill but three, 4.0 kg a day, and killed every 5.6 days
+([Odden & Wegge 2009](https://agris.fao.org/search/en/records/65e013564c5aef494fe804db), abstract).
+
+**Mended.** (1) `--whole-kill`: a cat eats 80% of a body up to 40 kg and less of a bigger one, by one line that stays within 2 points of the field's steps; a hyena, which cracks bone, 80% of any (ours, from the parts). (2) A bug: a kill on a river square lay "in the water", out of reach, though the
+living on that square stand on its bank. A fifth of the big cats' kills were lost that way after the first meal. (3) The extinct cats' daily need had been typed by hand as 7.5% of their weight. Need goes by the three-fourths power of weight across meat-eaters
+([Carbone et al. 2007](https://pmc.ncbi.nlm.nih.gov/articles/PMC1769424), read), and now it does: Homotherium 12.9 kg a day (15 before), Dinofelis 10.3 (11.2), the small sabre-tooth 5.6 (5.1).
+
+| 14 days, no warm-up year | before | with (1) and (2) | real |
+|---|---|---|---|
+| a leopard's tries a day | 2.78 | 1.62 | 1.2 dashes |
+| a leopard's kills: one every | 2.7 days | 4.2 days | 2.4 (Kenya, small prey), 5.6 (Nepal), 9 (Iran) |
+| share of tries that succeed | 13% | 15% | 16% (Kruger) |
+| a hyena's tries; kills a day | 1.22; 0.30 | 0.76; 0.19 | |
+| Homotherium's tries; kills a day | 2.95; 0.73 | 2.43; 0.57 | not known |
+
+**Not mended.** The two biggest cats live on antelopes of 19 to 49 kg and never bring down a buffalo (0 of 47 tries). Lions prefer prey of 190 to 550 kg. Cats of 150 and 200 kg that can only take small prey must kill every second day. That belongs to the real fights. I also looked for a reason to cut their daily
+need further: Serengeti lions are put at 5 to 8.5 kg a day at least, and 14 kg in the wet season ([San Diego Zoo fact sheet](https://ielc.libguides.com/sdzg/factsheets/lions/diet)). That points both ways, so I left it to the law.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

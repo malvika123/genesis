@@ -152,20 +152,23 @@ function newW(sp, inst, H = SP[sp].hmax) {
         D(s, IB + 14, (2 * MV[s][0]) / L);
         D(s, IB + 15, (2 * MV[s][1]) / L);
       }
-      D(s, s * NCH, sp === 3 ? 0 : 4);
+      // --need-pulls (entry 527): an ape's walk to water, food and a mate was written twice: here as a leaning that never rests (4, 3.5 and 5, whatever it needs and whatever lies at its own feet) and in
+      // sim.js by need. With water and ready mates on both sides of a line they crossed it to and fro for hours. One law, written once: the one that goes by need.
+      const byNeed = sp === 0 && SOC.needPulls;
+      D(s, s * NCH, sp === 3 || byNeed ? 0 : 4);
       {
         const L = Math.hypot(MV[s][0], MV[s][1]);
         D(s, IB + 12, (2.5 * MV[s][0]) / L);
         D(s, IB + 13, (2.5 * MV[s][1]) / L);
       }
-      D(s, s * NCH + 1, sp < 2 || sp === 3 ? 3.5 : 0);
+      D(s, s * NCH + 1, (sp < 2 && !byNeed) || sp === 3 ? 3.5 : 0);
       if (sp === 3) D(s, s * NCH + 8, 0.8);
       D(s, s * NCH + 2, -2);
       if (sp === 2) {
         D(s, s * NCH + 3, 6);
         D(s, s * NCH + 4, 4);
       }
-      D(s, s * NCH + 6, 5);
+      D(s, s * NCH + 6, byNeed ? 0 : 5);
       D(s, s * NCH + 7, 1.5);
       if (sp === 1 || sp === 2) {
         D((s + 4) % 8, s * NCH + 15, 4);
