@@ -8690,7 +8690,7 @@ Nobody can take over nursing or feed an orphan here yet. Masa, 2 months old, was
 
 **Version.** small-game, `f41934e`, 1 Jan 2027. **Data.** `data/findings/519-body-clock/`.
 
-### 520. Why leopards reach them in trees: they sleep alone (1 Jan 2027)
+### 520. Leopards reach them in trees: what the field says, and what is missing here (1 Jan 2027)
 
 **The question.** In entry 519 31 attacks fell on apes asleep in trees and 9 were killed. Nothing was run anew; the year's records were set against the field.
 
@@ -8702,7 +8702,9 @@ the two years fit their chances, so luck is likely.
 follow, and it might go on for hours. Of five night attacks described, two ended in a kill. In 14 months in Kenya (Isbell et al. 2018, read in part) leopards took at least 0.02 of the baboons a year, mostly at night at their sleeping sites. Here hunters took 0.21 of the apes a year in trees.
 Bonobos at Wamba slept in groups about as large as their daytime parties, nests within 30 m of each other (abstract, 10.1002/ajp.20810).
 
-**What differs here.** In 27 of the 31 attacks no grown ape within a square was awake, and in 10 none was within 750 m at all. Nioa, the one grown ape with an hourly record, had nobody within 300 m in 68% of the night hours. Alone there is no one to bark.
+**What differs here.** In 27 of the 31 attacks no grown ape within a square was awake, and in 10 none was within 750 m at all. Nioa, the one grown ape with an hourly record, had nobody within 300 m in 68% of the night hours. A band alone in its first 10 days is not like that: 12% of grown apes had no other grown one within a square at midnight (the same as at 10 a.m.), and 2.5 others
+shared the square. So the company is lost later in the year, as the band drifts (company beside an ape: 8 at the start, about 2 from the third month). That nobody was awake is no proof of anything: with the clock on, nearly all sleep at night.
+21 of the 31 did have another grown ape within 750 m. Being alone is therefore a likely part of the cause, **not shown**: it needs a run in which they gather and the rest is the same.
 Two more things: 9 of the 31 attacks were by Megantereon and Dinofelis, which climb here by assumption only (contested; the test arm is `--ground-sabres`). And a leopard that is seen leaves at once here, while at the roosts it stayed: that makes our leopards gentler than the record, not harsher.
 
 **What follows.** Gather them by true causes first: calls across the distance toward evening, and whether an alarm wakes the others and sends them out along the limb by their own choice. Then let a seen leopard stay, as it does. The fixed last step goes when the real fight replaces it; no figure for it exists, since Busse saw no night kill happen.
