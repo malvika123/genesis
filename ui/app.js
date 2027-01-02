@@ -644,6 +644,12 @@ function doingText(a) {
   const call =
     (a.voice > 0 && a.saidT === tick ? (a.voice === 3 ? ', saying “' : ', calling “') + a.word + '”' : '') +
     (a.ptT !== undefined && tick - a.ptT <= 1 && a.pt >= 0 ? ', pointing ' + CP[a.pt] : '');
+  // --clear-line (entry 524): how soon plants close its view here, and where it last noticed its mother or child
+  const viewM = SOC.clearLine && a.sp !== 3 && !a.asleep ? 1 / Math.max(1e-6, plantsPerM(i)) : 0,
+    lostKin = !SOC.clearLine || a.sp !== 0 || a.asleep ? [] : [a.age < a.S.mat * a.S.wn ? a.mom : null, a.kid].filter((o) => o && !o.dead && !o.gone && !noticed(a, o) && !(typeof carried === 'function' && (carried(o) || carried(a)))),
+    sightText =
+      (viewM ? (viewM > 2500 ? ', open ground around it' : ', plants close its view after about ' + (viewM < 100 ? Math.round(viewM / 10) * 10 : Math.round(viewM / 50) * 50) + ' m here') : '') +
+      lostKin.map((o) => { const p = a.knw && a.knw.get(o.id), who = o === a.mom ? 'mother' : 'child'; return p ? ', its ' + who + ' is out of sight: it last noticed it to the ' + dirTo(a, p) : ', it does not know where its ' + who + ' is'; }).join('');
   // --far-call (entry 521): out of touch with its kind; asking, answering, going to a voice
   const outH = SOC.farCall && a.sp === 0 && !a.asleep && a.touchT !== undefined ? ((tick - a.touchT) * 24) / DAY : 0,
     touch = !SOC.farCall || a.sp !== 0 ? '' :
@@ -654,6 +660,7 @@ function doingText(a) {
     now +
     call +
     touch +
+    sightText +
     (SOC.expect && a.puz > 0.3 ? ', puzzled: ' + (a.puzLess ? ['it walks, but the ground does not go by', 'it feeds, but nothing goes down', 'it drinks, but its thirst does not ease', 'its hand does not come away as it expected', 'it climbs, but gets nowhere', 'what used to hurt does not'][a.puzW] : ['it is moving, and did not expect to', 'it got food where it expected none', 'it got water where it expected none', 'something changed in its hand', 'it is suddenly higher or lower', 'it hurts, and never did before'][a.puzW]) : '') +
     (SOC.youngBody && a.sp === 0 && legsOf(a) < 1 ? ', so young that alone it could eat at ' + Math.round(100 * mouthOf(a)) + '% of a grown ape\'s pace and walk at ' + Math.round(100 * legsOf(a)) + '%' : '') +
     (SOC.apeMemory && a.tr && a.tr.length ? ', remembers ' + a.tr.length + (a.tr.length === 1 ? ' place' : ' places') + ' to feed' + ((n) => (n ? ' (' + n + ' it lately found empty)' : ''))(a.tr.filter((o) => nothingThere(o) > 0.5).length) : '') +

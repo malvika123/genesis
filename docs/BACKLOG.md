@@ -2765,3 +2765,10 @@ Now milk flows whenever mother and young share a square, awake or asleep, at 0.0
   - **A mother's ear for her own young:** it is often said that a mother wakes to her own infant's cry sooner than to another's. Not looked up: find the evidence before building.
   - **The other animals' loneliness** still takes a week to fill, asleep or awake, with no source (`loneK` in `src/sim.js`).
   - **A check to hold us to:** savanna chimpanzees nest in groups of 2.9 (SD 1.8, monthly means 1.0 to 8.5, nests within 100 m: Vink et al. 2020).
+
+### Found on 2 Jan 2027, in the evening (entries 524-525)
+- **The young of every other animal have no pull to their mother at all.** The bond between mother and young (attachment, keeping close, following, crying when lost) is written for hominins only. Cubs, calves, fawns and baby monkeys
+  walk wherever they please from birth. With --stay-close the law is there to be used for all; belongs to "the other animals' lives".
+- **Huddling for warmth counts anyone in the neighbouring squares**, up to 350 m away (src/sim.js, about line 300). Only those in the same nest or touching can warm each other.
+- **Adults side by side also came apart by our counting of steps** (each one's way across a square is counted for itself). Mended for all under --stay-close.
+- **The step is a quarter of an hour and nobody covers more than 250 m in it** (1 km/h). Real apes walk at 3-4 km/h when they travel. A lost child, a mother going to a cry and a leopard are all slower than they should be.

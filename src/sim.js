@@ -589,6 +589,7 @@ function sim() {
           if (l) for (const o of l) {
             if (o === a || o.dead || o.gone || o.sp !== a.sp || o.S !== S || o.age < S.mat || o.asleep) continue;
             if (o.x === a.x && o.y === a.y) { stay++; continue; }
+            if (SOC.clearLine && !noticed(a, o)) continue; // --clear-line: one it neither sees nor saw go is not known to be next door
             const ddx = o.x - a.x, ddy = o.y - a.y;
             if (Math.abs(ddy) > 1 || (Math.abs(ddx) > 1 && Math.abs(ddx) < W - 1)) continue;
             const dx1 = ddx > 1 ? -1 : ddx < -1 ? 1 : ddx, k = MV.findIndex((m) => m[0] === dx1 && m[1] === ddy);
@@ -663,7 +664,7 @@ function sim() {
         // Only beside the body itself is there no pull to call (no evidence was found of primates calling in grief).
         const kid = a.kid && a.kid.mom === a && a.kid.age < a.kid.S.mat ? a.kid : null,
           r = Math.max(2, Math.round(a.g.v)),
-          kidAway = kid && (kid.dead || kid.gone || Math.abs(dxw(kid.x - a.x)) > r || Math.abs(kid.y - a.y) > r);
+          kidAway = kid && (kid.dead || kid.gone || (SOC.clearLine ? !noticed(a, kid) : Math.abs(dxw(kid.x - a.x)) > r || Math.abs(kid.y - a.y) > r)); // --clear-line: away is out of her sight, not beyond 1.2 km
         if ((young ? a.mom && !atBodyOf(a, a.mom) : kidAway && !atBodyOf(a, kid))) { RFV[1] += 4 * Math.min(1, a.miss / 0.6); used('contactCall'); }
       }
       // --far-call (entry 521): one that has neither seen nor heard any of its kind for a while is pulled to call out and ask; one that hears somebody ask is pulled to answer.
@@ -711,7 +712,9 @@ function sim() {
         for (const k of ag) {
           if (k.mom !== a || k.dead || k.gone || k.age >= dep || carried(k)) continue;
           used('keepClose:weighed');
-          const dx = dxw(k.x - a.x), dy = k.y - a.y, dd = Math.max(Math.abs(dx), Math.abs(dy));
+          const at = SOC.clearLine ? lastKnown(a, k) : k; // --clear-line: where she last saw or heard it, not where it truly is
+          if (!at) continue;
+          const dx = dxw(at.x - a.x), dy = at.y - a.y, dd = Math.max(Math.abs(dx), Math.abs(dy));
           if (dd < 1 || dd > 8) continue;
           used('keepClose'); a.kcT = tick;
           const w = 3 * (1 - k.age / dep) * (SOC.pcare ? a.g.pc ?? 1 : 1) * (1 + a.fear + (k.fear || 0)) * clamp(dd / 3, 0.34, 1),
@@ -791,6 +794,7 @@ function sim() {
             const l = G[idx(wx(a.x + xx), clamp(a.y + yy, 0, H - 1))];
             if (l) for (const o of l) {
               if (o.dead) continue;
+              if (SOC.clearLine && (o.sp === 2 ? noticeT(a, o) !== tick : !noticed(a, o))) continue; // --clear-line: a hunter it has not seen is nothing to go at
               if (o.sp === 2 && !o.asleep) hk = Math.max(hk, o.S.mass || 50);
               else if (o.sp === 0 && !o.asleep && o.age >= o.S.mat) { kg += bodyKg(o); if (o !== a) allies++; }
             }
@@ -809,7 +813,7 @@ function sim() {
         for (let yy = -3; yy <= 3; yy++)
           for (let xx = -3; xx <= 3; xx++) {
             const l = G[idx(a.x + xx, clamp(a.y + yy, 0, H - 1))];
-            if (l) for (const q of l) if (q !== a && q.sp === 0 && !q.dead && q.mom !== a && q.age < q.S.mat * q.S.wn) { const d = Math.hypot(xx, yy); if (d < bd) { bd = d; bi = { xx, yy }; } }
+            if (l) for (const q of l) if (q !== a && q.sp === 0 && !q.dead && q.mom !== a && q.age < q.S.mat * q.S.wn && (!SOC.clearLine || noticed(a, q))) { const d = Math.hypot(xx, yy); if (d < bd) { bd = d; bi = { xx, yy }; } }
           }
         if (globalThis.__IH) { const Q = globalThis.__IH; Q.elig = (Q.elig || 0) + 1; if (bi) Q.seen = (Q.seen || 0) + 1; }
         if (bi && bd >= 1) {
@@ -1269,16 +1273,18 @@ function sim() {
         const yrs = a.age / TY,
           m = a.mom && !a.mom.gone && !a.mom.dead ? a.mom : null;
         let c = null,
+          at = null, // where it takes that one to be
           cd = 8;
-        if (m) {
-          const d = Math.hypot(dxw(m.x - a.x), m.y - a.y);
-          if (d < 8) (c = m), (cd = d);
+        const mAt = m && SOC.clearLine ? lastKnown(a, m) : m; // --clear-line: where it last saw or heard her, not where she truly is
+        if (mAt) {
+          const d = Math.hypot(dxw(mAt.x - a.x), mAt.y - a.y);
+          if (d < 8) (c = m), (at = mAt), (cd = d);
         }
         if (!c)
           for (const o of ag)
-            if (o.sp === 0 && o !== a && !o.gone && o.age >= o.S.mat) {
+            if (o.sp === 0 && o !== a && !o.gone && o.age >= o.S.mat && (!SOC.clearLine || noticed(a, o))) {
               const d = Math.hypot(dxw(o.x - a.x), o.y - a.y);
-              if (d < cd) (c = o), (cd = d);
+              if (d < cd) (c = at = o), (cd = d);
             }
         if (c) {
           // --keep-close: while it depends on its mother (to about 8) it keeps to her square, not within 250 m to 5 and 750 m after
@@ -1286,8 +1292,8 @@ function sim() {
             k = (yrs < 5 ? 3 : 1.5) * SOC.kidPull * (1 + a.fear) * clamp((cd - close) / 3, 0, 1); // SOC.kidPull: --kid-pull (entry 146), 1 = the old strength
           if (k > 0) {
             if (SOC.keepClose && close === 0) { used('keepClose:child'); a.kcT = tick; }
-            const dx = dxw(c.x - a.x),
-              dy = c.y - a.y,
+            const dx = dxw(at.x - a.x),
+              dy = at.y - a.y,
               L = Math.hypot(dx, dy) || 1;
             for (let s = 0; s < 8; s++) RF[s] += (k * (MV[s][0] * dx + MV[s][1] * dy)) / (L * Math.hypot(MV[s][0], MV[s][1]));
           }
@@ -2618,7 +2624,7 @@ function sim() {
       // every body in reach, so a cat took a carried infant off a sleeping mother's belly at the easy rate and left her untouched: 10 of the
       // 11 tries at children under 4 on seed 11 were at infants being carried. The tree case already met the mother first (below); now the
       // ground does too: the hunter meets the mother, with the infant on her.
-      const canTake = (o) => !(a.sp === 2 && o.sp === 0 && carried(o)) && Math.abs(dxw(o.x - a.x)) <= 1 && Math.abs(o.y - a.y) <= 1 && edible(a, o) && (!o.up || climbs(a)) && !(a.alarmedT === tick && !o.asleep) && !(spotted(o) && seenBy(a, o, o.x, o.y) >= 0.5 && (used('surprise'), globalThis.__SUR && (globalThis.__SUR[o.sp === 0 ? 'hom' : 'other'] = (globalThis.__SUR[o.sp === 0 ? 'hom' : 'other'] || 0) + 1), true)) && !(SOC.passFix && a.sp === 2 && o.sp === 0 && tick < (a.homCd || 0)) && !(SOC.noBigAtk && a.sp === 0 && o.sp === 1 && o.S.mass && preyKg(o) > SOC.maxPreyKg);
+      const canTake = (o) => (!SOC.clearLine || a.sp === 3 || o.sp === 3 || noticed(a, o) || (used('clearLine:unnoticed'), false)) && !(a.sp === 2 && o.sp === 0 && carried(o)) && Math.abs(dxw(o.x - a.x)) <= 1 && Math.abs(o.y - a.y) <= 1 && edible(a, o) && (!o.up || climbs(a)) && !(a.alarmedT === tick && !o.asleep) && !(spotted(o) && seenBy(a, o, o.x, o.y) >= 0.5 && (used('surprise'), globalThis.__SUR && (globalThis.__SUR[o.sp === 0 ? 'hom' : 'other'] = (globalThis.__SUR[o.sp === 0 ? 'hom' : 'other'] || 0) + 1), true)) && !(SOC.passFix && a.sp === 2 && o.sp === 0 && tick < (a.homCd || 0)) && !(SOC.noBigAtk && a.sp === 0 && o.sp === 1 && o.S.mass && preyKg(o) > SOC.maxPreyKg);
       let t = null;
       if (SOC.fairPick) {
         used('fairPick');
@@ -2651,7 +2657,7 @@ function sim() {
         for (let yy = -1; yy <= 1 && !h; yy++)
           for (let xx = -1; xx <= 1 && !h; xx++) {
             const l = G[idx(a.x + xx, clamp(a.y + yy, 0, H - 1))];
-            if (l) h = l.find((o) => o.sp === 2 && !o.dead && (!o.up || climbs(a))) || null;
+            if (l) h = l.find((o) => o.sp === 2 && !o.dead && (!o.up || climbs(a)) && (!SOC.clearLine || noticeT(a, o) === tick)) || null;
           }
         if (h) {
           used('confront');
@@ -3240,6 +3246,7 @@ function ownKindNear(a) {
   const R = Math.min(8, a.g.v);
   for (const o of ag) {
     if (o === a || o.k !== a.k || o.dead) continue;
+    if (SOC.clearLine && !noticed(a, o)) continue;
     const dx = dxw(o.x - a.x), dy = o.y - a.y, d = Math.hypot(dx, dy);
     if (d > R || !d) continue;
     const s = (Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) + 8) % 8, c = 1 - d / (R + 1);
@@ -4123,7 +4130,7 @@ function fixedHabit(a) {
 function d1(x, y, cx, cy) { return Math.abs(x - cx) <= 1 && Math.abs(y - cy) <= 1; }
 const leafy = (a, i) => a.sp === 0 && SOC.leaves && a.S.leaf > 0 && tree[i] > (SOC.coverCut > 0 ? SOC.coverCut : 0.3) && !water[i] && (!SOC.youngLeaves || YL[i] > 0.05);
 // treeMin: the cover a square needs to have a tree to sleep up (0.4 was set for the globe's 3 km squares, where it means a forest); nestPull: how strongly dusk pulls an ape up it (both: docs/design/tree-nests.md)
-const SOC = { roostHunt: false, soundWakes: false, needCompany: false, farCall: false, bodyClock: false, mounds: false, emptyBelly: false, proteinHunger: false, foodKinds: false, foodChoice: false, fruitSeasons: false, fireLine: false, youngBody: false, apeMemory: false, foundersRange: false, huntRecord: false, walkOut: false, expect: false, comeDown: false, birthSex: false, founderMix: false, herdsSpread: false, thirstDraws: false, hunterHeat: false, seeHerds: false, restOwn: false, ownSquare: false, lifeFirst: false, looksToMother: false, sightFrightens: false, cleanMiss: false, fearFades: false, foundersWater: false, emptyPatch: false, thirstJourney: false, viableBirth: false, thirstFast: false, stomachVolume: false, smallGame: false, slipCatch: false, stayByKill: 0, walkIn: false, darkSight: false, nightWakings: false, giveUp: false, hungerLaw: false, maleRank: false, rankPrime: 0.2, coerce: false, coerceRate: 0.5, coercePat: 1, coerceYears: 2.5, lawsMask: 1023, laws: false, materials: false, soiling: false, parasites: false, sandStreams: 0, sandDays: 120, waterRoots: 0, middayLog: false, urine: false, infantPull: 0, lightningReal: false, lightIgn: 0.01, earsAll: false, treeHoleL: 0, leafSeason: false, fecesNet: false, cgDensity: 2, ears: false, waterStrength: 0, waterLasting: false, waterTrust: 0, waterRecall: 0, feces: 0, noises: false, strikeSound: false, homGut: 0, homGutShare: 0.05, foodWaterKind: false, springs: 0, treeHoles: 0, waterPlaces: 0, waterMemDays: 0, waterHear: 0, croc: 0, crocShare: 0, crocSeed: 0, sedgeRate: 0, oneVoice: false, mateReady: 0, bodyReserve: 0, founderNursing: false, coverCut: 0, digNet: false, drinkLitres: false, diurnal: 0, passFix: false, mateHunger: false, mateCredit: false, giveHandful: false, starveSlow: 0, adaptiveReward: false, smallPreySense: false, bodyHeat: false, sunHeat: 0, waterCool: 6, actPhys: false, palRest: 0, meatSame: false, foodWater: 0, workHeat: 0, confront: false, aversionDays: 0, passCd: 4, homTry: 1, valleyPrey: false, kidPull: 1, noBigAtk: false, treeMin: 0.4, nestPull: 1, valleySpeed: 1, openValley: false, dexterity: false, dexMean: 0.75, homAvoid: false, atkHom: 0.6, atkHomEasy: 0.9, realDens: false, densMul: 1, densZone: 1, densTau: 5, extraN: 2, extraHerdN: 2, youngLeaves: false, ylRate: 0.03, ylRed: 0.6, colourEye: false, tasteK: 0, termites: false, moundDens: 1, termRate: 0.05, termVal: 120, bodyModel: false, bodySpread: 0.08, growFloor: 0.2, catchUp: 0.3, growEnd: 16, protW: 1, effRef: 400, musShareF: 0.37, musShareM: 0.45, musGain: 0.0007, musLoss: 0.003, ledger: false, fullBrakeOn: true, fullBrake: 12, atkP: 0.6, atkEasy: 0.9, fruitCal: true, fruitHang: 1 / 12, mutP: 0.2, mutStep: 0.3, wireMutP: 0.03, wireMutSd: 0.4, digAct: true, preyFlight: true, campFix: true, cutAct: true, cutKg: 0.75, fleshOnly: true, fleshShare: 0.5, rotBySize: true, marrowKg: true, marrowFrac: 0.0025, marrowKcal: 7860, stickHumid: true, brandByDry: true, fireNatural: true, rotByKg: true, homMeatKg: true, biteBareKg: 0.25, biteFlakeKg: 0.75, meatKcal: 1140, herdYoung: true, youngShare: 0.25, forestPrey: 1000, meatMemory: true, keepKill: true, homStrikeKg: true, huntPull: true, atkFixed: 0.25, gut: true, gutShare: 0.25, digestH: 24, mealSleep: 2, preyMap: false, preyLevel: 5000, buffShare: 0.5, preyRegrow: 0.3, preyZone: 1, preyRule: 'soft', bigK: 2, preyMaxX: 1, smallPrey: true, maxPreyKg: 15, marrow: true, marrowShare: 0.15, marrowVal: 110, digStick: 0.55, digFlake: 0.4, digStone: 0.3, digBare: 0.15, sedges: true, sedgeCap: 0.5, africanNuts: true, rootVal: 80, voiceGenes: true, fireMaking: true, founderElders: 0.12, brainCost: true, brainF: 0.1, carry: true, carryAge: 2, walkE: true, walkJ: 4, pal: 1.7, growBodies: true, massF: 30, massM: 42, swimLearn: true, swimDeep: 0.02, swimShallow: 0.004, swimWatch: false, homFish: false, huntP: 0.25, flakeP: 0.05, cutFlake: 0.35, cutBare: 0.12, hairy: true, hardNuts: true, nutP0: 0.02, nutCeil: 0.83, nutG: 1 - Math.pow(0.2, 1 / 500), copyNuts: true, fireWatch: false, copying: true, copyByResult: true, copySeq: true, copyClose: true, copyWorked: true, backReplay: true, calmValue: true, grassPull: false, disease: true, diseaseRate: 1 / 7, cycleChance: true, conceive: 0.2, nearPrey: true, preyRadius: 8, rescue: true, rescueRate: 1, rescueBelow: 4, newMating: true, maleWaitH: 1, vicarGene: true, peopleCap: false, apeCare: true, refeed: true, refeedAt: 20, momPull: true, needEye: false, babyNoAttack: true, watchWho: false, watchWhat: false, noPathCopy: false, noVoiceCopy: false, honestHurt: false, watchSuccess: false, watchSteps: 2, peerHi: 0.5, peerLo: 0.19, peerTool: 3, peerMom: 3, copyThin: 0, cycle: true, mood: true, oneMove: true, temper: true, pcare: true, hungerFirst: true, hungerK: 6, practice: false, flight: true, kleiber: true, grassEye: false, loss: true, resume: 74 / 365, lust: 2, leaves: true, vic: true, pick: true, sound: true, calls: true, modern: false, home: true, earth: false, care: true, shelter: true, shield: false, trees: true },
+const SOC = { clearLine: false, roostHunt: false, soundWakes: false, needCompany: false, farCall: false, bodyClock: false, mounds: false, emptyBelly: false, proteinHunger: false, foodKinds: false, foodChoice: false, fruitSeasons: false, fireLine: false, youngBody: false, apeMemory: false, foundersRange: false, huntRecord: false, walkOut: false, expect: false, comeDown: false, birthSex: false, founderMix: false, herdsSpread: false, thirstDraws: false, hunterHeat: false, seeHerds: false, restOwn: false, ownSquare: false, lifeFirst: false, looksToMother: false, sightFrightens: false, cleanMiss: false, fearFades: false, foundersWater: false, emptyPatch: false, thirstJourney: false, viableBirth: false, thirstFast: false, stomachVolume: false, smallGame: false, slipCatch: false, stayByKill: 0, walkIn: false, darkSight: false, nightWakings: false, giveUp: false, hungerLaw: false, maleRank: false, rankPrime: 0.2, coerce: false, coerceRate: 0.5, coercePat: 1, coerceYears: 2.5, lawsMask: 1023, laws: false, materials: false, soiling: false, parasites: false, sandStreams: 0, sandDays: 120, waterRoots: 0, middayLog: false, urine: false, infantPull: 0, lightningReal: false, lightIgn: 0.01, earsAll: false, treeHoleL: 0, leafSeason: false, fecesNet: false, cgDensity: 2, ears: false, waterStrength: 0, waterLasting: false, waterTrust: 0, waterRecall: 0, feces: 0, noises: false, strikeSound: false, homGut: 0, homGutShare: 0.05, foodWaterKind: false, springs: 0, treeHoles: 0, waterPlaces: 0, waterMemDays: 0, waterHear: 0, croc: 0, crocShare: 0, crocSeed: 0, sedgeRate: 0, oneVoice: false, mateReady: 0, bodyReserve: 0, founderNursing: false, coverCut: 0, digNet: false, drinkLitres: false, diurnal: 0, passFix: false, mateHunger: false, mateCredit: false, giveHandful: false, starveSlow: 0, adaptiveReward: false, smallPreySense: false, bodyHeat: false, sunHeat: 0, waterCool: 6, actPhys: false, palRest: 0, meatSame: false, foodWater: 0, workHeat: 0, confront: false, aversionDays: 0, passCd: 4, homTry: 1, valleyPrey: false, kidPull: 1, noBigAtk: false, treeMin: 0.4, nestPull: 1, valleySpeed: 1, openValley: false, dexterity: false, dexMean: 0.75, homAvoid: false, atkHom: 0.6, atkHomEasy: 0.9, realDens: false, densMul: 1, densZone: 1, densTau: 5, extraN: 2, extraHerdN: 2, youngLeaves: false, ylRate: 0.03, ylRed: 0.6, colourEye: false, tasteK: 0, termites: false, moundDens: 1, termRate: 0.05, termVal: 120, bodyModel: false, bodySpread: 0.08, growFloor: 0.2, catchUp: 0.3, growEnd: 16, protW: 1, effRef: 400, musShareF: 0.37, musShareM: 0.45, musGain: 0.0007, musLoss: 0.003, ledger: false, fullBrakeOn: true, fullBrake: 12, atkP: 0.6, atkEasy: 0.9, fruitCal: true, fruitHang: 1 / 12, mutP: 0.2, mutStep: 0.3, wireMutP: 0.03, wireMutSd: 0.4, digAct: true, preyFlight: true, campFix: true, cutAct: true, cutKg: 0.75, fleshOnly: true, fleshShare: 0.5, rotBySize: true, marrowKg: true, marrowFrac: 0.0025, marrowKcal: 7860, stickHumid: true, brandByDry: true, fireNatural: true, rotByKg: true, homMeatKg: true, biteBareKg: 0.25, biteFlakeKg: 0.75, meatKcal: 1140, herdYoung: true, youngShare: 0.25, forestPrey: 1000, meatMemory: true, keepKill: true, homStrikeKg: true, huntPull: true, atkFixed: 0.25, gut: true, gutShare: 0.25, digestH: 24, mealSleep: 2, preyMap: false, preyLevel: 5000, buffShare: 0.5, preyRegrow: 0.3, preyZone: 1, preyRule: 'soft', bigK: 2, preyMaxX: 1, smallPrey: true, maxPreyKg: 15, marrow: true, marrowShare: 0.15, marrowVal: 110, digStick: 0.55, digFlake: 0.4, digStone: 0.3, digBare: 0.15, sedges: true, sedgeCap: 0.5, africanNuts: true, rootVal: 80, voiceGenes: true, fireMaking: true, founderElders: 0.12, brainCost: true, brainF: 0.1, carry: true, carryAge: 2, walkE: true, walkJ: 4, pal: 1.7, growBodies: true, massF: 30, massM: 42, swimLearn: true, swimDeep: 0.02, swimShallow: 0.004, swimWatch: false, homFish: false, huntP: 0.25, flakeP: 0.05, cutFlake: 0.35, cutBare: 0.12, hairy: true, hardNuts: true, nutP0: 0.02, nutCeil: 0.83, nutG: 1 - Math.pow(0.2, 1 / 500), copyNuts: true, fireWatch: false, copying: true, copyByResult: true, copySeq: true, copyClose: true, copyWorked: true, backReplay: true, calmValue: true, grassPull: false, disease: true, diseaseRate: 1 / 7, cycleChance: true, conceive: 0.2, nearPrey: true, preyRadius: 8, rescue: true, rescueRate: 1, rescueBelow: 4, newMating: true, maleWaitH: 1, vicarGene: true, peopleCap: false, apeCare: true, refeed: true, refeedAt: 20, momPull: true, needEye: false, babyNoAttack: true, watchWho: false, watchWhat: false, noPathCopy: false, noVoiceCopy: false, honestHurt: false, watchSuccess: false, watchSteps: 2, peerHi: 0.5, peerLo: 0.19, peerTool: 3, peerMom: 3, copyThin: 0, cycle: true, mood: true, oneMove: true, temper: true, pcare: true, hungerFirst: true, hungerK: 6, practice: false, flight: true, kleiber: true, grassEye: false, loss: true, resume: 74 / 365, lust: 2, leaves: true, vic: true, pick: true, sound: true, calls: true, modern: false, home: true, earth: false, care: true, shelter: true, shield: false, trees: true },
   OUCH = [],
   PREPARED = { bitten: 1, killed: 1, prey: 0.9, fire: 1, fall: 1, drowned: 1, berries: 1, meat: 1, lightning: 0.6, wounds: 0.5, snake: 1 }, // snake (entry 303): primates are prepared to fear snakes from one sight of another's fear (Mineka)
   OUCHW = {
@@ -4401,7 +4408,7 @@ function feelLoss(a, young) {
   const r = Math.max(2, Math.round(a.g.v));
   let seen = false;
   for (const o of bonds)
-    if (!o.gone && !o.dead && Math.abs(dxw(o.x - a.x)) <= r && Math.abs(o.y - a.y) <= r) seen = true;
+    if (!o.gone && !o.dead && (SOC.clearLine ? noticed(a, o) : Math.abs(dxw(o.x - a.x)) <= r && Math.abs(o.y - a.y) <= r)) seen = true;
   if (seen || a.bseen === undefined) a.bseen = tick;
   const u = (tick - a.bseen) / DAY;
   a.miss = 0.6 * clamp((u - 0.5) / 4, 0, 1) * clamp(1 - (u - 5) / 15, 0, 1);

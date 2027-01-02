@@ -68,6 +68,53 @@ function inSight(a, k, h0) {
   }
   return true;
 }
+// --clear-line (entry 524). The old rule above let an eye look through plants until the cover it passed added up to 1.4, and over any hill less than 80 m above the line: neither number has a
+// source, and by it an ape saw 85% of the squares 750 m off, a hunter 97%. Plants stop a line at random along its way, so the chance that it is clear is exp(-the plants met), by the
+// density of the cover along it (LAWS.sightLine). It holds for every eye and every creature on land, hunter and hunted alike.
+// How many plants, on average, stop a line in each metre of this square:
+const plantsPerM = (i) => Math.log(1 - Math.min(0.95, cover(i))) / Math.log(1 - LV(LAWS.sightLine.atCover)) / LV(LAWS.sightLine.meanClearM);
+// the chance of a clear line from the middle of square (x, y) to the middle of the k-th square around it
+function clearChance(x, y, k) {
+  const [dx, dy, d] = OFF[k],
+    P = OFFL[k];
+  let t = (plantsPerM(idx(x, y)) + plantsPerM(idx(x + dx, clamp(y + dy, 0, H - 1)))) / 2;
+  for (const [px, py] of P) t += plantsPerM(idx(x + px, clamp(y + py, 0, H - 1)));
+  return Math.exp((-t * d * sqM()) / (P.length + 1));
+}
+// and between two bodies somewhere in the same square, averaged over how far apart two places taken at random in a square are (the known spread of that distance)
+const SQDIST = (() => {
+  const out = [];
+  for (let j = 0; j < 28; j++) {
+    const r = ((j + 0.5) / 28) * Math.SQRT2, w = Math.SQRT2 / 28,
+      p = r <= 1 ? 2 * r * (Math.PI - 4 * r + r * r) : 2 * r * (4 * Math.sqrt(r * r - 1) - (r * r + 2 - Math.PI) - 4 * Math.atan(Math.sqrt(r * r - 1)));
+    out.push([r, p * w]);
+  }
+  return out;
+})();
+const clearHere = (i) => { const K = plantsPerM(i) * sqM(); let t = 0; for (const [r, p] of SQDIST) t += p * Math.exp(-K * r); return t; };
+// Whether this line between these two is clear. Nothing is drawn from the world's luck: the same two in the same places have the same plants between them, whichever of them looks, until one of
+// them stirs from where it stands (stT: when it last did anything but stand or sleep). So one that sees another can be seen by it.
+// (stirT: by what each is doing now, so that the line is the same for both whichever of them has its look first in a step)
+const stirT = (o) => (!o.asleep && o.act !== A_STAY ? tick : o.stT || 0);
+const lineLuck = (a, o) => hash2(Math.min(a.id, o.id), Math.max(a.id, o.id), Math.max(stirT(a), stirT(o)) + 7001);
+// What an animal knows of where the others are (read after its turn to look: a.ntc holds whom it noticed, and when). One in its own square; one it sees; and one of its own kind that was
+// close by at its last look and has only now moved on, since it saw it go. A square is 250 m and a step 15 minutes: without that last, two that walk one behind the other would lose each other at each step.
+const noticeT = (a, o) => (a.ntc && a.ntc.has(o.id) ? a.ntc.get(o.id) >> 2 : -9);
+const noticed = (a, o) => (o.x === a.x && o.y === a.y) || noticeT(a, o) === tick;
+function notice(a, o) {
+  if (!a.ntc) a.ntc = new Map();
+  a.ntc.set(o.id, tick * 4 + Math.min(3, Math.max(Math.abs(dxw(o.x - a.x)), Math.abs(o.y - a.y))));
+  if (o === a.kid || o === a.mom || o.mom === a) rememberPlace(a, o, o.x, o.y);
+}
+// where a mother last noticed her child, and a child its mother: that place, not the child's true one, is what she can go by
+function rememberPlace(a, o, x, y) { (a.knw || (a.knw = new Map())).set(o.id, { x, y, t: tick }); }
+function lastKnown(a, o) {
+  if (o.x === a.x && o.y === a.y) return o;
+  const p = a.knw && a.knw.get(o.id);
+  if (!p) return null;
+  if (Math.round(p.x) === a.x && Math.round(p.y) === a.y && !a.asleep) { a.knw.delete(o.id); used('clearLine:notThere'); return null; } // it has come to the place and finds nobody
+  return p;
+}
 // ---------- learned perception (people) ----------
 // Recognising what something is, is learned. The world works out what is truly in sight; a person's
 // perception then gets it right only as well as it has learned to recognise that kind of thing. With
@@ -183,7 +230,7 @@ function retina(a, x, r, night, dk = -1) {
         cl = 1 - t / (r + 1),
         l = G[i];
       let o = null;
-      if (l) for (const q of l) if (q !== a && !q.dead && q.sp !== 3 && (dk < 0 || t <= darkReach(a.S, lookSizeM(q), dk))) o = q;
+      if (l) for (const q of l) if (q !== a && !q.dead && q.sp !== 3 && (dk < 0 || t <= darkReach(a.S, lookSizeM(q), dk)) && (!SOC.clearLine || noticeT(a, q) === tick)) o = q; // --clear-line: the same lines as everybody's
       if (o) rgb = LOOKRGB[o.S.n] || LOOKRGB[o.S.look] || [0.5, 0.5, 0.5];
       else if (FIRE[i] > 0.03) rgb = [1, 0.55, 0.1];
       else if (tree[i] > 0.5) rgb = [0.2, 0.4, 0.2];
@@ -308,6 +355,12 @@ function sense(a, x, night) {
   }
   if (a === sel) a.view = [];
   a.besideOwn = a.besideFam = a.nearOwn = a.nearFam = 0; // who is beside it, and who within two squares (entry 521, below)
+  const lines = SOC.clearLine && a.sp !== 3; // --clear-line: plants stand in the way of every line
+  if (lines) {
+    used('clearLine:weighed');
+    if (!a.asleep && a.act !== A_STAY) a.stT = tick;
+    if (a.ntc) for (const [id, v] of a.ntc) if (v >> 2 < tick - 1) a.ntc.delete(id); // whom it noticed before its last look is past
+  }
   for (let k = 0; k < OFF.length; k++) {
     const [dx, dy, d, s] = OFF[k];
     if (d > r) break;
@@ -396,12 +449,13 @@ function sense(a, x, night) {
     // looked empty but where another hunter or an ape stood, and every hunter was drawn there. Now an undrawn herd is seen as a drawn one is: same light, cover and nearness.
     if (SOC.seeHerds && seenLand && (a.sp === 0 || a.sp === 2) && SOC.preyMap) {
       const h = herdUnseen(i);
-      if (h && (dk < 0 || d <= darkReach(S, lookSizeM(h), dk))) {
+      if (h && (dk < 0 || d <= darkReach(S, lookSizeM(h), dk)) && (!lines || hash2(a.id, (X + OX) * 4099 + Y + OY, tick + 7002) < clearChance(a.x, a.y, k))) { // --clear-line: a grazing herd moves, so each look has its own line
         used('seeHerds');
         const q = cl * (1 - 0.6 * cover(i)) * (SOC.stillHidden ? LV(LAWS.rate.stillSeen) : 1) * clamp(h.S.mass / 40, 0.3, 1) * (a.sp === 2 ? nwE : 1); // grazing, so not travelling
         if (x[b + 3] < q) x[b + 3] = q;
       }
     }
+    let open = -1; // the chance of a clear line to this square, worked out once, when somebody stands in it
     if (l)
       for (const o of l) {
         if (o === a || o.dead) continue;
@@ -410,10 +464,21 @@ function sense(a, x, night) {
         // one in one's own square is still felt (the bolt pull, sim.js). One's own kind is still noticed unseen, by its calls (chimpanzee
         // calls carry over 1 km), at a fraction of the strength. Before, anything within 2 squares was sensed in full, hidden or in the dark.
         // --dark-sight: a creature is small beside a tree, so it is lost in the dark sooner than the land is
-        const seen = seenLand && (dk < 0 || (used('darkSight:weighed'), d <= darkReach(S, lookSizeM(o), dk)));
+        let seen = seenLand && (dk < 0 || (used('darkSight:weighed'), d <= darkReach(S, lookSizeM(o), dk)));
         if (seenLand && !seen) used('darkSight');
+        if (lines && o.sp !== 3) {
+          // one of its own kind that stood within a square at its last look and has only now walked on: it saw which way it went
+          const was = o.k === a.k && o.sp === a.sp && eyes && a.ntc ? a.ntc.get(o.id) : undefined,
+            kept = was !== undefined && was >> 2 === tick - 1 && (was & 3) <= 1 && Math.max(Math.abs(dx), Math.abs(dy)) <= 2;
+          if (seen && !kept) {
+            if (open < 0) open = clearChance(a.x, a.y, k);
+            if (lineLuck(a, o) >= open) { seen = false; used('clearLine'); }
+          } else if (kept) { seen = true; used('clearLine:sawItGo'); }
+          if (!seen) continue; // neither seen nor just parted: where it is now is not known. Its calls are heard by the laws of sound (talk.js)
+          notice(a, o);
+        }
         if (!seen && LW('senses') && d >= 1 && !(o.k === a.k && o.sp === a.sp)) continue;
-        if (near && o.k === a.k && o.sp === a.sp && !o.gone) { // entry 521
+        if ((near || lines) && o.k === a.k && o.sp === a.sp && !o.gone) { // entry 521; with --clear-line whoever gets here was noticed, at any distance
           if (o.age >= o.S.mat * (o.S.wn || 0)) a.nearOwn = 1;
           if ((o === a.kid || o === a.mom || o.mom === a) && a.nearFam < cl) a.nearFam = cl;
         }
@@ -463,6 +528,7 @@ function sense(a, x, night) {
   if (G[here0])
     for (const o of G[here0]) {
       if (o === a || o.dead || o.gone || o.k !== a.k || o.sp !== a.sp) continue;
+      if (lines) notice(a, o);
       if (o === a.kid || o === a.mom || o.mom === a) a.besideFam = 1;
       if (o.age >= o.S.mat * (o.S.wn || 0)) a.besideOwn = 1;
     }
@@ -471,9 +537,11 @@ function sense(a, x, night) {
   // kept, so it is taken to be on the side it came in from or, if it did not come in just now, on a side fixed for the pair.
   if (SOC.ownSquare && a.sp === 0 && !a.asleep && G[here0]) {
     used('ownSquare:weighed');
+    let hereClear = -1;
     for (const o of G[here0]) {
       if (o === a || o.dead || (o.k === a.k && o.sp === a.sp) || o.sp === 3) continue;
       if (dk >= 0 && 0.5 > darkReach(S, lookSizeM(o), dk)) continue; // too dark to make it out at half the square's width
+      if (lines) { if (hereClear < 0) hereClear = clearHere(here0); if (lineLuck(a, o) >= hereClear) { used('clearLine'); continue; } notice(a, o); } // --clear-line: behind the bushes of its own square
       const ex = o._px !== undefined ? Math.sign(dxw(o._px - a.x)) : 0, ey = o._py !== undefined ? Math.sign(o._py - a.y) : 0,
         s = ex || ey ? (Math.round(Math.atan2(ey, ex) / (Math.PI / 4)) + 8) % 8 : (a.id * 5 + o.id * 3) % 8;
       if (!VIEW[s]) continue; // behind it while its head is down

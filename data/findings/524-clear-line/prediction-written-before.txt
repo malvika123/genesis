@@ -1,0 +1,21 @@
+Entry 524, written on 2 January 2027 before either run was started.
+
+What is run: the same valley, seed 11, two bands, hunters on, 75 days after the warm-up year, twice.
+  before - the code with entries 521-523 (calls, waking by sound, leopards that stay); an eye sees through bush and over low hills.
+  after  - the same with --clear-line: plants stop a line of sight at random along its way (mean clear distance 100 m where a third of the ground is under cover), and where another is, is known only if it
+           is seen, heard, was just beside, or is remembered.
+
+Known before the runs: the "before" world has been looked at once (data/findings/523-roost-hunt/with.txt): 15 attacks on apes, none killed, 44 leopard visits to sleeping squares (2.2% of site-nights), 1,749 asking calls of
+grown apes with the nearest grown one a median of 2.0 km away and 2% joined within two hours. And an ape sees 85% of the places 750 m off, a hunter 97%. Nothing of the "after" world has been seen.
+
+My guesses:
+- An awake ape has a hunter in view less than half as often: a fall of 50-90%.
+- Attacks on apes fall by 30-70% (from 15 to between 5 and 10), since hunters no longer find them from a kilometre off.
+- Leopard visits to sleeping squares fall by 20-60%.
+- Asked by day, the nearest grown ape is then a median of 0.3-1.0 km away, not 2 km: they notice sooner that they are apart.
+- Of those that ask, 10-40% have a grown ape with them within two hours, against 2%.
+- At midnight the share with no grown ape within a square changes by less than 10 points either way. I cannot tell which way: they lose each other more easily, and they miss each other sooner.
+- Hunters kill 20-60% less, and go hungrier; if many starve, something else that real hunters find prey by (ears, nose, tracks) is missing.
+- Children of 2 to 8 are out of their mother's square more often, by 5 points or more, because neither is told any more where the other is.
+
+What would show I am wrong: attacks on apes fall by less than 20%. Then long sight is not what brings hunters to them. And if asked calls still find the nearest ape 1.5 km off or more, seeing through the bush is not why they ask so late.

@@ -4,6 +4,7 @@ Genesis follows the version in `package.json`. Experiments should state the vers
 
 ## Unreleased
 
+- Plants stand in the way of sight (`--clear-line`, entry 524): the thicker the bush, the shorter the view, for every eye. Before, an ape saw 85% of all places 750 m off, and a hunter 97%. Where another animal is, is known only if it is seen, heard, was just beside it, or is remembered; a mother and her child no longer know each other's place from up to 2 km away. The page says how soon plants close an animal's view and when its mother or child is out of sight.
 - A leopard at a sleeping tree in the dark is not put off by being seen (`--roost-hunt`, entry 523): an ape up a tree at night cannot get away, so the leopard stays and tries again, and takes only what it can reach. An ape that has just found it there moves first. By day, or on the ground, a stalker that is seen gives up as before. The page says when a hunter is up an ape's tree.
 - A sound wakes a sleeper when it is loud enough at its ear (`--sound-wakes`, entry 522): a scream or an alarm bark close by wakes the grown apes beside it, a child sleeps through more, a baby's cry in her arms wakes its mother. Before, no voice ever woke anyone. The page says what woke it.
 - Fix: an ape's alarm bark counts as a cue of danger to its own kind, as a scream does (entry 522).

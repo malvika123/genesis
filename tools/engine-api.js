@@ -54,6 +54,8 @@ return {
   gutFill: (a) => gutFill(a),
   fertilise: (f, m, n, room, gl) => fertilise(f, m, n, room, gl),
   grid: () => G,
+  passCalls: () => passCalls(), // the calls just made are the ones heard now (for tests)
+  sight: () => ({ clearChance, clearHere, plantsPerM, noticed, notice, lastKnown, rememberPlace, OFF, cover, tree, stick }), // --clear-line (entry 524), for the tests and measuring scripts
   sightFright: (a) => sightFright(a),
   cleanMiss: (a, t) => cleanMiss(a, t),
   alarmAt: (a, o, seen) => alarmAt(a, o, seen),

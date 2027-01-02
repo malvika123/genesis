@@ -53,3 +53,18 @@ different pasts against the same rival. The size and how long it lasts are not k
 ## Order
 1. Settle the brain question on paper. 2. Leopard against antelope alone, in a bench test outside the valley, checked against the hunt figures. 3. Leopard against ape, against Tai. 4. Groups (hyenas, mobbing, rescue). 5. Buffalo and other dangerous prey. 6. Into the valley, behind a switch, with the page showing each fight move by move.
 Testing on antelope before apes keeps the bodies honest: they are not adjusted to make the ape's result come out.
+
+## Seen in the wild: bonobos and a leopard (read 2 Jan 2027)
+
+Corredor-Ospina and others 2021 (PMC8225524), LuiKotale, 17 July 2020: a party of bonobos and a young male leopard, about two hours and a half, minute by minute. What it gives us to build and to check against:
+
+- **Calls bring help.** A party of four gave loud, angry calls on finding a leopard in a tree. A second party, out of sight, became restless, came down and ran to them: eleven grown apes together within twenty minutes.
+- **Each decides for itself.** Three of the eleven (two grown males and an adolescent female who had lately joined) went to within 4-7 m and kept at it. Most stayed 10-20 m off and called. One high-ranking female went on eating in the
+  leopard's own tree. So courage differs from ape to ape, and the many who only call are part of it.
+- **What they do:** shake branches, beat trunks with hands and feet, scream and bark, flail an arm at it, circle it in the trees around and block its way down; smell its urine and claw marks.
+- **What the leopard does:** it stays where it is, lashes its tail, roars, shows its teeth, and lunges at whoever comes within about 5 m, then goes back. It gave up its place once, to a higher spot. It was seen off by nobody.
+- **Nobody touched anybody.** No wound on either side. Most meetings are threat and nerve, not teeth.
+- **The young stayed on or beside their mothers** throughout.
+- **Afterwards** they left the place, walked about 4 km almost without stopping, and joined others.
+
+So a fight in our world must be able to end with no blow struck, by who dares to come how near and who gives way; and the number that come, and how near, must come out of each one's own fear and boldness.

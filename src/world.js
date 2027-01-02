@@ -575,6 +575,7 @@ function buildWorld(cfg) {
   SOC.roostHunt = cfg.roostHunt === true; // --roost-hunt (entry 523): in the dark a leopard is not put off an ape in a tree by being seen; the ape cannot get away
   SOC.soundWakes = cfg.soundWakes === true; // --sound-wakes (entry 522): a loud enough sound wakes a sleeper, a voice as much as thunder
   SOC.needCompany = cfg.needCompany === true; // --need-company (entry 521): loneliness grows over waking hours alone, not over a week
+  SOC.clearLine = cfg.clearLine === true; // --clear-line (entry 524): plants stand in the way of every line of sight; where another is, is known only if seen, heard, or remembered
   SOC.farCall = cfg.farCall === true; // --far-call (entry 521): out of touch, it may call and ask; others may answer; it may go to the voice
   SOC.bodyClock = cfg.bodyClock === true; // --body-clock (entry 519): an inner clock holds sleep through the dark; by day a nap ends with its cycle
   SOC.nightWakings = cfg.nightWakings === true; // --night-wakings (entry 455): a sleep cycle ends in a brief waking, eyes and ears open

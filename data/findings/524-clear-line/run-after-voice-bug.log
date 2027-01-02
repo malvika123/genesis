@@ -1,0 +1,22 @@
+after {} | 75 days | alive 50 -> 46 | born 0 | deaths 10:Nako (6.5) Leopard, 22:Oa (8.3) Dinofelis, 54:Rika (22.3) Sabre-tooth, 71:Tora (3) thirst
+attacks on apes 19 = 1.85 an ape-year; up a tree 7 asleep 2 ; by {"Leopard":14,"Dinofelis":1,"Homotherium":1,"Sabre-tooth":3}
+an awake ape has a hunter in view 4% of the time
+days 1-25 | midnight: nobody within a square 27% , within 1 km 4% , nearest (median) 0.25 km, together 3.7 | lonely 0.04 | energy 77
+days 26-50 | midnight: nobody within a square 38% , within 1 km 9% , nearest (median) 0.35 km, together 2.4 | lonely 0.09 | energy 85
+days 51-75 | midnight: nobody within a square 44% , within 1 km 8% , nearest (median) 0.35 km, together 2.0 | lonely 0.12 | energy 78
+a child of 2-8 with a living mother: not in her square 65% , more than 500 m off 17%
+asked all 4996 | nearest then (median) 0.56 km | answered in 45 min 83% | somebody with it in 30 min 40% , in 2 h 52%
+asked by day 3468 | nearest then (median) 0.71 km | answered in 45 min 91% | somebody with it in 30 min 41% , in 2 h 57%
+asked in the dark 1528 | nearest then (median) 0.56 km | answered in 45 min 63% | somebody with it in 30 min 38% , in 2 h 40%
+sleeping squares 27.4 | leopard visits 91 = 4% of site-nights, median 30 min, longest 480 , over an hour 25% | all hunters 294
+hunts: Hyena 3100 tries 740 kills; Leopard 6068 tries 906 kills; Sabre-tooth 669 tries 157 kills; Dinofelis 1415 tries 341 kills; Homotherium 1628 tries 382 kills
+hunters, number and energy, every 15 days: day 15 Hyena 27/91, Leopard 33/82, Sabre-tooth 9/87, Homotherium 6/87, Dinofelis 8/87 | day 30 Hyena 28/91, Leopard 28/78, Sabre-tooth 5/86, Homotherium 9/79, Dinofelis 6/86 | day 45 Hyena 40/88, Leopard 33/80, Sabre-tooth 4/89, Homotherium 6/84, Dinofelis 8/88 | day 60 Hyena 29/92, Leopard 27/80, Sabre-tooth 4/87, Homotherium 6/87, Dinofelis 7/83 | day 75 Hyena 28/88, Leopard 28/78, Sabre-tooth 4/90, Homotherium 7/86, Dinofelis 6/85
+hunters dead: {} | marks {"clearLine:weighed":4105884,"clearLine":22501227,"farCall:weighed":220204,"clearLine:unnoticed":135672,"clearLine:sawItGo":2445100,"soundWakes:weighed":926454,"clearLine:heardKin":18625,"farCall:goes":54249,"soundWakes":52296,"farCall":5011,"farCall:askedOf":15625,"farCall:answers":5741,"soundWakes:alarmed":6733,"clearLine:notThere":257,"roostHunt:weighed":146,"roostHunt":50,"roostHunt:found":32}
+who is noticed, by distance, in daylight:
+  ape sees its own kind: 0.00 km 100%, 0.25 km 56%, 0.50 km 21%, 0.75 km 12%, 1.00 km 7%, 1.25 km 2%, 1.50 km 1%, 1.75 km 0%, 2.00 km 0%
+  ape sees hunter: 0.00 km -, 0.25 km 30%, 0.50 km 16%, 0.75 km 11%, 1.00 km 10%, 1.25 km 3%, 1.50 km 1%, 1.75 km 0%, 2.00 km 0%
+  ape sees other animal: 0.00 km 100%, 0.25 km 32%, 0.50 km 21%, 0.75 km 13%, 1.00 km 10%, 1.25 km 4%, 1.50 km 2%, 1.75 km 0%, 2.00 km 0%
+  hunter sees hunter: 0.00 km -, 0.25 km 21%, 0.50 km 8%, 0.75 km 3%, 1.00 km 3%, 1.25 km 1%, 1.50 km 0%, 1.75 km 0%, 2.00 km 0%
+  hunter sees other animal: 0.00 km 100%, 0.25 km 22%, 0.50 km 17%, 0.75 km 12%, 1.00 km 5%, 1.25 km 2%, 1.50 km 1%, 1.75 km 0%, 2.00 km 0%
+  hunter sees its own kind: 0.00 km 100%, 0.25 km 68%, 0.50 km 27%, 0.75 km 13%, 1.00 km 3%, 1.25 km 2%, 1.50 km 0%, 1.75 km 1%, 2.00 km 0%
+  hunter sees ape: 0.00 km -, 0.25 km 29%, 0.50 km 22%, 0.75 km 12%, 1.00 km 8%, 1.25 km 2%, 1.50 km 2%, 1.75 km 0%, 2.00 km 0%

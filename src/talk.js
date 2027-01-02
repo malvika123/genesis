@@ -198,6 +198,14 @@ function hear(a, x) {
     }
     if (c.alarm && c.a && c.a.k === a.k) a.heardAlarm = tick; // the alarm bark of its own kind (fix, entry 522: since barks were parted from screams in entry 421, only a scream still counted as a cue of danger)
     if (c.an !== undefined) continue; // animals' calls: heard, but not counted as speech
+    // --clear-line (entry 524): a mother knows her child's voice, and a child its mother's (vervet mothers turned to their own juvenile's scream sooner and for longer than other females
+    // did: Cheney & Seyfarth 1980, through a summary), so the voice tells each where the other is, as well as a bearing and a judged distance can
+    // (what it sees now counts for more: a voice is heard a step after it was raised, from where the other was then)
+    if (SOC.clearLine && a.sp === 0 && !a.asleep && d && c.a && (c.a === a.mom || c.a === a.kid || c.a.mom === a) && !noticed(a, c.a)) {
+      const far = clamp(howFarKm(c, L, j) / sqKm(), 1, R);
+      rememberPlace(a, c.a, a.x + (dx / d) * far, a.y + (dy / d) * far);
+      used('clearLine:heardKin');
+    }
     // --far-call (entry 521): a voice of its own kind (a scream apart, which means danger) tells it that somebody is there, and where: the bearing is heard well; how far is
     // judged by how faint a voice of known loudness has become in country like that around the hearer (howFarKm).
     if (SOC.farCall && a.sp === 0 && !a.asleep && c.k !== 1 && c.a && c.a.sp === 0) {

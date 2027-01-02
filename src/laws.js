@@ -1033,7 +1033,18 @@ const LAWS = (() => {
       1
     )
   };
-  const ALL = { company, hunt, young, liking, termites, fireLine, memory, mind, phys, fall, fruitKinds: FRUITKINDS, rootKinds: ROOTKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness, attract, light, nest, inTree, smallGame, sleepStage, strike, herds, hunterHeat, fright, birth, hunger, forage };
+  // --clear-line (entry 524): light travels straight, and plants stand in its way. Where stems and bushes stand at random, the chance that a line is clear falls exponentially with
+  // its length (Beer-Lambert, the same law that gives the light under a canopy), and the mean clear distance is that law's one number. It shortens as more of the ground lies under plants.
+  const sightLine = {
+    meanClearM: v(
+      100,
+      'metres from an eye to the first plant in the way, on average, where atCover of the ground is under woody cover. From animals seen from a car in the Luangwa river valley: 836 of 890 impala herds, 163 of 169 warthog groups and 155 of 175 zebra herds within 300 m, 452 of 478 puku herds within 400 m (Rosenblatt et al. 2019, PLoS ONE, read); an exponential through those shares gives 107, 90, 138 and 137 m. Low end: whistling-thorn bush by rangefinder at 1.1 m, 52 m at about 260 trees a hectare to 17 m at about 2,060 (Riginos & Grace 2008, Fig. 5a, read off the graph). ASSUMPTION: that Luangwa has about the woody cover of our floodplain',
+      30,
+      140
+    ),
+    atCover: v(0.35, 'the woody cover meanClearM belongs to: the mean of our floodplain (--valley-woody; 0.30-0.50 in the record: Cerling et al. 2011; Quade et al. 2004)', 0.3, 0.5),
+  };
+  const ALL = { sightLine, company, hunt, young, liking, termites, fireLine, memory, mind, phys, fall, fruitKinds: FRUITKINDS, rootKinds: ROOTKINDS, families: { Substance, Liquid, Paste, Solid, Animal, Mammal, Primate }, subst, rate, kind, madeOf, MATTER, mix, structured, woodGreen, mech, species, kinds, illness, attract, light, nest, inTree, smallGame, sleepStage, strike, herds, hunterHeat, fright, birth, hunger, forage };
   // A sensitivity run may set an unknown inside its own range before the laws are frozen (entry 432): globalThis.__LAWSET = { 'inTree.wake': 0 }.
   // Outside its range, or on a number that is not a law entry, it refuses. Frozen afterwards, as always. Normal runs and the page never set it.
   const LS = typeof globalThis !== 'undefined' && globalThis.__LAWSET;

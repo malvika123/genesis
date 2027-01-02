@@ -1,0 +1,19 @@
+Entry 525, written on 2 January 2027 before this run was started.
+
+What is run: the valley of entry 524 (seed 11, two bands, hunters on, plants in the way of sight), 75 days after the warm-up year, with --stay-close: a mother and a young one that still depends on her (to 8 years) pull at
+each other in full as soon as they are out of the same 250 m, she waits for one that sleeps or is up a tree, two that walk side by side arrive side by side, a small body walks at the pace its legs allow, and a cry begins as
+soon as they lose each other. It is compared with the same world without it (entry 524, "after", run at the same time).
+
+Known before: six-day trials without the warm-up year. A child of 4-8 was out of its mother's 250 m 78-92% of the time with the old numbers, 12% with the strength at 3, 3-4% at 6. The strength was set at 6 from these
+trials, because real young ones are "almost never" alone before adolescence; nobody's survival was looked at. In a first run of entry 524 (with a bug in hearing, kept as run-after-voice-bug.log) 4 of 19 attacks were on young
+ones under 8, and one of 3 years died of thirst 17 days after a grown female was killed.
+
+My guesses:
+- A child of 2-8 with a living mother is out of her square 2-10% of the time (from about 65%), and more than 500 m off less than 1% (from about 17%).
+- Attacks on apes as a whole change by less than 30% either way: staying with one's mother does not keep a leopard from either of them.
+- At midnight, grown apes with no other grown ape within a square: within 10 points of entry 524, since this changes mothers and children, not the grown among themselves.
+- Mothers pay for it: the mean energy of all falls by 0-5 points, not more.
+- If a call brings hunters, a square from which an ape called in the last two hours is visited at least 1.5 times (150%) as often as others. If it is 80-120%, the calls are not why leopard visits doubled in entry 524.
+
+What would show I am wrong: children still out of their mother's square more than 15% of the time; or young ones dying of thirst or hunger beside a living mother, which would mean the bond now holds them from water or food
+more strongly than a real one would.
