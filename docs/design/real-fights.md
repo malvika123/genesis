@@ -40,10 +40,16 @@ different pasts against the same rival. The size and how long it lasts are not k
 | Hyenas, Masai Mara | about a third of hunts succeed; full skill only at 5-6 years | excerpt |
 | Predator against its prey | fibre power +20%, acceleration +37%, braking +72% (lion-zebra, cheetah-impala) | Wilson et al. 2018, excerpt; leopards not measured |
 | Chimpanzee muscle | about 1.35 times human, per unit | O'Neill et al. 2017, excerpt |
+| Bite of a hominin and of a chimpanzee | at the premolars / molars, newtons: A. afarensis 1,641 / 2,431; A. africanus 1,178 / 1,786; H. habilis 1,273 / 2,428; six chimpanzees 818-1,310 / 1,251-1,908 | Ledogar et al. 2025 (read): computer models of skulls given a chimpanzee's jaw muscles, not measured on the living; canines not given |
+| How cats kill, and how sabre-tooths may have | a lion clamps the throat or muzzle and holds until the prey is smothered, for which the teeth need hardly go in; sabre-teeth look better suited to a deep cutting bite: long thin teeth break more easily under the same load, and a long hold loads them from many sides | Pollock & Anderson 2025, a review (read in part); still debated |
 | Hunters get hurt | tooth fracture highest in hyenas, higher in lions than leopards; blunt injuries from prey higher where prey is larger | Van Valkenburgh & White 2021, excerpt; percentages to be read |
 | Healing | chimpanzees like other primates, about 3 times faster than people | 2025 comparison, excerpt |
 
 **Not found yet:** (1 Jan 2027: the two papers that hold bite forces, Wroe et al. 2005 and Christiansen & Wroe 2007, could not be opened by the tools; only relative figures seen) bite force in newtons for the leopard, hyena and chimpanzee; force needed to break skin and bone; how long a throat hold takes to kill; infection rates of bites; how often a hunter breaks off, and why. Each is needed before its part is built; where none exists it is registered as an assumption with a range.
+
+**Found on 2 Jan 2027, open to read, not read yet:** human bite forces (Ledogar et al. 2016, PMC4975005); how far such figures can be trusted (Laird et al. 2025, PMC12568753);
+how sabre-tooths grew into their bite (Chatar et al. 2025, PMC12506843); bites of living and fossil hunters for their
+weight (Wroe et al. 2005, PMC1564077, abstract only).
 
 ## The animals' lives: figures gathered so far
 - Baboons in Kenya rested 9.0 h a night (accelerometers, rest not proven sleep; excerpt). Here they sleep 3.8 h a day.

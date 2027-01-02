@@ -8787,6 +8787,45 @@ dangerous, as it should if the record is right; it is kept because it is nearer 
 
 **Version.** small-game, this commit. **Data.** `data/findings/523-roost-hunt/`.
 
+### 524. Everybody saw through the bush; now plants stand in the way (2 Jan 2027)
+
+**What was wrong.** Entry 521 could not say why an ape missed the others only when the nearest was 2 km off. The eye was the reason: an ape saw 85% of all places 750 m away and a hunter 97%, through thicket and over hills. A mother and her child knew
+each other's place from up to 2 km, seen or not.
+
+**The record.** In a Kenyan savanna an animal 50 m off is hidden behind trees more often the more trees there are ([Riginos & Grace 2008](https://tpyoung.faculty.ucdavis.edu/wp-content/uploads/sites/544/2018/07/savanna-tree-density.pdf), read); in Zambia how far
+one can see falls with cover ([Rosenblatt et al. 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6821096/), read). The full list is in docs/ASSUMPTIONS.md.
+
+**What was built** (`--clear-line`). The chance that nothing stands between two animals falls with the distance and with the plants along the way, the same for both, and holds while both stay where they are. In our valley that is 82 in 100 within one square, 43 at 250 m, 17
+at 500 m and 8 at 1 km. Where another is, is known only if it is seen, heard, was just beside, or is remembered.
+
+**What it did,** 75 days after the warm-up year, seed 11.
+
+| | before | with plants in the way |
+|---|---|---|
+| noticed by day at 250 m / 500 m / 1 km: an ape its own kind | 80 / 81 / 61% | 57 / 15 / 2% |
+| the same: a hunter an ape | 93 / 99 / 76% | 26 / 7 / 4% |
+| a hunter in an awake ape's view | 28% of the time | 3% |
+| calls asking who is there; nearest ape then | 2,154; 1.6 km | 5,017; 0.56 km |
+| answered; somebody with it within two hours | 28%; 3% | 76%; 52% |
+| at midnight nobody within a square (three periods of 25 days) | 27, 33, 49% | 28, 34, 46% |
+| a child of 2-8 out of its mother's square; over 500 m off | 57%; 12% | 63%; 18% |
+| attacks on apes (an ape-year); by day | 15 (1.5); 3 | 19 (1.9); 12 |
+| apes killed by hunters | 1 | 5 (four of them under 11, 250 m to 2 km from their mothers) |
+| leopard visits to sleeping squares | 44 | 35 |
+| kills by all hunters | 2,625 | 2,455 |
+
+**The guesses.** Right: a hunter in view less than half as often (28 to 3%); the nearest 0.3-1.0 km off when they ask by day (0.71); midnight company the same within 10 points; children out of reach more often. Right at the very edge: 20-60% fewer leopard visits
+(20%). **Wrong:** attacks would fall by 30-70% (they rose by a quarter, within chance); hunters would kill 20-60% less (6%); company within two hours after a call in 10-40% (52%).
+
+**What it means.** I had written that a fall of less than 20% in attacks would show that long sight is not what brings hunters to them, and so it is. Hunters find their food as well as before by coming upon it. What long sight had done was to keep the apes safe by day: they saw every
+hunter a kilometre off. Now most attacks come by day. And calling works at last: they miss each other after half a kilometre instead of two, and every second call ends in company. But they still spread out again before night.
+
+**A mistake on the way.** In the first run (kept as run-after-voice-bug.log) a voice told a mother where her child had been a step before, and that overwrote where she could see it now. Put right, with a test, and run again; the table is the second run.
+
+**Do calls bring hunters?** A call had gone up near a sleeping place in the two hours before 23% of the time, and before 29% of 130 visits by hunters. That is too small a difference to tell.
+
+**Found with it.** Children of 2 to 8 are out of their mother's square more than half the time, far from the record: entry 525. **Version.** small-game, `c82c7bc`. **Data.** `data/findings/524-clear-line/`.
+
 ## Open questions (next tests)
 
 - Ablate the bundle in entry 7: which of band size, parental feeding, instincts, one-shot memory and

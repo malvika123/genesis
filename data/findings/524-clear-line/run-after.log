@@ -1,0 +1,24 @@
+after {} | 75 days | alive 50 -> 45 | born 0 | deaths 17:Tomi (8.4) Leopard, 28:Tosana (6.2) Leopard, 38:Raa (6.8) Dinofelis, 38:Toka (10.4) Dinofelis, 74:Rada (18.9) Homotherium
+attacks on apes 19 = 1.85 an ape-year; up a tree 6 asleep 5 ; by {"Leopard":12,"Dinofelis":6,"Homotherium":1}
+an awake ape has a hunter in view 3% of the time
+days 1-25 | midnight: nobody within a square 28% , within 1 km 4% , nearest (median) 0.25 km, together 3.5 | lonely 0.05 | energy 77
+days 26-50 | midnight: nobody within a square 34% , within 1 km 11% , nearest (median) 0.25 km, together 2.4 | lonely 0.10 | energy 83
+days 51-75 | midnight: nobody within a square 46% , within 1 km 15% , nearest (median) 0.35 km, together 2.0 | lonely 0.13 | energy 77
+a child of 2-8 with a living mother: not in her square 63% , more than 500 m off 18%
+asked all 5017 | nearest then (median) 0.56 km | answered in 45 min 76% | somebody with it in 30 min 40% , in 2 h 52%
+asked by day 3608 | nearest then (median) 0.71 km | answered in 45 min 88% | somebody with it in 30 min 40% , in 2 h 57%
+asked in the dark 1409 | nearest then (median) 0.56 km | answered in 45 min 47% | somebody with it in 30 min 40% , in 2 h 40%
+sleeping squares 27.4 | leopard visits 35 = 2% of site-nights, median 30 min, longest 705 , over an hour 31% | all hunters 130
+a call within 250 m in the two hours before: at any sleeping square 23% of the time; when a hunter came 29% of 130
+the young who died: 28 Tosana (6.2) Leopard, mother 500 m off; 38 Raa (6.8) Dinofelis, mother 250 m off | attacks on those under 8: 8 , by day 12
+hunts: Hyena 2689 tries 665 kills; Leopard 5667 tries 849 kills; Sabre-tooth 689 tries 156 kills; Dinofelis 1536 tries 352 kills; Homotherium 1696 tries 433 kills
+hunters, number and energy, every 15 days: day 15 Hyena 31/91, Leopard 31/82, Sabre-tooth 5/89, Dinofelis 5/84, Homotherium 9/86 | day 30 Hyena 32/91, Leopard 27/83, Sabre-tooth 7/90, Dinofelis 7/79, Homotherium 7/87 | day 45 Hyena 31/90, Leopard 25/87, Sabre-tooth 6/89, Homotherium 7/85, Dinofelis 7/83 | day 60 Hyena 24/90, Leopard 27/83, Sabre-tooth 5/91, Homotherium 7/84, Dinofelis 5/79 | day 75 Hyena 23/89, Sabre-tooth 6/83, Leopard 27/84, Homotherium 6/85, Dinofelis 7/82
+hunters dead: {} | marks {"clearLine:weighed":4124789,"clearLine":21506645,"farCall:weighed":214515,"clearLine:unnoticed":123866,"clearLine:sawItGo":2395919,"soundWakes:weighed":923002,"farCall:goes":49759,"soundWakes":48360,"clearLine:heardKin":7622,"farCall":5036,"farCall:askedOf":14182,"farCall:answers":4127,"soundWakes:alarmed":4971,"clearLine:notThere":228,"roostHunt:weighed":199,"roostHunt":49,"roostHunt:found":23}
+who is noticed, by distance, in daylight:
+  ape sees its own kind: 0.00 km 100%, 0.25 km 57%, 0.50 km 15%, 0.75 km 5%, 1.00 km 2%, 1.25 km 1%, 1.50 km 0%, 1.75 km 0%, 2.00 km 0%
+  ape sees hunter: 0.00 km -, 0.25 km 17%, 0.50 km 6%, 0.75 km 3%, 1.00 km 2%, 1.25 km 1%, 1.50 km 0%, 1.75 km 0%, 2.00 km 0%
+  ape sees other animal: 0.00 km 100%, 0.25 km 22%, 0.50 km 12%, 0.75 km 6%, 1.00 km 3%, 1.25 km 1%, 1.50 km 1%, 1.75 km 0%, 2.00 km 0%
+  hunter sees its own kind: 0.00 km 100%, 0.25 km 69%, 0.50 km 23%, 0.75 km 3%, 1.00 km 2%, 1.25 km 1%, 1.50 km 0%, 1.75 km 0%, 2.00 km 0%
+  hunter sees hunter: 0.00 km 100%, 0.25 km 22%, 0.50 km 7%, 0.75 km 3%, 1.00 km 2%, 1.25 km 0%, 1.50 km 1%, 1.75 km 0%, 2.00 km 0%
+  hunter sees other animal: 0.00 km 100%, 0.25 km 20%, 0.50 km 17%, 0.75 km 10%, 1.00 km 3%, 1.25 km 1%, 1.50 km 1%, 1.75 km 0%, 2.00 km 0%
+  hunter sees ape: 0.00 km -, 0.25 km 26%, 0.50 km 7%, 0.75 km 3%, 1.00 km 4%, 1.25 km 2%, 1.50 km 0%, 1.75 km 0%, 2.00 km 0%
